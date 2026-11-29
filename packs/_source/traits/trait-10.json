@@ -1,0 +1,13 @@
+{
+  "_id": "9a836b7cede8e097",
+  "_key": "!items!9a836b7cede8e097",
+  "name": "Сверхъестественная Сила (+2)",
+  "type": "trait",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "Only War, гл. III — Огрин"
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

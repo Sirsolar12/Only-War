@@ -1,0 +1,18 @@
+{
+  "_id": "e959913547ebead7",
+  "_key": "!items!e959913547ebead7",
+  "name": "Нокдаун",
+  "type": "talent",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "level": 1,
+    "aptitude1": "universal",
+    "aptitude2": "universal",
+    "requirements": "",
+    "specialization": "",
+    "maxTaken": 1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

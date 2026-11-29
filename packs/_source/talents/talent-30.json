@@ -1,0 +1,18 @@
+{
+  "_id": "a0a3ba2bb6c6b49e",
+  "_key": "!items!a0a3ba2bb6c6b49e",
+  "name": "Непримечательный",
+  "type": "talent",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "level": 1,
+    "aptitude1": "universal",
+    "aptitude2": "universal",
+    "requirements": "",
+    "specialization": "",
+    "maxTaken": 1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

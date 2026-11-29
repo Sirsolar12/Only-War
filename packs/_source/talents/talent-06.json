@@ -1,0 +1,18 @@
+{
+  "_id": "2b44377494aa710b",
+  "_key": "!items!2b44377494aa710b",
+  "name": "Владение оружием",
+  "type": "talent",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "level": 1,
+    "aptitude1": "universal",
+    "aptitude2": "universal",
+    "requirements": "",
+    "specialization": "Болтерное; Лазерное или Стаб; Цепное",
+    "maxTaken": 1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

@@ -1,0 +1,18 @@
+{
+  "_id": "aa791c31a3c52ab0",
+  "_key": "!items!aa791c31a3c52ab0",
+  "name": "Ненависть",
+  "type": "talent",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "level": 1,
+    "aptitude1": "universal",
+    "aptitude2": "universal",
+    "requirements": "",
+    "specialization": "выберите врага",
+    "maxTaken": 1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

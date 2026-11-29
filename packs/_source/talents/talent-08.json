@@ -1,0 +1,18 @@
+{
+  "_id": "f3ca1fa109d4f13a",
+  "_key": "!items!f3ca1fa109d4f13a",
+  "name": "Владение оружием",
+  "type": "talent",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "level": 1,
+    "aptitude1": "universal",
+    "aptitude2": "universal",
+    "requirements": "",
+    "specialization": "Лазерное или Стаб; Низкотехнологичное, Тяжелое; +1 любое, кроме Экзотического",
+    "maxTaken": 1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

@@ -1,0 +1,26 @@
+{
+  "_id": "7e527a894cdc6981",
+  "_key": "!journal!7e527a894cdc6981",
+  "name": "Хамелеолин",
+  "img": "icons/svg/mystery-man.svg",
+  "pages": [
+    {
+      "_id": "f5f8a13b65e6dcc5",
+      "_key": "!journal.pages!7e527a894cdc6981.f5f8a13b65e6dcc5",
+      "type": "text",
+      "name": "Хамелеолин",
+      "title": {
+        "level": 1,
+        "show": true
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Стоимость:</strong> 3 очк.</p>\n\n\n<h3>Особенности</h3><ul><li>Полк снаряжён хамелеолиновыми плащами или бронёй с хамелеолиновым покрытием.</li></ul>"
+      },
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "flags": {},
+  "sort": 0
+}

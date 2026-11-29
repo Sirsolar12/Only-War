@@ -1,0 +1,18 @@
+{
+  "_id": "e0724b0a8300654f",
+  "_key": "!items!e0724b0a8300654f",
+  "name": "Чуткий сон",
+  "type": "talent",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "level": 1,
+    "aptitude1": "universal",
+    "aptitude2": "universal",
+    "requirements": "",
+    "specialization": "",
+    "maxTaken": 1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

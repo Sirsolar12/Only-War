@@ -1,0 +1,18 @@
+{
+  "_id": "565ccdb6d88bb4c4",
+  "_key": "!items!565ccdb6d88bb4c4",
+  "name": "Железная челюсть",
+  "type": "talent",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "level": 1,
+    "aptitude1": "universal",
+    "aptitude2": "universal",
+    "requirements": "",
+    "specialization": "",
+    "maxTaken": 1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

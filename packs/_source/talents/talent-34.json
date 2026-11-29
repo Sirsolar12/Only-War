@@ -1,0 +1,18 @@
+{
+  "_id": "4d9f12f0f214defc",
+  "_key": "!items!4d9f12f0f214defc",
+  "name": "Ортопраксия",
+  "type": "talent",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "level": 1,
+    "aptitude1": "universal",
+    "aptitude2": "universal",
+    "requirements": "",
+    "specialization": "",
+    "maxTaken": 1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

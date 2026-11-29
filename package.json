@@ -1,0 +1,14 @@
+{
+  "name": "only-war-foundry",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Build tooling for the Only War Foundry VTT system (compendium packs)",
+  "scripts": {
+    "packs:export": "node tools/export-packs.mjs",
+    "packs:build": "node tools/build-packs.mjs"
+  },
+  "devDependencies": {
+    "@foundryvtt/foundryvtt-cli": "^3.0.5"
+  }
+}

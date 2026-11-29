@@ -1,0 +1,18 @@
+{
+  "_id": "9025442e0b28cb58",
+  "_key": "!items!9025442e0b28cb58",
+  "name": "Железная дисциплина",
+  "type": "talent",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "level": 1,
+    "aptitude1": "universal",
+    "aptitude2": "universal",
+    "requirements": "",
+    "specialization": "",
+    "maxTaken": 1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

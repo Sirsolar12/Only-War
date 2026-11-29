@@ -1,0 +1,26 @@
+{
+  "_id": "58534245836822b2",
+  "_key": "!journal!58534245836822b2",
+  "name": "Строевая подготовка",
+  "img": "icons/svg/mystery-man.svg",
+  "pages": [
+    {
+      "_id": "88cb8241bc10ca96",
+      "_key": "!journal.pages!58534245836822b2.88cb8241bc10ca96",
+      "type": "text",
+      "name": "Строевая подготовка",
+      "title": {
+        "level": 1,
+        "show": true
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Стоимость:</strong> 2 очк.</p>\n\n<h3>Стартовые таланты</h3><ul><li>Боевое построение или Плечом к плечу</li></ul>\n"
+      },
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "flags": {},
+  "sort": 0
+}

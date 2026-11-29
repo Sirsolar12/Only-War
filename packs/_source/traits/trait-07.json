@@ -1,0 +1,13 @@
+{
+  "_id": "1893a35b31fe9dfd",
+  "_key": "!items!1893a35b31fe9dfd",
+  "name": "Размер (5) (Крупный)",
+  "type": "trait",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "Only War, гл. III — Огрин"
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

@@ -1,0 +1,15 @@
+{
+  "_id": "5b6d7ff050a9f503",
+  "_key": "!items!5b6d7ff050a9f503",
+  "name": "Допрос",
+  "type": "skill",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "key": "interrogation",
+    "rank": 1,
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

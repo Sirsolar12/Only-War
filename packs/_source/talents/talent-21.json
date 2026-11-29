@@ -1,0 +1,18 @@
+{
+  "_id": "47822587b0fc5a51",
+  "_key": "!items!47822587b0fc5a51",
+  "name": "Меткий выстрел",
+  "type": "talent",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "level": 1,
+    "aptitude1": "universal",
+    "aptitude2": "universal",
+    "requirements": "",
+    "specialization": "",
+    "maxTaken": 1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

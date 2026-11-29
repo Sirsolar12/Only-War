@@ -1,0 +1,15 @@
+{
+  "_id": "016be41c53cd837b",
+  "_key": "!items!016be41c53cd837b",
+  "name": "Скрытность",
+  "type": "skill",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "key": "stealth",
+    "rank": 1,
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

@@ -1,0 +1,15 @@
+{
+  "_id": "b1a85d70d1c7e5c0",
+  "_key": "!items!b1a85d70d1c7e5c0",
+  "name": "Обыденное знание",
+  "type": "skill",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "key": "commonLore",
+    "rank": 1,
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

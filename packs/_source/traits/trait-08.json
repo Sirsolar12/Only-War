@@ -1,0 +1,13 @@
+{
+  "_id": "c21b0349a92e07b0",
+  "_key": "!items!c21b0349a92e07b0",
+  "name": "Размер (Небольшой)",
+  "type": "trait",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "Only War, гл. III — Ратлинг"
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

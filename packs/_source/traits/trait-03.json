@@ -1,0 +1,13 @@
+{
+  "_id": "88753efec356d517",
+  "_key": "!items!88753efec356d517",
+  "name": "Коренастый",
+  "type": "trait",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "Only War, гл. III — Огрин"
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

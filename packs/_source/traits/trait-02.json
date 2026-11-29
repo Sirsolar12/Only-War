@@ -1,0 +1,13 @@
+{
+  "_id": "bf7e67f15afd7a0d",
+  "_key": "!items!bf7e67f15afd7a0d",
+  "name": "Имплантаты Механикус",
+  "type": "trait",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "Only War, гл. III — Техножрец"
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

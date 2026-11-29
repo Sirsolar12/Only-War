@@ -1,0 +1,26 @@
+{
+  "_id": "6df97dc9232f68b6",
+  "_key": "!journal!6df97dc9232f68b6",
+  "name": "Боевые наркотики",
+  "img": "icons/svg/mystery-man.svg",
+  "pages": [
+    {
+      "_id": "d0acee0e9b3e926f",
+      "_key": "!journal.pages!6df97dc9232f68b6.d0acee0e9b3e926f",
+      "type": "text",
+      "name": "Боевые наркотики",
+      "title": {
+        "level": 1,
+        "show": true
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Стоимость:</strong> 2 очк.</p>\n\n\n<h3>Особенности</h3><ul><li>В набор добавляется инъектор/ингалятор и 3 дозы озверина или 5 доз стимма.</li></ul>"
+      },
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "flags": {},
+  "sort": 0
+}

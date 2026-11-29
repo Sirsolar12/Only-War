@@ -1,0 +1,13 @@
+{
+  "_id": "40dd7497d4e19773",
+  "_key": "!items!40dd7497d4e19773",
+  "name": "Автостабилизация",
+  "type": "trait",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "Only War, гл. III — Огрин"
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

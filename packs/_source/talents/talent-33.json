@@ -1,0 +1,18 @@
+{
+  "_id": "5a0187bb74e5de12",
+  "_key": "!items!5a0187bb74e5de12",
+  "name": "Обострённые чувства",
+  "type": "talent",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "level": 1,
+    "aptitude1": "universal",
+    "aptitude2": "universal",
+    "requirements": "",
+    "specialization": "Слух",
+    "maxTaken": 1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

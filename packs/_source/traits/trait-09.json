@@ -1,0 +1,13 @@
+{
+  "_id": "b3b05a8d23f6b9af",
+  "_key": "!items!b3b05a8d23f6b9af",
+  "name": "Сверхъестественная Выносливость (+2)",
+  "type": "trait",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "Only War, гл. III — Огрин"
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

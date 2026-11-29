@@ -1,0 +1,26 @@
+{
+  "_id": "6e5d8b32551a5cb1",
+  "_key": "!journal!6e5d8b32551a5cb1",
+  "name": "Оптимист",
+  "img": "icons/svg/mystery-man.svg",
+  "pages": [
+    {
+      "_id": "70627f2bebb2ca14",
+      "_key": "!journal.pages!6e5d8b32551a5cb1.70627f2bebb2ca14",
+      "type": "text",
+      "name": "Оптимист",
+      "title": {
+        "level": 1,
+        "show": true
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Стоимость:</strong> 2 очк. Личность командира отразилась на всём полке: умения и таланты получают все бойцы.</p>\n\n<h3>Стартовые таланты</h3><ul><li>Крепкий орешек</li></ul>"
+      },
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "flags": {},
+  "sort": 0
+}

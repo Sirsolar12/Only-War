@@ -1,0 +1,15 @@
+{
+  "_id": "289c40c483fd9fba",
+  "_key": "!items!289c40c483fd9fba",
+  "name": "Торговля",
+  "type": "skill",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "key": "barter",
+    "rank": 1,
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

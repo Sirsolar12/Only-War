@@ -1,0 +1,18 @@
+{
+  "_id": "7d46788d4cf0c559",
+  "_key": "!items!7d46788d4cf0c559",
+  "name": "Спринт",
+  "type": "talent",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "level": 1,
+    "aptitude1": "universal",
+    "aptitude2": "universal",
+    "requirements": "",
+    "specialization": "",
+    "maxTaken": 1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

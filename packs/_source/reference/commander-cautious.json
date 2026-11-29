@@ -1,0 +1,26 @@
+{
+  "_id": "5f44120d9096dd39",
+  "_key": "!journal!5f44120d9096dd39",
+  "name": "Перестраховщик",
+  "img": "icons/svg/mystery-man.svg",
+  "pages": [
+    {
+      "_id": "678b4d5a9a4b6e30",
+      "_key": "!journal.pages!5f44120d9096dd39.678b4d5a9a4b6e30",
+      "type": "text",
+      "name": "Перестраховщик",
+      "title": {
+        "level": 1,
+        "show": true
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Стоимость:</strong> 2 очк. Личность командира отразилась на всём полке: умения и таланты получают все бойцы.</p>\n\n<h3>Стартовые таланты</h3><ul><li>Дальновидность</li></ul>"
+      },
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "flags": {},
+  "sort": 0
+}

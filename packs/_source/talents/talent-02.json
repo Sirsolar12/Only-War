@@ -1,0 +1,18 @@
+{
+  "_id": "67594594695aee96",
+  "_key": "!items!67594594695aee96",
+  "name": "Боевое построение",
+  "type": "talent",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "level": 1,
+    "aptitude1": "universal",
+    "aptitude2": "universal",
+    "requirements": "",
+    "specialization": "",
+    "maxTaken": 1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

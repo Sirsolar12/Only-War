@@ -1,0 +1,18 @@
+{
+  "_id": "ecf9b2f186b2f9c9",
+  "_key": "!items!ecf9b2f186b2f9c9",
+  "name": "Плечом к плечу",
+  "type": "talent",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "level": 1,
+    "aptitude1": "universal",
+    "aptitude2": "universal",
+    "requirements": "",
+    "specialization": "",
+    "maxTaken": 1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

@@ -1,0 +1,13 @@
+{
+  "_id": "c8e8572ad192696e",
+  "_key": "!items!c8e8572ad192696e",
+  "name": "Но там темно!",
+  "type": "trait",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "Only War, гл. III — Огрин"
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

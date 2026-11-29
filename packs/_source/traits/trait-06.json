@@ -1,0 +1,13 @@
+{
+  "_id": "ee21e1dca69bb758",
+  "_key": "!items!ee21e1dca69bb758",
+  "name": "Псайкер",
+  "type": "trait",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "source": "Only War, гл. III — Псайкер"
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}
