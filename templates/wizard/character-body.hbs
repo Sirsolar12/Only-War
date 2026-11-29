@@ -1,0 +1,316 @@
+<section class="wizard-body">
+
+  {{!-- Step 1: метод и характеристики --}}
+  {{#if (eq currentStep "characteristics")}}
+  <div class="wizard-methods">
+    {{#each methods}}
+    <label class="check">
+      <input type="radio" name="{{../appId}}-method" data-field="method" value="{{key}}" {{#if (eq ../state.method key)}}checked{{/if}}>
+      <span>{{label}}</span>
+    </label>
+    {{/each}}
+  </div>
+
+  {{#if (eq state.method "random")}}
+  <div class="wizard-toolbar">
+    <button type="button" data-action="rollAll"><i class="fa-solid fa-dice"></i> {{localize "ONLY_WAR.Wizard.Label.rollAll"}}</button>
+  </div>
+  <div class="wizard-characteristics">
+    {{#each characteristics}}
+    <div class="wizard-char">
+      <span class="char-label" title="{{label}}">{{abbr}}</span>
+      {{#if rolled}}
+      <input type="number" data-field="values.{{key}}" value="{{value}}" min="1" max="100">
+      {{else}}
+      <input type="number" data-field="values.{{key}}" value="" placeholder="—" min="1" max="100">
+      {{/if}}
+      <button type="button" class="char-roll" data-action="rollOne" data-key="{{key}}" title="{{localize "ONLY_WAR.Wizard.Label.rollOne"}}">
+        <i class="fa-solid fa-dice"></i>
+      </button>
+    </div>
+    {{/each}}
+  </div>
+  <p class="hint">{{localize "ONLY_WAR.Wizard.Label.randomHint"}}</p>
+  {{else}}
+  <div class="wizard-budget">
+    <span>{{localize "ONLY_WAR.Wizard.Label.poolSpent"}}: <strong>{{poolSpent}}</strong> / 100</span>
+    <span>{{localize "ONLY_WAR.Wizard.Label.poolLeft"}}: <strong>{{poolLeft}}</strong></span>
+  </div>
+  <div class="wizard-characteristics point-buy">
+    {{#each characteristics}}
+    <div class="wizard-char">
+      <span class="char-label" title="{{label}}">{{abbr}}</span>
+      <span class="char-value">{{value}}</span>
+      <input type="number" data-field="allocations.{{key}}" value="{{allocation}}" min="0" max="{{../maxAllocation}}">
+    </div>
+    {{/each}}
+  </div>
+  <p class="hint">{{localize "ONLY_WAR.Wizard.Label.pointHint"}}</p>
+  {{/if}}
+
+  {{#if homeworldChoice}}
+  <div class="wizard-choice">
+    <h4>{{localize "ONLY_WAR.Wizard.Label.homeworldCharacteristics"}} ({{homeworldChoice.mod}} к {{homeworldChoice.count}})</h4>
+    <p class="hint">{{homeworldChoice.pickHint}}</p>
+    <div class="wizard-checks">
+      {{#each homeworldChoice.options}}
+      <label class="check">
+        <input type="checkbox" data-multiple data-field="homeworldChoices" value="{{key}}" {{#if checked}}checked{{/if}}>
+        <span>{{abbr}} — {{label}}</span>
+      </label>
+      {{/each}}
+    </div>
+  </div>
+  {{/if}}
+  {{/if}}
+
+  {{!-- Step 2: специальность --}}
+  {{#if (eq currentStep "specialty")}}
+  <div class="wizard-options compact">
+    {{#each specialties}}
+    <button type="button" class="wizard-option {{#if selected}}selected{{/if}}" data-action="selectSpecialty" data-key="{{key}}">
+      <span class="option-head">
+        <strong>{{label}}</strong>
+        <span class="option-cost">{{xp}} ОО{{#if specialist}} ★{{/if}}</span>
+      </span>
+      <span class="option-meta">{{localize "ONLY_WAR.Wizard.Label.wounds"}}: {{wounds}}</span>
+    </button>
+    {{/each}}
+  </div>
+  <p class="hint">{{localize "ONLY_WAR.Wizard.Label.specialistHint"}}</p>
+
+  {{#if detail}}
+  <div class="wizard-detail">
+    <h4>{{detail.label}} — {{localize "ONLY_WAR.Wizard.Label.characteristics"}}: {{detail.mods}}</h4>
+    <p><strong>{{localize "ONLY_WAR.Wizard.Label.aptitudes"}}:</strong> {{#each detail.aptitudes}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+    <p><strong>{{localize "ONLY_WAR.Wizard.Label.wounds"}}:</strong> {{detail.wounds}}</p>
+
+    {{#if detail.charChoice}}
+    <div class="form-group">
+      <label>{{localize "ONLY_WAR.Wizard.Label.characteristicChoice"}}</label>
+      <div class="form-fields">
+        <select data-field="characteristicChoice">
+          <option value="" {{#unless detail.charChoice.picked}}selected{{/unless}}>—</option>
+          {{#each detail.charChoice.options}}
+          <option value="{{key}}" {{#if selected}}selected{{/if}}>{{label}} ({{abbr}})</option>
+          {{/each}}
+        </select>
+      </div>
+    </div>
+    {{/if}}
+
+    {{#if detail.autoSkills}}
+    <p><strong>{{localize "ONLY_WAR.Wizard.Label.skills"}}:</strong> {{#each detail.autoSkills}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+    {{/if}}
+
+    {{#each detail.skillChoices}}
+    <div class="form-group">
+      <label>{{localize "ONLY_WAR.Wizard.Label.skillChoice"}}</label>
+      <div class="form-fields">
+        <select data-field="skillChoices.{{index}}">
+          <option value="" {{#unless picked}}selected{{/unless}}>—</option>
+          {{#each options}}
+          <option value="{{value}}" {{#if (eq ../picked value)}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </div>
+    </div>
+    {{/each}}
+
+    {{#if detail.autoTalents}}
+    <p><strong>{{localize "ONLY_WAR.Wizard.Label.talents"}}:</strong> {{#each detail.autoTalents}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+    {{/if}}
+
+    {{#each detail.talentPicks}}
+    <div class="form-group">
+      <label>{{label}}</label>
+      <div class="form-fields">
+        <select data-field="talentPicks.{{id}}">
+          <option value="" {{#unless picked}}selected{{/unless}}>—</option>
+          {{#each options}}
+          <option value="{{value}}" {{#if (eq ../picked value)}}selected{{/if}}>{{label}}</option>
+          {{/each}}
+        </select>
+      </div>
+    </div>
+    {{/each}}
+
+    {{#if detail.traits}}
+    <p><strong>{{localize "ONLY_WAR.Wizard.Label.traits"}}:</strong> {{#each detail.traits}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+    {{/if}}
+    {{#if detail.gear}}
+    <p><strong>{{localize "ONLY_WAR.Wizard.Label.gear"}}:</strong> {{#each detail.gear}}{{this}}{{#unless @last}}, {{/unless}}{{/each}}</p>
+    {{/if}}
+    {{#each detail.notes}}<p class="hint">{{this}}</p>{{/each}}
+  </div>
+  {{/if}}
+
+  {{#if aptitudeConflicts}}
+  <div class="wizard-choice">
+    <h4>{{localize "ONLY_WAR.Wizard.Label.aptitudeConflicts"}}</h4>
+    {{#each aptitudeConflicts}}
+    <div class="form-group">
+      <label>{{doctrine}} — {{label}}</label>
+      <div class="form-fields">
+        <select data-field="aptitudeReplacements.{{@index}}">
+          <option value="" selected>{{localize "ONLY_WAR.Wizard.Label.noReplacement"}}</option>
+          <option value="ws">{{localize "ONLY_WAR.Aptitude.ws.label"}}</option>
+          <option value="bs">{{localize "ONLY_WAR.Aptitude.bs.label"}}</option>
+          <option value="s">{{localize "ONLY_WAR.Aptitude.s.label"}}</option>
+          <option value="t">{{localize "ONLY_WAR.Aptitude.t.label"}}</option>
+          <option value="ag">{{localize "ONLY_WAR.Aptitude.ag.label"}}</option>
+          <option value="int">{{localize "ONLY_WAR.Aptitude.int.label"}}</option>
+          <option value="per">{{localize "ONLY_WAR.Aptitude.per.label"}}</option>
+          <option value="wp">{{localize "ONLY_WAR.Aptitude.wp.label"}}</option>
+          <option value="fel">{{localize "ONLY_WAR.Aptitude.fel.label"}}</option>
+        </select>
+      </div>
+    </div>
+    {{/each}}
+  </div>
+  {{/if}}
+  {{/if}}
+
+  {{!-- Step 3: раны, судьба, опыт --}}
+  {{#if (eq currentStep "vitals")}}
+  <div class="wizard-vitals">
+    <div class="form-group">
+      <label>{{localize "ONLY_WAR.Wizard.Label.wounds"}} ({{localize "ONLY_WAR.Wizard.Label.base"}}: {{woundsBase}} + 1к5)</label>
+      <div class="form-fields">
+        <input type="number" data-field="woundsTotal" value="{{woundsTotal}}" min="1" placeholder="—">
+        <button type="button" data-action="rollWounds"><i class="fa-solid fa-dice"></i> {{localize "ONLY_WAR.Wizard.Label.rollWounds"}}</button>
+      </div>
+      {{#if woundsRoll}}<p class="hint">{{localize "ONLY_WAR.Wizard.Label.rolled"}}: {{woundsRoll}}</p>{{/if}}
+    </div>
+
+    <div class="form-group">
+      <label>{{localize "ONLY_WAR.Wizard.Label.fate"}}</label>
+      <div class="form-fields">
+        <input type="number" data-field="fate" value="{{fate}}" min="1" max="5" placeholder="—">
+        <button type="button" data-action="rollFate"><i class="fa-solid fa-dice"></i> {{localize "ONLY_WAR.Wizard.Label.rollFate"}}</button>
+      </div>
+    </div>
+    <ul class="option-notes fate-table">
+      {{#each fateTable}}<li>к10 {{range}} → {{value}}</li>{{/each}}
+    </ul>
+
+    <div class="form-group">
+      <label>{{localize "ONLY_WAR.Wizard.Label.xp"}}</label>
+      <div class="form-fields">
+        <input type="text" value="{{xp}}" disabled>
+      </div>
+      <p class="hint">{{localize "ONLY_WAR.Wizard.Label.xpHint"}}</p>
+    </div>
+  </div>
+  {{/if}}
+
+  {{!-- Step 4: личность и товарищ --}}
+  {{#if (eq currentStep "identity")}}
+  <div class="wizard-identity">
+    <div class="form-row">
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Wizard.Label.gender"}}</label>
+        <div class="form-fields">
+          <select data-field="gender">
+            {{#each genders}}<option value="{{key}}" {{#if (eq ../state.gender key)}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Wizard.Label.nameType"}}</label>
+        <div class="form-fields">
+          <select data-field="nameType">
+            {{#each nameTypes}}<option value="{{key}}" {{#if (eq ../state.nameType key)}}selected{{/if}}>{{label}}</option>{{/each}}
+          </select>
+        </div>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>{{localize "ONLY_WAR.Wizard.Label.name"}}</label>
+      <div class="form-fields">
+        <input type="text" data-field="name" value="{{state.name}}">
+        <button type="button" data-action="rollName"><i class="fa-solid fa-dice"></i> {{localize "ONLY_WAR.Wizard.Label.rollName"}}</button>
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label>{{localize "ONLY_WAR.Wizard.Label.personality"}}</label>
+      <div class="form-fields">
+        <select data-field="personalityIndex" data-type="number">
+          <option value="" {{#unless personality}}selected{{/unless}}>—</option>
+          {{#each personalities}}
+          <option value="{{index}}" {{#if (eq ../state.personalityIndex index)}}selected{{/if}}>{{range}} — {{name}}</option>
+          {{/each}}
+        </select>
+        <button type="button" data-action="rollPersonality"><i class="fa-solid fa-dice"></i> {{localize "ONLY_WAR.Wizard.Label.roll"}}</button>
+      </div>
+    </div>
+    {{#if personality}}
+    <p class="hint"><strong>{{personality.name}}:</strong> {{personality.desc}}</p>
+    {{/if}}
+
+    <div class="form-group">
+      <label>{{localize "ONLY_WAR.Wizard.Label.origin"}}</label>
+      <div class="form-fields">
+        <input type="text" data-field="origin" value="{{state.origin}}">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "ONLY_WAR.Wizard.Label.regiment"}}</label>
+      <div class="form-fields">
+        <input type="text" data-field="regiment" value="{{state.regiment}}">
+      </div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "ONLY_WAR.Wizard.Label.rank"}}</label>
+      <div class="form-fields">
+        <input type="text" data-field="rank" value="{{state.rank}}">
+      </div>
+    </div>
+
+    <h4>{{localize "ONLY_WAR.Wizard.Label.companion"}}</h4>
+    <div class="form-group">
+      <label>{{localize "ONLY_WAR.Wizard.Label.companionName"}}</label>
+      <div class="form-fields">
+        <input type="text" data-field="companionName" value="{{state.companionName}}">
+        <button type="button" data-action="rollCompanionName"><i class="fa-solid fa-dice"></i> {{localize "ONLY_WAR.Wizard.Label.rollName"}}</button>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>{{localize "ONLY_WAR.Wizard.Label.companionPersonality"}}</label>
+      <div class="form-fields">
+        <select data-field="companionPersonalityIndex" data-type="number">
+          <option value="" {{#unless companionPersonality}}selected{{/unless}}>—</option>
+          {{#each personalities}}
+          <option value="{{index}}" {{#if (eq ../state.companionPersonalityIndex index)}}selected{{/if}}>{{range}} — {{name}}</option>
+          {{/each}}
+        </select>
+        <button type="button" data-action="rollCompanionPersonality"><i class="fa-solid fa-dice"></i> {{localize "ONLY_WAR.Wizard.Label.roll"}}</button>
+      </div>
+    </div>
+    {{#if companionPersonality}}
+    <p class="hint"><strong>{{companionPersonality.name}}:</strong> {{companionPersonality.desc}}</p>
+    {{/if}}
+  </div>
+  {{/if}}
+
+  {{!-- Step 5: итог --}}
+  {{#if (eq currentStep "review")}}
+  {{#if regimentView}}
+  <div class="wizard-regiment">
+    <strong>{{regimentView.name}}</strong>
+    <span class="hint">{{regimentView.summary}}</span>
+  </div>
+  {{else}}
+  <p class="wizard-error">{{localize "ONLY_WAR.Wizard.Error.noRegiment"}}</p>
+  {{/if}}
+
+  <dl class="wizard-summary">
+    {{#each summary}}
+    <dt>{{label}}</dt><dd>{{value}}</dd>
+    {{/each}}
+  </dl>
+  {{/if}}
+
+</section>

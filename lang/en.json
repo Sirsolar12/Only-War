@@ -29,66 +29,187 @@
   },
   "ONLY_WAR": {
     "Characteristic": {
-      "ws": { "label": "Weapon Skill", "abbr": "WS" },
-      "bs": { "label": "Ballistic Skill", "abbr": "BS" },
-      "s": { "label": "Strength", "abbr": "S" },
-      "t": { "label": "Toughness", "abbr": "T" },
-      "ag": { "label": "Agility", "abbr": "Ag" },
-      "int": { "label": "Intelligence", "abbr": "Int" },
-      "per": { "label": "Perception", "abbr": "Per" },
-      "wp": { "label": "Willpower", "abbr": "WP" },
-      "fel": { "label": "Fellowship", "abbr": "Fel" }
+      "ws": {
+        "label": "Weapon Skill",
+        "abbr": "WS"
+      },
+      "bs": {
+        "label": "Ballistic Skill",
+        "abbr": "BS"
+      },
+      "s": {
+        "label": "Strength",
+        "abbr": "S"
+      },
+      "t": {
+        "label": "Toughness",
+        "abbr": "T"
+      },
+      "ag": {
+        "label": "Agility",
+        "abbr": "Ag"
+      },
+      "int": {
+        "label": "Intelligence",
+        "abbr": "Int"
+      },
+      "per": {
+        "label": "Perception",
+        "abbr": "Per"
+      },
+      "wp": {
+        "label": "Willpower",
+        "abbr": "WP"
+      },
+      "fel": {
+        "label": "Fellowship",
+        "abbr": "Fel"
+      }
     },
     "Aptitude": {
-      "universal": { "label": "Universal" },
-      "ws": { "label": "Weapon Skill" },
-      "bs": { "label": "Ballistic Skill" },
-      "s": { "label": "Strength" },
-      "t": { "label": "Toughness" },
-      "ag": { "label": "Agility" },
-      "int": { "label": "Intelligence" },
-      "per": { "label": "Perception" },
-      "wp": { "label": "Willpower" },
-      "fel": { "label": "Fellowship" },
-      "defense": { "label": "Defense" },
-      "knowledge": { "label": "Knowledge" },
-      "finesse": { "label": "Finesse" },
-      "leadership": { "label": "Leadership" },
-      "attack": { "label": "Attack" },
-      "communication": { "label": "Communication" },
-      "fieldcraft": { "label": "Fieldcraft" },
-      "psyker": { "label": "Psyker" },
-      "technical": { "label": "Technical" }
+      "universal": {
+        "label": "Universal"
+      },
+      "ws": {
+        "label": "Weapon Skill"
+      },
+      "bs": {
+        "label": "Ballistic Skill"
+      },
+      "s": {
+        "label": "Strength"
+      },
+      "t": {
+        "label": "Toughness"
+      },
+      "ag": {
+        "label": "Agility"
+      },
+      "int": {
+        "label": "Intelligence"
+      },
+      "per": {
+        "label": "Perception"
+      },
+      "wp": {
+        "label": "Willpower"
+      },
+      "fel": {
+        "label": "Fellowship"
+      },
+      "defense": {
+        "label": "Defense"
+      },
+      "knowledge": {
+        "label": "Knowledge"
+      },
+      "finesse": {
+        "label": "Finesse"
+      },
+      "leadership": {
+        "label": "Leadership"
+      },
+      "attack": {
+        "label": "Attack"
+      },
+      "communication": {
+        "label": "Communication"
+      },
+      "fieldcraft": {
+        "label": "Fieldcraft"
+      },
+      "psyker": {
+        "label": "Psyker"
+      },
+      "technical": {
+        "label": "Technical"
+      }
     },
     "Skill": {
-      "acrobatics": { "label": "Acrobatics" },
-      "athletics": { "label": "Athletics" },
-      "awareness": { "label": "Awareness" },
-      "security": { "label": "Security" },
-      "survival": { "label": "Survival" },
-      "interrogation": { "label": "Interrogation" },
-      "forbiddenLore": { "label": "Forbidden Lore" },
-      "intimidation": { "label": "Intimidation" },
-      "command": { "label": "Command" },
-      "dexterity": { "label": "Dexterity" },
-      "logic": { "label": "Logic" },
-      "medicae": { "label": "Medicae" },
-      "navigation": { "label": "Navigation" },
-      "charm": { "label": "Charm" },
-      "deceive": { "label": "Deceive" },
-      "commonLore": { "label": "Common Lore" },
-      "parry": { "label": "Parry" },
-      "scrutiny": { "label": "Scrutiny" },
-      "psyniscience": { "label": "Psyniscience" },
-      "trade": { "label": "Trade" },
-      "inquiry": { "label": "Inquiry" },
-      "stealth": { "label": "Stealth" },
-      "techUse": { "label": "Tech-Use" },
-      "barter": { "label": "Barter" },
-      "dodge": { "label": "Dodge" },
-      "drive": { "label": "Drive" },
-      "scholasticLore": { "label": "Scholastic Lore" },
-      "language": { "label": "Language" }
+      "acrobatics": {
+        "label": "Acrobatics"
+      },
+      "athletics": {
+        "label": "Athletics"
+      },
+      "awareness": {
+        "label": "Awareness"
+      },
+      "security": {
+        "label": "Security"
+      },
+      "survival": {
+        "label": "Survival"
+      },
+      "interrogation": {
+        "label": "Interrogation"
+      },
+      "forbiddenLore": {
+        "label": "Forbidden Lore"
+      },
+      "intimidation": {
+        "label": "Intimidation"
+      },
+      "command": {
+        "label": "Command"
+      },
+      "dexterity": {
+        "label": "Dexterity"
+      },
+      "logic": {
+        "label": "Logic"
+      },
+      "medicae": {
+        "label": "Medicae"
+      },
+      "navigation": {
+        "label": "Navigation"
+      },
+      "charm": {
+        "label": "Charm"
+      },
+      "deceive": {
+        "label": "Deceive"
+      },
+      "commonLore": {
+        "label": "Common Lore"
+      },
+      "parry": {
+        "label": "Parry"
+      },
+      "scrutiny": {
+        "label": "Scrutiny"
+      },
+      "psyniscience": {
+        "label": "Psyniscience"
+      },
+      "trade": {
+        "label": "Trade"
+      },
+      "inquiry": {
+        "label": "Inquiry"
+      },
+      "stealth": {
+        "label": "Stealth"
+      },
+      "techUse": {
+        "label": "Tech-Use"
+      },
+      "barter": {
+        "label": "Barter"
+      },
+      "dodge": {
+        "label": "Dodge"
+      },
+      "drive": {
+        "label": "Drive"
+      },
+      "scholasticLore": {
+        "label": "Scholastic Lore"
+      },
+      "language": {
+        "label": "Language"
+      }
     },
     "SkillRank": {
       "0": "Untrained",
@@ -125,46 +246,130 @@
     "Actor": {
       "base": {
         "FIELDS": {
-          "biography": { "label": "Biography" },
+          "biography": {
+            "label": "Biography"
+          },
           "wounds": {
             "label": "Wounds",
-            "value": { "label": "Current Wounds" },
-            "max": { "label": "Maximum Wounds" }
+            "value": {
+              "label": "Current Wounds"
+            },
+            "max": {
+              "label": "Maximum Wounds"
+            }
           },
-          "fatigue": { "label": "Fatigue" },
+          "fatigue": {
+            "label": "Fatigue"
+          },
           "fate": {
             "label": "Fate Points",
-            "value": { "label": "Fate Points Remaining" },
-            "max": { "label": "Maximum Fate Points" }
+            "value": {
+              "label": "Fate Points Remaining"
+            },
+            "max": {
+              "label": "Maximum Fate Points"
+            }
           },
-          "insanity": { "label": "Insanity Points" },
-          "corruption": { "label": "Corruption Points" },
+          "insanity": {
+            "label": "Insanity Points"
+          },
+          "corruption": {
+            "label": "Corruption Points"
+          },
           "xp": {
             "label": "Experience",
-            "unspent": { "label": "Unspent XP" },
-            "spent": { "label": "Spent XP" }
+            "unspent": {
+              "label": "Unspent XP"
+            },
+            "spent": {
+              "label": "Spent XP"
+            }
           },
-          "aptitudes": { "label": "Aptitudes" },
+          "aptitudes": {
+            "label": "Aptitudes"
+          },
           "characteristics": {
             "label": "Characteristics",
-            "ws": { "label": "Weapon Skill", "value": { "label": "Weapon Skill Score" } },
-            "bs": { "label": "Ballistic Skill", "value": { "label": "Ballistic Skill Score" } },
-            "s": { "label": "Strength", "value": { "label": "Strength Score" } },
-            "t": { "label": "Toughness", "value": { "label": "Toughness Score" } },
-            "ag": { "label": "Agility", "value": { "label": "Agility Score" } },
-            "int": { "label": "Intelligence", "value": { "label": "Intelligence Score" } },
-            "per": { "label": "Perception", "value": { "label": "Perception Score" } },
-            "wp": { "label": "Willpower", "value": { "label": "Willpower Score" } },
-            "fel": { "label": "Fellowship", "value": { "label": "Fellowship Score" } }
+            "ws": {
+              "label": "Weapon Skill",
+              "value": {
+                "label": "Weapon Skill Score"
+              }
+            },
+            "bs": {
+              "label": "Ballistic Skill",
+              "value": {
+                "label": "Ballistic Skill Score"
+              }
+            },
+            "s": {
+              "label": "Strength",
+              "value": {
+                "label": "Strength Score"
+              }
+            },
+            "t": {
+              "label": "Toughness",
+              "value": {
+                "label": "Toughness Score"
+              }
+            },
+            "ag": {
+              "label": "Agility",
+              "value": {
+                "label": "Agility Score"
+              }
+            },
+            "int": {
+              "label": "Intelligence",
+              "value": {
+                "label": "Intelligence Score"
+              }
+            },
+            "per": {
+              "label": "Perception",
+              "value": {
+                "label": "Perception Score"
+              }
+            },
+            "wp": {
+              "label": "Willpower",
+              "value": {
+                "label": "Willpower Score"
+              }
+            },
+            "fel": {
+              "label": "Fellowship",
+              "value": {
+                "label": "Fellowship Score"
+              }
+            }
           }
         }
       },
       "character": {
         "FIELDS": {
-          "origin": { "label": "Homeworld" },
-          "regiment": { "label": "Regiment" },
-          "specialty": { "label": "Specialty" },
-          "rank": { "label": "Rank" }
+          "origin": {
+            "label": "Homeworld"
+          },
+          "regiment": {
+            "label": "Regiment"
+          },
+          "specialty": {
+            "label": "Specialty"
+          },
+          "rank": {
+            "label": "Rank"
+          },
+          "companion": {
+            "label": "Companion",
+            "name": {
+              "label": "Companion name"
+            },
+            "personality": {
+              "label": "Companion character"
+            }
+          }
         }
       },
       "npc": {
@@ -174,7 +379,9 @@
     "Item": {
       "base": {
         "FIELDS": {
-          "description": { "label": "Description" },
+          "description": {
+            "label": "Description"
+          },
           "formula": {
             "label": "Roll Formula",
             "hint": "A dice formula for an ad-hoc roll, e.g. 1d10+3."
@@ -183,60 +390,120 @@
       },
       "skill": {
         "FIELDS": {
-          "key": { "label": "Skill" },
-          "rank": { "label": "Rank" },
-          "specialization": { "label": "Specialization" }
+          "key": {
+            "label": "Skill"
+          },
+          "rank": {
+            "label": "Rank"
+          },
+          "specialization": {
+            "label": "Specialization"
+          }
         }
       },
       "talent": {
         "FIELDS": {
-          "level": { "label": "Level" },
-          "aptitude1": { "label": "Aptitude 1" },
-          "aptitude2": { "label": "Aptitude 2" },
-          "requirements": { "label": "Requirements" },
-          "specialization": { "label": "Specialization" },
-          "maxTaken": { "label": "Maximum Takes" }
+          "level": {
+            "label": "Level"
+          },
+          "aptitude1": {
+            "label": "Aptitude 1"
+          },
+          "aptitude2": {
+            "label": "Aptitude 2"
+          },
+          "requirements": {
+            "label": "Requirements"
+          },
+          "specialization": {
+            "label": "Specialization"
+          },
+          "maxTaken": {
+            "label": "Maximum Takes"
+          }
         }
       },
       "trait": {
         "FIELDS": {
-          "source": { "label": "Source" }
+          "source": {
+            "label": "Source"
+          }
         }
       },
       "weapon": {
         "FIELDS": {
-          "weaponClass": { "label": "Class" },
-          "damage": { "label": "Damage" },
-          "penetration": { "label": "Penetration" },
-          "range": { "label": "Range" },
+          "weaponClass": {
+            "label": "Class"
+          },
+          "damage": {
+            "label": "Damage"
+          },
+          "penetration": {
+            "label": "Penetration"
+          },
+          "range": {
+            "label": "Range"
+          },
           "rof": {
             "label": "Rate of Fire",
-            "single": { "label": "Single" },
-            "semi": { "label": "Semi" },
-            "auto": { "label": "Auto" },
+            "single": {
+              "label": "Single"
+            },
+            "semi": {
+              "label": "Semi"
+            },
+            "auto": {
+              "label": "Auto"
+            },
             "hint": "Single / semi-automatic / automatic shots."
           },
-          "clip": { "label": "Clip" },
-          "reload": { "label": "Reload" },
-          "weight": { "label": "Weight" },
-          "availability": { "label": "Availability" },
-          "special": { "label": "Special" }
+          "clip": {
+            "label": "Clip"
+          },
+          "reload": {
+            "label": "Reload"
+          },
+          "weight": {
+            "label": "Weight"
+          },
+          "availability": {
+            "label": "Availability"
+          },
+          "special": {
+            "label": "Special"
+          }
         }
       },
       "armor": {
         "FIELDS": {
-          "ap": { "label": "Armour Points" },
-          "zones": { "label": "Protected Zones" },
-          "weight": { "label": "Weight" },
-          "availability": { "label": "Availability" },
-          "special": { "label": "Special" }
+          "ap": {
+            "label": "Armour Points"
+          },
+          "zones": {
+            "label": "Protected Zones"
+          },
+          "weight": {
+            "label": "Weight"
+          },
+          "availability": {
+            "label": "Availability"
+          },
+          "special": {
+            "label": "Special"
+          }
         }
       },
       "gear": {
         "FIELDS": {
-          "quantity": { "label": "Quantity" },
-          "weight": { "label": "Weight" },
-          "availability": { "label": "Availability" }
+          "quantity": {
+            "label": "Quantity"
+          },
+          "weight": {
+            "label": "Weight"
+          },
+          "availability": {
+            "label": "Availability"
+          }
         }
       }
     },
@@ -291,6 +558,199 @@
       "SkillUntrained": "\"{name}\" is a specialized skill: it requires at least rank Trained.",
       "NoFormula": "\"{name}\" has no roll formula.",
       "InvalidFormula": "Invalid formula on \"{name}\": {formula}"
+    },
+    "Homeworld": {
+      "aristocracy": "Aristocracy",
+      "imperialWorld": "Imperial World",
+      "penitent": "Penitent World",
+      "deathWorld": "Death World",
+      "fortressWorld": "Fortress World",
+      "hiveWorld": "Hive World",
+      "schola": "Schola Progenium",
+      "penalColony": "Penal Colony"
+    },
+    "Commander": {
+      "inactive": "Ineffective",
+      "rebel": "Rebel",
+      "melancholic": "Melancholic",
+      "optimist": "Optimist",
+      "paranoid": "Paranoid",
+      "cautious": "Overcautious",
+      "stubborn": "Stubborn",
+      "phlegmatic": "Phlegmatic",
+      "choleric": "Choleric"
+    },
+    "RegimentType": {
+      "airborne": "Airborne",
+      "gunship": "Gunship",
+      "lightInfantry": "Light Infantry",
+      "lineInfantry": "Line Infantry",
+      "mechanized": "Mechanized",
+      "siege": "Siege",
+      "scout": "Scout",
+      "tank": "Tank"
+    },
+    "TrainingDoctrine": {
+      "survivors": "Survivors",
+      "ironDiscipline": "Iron Discipline",
+      "hardened": "Hardened Fighters",
+      "swornEnemy": "Sworn Enemy",
+      "toughNuts": "Tough Nuts",
+      "sharpshooters": "Sharpshooters",
+      "drill": "Drill"
+    },
+    "GearDoctrine": {
+      "augmetics": "Augmetics",
+      "combatDrugs": "Combat Drugs",
+      "explosives": "Explosives",
+      "warriorWeapons": "Warrior Weapons",
+      "trophies": "Trophies",
+      "chameleoline": "Chameleoline",
+      "goodSupply": "Good Supply"
+    },
+    "Specialty": {
+      "driver": "Driver",
+      "medic": "Medic",
+      "sergeant": "Sergeant",
+      "heavyWeapons": "Heavy Weapons",
+      "gunslinger": "Gunslinger",
+      "commissar": "Commissar",
+      "ogryn": "Ogryn",
+      "ratling": "Ratling",
+      "sanctionedPsyker": "Sanctioned Psyker",
+      "priest": "Priest",
+      "techPriest": "Tech-Priest",
+      "stormtrooper": "Stormtrooper"
+    },
+    "NameType": {
+      "primitive": "Primitive",
+      "low": "Low",
+      "high": "High",
+      "archaic": "Archaic",
+      "informal": "Informal"
+    },
+    "Wizard": {
+      "menuName": "Creation Wizards",
+      "menuLabel": "Open creation wizards…",
+      "launcherTitle": "Creation Wizards",
+      "launcherHint": "Choose what to create:",
+      "openRegiment": "Create a regiment",
+      "openRegimentHint": "Step-by-step wizard per chapter II: homeworld, commander, type and doctrines on 12 points.",
+      "openCharacter": "Create a character",
+      "openCharacterHint": "Characteristics, specialty, wounds, fate, XP and identity — using the saved regiment.",
+      "regimentTitle": "Regiment Creation",
+      "characterTitle": "Character Creation",
+      "back": "Back",
+      "next": "Next",
+      "points": "pts",
+      "pointsTotal": "12 points",
+      "saveRegiment": "Save regiment",
+      "createCharacter": "Create character",
+      "Step": {
+        "homeworld": "Homeworld",
+        "commander": "Commander",
+        "type": "Regiment Type",
+        "doctrines": "Doctrines",
+        "review": "Review",
+        "characteristics": "Characteristics",
+        "specialty": "Specialty",
+        "vitals": "Wounds & Fate",
+        "identity": "Identity"
+      },
+      "Method": {
+        "random": "2d10+20 (random)",
+        "point": "Point buy"
+      },
+      "Gender": {
+        "male": "Male",
+        "female": "Female"
+      },
+      "Label": {
+        "gender": "Gender",
+        "regimentName": "Regiment name",
+        "regimentNameHint": "e.g. 11th Light Blade Regiment",
+        "chooseHomeworld": "Choose a homeworld",
+        "homeworldCharacteristics": "Homeworld characteristics",
+        "pickN": "Pick {n} characteristics — each gains +3.",
+        "chooseCommander": "Choose the regiment commander",
+        "commanderHint": "The commander's personality shaped the whole regiment: every soldier gains his skills and talents.",
+        "chooseType": "Choose a regiment type (exactly one)",
+        "typeHint": "The type defines characteristics, kit and the regiment's battlefield role.",
+        "trainingDoctrines": "Training doctrines",
+        "gearDoctrines": "Gear doctrines",
+        "spent": "Spent",
+        "doctrines": "Doctrines",
+        "aptitude": "Aptitude",
+        "summary": "Summary",
+        "standardKit": "Standard kit",
+        "extraKitBudget": "Extra gear: {n} points (30 + 2 per unspent creation point).",
+        "notes": "Notes and agreements",
+        "notesHint": "e.g. the regiment's favourite weapons, doctrine clarifications, extra gear.",
+        "homeworld": "Homeworld",
+        "commander": "Commander",
+        "type": "Type",
+        "characteristics": "Characteristics",
+        "aptitudes": "Aptitudes",
+        "wounds": "Wounds",
+        "fate": "Fate",
+        "xp": "Experience",
+        "name": "Name",
+        "personality": "Character",
+        "origin": "Origin",
+        "regiment": "Regiment",
+        "rank": "Rank",
+        "companion": "Companion",
+        "companionName": "Companion name",
+        "companionPersonality": "Companion character",
+        "rollAll": "Roll all",
+        "rollOne": "Roll one",
+        "randomHint": "Roll 2d10+20 for every characteristic (values can be edited manually).",
+        "poolSpent": "Spent",
+        "poolLeft": "Left",
+        "pointHint": "Distribute exactly 100 points: no more than 20 into one characteristic.",
+        "specialistHint": "★ — attached specialist (300 XP); the rest are Guardsman archetypes (600 XP).",
+        "characteristicChoice": "Characteristic choice",
+        "skills": "Skills",
+        "skillChoice": "Choice of skill",
+        "talents": "Talents",
+        "traits": "Traits",
+        "gear": "Gear",
+        "aptitudeConflicts": "Duplicate aptitude (may be replaced)",
+        "noReplacement": "Keep as is",
+        "base": "base",
+        "rollWounds": "Roll 1d5",
+        "rollFate": "Roll Fate",
+        "rolled": "Rolled",
+        "xpHint": "Starting XP is unspent and stored on the character sheet.",
+        "nameType": "Name type",
+        "rollName": "Name",
+        "roll": "Roll",
+        "specialty": "Specialty"
+      },
+      "Error": {
+        "regimentName": "Enter a regiment name.",
+        "homeworld": "Choose a homeworld.",
+        "homeworldChoices": "Pick {n} homeworld characteristics.",
+        "commander": "Choose a commander.",
+        "regimentType": "Choose a regiment type.",
+        "overBudget": "Spent {spent} of {max} points — remove something.",
+        "tooManyDoctrines": "At most {max} doctrines (including the regiment type).",
+        "rollAll": "Roll all characteristics first.",
+        "pointPool": "Allocated {spent} of {pool} points.",
+        "method": "Choose a characteristic generation method.",
+        "specialty": "Choose a specialty.",
+        "characteristicChoice": "Choose the specialty characteristic.",
+        "skillChoice": "Choose a skill in every choice group.",
+        "talentChoice": "Choose a talent: {source}.",
+        "wounds": "Set the wound total (roll the die or type it in).",
+        "fate": "Roll Fate.",
+        "characterName": "Enter the character's name.",
+        "noRegiment": "Create a regiment in the regiment wizard first."
+      },
+      "Notice": {
+        "regimentSaved": "Regiment “{name}” saved to the world.",
+        "characterCreated": "Character “{name}” created."
+      }
     }
   }
 }

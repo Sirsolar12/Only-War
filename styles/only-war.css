@@ -280,3 +280,222 @@
 .only-war prose-mirror {
   --min-height: 240px;
 }
+
+/* ---------------------------------------- */
+/*  Creation wizards                        */
+/* ---------------------------------------- */
+
+.only-war.creation-wizard {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-8, 0.5rem);
+}
+
+.only-war .wizard-header .wizard-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--spacer-4, 0.25rem);
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.only-war .wizard-step {
+  display: flex;
+  align-items: center;
+  gap: var(--spacer-4, 0.25rem);
+  padding: 0.15rem 0.5rem;
+  border: 1px solid var(--color-border-light-tertiary, #999);
+  border-radius: var(--border-radius-md, 3px);
+  font-size: var(--font-size-12, 0.75rem);
+  opacity: 0.6;
+}
+
+.only-war .wizard-step.active {
+  opacity: 1;
+  border-color: var(--color-level-hostile, #c00);
+  font-weight: 700;
+}
+
+.only-war .wizard-step.done {
+  opacity: 0.9;
+  background: var(--color-level-hostile-tertiary, #f5f5f5);
+}
+
+.only-war .wizard-step .step-number {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.2em;
+  height: 1.2em;
+  border-radius: 50%;
+  background: var(--color-border-light-tertiary, #999);
+  color: var(--color-text-light-primary, #000);
+  font-size: 0.7rem;
+}
+
+.only-war .wizard-body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-8, 0.5rem);
+}
+
+.only-war .wizard-options {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-4, 0.25rem);
+}
+
+.only-war .wizard-option {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  text-align: left;
+  padding: 0.4rem 0.6rem;
+  border: 1px solid var(--color-border-light-tertiary, #999);
+  border-radius: var(--border-radius-md, 3px);
+  background: var(--color-bg-option, transparent);
+  cursor: pointer;
+}
+
+.only-war .wizard-option:hover {
+  background: var(--color-bg-option-hover, rgba(0, 0, 0, 0.05));
+}
+
+.only-war .wizard-option.selected {
+  border-color: var(--color-level-hostile, #c00);
+  box-shadow: inset 0 0 0 1px var(--color-level-hostile, #c00);
+}
+
+.only-war .wizard-option .option-head {
+  display: flex;
+  justify-content: space-between;
+  gap: var(--spacer-8, 0.5rem);
+}
+
+.only-war .wizard-option .option-cost {
+  white-space: nowrap;
+  opacity: 0.8;
+}
+
+.only-war .wizard-option .option-meta,
+.only-war .wizard-option .option-kit {
+  font-size: var(--font-size-12, 0.75rem);
+  opacity: 0.85;
+}
+
+.only-war .wizard-option .option-notes {
+  margin: 0.2rem 0 0;
+  padding-left: 1.1rem;
+  font-size: var(--font-size-12, 0.75rem);
+  opacity: 0.85;
+}
+
+.only-war .wizard-choice,
+.only-war .wizard-detail {
+  border-top: 1px solid var(--color-border-light-tertiary, #999);
+  padding-top: var(--spacer-8, 0.5rem);
+}
+
+.only-war .wizard-checks {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+}
+
+.only-war .wizard-budget {
+  display: flex;
+  justify-content: space-between;
+  padding: 0.3rem 0.5rem;
+  background: var(--color-bg-option, rgba(0, 0, 0, 0.04));
+  border-radius: var(--border-radius-md, 3px);
+}
+
+.only-war .wizard-characteristics {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: var(--spacer-4, 0.25rem);
+}
+
+.only-war .wizard-char {
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+}
+
+.only-war .wizard-char .char-label {
+  min-width: 2.4em;
+  font-weight: 700;
+}
+
+.only-war .wizard-char input[type="number"],
+.only-war .wizard-char .char-value {
+  width: 4.5rem;
+}
+
+.only-war .wizard-char .char-roll {
+  padding: 0.15rem 0.4rem;
+}
+
+.only-war .wizard-methods,
+.only-war .wizard-toolbar {
+  display: flex;
+  gap: var(--spacer-8, 0.5rem);
+  align-items: center;
+}
+
+.only-war .wizard-summary {
+  display: grid;
+  grid-template-columns: minmax(8rem, auto) 1fr;
+  gap: 0.2rem var(--spacer-8, 0.5rem);
+  margin: 0;
+}
+
+.only-war .wizard-summary dt {
+  font-weight: 700;
+}
+
+.only-war .wizard-summary dd {
+  margin: 0;
+}
+
+.only-war .wizard-footer {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-4, 0.25rem);
+  border-top: 1px solid var(--color-border-light-tertiary, #999);
+  padding-top: var(--spacer-8, 0.5rem);
+}
+
+.only-war .wizard-footer .wizard-buttons {
+  display: flex;
+  justify-content: flex-end;
+  gap: var(--spacer-8, 0.5rem);
+}
+
+.only-war .wizard-error {
+  color: var(--color-level-hostile, #c00);
+  margin: 0;
+}
+
+.only-war .wizard-regiment {
+  display: flex;
+  flex-direction: column;
+  padding: 0.4rem 0.6rem;
+  background: var(--color-bg-option, rgba(0, 0, 0, 0.04));
+  border-radius: var(--border-radius-md, 3px);
+}
+
+.only-war .wizard-launcher {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacer-4, 0.25rem);
+}
+
+.only-war .wizard-launcher .hint {
+  margin: 0 0 var(--spacer-8, 0.5rem);
+}
+
+.only-war .fate-table {
+  columns: 2;
+}
