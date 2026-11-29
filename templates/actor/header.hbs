@@ -1,0 +1,58 @@
+{{!-- Header part. A part must render ONE root element. `source` holds the raw database values (use it for inputs),
+      `system` holds prepared values including derived data (use it for display), `systemFields` the DataFields. --}}
+<header class="sheet-header">
+    <img class="profile" src="{{source.img}}" alt="{{localize "DOCUMENT.FIELDS.img.label"}}"
+         data-action="editImage" data-edit="img" data-tooltip="DOCUMENT.FIELDS.img.label">
+    <div class="header-fields">
+        {{formInput fields.name value=source.name classes="document-name"
+            placeholder=(localize "DOCUMENT.FIELDS.name.label")
+            aria=(object label=(localize "DOCUMENT.FIELDS.name.label"))}}
+
+        <div class="resources">
+            <div class="resource hp">
+                <label for="{{rootId}}-wounds-value">{{systemFields.wounds.label}}</label>
+                <div class="form-fields">
+                    {{formInput systemFields.wounds.fields.value value=source.system.wounds.value
+                        id=(concat rootId "-wounds-value")}}
+                    <span class="separator">/</span>
+                    {{formInput systemFields.wounds.fields.max value=source.system.wounds.max
+                        aria=(object label=systemFields.wounds.fields.max.label)}}
+                </div>
+                <div class="hp-bar" style="--pct: {{system.wounds.pct}}%"></div>
+            </div>
+
+            <div class="resource">
+                <label for="{{rootId}}-fate-value">{{systemFields.fate.label}}</label>
+                <div class="form-fields">
+                    {{formInput systemFields.fate.fields.value value=source.system.fate.value
+                        id=(concat rootId "-fate-value")}}
+                    <span class="separator">/</span>
+                    {{formInput systemFields.fate.fields.max value=source.system.fate.max
+                        aria=(object label=systemFields.fate.fields.max.label)}}
+                </div>
+            </div>
+
+            <div class="resource">
+                <label for="{{rootId}}-fatigue">{{systemFields.fatigue.label}}</label>
+                <div class="form-fields">
+                    {{formInput systemFields.fatigue value=source.system.fatigue id=(concat rootId "-fatigue")}}
+                </div>
+            </div>
+
+            <div class="resource">
+                <label for="{{rootId}}-insanity">{{systemFields.insanity.label}}</label>
+                <div class="form-fields">
+                    {{formInput systemFields.insanity value=source.system.insanity id=(concat rootId "-insanity")}}
+                </div>
+            </div>
+
+            <div class="resource">
+                <label for="{{rootId}}-corruption">{{systemFields.corruption.label}}</label>
+                <div class="form-fields">
+                    {{formInput systemFields.corruption value=source.system.corruption
+                        id=(concat rootId "-corruption")}}
+                </div>
+            </div>
+        </div>
+    </div>
+</header>

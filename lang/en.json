@@ -1,0 +1,296 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Character",
+      "npc": "NPC"
+    },
+    "Item": {
+      "skill": "Skill",
+      "talent": "Talent",
+      "trait": "Trait",
+      "weapon": "Weapon",
+      "armor": "Armor",
+      "gear": "Gear"
+    },
+    "HINTS": {
+      "Actor": {
+        "character": "A player character: Guardsman or attached specialist.",
+        "npc": "A non-player character or adversary."
+      },
+      "Item": {
+        "skill": "A skill with a rank from Untrained to Veteran.",
+        "talent": "A talent purchased with experience points.",
+        "trait": "A trait: species quality, regimental condition, doctrine.",
+        "weapon": "A weapon profile (Chapter VI, Arsenal).",
+        "armor": "Armor with armour points and protected zones.",
+        "gear": "Equipment, supplies and trinkets."
+      }
+    }
+  },
+  "ONLY_WAR": {
+    "Characteristic": {
+      "ws": { "label": "Weapon Skill", "abbr": "WS" },
+      "bs": { "label": "Ballistic Skill", "abbr": "BS" },
+      "s": { "label": "Strength", "abbr": "S" },
+      "t": { "label": "Toughness", "abbr": "T" },
+      "ag": { "label": "Agility", "abbr": "Ag" },
+      "int": { "label": "Intelligence", "abbr": "Int" },
+      "per": { "label": "Perception", "abbr": "Per" },
+      "wp": { "label": "Willpower", "abbr": "WP" },
+      "fel": { "label": "Fellowship", "abbr": "Fel" }
+    },
+    "Aptitude": {
+      "universal": { "label": "Universal" },
+      "ws": { "label": "Weapon Skill" },
+      "bs": { "label": "Ballistic Skill" },
+      "s": { "label": "Strength" },
+      "t": { "label": "Toughness" },
+      "ag": { "label": "Agility" },
+      "int": { "label": "Intelligence" },
+      "per": { "label": "Perception" },
+      "wp": { "label": "Willpower" },
+      "fel": { "label": "Fellowship" },
+      "defense": { "label": "Defense" },
+      "knowledge": { "label": "Knowledge" },
+      "finesse": { "label": "Finesse" },
+      "leadership": { "label": "Leadership" },
+      "attack": { "label": "Attack" },
+      "communication": { "label": "Communication" },
+      "fieldcraft": { "label": "Fieldcraft" },
+      "psyker": { "label": "Psyker" },
+      "technical": { "label": "Technical" }
+    },
+    "Skill": {
+      "acrobatics": { "label": "Acrobatics" },
+      "athletics": { "label": "Athletics" },
+      "awareness": { "label": "Awareness" },
+      "security": { "label": "Security" },
+      "survival": { "label": "Survival" },
+      "interrogation": { "label": "Interrogation" },
+      "forbiddenLore": { "label": "Forbidden Lore" },
+      "intimidation": { "label": "Intimidation" },
+      "command": { "label": "Command" },
+      "dexterity": { "label": "Dexterity" },
+      "logic": { "label": "Logic" },
+      "medicae": { "label": "Medicae" },
+      "navigation": { "label": "Navigation" },
+      "charm": { "label": "Charm" },
+      "deceive": { "label": "Deceive" },
+      "commonLore": { "label": "Common Lore" },
+      "parry": { "label": "Parry" },
+      "scrutiny": { "label": "Scrutiny" },
+      "psyniscience": { "label": "Psyniscience" },
+      "trade": { "label": "Trade" },
+      "inquiry": { "label": "Inquiry" },
+      "stealth": { "label": "Stealth" },
+      "techUse": { "label": "Tech-Use" },
+      "barter": { "label": "Barter" },
+      "dodge": { "label": "Dodge" },
+      "drive": { "label": "Drive" },
+      "scholasticLore": { "label": "Scholastic Lore" },
+      "language": { "label": "Language" }
+    },
+    "SkillRank": {
+      "0": "Untrained",
+      "1": "Trained",
+      "2": "Skilled",
+      "3": "Experienced",
+      "4": "Veteran"
+    },
+    "Difficulty": {
+      "trivial": "Trivial",
+      "elementary": "Elementary",
+      "simple": "Simple",
+      "easy": "Easy",
+      "routine": "Routine",
+      "ordinary": "Ordinary",
+      "challenging": "Challenging",
+      "difficult": "Difficult",
+      "hard": "Hard",
+      "veryHard": "Very Hard",
+      "arduous": "Arduous",
+      "punishing": "Punishing",
+      "hellish": "Hellish"
+    },
+    "WeaponClass": {
+      "melee": "Melee",
+      "ranged": "Ranged"
+    },
+    "ArmorZone": {
+      "head": "Head",
+      "torso": "Torso",
+      "arms": "Arms",
+      "legs": "Legs"
+    },
+    "Actor": {
+      "base": {
+        "FIELDS": {
+          "biography": { "label": "Biography" },
+          "wounds": {
+            "label": "Wounds",
+            "value": { "label": "Current Wounds" },
+            "max": { "label": "Maximum Wounds" }
+          },
+          "fatigue": { "label": "Fatigue" },
+          "fate": {
+            "label": "Fate Points",
+            "value": { "label": "Fate Points Remaining" },
+            "max": { "label": "Maximum Fate Points" }
+          },
+          "insanity": { "label": "Insanity Points" },
+          "corruption": { "label": "Corruption Points" },
+          "xp": {
+            "label": "Experience",
+            "unspent": { "label": "Unspent XP" },
+            "spent": { "label": "Spent XP" }
+          },
+          "aptitudes": { "label": "Aptitudes" },
+          "characteristics": {
+            "label": "Characteristics",
+            "ws": { "label": "Weapon Skill", "value": { "label": "Weapon Skill Score" } },
+            "bs": { "label": "Ballistic Skill", "value": { "label": "Ballistic Skill Score" } },
+            "s": { "label": "Strength", "value": { "label": "Strength Score" } },
+            "t": { "label": "Toughness", "value": { "label": "Toughness Score" } },
+            "ag": { "label": "Agility", "value": { "label": "Agility Score" } },
+            "int": { "label": "Intelligence", "value": { "label": "Intelligence Score" } },
+            "per": { "label": "Perception", "value": { "label": "Perception Score" } },
+            "wp": { "label": "Willpower", "value": { "label": "Willpower Score" } },
+            "fel": { "label": "Fellowship", "value": { "label": "Fellowship Score" } }
+          }
+        }
+      },
+      "character": {
+        "FIELDS": {
+          "origin": { "label": "Homeworld" },
+          "regiment": { "label": "Regiment" },
+          "specialty": { "label": "Specialty" },
+          "rank": { "label": "Rank" }
+        }
+      },
+      "npc": {
+        "FIELDS": {}
+      }
+    },
+    "Item": {
+      "base": {
+        "FIELDS": {
+          "description": { "label": "Description" },
+          "formula": {
+            "label": "Roll Formula",
+            "hint": "A dice formula for an ad-hoc roll, e.g. 1d10+3."
+          }
+        }
+      },
+      "skill": {
+        "FIELDS": {
+          "key": { "label": "Skill" },
+          "rank": { "label": "Rank" },
+          "specialization": { "label": "Specialization" }
+        }
+      },
+      "talent": {
+        "FIELDS": {
+          "level": { "label": "Level" },
+          "aptitude1": { "label": "Aptitude 1" },
+          "aptitude2": { "label": "Aptitude 2" },
+          "requirements": { "label": "Requirements" },
+          "specialization": { "label": "Specialization" },
+          "maxTaken": { "label": "Maximum Takes" }
+        }
+      },
+      "trait": {
+        "FIELDS": {
+          "source": { "label": "Source" }
+        }
+      },
+      "weapon": {
+        "FIELDS": {
+          "weaponClass": { "label": "Class" },
+          "damage": { "label": "Damage" },
+          "penetration": { "label": "Penetration" },
+          "range": { "label": "Range" },
+          "rof": {
+            "label": "Rate of Fire",
+            "single": { "label": "Single" },
+            "semi": { "label": "Semi" },
+            "auto": { "label": "Auto" },
+            "hint": "Single / semi-automatic / automatic shots."
+          },
+          "clip": { "label": "Clip" },
+          "reload": { "label": "Reload" },
+          "weight": { "label": "Weight" },
+          "availability": { "label": "Availability" },
+          "special": { "label": "Special" }
+        }
+      },
+      "armor": {
+        "FIELDS": {
+          "ap": { "label": "Armour Points" },
+          "zones": { "label": "Protected Zones" },
+          "weight": { "label": "Weight" },
+          "availability": { "label": "Availability" },
+          "special": { "label": "Special" }
+        }
+      },
+      "gear": {
+        "FIELDS": {
+          "quantity": { "label": "Quantity" },
+          "weight": { "label": "Weight" },
+          "availability": { "label": "Availability" }
+        }
+      }
+    },
+    "Sheets": {
+      "Actor": "Only War Character Sheet",
+      "Item": "Only War Item Sheet"
+    },
+    "Sheet": {
+      "Tabs": {
+        "stats": "Stats",
+        "items": "Inventory",
+        "biography": "Biography",
+        "description": "Description",
+        "details": "Details"
+      },
+      "Group": {
+        "skill": "Skills",
+        "talent": "Talents",
+        "trait": "Traits",
+        "weapon": "Weapons",
+        "armor": "Armor",
+        "gear": "Gear"
+      },
+      "Characteristics": "Characteristics",
+      "Aptitudes": "Aptitudes",
+      "Service": "Service",
+      "Experience": "Experience",
+      "Movement": "Movement",
+      "MovementHalf": "Half",
+      "MovementFull": "Full",
+      "MovementCharge": "Charge",
+      "MovementRun": "Run",
+      "Initiative": "Initiative",
+      "FatiguePenalty": "Fatigue Penalty",
+      "SkillTest": "Skill Test",
+      "Create": "Add",
+      "NoItems": "Nothing here yet. Add an item, or drag one onto this sheet.",
+      "DeleteItem": "Delete Item",
+      "RollItem": "Roll",
+      "RollCharacteristic": "Roll Characteristic Test",
+      "TotalWeight": "Total Weight"
+    },
+    "Roll": {
+      "Characteristic": "Test: {name}",
+      "Skill": "Skill Test: {name} ({characteristic} {bonus})",
+      "Summary": "{test} · target {target} · {result}",
+      "Success": "success +{degrees}",
+      "Failure": "failure −{degrees}"
+    },
+    "Warning": {
+      "NoActor": "\"{name}\" has no parent Actor — cannot roll.",
+      "SkillUntrained": "\"{name}\" is a specialized skill: it requires at least rank Trained.",
+      "NoFormula": "\"{name}\" has no roll formula.",
+      "InvalidFormula": "Invalid formula on \"{name}\": {formula}"
+    }
+  }
+}

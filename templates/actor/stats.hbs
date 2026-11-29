@@ -1,0 +1,76 @@
+<section class="tab stats {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+    <fieldset class="abilities">
+        <legend>{{localize "ONLY_WAR.Sheet.Characteristics"}}</legend>
+        <div class="ability-grid">
+            {{#each characteristics as |char|}}
+            <div class="ability">
+                <label for="{{@root.rootId}}-char-{{char.key}}">{{localize char.label}}</label>
+                {{formInput char.field value=char.value id=(concat @root.rootId "-char-" char.key)}}
+                {{!-- data-action="rollCharacteristic" is routed to SystemActorSheet.#onRollCharacteristic --}}
+                <button type="button" class="roll" data-action="rollCharacteristic" data-characteristic="{{char.key}}"
+                        data-tooltip="ONLY_WAR.Sheet.RollCharacteristic">
+                    <i class="fa-solid fa-percent" inert></i>
+                    <span>{{char.bonus}}</span>
+                </button>
+            </div>
+            {{/each}}
+        </div>
+    </fieldset>
+
+    {{!-- Character-only inputs are simply absent from systemFields on NPCs. --}}
+    {{#if systemFields.specialty}}
+    <fieldset class="character-info">
+        <legend>{{localize "ONLY_WAR.Sheet.Service"}}</legend>
+        <div class="info-grid">
+            {{formGroup systemFields.origin value=source.system.origin rootId=rootId classes="label-top"}}
+            {{formGroup systemFields.regiment value=source.system.regiment rootId=rootId classes="label-top"}}
+            {{formGroup systemFields.specialty value=source.system.specialty rootId=rootId classes="label-top"}}
+            {{formGroup systemFields.rank value=source.system.rank rootId=rootId classes="label-top"}}
+        </div>
+    </fieldset>
+    {{/if}}
+
+    <fieldset class="aptitudes">
+        <legend>{{localize "ONLY_WAR.Sheet.Aptitudes"}}</legend>
+        <div class="aptitude-grid">
+            {{#each aptitudes as |apt|}}
+            <label class="aptitude {{#if apt.implicit}}implicit{{/if}}">
+                <input type="checkbox" name="system.aptitudes.{{apt.key}}" {{checked apt.checked}}
+                       {{#if apt.implicit}}disabled{{/if}}>
+                <span>{{localize apt.label}}</span>
+            </label>
+            {{/each}}
+        </div>
+    </fieldset>
+
+    <fieldset class="xp">
+        <legend>{{localize "ONLY_WAR.Sheet.Experience"}}</legend>
+        <div class="info-grid">
+            {{formGroup systemFields.xp.fields.unspent value=source.system.xp.unspent rootId=rootId classes="label-top"}}
+            {{formGroup systemFields.xp.fields.spent value=source.system.xp.spent rootId=rootId classes="label-top"}}
+        </div>
+    </fieldset>
+
+    {{!-- Derived values are plain properties assigned in prepareDerivedData(), so they are never form inputs. --}}
+    <dl class="derived">
+        <div>
+            <dt>{{localize "ONLY_WAR.Sheet.Movement"}}</dt>
+            <dd>
+                {{localize "ONLY_WAR.Sheet.MovementHalf"}} {{system.movement.half}} ·
+                {{localize "ONLY_WAR.Sheet.MovementFull"}} {{system.movement.full}} ·
+                {{localize "ONLY_WAR.Sheet.MovementCharge"}} {{system.movement.charge}} ·
+                {{localize "ONLY_WAR.Sheet.MovementRun"}} {{system.movement.run}}
+            </dd>
+        </div>
+        <div>
+            <dt>{{localize "ONLY_WAR.Sheet.Initiative"}}</dt>
+            <dd>1d10 + {{system.characteristics.ag.bonus}}</dd>
+        </div>
+        {{#if system.fatiguePenalty}}
+        <div>
+            <dt>{{localize "ONLY_WAR.Sheet.FatiguePenalty"}}</dt>
+            <dd>{{numberFormat system.fatiguePenalty sign=true}}</dd>
+        </div>
+        {{/if}}
+    </dl>
+</section>
