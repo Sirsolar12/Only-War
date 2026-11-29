@@ -1,0 +1,47 @@
+{
+  "id": "only-war",
+  "title": "Only War",
+  "description": "<p>Only War — система Warhammer 40,000 RPG для Foundry VTT v14 (рус.)</p>",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14"
+  },
+  "authors": [
+    { "name": "Only-War Project" }
+  ],
+  "esmodules": ["module/only-war.mjs"],
+  "styles": [
+    { "src": "styles/only-war.css", "layer": "system" }
+  ],
+  "languages": [
+    { "lang": "ru", "name": "Русский", "path": "lang/ru.json" },
+    { "lang": "en", "name": "English", "path": "lang/en.json" }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": { "htmlFields": ["biography"] },
+      "npc": { "htmlFields": ["biography"] }
+    },
+    "Item": {
+      "skill": { "htmlFields": ["description"] },
+      "talent": { "htmlFields": ["description"] },
+      "trait": { "htmlFields": ["description"] },
+      "weapon": { "htmlFields": ["description"] },
+      "armor": { "htmlFields": ["description"] },
+      "gear": { "htmlFields": ["description"] }
+    }
+  },
+  "flags": {
+    "hotReload": {
+      "extensions": ["css", "hbs", "json"],
+      "paths": ["styles", "templates", "lang"]
+    }
+  },
+  "grid": {
+    "distance": 1,
+    "units": "m"
+  },
+  "primaryTokenAttribute": "wounds",
+  "initiative": "1d10 + @characteristics.ag.bonus"
+}

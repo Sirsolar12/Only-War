@@ -1,0 +1,87 @@
+<section class="tab details {{tab.cssClass}}" data-group="{{tab.group}}" data-tab="{{tab.id}}">
+    {{!-- formGroup = label + input + hint for one DataField. The label and hint come from the model's
+          LOCALIZATION_PREFIXES (see lang/ru.json), so templates never hard-code field names.
+          rootId makes the <label for> point at the generated input id. --}}
+    {{#if systemFields.key}}
+    {{!-- Skill: canonical key (select), rank, chosen specialization. --}}
+    {{formGroup systemFields.key value=source.system.key rootId=rootId localize=true}}
+    {{formGroup systemFields.rank value=source.system.rank rootId=rootId}}
+    <div class="form-group">
+        <label>{{localize "ONLY_WAR.Sheet.SkillTest"}}</label>
+        <div class="form-fields">
+            <output>
+                {{#if skillCharacteristicLabel}}
+                {{localize skillCharacteristicLabel}}
+                {{#if skillTestBonus}}({{numberFormat skillTestBonus sign=true}}){{/if}}
+                {{/if}}
+            </output>
+        </div>
+    </div>
+    {{#if skillDef.specialized}}
+    {{formGroup systemFields.specialization value=source.system.specialization rootId=rootId}}
+    {{/if}}
+    {{else if systemFields.level}}
+    {{!-- Talent --}}
+    {{formGroup systemFields.level value=source.system.level rootId=rootId}}
+    {{formGroup systemFields.aptitude1 value=source.system.aptitude1 rootId=rootId localize=true}}
+    {{formGroup systemFields.aptitude2 value=source.system.aptitude2 rootId=rootId localize=true}}
+    {{formGroup systemFields.requirements value=source.system.requirements rootId=rootId}}
+    {{formGroup systemFields.specialization value=source.system.specialization rootId=rootId}}
+    {{formGroup systemFields.maxTaken value=source.system.maxTaken rootId=rootId}}
+    {{else if systemFields.weaponClass}}
+    {{!-- Weapon --}}
+    {{formGroup systemFields.weaponClass value=source.system.weaponClass rootId=rootId localize=true}}
+    {{formGroup systemFields.damage value=source.system.damage rootId=rootId}}
+    {{formGroup systemFields.penetration value=source.system.penetration rootId=rootId}}
+    {{formGroup systemFields.range value=source.system.range rootId=rootId}}
+    <div class="form-group">
+        <label>{{localize systemFields.rof.label}}</label>
+        <div class="form-fields">
+            {{formInput systemFields.rof.fields.single value=source.system.rof.single
+                aria=(object label=systemFields.rof.fields.single.label)}}
+            {{formInput systemFields.rof.fields.semi value=source.system.rof.semi
+                aria=(object label=systemFields.rof.fields.semi.label)}}
+            {{formInput systemFields.rof.fields.auto value=source.system.rof.auto
+                aria=(object label=systemFields.rof.fields.auto.label)}}
+        </div>
+        <p class="hint">{{localize "ONLY_WAR.Item.weapon.FIELDS.rof.hint"}}</p>
+    </div>
+    {{formGroup systemFields.clip value=source.system.clip rootId=rootId}}
+    {{formGroup systemFields.reload value=source.system.reload rootId=rootId}}
+    {{formGroup systemFields.weight value=source.system.weight rootId=rootId}}
+    {{formGroup systemFields.availability value=source.system.availability rootId=rootId}}
+    {{formGroup systemFields.special value=source.system.special rootId=rootId}}
+    {{formGroup systemFields.formula value=source.system.formula rootId=rootId}}
+    {{else if systemFields.ap}}
+    {{!-- Armor --}}
+    {{formGroup systemFields.ap value=source.system.ap rootId=rootId}}
+    <div class="form-group">
+        <label>{{localize systemFields.zones.label}}</label>
+        <div class="form-fields">
+            {{#each armorZones as |label key|}}
+            <label class="checkbox">
+                <input type="checkbox" name="system.zones.{{key}}" {{checked (lookup source.system.zones key)}}>
+                <span>{{localize label}}</span>
+            </label>
+            {{/each}}
+        </div>
+    </div>
+    {{formGroup systemFields.weight value=source.system.weight rootId=rootId}}
+    {{formGroup systemFields.availability value=source.system.availability rootId=rootId}}
+    {{formGroup systemFields.special value=source.system.special rootId=rootId}}
+    {{else if systemFields.quantity}}
+    {{!-- Gear --}}
+    {{formGroup systemFields.quantity value=source.system.quantity rootId=rootId}}
+    {{formGroup systemFields.weight value=source.system.weight rootId=rootId}}
+    <div class="form-group">
+        <label>{{localize "ONLY_WAR.Sheet.TotalWeight"}}</label>
+        <div class="form-fields"><output>{{system.totalWeight}}</output></div>
+    </div>
+    {{formGroup systemFields.availability value=source.system.availability rootId=rootId}}
+    {{formGroup systemFields.formula value=source.system.formula rootId=rootId}}
+    {{else if systemFields.source}}
+    {{!-- Trait --}}
+    {{formGroup systemFields.source value=source.system.source rootId=rootId}}
+    {{formGroup systemFields.formula value=source.system.formula rootId=rootId}}
+    {{/if}}
+</section>
