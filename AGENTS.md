@@ -96,6 +96,8 @@ python3 .agents/foundry-v14-system-skill/scripts/check_system.py .
 ## Структура репозитория
 
 - `system.json`, `module/`, `templates/`, `styles/`, `lang/` — сама система (корень пакета).
+- `module/content/` — данные создания (полк/персонаж) из гл. II–III: чистые модули без зависимостей от Foundry, кроме `Roll`.
+- `module/wizards/` — пошаговые мастера `RegimentWizard`/`CharacterWizard` (ApplicationV2); сохранённый полк — world setting `only-war.regiment` (GM), вход — `game.settings.registerMenu`.
 - `docs/data-architecture.md` — утверждённая архитектура данных.
 - `.agents/` — справочные скиллы (read-only контекст, не наш код).
 - `*.pdf` — рулбуки-источники (не трогать, не коммитить производные выгрузки).

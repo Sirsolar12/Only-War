@@ -26,6 +26,10 @@
             {{formGroup systemFields.regiment value=source.system.regiment rootId=rootId classes="label-top"}}
             {{formGroup systemFields.specialty value=source.system.specialty rootId=rootId classes="label-top"}}
             {{formGroup systemFields.rank value=source.system.rank rootId=rootId classes="label-top"}}
+            {{#if systemFields.companion}}
+            {{formGroup systemFields.companion.fields.name value=source.system.companion.name rootId=rootId classes="label-top"}}
+            {{formGroup systemFields.companion.fields.personality value=source.system.companion.personality rootId=rootId classes="label-top"}}
+            {{/if}}
         </div>
     </fieldset>
     {{/if}}
