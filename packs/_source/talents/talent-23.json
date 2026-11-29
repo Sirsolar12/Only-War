@@ -6,9 +6,10 @@
   "img": "icons/svg/item-bag.svg",
   "system": {
     "level": 1,
-    "aptitude1": "universal",
-    "aptitude2": "universal",
+    "aptitude1": "ag",
+    "aptitude2": "fieldcraft",
     "requirements": "",
+    "description": "<p>Даже в самом безопасном месте персонаж всегда ждет неприят-ностей, благодаря чему может действовать быстро в случае опасности. При определении инициативы, персонаж может де-лать два броска и выбирать наивысший результат, прибавляя его к своему бонусу Ловкости.</p>",
     "specialization": "",
     "maxTaken": 1
   },

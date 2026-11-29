@@ -6,9 +6,10 @@
   "img": "icons/svg/item-bag.svg",
   "system": {
     "level": 1,
-    "aptitude1": "universal",
-    "aptitude2": "universal",
-    "requirements": "",
+    "aptitude1": "bs",
+    "aptitude2": "finesse",
+    "requirements": "Дальний бой 30",
+    "description": "<p>Твердая рука и острый глаз делают персонажа устрашающе мет-ким стрелком. Из-под его прицела не уйти даже самому ловкому или незаметному врагу. Штраф за «Объявленный выстрел» (см. стр. 241) при дистанционной атаке снижается на 10 (-20 превра-щается в -10).</p>",
     "specialization": "",
     "maxTaken": 1
   },

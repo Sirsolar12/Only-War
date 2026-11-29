@@ -22,6 +22,7 @@ import {
   HOMEWORLDS, COMMANDERS, REGIMENT_TYPES, TRAINING_DOCTRINES, GEAR_DOCTRINES, STANDARD_KIT
 } from "../module/content/regiment.mjs";
 import { SPECIALTIES, startingXP } from "../module/content/specialties.mjs";
+import { talentRulesFor, traitRulesFor, rulesHTML } from "../module/content/rules-text.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const SOURCE_ROOT = path.join(ROOT, "packs", "_source");
@@ -198,7 +199,7 @@ for ( const key of Object.keys(SKILLS) ) {
   }) });
 }
 
-// Talents referenced by creation content (гл. II–III grants; full гл. V descriptions come later).
+// Talents referenced by creation content (гл. II–III grants), enriched from гл. V rules text.
 const talentLabels = new Set();
 const addTalents = list => {
   for ( const t of list ?? [] ) {
@@ -215,11 +216,16 @@ for ( const label of [...talentLabels].sort((a, b) => a.localeCompare(b, "ru")) 
   const { name, specialization } = talentSplit(label);
   // Filename: stable ordinal keeps Cyrillic labels out of the filesystem.
   const file = `talent-${String(++talentIndex).padStart(2, "0")}`;
+  const rules = talentRulesFor(label);
   packs.talents.push({ file, doc: itemDoc("talents", "talent", label, {
     name,
     system: {
-      level: 1, aptitude1: "universal", aptitude2: "universal",
-      requirements: "", specialization, maxTaken: 1
+      level: rules?.level ?? 1,
+      aptitude1: rules?.aptitudes?.[0] ?? "universal",
+      aptitude2: rules?.aptitudes?.[1] ?? "universal",
+      requirements: rules?.requirements ?? "",
+      description: rules ? rulesHTML(rules.description) : "",
+      specialization, maxTaken: 1
     }
   }) });
 }
@@ -235,9 +241,13 @@ for ( const spec of Object.values(SPECIALTIES) ) {
 let traitIndex = 0;
 for ( const [trait, sources] of [...traitSource].sort(([a], [b]) => a.localeCompare(b, "ru")) ) {
   const file = `trait-${String(++traitIndex).padStart(2, "0")}`;
+  const rules = traitRulesFor(trait);
   packs.traits.push({ file, doc: itemDoc("traits", "trait", trait, {
     name: trait,
-    system: { source: `Only War, гл. III — ${[...sources].join(", ")}` }
+    system: {
+      source: `Only War, гл. III — ${[...sources].join(", ")}`,
+      description: rules ? rulesHTML(rules.description) : ""
+    }
   }) });
 }
 

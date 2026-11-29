@@ -5,10 +5,11 @@
   "type": "talent",
   "img": "icons/svg/item-bag.svg",
   "system": {
-    "level": 1,
-    "aptitude1": "universal",
-    "aptitude2": "universal",
-    "requirements": "",
+    "level": 2,
+    "aptitude1": "ag",
+    "aptitude2": "fieldcraft",
+    "requirements": "Ловкость 40",
+    "description": "<p>Скорость реакции персонажа настолько высока, что позволяет ему действовать, в то время как другой будет стоять столбом. Попав в засаду или подвергшись внезапной атаке врага, персо-наж может предпринять тест Ловкости и, в случае успеха, дей-ствовать как обычно.</p>",
     "specialization": "",
     "maxTaken": 1
   },

@@ -6,9 +6,10 @@
   "img": "icons/svg/item-bag.svg",
   "system": {
     "level": 1,
-    "aptitude1": "universal",
-    "aptitude2": "universal",
-    "requirements": "",
+    "aptitude1": "per",
+    "aptitude2": "fieldcraft",
+    "requirements": "Восприятие 30",
+    "description": "<p>Персонаж обладает чутьем на опасность, что позволяет ему реа-гировать на неожиданности с невероятной быстротой, которой немногие могут достичь. Персонаж может использовать свой бонус Восприятия вместо бонуса Ловкости при определении инициативы.</p>",
     "specialization": "",
     "maxTaken": 1
   },

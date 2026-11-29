@@ -5,7 +5,8 @@
   "type": "trait",
   "img": "icons/svg/item-bag.svg",
   "system": {
-    "source": "Only War, гл. III — Огрин"
+    "source": "Only War, гл. III — Огрин",
+    "description": "<p>Коренастое существо сложнее сбить с ног – оно получает бонус +20 к тестам на сопротивление захвату и эффектам таланта «Нокдаун».</p>"
   },
   "effects": [],
   "folder": null,
