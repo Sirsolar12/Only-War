@@ -1,0 +1,26 @@
+{
+  "_id": "a0b7baed4099e989",
+  "_key": "!journal!a0b7baed4099e989",
+  "name": "Упрямец",
+  "img": "icons/svg/mystery-man.svg",
+  "pages": [
+    {
+      "_id": "e48c81097f309096",
+      "_key": "!journal.pages!a0b7baed4099e989.e48c81097f309096",
+      "type": "text",
+      "name": "Упрямец",
+      "title": {
+        "level": 1,
+        "show": true
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Стоимость:</strong> 1 очк. Личность командира отразилась на всём полке: умения и таланты получают все бойцы.</p>\n<h3>Стартовые умения</h3><ul><li>Командование — Обученный</li></ul>\n"
+      },
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "flags": {},
+  "sort": 0
+}

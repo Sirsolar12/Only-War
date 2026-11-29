@@ -1,0 +1,26 @@
+{
+  "_id": "4e1cce1d07d45583",
+  "_key": "!journal!4e1cce1d07d45583",
+  "name": "Аугментика",
+  "img": "icons/svg/mystery-man.svg",
+  "pages": [
+    {
+      "_id": "413386e38520b4a5",
+      "_key": "!journal.pages!4e1cce1d07d45583.413386e38520b4a5",
+      "type": "text",
+      "name": "Аугментика",
+      "title": {
+        "level": 1,
+        "show": true
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Стоимость:</strong> 2 очк.</p>\n\n\n<h3>Особенности</h3><ul><li>+10 на тесты снабжения бионических замен и имплантатов.</li></ul>"
+      },
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "flags": {},
+  "sort": 0
+}

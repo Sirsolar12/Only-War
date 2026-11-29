@@ -1,0 +1,26 @@
+{
+  "_id": "cff098fd41bef4fa",
+  "_key": "!journal!cff098fd41bef4fa",
+  "name": "Закалённые бойцы",
+  "img": "icons/svg/mystery-man.svg",
+  "pages": [
+    {
+      "_id": "5c298552959a5d60",
+      "_key": "!journal.pages!cff098fd41bef4fa.5c298552959a5d60",
+      "type": "text",
+      "name": "Закалённые бойцы",
+      "title": {
+        "level": 1,
+        "show": true
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Стоимость:</strong> 2 очк.</p><p><strong>Характеристики:</strong> +2 Ближний бой.</p>\n\n<h3>Стартовые таланты</h3><ul><li>Уличный боец</li></ul>\n<h3>Особенности</h3><ul><li>Стандартное оружие ближнего боя может получить «Монозаточку» или быть заменено на низкотехнологичное (доступность «Обычное»).</li></ul>"
+      },
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "flags": {},
+  "sort": 0
+}

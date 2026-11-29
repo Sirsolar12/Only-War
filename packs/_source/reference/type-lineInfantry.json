@@ -1,0 +1,26 @@
+{
+  "_id": "418afbe6c72dd8e1",
+  "_key": "!journal!418afbe6c72dd8e1",
+  "name": "Линейная пехота",
+  "img": "icons/svg/mystery-man.svg",
+  "pages": [
+    {
+      "_id": "31de4a7e74adb21e",
+      "_key": "!journal.pages!418afbe6c72dd8e1.31de4a7e74adb21e",
+      "type": "text",
+      "name": "Линейная пехота",
+      "title": {
+        "level": 1,
+        "show": true
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Стоимость:</strong> 2 очк. <strong>Характеристики:</strong> +3 Сила; -3 Интеллект.</p>\n<h3>Стартовые умения</h3><ul><li>Атлетика — Обученный</li></ul>\n<h3>Стартовые таланты</h3><ul><li>Быстрая перезарядка</li></ul>\n<h3>Снаряжение</h3><p>Лазган М36 (главное оружие) и 4 батареи, гвардейский флак-доспех, 2 фраг-гранаты и 2 крак-гранаты на персонажа.</p>"
+      },
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "flags": {},
+  "sort": 0
+}

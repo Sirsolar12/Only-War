@@ -1,0 +1,15 @@
+{
+  "_id": "93e1131ab66c7bd5",
+  "_key": "!items!93e1131ab66c7bd5",
+  "name": "Запретное знание",
+  "type": "skill",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "key": "forbiddenLore",
+    "rank": 1,
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

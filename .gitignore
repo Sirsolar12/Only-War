@@ -11,3 +11,7 @@ dist/
 
 # Compendium LevelDB lock files (keep the packs themselves)
 packs/**/LOCK
+
+# LevelDB transient files (LOCK already listed above)
+packs/**/LOG.old
+!packs/**/*.log

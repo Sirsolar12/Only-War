@@ -1,0 +1,19 @@
+{
+  "_id": "9f08c9c9c1a737c8",
+  "_key": "!items!9f08c9c9c1a737c8",
+  "name": "Крепкий орешек",
+  "type": "talent",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "level": 1,
+    "aptitude1": "wp",
+    "aptitude2": "defense",
+    "requirements": "Сила Воли 40",
+    "description": "<p>Благодаря сильной воле или героическому упорству, даже тяже-лораненным персонаж просто отказывается умирать. Страдая от кровотечения, он может делать два броска для того, чтобы избе-жать смерти.</p>",
+    "specialization": "",
+    "maxTaken": 1
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

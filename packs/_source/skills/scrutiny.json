@@ -1,0 +1,15 @@
+{
+  "_id": "f216f9a3d4c64e6a",
+  "_key": "!items!f216f9a3d4c64e6a",
+  "name": "Проницательность",
+  "type": "skill",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "key": "scrutiny",
+    "rank": 1,
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

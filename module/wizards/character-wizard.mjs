@@ -1,5 +1,6 @@
 import CreationWizard from "./wizard-base.mjs";
 import { SPECIALTIES, startingXP } from "../content/specialties.mjs";
+import { talentRulesFor, traitRulesFor, rulesHTML } from "../content/rules-text.mjs";
 import {
   HOMEWORLDS, COMMANDERS, REGIMENT_TYPES, TRAINING_DOCTRINES, GEAR_DOCTRINES
 } from "../content/regiment.mjs";
@@ -625,13 +626,29 @@ export default class CharacterWizard extends CreationWizard {
     }
     for ( const label of talentLabels ) {
       const paren = label.indexOf(" (");
+      const name = paren > 0 ? label.slice(0, paren) : label;
+      const rules = talentRulesFor(label);
       items.push({
-        name: paren > 0 ? label.slice(0, paren) : label,
+        name,
         type: "talent",
-        system: { level: 1, specialization: paren > 0 ? label.slice(paren + 2, -1) : "" }
+        system: {
+          level: rules?.level ?? 1,
+          aptitude1: rules?.aptitudes?.[0] ?? "universal",
+          aptitude2: rules?.aptitudes?.[1] ?? "universal",
+          requirements: rules?.requirements ?? "",
+          description: rules ? rulesHTML(rules.description) : "",
+          specialization: paren > 0 ? label.slice(paren + 2, -1) : ""
+        }
       });
     }
-    for ( const name of traitNames ) items.push({ name, type: "trait", system: {} });
+    for ( const name of traitNames ) {
+      const rules = traitRulesFor(name);
+      items.push({
+        name,
+        type: "trait",
+        system: { description: rules ? rulesHTML(rules.description) : "" }
+      });
+    }
     if ( items.length ) await actor.createEmbeddedDocuments("Item", items);
 
     ui.notifications.info(game.i18n.localize("ONLY_WAR.Wizard.Notice.characterCreated", { name: actor.name }));

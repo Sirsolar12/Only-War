@@ -1,0 +1,26 @@
+{
+  "_id": "28efdbc9c40b7499",
+  "_key": "!journal!28efdbc9c40b7499",
+  "name": "Оружие воинов",
+  "img": "icons/svg/mystery-man.svg",
+  "pages": [
+    {
+      "_id": "430c0b0b0813d06f",
+      "_key": "!journal.pages!28efdbc9c40b7499.430c0b0b0813d06f",
+      "type": "text",
+      "name": "Оружие воинов",
+      "title": {
+        "level": 1,
+        "show": true
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Стоимость:</strong> 3 очк.</p>\n<h3>Стартовые умения</h3><ul><li>Парирование — Обученный</li></ul>\n\n<h3>Особенности</h3><ul><li>Главное оружие заменяется на лазпистолет с 2 батареями и низкотехнологичное оружие среднего качества («Обычное»).</li></ul>"
+      },
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "flags": {},
+  "sort": 0
+}

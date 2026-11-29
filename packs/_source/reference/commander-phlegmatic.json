@@ -1,0 +1,26 @@
+{
+  "_id": "8bc88bf4a21b8586",
+  "_key": "!journal!8bc88bf4a21b8586",
+  "name": "Флегматик",
+  "img": "icons/svg/mystery-man.svg",
+  "pages": [
+    {
+      "_id": "e9ee6f717ffdcb24",
+      "_key": "!journal.pages!8bc88bf4a21b8586.e9ee6f717ffdcb24",
+      "type": "text",
+      "name": "Флегматик",
+      "title": {
+        "level": 1,
+        "show": true
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Стоимость:</strong> 1 очк. Личность командира отразилась на всём полке: умения и таланты получают все бойцы.</p>\n<h3>Стартовые умения</h3><ul><li>Обыденное знание (Имперская Гвардия, Война) — Обученный</li></ul>\n"
+      },
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "flags": {},
+  "sort": 0
+}

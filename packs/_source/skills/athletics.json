@@ -1,0 +1,15 @@
+{
+  "_id": "bb9ae3fcfe068a19",
+  "_key": "!items!bb9ae3fcfe068a19",
+  "name": "Атлетика",
+  "type": "skill",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "key": "athletics",
+    "rank": 1,
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "flags": {}
+}

@@ -83,7 +83,15 @@
 ```bash
 node .agents/fvtt-v14-skill/skills/foundry-vtt-dev/scripts/fvtt-lint.mjs .
 python3 .agents/foundry-v14-system-skill/scripts/check_system.py .
+npm run packs:export && npm run packs:build   # после правок module/content или lang
 ```
+
+Компендиумы: источник истины — `packs/_source/<pack>/*.json` (генерируется из `module/content`
+скриптом `tools/export-packs.mjs`; LevelDB в `packs/<pack>/` собирается `tools/build-packs.mjs`).
+`_id` — 16 симв `[A-Za-z0-9]`, детерминированный (sha256 от namespace:key), не перегенерировать;
+`_key` верхнего уровня `!items!<id>` / `!journal!<id>`, страницы журнала — `!journal.pages!<journalId>.<pageId>`.
+LevelDB в git коммитится (свежая установка работает без сборки), кроме `LOCK`/`LOG.old`; Foundry
+должен быть закрыт на время `packs:build`.
 
 Ожидаемый варнинг обоих линтеров: имя папки репозитория `Only-War` ≠ `id` пакета `only-war` —
 при установке папка обязана называться `only-war`. В копии `check_system.py` есть локальные патчи
@@ -98,6 +106,7 @@ python3 .agents/foundry-v14-system-skill/scripts/check_system.py .
 - `system.json`, `module/`, `templates/`, `styles/`, `lang/` — сама система (корень пакета).
 - `module/content/` — данные создания (полк/персонаж) из гл. II–III: чистые модули без зависимостей от Foundry, кроме `Roll`.
 - `module/wizards/` — пошаговые мастера `RegimentWizard`/`CharacterWizard` (ApplicationV2); сохранённый полк — world setting `only-war.regiment` (GM), вход — `game.settings.registerMenu`.
+- `packs/` — компендиумы: `_source/` (JSON, коммитится) + собранные LevelDB-папки; `tools/` — `export-packs.mjs` (генерация) и `build-packs.mjs` (compilePack), `package.json` — npm-скрипты `packs:export`/`packs:build`.
 - `docs/data-architecture.md` — утверждённая архитектура данных.
 - `.agents/` — справочные скиллы (read-only контекст, не наш код).
 - `*.pdf` — рулбуки-источники (не трогать, не коммитить производные выгрузки).

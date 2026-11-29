@@ -1,0 +1,26 @@
+{
+  "_id": "4f61600a4a74dd29",
+  "_key": "!journal!4f61600a4a74dd29",
+  "name": "Трофеи",
+  "img": "icons/svg/mystery-man.svg",
+  "pages": [
+    {
+      "_id": "f0c7b6ded74e2b96",
+      "_key": "!journal.pages!4f61600a4a74dd29.f0c7b6ded74e2b96",
+      "type": "text",
+      "name": "Трофеи",
+      "title": {
+        "level": 1,
+        "show": true
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Стоимость:</strong> 3 очк.</p>\n\n\n<h3>Особенности</h3><ul><li>+10 к любому тесту снабжения; дубль на к100 (22, 33…) — нежелательное внимание начальства.</li></ul>"
+      },
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "flags": {},
+  "sort": 0
+}

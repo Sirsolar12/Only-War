@@ -1,0 +1,26 @@
+{
+  "_id": "78af20e79b41cf5b",
+  "_key": "!journal!78af20e79b41cf5b",
+  "name": "Холерик",
+  "img": "icons/svg/mystery-man.svg",
+  "pages": [
+    {
+      "_id": "927a84d7c4f5d6b5",
+      "_key": "!journal.pages!78af20e79b41cf5b.927a84d7c4f5d6b5",
+      "type": "text",
+      "name": "Холерик",
+      "title": {
+        "level": 1,
+        "show": true
+      },
+      "text": {
+        "format": 1,
+        "content": "<p><strong>Стоимость:</strong> 2 очк. Личность командира отразилась на всём полке: умения и таланты получают все бойцы.</p>\n\n<h3>Стартовые таланты</h3><ul><li>Мгновенная реакция</li></ul>"
+      },
+      "flags": {}
+    }
+  ],
+  "folder": null,
+  "flags": {},
+  "sort": 0
+}

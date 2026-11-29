@@ -751,6 +751,12 @@
         "regimentSaved": "Полк «{name}» сохранён в мире.",
         "characterCreated": "Персонаж «{name}» создан."
       }
+    },
+    "Pack": {
+      "skills": "Умения",
+      "talents": "Таланты",
+      "traits": "Особенности",
+      "reference": "Справочник правил"
     }
   }
 }

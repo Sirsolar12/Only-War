@@ -8,34 +8,115 @@
     "verified": "14"
   },
   "authors": [
-    { "name": "Only-War Project" }
+    {
+      "name": "Only-War Project"
+    }
   ],
-  "esmodules": ["module/only-war.mjs"],
+  "esmodules": [
+    "module/only-war.mjs"
+  ],
   "styles": [
-    { "src": "styles/only-war.css", "layer": "system" }
+    {
+      "src": "styles/only-war.css",
+      "layer": "system"
+    }
   ],
   "languages": [
-    { "lang": "ru", "name": "Русский", "path": "lang/ru.json" },
-    { "lang": "en", "name": "English", "path": "lang/en.json" }
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "lang/ru.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "packs": [
+    {
+      "name": "skills",
+      "label": "ONLY_WAR.Pack.skills",
+      "type": "Item",
+      "path": "packs/skills"
+    },
+    {
+      "name": "talents",
+      "label": "ONLY_WAR.Pack.talents",
+      "type": "Item",
+      "path": "packs/talents"
+    },
+    {
+      "name": "traits",
+      "label": "ONLY_WAR.Pack.traits",
+      "type": "Item",
+      "path": "packs/traits"
+    },
+    {
+      "name": "reference",
+      "label": "ONLY_WAR.Pack.reference",
+      "type": "JournalEntry",
+      "path": "packs/reference"
+    }
   ],
   "documentTypes": {
     "Actor": {
-      "character": { "htmlFields": ["biography"] },
-      "npc": { "htmlFields": ["biography"] }
+      "character": {
+        "htmlFields": [
+          "biography"
+        ]
+      },
+      "npc": {
+        "htmlFields": [
+          "biography"
+        ]
+      }
     },
     "Item": {
-      "skill": { "htmlFields": ["description"] },
-      "talent": { "htmlFields": ["description"] },
-      "trait": { "htmlFields": ["description"] },
-      "weapon": { "htmlFields": ["description"] },
-      "armor": { "htmlFields": ["description"] },
-      "gear": { "htmlFields": ["description"] }
+      "skill": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "talent": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "trait": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "weapon": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "armor": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "gear": {
+        "htmlFields": [
+          "description"
+        ]
+      }
     }
   },
   "flags": {
     "hotReload": {
-      "extensions": ["css", "hbs", "json"],
-      "paths": ["styles", "templates", "lang"]
+      "extensions": [
+        "css",
+        "hbs",
+        "json"
+      ],
+      "paths": [
+        "styles",
+        "templates",
+        "lang"
+      ]
     }
   },
   "grid": {
