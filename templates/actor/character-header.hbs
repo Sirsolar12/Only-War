@@ -1,0 +1,53 @@
+<header class="ow-sheet-header">
+  <img class="ow-portrait" src="{{actor.img}}" data-action="editImage" data-edit="img" alt="{{actor.name}}">
+  <div class="ow-header-main">
+    <div class="ow-header-title-row">
+      <input class="ow-doc-name" type="text" name="name" value="{{source.name}}" placeholder="{{localize 'TYPES.Actor.character'}}">
+      <span class="ow-badge">{{localize (lookup config.SPECIALTY_TIERS system.specialty.tier)}}</span>
+    </div>
+    <div class="ow-header-meta-grid">
+      <div class="ow-meta-field">
+        <label>{{localize "ONLY_WAR.Sheet.regiment"}}</label>
+        <input type="text" name="system.regiment.name" value="{{system.regiment.name}}">
+      </div>
+      <div class="ow-meta-field">
+        <label>{{localize "ONLY_WAR.Sheet.specialty"}}</label>
+        <input type="text" name="system.specialty.current" value="{{system.specialty.current}}">
+      </div>
+      <div class="ow-meta-field">
+        <label>{{localize "ONLY_WAR.Sheet.rank"}}</label>
+        <input type="text" name="system.serviceRecord.rank" value="{{system.serviceRecord.rank}}">
+      </div>
+    </div>
+    <div class="ow-header-bars">
+      <div class="ow-stat-pill {{#if system.wounds.heavilyDamaged}}ow-badge--danger{{/if}}">
+        <label>{{localize "ONLY_WAR.Actor.base.FIELDS.wounds.label"}}</label>
+        <input type="number" name="system.wounds.value" value="{{system.wounds.value}}" data-dtype="Number">
+        <span>/</span>
+        <input type="number" name="system.wounds.max" value="{{sourceSystem.wounds.max}}" data-dtype="Number">
+        <span class="ow-crit-tag">{{localize "ONLY_WAR.Sheet.critAbbr"}}:</span>
+        <input type="number" name="system.wounds.critical" value="{{system.wounds.critical}}" data-dtype="Number">
+      </div>
+      <div class="ow-stat-pill {{#if system.fatigue.isFatigued}}ow-badge--danger{{/if}}">
+        <label>{{localize "ONLY_WAR.Actor.base.FIELDS.fatigue.label"}}</label>
+        <input type="number" name="system.fatigue.value" value="{{system.fatigue.value}}" data-dtype="Number">
+        <span>/ {{system.fatigue.max}}</span>
+      </div>
+      <div class="ow-stat-pill">
+        <label>{{localize "ONLY_WAR.Actor.Character.FIELDS.fate.label"}}</label>
+        <input type="number" name="system.fate.value" value="{{system.fate.value}}" data-dtype="Number">
+        <span>/</span>
+        <input type="number" name="system.fate.max" value="{{sourceSystem.fate.max}}" data-dtype="Number">
+        <button type="button" class="ow-icon-btn" data-action="burnFate" data-tooltip="ONLY_WAR.Sheet.burnFate">
+          <i class="fa-solid fa-fire"></i>
+        </button>
+      </div>
+      <div class="ow-stat-pill">
+        <label>{{localize "ONLY_WAR.Actor.Character.FIELDS.experience.label"}}</label>
+        <strong>{{system.experience.available}}</strong>
+        <span>/</span>
+        <input type="number" name="system.experience.total" value="{{system.experience.total}}" data-dtype="Number">
+      </div>
+    </div>
+  </div>
+</header>

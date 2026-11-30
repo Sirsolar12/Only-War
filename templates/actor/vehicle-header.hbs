@@ -1,0 +1,32 @@
+<header class="ow-sheet-header">
+  <img class="ow-portrait" src="{{actor.img}}" data-action="editImage" data-edit="img" alt="{{actor.name}}">
+  <div class="ow-header-main">
+    <div class="ow-header-title-row">
+      <input class="ow-doc-name" type="text" name="name" value="{{source.name}}" placeholder="{{localize 'TYPES.Actor.vehicle'}}">
+      <select name="system.category" class="ow-badge-select">
+        {{selectOptions config.VEHICLE_CATEGORIES selected=system.category localize=true}}
+      </select>
+      <select name="system.locomotion" class="ow-badge-select">
+        {{selectOptions config.LOCOMOTION_TYPES selected=system.locomotion localize=true}}
+      </select>
+    </div>
+    <div class="ow-header-bars">
+      <div class="ow-stat-pill {{#if system.structuralIntegrity.destroyed}}ow-badge--danger{{/if}}">
+        <label>{{localize "ONLY_WAR.Actor.Vehicle.FIELDS.structuralIntegrity.label"}}</label>
+        <input type="number" name="system.structuralIntegrity.value" value="{{system.structuralIntegrity.value}}" data-dtype="Number">
+        <span>/</span>
+        <input type="number" name="system.structuralIntegrity.max" value="{{sourceSystem.structuralIntegrity.max}}" data-dtype="Number">
+      </div>
+      <div class="ow-stat-pill">
+        <label>{{localize "ONLY_WAR.Actor.Vehicle.FIELDS.manoeuvrability.label"}}</label>
+        <input type="number" name="system.manoeuvrability" value="{{sourceSystem.manoeuvrability}}" data-dtype="Number">
+        <span>({{system.effectiveManoeuvrability}})</span>
+      </div>
+      <div class="ow-stat-pill">
+        <label>{{localize "ONLY_WAR.Actor.Vehicle.FIELDS.speed.tactical.label"}}</label>
+        <input type="number" name="system.speed.tactical" value="{{sourceSystem.speed.tactical}}" data-dtype="Number">
+        <span>({{system.speed.effectiveTactical}} м)</span>
+      </div>
+    </div>
+  </div>
+</header>

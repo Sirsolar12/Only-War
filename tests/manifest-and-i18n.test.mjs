@@ -102,4 +102,45 @@ describe("Manifest (system.json) & Localization Parity (ru.json <-> en.json)", (
       }
     }
   });
+
+  it("verifies all 33 Handlebars templates have single root elements, button[type=button], and balanced blocks", () => {
+    function walkDir(dir, acc = []) {
+      for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+        const full = path.join(dir, entry.name);
+        if (entry.isDirectory()) walkDir(full, acc);
+        else if (entry.name.endsWith(".hbs")) acc.push(full);
+      }
+      return acc;
+    }
+
+    const hbsFiles = walkDir(path.join(ROOT, "templates"));
+    assert.equal(hbsFiles.length, 33);
+
+    for (const file of hbsFiles) {
+      const rel = path.relative(ROOT, file);
+      const src = fs.readFileSync(file, "utf8").trim();
+
+      // Single root tag check (<header...></header>, <section...></section>, or <div...>...</div>)
+      const rootMatch = src.match(/^<(header|section|div)\b/);
+      assert.ok(rootMatch, `Template ${rel} must start with <header>, <section>, or <div>`);
+      const rootTag = rootMatch[1];
+      assert.ok(src.endsWith(`</${rootTag}>`), `Template ${rel} must end with </${rootTag}>`);
+
+      // Every <button must specify type="button"
+      for (const m of src.matchAll(/<button\b([^>]*)>/g)) {
+        assert.ok(/\btype=["']button["']/.test(m[1]), `Missing type="button" in ${rel}: <button${m[1]}>`);
+      }
+
+      // Balanced Handlebars block tags ({{#if}} / {{/if}}, {{#each}} / {{/each}}, {{#unless}} / {{/unless}})
+      const stack = [];
+      for (const m of src.matchAll(/\{\{(#|\/)(if|each|unless)\b/g)) {
+        if (m[1] === "#") stack.push(m[2]);
+        else {
+          const top = stack.pop();
+          assert.equal(top, m[2], `Mismatched Handlebars block {{/${m[2]}}} in ${rel}`);
+        }
+      }
+      assert.equal(stack.length, 0, `Unclosed Handlebars blocks in ${rel}: ${stack.join(", ")}`);
+    }
+  });
 });

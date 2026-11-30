@@ -1,0 +1,23 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="gear">
+  {{#each npcGearCategories}}
+    <div class="ow-panel">
+      <div class="ow-panel-header">
+        <h4>{{localize (concat "TYPES.Item." this)}}</h4>
+        <button type="button" class="ow-mini-btn" data-action="createItem" data-type="{{this}}">
+          <i class="fa-solid fa-plus"></i> {{localize "ONLY_WAR.Sheet.add"}}
+        </button>
+      </div>
+      <ul class="ow-item-list">
+        {{#each (lookup ../itemsByType this)}}
+          <li class="ow-item-row draggable" data-item-id="{{this.id}}">
+            <button type="button" class="ow-roll-link" data-action="rollItem">{{this.name}}</button>
+            <div class="ow-item-controls">
+              <button type="button" class="ow-icon-btn" data-action="editItem"><i class="fa-solid fa-pen"></i></button>
+              <button type="button" class="ow-icon-btn" data-action="deleteItem"><i class="fa-solid fa-trash"></i></button>
+            </div>
+          </li>
+        {{/each}}
+      </ul>
+    </div>
+  {{/each}}
+</section>

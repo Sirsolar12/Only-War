@@ -1,0 +1,92 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="combat">
+  <div class="ow-panel">
+    <h4>{{localize "ONLY_WAR.Sheet.armourAndSoak"}}</h4>
+    <div class="ow-locations-grid">
+      {{#each hitLocationsView}}
+        <div class="ow-loc-card">
+          <div class="ow-loc-title">{{localize this.label}}</div>
+          <div class="ow-loc-soak">{{this.totalSoak}}</div>
+          <div class="ow-loc-sub">{{localize "ONLY_WAR.Sheet.apAbbr"}} {{this.armorPoints}} + {{localize "ONLY_WAR.Characteristic.t.bonus"}} {{this.toughnessBonus}}</div>
+        </div>
+      {{/each}}
+    </div>
+    {{#if system.forceField}}
+      <div class="ow-meta-note">
+        <strong>{{system.forceField.name}}:</strong> {{system.forceField.rating}} ({{localize "ONLY_WAR.Sheet.overload"}} ≤ {{system.forceField.overloadThreshold}})
+      </div>
+    {{/if}}
+  </div>
+
+  <div class="ow-panel">
+    <div class="ow-panel-header">
+      <h4>{{localize "TYPES.Item.weapon"}}</h4>
+      <button type="button" class="ow-mini-btn" data-action="createItem" data-type="weapon">
+        <i class="fa-solid fa-plus"></i> {{localize "ONLY_WAR.Sheet.add"}}
+      </button>
+    </div>
+    <ul class="ow-item-list">
+      {{#each itemsByType.weapon}}
+        <li class="ow-item-row draggable" data-item-id="{{this.id}}">
+          <div class="ow-item-main">
+            <button type="button" class="ow-roll-link" data-action="rollItem">
+              <i class="fa-solid fa-crosshairs"></i> {{this.name}}
+            </button>
+            <span class="ow-item-sub">
+              {{this.system.damage.formula}} ({{localize (lookup (lookup ../config.DAMAGE_TYPES this.system.effectiveDamageType) "label")}})
+              • {{localize "ONLY_WAR.Roll.penAbbr"}} {{this.system.effectivePenetration}}
+              • {{this.system.effectiveRange}} м
+              {{#if this.system.clip.max}}• {{this.system.clip.value}}/{{this.system.clip.max}}{{/if}}
+            </span>
+          </div>
+          <div class="ow-item-controls">
+            {{#if (eq this.system.weaponGroup "las")}}
+              <button type="button" class="ow-mini-btn" data-action="cycleLasMode">{{this.system.lasMode}}</button>
+            {{/if}}
+            {{#if this.system.clip.max}}
+              <button type="button" class="ow-icon-btn" data-action="reloadWeapon" data-tooltip="ONLY_WAR.Sheet.reload">
+                <i class="fa-solid fa-rotate-right"></i>
+              </button>
+            {{/if}}
+            {{#if this.system.jammed}}
+              <button type="button" class="ow-icon-btn ow-badge--danger" data-action="clearWeaponJam" data-tooltip="ONLY_WAR.Roll.clearJam">
+                <i class="fa-solid fa-triangle-exclamation"></i>
+              </button>
+            {{/if}}
+            <button type="button" class="ow-icon-btn" data-action="placeWeaponRegion" data-tooltip="ONLY_WAR.Roll.placeRegion">
+              <i class="fa-solid fa-bullseye"></i>
+            </button>
+            <button type="button" class="ow-icon-btn" data-action="editItem" data-tooltip="ONLY_WAR.ActionMenu.edit">
+              <i class="fa-solid fa-pen"></i>
+            </button>
+            <button type="button" class="ow-icon-btn" data-action="deleteItem" data-tooltip="ONLY_WAR.ActionMenu.delete">
+              <i class="fa-solid fa-trash"></i>
+            </button>
+          </div>
+        </li>
+      {{/each}}
+    </ul>
+  </div>
+
+  <div class="ow-panel">
+    <div class="ow-panel-header">
+      <h4>{{localize "TYPES.Item.injury"}}</h4>
+      <button type="button" class="ow-mini-btn" data-action="createItem" data-type="injury">
+        <i class="fa-solid fa-plus"></i> {{localize "ONLY_WAR.Sheet.add"}}
+      </button>
+    </div>
+    <ul class="ow-item-list">
+      {{#each itemsByType.injury}}
+        <li class="ow-item-row draggable" data-item-id="{{this.id}}">
+          <button type="button" class="ow-roll-link" data-action="postItem">{{this.name}}</button>
+          <div class="ow-item-controls">
+            <button type="button" class="ow-mini-btn {{#if this.system.healed}}ow-badge--success{{/if}}" data-action="toggleInjuryHealed">
+              {{#if this.system.healed}}{{localize "ONLY_WAR.Sheet.healed"}}{{else}}{{localize "ONLY_WAR.Sheet.active"}}{{/if}}
+            </button>
+            <button type="button" class="ow-icon-btn" data-action="editItem"><i class="fa-solid fa-pen"></i></button>
+            <button type="button" class="ow-icon-btn" data-action="deleteItem"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </li>
+      {{/each}}
+    </ul>
+  </div>
+</section>

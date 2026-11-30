@@ -1,0 +1,36 @@
+<header class="ow-sheet-header ow-sheet-header--item">
+  <img class="ow-portrait ow-portrait--item" src="{{item.img}}" data-action="editImage" data-edit="img" alt="{{item.name}}">
+  <div class="ow-header-main">
+    <div class="ow-header-title-row">
+      <input class="ow-doc-name" type="text" name="name" value="{{source.name}}" placeholder="{{itemTypeLabel}}">
+      <span class="ow-badge">{{itemTypeLabel}}</span>
+      <button type="button" class="ow-icon-btn" data-action="postToChat" data-tooltip="ONLY_WAR.ActionMenu.postToChat">
+        <i class="fa-solid fa-comment"></i>
+      </button>
+    </div>
+    {{#if isPhysical}}
+      <div class="ow-header-bars">
+        <div class="ow-stat-pill">
+          <label>{{localize "ONLY_WAR.Item.Physical.FIELDS.quantity.label"}}</label>
+          <input type="number" name="system.quantity" value="{{system.quantity}}" data-dtype="Number">
+        </div>
+        <div class="ow-stat-pill">
+          <label>{{localize "ONLY_WAR.Item.Physical.FIELDS.weight.label"}}</label>
+          <input type="number" step="0.1" name="system.weight" value="{{system.weight}}" data-dtype="Number">
+        </div>
+        <div class="ow-stat-pill">
+          <label>{{localize "ONLY_WAR.Item.Physical.FIELDS.availability.label"}}</label>
+          <select name="system.availability">
+            {{selectOptions config.AVAILABILITIES selected=system.availability labelAttr="label" localize=true}}
+          </select>
+        </div>
+        <div class="ow-stat-pill">
+          <label>{{localize "ONLY_WAR.Item.Physical.FIELDS.craftsmanship.label"}}</label>
+          <select name="system.craftsmanship">
+            {{selectOptions config.CRAFTSMANSHIP selected=system.craftsmanship labelAttr="label" localize=true}}
+          </select>
+        </div>
+      </div>
+    {{/if}}
+  </div>
+</header>

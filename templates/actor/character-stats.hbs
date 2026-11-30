@@ -1,0 +1,74 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="stats">
+  <div class="ow-characteristics-grid">
+    {{#each characteristicsList}}
+      <div class="ow-char-card">
+        <button type="button" class="ow-char-roll-btn" data-action="rollCharacteristic" data-characteristic="{{this.key}}">
+          <span class="ow-char-abbr">{{localize this.abbr}}</span>
+          <span class="ow-char-label">{{localize this.label}}</span>
+        </button>
+        <div class="ow-char-total">
+          <span class="ow-total-num">{{this.total}}</span>
+          <span class="ow-bonus-badge">{{localize this.bonusAbbr}}: {{this.bonus}}</span>
+        </div>
+        <div class="ow-char-inputs">
+          <label>{{localize "ONLY_WAR.Sheet.base"}}
+            <input type="number" name="system.characteristics.{{this.key}}.base" value="{{this.base}}" data-dtype="Number">
+          </label>
+          <label>{{localize "ONLY_WAR.Sheet.mod"}}
+            <input type="number" name="system.characteristics.{{this.key}}.modifier" value="{{this.modifier}}" data-dtype="Number">
+          </label>
+          <label>{{localize "ONLY_WAR.Sheet.dmg"}}
+            <input type="number" name="system.characteristics.{{this.key}}.damage" value="{{this.damage}}" data-dtype="Number">
+          </label>
+        </div>
+        <div class="ow-char-advances">
+          <span>+{{this.advanceBonus}} ({{this.advance}}/4)</span>
+          {{#if this.nextStepXpCost}}
+            <button type="button" class="ow-mini-btn" data-action="advanceCharacteristic" data-characteristic="{{this.key}}">
+              +5 ({{this.nextStepXpCost}} {{localize "ONLY_WAR.Sheet.xpAbbr"}})
+            </button>
+          {{/if}}
+        </div>
+      </div>
+    {{/each}}
+  </div>
+
+  <div class="ow-two-col">
+    <div class="ow-panel">
+      <h4>{{localize "ONLY_WAR.Sheet.movementAndSize"}}</h4>
+      <div class="ow-kv-row">
+        <span>{{localize "ONLY_WAR.Actor.base.FIELDS.size.label"}}: {{localize (lookup (lookup config.SIZES system.size) "label")}}</span>
+        <span>{{localize "ONLY_WAR.Sheet.halfMove"}}: <strong>{{system.movement.half}} м</strong></span>
+        <span>{{localize "ONLY_WAR.Sheet.fullMove"}}: <strong>{{system.movement.full}} м</strong></span>
+        <span>{{localize "ONLY_WAR.Sheet.chargeMove"}}: <strong>{{system.movement.charge}} м</strong></span>
+        <span>{{localize "ONLY_WAR.Sheet.runMove"}}: <strong>{{system.movement.run}} м</strong></span>
+      </div>
+    </div>
+
+    <div class="ow-panel">
+      <h4>{{localize "ONLY_WAR.Sheet.insanityAndCorruption"}}</h4>
+      <div class="ow-form-inline">
+        <label>{{localize "ONLY_WAR.Actor.Character.FIELDS.insanity.label"}} ({{system.insanity.degree}})
+          <input type="number" name="system.insanity.points" value="{{system.insanity.points}}" data-dtype="Number">
+        </label>
+        <label>{{localize "ONLY_WAR.Actor.Character.FIELDS.corruption.label"}} ({{system.corruption.degree}})
+          <input type="number" name="system.corruption.points" value="{{system.corruption.points}}" data-dtype="Number">
+        </label>
+      </div>
+    </div>
+  </div>
+
+  <div class="ow-panel">
+    <h4>{{localize "ONLY_WAR.Sheet.aptitudes"}}</h4>
+    <div class="ow-aptitude-tags">
+      {{#each aptitudesList}}
+        <button type="button"
+                class="ow-aptitude-btn {{#if this.active}}is-active{{/if}}"
+                data-action="toggleAptitude"
+                data-aptitude="{{this.key}}">
+          {{localize this.label}}
+        </button>
+      {{/each}}
+    </div>
+  </div>
+</section>
