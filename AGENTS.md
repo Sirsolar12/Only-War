@@ -13,8 +13,9 @@
    - `Only_War_Core_Rulebook_Rus (5) (1) (1).pdf` — Базовая книга правил Only War (включая Набор Мастера и Эррату 1.0).
    - `Дополнения.pdf` — три книги дополнений: *«Молот Императора»* (стр. 1–9), *«Щит Человечества»* (стр. 9–17) и *«Братья по оружию»* (стр. 17–27: Воины Империума, Псайкана Милитарум, Жизнь гвардейца, Аэронавтика Империалис).
    - [`docs/GLOSSARY.md`](docs/GLOSSARY.md) — канонические русские термины перевода, сокращения и системные ключи (`ws`…`fel`, 19 склонностей, 28 умений и т.д.). **Никогда не подменяй термины перевода «по памяти»** (например, пиши *Выносливость*, а не «Стойкость»; *Товарищество*, а не «Общительность»; *Праведный гнев*, а не «Праведная ярость»; *Среднее/Высшее качество*, а не «Обычное/Лучшее»).
-2. **Утверждённая архитектура данных проекта:**
+2. **Утверждённая архитектура данных и мастер-план проекта:**
    - [`docs/data-architecture.md`](docs/data-architecture.md) — все подтипы `Actor` (4) и `Item` (14), схемы `TypeDataModel`, фазы `ActiveEffect` и математические формулы правил. Любое изменение схемы сначала фиксируется в `docs/data-architecture.md`.
+   - [`docs/MASTER_DEVELOPMENT_PLAN.md`](docs/MASTER_DEVELOPMENT_PLAN.md) — полный сводный план разработки Этапов 7–12 (`v0.7.0` → `v1.0.0`): 100% автоматизация правил, талантов, черт, приказов, инвентаря, псайканы, техники, среды, укрытий, полка, 5 тактических HUD, Штаба Операций и Командования, Мастерской ГМа и Картографического Штаба «Tactica Imperialis».
 3. **Локальные верифицированные справочники Foundry VTT v14 (build 14.369):**
    - [`.agents/skills/foundry-v14-system/SKILL.md`](.agents/skills/foundry-v14-system/SKILL.md) и `references/` (`v14-changes.md`, `manifest.md`, `data-models.md`, `documents.md`, `sheets-appv2.md`, `active-effects.md`, `rolls-chat.md`).
    - [`.agents/skills/foundry-vtt-dev/SKILL.md`](.agents/skills/foundry-vtt-dev/SKILL.md) и `references/` (`applications-v2.md`, `data-models.md`, `dice-chat-combat.md`, `canvas.md`, `manifest-and-packaging.md`, `testing.md`).
