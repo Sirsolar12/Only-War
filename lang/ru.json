@@ -1,0 +1,573 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Гвардеец (Персонаж игрока)",
+      "npc": "Противник / NPC",
+      "vehicle": "Техника / Авиация / Укрепление",
+      "regiment": "Полк и Отделение"
+    },
+    "Item": {
+      "skill": "Умение",
+      "talent": "Талант",
+      "trait": "Особенность",
+      "order": "Приказ / Манёвр",
+      "psychicPower": "Психосила",
+      "weapon": "Оружие",
+      "ammunition": "Боеприпасы / Снаряды",
+      "armour": "Доспех / Защитное поле",
+      "gear": "Снаряжение",
+      "cybernetic": "Аугментика",
+      "modification": "Улучшение",
+      "specialty": "Специальность",
+      "regimentOption": "Элемент полка",
+      "injury": "Травма / Расстройство / Мутация"
+    }
+  },
+  "ONLY_WAR": {
+    "Common": {
+      "none": "Нет",
+      "no": "Нет",
+      "yes": "Да",
+      "unchanged": "Без изменений"
+    },
+    "SourceBook": {
+      "core": "Базовая книга правил Only War",
+      "hammer": "Молот Императора",
+      "shield": "Щит Человечества",
+      "brothers": "Братья по оружию",
+      "custom": "Своё / Кампания"
+    },
+    "Characteristic": {
+      "ws": { "label": "Ближний бой", "abbr": "ББ", "bonus": "БББ" },
+      "bs": { "label": "Дальний бой", "abbr": "ДБ", "bonus": "БДБ" },
+      "s": { "label": "Сила", "abbr": "Сил", "bonus": "БС" },
+      "t": { "label": "Выносливость", "abbr": "Вын", "bonus": "БВ" },
+      "ag": { "label": "Ловкость", "abbr": "Лов", "bonus": "БЛ" },
+      "int": { "label": "Интеллект", "abbr": "Инт", "bonus": "БИ" },
+      "per": { "label": "Восприятие", "abbr": "Вос", "bonus": "БВос" },
+      "wp": { "label": "Сила Воли", "abbr": "СВ", "bonus": "БСВ" },
+      "fel": { "label": "Товарищество", "abbr": "Тов", "bonus": "БТ" }
+    },
+    "Advance": {
+      "none": "Нет",
+      "simple": "Простой (+5)",
+      "intermediate": "Средний (+10)",
+      "trained": "Отточенный (+15)",
+      "expert": "Предельный (+20)"
+    },
+    "Aptitude": {
+      "general": "Универсальная",
+      "ws": "Ближний бой",
+      "bs": "Дальний бой",
+      "s": "Сила",
+      "t": "Выносливость",
+      "ag": "Ловкость",
+      "int": "Интеллект",
+      "per": "Восприятие",
+      "wp": "Сила Воли",
+      "fel": "Товарищество",
+      "offence": "Нападение",
+      "finesse": "Искусность",
+      "defence": "Защита",
+      "psyker": "Псайкерство",
+      "tech": "Техника",
+      "knowledge": "Знания",
+      "leadership": "Лидерство",
+      "fieldcraft": "Полевые навыки",
+      "social": "Общение"
+    },
+    "SkillRank": {
+      "untrained": "Неподготовленный (−20)",
+      "known": "Обученный (+0)",
+      "trained": "Тренированный (+10)",
+      "experienced": "Опытный (+20)",
+      "veteran": "Ветеран (+30)"
+    },
+    "SkillDescriptor": {
+      "combat": "Боевое",
+      "interaction": "Социальное",
+      "investigation": "Следственное",
+      "movement": "Передвижение",
+      "crafting": "Ремесленное",
+      "operator": "Операторское"
+    },
+    "Skill": {
+      "acrobatics": "Акробатика",
+      "athletics": "Атлетика",
+      "awareness": "Бдительность",
+      "security": "Безопасность",
+      "survival": "Выживание",
+      "interrogation": "Допрос",
+      "forbiddenLore": "Запретное знание",
+      "intimidate": "Запугивание",
+      "command": "Командование",
+      "sleightOfHand": "Ловкость рук",
+      "logic": "Логика",
+      "medicae": "Медика",
+      "navigate": "Навигация",
+      "charm": "Обаяние",
+      "deceive": "Обман",
+      "commonLore": "Обыденное знание",
+      "parry": "Парирование",
+      "scrutiny": "Проницательность",
+      "psyniscience": "Психическое чутьё",
+      "trade": "Ремесло",
+      "inquiry": "Сбор информации",
+      "stealth": "Скрытность",
+      "techUse": "Технология",
+      "commerce": "Торговля",
+      "dodge": "Уклонение",
+      "operate": "Управление",
+      "scholasticLore": "Учёное знание",
+      "linguistics": "Язык"
+    },
+    "Difficulty": {
+      "trivial": "Тривиальный (+60)",
+      "elementary": "Элементарный (+50)",
+      "simple": "Очень лёгкий (+40)",
+      "easy": "Лёгкий (+30)",
+      "routine": "Рутинный (+20)",
+      "ordinary": "Простой (+10)",
+      "challenging": "Средний (+0)",
+      "difficult": "Трудный (−10)",
+      "hard": "Сложный (−20)",
+      "veryHard": "Очень сложный (−30)",
+      "arduous": "Напряжённый (−40)",
+      "punishing": "Изнурительный (−50)",
+      "hellish": "Адский (−60)"
+    },
+    "Size": {
+      "miniscule": "Крошечный (1)",
+      "puny": "Маленький (2)",
+      "scrawny": "Небольшой (3)",
+      "average": "Средний (4)",
+      "hulking": "Крупный (5)",
+      "enormous": "Большой (6)",
+      "massive": "Огромный (7)",
+      "immense": "Громадный (8)",
+      "monumental": "Колоссальный (9)",
+      "titanic": "Титанический (10)"
+    },
+    "Action": {
+      "free": "Свободное действие",
+      "half": "Частичное действие",
+      "full": "Полное действие",
+      "2full": "2 полных действия",
+      "3full": "3 полных действия",
+      "reaction": "Реакция",
+      "extended": "Продолжительное действие",
+      "passive": "Пассивно"
+    },
+    "DamageType": {
+      "energy": "Энергетический",
+      "impact": "Ударный",
+      "rending": "Резаный",
+      "explosive": "Взрывной",
+      "warp": "Варп"
+    },
+    "DamageTypeCode": {
+      "energy": "Э",
+      "impact": "У",
+      "rending": "Р",
+      "explosive": "В"
+    },
+    "HitLocation": {
+      "head": "Голова",
+      "rightArm": "Правая рука",
+      "leftArm": "Левая рука",
+      "body": "Торс",
+      "rightLeg": "Правая нога",
+      "leftLeg": "Левая нога",
+      "general": "Общее"
+    },
+    "VehicleLocation": {
+      "motiveSystems": "Ходовая часть",
+      "hull": "Корпус",
+      "weapon": "Орудие",
+      "turret": "Башня"
+    },
+    "Availability": {
+      "ubiquitous": "Повсеместная (+70)",
+      "abundant": "Обильная (+50)",
+      "plentiful": "Распространённая (+30)",
+      "common": "Обычная (+20)",
+      "average": "Средняя (+10)",
+      "scarce": "Редкая (+0)",
+      "rare": "Очень редкая (−10)",
+      "veryRare": "Крайне редкая (−20)",
+      "extremelyRare": "Почти не встречающаяся (−30)",
+      "nearUnique": "Почти уникальная (−40)",
+      "unique": "Уникальная (−60)"
+    },
+    "Craftsmanship": {
+      "poor": "Низкое",
+      "common": "Среднее",
+      "good": "Хорошее",
+      "best": "Высшее"
+    },
+    "WeaponClass": {
+      "melee": "Оружие ближнего боя",
+      "pistol": "Пистолет",
+      "basic": "Основное",
+      "heavy": "Тяжёлое",
+      "thrown": "Метательное",
+      "grenade": "Граната / мина",
+      "exotic": "Экзотическое",
+      "mounted": "Курсовое / турельное",
+      "ordnance": "Артиллерийское",
+      "bomb": "Авиабомба / ракета"
+    },
+    "WeaponGroup": {
+      "las": "Лазерное",
+      "solidProjectile": "Стаб",
+      "bolt": "Болтерное",
+      "plasma": "Плазменное",
+      "melta": "Мельта",
+      "flame": "Зажигательное",
+      "launcher": "Пусковое",
+      "lowTech": "Низкотехнологичное",
+      "chain": "Цепное",
+      "power": "Силовое",
+      "force": "Психосиловое",
+      "shock": "Шоковое",
+      "exotic": "Экзотическое",
+      "explosive": "Взрывчатка",
+      "artillery": "Артиллерия"
+    },
+    "LasMode": {
+      "standard": "Обычный (1 заряд)",
+      "overcharge": "Повышенная мощность (2 заряда, +1 урон)",
+      "overload": "Перегрузка (4 заряда, +2 урон, +2 ББ)"
+    },
+    "Quality": {
+      "accurate": "Точное",
+      "antiAir": "Зенитное",
+      "balanced": "Сбалансированное",
+      "blast": "Взрыв",
+      "concussive": "Оглушающее",
+      "corrosive": "Едкое",
+      "crippling": "Калечащее",
+      "defensive": "Защитное",
+      "felling": "Сражающее",
+      "flame": "Огненное",
+      "flexible": "Гибкое",
+      "force": "Психосиловое",
+      "gravitic": "Гравитационное",
+      "hallucinogenic": "Галлюциногенное",
+      "haywire": "Электромагнитное",
+      "inaccurate": "Неточное",
+      "indirect": "Навесное",
+      "lance": "Прожигающее",
+      "maximal": "Максимальный режим",
+      "melta": "Мельта",
+      "ogrynProof": "Огриноустойчивое",
+      "overheats": "Перегревающееся",
+      "powerField": "Силовое поле",
+      "primitive": "Примитивное",
+      "proven": "Проверенное",
+      "razorSharp": "Бритвенно-острое",
+      "recharge": "Перезаряжающееся",
+      "reliable": "Надёжное",
+      "sanctified": "Освящённое",
+      "scatter": "Разброс",
+      "shocking": "Шоковое",
+      "smoke": "Дымовое",
+      "snare": "Опутывающее",
+      "spray": "Распыляющее",
+      "storm": "Штормовое",
+      "tainted": "Осквернённое",
+      "tearing": "Разрывное",
+      "toxic": "Токсичное",
+      "twinLinked": "Спаренное",
+      "unbalanced": "Несбалансированное",
+      "unreliable": "Ненадёжное",
+      "unwieldy": "Громоздкое",
+      "vengeful": "Мстительное"
+    },
+    "MountSlot": {
+      "none": "Ручное",
+      "turret": "Башня",
+      "hull": "Корпус",
+      "sponsonLeft": "Левый спонсон",
+      "sponsonRight": "Правый спонсон",
+      "pintle": "Шкворень / люк",
+      "nose": "Носовое",
+      "wing": "Подкрыльевое",
+      "tail": "Хвостовое",
+      "bombBay": "Бомболюк"
+    },
+    "FacingArc": {
+      "front": "Лоб",
+      "left": "Левый борт",
+      "right": "Правый борт",
+      "rear": "Корма",
+      "all": "Круговой"
+    },
+    "AmmoType": {
+      "standard": "Стандартные боеприпасы",
+      "special": "Необычные боеприпасы",
+      "ordnanceShell": "Танковый / арт. снаряд",
+      "lanceTip": "Наконечник охотничьего копья",
+      "aircraftOrdnance": "Авиационный боеприпас"
+    },
+    "ArmourType": {
+      "flak": "Флак-броня",
+      "mesh": "Ячеистая броня",
+      "carapace": "Панцирная броня",
+      "power": "Силовой доспех",
+      "primitive": "Примитивный доспех",
+      "mundane": "Бытовая защита",
+      "suit": "Защитный костюм",
+      "forceField": "Защитное поле"
+    },
+    "GearCategory": {
+      "clothing": "Одежда и обмундирование",
+      "tool": "Инструменты",
+      "drug": "Препараты и стимуляторы",
+      "medical": "Медикаменты",
+      "comms": "Вокс и разведка",
+      "survival": "Полевое снаряжение",
+      "ration": "Пайки и провиант",
+      "kit": "Полковой набор",
+      "relic": "Реликвия",
+      "trophy": "Трофей",
+      "misc": "Прочее"
+    },
+    "CyberneticLocation": {
+      "internal": "Внутренние органы",
+      "implant": "Нейроимплант / чувства"
+    },
+    "ModTarget": {
+      "weapon": "Оружие",
+      "vehicle": "Наземная техника",
+      "aircraft": "Самолёт",
+      "armour": "Доспех",
+      "fortification": "Укрепление"
+    },
+    "ModSlot": {
+      "sight": "Прицел",
+      "barrel": "Ствол / дуло",
+      "stock": "Приклад",
+      "grip": "Рукоять",
+      "underbarrel": "Подствольное",
+      "ammoFeed": "Питание",
+      "hull": "Корпус / броня",
+      "engine": "Двигатель / ходовая",
+      "avionics": "Авионика",
+      "other": "Прочее"
+    },
+    "ComradeType": {
+      "guardsman": "Гвардеец",
+      "servitor": "Сервитор",
+      "ogryn": "Огрин",
+      "ratling": "Ратлинг",
+      "psyker": "Псайкер",
+      "mount": "Скакун",
+      "custom": "Особый"
+    },
+    "ComradeState": {
+      "healthy": "Здоров",
+      "wounded": "Ранен",
+      "dead": "Мёртв"
+    },
+    "OrderType": {
+      "comrade": "Приказ товарищу",
+      "squad": "Командный приказ отделению",
+      "servitorDirective": "Директива сервитора",
+      "aerialManoeuvre": "Фигура пилотажа",
+      "duelStance": "Приём поединка"
+    },
+    "PsykerClass": {
+      "bound": "Санкционированный (связующий)",
+      "unbound": "Несвязанный",
+      "daemonic": "Демонический"
+    },
+    "PsyMode": {
+      "fettered": "Сдерживаемая мощь",
+      "unfettered": "Полная сила",
+      "push": "Сверх сил (форсирование)"
+    },
+    "Discipline": {
+      "biomancy": "Биомантия",
+      "divination": "Прорицание",
+      "pyromancy": "Пиромантия",
+      "telekinesis": "Телекинез",
+      "telepathy": "Телепатия",
+      "sanctic": "Санктик-демонология",
+      "malefic": "Малефик-демонология",
+      "waaagh": "Сила Вааагх!",
+      "other": "Малая / прочая"
+    },
+    "NpcClass": {
+      "troop": "Рядовой",
+      "elite": "Элита",
+      "master": "Босс",
+      "commander": "Лидер",
+      "minion": "Приспешник",
+      "mount": "Скакун"
+    },
+    "Faction": {
+      "imperium": "Империум Человечества",
+      "severanDominate": "Северов доминат",
+      "orks": "Орки",
+      "chaos": "Силы Хаоса",
+      "darkEldar": "Тёмные эльдары",
+      "tyranids": "Тираниды",
+      "xenos": "Прочие ксеносы",
+      "fauna": "Фауна и хищники",
+      "unaligned": "Вне фракций"
+    },
+    "VehicleCategory": {
+      "ground": "Наземная техника",
+      "walker": "Шагоход",
+      "skimmer": "Глиссер",
+      "aircraft": "Самолёт (Аэронавтика)",
+      "artillery": "Артиллерия / ЗУ",
+      "fortification": "Укрепление"
+    },
+    "Locomotion": {
+      "tracked": "Гусеничная",
+      "wheeled": "Колёсная",
+      "walker": "Шагающая",
+      "skimmer": "Глиссер",
+      "aircraft": "Воздушная (самолёт)",
+      "stationary": "Неподвижное"
+    },
+    "SpeedState": {
+      "stationary": "На месте",
+      "half": "Половинный ход",
+      "full": "Полный ход",
+      "floorIt": "Педаль в пол!"
+    },
+    "Altitude": {
+      "grounded": "На земле",
+      "napOfTheEarth": "Бреющий полёт",
+      "low": "Низкая высота",
+      "high": "Высокая высота",
+      "orbital": "Орбитальная высота"
+    },
+    "SpecialtyTier": {
+      "core": "Линейная специальность Гвардии",
+      "support": "Специалист поддержки",
+      "advanced": "Продвинутая специальность",
+      "hybrid": "Гибридная / элитная специальность",
+      "aeronautica": "Специальность Аэронавтики"
+    },
+    "RegimentOption": {
+      "homeWorld": "Родной мир / происхождение",
+      "commandingOfficer": "Командир",
+      "regimentType": "Тип полка",
+      "trainingDoctrine": "Доктрина подготовки",
+      "equipmentDoctrine": "Доктрина снаряжения",
+      "drawback": "Недостаток полка"
+    },
+    "InjuryType": {
+      "criticalInjury": "Критическое ранение",
+      "mentalDisorder": "Психическое расстройство",
+      "malignancy": "Осквернение",
+      "mutation": "Мутация"
+    },
+    "InjurySeverity": {
+      "minor": "Лёгкая",
+      "severe": "Тяжёлая",
+      "acute": "Острая",
+      "permanent": "Постоянная"
+    },
+    "TraitCategory": {
+      "creature": "Особенность существа",
+      "vehicle": "Особенность техники",
+      "aircraft": "Особенность авиации"
+    },
+    "Status": {
+      "dead": "Мёртв",
+      "unconscious": "Без сознания",
+      "stunned": "Оглушён",
+      "prone": "Сбит с ног",
+      "pinned": "Прижат огнём",
+      "blinded": "Ослеплён",
+      "deafened": "Оглох",
+      "onFire": "Горит",
+      "bleeding": "Кровотечение",
+      "grappling": "В захвате",
+      "fatigued": "Усталость",
+      "fearShock": "В шоке"
+    },
+    "Setting": {
+      "schemaVersion": {
+        "name": "Версия схемы данных",
+        "hint": "Внутренний номер версии схемы для миграций мира."
+      },
+      "activeRegimentUuid": {
+        "name": "Активный полк мира",
+        "hint": "UUID документа Actor полка по умолчанию."
+      },
+      "autoReplaceDamageWithDoS": {
+        "name": "Заменять кость урона ступенями успеха",
+        "hint": "Автоматически заменять наименьший результат к10 при броске урона на число ступеней успеха попадания, если оно выше."
+      }
+    },
+    "Actor": {
+      "base": {
+        "FIELDS": {
+          "wounds": { "label": "Раны", "value": { "label": "Текущие раны" }, "max": { "label": "Максимум ран" }, "critical": { "label": "Критический урон" } },
+          "fatigue": { "label": "Усталость", "value": { "label": "Уровни усталости" }, "bonus": { "label": "Бонус порога" } },
+          "size": { "label": "Размер" },
+          "psy": { "label": "Псайкерство", "rating": { "label": "Пси-рейтинг" }, "class": { "label": "Класс псайкера" } }
+        }
+      },
+      "Character": {
+        "FIELDS": {
+          "fate": { "label": "Очки судьбы", "value": { "label": "Текущие" }, "max": { "label": "Порог судьбы" } },
+          "insanity": { "label": "Безумие", "points": { "label": "Очки безумия" } },
+          "corruption": { "label": "Порча", "points": { "label": "Очки порчи" } },
+          "experience": { "label": "Очки опыта", "total": { "label": "Всего получено ОО" } },
+          "comrade": { "label": "Товарищ", "name": { "label": "Имя товарища" }, "state": { "label": "Состояние" }, "cohesion": { "label": "В контакте (≤ 5 м)" } },
+          "pay": { "label": "Жалованье", "thrones": { "label": "Тронные золотые" }, "scrip": { "label": "Крестоносные кроны" } }
+        }
+      },
+      "Npc": {
+        "FIELDS": {
+          "classification": { "label": "Тип противника" },
+          "faction": { "label": "Фракция" },
+          "fearRating": { "label": "Рейтинг страха" },
+          "autoKillOnRighteousFury": { "label": "Мгновенная гибель от праведного гнева" }
+        }
+      },
+      "Vehicle": {
+        "FIELDS": {
+          "category": { "label": "Категория" },
+          "locomotion": { "label": "Ходовая часть" },
+          "structuralIntegrity": { "label": "Прочность корпуса", "value": { "label": "Текущая прочность" }, "max": { "label": "Макс. прочность" } },
+          "manoeuvrability": { "label": "Манёвренность" }
+        }
+      },
+      "Regiment": {
+        "FIELDS": {
+          "number": { "label": "Номер полка" },
+          "motto": { "label": "Девиз полка" },
+          "commanderName": { "label": "Командующий полком" },
+          "logistics": { "label": "Снабжение", "baseRating": { "label": "Базовый уровень снабжения" } }
+        }
+      }
+    },
+    "Item": {
+      "base": {
+        "FIELDS": {
+          "slug": { "label": "Системный ключ (slug)" },
+          "description": { "label": "Описание" },
+          "gmNotes": { "label": "Заметки Мастера" }
+        }
+      },
+      "Physical": {
+        "FIELDS": {
+          "quantity": { "label": "Количество" },
+          "weight": { "label": "Вес (кг)" },
+          "availability": { "label": "Доступность" },
+          "craftsmanship": { "label": "Качество" },
+          "equipped": { "label": "Экипировано" },
+          "stowed": { "label": "В укладке / ранце" }
+        }
+      }
+    }
+  }
+}
