@@ -37,6 +37,16 @@ import {
   evaluateCreatureTraitProfile,
   evaluateWarpInstabilityCheck
 } from "../helpers/trait-order-automation.mjs";
+import {
+  degradeCoverAp,
+  evaluateCoverProtection
+} from "../helpers/cover-environment.mjs";
+import {
+  computeAttackFacing,
+  computeHordeMagnitudeLoss,
+  resolveVehicleCriticalHit,
+  resolveWatercraftHullBreach
+} from "../helpers/vehicle-combat.mjs";
 
 const SOCKET_CHANNEL = `system.${SYSTEM_ID}`;
 
@@ -114,13 +124,34 @@ export async function applyCreatureHitToActor(targetActor, damageState, hitIndex
     }
   }
 
-  // 2. Compute Armour, Cover, Weapon Quality modifiers, Penetration, Toughness Bonus, and Net Damage
+  // 2. Compute Armour, Dual-Mode Cover + Degradation, Weapon Quality modifiers, Penetration, Toughness Bonus, and Net Damage
   const loc = hit.location || "body";
   const locArmour = targetActor.system.armour?.[loc];
-  const coverAp = Number(targetActor.system.combatState?.coverAp ?? 0);
+  const qualities = damageState.qualities ?? {};
+  const rawCoverAp = Number(targetActor.system.combatState?.coverAp ?? 0);
+  const coverEval = evaluateCoverProtection({
+    coverAp: rawCoverAp,
+    coverage: rawCoverAp >= 32 ? "enclosed" : (rawCoverAp >= 12 ? "high" : "partial"),
+    hitLocation: loc,
+    isProne: Boolean(targetActor.statuses?.has?.("prone")),
+    ignoresCover: Boolean(qualities.spray || qualities.warpWeapon)
+  });
+  const coverAp = coverEval.effectiveCoverAp;
   const effectiveAp = (locArmour?.armorPoints ?? 0) + coverAp;
   const charT = targetActor.system.characteristics?.t;
-  const qualities = damageState.qualities ?? {};
+
+  if (coverAp > 0 && targetActor.system.combatState) {
+    const deg = degradeCoverAp({
+      currentCoverAp: rawCoverAp,
+      rawDamage: hit.totalDamage,
+      penetration: damageState.penetration ?? 0,
+      isExplosive: damageState.damageType === "explosive",
+      isWreckerOrMelta: Boolean(qualities.melta || qualities.wrecker)
+    });
+    if (deg.degradedBy > 0) {
+      await targetActor.update({ "system.combatState.coverAp": deg.nextCoverAp });
+    }
+  }
 
   // Sanctified / Tainted / Warp Weapon / Gravitic
   const daemonicBonus = targetActor.system.traitsSummary?.daemonicBonus ?? 0;
@@ -220,6 +251,28 @@ export async function applyCreatureHitToActor(targetActor, damageState, hitIndex
     "system.wounds.value": postInstabilityWounds,
     "system.wounds.critical": adjustedNewCritical
   };
+
+  // Horde Magnitude Loss & Rout Test check
+  if (targetActor.type === "npc" && targetActor.system.horde?.isHorde && totalNetWounds > 0) {
+    const hordeRes = computeHordeMagnitudeLoss({
+      baseHitsDealingDamage: 1,
+      blastRating: qualities.blast?.value ?? 0,
+      isFlameOrSpray: Boolean(qualities.flame || qualities.spray),
+      isExplosive: damageState.damageType === "explosive",
+      hasPowerField: Boolean(qualities.powerField),
+      righteousFuryTriggers: hit.righteousFury ? 1 : 0,
+      currentMagnitude: targetActor.system.horde.magnitude.value,
+      maxMagnitude: targetActor.system.horde.magnitude.max
+    });
+    updates["system.horde.magnitude.value"] = hordeRes.nextMagnitude;
+    if (hordeRes.triggersRoutTest) {
+      await targetActor.rollCharacteristic?.("wp", {
+        situationalMod: hordeRes.majorRoutPenalty,
+        skipDialog: true,
+        title: `${targetActor.name} — Rout Test`
+      });
+    }
+  }
   if (totalNetWounds > 0 && targetActor.system.combatState) {
     updates["system.combatState.firstAidReceived"] = false;
   }
@@ -268,6 +321,15 @@ export async function applyVehicleHitToActor(targetVehicle, damageState, hitInde
   if (!targetVehicle || !hit) return;
 
   let facing = explicitFacing;
+  if (!facing) {
+    // Auto-calculate Facing from Attacker Token -> Vehicle Token geometry if both tokens are on canvas!
+    const atkActor = damageState.actorUuid ? await fromUuid(damageState.actorUuid) : null;
+    const atkTok = atkActor?.getActiveTokens?.()?.[0];
+    const vehTok = targetVehicle.getActiveTokens?.()?.[0];
+    if (atkTok?.center && vehTok?.center) {
+      facing = computeAttackFacing(atkTok.center, vehTok.center, vehTok.document?.rotation ?? 0);
+    }
+  }
   if (!facing) {
     const { DialogV2 } = foundry.applications.api;
     const content = `
@@ -323,6 +385,23 @@ export async function applyVehicleHitToActor(targetVehicle, damageState, hitInde
     "system.structuralIntegrity.value": applied.newSI,
     "system.structuralIntegrity.critical": applied.newCritical
   });
+
+  if (applied.newCritical > (targetVehicle.system.structuralIntegrity.critical ?? 0) || applied.triggersRighteousFuryCrit) {
+    const vCrit = resolveVehicleCriticalHit({ hitLocation: hit.vehicleLocation || "hull", critTotal: Math.max(1, applied.newCritical) });
+    const critUpdates = {};
+    if (vCrit.immobilised) critUpdates["system.status.immobilised"] = true;
+    if (vCrit.onFire) critUpdates["system.status.onFire"] = true;
+    if (vCrit.outOfControl) critUpdates["system.status.outOfControl"] = true;
+    if (Object.keys(critUpdates).length > 0) await targetVehicle.update(critUpdates);
+  }
+
+  if (targetVehicle.system.locomotion === "watercraft" && applied.netDamage > 0) {
+    const sink = resolveWatercraftHullBreach({
+      currentSinkingProgress: targetVehicle.system.sinkingProgress ?? 0,
+      hullBreached: true
+    });
+    await targetVehicle.update({ "system.sinkingProgress": sink.sinkingProgress });
+  }
 
   if (applied.newCritical > 0 || applied.triggersRighteousFuryCrit) {
     await rollCriticalInjury(targetVehicle, {

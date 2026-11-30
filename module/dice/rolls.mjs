@@ -39,6 +39,15 @@ import {
   computePassiveTalentDamageModifiers
 } from "../helpers/talent-automation.mjs";
 import { evaluateCreatureTraitProfile } from "../helpers/trait-order-automation.mjs";
+import {
+  computeGravityEffects,
+  computeVisibilityModifiers
+} from "../helpers/cover-environment.mjs";
+import {
+  computeAltitudeBandMatrix,
+  computeFormationBonus,
+  computeVehicleSpeedModifiers
+} from "../helpers/vehicle-combat.mjs";
 import { lookupPerilsOfTheWarp, lookupWarpPhenomena } from "./warp-tables.mjs";
 
 const TPL = {
@@ -527,8 +536,10 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
   const measuredDistance = !isMelee && attackerToken && firstTargetToken
     ? measureTokenDistanceMeters(attackerToken, firstTargetToken)
     : null;
-  const smartRange = !isMelee && measuredDistance !== null && sys.effectiveRange > 0
-    ? computeSmartRangeBracket(measuredDistance, sys.effectiveRange)
+  const gravity = computeGravityEffects(globalThis.canvas?.scene?.getFlag?.("only-war", "gravity") || "normal");
+  const scaledWeaponRange = Math.round((sys.effectiveRange ?? 0) * gravity.rangeMultiplier);
+  const smartRange = !isMelee && measuredDistance !== null && scaledWeaponRange > 0
+    ? computeSmartRangeBracket(measuredDistance, scaledWeaponRange)
     : null;
 
   let attackMode = options.attackMode ?? "standard";
@@ -683,6 +694,26 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
   });
 
   // Heavy unbraced penalty (-30 unless braced or Bulging Biceps), sight/predictor mod bonuses, Two-Weapon, Anti-Air, Ogryn-Proof
+  const sceneDarkness = Number(globalThis.canvas?.scene?.environment?.darknessLevel ?? 0);
+  const visMods = !isMelee
+    ? computeVisibilityModifiers({ darknessLevel: sceneDarkness, ignoresDarkness: Boolean(sys.ignoresDarkness) })
+    : { totalModifier: 0 };
+  const vehicleSpeedMod = actor.type === "vehicle"
+    ? computeVehicleSpeedModifiers(actor.system.speed?.currentState).crewBsMod
+    : 0;
+  const targetVehicleEvadeMod = targetActor?.type === "vehicle"
+    ? computeVehicleSpeedModifiers(targetActor.system.speed?.currentState).enemyHitMod
+    : 0;
+  const formBonus = actor.type === "vehicle"
+    ? computeFormationBonus(actor.system.formation?.type, 2).bsBonus
+    : 0;
+  const altMod = (actor.system?.isAircraft || targetActor?.system?.isAircraft)
+    ? computeAltitudeBandMatrix(
+        actor.system?.flight?.altitude ?? "grounded",
+        targetActor?.system?.flight?.altitude ?? "grounded",
+        { isSkyfireWeapon: Boolean(effQualities.skyfire) }
+      ).hitModifier
+    : 0;
   const heavyUnbracedPenalty = (!isMelee && sys.weaponClass === "heavy" && !sys.isEffectivelyBraced && !talentAtk.autoBraced) ? -30 : 0;
   const modBonus = !isMelee
     ? ((attackMode === "standard" ? (sys.modSingleShotBonus ?? 0) : 0)
@@ -737,7 +768,7 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
     heavyUnbracedPenalty,
     fatiguePenalty: actor.system.fatigue?.testPenalty ?? 0,
     targetSizeMod,
-    situationalMod: situationalMod + condMods.modifier + twoWeaponCalc.mainHandMod + antiAirMod + ogrynCalc.hitPenalty
+    situationalMod: situationalMod + condMods.modifier + twoWeaponCalc.mainHandMod + antiAirMod + ogrynCalc.hitPenalty + visMods.totalModifier + vehicleSpeedMod + targetVehicleEvadeMod + formBonus + altMod
   });
 
   const roll = isSpray ? await new Roll("0").evaluate() : await new Roll("1d100").evaluate();

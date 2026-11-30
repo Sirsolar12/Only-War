@@ -38,13 +38,16 @@ import {
   OnlyWarCombatant,
   OnlyWarItem
 } from "./module/documents/_module.mjs";
+import { registerOnlyWarRegionBehaviors } from "./module/canvas/region-behaviors.mjs";
 import * as combatRules from "./module/helpers/combat-rules.mjs";
+import * as coverEnvironment from "./module/helpers/cover-environment.mjs";
 import * as inventoryAutomation from "./module/helpers/inventory-automation.mjs";
 import * as psykanaAutomation from "./module/helpers/psykana-automation.mjs";
 import * as rules from "./module/helpers/rules.mjs";
 import * as talentAutomation from "./module/helpers/talent-automation.mjs";
 import * as testResolution from "./module/helpers/test-resolution.mjs";
 import * as traitOrderAutomation from "./module/helpers/trait-order-automation.mjs";
+import * as vehicleCombat from "./module/helpers/vehicle-combat.mjs";
 import * as weaponQualities from "./module/helpers/weapon-qualities.mjs";
 import * as wizardLogic from "./module/helpers/wizard-logic.mjs";
 
@@ -99,6 +102,8 @@ Hooks.once("init", () => {
     traitOrderAutomation,
     inventoryAutomation,
     psykanaAutomation,
+    vehicleCombat,
+    coverEnvironment,
     wizardLogic,
     rolls,
     placeAreaRegion,
@@ -141,6 +146,8 @@ Hooks.once("init", () => {
     regimentOption: RegimentOptionData,
     injury: InjuryData
   });
+
+  registerOnlyWarRegionBehaviors();
 
   // Register ApplicationV2 Document Sheets (Foundry VTT v14)
   const { DocumentSheetConfig } = foundry.applications.apps;

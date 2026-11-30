@@ -21,6 +21,12 @@
       "specialty": "Specialty",
       "regimentOption": "Regiment Option",
       "injury": "Injury / Disorder / Mutation"
+    },
+    "RegionBehavior": {
+      "minefield": "Minefield (Only War)",
+      "promethiumFire": "Promethium Fire (Only War)",
+      "toxicGas": "Toxic Gas / Radiation (Only War)",
+      "destructibleCover": "Destructible Cover (Only War)"
     }
   },
   "ONLY_WAR": {
@@ -992,7 +998,17 @@
       "front": "Front",
       "side": "Side",
       "rear": "Rear",
-      "gunner": "Gunner"
+      "gunner": "Gunner",
+      "hullDown": "Hull-Down",
+      "speedState": "Speed State",
+      "formation": "Formation",
+      "evasiveManoeuvre": "Evasive Manoeuvre",
+      "ramAttack": "Ram / Tank Shock",
+      "damageControl": "Extinguish / Repair",
+      "carpetBomb": "Carpet Bombing",
+      "passengers": "Passenger Compartment",
+      "embark": "Embark",
+      "disembark": "Disembark"
     },
     "Dialog": {
       "roll": "Roll d100",
@@ -1494,10 +1510,14 @@
     },
     "Cover": {
       "none": "No Cover (0 AP)",
-      "light": "Light Cover (4 AP — wood, brush)",
-      "medium": "Medium Cover (8 AP — sandbags, brick)",
-      "heavy": "Heavy Cover (16 AP — rockcrete, flakboard)",
-      "fortified": "Fortified (32 AP — bunker, plasteel)"
+      "light": "Light Wood / Furniture (4 AP)",
+      "sandbags": "Sandbag Parapet (8 AP)",
+      "masonry": "Masonry / Ruin Wall (12 AP)",
+      "rockrete": "Rockrete / Plasteel (16 AP)",
+      "bunker": "Bunker / Pillbox (32 AP)",
+      "medium": "Medium Cover (8 AP)",
+      "heavy": "Heavy Cover (16 AP)",
+      "fortified": "Fortified / Bunker (32 AP)"
     },
     "DuelStance": {
       "none": "No Duel Stance",
@@ -1593,6 +1613,13 @@
       "overThreeMonth": "Over 3 Months (+10)",
       "overOneYear": "Over 1 Year (+20)",
       "veteranYears": "Multi-Year Veterans (+30)"
+    },
+    "Region": {
+      "minefield": "Minefield",
+      "minefieldTriggered": "Mine Detonation!",
+      "promethiumFire": "Promethium Fire",
+      "toxicHazard": "Environmental Hazard",
+      "destructibleCover": "Destructible Cover"
     }
   }
 }
