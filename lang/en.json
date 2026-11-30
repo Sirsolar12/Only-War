@@ -1069,7 +1069,8 @@
       "saveToxic": "Toughness vs Toxic",
       "scatter": "Scatter",
       "shockTable": "Shock Table",
-      "weaponDropped": "weapon dropped"
+      "weaponDropped": "weapon dropped",
+      "channelForce": "Channel Force Strike"
     },
     "Notify": {
       "weaponJammed": "Weapon is jammed! Clear the jam first.",
@@ -1228,7 +1229,12 @@
       "coverAp": "Cover (AP)",
       "firstAid": "First Aid",
       "resetRound": "New Turn",
-      "tacticalRound": "Tactical Round & Actions"
+      "tacticalRound": "Tactical Round & Actions",
+      "specialtyAbility": "Specialty Ability",
+      "dropRucksack": "Drop Rucksack (Free)",
+      "useGear": "Use Chem / Gadget",
+      "sustainPower": "Sustain",
+      "spawnCompanion": "Spawn / Open Companion"
     },
     "Phenomena": {
       "darkForeboding": {

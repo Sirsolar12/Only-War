@@ -1,5 +1,9 @@
 import { ONLY_WAR } from "../../config.mjs";
 import { placeAreaRegion } from "../../canvas/regions.mjs";
+import {
+  getActorContextualTalents,
+  getActorTriggeredTalents
+} from "../../helpers/talent-automation.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -38,6 +42,12 @@ export default class BaseOnlyWarActorSheet extends HandlebarsApplicationMixin(Ac
       spendFateHeal: BaseOnlyWarActorSheet.#onSpendFateHeal,
       spendFateInit: BaseOnlyWarActorSheet.#onSpendFateInit,
       resetRoundState: BaseOnlyWarActorSheet.#onResetRoundState,
+      toggleSustainedPower: BaseOnlyWarActorSheet.#onToggleSustainedPower,
+      useConsumable: BaseOnlyWarActorSheet.#onUseConsumable,
+      dropRucksack: BaseOnlyWarActorSheet.#onDropRucksack,
+      triggerTalent: BaseOnlyWarActorSheet.#onTriggerTalent,
+      activateSpecialty: BaseOnlyWarActorSheet.#onActivateSpecialty,
+      spawnCompanion: BaseOnlyWarActorSheet.#onSpawnCompanion,
       createEffect: BaseOnlyWarActorSheet.#onCreateEffect,
       editEffect: BaseOnlyWarActorSheet.#onEditEffect,
       toggleEffect: BaseOnlyWarActorSheet.#onToggleEffect,
@@ -165,8 +175,11 @@ export default class BaseOnlyWarActorSheet extends HandlebarsApplicationMixin(Ac
       }));
     }
 
-    // Active Effects V2 list
+    // Active Effects V2 list & Stage 8 automation views
     context.effects = [...(this.actor.effects ?? [])];
+    context.triggeredTalents = getActorTriggeredTalents(this.actor);
+    context.contextualTalents = getActorContextualTalents(this.actor);
+    context.sustainedSet = new Set(this.actor.system?.psy?.sustained ?? []);
 
     return context;
   }
@@ -251,8 +264,42 @@ export default class BaseOnlyWarActorSheet extends HandlebarsApplicationMixin(Ac
     if (!this.isEditable) return;
     const item = this._getEmbeddedItem(target);
     if (item && item.type === "order") {
-      await item.update({ "system.active": !item.system.active });
+      if (this.actor.toggleOrderEffect) await this.actor.toggleOrderEffect(item);
+      else await item.update({ "system.active": !item.system.active });
     }
+  }
+
+  static async #onToggleSustainedPower(_event, target) {
+    if (!this.isEditable) return;
+    const item = this._getEmbeddedItem(target);
+    if (item && item.type === "psychicPower") {
+      await this.actor.toggleSustainedPower?.(item.id);
+    }
+  }
+
+  static async #onUseConsumable(_event, target) {
+    if (!this.isEditable) return;
+    const item = this._getEmbeddedItem(target);
+    if (item) await this.actor.useConsumableOrGadget?.(item.id);
+  }
+
+  static async #onDropRucksack() {
+    if (!this.isEditable) return;
+    await this.actor.dropRucksack?.();
+  }
+
+  static async #onTriggerTalent(_event, target) {
+    const slug = target.dataset.slug;
+    if (slug) await this.actor.triggerTalentAction?.(slug);
+  }
+
+  static async #onActivateSpecialty() {
+    await this.actor.activateSpecialtyAbility?.();
+  }
+
+  static async #onSpawnCompanion() {
+    if (!this.isEditable) return;
+    await this.actor.spawnCompanion?.();
   }
 
   static async #onToggleInjuryHealed(_event, target) {

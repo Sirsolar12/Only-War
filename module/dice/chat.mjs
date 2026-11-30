@@ -28,6 +28,15 @@ import {
   rollReactionTest,
   rollWarpTable
 } from "./rolls.mjs";
+import {
+  computeOpposedPsychicDefense,
+  resolveForceWeaponChannel
+} from "../helpers/psykana-automation.mjs";
+import { computePassiveSurvivabilityModifiers } from "../helpers/talent-automation.mjs";
+import {
+  evaluateCreatureTraitProfile,
+  evaluateWarpInstabilityCheck
+} from "../helpers/trait-order-automation.mjs";
 
 const SOCKET_CHANNEL = `system.${SYSTEM_ID}`;
 
@@ -176,6 +185,12 @@ export async function applyCreatureHitToActor(targetActor, damageState, hitIndex
   const totalNetWounds = applied.netDamage + corrosiveOverflow;
   const finalWounds = Math.max(0, targetActor.system.wounds.value - totalNetWounds);
 
+  // True Grit reduces incoming Critical Damage increase by TB (min 1)
+  const prevCrit = targetActor.system.wounds.critical ?? 0;
+  const critIncrease = Math.max(0, applied.newCritical - prevCrit);
+  const surv = computePassiveSurvivabilityModifiers(targetActor, { incomingCritical: critIncrease });
+  const adjustedNewCritical = critIncrease > 0 ? prevCrit + surv.reducedCritical : applied.newCritical;
+
   // Optional Troop instant kill on Righteous Fury (Core p. 16)
   const instantKillTroop = Boolean(
     applied.triggersRighteousFuryCrit
@@ -184,9 +199,26 @@ export async function applyCreatureHitToActor(targetActor, damageState, hitIndex
       && targetActor.system.autoKillOnRighteousFury
   );
 
+  // Warp Instability check for Daemons suffering >= 1 net wound
+  let warpBanished = false;
+  let postInstabilityWounds = instantKillTroop ? 0 : finalWounds;
+  const traitProf = evaluateCreatureTraitProfile(targetActor);
+  if (totalNetWounds > 0 && traitProf.hasWarpInstability && postInstabilityWounds > 0) {
+    const wpRoll = await new Roll("1d100").evaluate();
+    const instab = evaluateWarpInstabilityCheck({
+      wpRoll: wpRoll.total,
+      wpTotal: targetActor.system.characteristics?.wp?.total ?? 30,
+      currentWounds: postInstabilityWounds
+    });
+    if (!instab.passed) {
+      postInstabilityWounds = instab.remainingWounds;
+      warpBanished = instab.banished;
+    }
+  }
+
   const updates = {
-    "system.wounds.value": instantKillTroop ? 0 : finalWounds,
-    "system.wounds.critical": applied.newCritical
+    "system.wounds.value": postInstabilityWounds,
+    "system.wounds.critical": adjustedNewCritical
   };
   if (totalNetWounds > 0 && targetActor.system.combatState) {
     updates["system.combatState.firstAidReceived"] = false;
@@ -209,14 +241,13 @@ export async function applyCreatureHitToActor(targetActor, damageState, hitIndex
     await targetActor.toggleStatusEffect?.("prone", { active: true });
   }
 
-  if (instantKillTroop || (finalWounds <= 0 && applied.newCritical >= 10)) {
+  if (instantKillTroop || warpBanished || (postInstabilityWounds <= 0 && adjustedNewCritical >= 10)) {
     await targetActor.toggleStatusEffect?.("dead", { active: true });
   }
 
   // Auto-roll Critical Table when Critical Damage increases or Righteous Fury triggers!
-  const prevCrit = targetActor.system.wounds.critical ?? 0;
-  if (!instantKillTroop && (applied.newCritical > prevCrit || applied.triggersRighteousFuryCrit)) {
-    const critTotal = Math.max(1, applied.newCritical || hit.critRoll || 1);
+  if (!instantKillTroop && !warpBanished && (adjustedNewCritical > prevCrit || applied.triggersRighteousFuryCrit)) {
+    const critTotal = Math.max(1, adjustedNewCritical || hit.critRoll || 1);
     await rollCriticalInjury(targetActor, {
       damageType: damageState.damageType || "impact",
       hitLocation: loc,
@@ -457,6 +488,12 @@ async function handleReplyOpposed(message) {
     const skInfo = defender.getSkillTarget(skillKey);
     defTarget = skInfo.target;
     defUnnaturalDoS = skInfo.unnaturalDoS;
+  } else if (state.kind === "psychic") {
+    const psyDef = computeOpposedPsychicDefense({
+      defender,
+      baseCharacteristicTotal: defTarget
+    });
+    defTarget = psyDef.effectiveTarget;
   }
 
   const roll = await new Roll("1d100").evaluate();
@@ -634,6 +671,29 @@ export function registerChatHooks() {
           }
         } else if (action === "qualitySave") {
           await handleQualitySave(btn.dataset.quality, Number(btn.dataset.rating || 0));
+        } else if (action === "channelForce" && state) {
+          const attacker = state.actorUuid ? await fromUuid(state.actorUuid) : null;
+          const targets = resolveTargetActors(a => a.type === "character" || a.type === "npc");
+          if (attacker && targets.length > 0) {
+            const target = targets[0];
+            const pRoll = await new Roll("1d100").evaluate();
+            const tRoll = await new Roll("1d100").evaluate();
+            const d10Roll = await new Roll("5d10").evaluate();
+            const d10Faces = d10Roll.dice[0]?.results?.map(r => r.result) ?? [5, 5, 5, 5, 5];
+            const ch = resolveForceWeaponChannel({
+              psykerRoll: pRoll.total,
+              psykerWP: attacker.system.characteristics?.wp?.total ?? 40,
+              psykerWPB: attacker.system.characteristics?.wp?.bonus ?? 4,
+              targetRoll: tRoll.total,
+              targetWP: target.system.characteristics?.wp?.total ?? 30,
+              targetWPB: target.system.characteristics?.wp?.bonus ?? 3,
+              d10Results: d10Faces
+            });
+            if (ch.channeled) {
+              await target.update({ "system.wounds.value": Math.max(0, target.system.wounds.value - ch.extraUnsoakedWounds) });
+              ui?.notifications?.info(`${attacker.name} → ${target.name}: −${ch.extraUnsoakedWounds} (${game.i18n.localize("ONLY_WAR.Roll.channelForce")})`);
+            }
+          }
         } else if (action === "placeRegion") {
           const regionDoc = await placeAreaRegion({
             shapeType: btn.dataset.shape || "circle",

@@ -1069,7 +1069,8 @@
       "saveToxic": "Стойкость от Токсина",
       "scatter": "Снос",
       "shockTable": "Таблица Шока",
-      "weaponDropped": "оружие выронено"
+      "weaponDropped": "оружие выронено",
+      "channelForce": "Направить Варп-удар"
     },
     "Notify": {
       "weaponJammed": "Оружие заклинило! Сначала устраните клин.",
@@ -1228,7 +1229,12 @@
       "coverAp": "Укрытие (ОБ)",
       "firstAid": "Первая помощь",
       "resetRound": "Новый ход",
-      "tacticalRound": "Тактический раунд и действия"
+      "tacticalRound": "Тактический раунд и действия",
+      "specialtyAbility": "Способность специальности",
+      "dropRucksack": "Сбросить вещмешок (СвД)",
+      "useGear": "Применить препарат / гаджет",
+      "sustainPower": "Поддерживать",
+      "spawnCompanion": "Создать / Открыть спутника"
     },
     "Phenomena": {
       "darkForeboding": {

@@ -28,6 +28,17 @@ import {
   resolvePlasmaOverheat,
   resolvePowerFieldWeaponBreak
 } from "../helpers/weapon-qualities.mjs";
+import { detectBestToolBonusForSkill } from "../helpers/inventory-automation.mjs";
+import {
+  computeForceWeaponBonuses,
+  resolvePsychicAttackHits,
+  resolveWarpPhenomenaMitigation
+} from "../helpers/psykana-automation.mjs";
+import {
+  computePassiveTalentAttackModifiers,
+  computePassiveTalentDamageModifiers
+} from "../helpers/talent-automation.mjs";
+import { evaluateCreatureTraitProfile } from "../helpers/trait-order-automation.mjs";
 import { lookupPerilsOfTheWarp, lookupWarpPhenomena } from "./warp-tables.mjs";
 
 const TPL = {
@@ -264,8 +275,9 @@ export async function rollSkillTest(actor, skillKey, options = {}) {
   }
 
   const assist = computeAssistanceModifiers({ hasComradeAssist, alliedAssistants });
+  const toolInfo = detectBestToolBonusForSkill(actor, skillKey);
   const diffMod = ONLY_WAR.DIFFICULTIES[difficulty]?.modifier ?? 0;
-  const rawTarget = skillInfo.target + diffMod + situationalMod + assist.targetBonus + fateBonus;
+  const rawTarget = skillInfo.target + diffMod + situationalMod + assist.targetBonus + fateBonus + toolInfo.toolBonus;
   const effectiveTarget = Math.max(1, Math.min(100, rawTarget));
 
   const roll = await new Roll("1d100").evaluate();
@@ -282,6 +294,7 @@ export async function rollSkillTest(actor, skillKey, options = {}) {
   ];
   if (skillInfo.fatigueModifier !== 0) breakdown.push({ label: game.i18n.localize("ONLY_WAR.Status.fatigued"), value: skillInfo.fatigueModifier });
   if (diffMod !== 0) breakdown.push({ label: game.i18n.localize(ONLY_WAR.DIFFICULTIES[difficulty].label), value: diffMod });
+  if (toolInfo.toolBonus !== 0 && toolInfo.toolName) breakdown.push({ label: toolInfo.toolName, value: toolInfo.toolBonus });
   if (assist.targetBonus !== 0) breakdown.push({ label: game.i18n.localize("ONLY_WAR.Dialog.assistCount"), value: assist.targetBonus });
   if (fateBonus !== 0) breakdown.push({ label: game.i18n.localize("ONLY_WAR.FateUse.bonus10"), value: fateBonus });
   if (situationalMod !== 0) breakdown.push({ label: game.i18n.localize("ONLY_WAR.Dialog.situationalMod"), value: situationalMod });
@@ -661,13 +674,25 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
     hasTargetSelection: actor.hasTalent?.("target-selection") ?? false
   });
 
-  // Heavy unbraced penalty (-30), sight/predictor mod bonuses, Two-Weapon, Anti-Air, Ogryn-Proof
-  const heavyUnbracedPenalty = (!isMelee && sys.weaponClass === "heavy" && !sys.isEffectivelyBraced) ? -30 : 0;
+  // Passive Talent Attack Modifiers (Weapon Training, Expertise/Mastery, Marksman, Bulging Biceps, Deadeye/Sharpshooter, Hatred)
+  const talentAtk = computePassiveTalentAttackModifiers(actor, weapon, {
+    attackMode,
+    rangeBracket,
+    isMelee,
+    targetActor
+  });
+
+  // Heavy unbraced penalty (-30 unless braced or Bulging Biceps), sight/predictor mod bonuses, Two-Weapon, Anti-Air, Ogryn-Proof
+  const heavyUnbracedPenalty = (!isMelee && sys.weaponClass === "heavy" && !sys.isEffectivelyBraced && !talentAtk.autoBraced) ? -30 : 0;
   const modBonus = !isMelee
     ? ((attackMode === "standard" ? (sys.modSingleShotBonus ?? 0) : 0)
       + ((attackMode === "semi" || attackMode === "full") ? (sys.modBurstBonus ?? 0) : 0))
     : 0;
-  const effectiveRangeBracket = (!isMelee && sys.ignoresLongRangeOnFullAim && aim === "full" && (rangeBracket === "long" || rangeBracket === "extreme"))
+  const effectiveRangeBracket = (
+    !isMelee
+      && (talentAtk.ignoresLongExtremeRange || (sys.ignoresLongRangeOnFullAim && aim === "full"))
+      && (rangeBracket === "long" || rangeBracket === "extreme")
+  )
     ? "normal"
     : rangeBracket;
 
@@ -703,11 +728,12 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
     aim,
     rangeBracket: effectiveRangeBracket,
     isMelee,
-    craftsmanshipHitBonus: (sys.craftsmanshipHitBonus ?? 0) + modBonus,
+    craftsmanshipHitBonus: (sys.craftsmanshipHitBonus ?? 0) + modBonus + talentAtk.hitModifier,
     isTwinLinked: Boolean(effQualities.twinLinked),
     isAccurate: Boolean(effQualities.accurate),
     isInaccurate: Boolean(effQualities.inaccurate),
     isScatter: Boolean(effQualities.scatter),
+    untrainedPenalty: talentAtk.untrainedPenalty,
     heavyUnbracedPenalty,
     fatiguePenalty: actor.system.fatigue?.testPenalty ?? 0,
     targetSizeMod,
@@ -980,6 +1006,28 @@ export async function rollDamageFromState(state, options = {}) {
     }
     const hordeDice = actor.system.horde?.damageBonusDice ?? 0;
     effQualities = sys.effectiveQualities ?? sys.qualities ?? {};
+    const isMelee = sys.weaponClass === "melee";
+
+    // Passive Talent Damage & Penetration bonuses (Crushing Blow, Mighty Shot, Hammer Blow, Tank Hunter, Giant Killer)
+    const firstTargetActor = [...(game.user?.targets ?? [])][0]?.actor ?? null;
+    const talentDmg = computePassiveTalentDamageModifiers(actor, weapon, {
+      isMelee,
+      aim: state.aim ?? "none",
+      attackMode: state.attackMode ?? "standard",
+      targetActor: firstTargetActor,
+      hitDoS
+    });
+    // Force Weapon (+PR Damage & +PR Penetration when wielded by a Psyker)
+    const forceBonus = computeForceWeaponBonuses({
+      psyRating: actor.system.psy?.effectiveRating ?? actor.system.psy?.rating ?? 0,
+      hasForceQuality: Boolean(effQualities.force || sys.weaponGroup === "force")
+    });
+    // Brutal Charge (+X damage on Charge)
+    const traitProf = evaluateCreatureTraitProfile(actor);
+    const brutalBonus = (isMelee && state.attackMode === "charge") ? traitProf.brutalChargeBonus : 0;
+
+    extraBonus += talentDmg.flatDamageBonus + forceBonus.damageBonus + brutalBonus;
+
     let accurateBonusDice = 0;
     if (effQualities.accurate && state.aim !== "none" && state.attackMode === "standard" && hitDoS >= 3) {
       accurateBonusDice = Math.min(2, Math.floor((hitDoS - 1) / 2));
@@ -990,7 +1038,7 @@ export async function rollDamageFromState(state, options = {}) {
       formula = `${parsed.diceCount + extraDice}d${parsed.dieFaces}${parsed.flatBonus >= 0 ? `+${parsed.flatBonus}` : parsed.flatBonus}`;
     }
     damageType = sys.effectiveDamageType ?? sys.damage.type;
-    penetration = sys.effectivePenetration ?? sys.penetration;
+    penetration = (sys.effectivePenetration ?? sys.penetration) + talentDmg.penBonus + forceBonus.penBonus;
   } else if (state.kind === "psychic") {
     const power = actor.items.get(state.powerId);
     if (!power) return null;
@@ -1090,6 +1138,11 @@ export async function rollDamageFromState(state, options = {}) {
     qualitySaveButtons.push({ key: "haywire", rating: r, label: `${game.i18n.localize("ONLY_WAR.Roll.rollHaywire")} (${r})` });
   }
 
+  const canChannelForce = Boolean(
+    (effQualities.force || (state.kind === "attack" && actor.items.get(state.weaponId)?.system?.weaponGroup === "force"))
+      && (actor.system.psy?.rating ?? 0) > 0
+  );
+
   const damageState = {
     kind: "damage",
     actorUuid: actor.uuid,
@@ -1101,6 +1154,7 @@ export async function rollDamageFromState(state, options = {}) {
     qualities: effQualities,
     activeQualityBadges,
     qualitySaveButtons,
+    canChannelForce,
     fellingRating: effQualities.felling?.value ?? 0,
     hasRazorSharp: Boolean(effQualities.razorSharp),
     isMeltaShortRange: Boolean(effQualities.melta) && (state.rangeBracket === "pointBlank" || state.rangeBracket === "short"),
@@ -1289,6 +1343,15 @@ export async function rollPsychicPower(actor, power, options = {}) {
     }
   }
 
+  const castAttackMode = sys.attack?.mode || options.castMode || "bolt";
+  const psyHits = resolvePsychicAttackHits({
+    castMode: castAttackMode,
+    success: focusOutcome.success,
+    dos: focusOutcome.dos,
+    effectivePR: focusOutcome.effectivePR,
+    firstHitLocation: hitLoc
+  });
+
   const hasFateLeft = (actor.system.fate?.value ?? 0) > 0;
   const state = {
     kind: "psychic",
@@ -1308,7 +1371,7 @@ export async function rollPsychicPower(actor, power, options = {}) {
     isOpposed: Boolean(sys.focusPower?.opposed),
     opposedCharKey: sys.focusPower?.opposedCharacteristic || "wp",
     opposedSkillKey: sys.focusPower?.opposedSkill || "",
-    hitLocations: [hitLoc],
+    hitLocations: psyHits.hitLocations.length ? psyHits.hitLocations : [hitLoc],
     triggersPhenomena: focusOutcome.triggersPhenomena,
     phenomenaModifier: focusOutcome.phenomenaModifier,
     gainsFatigue: focusOutcome.gainsFatigue,
@@ -1341,14 +1404,29 @@ export async function rollPsychicPower(actor, power, options = {}) {
  */
 export async function rollWarpTable({ actor = null, modifier = 0, isPerils = false, messageMode } = {}) {
   const roll = await new Roll("1d100").evaluate();
-  const total = roll.total + Number(modifier ?? 0);
+  const hasFavoured = !isPerils && Boolean(actor?.hasTalent?.("favoured-by-the-warp"));
+  const roll2 = hasFavoured ? await new Roll("1d100").evaluate() : roll;
+  const hasOverseerOrder = !isPerils && Boolean(
+    actor?.items?.some?.(i => i.type === "order" && i.system.active && /надзирател|overseer/i.test(i.name))
+  );
+  const mitigated = !isPerils
+    ? resolveWarpPhenomenaMitigation({
+        roll1: roll.total,
+        roll2: roll2.total,
+        baseModifier: Number(modifier ?? 0),
+        hasFavouredByTheWarp: hasFavoured,
+        hasSanctioningOverseerOrder: hasOverseerOrder
+      })
+    : { chosenRoll: roll.total, finalTotal: roll.total + Number(modifier ?? 0) };
+
+  const total = mitigated.finalTotal;
   const entry = isPerils ? lookupPerilsOfTheWarp(total) : lookupWarpPhenomena(total);
   const ns = isPerils ? "Perils" : "Phenomena";
 
   const content = await foundry.applications.handlebars.renderTemplate(TPL.phenomena, {
     title: game.i18n.localize(isPerils ? "ONLY_WAR.Roll.perilsTitle" : "ONLY_WAR.Roll.phenomenaTitle"),
     rollTotal: total,
-    baseRoll: roll.total,
+    baseRoll: mitigated.chosenRoll,
     modifier: Number(modifier ?? 0),
     entryTitle: game.i18n.localize(`ONLY_WAR.${ns}.${entry.key}.title`),
     entryText: game.i18n.localize(`ONLY_WAR.${ns}.${entry.key}.text`),

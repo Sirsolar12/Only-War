@@ -53,7 +53,19 @@
       <button type="button" class="ow-mini-btn" data-action="spendFateInit">
         <i class="fa-solid fa-bolt-lightning"></i> {{localize "ONLY_WAR.FateUse.initiative10"}}
       </button>
+      <button type="button" class="ow-mini-btn" data-action="activateSpecialty">
+        <i class="fa-solid fa-star-of-life"></i> {{localize "ONLY_WAR.Sheet.specialtyAbility"}}
+      </button>
     </div>
+    {{#if triggeredTalents.length}}
+      <div class="ow-card-actions">
+        {{#each triggeredTalents}}
+          <button type="button" class="ow-mini-btn" data-action="triggerTalent" data-slug="{{this.slug}}">
+            <i class="fa-solid fa-bolt"></i> {{this.name}}
+          </button>
+        {{/each}}
+      </div>
+    {{/if}}
   </div>
 
   <div class="ow-panel">

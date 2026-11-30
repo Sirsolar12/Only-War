@@ -39,8 +39,12 @@ import {
   OnlyWarItem
 } from "./module/documents/_module.mjs";
 import * as combatRules from "./module/helpers/combat-rules.mjs";
+import * as inventoryAutomation from "./module/helpers/inventory-automation.mjs";
+import * as psykanaAutomation from "./module/helpers/psykana-automation.mjs";
 import * as rules from "./module/helpers/rules.mjs";
+import * as talentAutomation from "./module/helpers/talent-automation.mjs";
 import * as testResolution from "./module/helpers/test-resolution.mjs";
+import * as traitOrderAutomation from "./module/helpers/trait-order-automation.mjs";
 import * as weaponQualities from "./module/helpers/weapon-qualities.mjs";
 import * as wizardLogic from "./module/helpers/wizard-logic.mjs";
 
@@ -91,6 +95,10 @@ Hooks.once("init", () => {
     combatRules,
     testResolution,
     weaponQualities,
+    talentAutomation,
+    traitOrderAutomation,
+    inventoryAutomation,
+    psykanaAutomation,
     wizardLogic,
     rolls,
     placeAreaRegion,

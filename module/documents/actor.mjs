@@ -10,6 +10,19 @@ import {
 } from "../dice/rolls.mjs";
 import { computeMedicaeFirstAid } from "../helpers/test-resolution.mjs";
 import { computeCombatTurnStartTick } from "../helpers/weapon-qualities.mjs";
+import {
+  computeDropRucksackRelief,
+  resolveChemDose,
+  resolveGadgetEffect
+} from "../helpers/inventory-automation.mjs";
+import { buildSustainedPowerEffect } from "../helpers/psykana-automation.mjs";
+import { TALENT_TRIGGERS } from "../helpers/talent-automation.mjs";
+import {
+  SPECIALTY_ABILITIES,
+  buildCompanionActorData,
+  buildOrderEffectChanges
+} from "../helpers/trait-order-automation.mjs";
+import { placeAreaRegion } from "../canvas/regions.mjs";
 
 /**
  * Custom Actor Document class for Only War (Foundry VTT v14).
@@ -347,11 +360,299 @@ export default class OnlyWarActor extends Actor {
     if (tick.nextStunRounds === 0 && (this.system.combatState.stunRounds ?? 0) > 0) {
       await this.toggleStatusEffect?.("stunned", { active: false });
     }
+    if ((tick.nextStunRounds > 0 || this.system.fatigue?.isUnconscious) && this.system.psy?.sustained?.length > 0) {
+      await this.clearAllSustainedPowers();
+    }
     if (tick.bledOut) {
       await this.toggleStatusEffect?.("dead", { active: true });
     }
 
     return tick;
+  }
+
+  /**
+   * Toggle a Sustained Psychic Power on/off, syncing `system.psy.sustained` and its `@pr` `ActiveEffect V2`!
+   */
+  async toggleSustainedPower(powerId) {
+    const power = this.items.get(powerId);
+    if (!power || power.type !== "psychicPower" || !this.system.psy) return false;
+
+    const current = [...(this.system.psy.sustained ?? [])];
+    const isActive = current.includes(powerId);
+
+    if (isActive) {
+      const next = current.filter(id => id !== powerId);
+      await this.update({ "system.psy.sustained": next });
+      for (const ef of [...(this.effects ?? [])]) {
+        if (ef.flags?.["only-war"]?.sustainedPowerId === powerId) {
+          await ef.delete();
+        }
+      }
+      return false;
+    }
+
+    const next = [...current, powerId];
+    await this.update({ "system.psy.sustained": next });
+    const effPR = Math.max(1, this.system.psy.effectiveRating || this.system.psy.rating || 1);
+    const efData = buildSustainedPowerEffect(power, effPR);
+    await ActiveEffect.implementation.create(efData, { parent: this });
+    return true;
+  }
+
+  async clearAllSustainedPowers() {
+    if (!this.system.psy) return;
+    await this.update({ "system.psy.sustained": [] });
+    for (const ef of [...(this.effects ?? [])]) {
+      if (ef.flags?.["only-war"]?.sustainedPowerId) {
+        await ef.delete();
+      }
+    }
+  }
+
+  /**
+   * Toggle an Order/Directive/Stance active state and synchronize its `ActiveEffect V2` modifiers!
+   */
+  async toggleOrderEffect(orderItem) {
+    if (!orderItem || orderItem.type !== "order") return false;
+    const nextActive = !orderItem.system.active;
+    await orderItem.update({ "system.active": nextActive });
+
+    for (const ef of [...(this.effects ?? [])]) {
+      if (ef.flags?.["only-war"]?.orderItemId === orderItem.id) {
+        await ef.delete();
+      }
+    }
+
+    if (nextActive) {
+      const changes = buildOrderEffectChanges(orderItem);
+      await ActiveEffect.implementation.create(
+        {
+          name: orderItem.name,
+          img: orderItem.img || "icons/svg/aura.svg",
+          system: { changes },
+          flags: { "only-war": { orderItemId: orderItem.id } }
+        },
+        { parent: this }
+      );
+    }
+    return nextActive;
+  }
+
+  /**
+   * Use a Combat Chem / Ration or activate a Scene Gadget (`Glow-Globe`, `Stummer`, `Screamer`, `Mine`).
+   */
+  async useConsumableOrGadget(itemId) {
+    const item = this.items.get(itemId);
+    if (!item) return null;
+
+    const tRoll = await new Roll("1d100").evaluate();
+    const d10 = await new Roll("1d10").evaluate();
+    const chem = resolveChemDose(item, {
+      toughnessRoll: tRoll.total,
+      actorToughness: this.system.characteristics?.t?.total ?? 35,
+      sideEffectD10: d10.total
+    });
+
+    if (chem.isChem) {
+      const nextQty = Math.max(0, (item.system.quantity ?? 1) - 1);
+      await item.update({ "system.quantity": nextQty });
+
+      const actorUpdates = {};
+      if (chem.healsWounds && this.system.wounds) {
+        actorUpdates["system.wounds.value"] = Math.min(this.system.wounds.max, this.system.wounds.value + chem.healsWounds);
+      }
+      if (chem.recoversFatigue && this.system.fatigue) {
+        actorUpdates["system.fatigue.value"] = Math.max(0, this.system.fatigue.value - chem.recoversFatigue);
+      }
+      if (chem.sideEffect?.extraFatigue && this.system.fatigue) {
+        actorUpdates["system.fatigue.value"] = (this.system.fatigue.value ?? 0) + chem.sideEffect.extraFatigue;
+      }
+      if (Object.keys(actorUpdates).length > 0) await this.update(actorUpdates);
+      if (chem.stopsBleeding) await this.toggleStatusEffect?.("bleeding", { active: false });
+
+      if (chem.clearsChemsAndToxins) {
+        for (const ef of [...(this.effects ?? [])]) {
+          if (ef.flags?.["only-war"]?.chemKey) await ef.delete();
+        }
+      } else if (chem.changes.length > 0) {
+        await ActiveEffect.implementation.create(
+          {
+            name: item.name,
+            img: item.img || "icons/svg/regen.svg",
+            system: { changes: chem.changes },
+            flags: { "only-war": { chemKey: chem.matchedKey } }
+          },
+          { parent: this }
+        );
+      }
+      ui?.notifications?.info(`${this.name}: ${item.name} — ${chem.summary}`);
+      return chem;
+    }
+
+    const gadget = resolveGadgetEffect(item);
+    if (gadget.gadgetType === "tokenLight") {
+      const tokenDoc = this.getActiveTokens?.()?.[0]?.document;
+      if (tokenDoc) {
+        const isLit = (tokenDoc.light?.bright ?? 0) > 0;
+        await tokenDoc.update({
+          light: isLit ? { dim: 0, bright: 0 } : gadget.lightConfig
+        });
+      }
+      return gadget;
+    }
+    if (gadget.gadgetType === "region") {
+      await placeAreaRegion({
+        shapeType: gadget.shapeType,
+        radiusMeters: gadget.radiusMeters,
+        color: gadget.color,
+        label: gadget.label
+      });
+      return gadget;
+    }
+
+    return item.postToChat();
+  }
+
+  /**
+   * Drop Rucksack (Free Action): un-equip & drop stowed rucksack items to immediately clear `overloaded` penalty!
+   */
+  async dropRucksack() {
+    const relief = computeDropRucksackRelief([...this.items]);
+    if (relief.droppedCount === 0) return relief;
+
+    for (const id of relief.droppedItemIds) {
+      const it = this.items.get(id);
+      if (it) await it.delete();
+    }
+    ui?.notifications?.info(`${this.name}: −${relief.relievedWeightKg} кг (${relief.droppedCount})`);
+    return relief;
+  }
+
+  /**
+   * Spawn or link a live Companion Actor (`Guardsman`, `Servitor`, `Cyber-Construct`, `Servo-Skull`, `Mount`, `Wingman`).
+   */
+  async spawnCompanion() {
+    if (this.type !== "character") return null;
+    const comp = this.system.comrade;
+    if (comp.actorUuid) {
+      const existing = await fromUuid(comp.actorUuid);
+      if (existing) {
+        existing.sheet?.render({ force: true });
+        return existing;
+      }
+    }
+
+    const data = buildCompanionActorData({
+      companionType: comp.type || "guardsman",
+      name: comp.name || `${this.name} — ${game.i18n.localize("ONLY_WAR.Actor.Character.FIELDS.comrade.label")}`,
+      regimentName: this.system.regiment?.name || ""
+    });
+    const created = await Actor.implementation.create(data);
+    if (created) {
+      await this.update({ "system.comrade.actorUuid": created.uuid });
+      created.sheet?.render({ force: true });
+    }
+    return created;
+  }
+
+  /**
+   * Activate a Character's Specialty Signature Ability (`Summary Execution`, `War Hymns`, `Luminen/Potentia`, etc.)!
+   */
+  async activateSpecialtyAbility() {
+    let specItem = this.items.find(i => i.type === "specialty");
+    let specSlug = specItem?.system?.slug || "";
+    if (!specSlug && this.system.specialty?.current) {
+      const cur = this.system.specialty.current.toLowerCase();
+      if (cur.includes("комиссар")) specSlug = "commissar";
+      else if (cur.includes("священник")) specSlug = "ministorum-priest";
+      else if (cur.includes("техножрец")) specSlug = "tech-priest-enginseer";
+      else if (cur.includes("огрин")) specSlug = "ogryn";
+      else if (cur.includes("ратлинг")) specSlug = "ratling";
+      else if (cur.includes("сержант")) specSlug = "sergeant";
+      else if (cur.includes("врач")) specSlug = "medic";
+      else if (cur.includes("штурмовик")) specSlug = "storm-trooper";
+      else if (cur.includes("водитель")) specSlug = "operator";
+      else if (cur.includes("летописец")) specSlug = "remembrancer";
+      else if (cur.includes("псайкер")) specSlug = "sanctioned-psyker";
+      else specSlug = "weapon-specialist";
+    }
+
+    const ability = SPECIALTY_ABILITIES[specSlug] ?? SPECIALTY_ABILITIES["weapon-specialist"];
+    if (ability.key === "summaryExecution" && this.system.comrade?.canAct) {
+      await this.update({ "system.comrade.state": "dead", "system.comrade.cohesion": false });
+      await this.toggleStatusEffect?.("pinned", { active: false });
+    }
+
+    return ChatMessage.implementation.create({
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this }),
+      content: `<div class="only-war ow-chat-card"><header class="ow-card-header"><h3>${this.name} — ${ability.name}</h3></header><p>${ability.summary}</p></div>`
+    });
+  }
+
+  /**
+   * Trigger a Tier-B Talent Action (`Luminen Shock`, `Luminen Blast`, `Prosanguine`, `Frenzy`, `Iron Jaw`, etc.).
+   */
+  async triggerTalentAction(slug) {
+    const meta = TALENT_TRIGGERS[slug];
+    if (!meta) return null;
+
+    if (slug === "frenzy") {
+      const existing = [...(this.effects ?? [])].find(e => e.flags?.["only-war"]?.talentSlug === "frenzy");
+      if (existing) {
+        await existing.delete();
+        return null;
+      }
+      return ActiveEffect.implementation.create(
+        {
+          name: meta.label,
+          img: "icons/svg/fire.svg",
+          system: {
+            changes: [
+              { key: "system.characteristics.ws.modifier", type: "add", value: 10 },
+              { key: "system.characteristics.s.modifier", type: "add", value: 10 },
+              { key: "system.characteristics.t.modifier", type: "add", value: 10 },
+              { key: "system.characteristics.wp.modifier", type: "add", value: 10 },
+              { key: "system.characteristics.bs.modifier", type: "add", value: -20 },
+              { key: "system.characteristics.int.modifier", type: "add", value: -20 }
+            ]
+          },
+          flags: { "only-war": { talentSlug: "frenzy" } }
+        },
+        { parent: this }
+      );
+    }
+
+    if (slug === "iron-jaw") {
+      const msg = await this.rollCharacteristic("t", { skipDialog: true });
+      const st = msg?.getFlag("only-war", "state");
+      if (st?.success) {
+        await this.toggleStatusEffect?.("stunned", { active: false });
+        if (this.system.combatState) await this.update({ "system.combatState.stunRounds": 0 });
+      }
+      return msg;
+    }
+
+    if (slug === "prosanguine") {
+      const msg = await this.rollSkill("techUse", { skipDialog: true });
+      const st = msg?.getFlag("only-war", "state");
+      if (st?.success && this.system.wounds) {
+        const heal = await new Roll("1d5").evaluate();
+        await this.update({ "system.wounds.value": Math.min(this.system.wounds.max, this.system.wounds.value + heal.total) });
+      }
+      return msg;
+    }
+
+    if (slug === "luminen-shock" || slug === "luminen-blast") {
+      if (this.system.fatigue) {
+        await this.update({ "system.fatigue.value": (this.system.fatigue.value ?? 0) + 1 });
+      }
+      return this.rollCharacteristic(slug === "luminen-shock" ? "ws" : "bs", { title: `${this.name} — ${meta.label}` });
+    }
+
+    return ChatMessage.implementation.create({
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this }),
+      content: `<div class="only-war ow-chat-card"><header class="ow-card-header"><h3>${this.name} — ${meta.label}</h3></header></div>`
+    });
   }
 
   /**
