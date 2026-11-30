@@ -1,0 +1,44 @@
+{
+  "_id": "6xVmGY51kg4G77EB",
+  "_key": "!items!6xVmGY51kg4G77EB",
+  "name": "Всеведение",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "b-omniscience",
+    "description": "<p>Трата 1 Очка Судьбы в начале встречи добавляет +ПР к Инициативе и позволяет раз за встречу заменить результат любого своего броска к100 на значение Силы Воли.</p>",
+    "gmNotes": "",
+    "tier": 3,
+    "aptitude1": "per",
+    "aptitude2": "psyker",
+    "prerequisites": "Сила Воли 40+, Психическое чутьё +20, психосила «Предчувствие»",
+    "specialization": "",
+    "hasSpecialization": false,
+    "stackable": false,
+    "rank": 1,
+    "xpPaid": null,
+    "benefit": "Трата 1 Очка Судьбы в начале встречи добавляет +ПР к Инициативе и позволяет раз за встречу заменить результат любого своего броска к100 на значение Силы Воли.",
+    "source": {
+      "book": "brothers",
+      "page": "60"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 32800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,164 @@
+{
+  "_id": "NlPseqSGYZN5l1MZ",
+  "_key": "!tables!NlPseqSGYZN5l1MZ",
+  "name": "Трофеи: Северов доминат (Табл. 3-19)",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Трофеи с поля боя против сепаратистов герцога Севера XIII (Глава III).</p>",
+  "results": [
+    {
+      "_id": "RG35FDEcKoA4TUqX",
+      "_key": "!tables.results!NlPseqSGYZN5l1MZ.RG35FDEcKoA4TUqX",
+      "type": "text",
+      "name": "01–25: Багровый эполет или кокарда",
+      "description": "<p>Памятный сувенир (1к5 тронов в полковой лавке).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        25
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "fxxdX1BoVuMDaaXu",
+      "_key": "!tables.results!NlPseqSGYZN5l1MZ.fxxdX1BoVuMDaaXu",
+      "type": "text",
+      "name": "26–50: Гвардейский медальон Северова домината",
+      "description": "<p>Серебряный жетон офицера (интересует полковую разведку: +5 к докладу).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        26,
+        50
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "KIspxtI0jb3A2wJ5",
+      "_key": "!tables.results!NlPseqSGYZN5l1MZ.KIspxtI0jb3A2wJ5",
+      "type": "text",
+      "name": "51–75: Фляга культанского амасека",
+      "description": "<p>Отменный выдержанный напиток (+10 к Торговле или Товариществу у костра).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        51,
+        75
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "LD0dKODkPMiI5bnM",
+      "_key": "!tables.results!NlPseqSGYZN5l1MZ.LD0dKODkPMiI5bnM",
+      "type": "text",
+      "name": "76–90: Мономолекулярный кортик драгуна",
+      "description": "<p>Изящный трофейный клинок хорошего качества.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        76,
+        90
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "HhJ6WQZGaCADVFot",
+      "_key": "!tables.results!NlPseqSGYZN5l1MZ.HhJ6WQZGaCADVFot",
+      "type": "text",
+      "name": "91–100: Шифроблокнот штабного курьера!",
+      "description": "<p>Ценнейшая разведывательная находка (награда командования и медаль при сдаче!).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        91,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d100",
+  "folder": null,
+  "sort": 10000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

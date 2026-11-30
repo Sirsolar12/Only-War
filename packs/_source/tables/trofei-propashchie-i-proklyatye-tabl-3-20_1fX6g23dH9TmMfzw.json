@@ -1,0 +1,137 @@
+{
+  "_id": "1fX6g23dH9TmMfzw",
+  "_key": "!tables!1fX6g23dH9TmMfzw",
+  "name": "Трофеи: Пропащие и проклятые (Табл. 3-20)",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Опасные трофеи с убитых еретиков и культистов Хаоса (Глава III).</p>",
+  "results": [
+    {
+      "_id": "NWwTIqCSdQMZYp3z",
+      "_key": "!tables.results!1fX6g23dH9TmMfzw.NWwTIqCSdQMZYp3z",
+      "type": "text",
+      "name": "01–30: Оплавленная восьмиконечная звезда",
+      "description": "<p>Внушает отвращение праведникам; комиссар потребует немедленно переплавить.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        30
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "11NMul7kkNbO6H2c",
+      "_key": "!tables.results!1fX6g23dH9TmMfzw.11NMul7kkNbO6H2c",
+      "type": "text",
+      "name": "31–60: Кровавая маска ренегата",
+      "description": "<p>Даёт +5 к Запугиванию врагов, но вызывает косые взгляды проповедника.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        31,
+        60
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "l3scF7OZLkXZefSD",
+      "_key": "!tables.results!1fX6g23dH9TmMfzw.l3scF7OZLkXZefSD",
+      "type": "text",
+      "name": "61–85: Осквернённое оружие с рунами",
+      "description": "<p>Стреляет исправно, но при заклинивании шепчет проклятия (тест СВ против 1 Порчи).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        61,
+        85
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "WPzcR5vUoUzGWecY",
+      "_key": "!tables.results!1fX6g23dH9TmMfzw.WPzcR5vUoUzGWecY",
+      "type": "text",
+      "name": "86–100: Нечестивый гримуар понтификара",
+      "description": "<p>Чтение грозит Порчей, но передача Инквизиции или экзекутору приносит высокое поощрение!</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        86,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d100",
+  "folder": null,
+  "sort": 10100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

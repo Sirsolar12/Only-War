@@ -1,0 +1,49 @@
+{
+  "_id": "IqCDTTV7FR7Xai1m",
+  "_key": "!items!IqCDTTV7FR7Xai1m",
+  "name": "Искупите вину кровью!",
+  "type": "order",
+  "img": "icons/svg/horn.svg",
+  "system": {
+    "slug": "executioner-redeem-by-blood",
+    "description": "<p><strong>Приказ Экзекутора (300 ОО, Полное действие):</strong> тест «Командования» или «Запугивания» (+0, −5 за каждого смертника). Товарищи бросаются в отчаянную атаку: враги получают +5 за смертника к атакам по ним и −5 за смертника при атаках по остальным целям (при провале показательная казнь даёт автоуспех с 1к5 СУ).</p>",
+    "gmNotes": "",
+    "orderType": "comrade",
+    "action": "full",
+    "tier": 0,
+    "aptitude1": "leadership",
+    "aptitude2": "general",
+    "requiresCohesion": true,
+    "requiresTest": true,
+    "skillKey": "command",
+    "characteristic": "fel",
+    "difficulty": "challenging",
+    "xpCost": 300,
+    "prerequisites": "Экзекутор",
+    "active": false,
+    "grantedFree": false,
+    "xpPaid": null,
+    "source": {
+      "book": "brothers",
+      "page": "20"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 14600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

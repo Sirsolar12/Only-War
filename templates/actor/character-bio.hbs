@@ -22,6 +22,92 @@
   </div>
 
   <div class="ow-panel">
+    <div class="ow-kit-toolbar">
+      <h4>{{localize "ONLY_WAR.Sheet.payAndServiceRecord"}}</h4>
+      <button type="button" class="ow-mini-btn" data-action="rollRegimentalPay">
+        <i class="fa-solid fa-coins"></i> {{localize "ONLY_WAR.Sheet.rollPay"}}
+      </button>
+    </div>
+    <div class="ow-form-grid">
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Sheet.rank"}}</label>
+        <div class="form-fields"><input type="text" name="system.serviceRecord.rank" value="{{system.serviceRecord.rank}}"></div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Actor.Character.FIELDS.pay.thrones.label"}}</label>
+        <div class="form-fields"><input type="number" name="system.pay.thrones" value="{{system.pay.thrones}}" data-dtype="Number"></div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Actor.Character.FIELDS.pay.scrip.label"}}</label>
+        <div class="form-fields"><input type="number" name="system.pay.scrip" value="{{system.pay.scrip}}" data-dtype="Number"></div>
+      </div>
+    </div>
+
+    <div class="ow-form-grid">
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Sheet.medals"}}</label>
+        <div class="form-fields">
+          <input type="text" data-service-input="medals" placeholder="{{localize 'ONLY_WAR.Sheet.medalPlaceholder'}}">
+          <button type="button" class="ow-mini-btn" data-action="addServiceEntry" data-list="medals">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+        {{#if system.serviceRecord.medals.length}}
+          <ul class="ow-tag-list">
+            {{#each system.serviceRecord.medals}}
+              <li>
+                <span>{{this}}</span>
+                <a data-action="removeServiceEntry" data-list="medals" data-index="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+              </li>
+            {{/each}}
+          </ul>
+        {{/if}}
+      </div>
+
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Sheet.punishments"}}</label>
+        <div class="form-fields">
+          <input type="text" data-service-input="punishments" placeholder="{{localize 'ONLY_WAR.Sheet.punishmentPlaceholder'}}">
+          <button type="button" class="ow-mini-btn" data-action="addServiceEntry" data-list="punishments">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+        {{#if system.serviceRecord.punishments.length}}
+          <ul class="ow-tag-list">
+            {{#each system.serviceRecord.punishments}}
+              <li>
+                <span>{{this}}</span>
+                <a data-action="removeServiceEntry" data-list="punishments" data-index="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+              </li>
+            {{/each}}
+          </ul>
+        {{/if}}
+      </div>
+
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Sheet.fallenComrades"}}</label>
+        <div class="form-fields">
+          <input type="text" data-service-input="fallenComrades" placeholder="{{localize 'ONLY_WAR.Sheet.name'}}">
+          <input type="text" data-service-input="fallenCause" placeholder="{{localize 'ONLY_WAR.Sheet.causeOfDeath'}}">
+          <button type="button" class="ow-mini-btn" data-action="addServiceEntry" data-list="fallenComrades">
+            <i class="fa-solid fa-plus"></i>
+          </button>
+        </div>
+        {{#if system.serviceRecord.fallenComrades.length}}
+          <ul class="ow-tag-list">
+            {{#each system.serviceRecord.fallenComrades}}
+              <li>
+                <span><strong>{{this.name}}</strong>{{#if this.causeOfDeath}} ({{this.causeOfDeath}}){{/if}}</span>
+                <a data-action="removeServiceEntry" data-list="fallenComrades" data-index="{{@index}}"><i class="fa-solid fa-xmark"></i></a>
+              </li>
+            {{/each}}
+          </ul>
+        {{/if}}
+      </div>
+    </div>
+  </div>
+
+  <div class="ow-panel">
     <h4>{{localize "ONLY_WAR.Sheet.biography"}}</h4>
     <prose-mirror name="system.details.biography" value="{{sourceSystem.details.biography}}" toggled>{{{enrichedBiography}}}</prose-mirror>
   </div>

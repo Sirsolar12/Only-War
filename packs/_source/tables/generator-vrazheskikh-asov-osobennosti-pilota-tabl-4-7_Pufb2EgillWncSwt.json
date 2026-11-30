@@ -1,0 +1,299 @@
+{
+  "_id": "Pufb2EgillWncSwt",
+  "_key": "!tables!Pufb2EgillWncSwt",
+  "name": "Генератор вражеских асов: Особенности пилота (Табл. 4-7)",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Десять черт прославленных вражеских асов Внешнего фронта («Аэронавтика Империалис», Табл. 4-7).</p>",
+  "results": [
+    {
+      "_id": "6IOhdxWEQi5Q5yib",
+      "_key": "!tables.results!Pufb2EgillWncSwt.6IOhdxWEQi5Q5yib",
+      "type": "text",
+      "name": "1: Прирождённый хищник",
+      "description": "<p>Ас получает +10 ко всем тестам при выполнении манёвра «Сесть на хвост» и никогда не теряет захваченную цель в облаках.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "SoHer6irYgI1LVoG",
+      "_key": "!tables.results!Pufb2EgillWncSwt.SoHer6irYgI1LVoG",
+      "type": "text",
+      "name": "2: Железные жилы",
+      "description": "<p>Полностью игнорирует штрафы от Перегрузок (G-Force) вплоть до −30 при крутых виражах и выходе из пике.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "cNUwXsP82MnhaOP5",
+      "_key": "!tables.results!Pufb2EgillWncSwt.cNUwXsP82MnhaOP5",
+      "type": "text",
+      "name": "3: Снайпер небес",
+      "description": "<p>Стрельба курсовым оружием самолёта получает свойство «Точное» и +2 к Бронебойности.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "CE1TGLL2d6ZTaUbk",
+      "_key": "!tables.results!Pufb2EgillWncSwt.CE1TGLL2d6ZTaUbk",
+      "type": "text",
+      "name": "4: Неуловимый призрак",
+      "description": "<p>Один раз за раунд ас может выполнить реакцию уклонения самолёта («Бочка» / «Уход на солнце») с бонусом +15.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "BNajl0nP3pC5OERt",
+      "_key": "!tables.results!Pufb2EgillWncSwt.BNajl0nP3pC5OERt",
+      "type": "text",
+      "name": "5: Хозяин облаков",
+      "description": "<p>Использует грозовые фронты и солнце себе на пользу: враги несут штраф −20 к обнаружению и наведению ракет.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "llyiEF12E0aQUKhP",
+      "_key": "!tables.results!Pufb2EgillWncSwt.llyiEF12E0aQUKhP",
+      "type": "text",
+      "name": "6: Сорвиголова бреющего полёта",
+      "description": "<p>Не несёт штрафов за полёт на Сверхмалой высоте между зданиями и кронами и получает +10 к бомбометанию.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "hMa9t7xZJYRvADey",
+      "_key": "!tables.results!Pufb2EgillWncSwt.hMa9t7xZJYRvADey",
+      "type": "text",
+      "name": "7: Хладнокровный ветеран",
+      "description": "<p>Иммунен к Страху и Подавлению; может тушить пожар и выводить машину из штопора с бонусом +20.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "eUuSI2ZyqslHmO5C",
+      "_key": "!tables.results!Pufb2EgillWncSwt.eUuSI2ZyqslHmO5C",
+      "type": "text",
+      "name": "8: Истребитель гигантов",
+      "description": "<p>Специализируется на тяжёлых бомбардировщиках и «Валькириях»: +10 к попаданию и +2 к броскам критического урона по ним.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "u2gX1VZHghiotHJ1",
+      "_key": "!tables.results!Pufb2EgillWncSwt.u2gX1VZHghiotHJ1",
+      "type": "text",
+      "name": "9: Крылатый дуэлянт",
+      "description": "<p>Вызывает лучшего имперского пилота на поединок по воксу, получая Переброс промахов против выбранного соперника.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ziQtXSifunUcDMMQ",
+      "_key": "!tables.results!Pufb2EgillWncSwt.ziQtXSifunUcDMMQ",
+      "type": "text",
+      "name": "10: Легенда фронта",
+      "description": "<p>Бросьте дважды по этой таблице (перебрасывая десятки) и увеличьте «Управление» и «Дальний бой» аса ещё на +10!</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 11000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

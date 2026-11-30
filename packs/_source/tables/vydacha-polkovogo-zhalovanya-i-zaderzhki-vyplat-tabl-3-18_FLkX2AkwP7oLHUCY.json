@@ -1,0 +1,164 @@
+{
+  "_id": "FLkX2AkwP7oLHUCY",
+  "_key": "!tables!FLkX2AkwP7oLHUCY",
+  "name": "Выдача полкового жалованья и задержки выплат (Табл. 3-18)",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>События при получении денежного довольствия у казначеев Департаменто Муниторум (Глава III).</p>",
+  "results": [
+    {
+      "_id": "4nsI4lxrHrrifiS3",
+      "_key": "!tables.results!FLkX2AkwP7oLHUCY.4nsI4lxrHrrifiS3",
+      "type": "text",
+      "name": "01–15: Бюрократическая волокита",
+      "description": "<p>Ведомость затерялась в орбитальном архиве — выплата задержана до следующей миссии!</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        15
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "hOc4tKkV2FfMGqIL",
+      "_key": "!tables.results!FLkX2AkwP7oLHUCY.hOc4tKkV2FfMGqIL",
+      "type": "text",
+      "name": "16–35: Полковые расписки",
+      "description": "<p>Вместо звонких тронов выдают полковые купоны и талоны маркитантов (годятся только внутри лагеря).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        16,
+        35
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "tnelo0g1FasrNcCj",
+      "_key": "!tables.results!FLkX2AkwP7oLHUCY.tnelo0g1FasrNcCj",
+      "type": "text",
+      "name": "36–70: Штатное довольствие",
+      "description": "<p>Выплата произведена точно по званию в местных кредитах и имперских тронах.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        36,
+        70
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "dy6YGb0AQNjinAkw",
+      "_key": "!tables.results!FLkX2AkwP7oLHUCY.dy6YGb0AQNjinAkw",
+      "type": "text",
+      "name": "71–90: Надбавка за боевые выходы",
+      "description": "<p>Интендант начисляет +2к10 тронов «фронтовых» за удержание опасного участка.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        71,
+        90
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "TooEn4TBaY9PE57I",
+      "_key": "!tables.results!FLkX2AkwP7oLHUCY.TooEn4TBaY9PE57I",
+      "type": "text",
+      "name": "91–100: Ошибка писца в вашу пользу!",
+      "description": "<p>В ведомости приписан лишний ноль или паёк роты: удвоенная выплата (+100% тронов)!</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        91,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d100",
+  "folder": null,
+  "sort": 9900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

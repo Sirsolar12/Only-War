@@ -72,6 +72,80 @@
           <label>{{localize "ONLY_WAR.Sheet.countermeasures"}}</label>
           <div class="form-fields"><input type="number" name="system.flight.countermeasures" value="{{system.flight.countermeasures}}" data-dtype="Number"></div>
         </div>
+        <div class="form-group">
+          <label>{{localize "ONLY_WAR.Sheet.angleBonus"}}</label>
+          <div class="form-fields"><input type="number" name="system.flight.angleBonus" value="{{system.flight.angleBonus}}" data-dtype="Number"></div>
+        </div>
+        <div class="form-group">
+          <label>{{localize "ONLY_WAR.Sheet.gForcePenalty"}}</label>
+          <div class="form-fields"><input type="number" name="system.flight.gForcePenalty" value="{{system.flight.gForcePenalty}}" data-dtype="Number"></div>
+        </div>
+        <div class="form-group">
+          <label>{{localize "ONLY_WAR.Sheet.skimmerMode"}}</label>
+          <div class="form-fields">
+            <label><input type="checkbox" name="system.flight.skimmerCapable" {{checked system.flight.skimmerCapable}}> {{localize "ONLY_WAR.Sheet.skimmerCapable"}}</label>
+            <label><input type="checkbox" name="system.flight.skimmerActive" {{checked system.flight.skimmerActive}}> {{localize "ONLY_WAR.Sheet.active"}}</label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>{{localize "ONLY_WAR.Sheet.orbitalCapable"}}</label>
+          <div class="form-fields"><input type="checkbox" name="system.flight.orbitalCapable" {{checked system.flight.orbitalCapable}}></div>
+        </div>
+      </div>
+      <div class="ow-kit-toolbar">
+        <select data-aerial-manoeuvre>
+          {{selectOptions config.AERIAL_MANOEUVRES labelAttr="label" localize=true}}
+        </select>
+        <button type="button" class="ow-btn" data-action="rollAerialManoeuvre">
+          <i class="fa-solid fa-jet-fighter"></i> {{localize "ONLY_WAR.Sheet.rollAerialManoeuvre"}}
+        </button>
+      </div>
+    </div>
+  {{/if}}
+
+  {{#if system.isFortification}}
+    <div class="ow-panel">
+      <h4>{{localize "ONLY_WAR.Sheet.fortificationPanel"}}</h4>
+      <div class="ow-form-grid">
+        <div class="form-group">
+          <label>{{localize "ONLY_WAR.Sheet.criticalLimit"}}</label>
+          <div class="form-fields">
+            <input type="number" name="system.fortification.criticalLimit" value="{{system.fortification.criticalLimit}}" data-dtype="Number">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>{{localize "ONLY_WAR.Sheet.buildProgress"}}</label>
+          <div class="form-fields">
+            <input type="number" name="system.fortification.buildSuccesses.value" value="{{system.fortification.buildSuccesses.value}}" data-dtype="Number">
+            <span>/</span>
+            <input type="number" name="system.fortification.buildSuccesses.max" value="{{system.fortification.buildSuccesses.max}}" data-dtype="Number">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>{{localize "ONLY_WAR.Sheet.buildDifficulty"}}</label>
+          <div class="form-fields">
+            <select name="system.fortification.buildDifficulty">
+              {{selectOptions config.DIFFICULTIES selected=system.fortification.buildDifficulty labelAttr="label" localize=true}}
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>{{localize "ONLY_WAR.Sheet.undergroundLevels"}}</label>
+          <div class="form-fields">
+            <input type="number" name="system.fortification.undergroundLevels" value="{{system.fortification.undergroundLevels}}" data-dtype="Number">
+          </div>
+        </div>
+        <div class="form-group">
+          <label>{{localize "ONLY_WAR.Sheet.reinforcedFortification"}}</label>
+          <div class="form-fields">
+            <input type="checkbox" name="system.fortification.reinforced" {{checked system.fortification.reinforced}}>
+          </div>
+        </div>
+      </div>
+      <div class="ow-kit-toolbar">
+        <button type="button" class="ow-btn" data-action="rollConstructionTest">
+          <i class="fa-solid fa-trowel-bricks"></i> {{localize "ONLY_WAR.Sheet.rollConstruction"}}
+        </button>
       </div>
     </div>
   {{/if}}

@@ -17,7 +17,10 @@ export default class CharacterSheet extends BaseOnlyWarActorSheet {
       advanceCharacteristic: CharacterSheet.#onAdvanceCharacteristic,
       advanceCoreSkill: CharacterSheet.#onAdvanceCoreSkill,
       toggleAptitude: CharacterSheet.#onToggleAptitude,
-      burnFate: CharacterSheet.#onBurnFate
+      burnFate: CharacterSheet.#onBurnFate,
+      rollRegimentalPay: CharacterSheet.#onRollRegimentalPay,
+      addServiceEntry: CharacterSheet.#onAddServiceEntry,
+      removeServiceEntry: CharacterSheet.#onRemoveServiceEntry
     }
   };
 
@@ -202,5 +205,74 @@ export default class CharacterSheet extends BaseOnlyWarActorSheet {
       "system.fate.max": nextMax,
       "system.fate.value": Math.min(this.actor.system.fate.value, nextMax)
     });
+  }
+
+  static async #onRollRegimentalPay() {
+    if (!this.isEditable) return;
+    const specName = String(this.actor.system.specialty?.current ?? "").toLowerCase();
+    const rankName = String(this.actor.system.serviceRecord?.rank ?? "").toLowerCase();
+    const isRemembrancer = specName.includes("летописец");
+
+    if (isRemembrancer) {
+      const roll = await new Roll("100 + 2d10").evaluate();
+      const nextThrones = Number(this.actor.system.pay?.thrones ?? 0) + roll.total;
+      await this.actor.update({ "system.pay.thrones": nextThrones });
+      await roll.toMessage({
+        speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor }),
+        flavor: `${this.actor.name} — ${game.i18n.localize("ONLY_WAR.Sheet.remembrancerStipend")} (+${roll.total})`
+      });
+      return;
+    }
+
+    let rankBonus = 5;
+    if (specName.includes("комиссар") || rankName.includes("лейтенант") || rankName.includes("капитан")) {
+      rankBonus = 25;
+    } else if (specName.includes("сержант") || rankName.includes("сержант") || rankName.includes("капрал")) {
+      rankBonus = 15;
+    }
+    const roll = await new Roll(`2d10 + ${rankBonus}`).evaluate();
+    const nextScrip = Number(this.actor.system.pay?.scrip ?? 0) + roll.total;
+    await this.actor.update({ "system.pay.scrip": nextScrip });
+    await roll.toMessage({
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor }),
+      flavor: `${this.actor.name} — ${game.i18n.localize("ONLY_WAR.Sheet.regimentalPayRoll")} (+${roll.total})`
+    });
+  }
+
+  static async #onAddServiceEntry(_event, target) {
+    if (!this.isEditable) return;
+    const listKey = target.dataset.list;
+    if (!["medals", "punishments", "fallenComrades"].includes(listKey)) return;
+
+    const inputEl = this.element?.querySelector(`[data-service-input="${listKey}"]`);
+    const text = String(target.dataset.entryText ?? inputEl?.value ?? "").trim();
+    if (!text) return;
+
+    const current = foundry.utils.deepClone(this.actor._source.system.serviceRecord?.[listKey] ?? []);
+    if (listKey === "fallenComrades") {
+      const causeEl = this.element?.querySelector('[data-service-input="fallenCause"]');
+      current.push({
+        name: text,
+        causeOfDeath: String(target.dataset.cause ?? causeEl?.value ?? "").trim(),
+        mission: ""
+      });
+      if (causeEl) causeEl.value = "";
+    } else {
+      current.push(text);
+    }
+    if (inputEl) inputEl.value = "";
+    await this.actor.update({ [`system.serviceRecord.${listKey}`]: current });
+  }
+
+  static async #onRemoveServiceEntry(_event, target) {
+    if (!this.isEditable) return;
+    const listKey = target.dataset.list;
+    const idx = Number(target.dataset.index);
+    if (!["medals", "punishments", "fallenComrades"].includes(listKey)) return;
+    const current = foundry.utils.deepClone(this.actor._source.system.serviceRecord?.[listKey] ?? []);
+    if (idx >= 0 && idx < current.length) {
+      current.splice(idx, 1);
+      await this.actor.update({ [`system.serviceRecord.${listKey}`]: current });
+    }
   }
 }

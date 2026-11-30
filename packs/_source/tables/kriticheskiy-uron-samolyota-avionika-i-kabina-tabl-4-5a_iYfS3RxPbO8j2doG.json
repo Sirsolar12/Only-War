@@ -1,0 +1,164 @@
+{
+  "_id": "iYfS3RxPbO8j2doG",
+  "_key": "!tables!iYfS3RxPbO8j2doG",
+  "name": "Критический урон самолёта: Авионика и кабина (Табл. 4-5а)",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Критические попадания в носовую часть, фонарь кабины и приборы самолёта («Аэронавтика Империалис», Табл. 4-5).</p>",
+  "results": [
+    {
+      "_id": "OyUv0cgXVCLIJGQA",
+      "_key": "!tables.results!iYfS3RxPbO8j2doG.OyUv0cgXVCLIJGQA",
+      "type": "text",
+      "name": "1–2: Искры на приборной доске",
+      "description": "<p>Штраф −10 к тестам «Управления» и «Навигации» до конца хода.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "67g0jwcau5rByfJV",
+      "_key": "!tables.results!iYfS3RxPbO8j2doG.67g0jwcau5rByfJV",
+      "type": "text",
+      "name": "3–4: Сбитый прицел",
+      "description": "<p>Бортовой когитатор ослеплён: −20 ко всем выстрелам курсового оружия до ремонта.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        3,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "AFhPFx9WbxHopuiQ",
+      "_key": "!tables.results!iYfS3RxPbO8j2doG.AFhPFx9WbxHopuiQ",
+      "type": "text",
+      "name": "5–6: Разгерметизация фонаря!",
+      "description": "<p>Осколки плексигласа секут кабину: пилот получает 1к10 Р урона в голову и страдает от ледяного урагана.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        5,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "FaAE5twaQy2IFnZk",
+      "_key": "!tables.results!iYfS3RxPbO8j2doG.FaAE5twaQy2IFnZk",
+      "type": "text",
+      "name": "7–8: Перебитые тяги рулей",
+      "description": "<p>Самолёт уходит в «Потерю управления»; Маневренность снижена на −20.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        7,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0uuyUoBMdVHalvyC",
+      "_key": "!tables.results!iYfS3RxPbO8j2doG.0uuyUoBMdVHalvyC",
+      "type": "text",
+      "name": "9+: Прямое попадание в кабину!",
+      "description": "<p>Пилот и штурман получают 3к10+5 взрывного урона без учёта брони борта; при гибели пилота неуправляемая машина падает в штопор!</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        9,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 10600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

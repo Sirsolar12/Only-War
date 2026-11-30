@@ -4,7 +4,7 @@ import path from "node:path";
 
 const BASE62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 const FIXED_TIMESTAMP = 1732924800000;
-const SYSTEM_VERSION = "0.5.0";
+const SYSTEM_VERSION = "0.6.0";
 const CORE_VERSION = "14.369";
 const BUILDER_USER_ID = "onlywarbuilder00";
 
