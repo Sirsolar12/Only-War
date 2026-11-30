@@ -1,0 +1,26 @@
+<section class="tab {{tab.cssClass}}" data-group="primary" data-tab="kit">
+  <div class="ow-panel">
+    <div class="ow-panel-header">
+      <h4>{{localize "ONLY_WAR.Sheet.standardKit"}} ({{system.kitPoints.spent}} / {{system.kitPoints.totalBudget}})</h4>
+      <div class="ow-item-controls">
+        <button type="button" class="ow-mini-btn" data-action="createItem" data-type="weapon">+ {{localize "TYPES.Item.weapon"}}</button>
+        <button type="button" class="ow-mini-btn" data-action="createItem" data-type="armour">+ {{localize "TYPES.Item.armour"}}</button>
+        <button type="button" class="ow-mini-btn" data-action="createItem" data-type="gear">+ {{localize "TYPES.Item.gear"}}</button>
+      </div>
+    </div>
+    <ul class="ow-item-list">
+      {{#each kitItems}}
+        <li class="ow-item-row draggable" data-item-id="{{this.id}}">
+          <div class="ow-item-main">
+            <button type="button" class="ow-roll-link" data-action="postItem">{{this.name}}</button>
+            <span class="ow-item-sub">{{localize (concat "TYPES.Item." this.type)}} {{#if this.system.quantity}}×{{this.system.quantity}}{{/if}} {{#if this.system.kitPointCost}}• {{this.system.kitPointCost}} {{localize "ONLY_WAR.Sheet.ptsAbbr"}}{{/if}}</span>
+          </div>
+          <div class="ow-item-controls">
+            <button type="button" class="ow-icon-btn" data-action="editItem"><i class="fa-solid fa-pen"></i></button>
+            <button type="button" class="ow-icon-btn" data-action="deleteItem"><i class="fa-solid fa-trash"></i></button>
+          </div>
+        </li>
+      {{/each}}
+    </ul>
+  </div>
+</section>

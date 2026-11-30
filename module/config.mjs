@@ -280,10 +280,40 @@ ONLY_WAR.AVAILABILITIES = {
 
 /** Craftsmanship (Table 6-6 & 6-18) */
 ONLY_WAR.CRAFTSMANSHIP = {
-  poor:   { label: "ONLY_WAR.Craftsmanship.poor",   forceFieldOverload: 15 },
-  common: { label: "ONLY_WAR.Craftsmanship.common", forceFieldOverload: 10 },
-  good:   { label: "ONLY_WAR.Craftsmanship.good",   forceFieldOverload: 5 },
-  best:   { label: "ONLY_WAR.Craftsmanship.best",   forceFieldOverload: 1 }
+  poor:   { label: "ONLY_WAR.Craftsmanship.poor",   forceFieldOverload: 15, logisticsModifier: 20 },
+  common: { label: "ONLY_WAR.Craftsmanship.common", forceFieldOverload: 10, logisticsModifier: 0 },
+  good:   { label: "ONLY_WAR.Craftsmanship.good",   forceFieldOverload: 5,  logisticsModifier: -30 },
+  best:   { label: "ONLY_WAR.Craftsmanship.best",   forceFieldOverload: 1,  logisticsModifier: -50 }
+};
+
+/** Attack Modes (Chapter VIII, pp. 15–16) */
+ONLY_WAR.ATTACK_MODES = {
+  standard:    { label: "ONLY_WAR.AttackMode.standard",    modifier: 10,  melee: true,  ranged: true },
+  semi:        { label: "ONLY_WAR.AttackMode.semi",        modifier: 0,   melee: false, ranged: true },
+  full:        { label: "ONLY_WAR.AttackMode.full",        modifier: -10, melee: false, ranged: true },
+  suppressing: { label: "ONLY_WAR.AttackMode.suppressing", modifier: -20, melee: false, ranged: true },
+  calledShot:  { label: "ONLY_WAR.AttackMode.calledShot",  modifier: -20, melee: true,  ranged: true },
+  swift:       { label: "ONLY_WAR.AttackMode.swift",       modifier: 0,   melee: true,  ranged: false },
+  lightning:   { label: "ONLY_WAR.AttackMode.lightning",   modifier: -10, melee: true,  ranged: false },
+  charge:      { label: "ONLY_WAR.AttackMode.charge",      modifier: 20,  melee: true,  ranged: false },
+  allOut:      { label: "ONLY_WAR.AttackMode.allOut",      modifier: 30,  melee: true,  ranged: false },
+  guarded:     { label: "ONLY_WAR.AttackMode.guarded",     modifier: -10, melee: true,  ranged: true }
+};
+
+/** Aim Action Modifiers */
+ONLY_WAR.AIM_MODES = {
+  none: { label: "ONLY_WAR.Aim.none", modifier: 0 },
+  half: { label: "ONLY_WAR.Aim.half", modifier: 10 },
+  full: { label: "ONLY_WAR.Aim.full", modifier: 20 }
+};
+
+/** Range Brackets (Table 8-5) */
+ONLY_WAR.RANGE_BRACKETS = {
+  pointBlank: { label: "ONLY_WAR.RangeBracket.pointBlank", modifier: 30 },
+  short:      { label: "ONLY_WAR.RangeBracket.short",      modifier: 10 },
+  normal:     { label: "ONLY_WAR.RangeBracket.normal",     modifier: 0 },
+  long:       { label: "ONLY_WAR.RangeBracket.long",       modifier: -10 },
+  extreme:    { label: "ONLY_WAR.RangeBracket.extreme",    modifier: -30 }
 };
 
 /** Weapon Classes & Groups */
