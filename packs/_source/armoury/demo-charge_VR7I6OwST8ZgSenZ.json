@@ -1,0 +1,90 @@
+{
+  "_id": "VR7I6OwST8ZgSenZ",
+  "_key": "!items!VR7I6OwST8ZgSenZ",
+  "name": "Подрывной заряд (1 кг)",
+  "type": "weapon",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "slug": "demo-charge",
+    "source": {
+      "book": "core",
+      "page": "183-185"
+    },
+    "description": "<p>Подрывной заряд (1 кг) — взрывчатый боеприпас Муниторума.</p>",
+    "gmNotes": "",
+    "weaponClass": "grenade",
+    "weaponGroup": "explosive",
+    "range": 4,
+    "rangeFormula": "",
+    "rof": {
+      "single": true,
+      "semi": 0,
+      "full": 0
+    },
+    "damage": {
+      "formula": "3d10",
+      "type": "explosive",
+      "addSB": false,
+      "maxSB": null
+    },
+    "penetration": 4,
+    "clip": {
+      "value": 1,
+      "max": 1,
+      "loadedAmmoId": null
+    },
+    "reload": "-",
+    "qualities": {
+      "blast": {
+        "value": 5
+      },
+      "concussive": {
+        "value": 3
+      }
+    },
+    "lasMode": "standard",
+    "maximalActive": false,
+    "jammed": false,
+    "twoHanded": false,
+    "requiredTalent": "",
+    "upgrades": [],
+    "mount": {
+      "slot": "none",
+      "facingArcs": [],
+      "crewIndex": null
+    },
+    "quantity": 1,
+    "weight": 1,
+    "availability": "scarce",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 10,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

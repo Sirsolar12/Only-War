@@ -1,0 +1,49 @@
+{
+  "_id": "D5ByR8ceHwx89bCJ",
+  "_key": "!items!D5ByR8ceHwx89bCJ",
+  "name": "Викарий",
+  "type": "order",
+  "img": "icons/svg/horn.svg",
+  "system": {
+    "slug": "curate",
+    "source": {
+      "book": "core",
+      "page": "86"
+    },
+    "description": "<p>Когда Священник вызывает праведный гнев в ближнем бою, товарищ в контакте дарует временное очко судьбы любому видимому ИП до конца сцены.</p>",
+    "gmNotes": "",
+    "orderType": "comrade",
+    "action": "passive",
+    "tier": 0,
+    "aptitude1": "leadership",
+    "aptitude2": "general",
+    "requiresCohesion": true,
+    "requiresTest": false,
+    "skillKey": "command",
+    "characteristic": "fel",
+    "difficulty": "challenging",
+    "xpCost": 250,
+    "prerequisites": "Специальность: Священник Министорума",
+    "active": false,
+    "grantedFree": false,
+    "xpPaid": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

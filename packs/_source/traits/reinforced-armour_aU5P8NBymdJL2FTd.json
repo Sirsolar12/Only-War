@@ -1,0 +1,39 @@
+{
+  "_id": "aU5P8NBymdJL2FTd",
+  "_key": "!items!aU5P8NBymdJL2FTd",
+  "name": "Тяжелобронированный",
+  "type": "trait",
+  "img": "icons/svg/gears.svg",
+  "system": {
+    "slug": "reinforced-armour",
+    "source": {
+      "book": "core",
+      "page": "208"
+    },
+    "description": "<p>Ополовинивает величину получаемого критического урона (округление вверх, кроме праведного гнева).</p>",
+    "gmNotes": "",
+    "category": "vehicle",
+    "hasRating": false,
+    "rating": null,
+    "targetCharacteristic": "",
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

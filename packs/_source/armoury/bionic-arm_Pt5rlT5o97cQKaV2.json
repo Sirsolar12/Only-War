@@ -1,0 +1,52 @@
+{
+  "_id": "Pt5rlT5o97cQKaV2",
+  "_key": "!items!Pt5rlT5o97cQKaV2",
+  "name": "Бионическая рука",
+  "type": "cybernetic",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "slug": "bionic-arm",
+    "source": {
+      "book": "core",
+      "page": "204-205"
+    },
+    "description": "<p>Заменяет утраченную руку; при Хорошем качестве даёт +10 к тонкой моторике, при Высшем — +10 к Силе руки.</p>",
+    "gmNotes": "",
+    "location": "rightArm",
+    "installed": true,
+    "locationToughnessBonus": 2,
+    "quantity": 1,
+    "weight": 2,
+    "availability": "scarce",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 15,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 19600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "_id": "hfUPx6c1PR6x0Ce2",
+  "_key": "!items!hfUPx6c1PR6x0Ce2",
+  "name": "Меткие стрелки",
+  "type": "regimentOption",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "slug": "sharpshooters",
+    "source": {
+      "book": "core",
+      "page": "59"
+    },
+    "description": "<p>Склонность: Дальний бой и стартовый талант «Меткий выстрел».</p>",
+    "gmNotes": "",
+    "optionType": "trainingDoctrine",
+    "cost": 4,
+    "characteristicModifiers": {
+      "ws": 0,
+      "bs": 0,
+      "s": 0,
+      "t": 0,
+      "ag": 0,
+      "int": 0,
+      "per": 0,
+      "wp": 0,
+      "fel": 0
+    },
+    "characteristicChoices": [],
+    "aptitude": "bs",
+    "woundsModifier": 0,
+    "skills": [],
+    "talents": [
+      "Меткий выстрел"
+    ],
+    "traits": [],
+    "kitItems": [],
+    "kitPointsBonus": 0,
+    "grantsFavouredWeapon": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

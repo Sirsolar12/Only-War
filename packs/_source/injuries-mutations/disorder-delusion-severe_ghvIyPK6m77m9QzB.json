@@ -1,0 +1,41 @@
+{
+  "_id": "ghvIyPK6m77m9QzB",
+  "_key": "!items!ghvIyPK6m77m9QzB",
+  "name": "Заблуждение (Тяжёлое)",
+  "type": "injury",
+  "img": "icons/svg/skull.svg",
+  "system": {
+    "slug": "disorder-delusion-severe",
+    "source": {
+      "book": "core",
+      "page": "306"
+    },
+    "description": "<p>Глубокий бред, искажающий оценку происходящего (сложный -20 тест СВ).</p>",
+    "gmNotes": "",
+    "injuryType": "mentalDisorder",
+    "severity": "severe",
+    "location": "general",
+    "damageType": "",
+    "durationText": "",
+    "healed": false,
+    "permanent": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

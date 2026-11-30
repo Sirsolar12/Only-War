@@ -1,0 +1,39 @@
+{
+  "_id": "wwoPmB9MUbf1eDj5",
+  "_key": "!items!wwoPmB9MUbf1eDj5",
+  "name": "Саморемонт",
+  "type": "trait",
+  "img": "icons/svg/gears.svg",
+  "system": {
+    "slug": "damage-control",
+    "source": {
+      "book": "core",
+      "page": "208"
+    },
+    "description": "<p>Позволяет перебрасывать 1к5 критического урона от праведного гнева и тушить пожар за Свободное действие.</p>",
+    "gmNotes": "",
+    "category": "vehicle",
+    "hasRating": false,
+    "rating": null,
+    "targetCharacteristic": "",
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

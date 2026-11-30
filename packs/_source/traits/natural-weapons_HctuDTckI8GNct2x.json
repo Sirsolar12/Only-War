@@ -1,0 +1,39 @@
+{
+  "_id": "HctuDTckI8GNct2x",
+  "_key": "!items!HctuDTckI8GNct2x",
+  "name": "Природное оружие",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "slug": "natural-weapons",
+    "source": {
+      "book": "core",
+      "page": "154"
+    },
+    "description": "<p>Когти и клыки наносят 1к10 + БС урона (Примитивное 7); существо всегда считается вооружённым.</p>",
+    "gmNotes": "",
+    "category": "creature",
+    "hasRating": false,
+    "rating": null,
+    "targetCharacteristic": "",
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

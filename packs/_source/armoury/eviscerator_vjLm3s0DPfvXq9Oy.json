@@ -1,0 +1,96 @@
+{
+  "_id": "vjLm3s0DPfvXq9Oy",
+  "_key": "!items!vjLm3s0DPfvXq9Oy",
+  "name": "Потрошитель (Эвисцератор)",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "slug": "eviscerator",
+    "source": {
+      "book": "core",
+      "page": "186-190"
+    },
+    "description": "<p>Потрошитель (Эвисцератор) — оружие ближнего боя (+ Бонус Силы к урону).</p>",
+    "gmNotes": "",
+    "weaponClass": "melee",
+    "weaponGroup": "chain",
+    "range": 0,
+    "rangeFormula": "",
+    "rof": {
+      "single": false,
+      "semi": 0,
+      "full": 0
+    },
+    "damage": {
+      "formula": "2d10",
+      "type": "rending",
+      "addSB": true,
+      "maxSB": null
+    },
+    "penetration": 9,
+    "clip": {
+      "value": 0,
+      "max": 0,
+      "loadedAmmoId": null
+    },
+    "reload": "-",
+    "qualities": {
+      "proven": {
+        "value": 3
+      },
+      "razorSharp": {
+        "value": null
+      },
+      "tearing": {
+        "value": null
+      },
+      "unwieldy": {
+        "value": null
+      }
+    },
+    "lasMode": "standard",
+    "maximalActive": false,
+    "jammed": false,
+    "twoHanded": true,
+    "requiredTalent": "",
+    "upgrades": [],
+    "mount": {
+      "slot": "none",
+      "facingArcs": [],
+      "crewIndex": null
+    },
+    "quantity": 1,
+    "weight": 15,
+    "availability": "veryRare",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 22,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 6700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

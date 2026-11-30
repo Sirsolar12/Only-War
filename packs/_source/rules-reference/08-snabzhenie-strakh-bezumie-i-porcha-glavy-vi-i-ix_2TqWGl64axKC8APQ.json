@@ -1,0 +1,62 @@
+{
+  "_id": "2TqWGl64axKC8APQ",
+  "_key": "!journal!2TqWGl64axKC8APQ",
+  "name": "08. Снабжение, Страх, Безумие и Порча (Главы VI и IX)",
+  "pages": [
+    {
+      "_id": "rDAfV73BPI7LInOx",
+      "_key": "!journal.pages!2TqWGl64axKC8APQ.rDAfV73BPI7LInOx",
+      "name": "Снабжение Департаменто Муниторум",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<h2>Тесты Снабжения (Логистики)</h2>\n<p>Вместо денег солдаты Имперской Гвардии проходят <strong>тест Снабжения</strong> отделения:</p>\n<ul>\n  <li>Базовый Уровень снабжения определяется выслугой и репутацией отделения, к нему прибавляются модификаторы Доступности предмета (от +70 за Повсеместное до -60 за Уникальное), Качества и обстановки на фронте.</li>\n  <li>Боеприпасы и замена штатного полкового снаряжения выдаются с существенным бонусом Департаменто Муниторум.</li>\n</ul>\n<h2>Безумие и Порча</h2>\n<ul>\n  <li>Каждые 10 Очков Безумия / Порчи увеличивают Бонус Безумия / Порчи на 1.</li>\n  <li>При накоплении 40, 60 и 80 Очков Безумия боец приобретает Малое, Тяжёлое и Острое психическое расстройство; при 100 — безвозвратно сходит с ума.</li>\n  <li>Каждые 30 Очков Порчи вызывают проверку на Злокачественность или Мутацию Варпа; при 100 Очках Порчи персонаж обращается в отродье или еретика (переходит под контроль Мастера).</li>\n</ul>"
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "categories": [],
+  "folder": null,
+  "sort": 800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

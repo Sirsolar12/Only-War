@@ -1,0 +1,52 @@
+{
+  "_id": "vpeqsw9XNJ02oIXt",
+  "_key": "!items!vpeqsw9XNJ02oIXt",
+  "name": "Дурной глаз (Лазерный имплантат)",
+  "type": "cybernetic",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "slug": "baleful-eye",
+    "source": {
+      "book": "core",
+      "page": "204-205"
+    },
+    "description": "<p>Встроенный в глазницу пробивной лазпистолет (дальность 10 м, 1к10+4 Е, ББ 7).</p>",
+    "gmNotes": "",
+    "location": "head",
+    "installed": true,
+    "locationToughnessBonus": 0,
+    "quantity": 1,
+    "weight": 0.2,
+    "availability": "extremelyRare",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 30,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 20400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

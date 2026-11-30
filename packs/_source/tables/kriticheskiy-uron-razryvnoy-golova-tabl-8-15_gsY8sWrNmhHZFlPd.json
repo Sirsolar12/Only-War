@@ -1,0 +1,299 @@
+{
+  "_id": "gsY8sWrNmhHZFlPd",
+  "_key": "!tables!gsY8sWrNmhHZFlPd",
+  "name": "Критический урон: Разрывной — Голова (Табл. 8-15)",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Таблица критического урона (Разрывной — Голова), Глава VIII Базовой книги правил.</p>",
+  "results": [
+    {
+      "_id": "6SX5AzVXQqYiAYYi",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.6SX5AzVXQqYiAYYi",
+      "type": "text",
+      "name": "1: Рассечение лба",
+      "description": "<p>Кровь течёт по лицу: -10 к Восприятию и ДБ на 1к5 раундов.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "hvvPaETCBXxnAba5",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.hvvPaETCBXxnAba5",
+      "type": "text",
+      "name": "2: Глубокий порез щеки",
+      "description": "<p>Кровопотеря и 1 уровень усталости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0k0gSf3lGGlvH6vN",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.0k0gSf3lGGlvH6vN",
+      "type": "text",
+      "name": "3: Разорванное ухо",
+      "description": "<p>Кровопотеря, оглушение на 1 раунд и штраф -10 к слуховой Бдительности.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "jg1DalCY84NEpxNs",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.jg1DalCY84NEpxNs",
+      "type": "text",
+      "name": "4: Сорванный скальп",
+      "description": "<p>Обильная Кровопотеря, ослепление кровью на 1к5 раундов и 2 усталости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "KDH0mDFJ9RFtdopU",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.KDH0mDFJ9RFtdopU",
+      "type": "text",
+      "name": "5: Отрубленное ухо / нос",
+      "description": "<p>Кровопотеря, оглушение на 1к5 раундов и -1к5 Товарищества навсегда.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "F0qjtXs9glGx7nrH",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.F0qjtXs9glGx7nrH",
+      "type": "text",
+      "name": "6: Выколотый глаз",
+      "description": "<p>Травма «Потерянный глаз», Кровопотеря и оглушение на 1к5 раундов.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "lpulKUHKSR6HEsyU",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.lpulKUHKSR6HEsyU",
+      "type": "text",
+      "name": "7: Рассечённое горло",
+      "description": "<p>Цель захлёбывается кровью: двойная Кровопотеря, не может говорить, оглушена.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "L6zWhlHwDxVgV3j3",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.L6zWhlHwDxVgV3j3",
+      "type": "text",
+      "name": "8: Расколотый череп",
+      "description": "<p>Цель без сознания с Кровопотерей и теряет 1к10 Интеллекта навсегда.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "DDQpl0ygwjE0k4Ik",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.DDQpl0ygwjE0k4Ik",
+      "type": "text",
+      "name": "9: Перерезанная сонная артерия",
+      "description": "<p>Фонтан артериальной крови. Смерть в начале следующего хода.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "3KLGtabXrh6fuBFC",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.3KLGtabXrh6fuBFC",
+      "type": "text",
+      "name": "10+: Обезглавливание",
+      "description": "<p>Голова отделена от плеч одним взмахом и катится по земле. Мгновенная смерть.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        10,
+        99
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

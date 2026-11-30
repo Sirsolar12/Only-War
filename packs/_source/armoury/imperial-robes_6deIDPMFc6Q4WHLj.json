@@ -1,0 +1,75 @@
+{
+  "_id": "6deIDPMFc6Q4WHLj",
+  "_key": "!items!6deIDPMFc6Q4WHLj",
+  "name": "Ряса Экклезиархии / Мантия",
+  "type": "armour",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "slug": "imperial-robes",
+    "source": {
+      "book": "core",
+      "page": "196-198"
+    },
+    "description": "<p>Бронированная ткань духовных одеяний Министорума.</p>",
+    "gmNotes": "",
+    "armourType": "mundane",
+    "locations": {
+      "head": 0,
+      "rightArm": 1,
+      "leftArm": 1,
+      "body": 1,
+      "rightLeg": 1,
+      "leftLeg": 1
+    },
+    "flakBlastBonus": false,
+    "maxAgility": null,
+    "powerArmour": {
+      "sbBonus": 0,
+      "sizeBonus": 0,
+      "powered": true,
+      "battery": {
+        "value": 10,
+        "max": 10
+      }
+    },
+    "forceField": {
+      "enabled": false,
+      "rating": 0,
+      "overloadOverride": null,
+      "overloaded": false
+    },
+    "quantity": 1,
+    "weight": 4,
+    "availability": "average",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 3,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 12600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

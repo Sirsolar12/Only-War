@@ -1,0 +1,434 @@
+{
+  "_id": "gw9e7bBxvNvTuNor",
+  "_key": "!actors!gw9e7bBxvNvTuNor",
+  "name": "Танк-истребитель «Леман Русс Победитель»",
+  "type": "vehicle",
+  "img": "icons/svg/tank.svg",
+  "system": {
+    "category": "ground",
+    "locomotion": "tracked",
+    "structuralIntegrity": {
+      "value": 55,
+      "max": 55,
+      "critical": 0
+    },
+    "armour": {
+      "front": 40,
+      "side": 32,
+      "rear": 20
+    },
+    "manoeuvrability": -10,
+    "speed": {
+      "tactical": 12,
+      "cruising": 35,
+      "currentState": "stationary"
+    },
+    "size": 7,
+    "carryingCapacity": {
+      "passengers": 0,
+      "text": "Экипаж 4–6 танкистов"
+    },
+    "crew": [
+      {
+        "id": "commander",
+        "role": "commander",
+        "label": "Командир танка",
+        "actorUuid": null,
+        "skillKey": "command",
+        "fallbackTarget": 45
+      },
+      {
+        "id": "driver",
+        "role": "driver",
+        "label": "Механик-водитель",
+        "actorUuid": null,
+        "skillKey": "operate",
+        "fallbackTarget": 40
+      },
+      {
+        "id": "gunner",
+        "role": "gunner",
+        "label": "Наводчик-снайпер",
+        "actorUuid": null,
+        "skillKey": "operate",
+        "fallbackTarget": 45
+      }
+    ],
+    "initiative": {
+      "bonus": 3
+    },
+    "status": {
+      "onFire": false,
+      "outOfControl": false,
+      "immobilised": false,
+      "hullDown": false,
+      "openTopped": false,
+      "enclosed": true
+    },
+    "flight": {
+      "altitude": "grounded",
+      "skimmerCapable": false,
+      "skimmerActive": false,
+      "orbitalCapable": false,
+      "turnStepMeters": 400,
+      "angleBonus": 0,
+      "gForcePenalty": 0,
+      "countermeasures": 0
+    },
+    "fortification": {
+      "criticalLimit": 5,
+      "buildSuccesses": {
+        "value": 0,
+        "max": 10
+      },
+      "buildDifficulty": "challenging",
+      "undergroundLevels": 0,
+      "reinforced": false
+    },
+    "availability": "extremelyRare",
+    "source": {
+      "book": "core",
+      "page": "215"
+    },
+    "specialRules": "",
+    "notes": "<p>Редкая противотанковая модификация «Лемана Русса» с длинноствольным бронебойным орудием.</p>",
+    "gmNotes": ""
+  },
+  "prototypeToken": {
+    "name": "Танк-истребитель «Леман Русс Победитель»",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "icons/svg/tank.svg",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    "disposition": 1,
+    "bar1": {
+      "attribute": "structuralIntegrity"
+    },
+    "bar2": {
+      "attribute": null
+    }
+  },
+  "items": [
+    {
+      "_id": "lK6yA3WJrbFcYbcx",
+      "_key": "!actors.items!gw9e7bBxvNvTuNor.lK6yA3WJrbFcYbcx",
+      "name": "Противотанковое орудие «Победитель»",
+      "type": "weapon",
+      "img": "icons/svg/cannon.svg",
+      "system": {
+        "slug": "vanquisher-cannon",
+        "source": {
+          "book": "core",
+          "page": "210-217"
+        },
+        "description": "<p>Бортовое орудие «Противотанковое орудие «Победитель»».</p>",
+        "gmNotes": "",
+        "weaponClass": "mounted",
+        "weaponGroup": "artillery",
+        "range": 900,
+        "rangeFormula": "",
+        "rof": {
+          "single": true,
+          "semi": 0,
+          "full": 0
+        },
+        "damage": {
+          "formula": "3d10+10",
+          "type": "impact",
+          "addSB": false,
+          "maxSB": null
+        },
+        "penetration": 16,
+        "clip": {
+          "value": 12,
+          "max": 12,
+          "loadedAmmoId": null
+        },
+        "reload": "full",
+        "qualities": {
+          "accurate": {
+            "value": null
+          },
+          "felling": {
+            "value": 4
+          }
+        },
+        "lasMode": "standard",
+        "maximalActive": false,
+        "jammed": false,
+        "twoHanded": true,
+        "requiredTalent": "",
+        "upgrades": [],
+        "mount": {
+          "slot": "turret",
+          "facingArcs": [
+            "all"
+          ],
+          "crewIndex": 1
+        },
+        "quantity": 1,
+        "weight": 40,
+        "availability": "veryRare",
+        "craftsmanship": "common",
+        "equipped": true,
+        "stowed": false,
+        "standardKit": false,
+        "kitPointCost": 0,
+        "isRelic": false,
+        "isTrophy": false,
+        "pattern": {
+          "worldName": "",
+          "merits": [],
+          "flaws": []
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 100,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "poOHZPQqGtJkkF9x",
+      "_key": "!actors.items!gw9e7bBxvNvTuNor.poOHZPQqGtJkkF9x",
+      "name": "Курсовая лазпушка",
+      "type": "weapon",
+      "img": "icons/svg/cannon.svg",
+      "system": {
+        "slug": "hull-lascannon",
+        "source": {
+          "book": "core",
+          "page": "210-217"
+        },
+        "description": "<p>Бортовое орудие «Курсовая лазпушка».</p>",
+        "gmNotes": "",
+        "weaponClass": "mounted",
+        "weaponGroup": "las",
+        "range": 300,
+        "rangeFormula": "",
+        "rof": {
+          "single": true,
+          "semi": 0,
+          "full": 0
+        },
+        "damage": {
+          "formula": "5d10+10",
+          "type": "energy",
+          "addSB": false,
+          "maxSB": null
+        },
+        "penetration": 10,
+        "clip": {
+          "value": 5,
+          "max": 5,
+          "loadedAmmoId": null
+        },
+        "reload": "2full",
+        "qualities": {
+          "proven": {
+            "value": 3
+          }
+        },
+        "lasMode": "standard",
+        "maximalActive": false,
+        "jammed": false,
+        "twoHanded": true,
+        "requiredTalent": "",
+        "upgrades": [],
+        "mount": {
+          "slot": "hull",
+          "facingArcs": [
+            "front"
+          ],
+          "crewIndex": 1
+        },
+        "quantity": 1,
+        "weight": 40,
+        "availability": "veryRare",
+        "craftsmanship": "common",
+        "equipped": true,
+        "stowed": false,
+        "standardKit": false,
+        "kitPointCost": 0,
+        "isRelic": false,
+        "isTrophy": false,
+        "pattern": {
+          "worldName": "",
+          "merits": [],
+          "flaws": []
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 200,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "9FQT48E7CjQmHQfp",
+      "_key": "!actors.items!gw9e7bBxvNvTuNor.9FQT48E7CjQmHQfp",
+      "name": "Гусеничная техника",
+      "type": "trait",
+      "img": "icons/svg/gears.svg",
+      "system": {
+        "slug": "tracked-vehicle",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
+        "description": "<p>Гусеничная техника</p>",
+        "gmNotes": "",
+        "category": "vehicle",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 300,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "CHHd8sevTXD7y6y0",
+      "_key": "!actors.items!gw9e7bBxvNvTuNor.CHHd8sevTXD7y6y0",
+      "name": "Закрытый",
+      "type": "trait",
+      "img": "icons/svg/gears.svg",
+      "system": {
+        "slug": "enclosed",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
+        "description": "<p>Закрытый</p>",
+        "gmNotes": "",
+        "category": "vehicle",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 400,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "KT7CPSMBLS42TBdo",
+      "_key": "!actors.items!gw9e7bBxvNvTuNor.KT7CPSMBLS42TBdo",
+      "name": "Тяжелобронированный",
+      "type": "trait",
+      "img": "icons/svg/gears.svg",
+      "system": {
+        "slug": "reinforced-armour",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
+        "description": "<p>Тяжелобронированный</p>",
+        "gmNotes": "",
+        "category": "vehicle",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 500,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

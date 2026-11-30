@@ -1,0 +1,62 @@
+{
+  "_id": "yDu3bVkfLMnyN2xh",
+  "_key": "!items!yDu3bVkfLMnyN2xh",
+  "name": "Истребительный полк",
+  "type": "regimentOption",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "slug": "hunter-killer",
+    "source": {
+      "book": "core",
+      "page": "56"
+    },
+    "description": "<p>Мобильные противотанковые и ударные экипажи шагоходов «Страж» и огнемётных машин «Цербер».</p>",
+    "gmNotes": "",
+    "optionType": "regimentType",
+    "cost": 3,
+    "characteristicModifiers": {
+      "ws": 0,
+      "bs": 3,
+      "s": -3,
+      "t": 0,
+      "ag": 0,
+      "int": 0,
+      "per": 0,
+      "wp": 0,
+      "fel": 0
+    },
+    "characteristicChoices": [],
+    "aptitude": "",
+    "woundsModifier": 0,
+    "skills": [
+      "Управление (Наземный транспорт)"
+    ],
+    "talents": [
+      "Сопротивляемость (Страх)"
+    ],
+    "traits": [],
+    "kitItems": [
+      "Шагоход «Страж» или танк «Цербер» (на отделение)"
+    ],
+    "kitPointsBonus": 0,
+    "grantsFavouredWeapon": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

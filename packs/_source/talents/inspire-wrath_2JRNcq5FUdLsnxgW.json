@@ -1,0 +1,45 @@
+{
+  "_id": "2JRNcq5FUdLsnxgW",
+  "_key": "!items!2JRNcq5FUdLsnxgW",
+  "name": "Заразительная отвага",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "inspire-wrath",
+    "source": {
+      "book": "core",
+      "page": "130-150"
+    },
+    "description": "<p>Вдохновляет союзников спокойствием и стойкостью под огнём.</p>",
+    "gmNotes": "",
+    "tier": 1,
+    "aptitude1": "fel",
+    "aptitude2": "leadership",
+    "prerequisites": "Товарищество 40",
+    "prereqData": [],
+    "isSpecialist": false,
+    "specialization": "",
+    "stackable": false,
+    "rank": 1,
+    "grantedFree": false,
+    "xpPaid": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

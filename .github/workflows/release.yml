@@ -1,0 +1,49 @@
+name: Release Foundry VTT System
+
+on:
+  push:
+    tags:
+      - "v*"
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Run lint & unit tests
+        run: |
+          npm run build:packs
+          npm run lint
+          npm test
+
+      - name: Build Foundry release package
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+        run: npm run build:release
+
+      - name: Publish GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${{ github.ref_name }}" >/dev/null 2>&1; then
+            gh release upload "${{ github.ref_name }}" dist/system.json dist/system.zip --clobber
+          else
+            gh release create "${{ github.ref_name }}" dist/system.json dist/system.zip \
+              --title "Only War ${{ github.ref_name }}" \
+              --generate-notes
+          fi

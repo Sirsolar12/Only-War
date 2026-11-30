@@ -1,0 +1,58 @@
+{
+  "_id": "DYxigy1960KmQPg6",
+  "_key": "!items!DYxigy1960KmQPg6",
+  "name": "Бойня (Слот)",
+  "type": "gear",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "slug": "slaught",
+    "source": {
+      "book": "core",
+      "page": "199-203"
+    },
+    "description": "<p>Боевой стимулятор рефлексов: +3 к Бонусам Ловкости и Восприятия на 2к10 минут (с риском истощения).</p>",
+    "gmNotes": "",
+    "gearCategory": "drug",
+    "consumable": {
+      "enabled": true,
+      "uses": {
+        "value": 1,
+        "max": 1
+      },
+      "autoDestroy": false
+    },
+    "quantity": 1,
+    "weight": 0.1,
+    "availability": "scarce",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 10,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 16500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

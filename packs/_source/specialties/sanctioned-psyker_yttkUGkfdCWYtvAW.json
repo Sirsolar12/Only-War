@@ -1,0 +1,87 @@
+{
+  "_id": "yttkUGkfdCWYtvAW",
+  "_key": "!items!yttkUGkfdCWYtvAW",
+  "name": "Санкционированный псайкер",
+  "type": "specialty",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "slug": "sanctioned-psyker",
+    "source": {
+      "book": "core",
+      "page": "92"
+    },
+    "description": "<p>Одарённый санкционат Схоластики Псайкана (Пси-рейтинг 2 и психосилы на сумму до 400 ОО).</p>",
+    "gmNotes": "",
+    "tier": "support",
+    "transitionCost": 0,
+    "startingXpBudget": 300,
+    "prerequisites": "",
+    "characteristicBonus": {
+      "key": "wp",
+      "amount": 5,
+      "choices": []
+    },
+    "aptitudes": [
+      "per",
+      "knowledge",
+      "int",
+      "psyker",
+      "wp",
+      "s"
+    ],
+    "woundsBase": 8,
+    "hasComrade": true,
+    "comradeType": "psyker",
+    "startingSkills": [
+      "Запретное знание (Псайкеры)",
+      "Обыденное знание (Адептус Астра Телепатика)",
+      "Психическое чутьё",
+      "Учёное знание (Криптология)"
+    ],
+    "startingTalents": [
+      "Владение оружием (Низкотехнологичное)",
+      "Обострённые чувства (Слух)"
+    ],
+    "startingTraits": [
+      "Псайкер"
+    ],
+    "startingGear": [
+      "Инфопланшет",
+      "Психофокус",
+      "Посох (Высшее качество)"
+    ],
+    "startingOrders": [
+      "Огонь!",
+      "В бой!",
+      "В укрытие!"
+    ],
+    "choiceGroups": [
+      {
+        "label": "Выбор владения оружием",
+        "count": 1,
+        "options": [
+          "Владение оружием (Лазерное)",
+          "Владение оружием (Стаб)"
+        ]
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

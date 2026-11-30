@@ -1,0 +1,58 @@
+{
+  "_id": "ZvT1cwljsgF6Nzdj",
+  "_key": "!items!ZvT1cwljsgF6Nzdj",
+  "name": "Маскировочная сеть",
+  "type": "gear",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "slug": "camo-netting",
+    "source": {
+      "book": "core",
+      "page": "199-203"
+    },
+    "description": "<p>Позволяет укрыть огневую точку или технику (+20 к Скрытности на позиции).</p>",
+    "gmNotes": "",
+    "gearCategory": "kit",
+    "consumable": {
+      "enabled": false,
+      "uses": {
+        "value": 1,
+        "max": 1
+      },
+      "autoDestroy": false
+    },
+    "quantity": 1,
+    "weight": 4,
+    "availability": "common",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 3,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 17000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

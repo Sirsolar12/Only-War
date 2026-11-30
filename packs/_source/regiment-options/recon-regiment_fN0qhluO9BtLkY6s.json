@@ -1,0 +1,63 @@
+{
+  "_id": "fN0qhluO9BtLkY6s",
+  "_key": "!items!fN0qhluO9BtLkY6s",
+  "name": "Полк разведки",
+  "type": "regimentOption",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "slug": "recon-regiment",
+    "source": {
+      "book": "core",
+      "page": "58"
+    },
+    "description": "<p>Передовые разведывательные отряды, действующие далеко впереди основных сил.</p>",
+    "gmNotes": "",
+    "optionType": "regimentType",
+    "cost": 3,
+    "characteristicModifiers": {
+      "ws": 0,
+      "bs": 0,
+      "s": 0,
+      "t": 0,
+      "ag": 0,
+      "int": 0,
+      "per": 3,
+      "wp": -3,
+      "fel": 0
+    },
+    "characteristicChoices": [],
+    "aptitude": "",
+    "woundsModifier": 0,
+    "skills": [
+      "Бдительность"
+    ],
+    "talents": [
+      "Боевое чутьё"
+    ],
+    "traits": [],
+    "kitItems": [
+      "Магнокль",
+      "Шагоход «Страж» или БМП «Химера» (на отделение)"
+    ],
+    "kitPointsBonus": 0,
+    "grantsFavouredWeapon": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

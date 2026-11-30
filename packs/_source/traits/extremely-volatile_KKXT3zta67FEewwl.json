@@ -1,0 +1,39 @@
+{
+  "_id": "KKXT3zta67FEewwl",
+  "_key": "!items!KKXT3zta67FEewwl",
+  "name": "Взрывоопасный",
+  "type": "trait",
+  "img": "icons/svg/gears.svg",
+  "system": {
+    "slug": "extremely-volatile",
+    "source": {
+      "book": "core",
+      "page": "206"
+    },
+    "description": "<p>Баки прометия: двойной бросок при критическом уроне с выбором наихудшего результата.</p>",
+    "gmNotes": "",
+    "category": "vehicle",
+    "hasRating": false,
+    "rating": null,
+    "targetCharacteristic": "",
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 6100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

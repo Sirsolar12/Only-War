@@ -1,0 +1,90 @@
+{
+  "_id": "jeryx7a59okdGvQX",
+  "_key": "!items!jeryx7a59okdGvQX",
+  "name": "Силовой топор",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "slug": "power-axe",
+    "source": {
+      "book": "core",
+      "page": "186-190"
+    },
+    "description": "<p>Силовой топор — оружие ближнего боя (+ Бонус Силы к урону).</p>",
+    "gmNotes": "",
+    "weaponClass": "melee",
+    "weaponGroup": "power",
+    "range": 0,
+    "rangeFormula": "",
+    "rof": {
+      "single": false,
+      "semi": 0,
+      "full": 0
+    },
+    "damage": {
+      "formula": "1d10+7",
+      "type": "energy",
+      "addSB": true,
+      "maxSB": null
+    },
+    "penetration": 7,
+    "clip": {
+      "value": 0,
+      "max": 0,
+      "loadedAmmoId": null
+    },
+    "reload": "-",
+    "qualities": {
+      "powerField": {
+        "value": null
+      },
+      "unbalanced": {
+        "value": null
+      }
+    },
+    "lasMode": "standard",
+    "maximalActive": false,
+    "jammed": false,
+    "twoHanded": false,
+    "requiredTalent": "",
+    "upgrades": [],
+    "mount": {
+      "slot": "none",
+      "facingArcs": [],
+      "crewIndex": null
+    },
+    "quantity": 1,
+    "weight": 6,
+    "availability": "veryRare",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 25,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 6900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

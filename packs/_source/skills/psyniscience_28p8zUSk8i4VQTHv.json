@@ -1,0 +1,46 @@
+{
+  "_id": "28p8zUSk8i4VQTHv",
+  "_key": "!items!28p8zUSk8i4VQTHv",
+  "name": "Психическое чутьё",
+  "type": "skill",
+  "img": "icons/svg/book.svg",
+  "system": {
+    "slug": "psyniscience",
+    "source": {
+      "book": "core",
+      "page": "122"
+    },
+    "description": "<p>Ощущение потоков Имматериума, обнаружение псайкеров, демонов и разрывов Варпа.</p>",
+    "gmNotes": "",
+    "key": "psyniscience",
+    "characteristic": "per",
+    "aptitude1": "per",
+    "aptitude2": "psyker",
+    "isSpecialist": false,
+    "specialization": "",
+    "rank": 1,
+    "freeRanks": 0,
+    "bonus": 0,
+    "descriptors": [],
+    "grantedFree": false,
+    "xpPaid": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "_id": "0IcWypvasT66COCM",
+  "_key": "!items!0IcWypvasT66COCM",
+  "name": "Сержант",
+  "type": "specialty",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "slug": "sergeant",
+    "source": {
+      "book": "core",
+      "page": "80"
+    },
+    "description": "<p>Уважаемые унтер-офицеры и командиры отделений, ведущие бойцов личным примером и общими приказами.</p>",
+    "gmNotes": "",
+    "tier": "core",
+    "transitionCost": 0,
+    "startingXpBudget": 600,
+    "prerequisites": "",
+    "characteristicBonus": {
+      "key": "fel",
+      "amount": 5,
+      "choices": []
+    },
+    "aptitudes": [
+      "ws",
+      "per",
+      "t",
+      "defence",
+      "leadership",
+      "s",
+      "fel"
+    ],
+    "woundsBase": 10,
+    "hasComrade": true,
+    "comradeType": "guardsman",
+    "startingSkills": [
+      "Командование"
+    ],
+    "startingTalents": [
+      "Владение оружием (Низкотехнологичное)",
+      "Владение оружием (Цепное)"
+    ],
+    "startingTraits": [],
+    "startingGear": [
+      "Лазпистолет",
+      "Цепной меч"
+    ],
+    "startingOrders": [
+      "Огонь!",
+      "В бой!",
+      "В укрытие!"
+    ],
+    "choiceGroups": [
+      {
+        "label": "Выбор умения",
+        "count": 1,
+        "options": [
+          "Навигация (Наземная)",
+          "Учёное знание (Тактика Империалис)"
+        ]
+      },
+      {
+        "label": "Выбор таланта командования",
+        "count": 1,
+        "options": [
+          "Аура власти",
+          "Железная дисциплина"
+        ]
+      },
+      {
+        "label": "Выбор владения оружием",
+        "count": 1,
+        "options": [
+          "Владение оружием (Лазерное)",
+          "Владение оружием (Стаб)"
+        ]
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

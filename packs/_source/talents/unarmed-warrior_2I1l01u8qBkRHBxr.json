@@ -1,0 +1,45 @@
+{
+  "_id": "2I1l01u8qBkRHBxr",
+  "_key": "!items!2I1l01u8qBkRHBxr",
+  "name": "Кулачный боец",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "unarmed-warrior",
+    "source": {
+      "book": "core",
+      "page": "130-150"
+    },
+    "description": "<p>Атаки без оружия наносят 1к10 - 3 + БС ударного урона (Примитивное 7) и считаются вооружёнными при парировании.</p>",
+    "gmNotes": "",
+    "tier": 1,
+    "aptitude1": "s",
+    "aptitude2": "offence",
+    "prerequisites": "Ближний бой 35, Ловкость 35",
+    "prereqData": [],
+    "isSpecialist": false,
+    "specialization": "",
+    "stackable": false,
+    "rank": 1,
+    "grantedFree": false,
+    "xpPaid": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

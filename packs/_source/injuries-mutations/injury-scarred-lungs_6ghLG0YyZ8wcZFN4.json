@@ -1,0 +1,41 @@
+{
+  "_id": "6ghLG0YyZ8wcZFN4",
+  "_key": "!items!6ghLG0YyZ8wcZFN4",
+  "name": "Обожжённые лёгкие",
+  "type": "injury",
+  "img": "icons/svg/skull.svg",
+  "system": {
+    "slug": "injury-scarred-lungs",
+    "source": {
+      "book": "core",
+      "page": "276"
+    },
+    "description": "<p>Тяжёлое поражение дыхательных путей: любая интенсивная нагрузка требует теста Выносливости или приносит 1 усталость.</p>",
+    "gmNotes": "",
+    "injuryType": "criticalInjury",
+    "severity": "severe",
+    "location": "body",
+    "damageType": "",
+    "durationText": "",
+    "healed": false,
+    "permanent": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

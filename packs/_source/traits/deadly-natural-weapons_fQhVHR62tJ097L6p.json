@@ -1,0 +1,39 @@
+{
+  "_id": "fQhVHR62tJ097L6p",
+  "_key": "!items!fQhVHR62tJ097L6p",
+  "name": "Смертоносное природное оружие",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "slug": "deadly-natural-weapons",
+    "source": {
+      "book": "core",
+      "page": "155"
+    },
+    "description": "<p>Как «Природное оружие», но без ограничения особенности «Примитивное».</p>",
+    "gmNotes": "",
+    "category": "creature",
+    "hasRating": false,
+    "rating": null,
+    "targetCharacteristic": "",
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "_id": "leyb0dI5SwiE8uAB",
+  "_key": "!items!leyb0dI5SwiE8uAB",
+  "name": "Свинцовый дождь",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "storm-of-iron",
+    "source": {
+      "book": "core",
+      "page": "130-150"
+    },
+    "description": "<p>При стрельбе короткой или длинной очередью по технике или ордам удваивает дополнительные попадания от ступеней успеха.</p>",
+    "gmNotes": "",
+    "tier": 2,
+    "aptitude1": "bs",
+    "aptitude2": "offence",
+    "prerequisites": "Дальний бой 45, Владение оружием (Дистанционное)",
+    "prereqData": [],
+    "isSpecialist": false,
+    "specialization": "",
+    "stackable": false,
+    "rank": 1,
+    "grantedFree": false,
+    "xpPaid": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 7400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

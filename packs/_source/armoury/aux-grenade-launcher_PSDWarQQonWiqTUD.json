@@ -1,0 +1,67 @@
+{
+  "_id": "PSDWarQQonWiqTUD",
+  "_key": "!items!PSDWarQQonWiqTUD",
+  "name": "Подствольный гранатомёт",
+  "type": "modification",
+  "img": "icons/svg/wrench.svg",
+  "system": {
+    "slug": "aux-grenade-launcher",
+    "source": {
+      "book": "core",
+      "page": "191-194"
+    },
+    "description": "<p>Компактный однозарядный гранатомёт (45 м), закреплённый под стволом винтовки.</p>",
+    "gmNotes": "",
+    "targetType": "weapon",
+    "slot": "underbarrel",
+    "allowedWeaponClasses": [
+      "basic"
+    ],
+    "modifiers": {
+      "hitBonus": 0,
+      "singleShotBonus": 0,
+      "damageDelta": 0,
+      "penDelta": 0,
+      "rangeDelta": 0,
+      "clipMultiplier": 1,
+      "armourFront": 0,
+      "armourSide": 0,
+      "armourRear": 0,
+      "manoeuvrability": 0,
+      "tacticalSpeed": 0
+    },
+    "quantity": 1,
+    "weight": 2.5,
+    "availability": "rare",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 12,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 8700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

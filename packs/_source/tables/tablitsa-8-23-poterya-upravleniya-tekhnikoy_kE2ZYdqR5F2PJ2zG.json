@@ -1,0 +1,137 @@
+{
+  "_id": "kE2ZYdqR5F2PJ2zG",
+  "_key": "!tables!kE2ZYdqR5F2PJ2zG",
+  "name": "Таблица 8-23: Потеря управления техникой",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Бросок при провале маневрирования или критическом попадании в ходовую часть (стр. 279).</p>",
+  "results": [
+    {
+      "_id": "dFjyx6jK21wWJd6O",
+      "_key": "!tables.results!kE2ZYdqR5F2PJ2zG.dFjyx6jK21wWJd6O",
+      "type": "text",
+      "name": "Занос",
+      "description": "<p>Машина отклоняется на 45° влево или вправо и проезжает половину текущей скорости; стрельба в следующий ход со штрафом -20.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ce5ZTJWDyTQcLLZ0",
+      "_key": "!tables.results!kE2ZYdqR5F2PJ2zG.ce5ZTJWDyTQcLLZ0",
+      "type": "text",
+      "name": "Разворот поперёк хода",
+      "description": "<p>Машину разворачивает на 90–180°, она резко останавливается; все внутри проходят тест Силы или падают ничком.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        5,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ofbDAeyQvt2YFcGW",
+      "_key": "!tables.results!kE2ZYdqR5F2PJ2zG.ofbDAeyQvt2YFcGW",
+      "type": "text",
+      "name": "Столкновение / Кювет",
+      "description": "<p>Машина врезается в ближайшее препятствие на полной текущей скорости (таран) и останавливается.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        8,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "n2V9eJNjO41Kld1E",
+      "_key": "!tables.results!kE2ZYdqR5F2PJ2zG.n2V9eJNjO41Kld1E",
+      "type": "text",
+      "name": "Опрокидывание!",
+      "description": "<p>Машина переворачивается через борт: Обездвижена, корпус получает 2к10 урона без брони, а экипаж — 1к10+2 ударного урона.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 2700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,45 @@
+{
+  "_id": "aXzx4YNFGEBye7pk",
+  "_key": "!items!aXzx4YNFGEBye7pk",
+  "name": "Яростный натиск",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "berserk-charge",
+    "source": {
+      "book": "core",
+      "page": "130-150"
+    },
+    "description": "<p>При совершении действия «Натиск» персонаж получает дополнительно +10 к Ближнему бою (всего +30).</p>",
+    "gmNotes": "",
+    "tier": 1,
+    "aptitude1": "s",
+    "aptitude2": "offence",
+    "prerequisites": "",
+    "prereqData": [],
+    "isSpecialist": false,
+    "specialization": "",
+    "stackable": false,
+    "rank": 1,
+    "grantedFree": false,
+    "xpPaid": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 4200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

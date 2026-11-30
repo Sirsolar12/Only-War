@@ -21,9 +21,9 @@ describe("Only War Stage 3 Workflows: Rolls, Chat Damage, Scene Regions & Applic
     regions = await import("../module/canvas/regions.mjs");
   });
 
-  it("registers all 5 ApplicationV2 sheets and preloads all 33 Handlebars templates in init", () => {
+  it("registers all 5 ApplicationV2 sheets and preloads all 36 Handlebars templates in init", () => {
     assert.equal(mock.registeredSheets.length, 5);
-    assert.equal(mock.preloadCalls.length, 33);
+    assert.equal(mock.preloadCalls.length, 36);
   });
 
   it("prepares context cleanly across CharacterSheet, NpcSheet, VehicleSheet, RegimentSheet, and OnlyWarItemSheet", async () => {

@@ -1,0 +1,63 @@
+{
+  "_id": "sc1QnR3X1XIgaspg",
+  "_key": "!items!sc1QnR3X1XIgaspg",
+  "name": "Огненный щит",
+  "type": "psychicPower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "slug": "fire-shield",
+    "source": {
+      "book": "core",
+      "page": "225"
+    },
+    "description": "<p>Создаёт стену ревущего огня длиной до 3 × ПР м и высотой 3 м, дающую укрытие и поджигающую каждого, кто попытается пересечь её.</p>",
+    "gmNotes": "",
+    "discipline": "pyromancy",
+    "subtypes": [
+      "Концентрация"
+    ],
+    "action": "half",
+    "focusPower": {
+      "characteristic": "wp",
+      "skillKey": "",
+      "difficulty": "challenging",
+      "opposed": false,
+      "opposedCharacteristic": "wp",
+      "opposedSkill": ""
+    },
+    "range": "5 м × ПР",
+    "sustained": "half",
+    "xpCost": 300,
+    "prerequisites": "Огненное дыхание",
+    "grantedFree": false,
+    "xpPaid": null,
+    "attack": {
+      "enabled": false,
+      "mode": "bolt",
+      "damageFormula": "1d10",
+      "damagePerPR": 1,
+      "damageType": "energy",
+      "penetration": 0,
+      "penPerPR": 0,
+      "qualities": {}
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

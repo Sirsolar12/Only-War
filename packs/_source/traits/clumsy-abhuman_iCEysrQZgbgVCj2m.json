@@ -1,0 +1,39 @@
+{
+  "_id": "iCEysrQZgbgVCj2m",
+  "_key": "!items!iCEysrQZgbgVCj2m",
+  "name": "Неуклюжий (Нелюдь)",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "slug": "clumsy-abhuman",
+    "source": {
+      "book": "core",
+      "page": "88"
+    },
+    "description": "<p>Огрин не может пользоваться оружием обычного человеческого размера без особенности «Огриноустойчивое» (-20 к тонким манипуляциям).</p>",
+    "gmNotes": "",
+    "category": "creature",
+    "hasRating": false,
+    "rating": null,
+    "targetCharacteristic": "",
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

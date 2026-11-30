@@ -1,0 +1,39 @@
+{
+  "_id": "MZVYp4PBpwsOZFM6",
+  "_key": "!items!MZVYp4PBpwsOZFM6",
+  "name": "Варп-нестабильность",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "slug": "warp-instability",
+    "source": {
+      "book": "core",
+      "page": "152"
+    },
+    "description": "<p>Получив урон и не нанеся урона или безумия до конца следующего хода, существо проходит тест Силы Воли или теряет раны.</p>",
+    "gmNotes": "",
+    "category": "creature",
+    "hasRating": false,
+    "rating": null,
+    "targetCharacteristic": "",
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

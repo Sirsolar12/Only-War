@@ -1,0 +1,94 @@
+{
+  "_id": "76MF2t1g7N0cddgE",
+  "_key": "!items!76MF2t1g7N0cddgE",
+  "name": "Ратлинг",
+  "type": "specialty",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "slug": "ratling",
+    "source": {
+      "book": "core",
+      "page": "90"
+    },
+    "description": "<p>Низкорослый нелюдь-снайпер (+10 Вос, +10 Тов, -10 Вын), непревзойдённый стрелок и полковой добытчик.</p>",
+    "gmNotes": "",
+    "tier": "support",
+    "transitionCost": 0,
+    "startingXpBudget": 300,
+    "prerequisites": "",
+    "characteristicBonus": {
+      "key": "per",
+      "amount": 10,
+      "choices": []
+    },
+    "aptitudes": [
+      "per",
+      "bs",
+      "finesse",
+      "ag",
+      "social",
+      "fieldcraft",
+      "fel"
+    ],
+    "woundsBase": 5,
+    "hasComrade": true,
+    "comradeType": "ratling",
+    "startingSkills": [
+      "Обман",
+      "Ремесло (Повар)"
+    ],
+    "startingTalents": [
+      "Владение оружием (Лазерное)",
+      "Владение оружием (Стаб)",
+      "Меткий выстрел"
+    ],
+    "startingTraits": [
+      "Размер (3)"
+    ],
+    "startingGear": [
+      "Длиннолаз (Хорошее качество)",
+      "Хамелеолиновый плащ"
+    ],
+    "startingOrders": [
+      "Огонь!",
+      "В бой!",
+      "В укрытие!"
+    ],
+    "choiceGroups": [
+      {
+        "label": "Выбор умения",
+        "count": 1,
+        "options": [
+          "Бдительность",
+          "Скрытность"
+        ]
+      },
+      {
+        "label": "Выбор таланта чувств",
+        "count": 1,
+        "options": [
+          "Обострённые чувства (Зрение)",
+          "Чуткий сон"
+        ]
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "_id": "jHXvSOJSEzqNFVNC",
+  "_key": "!tables!jHXvSOJSEzqNFVNC",
+  "name": "Критический урон: Ударный — Корпус (Табл. 8-13)",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Таблица критического урона (Ударный — Корпус), Глава VIII Базовой книги правил.</p>",
+  "results": [
+    {
+      "_id": "1fSi7pSAfoBhvMzG",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.1fSi7pSAfoBhvMzG",
+      "type": "text",
+      "name": "1: Выбитый дух",
+      "description": "<p>Цель получает 1 уровень усталости и тратит Реакцию.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "s3Lu0acLgzIogrrO",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.s3Lu0acLgzIogrrO",
+      "type": "text",
+      "name": "2: Удар под дых",
+      "description": "<p>Цель получает 1 усталость и падает ничком при провале Выносливости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "lkoVDwK7vJhWGppU",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.lkoVDwK7vJhWGppU",
+      "type": "text",
+      "name": "3: Треснувшее ребро",
+      "description": "<p>Штраф -10 к Силе и Ловкости до конца боя и 2 усталости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "u2snyfdXEXxFxHkq",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.u2snyfdXEXxFxHkq",
+      "type": "text",
+      "name": "4: Смятый нагрудник",
+      "description": "<p>Броня на корпусе уменьшена на 2; цель сбита с ног и оглушена на 1 раунд.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "hJjp2D7lIrZwypyh",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.hJjp2D7lIrZwypyh",
+      "type": "text",
+      "name": "5: Сломанные рёбра",
+      "description": "<p>Цель падает ничком, оглушена на 1к5 раундов и получает 1к5 усталости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "SkWqz72BFjZXvHIk",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.SkWqz72BFjZXvHIk",
+      "type": "text",
+      "name": "6: Внутреннее кровотечение",
+      "description": "<p>Кровопотеря, падение ничком и 1к5 уровней усталости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "3uAu7ap6BmiIXP9w",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.3uAu7ap6BmiIXP9w",
+      "type": "text",
+      "name": "7: Разрыв селезёнки",
+      "description": "<p>Сильная Кровопотеря (дважды за раунд), оглушение на 1к5 раундов и -1к10 Выносливости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ZdP9wYHweLz773xY",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.ZdP9wYHweLz773xY",
+      "type": "text",
+      "name": "8: Повреждение позвоночника",
+      "description": "<p>Ноги отнимаются: цель парализована ниже пояса до хирургической операции и истекает кровью.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "OyqEh72gwqvmldWz",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.OyqEh72gwqvmldWz",
+      "type": "text",
+      "name": "9: Проломленная грудина",
+      "description": "<p>Осколки рёбер пронзают сердце. Смерть в конце следующего раунда без чуда Медики.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "oDABmQQb3BR4NrcJ",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.oDABmQQb3BR4NrcJ",
+      "type": "text",
+      "name": "10+: Расплющенный торс",
+      "description": "<p>Грудная клетка смята всмятку одним ударом. Мгновенная смерть.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        10,
+        99
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

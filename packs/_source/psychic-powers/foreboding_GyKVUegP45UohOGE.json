@@ -1,0 +1,63 @@
+{
+  "_id": "GyKVUegP45UohOGE",
+  "_key": "!items!GyKVUegP45UohOGE",
+  "name": "Предчувствие",
+  "type": "psychicPower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "slug": "foreboding",
+    "source": {
+      "book": "core",
+      "page": "227"
+    },
+    "description": "<p>В качестве Реакции на вражескую атаку позволяет уклониться от удара с использованием теста Прорицания (+10 Восприятие) вместо Уклонения.</p>",
+    "gmNotes": "",
+    "discipline": "divination",
+    "subtypes": [
+      "Концентрация"
+    ],
+    "action": "reaction",
+    "focusPower": {
+      "characteristic": "per",
+      "skillKey": "",
+      "difficulty": "ordinary",
+      "opposed": false,
+      "opposedCharacteristic": "wp",
+      "opposedSkill": ""
+    },
+    "range": "На себя",
+    "sustained": "no",
+    "xpCost": 100,
+    "prerequisites": "",
+    "grantedFree": false,
+    "xpPaid": null,
+    "attack": {
+      "enabled": false,
+      "mode": "bolt",
+      "damageFormula": "1d10",
+      "damagePerPR": 1,
+      "damageType": "energy",
+      "penetration": 0,
+      "penPerPR": 0,
+      "qualities": {}
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

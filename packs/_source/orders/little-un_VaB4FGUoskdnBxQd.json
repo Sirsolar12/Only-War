@@ -1,0 +1,49 @@
+{
+  "_id": "VaB4FGUoskdnBxQd",
+  "_key": "!items!VaB4FGUoskdnBxQd",
+  "name": "Малыш",
+  "type": "order",
+  "img": "icons/svg/horn.svg",
+  "system": {
+    "slug": "little-un",
+    "source": {
+      "book": "core",
+      "page": "88"
+    },
+    "description": "<p>Товарищ Огрина получает дополнительный порог живучести (здоров -> легко ранен -> тяжело ранен -> мёртв).</p>",
+    "gmNotes": "",
+    "orderType": "comrade",
+    "action": "passive",
+    "tier": 0,
+    "aptitude1": "leadership",
+    "aptitude2": "general",
+    "requiresCohesion": true,
+    "requiresTest": false,
+    "skillKey": "command",
+    "characteristic": "fel",
+    "difficulty": "challenging",
+    "xpCost": 250,
+    "prerequisites": "Специальность: Огрин",
+    "active": false,
+    "grantedFree": false,
+    "xpPaid": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

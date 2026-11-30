@@ -1,0 +1,515 @@
+{
+  "_id": "QC5UgbeW9xx0ZJvT",
+  "_key": "!tables!QC5UgbeW9xx0ZJvT",
+  "name": "Таблица 7-3: Опасности Варпа",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Катастрофические прорывы Имматериума (стр. 220).</p>",
+  "results": [
+    {
+      "_id": "dzxv6kWLdGVidUYO",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.dzxv6kWLdGVidUYO",
+      "type": "text",
+      "name": "Бессвязный лепет",
+      "description": "<p>Псайкер бьётся в истерике: оглушён на 1к5 раундов и получает 1к5 Очков Безумия.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "EoikuF5dGV8taVgJ",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.EoikuF5dGV8taVgJ",
+      "type": "text",
+      "name": "Ожог Варпа",
+      "description": "<p>Вспышка энергии по нервам: псайкер оглушён на 1 раунд и получает 1к5 уровней усталости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        6,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "KTiugZ6R4voOJyjy",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.KTiugZ6R4voOJyjy",
+      "type": "text",
+      "name": "Психическая контузия",
+      "description": "<p>Псайкер падает без сознания на 1к5 раундов, а все в радиусе 3к10 м проходят СВ или оглушаются.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        10,
+        13
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "E4bWMLGQ669SWi5k",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.E4bWMLGQ669SWi5k",
+      "type": "text",
+      "name": "Пси-взрыв",
+      "description": "<p>Волна силы отбрасывает всех в радиусе 1к10 м на 1к5 м, нанося 1к10+2 ударного урона.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        14,
+        18
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0i90mT7ZXbRhstTh",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.0i90mT7ZXbRhstTh",
+      "type": "text",
+      "name": "Опалённая душа",
+      "description": "<p>Псайкер не может использовать психосилы в течение 1 часа и получает 2к5 усталости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        19,
+        24
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "d17OdMSmOaiUVeem",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.d17OdMSmOaiUVeem",
+      "type": "text",
+      "name": "Запертый в собственном разуме",
+      "description": "<p>Разум псайкера замирает в лабиринте Варпа: тест СВ каждый раунд, чтобы очнуться.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        25,
+        30
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "w3ZTBHJ0tnttEKGK",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.w3ZTBHJ0tnttEKGK",
+      "type": "text",
+      "name": "Хронологическое выпадение",
+      "description": "<p>Псайкер исчезает из потока времени на 1к10 раундов и возвращается с 1к5 Очками Безумия и Порчи.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        31,
+        38
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Px9fP2LyIv8WPaS9",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.Px9fP2LyIv8WPaS9",
+      "type": "text",
+      "name": "Психическое зеркало",
+      "description": "<p>Сотворяемая психосила отражается в самого псайкера!</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        39,
+        46
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "pmzRP94BKG67zACx",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.pmzRP94BKG67zACx",
+      "type": "text",
+      "name": "Шёпот демонов",
+      "description": "<p>Голоса Темных Богов сулят мощь: все в радиусе 2к10 м проходят трудный (-10) тест СВ или получают 1к5 Очков Порчи.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        47,
+        55
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Qpuo9JPwbWXGsu9t",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.Qpuo9JPwbWXGsu9t",
+      "type": "text",
+      "name": "Обмен разумами",
+      "description": "<p>Псайкер и случайное существо в пределах 50 м меняются телами на 1к5 раундов!</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        56,
+        58
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "3grmLdW3H5uQOCKY",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.3grmLdW3H5uQOCKY",
+      "type": "text",
+      "name": "Тёмный призыв",
+      "description": "<p>Тварь Варпа замечает псайкера и наносит ему 2к10 прямого урона когтями сквозь завесу.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        59,
+        67
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0ZsEV7QYlgvwro0i",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.0ZsEV7QYlgvwro0i",
+      "type": "text",
+      "name": "Разрыв Завесы",
+      "description": "<p>Воздух кровоточит: на 1к10 раундов в радиусе 50 м все броски психосил автоматически вызывают Варп-феномены.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        68,
+        72
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "wM5bMUpmyEWrZaQu",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.wM5bMUpmyEWrZaQu",
+      "type": "text",
+      "name": "Кровавый ливень",
+      "description": "<p>Буря кипящей крови обрушивается в радиусе 5к10 м: все проходят тест Страха (2), а психосилы срываются.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        73,
+        78
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Q2eE5jrW0zqn0gGo",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.Q2eE5jrW0zqn0gGo",
+      "type": "text",
+      "name": "Катаклизмический выброс",
+      "description": "<p>Взрыв сырого Варпа вокруг псайкера (радиус 2к10 м): 2к10+5 энергетического урона всем, а одежда псайкера сгорает.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        79,
+        82
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ZxK5lJ65Zk7fqqZn",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.ZxK5lJ65Zk7fqqZn",
+      "type": "text",
+      "name": "Массовая одержимость",
+      "description": "<p>Младшие варп-сущности пытаются овладеть телами смертных в радиусе 3к10 м на 1к10 раундов.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        83,
+        86
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "umFikaTyjZyCd6Rn",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.umFikaTyjZyCd6Rn",
+      "type": "text",
+      "name": "Дрожь реальности",
+      "description": "<p>Гравитация и материя рвутся в радиусе 3к10 м: 3к10 разрывного урона всем не нашедшим укрытия.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        87,
+        90
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "wo0nZVXyQWcTrg8y",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.wo0nZVXyQWcTrg8y",
+      "type": "text",
+      "name": "Одержимость Демоном!",
+      "description": "<p>Демон Варпа вгрызается в душу псайкера: очень сложный (-30) состязательный тест СВ или превращение в одержимого!</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        91,
+        99
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "A1YuWwcWNoLiAJDq",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.A1YuWwcWNoLiAJDq",
+      "type": "text",
+      "name": "Аннигиляция!",
+      "description": "<p>Псайкера затягивает живьём в Имматериум во вспышке ослепительного варп-пламени. Только сжигание Судьбы спасёт жизнь (без дара псайкера).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        100,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d100",
+  "folder": null,
+  "sort": 2300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

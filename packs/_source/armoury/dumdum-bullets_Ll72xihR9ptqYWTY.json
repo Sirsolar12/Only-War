@@ -1,0 +1,64 @@
+{
+  "_id": "Ll72xihR9ptqYWTY",
+  "_key": "!items!Ll72xihR9ptqYWTY",
+  "name": "Экспансивные пули «Дум-дум»",
+  "type": "ammunition",
+  "img": "icons/svg/chest.svg",
+  "system": {
+    "slug": "dumdum-bullets",
+    "source": {
+      "book": "core",
+      "page": "194-196"
+    },
+    "description": "<p>Увеличивают урон пистолетов и револьверов на +2, но удваивают эффективные Очки Брони цели.</p>",
+    "gmNotes": "",
+    "ammoType": "special",
+    "weaponGroups": [
+      "solidProjectile"
+    ],
+    "weaponClasses": [
+      "pistol"
+    ],
+    "modifiers": {
+      "damageDelta": 2,
+      "damageType": "",
+      "penDelta": 0,
+      "rangeMultiplier": 1,
+      "addQualities": {},
+      "removeQualities": []
+    },
+    "quantity": 1,
+    "weight": 0.3,
+    "availability": "scarce",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 5,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 11400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "_id": "DkeDL7lmR6hWV3Gp",
+  "_key": "!items!DkeDL7lmR6hWV3Gp",
+  "name": "Фазовое",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "slug": "phase",
+    "source": {
+      "book": "core",
+      "page": "155"
+    },
+    "description": "<p>Частичное действие для перехода в бесплотную фазу и обратно.</p>",
+    "gmNotes": "",
+    "category": "creature",
+    "hasRating": false,
+    "rating": null,
+    "targetCharacteristic": "",
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 4500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

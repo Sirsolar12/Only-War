@@ -1,0 +1,49 @@
+{
+  "_id": "azSEfG0z2nJpdedV",
+  "_key": "!items!azSEfG0z2nJpdedV",
+  "name": "Взять их!",
+  "type": "order",
+  "img": "icons/svg/horn.svg",
+  "system": {
+    "slug": "get-them",
+    "source": {
+      "book": "core",
+      "page": "80"
+    },
+    "description": "<p>Общий приказ (средний +0 тест Командования): в следующем раунде приказы «Огонь!» и «В бой!» дают дополнительные <strong>+4 урона</strong>.</p>",
+    "gmNotes": "",
+    "orderType": "squad",
+    "action": "free",
+    "tier": 0,
+    "aptitude1": "leadership",
+    "aptitude2": "general",
+    "requiresCohesion": true,
+    "requiresTest": true,
+    "skillKey": "command",
+    "characteristic": "fel",
+    "difficulty": "challenging",
+    "xpCost": 200,
+    "prerequisites": "Специальность: Сержант",
+    "active": false,
+    "grantedFree": false,
+    "xpPaid": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "_id": "ylhdaR174v49z9UF",
+  "_key": "!items!ylhdaR174v49z9UF",
+  "name": "Ударная волна",
+  "type": "psychicPower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "slug": "shockwave",
+    "source": {
+      "book": "core",
+      "page": "231"
+    },
+    "description": "<p>Круговая кинетическая волна вокруг псайкера разбрасывает всех существ на ПР метров и наносит 1к10 + ПР взрывного урона.</p>",
+    "gmNotes": "",
+    "discipline": "telekinesis",
+    "subtypes": [
+      "Атака"
+    ],
+    "action": "half",
+    "focusPower": {
+      "characteristic": "wp",
+      "skillKey": "",
+      "difficulty": "challenging",
+      "opposed": false,
+      "opposedCharacteristic": "wp",
+      "opposedSkill": ""
+    },
+    "range": "2 м × ПР (радиус вокруг себя)",
+    "sustained": "no",
+    "xpCost": 300,
+    "prerequisites": "Бросок",
+    "grantedFree": false,
+    "xpPaid": null,
+    "attack": {
+      "enabled": true,
+      "mode": "blast",
+      "damageFormula": "1d10",
+      "damagePerPR": 1,
+      "damageType": "explosive",
+      "penetration": 0,
+      "penPerPR": 0,
+      "qualities": {
+        "blast": {
+          "value": 3
+        }
+      }
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

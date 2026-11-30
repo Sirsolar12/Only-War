@@ -1,0 +1,252 @@
+<div class="ow-wizard-shell">
+  <header class="ow-wizard-header">
+    <div class="ow-wizard-steps">
+      {{#each steps}}
+        <button type="button" class="ow-step-btn {{#if active}}active{{/if}}" data-action="goStep" data-step="{{num}}">
+          <span class="ow-step-num">{{num}}</span>
+          <span>{{localize label}}</span>
+        </button>
+      {{/each}}
+    </div>
+    <div class="ow-wizard-budgets">
+      {{#if specDoc}}
+        <span class="ow-stat-pill">
+          <strong>{{specDoc.name}}</strong>
+          ({{specDoc.system.startingXpBudget}} {{localize "ONLY_WAR.Wizard.xpAbbr"}})
+        </span>
+      {{/if}}
+    </div>
+  </header>
+
+  <section class="ow-wizard-body">
+    {{#if isStep1}}
+      <div class="ow-panel">
+        <div class="ow-grid-2">
+          <div class="ow-field">
+            <label>{{localize "ONLY_WAR.Common.name"}}</label>
+            <input type="text" value="{{state.name}}" data-state-field="name">
+          </div>
+          <div class="ow-field">
+            <label>{{localize "ONLY_WAR.Sheet.regiment"}}</label>
+            <select data-state-field="regimentActorId">
+              <option value="">— {{localize "ONLY_WAR.Wizard.Character.noRegiment"}} —</option>
+              {{#each worldRegiments}}
+                <option value="{{id}}" {{#if selected}}selected{{/if}}>{{name}}</option>
+              {{/each}}
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="ow-panel">
+        <h3>{{localize "ONLY_WAR.Sheet.specialty"}}</h3>
+        {{#if specCharChoices.length}}
+          <div class="ow-choice-banner">
+            <span>{{localize "ONLY_WAR.Wizard.Character.pickSpecChar"}}:</span>
+            {{#each specCharChoices}}
+              <button type="button" class="ow-chip-btn {{#if active}}active{{/if}}" data-action="selectSpecChar" data-char-key="{{key}}">
+                {{localize abbr}} +{{amount}}
+              </button>
+            {{/each}}
+          </div>
+        {{/if}}
+
+        {{#each choiceGroupsView}}
+          <div class="ow-choice-banner">
+            <span>{{label}}:</span>
+            {{#each options}}
+              <button type="button" class="ow-chip-btn {{#if active}}active{{/if}}" data-action="selectChoiceOption" data-group-index="{{../index}}" data-option="{{value}}">
+                {{value}}
+              </button>
+            {{/each}}
+          </div>
+        {{/each}}
+
+        <div class="ow-option-grid">
+          {{#each specialtiesView}}
+            <div class="ow-option-card {{#if selected}}selected{{/if}}" data-action="selectSpecialty" data-slug="{{slug}}">
+              <div class="ow-option-head">
+                <strong>{{name}}</strong>
+                <span class="ow-badge">{{xpBudget}} {{localize "ONLY_WAR.Wizard.xpAbbr"}}</span>
+              </div>
+              <div class="ow-option-desc">{{{description}}}</div>
+            </div>
+          {{/each}}
+        </div>
+      </div>
+    {{/if}}
+
+    {{#if isStep2}}
+      <div class="ow-panel">
+        <div class="ow-kit-toolbar">
+          <div>
+            <button type="button" class="ow-chip-btn {{#if isPointBuy}}active{{/if}}" data-action="setGenMethod" data-method="pointBuy">
+              {{localize "ONLY_WAR.Wizard.Character.pointBuy"}}
+            </button>
+            <button type="button" class="ow-chip-btn {{#unless isPointBuy}}active{{/unless}}" data-action="setGenMethod" data-method="roll">
+              {{localize "ONLY_WAR.Wizard.Character.roll2d10"}}
+            </button>
+          </div>
+          {{#if isPointBuy}}
+            <span class="ow-stat-pill {{#unless pointBuy.isValid}}ow-badge--danger{{/unless}}">
+              {{localize "ONLY_WAR.Wizard.Character.pointsAllocated"}}: {{pointBuy.spent}} / 100
+              ({{localize "ONLY_WAR.Wizard.remaining"}}: {{pointBuy.remaining}})
+            </span>
+          {{else}}
+            <button type="button" class="ow-btn" data-action="rollAllCharacteristics">
+              <i class="fa-solid fa-dice"></i> {{localize "ONLY_WAR.Wizard.Character.rollAllBtn"}}
+            </button>
+          {{/if}}
+        </div>
+
+        <table class="ow-table">
+          <thead>
+            <tr>
+              <th>{{localize "ONLY_WAR.Wizard.Character.characteristic"}}</th>
+              <th>{{localize "ONLY_WAR.Wizard.Character.baseScore"}}</th>
+              <th>{{localize "ONLY_WAR.Wizard.Character.modifiers"}}</th>
+              <th>{{localize "ONLY_WAR.Wizard.Character.finalScore"}}</th>
+              <th></th>
+            </tr>
+          </thead>
+          <tbody>
+            {{#each charRows}}
+              <tr>
+                <td><strong>{{localize abbr}}</strong> — {{localize label}}</td>
+                <td>
+                  <input type="number" min="15" max="45" value="{{base}}" data-base-char="{{key}}">
+                </td>
+                <td>{{formattedMod}}</td>
+                <td><strong>{{total}}</strong></td>
+                <td>
+                  {{#if canReroll}}
+                    <button type="button" class="ow-mini-btn" data-action="rerollOneCharacteristic" data-char-key="{{key}}">
+                      <i class="fa-solid fa-rotate-right"></i> {{localize "ONLY_WAR.Wizard.Character.rerollOne"}}
+                    </button>
+                  {{/if}}
+                </td>
+              </tr>
+            {{/each}}
+          </tbody>
+        </table>
+      </div>
+    {{/if}}
+
+    {{#if isStep3}}
+      <div class="ow-panel">
+        <h3>{{localize "ONLY_WAR.Wizard.Advancement.aptitudes"}}</h3>
+        <div class="ow-chip-list">
+          {{#each aptitudesDisplay}}
+            <span class="ow-chip">{{localize this}}</span>
+          {{/each}}
+        </div>
+
+        {{#if replacementSlots.length}}
+          <div class="ow-choice-banner">
+            <strong>{{localize "ONLY_WAR.Wizard.Character.duplicateAptitudes"}}:</strong>
+            {{#each replacementSlots}}
+              <select data-dup-index="{{index}}">
+                <option value="">— {{localize duplicateLabel}} —</option>
+                {{#each options}}
+                  <option value="{{key}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>
+                {{/each}}
+              </select>
+            {{/each}}
+          </div>
+        {{/if}}
+      </div>
+
+      <div class="ow-panel">
+        <div class="ow-kit-toolbar">
+          <h3>{{localize "ONLY_WAR.Actor.base.FIELDS.wounds.label"}} &amp; {{localize "ONLY_WAR.Actor.Character.FIELDS.fate.label"}}</h3>
+          <button type="button" class="ow-btn" data-action="rollWoundsAndFate">
+            <i class="fa-solid fa-dice"></i> {{localize "ONLY_WAR.Wizard.Character.rollWoundsFateBtn"}}
+          </button>
+        </div>
+        <div class="ow-grid-2">
+          <div class="ow-field">
+            <label>{{localize "ONLY_WAR.Actor.base.FIELDS.wounds.label"}} (1d5 = {{state.woundsRoll}})</label>
+            <strong>{{totalWounds}}</strong>
+          </div>
+          <div class="ow-field">
+            <label>{{localize "ONLY_WAR.Actor.Character.FIELDS.fate.label"}} (1d10 = {{state.fateRoll}})</label>
+            <strong>{{fatePoints}}</strong>
+          </div>
+        </div>
+      </div>
+    {{/if}}
+
+    {{#if isStep4}}
+      <div class="ow-panel">
+        <h3>{{localize "ONLY_WAR.Sheet.Tabs.bio"}}</h3>
+        <div class="ow-grid-3">
+          <div class="ow-field">
+            <label>{{localize "ONLY_WAR.Sheet.rank"}}</label>
+            <input type="text" value="{{state.rank}}" data-state-field="rank">
+          </div>
+          <div class="ow-field">
+            <label>{{localize "ONLY_WAR.Sheet.demeanour"}}</label>
+            <input type="text" value="{{state.demeanour}}" data-state-field="demeanour">
+          </div>
+          <div class="ow-field">
+            <label>{{localize "ONLY_WAR.Sheet.age"}}</label>
+            <input type="text" value="{{state.age}}" data-state-field="age">
+          </div>
+        </div>
+      </div>
+
+      {{#if hasComrade}}
+        <div class="ow-panel">
+          <h3>{{localize "ONLY_WAR.Sheet.Tabs.comrade"}}</h3>
+          <div class="ow-grid-2">
+            <div class="ow-field">
+              <label>{{localize "ONLY_WAR.Common.name"}}</label>
+              <input type="text" value="{{state.comradeName}}" data-state-field="comradeName">
+            </div>
+            <div class="ow-field">
+              <label>{{localize "ONLY_WAR.Sheet.demeanour"}}</label>
+              <input type="text" value="{{state.comradeDemeanour}}" data-state-field="comradeDemeanour">
+            </div>
+          </div>
+        </div>
+      {{/if}}
+    {{/if}}
+
+    {{#if isStep5}}
+      <div class="ow-panel">
+        <h3>{{state.rank}} {{state.name}}</h3>
+        <div class="ow-summary-columns">
+          <div>
+            <h4>{{localize "ONLY_WAR.Wizard.Character.grantedAbilities"}}</h4>
+            <ul>
+              {{#each allGrantedNames}}<li>{{this}}</li>{{/each}}
+            </ul>
+          </div>
+          <div>
+            <h4>{{localize "ONLY_WAR.Sheet.Tabs.gear"}}</h4>
+            <ul>
+              {{#each startingGearNames}}<li>{{this}}</li>{{/each}}
+            </ul>
+            <p><strong>{{localize "ONLY_WAR.Actor.base.FIELDS.wounds.label"}}:</strong> {{totalWounds}}</p>
+            <p><strong>{{localize "ONLY_WAR.Actor.Character.FIELDS.fate.label"}}:</strong> {{fatePoints}}</p>
+          </div>
+        </div>
+      </div>
+    {{/if}}
+  </section>
+
+  <footer class="ow-wizard-footer">
+    <button type="button" class="ow-btn" data-action="prevStep" {{#if isStep1}}disabled{{/if}}>
+      <i class="fa-solid fa-arrow-left"></i> {{localize "ONLY_WAR.Wizard.prev"}}
+    </button>
+    {{#if isStep5}}
+      <button type="button" class="ow-btn ow-btn--primary" data-action="applyCharacter">
+        <i class="fa-solid fa-check"></i> {{localize "ONLY_WAR.Wizard.Character.finish"}}
+      </button>
+    {{else}}
+      <button type="button" class="ow-btn ow-btn--primary" data-action="nextStep">
+        {{localize "ONLY_WAR.Wizard.next"}} <i class="fa-solid fa-arrow-right"></i>
+      </button>
+    {{/if}}
+  </footer>
+</div>
