@@ -6,10 +6,6 @@
   "img": "icons/svg/sword.svg",
   "system": {
     "slug": "storm-bolter",
-    "source": {
-      "book": "core",
-      "page": "172-182"
-    },
     "description": "<p>Штурмовой болтер — стандартное вооружение Арсенала Империума.</p>",
     "gmNotes": "",
     "weaponClass": "basic",
@@ -67,6 +63,10 @@
       "worldName": "",
       "merits": [],
       "flaws": []
+    },
+    "source": {
+      "book": "core",
+      "page": "172-182"
     }
   },
   "effects": [],
@@ -82,7 +82,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

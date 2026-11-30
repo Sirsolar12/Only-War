@@ -6,10 +6,6 @@
   "img": "icons/svg/shield.svg",
   "system": {
     "slug": "fortress-world",
-    "source": {
-      "book": "core",
-      "page": "51"
-    },
     "description": "<p><strong>Взращённые для войны:</strong> средний (+0) тест Силы Воли, чтобы действовать против уставов Имперской Гвардии.</p><p><strong>Ненавистный враг:</strong> талант «Ненависть» против врага родного мира; простой (+10) тест Силы Воли, чтобы не атаковать при встрече.</p>",
     "gmNotes": "",
     "optionType": "homeWorld",
@@ -51,7 +47,11 @@
     "traits": [],
     "kitItems": [],
     "kitPointsBonus": 0,
-    "grantsFavouredWeapon": false
+    "grantsFavouredWeapon": false,
+    "source": {
+      "book": "core",
+      "page": "51"
+    }
   },
   "effects": [],
   "folder": null,
@@ -66,7 +66,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

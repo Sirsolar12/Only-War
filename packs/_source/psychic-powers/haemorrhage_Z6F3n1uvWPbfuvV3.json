@@ -6,10 +6,6 @@
   "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "haemorrhage",
-    "source": {
-      "book": "core",
-      "page": "223"
-    },
     "description": "<p>Вскипает кровь в жилах цели: состязательный (-20) тест СВ против Выносливости наносит 1к10 + 2 × ПР прямого урона и вызывает Кровопотерю.</p>",
     "gmNotes": "",
     "discipline": "biomancy",
@@ -40,6 +36,10 @@
       "penetration": 99,
       "penPerPR": 0,
       "qualities": {}
+    },
+    "source": {
+      "book": "core",
+      "page": "223"
     }
   },
   "effects": [],
@@ -55,7 +55,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

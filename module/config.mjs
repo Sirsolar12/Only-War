@@ -94,11 +94,11 @@ ONLY_WAR.TALENT_XP_COSTS = {
   3: { 2: 600, 1: 900, 0: 1200 }
 };
 
-/** Supplements Table 3-4: Comrade / Squad / Aerial Order XP costs by tier (1..3) and matching aptitudes */
+/** Supplements Table 3-4: Comrade / Squad / Specialist Order & Directive XP costs by tier (1..3) and matching aptitudes */
 ONLY_WAR.ORDER_XP_COSTS = {
-  1: { 2: 150, 1: 250, 0: 350 },
-  2: { 2: 300, 1: 500, 0: 700 },
-  3: { 2: 450, 1: 750, 0: 1050 }
+  1: { 2: 300, 1: 450, 0: 900 },
+  2: { 2: 400, 1: 600, 0: 1200 },
+  3: { 2: 600, 1: 900, 0: 1800 }
 };
 
 /** Skill Descriptors (Chapter IV) */
@@ -374,6 +374,7 @@ ONLY_WAR.WEAPON_QUALITIES = {
   haywire:        { label: "ONLY_WAR.Quality.haywire",        parametric: true },
   inaccurate:     { label: "ONLY_WAR.Quality.inaccurate",     parametric: false },
   indirect:       { label: "ONLY_WAR.Quality.indirect",       parametric: true },
+  integrated:     { label: "ONLY_WAR.Quality.integrated",     parametric: false },
   lance:          { label: "ONLY_WAR.Quality.lance",          parametric: false },
   maximal:        { label: "ONLY_WAR.Quality.maximal",        parametric: false },
   melta:          { label: "ONLY_WAR.Quality.melta",          parametric: false },

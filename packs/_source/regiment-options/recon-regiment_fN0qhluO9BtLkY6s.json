@@ -6,10 +6,6 @@
   "img": "icons/svg/shield.svg",
   "system": {
     "slug": "recon-regiment",
-    "source": {
-      "book": "core",
-      "page": "58"
-    },
     "description": "<p>Передовые разведывательные отряды, действующие далеко впереди основных сил.</p>",
     "gmNotes": "",
     "optionType": "regimentType",
@@ -40,7 +36,11 @@
       "Шагоход «Страж» или БМП «Химера» (на отделение)"
     ],
     "kitPointsBonus": 0,
-    "grantsFavouredWeapon": false
+    "grantsFavouredWeapon": false,
+    "source": {
+      "book": "core",
+      "page": "58"
+    }
   },
   "effects": [],
   "folder": null,
@@ -55,7 +55,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

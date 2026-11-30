@@ -1,0 +1,87 @@
+{
+  "_id": "fF3D6gNaowY4dqzg",
+  "_key": "!items!fF3D6gNaowY4dqzg",
+  "name": "Осветительная / Сигнальная граната",
+  "type": "weapon",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "slug": "s5-flare-grenade",
+    "description": "<p>Окрашенный магниевый факел для подачи сигналов артиллерии и освещения поля боя в радиусе 50 м.</p>",
+    "gmNotes": "",
+    "weaponClass": "grenade",
+    "weaponGroup": "explosive",
+    "range": 0,
+    "rangeFormula": "SB*3",
+    "rof": {
+      "single": true,
+      "semi": 0,
+      "full": 0
+    },
+    "damage": {
+      "formula": "1d5",
+      "type": "energy",
+      "addSB": false,
+      "maxSB": null
+    },
+    "penetration": 0,
+    "clip": {
+      "value": 0,
+      "max": 0,
+      "loadedAmmoId": null
+    },
+    "reload": "-",
+    "qualities": {
+      "blast": {
+        "value": 2
+      }
+    },
+    "lasMode": "standard",
+    "maximalActive": false,
+    "jammed": false,
+    "twoHanded": false,
+    "requiredTalent": "",
+    "upgrades": [],
+    "mount": {
+      "slot": "none",
+      "facingArcs": [],
+      "crewIndex": null
+    },
+    "quantity": 1,
+    "weight": 0.4,
+    "availability": "common",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 2,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    },
+    "source": {
+      "book": "hammer",
+      "page": "110"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 31900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

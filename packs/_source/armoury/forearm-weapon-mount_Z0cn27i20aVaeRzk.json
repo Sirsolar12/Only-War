@@ -6,10 +6,6 @@
   "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "forearm-weapon-mount",
-    "source": {
-      "book": "core",
-      "page": "191-194"
-    },
     "description": "<p>Закрепляет пистолет на предплечье (-10 к ДБ, снижает дистанцию на треть), освобождая ладонь.</p>",
     "gmNotes": "",
     "targetType": "weapon",
@@ -44,6 +40,10 @@
       "worldName": "",
       "merits": [],
       "flaws": []
+    },
+    "source": {
+      "book": "core",
+      "page": "191-194"
     }
   },
   "effects": [],
@@ -59,7 +59,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

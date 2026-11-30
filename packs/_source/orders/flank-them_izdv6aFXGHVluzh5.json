@@ -1,0 +1,49 @@
+{
+  "_id": "izdv6aFXGHVluzh5",
+  "_key": "!items!izdv6aFXGHVluzh5",
+  "name": "Обходи их!",
+  "type": "order",
+  "img": "icons/svg/horn.svg",
+  "system": {
+    "slug": "flank-them",
+    "description": "<p>Средний (+0) тест «Командования»: товарищи заходят во фланг, давая отделению +10 к атакам и принуждая врагов к тесту подавления.</p>",
+    "gmNotes": "",
+    "orderType": "squad",
+    "action": "free",
+    "tier": 0,
+    "aptitude1": "leadership",
+    "aptitude2": "general",
+    "requiresCohesion": false,
+    "requiresTest": true,
+    "skillKey": "command",
+    "characteristic": "fel",
+    "difficulty": "challenging",
+    "xpCost": 500,
+    "prerequisites": "Специальность: Герой",
+    "active": false,
+    "grantedFree": false,
+    "xpPaid": null,
+    "source": {
+      "book": "hammer",
+      "page": "52"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 4700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

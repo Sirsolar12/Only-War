@@ -1,0 +1,434 @@
+{
+  "_id": "vwQw0uU9vawj0zq2",
+  "_key": "!actors!vwQw0uU9vawj0zq2",
+  "name": "Гигантский секач дикого мира",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "characteristics": {
+      "ws": {
+        "base": 44,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "bs": {
+        "base": 0,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "s": {
+        "base": 50,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "t": {
+        "base": 48,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "ag": {
+        "base": 32,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "int": {
+        "base": 12,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "per": {
+        "base": 34,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "wp": {
+        "base": 38,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "fel": {
+        "base": 6,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      }
+    },
+    "wounds": {
+      "value": 22,
+      "max": 22,
+      "critical": 0
+    },
+    "fatigue": {
+      "value": 0,
+      "bonus": 0
+    },
+    "size": 5,
+    "movement": {
+      "bonus": 0
+    },
+    "psy": {
+      "rating": 0,
+      "class": "bound",
+      "sustained": []
+    },
+    "initiative": {
+      "characteristic": "ag",
+      "bonus": 0
+    },
+    "classification": "mount",
+    "faction": "imperium",
+    "threatRating": 8,
+    "fearRating": 0,
+    "autoKillOnRighteousFury": false,
+    "leaderUuid": null,
+    "horde": {
+      "enabled": false,
+      "magnitude": {
+        "value": 30,
+        "max": 30
+      }
+    },
+    "mountRules": {
+      "riderUuid": null,
+      "saddleBonus": 0
+    },
+    "specialRules": "Боевой скакун («Молот Императора», Глава III).",
+    "notes": "<p>Неукротимый клыкастый зверь варварских кавалерийских полков, вспарывающий брюхо врагам на полном скаку.</p>",
+    "gmNotes": ""
+  },
+  "prototypeToken": {
+    "name": "Гигантский секач дикого мира",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    "disposition": 1,
+    "bar1": {
+      "attribute": "wounds"
+    },
+    "bar2": {
+      "attribute": "fatigue"
+    }
+  },
+  "items": [
+    {
+      "_id": "rJZDb3xyAGY0JxIz",
+      "_key": "!actors.items!vwQw0uU9vawj0zq2.rJZDb3xyAGY0JxIz",
+      "name": "Бритвенные клыки",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "slug": "tusks",
+        "description": "<p>Бритвенные клыки</p>",
+        "gmNotes": "",
+        "weaponClass": "melee",
+        "weaponGroup": "lowTech",
+        "range": 0,
+        "rangeFormula": "",
+        "rof": {
+          "single": false,
+          "semi": 0,
+          "full": 0
+        },
+        "damage": {
+          "formula": "1d10+4",
+          "type": "rending",
+          "addSB": true,
+          "maxSB": null
+        },
+        "penetration": 3,
+        "clip": {
+          "value": 0,
+          "max": 0,
+          "loadedAmmoId": null
+        },
+        "reload": "-",
+        "qualities": {
+          "razorSharp": {
+            "value": null
+          }
+        },
+        "lasMode": "standard",
+        "maximalActive": false,
+        "jammed": false,
+        "twoHanded": false,
+        "requiredTalent": "",
+        "upgrades": [],
+        "mount": {
+          "slot": "none",
+          "facingArcs": [],
+          "crewIndex": null
+        },
+        "quantity": 1,
+        "weight": 2,
+        "availability": "common",
+        "craftsmanship": "common",
+        "equipped": true,
+        "stowed": false,
+        "standardKit": false,
+        "kitPointCost": 0,
+        "isRelic": false,
+        "isTrophy": false,
+        "pattern": {
+          "worldName": "",
+          "merits": [],
+          "flaws": []
+        },
+        "source": {
+          "book": "hammer",
+          "page": "130"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 100,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "NSlFBJ8WEijMw004",
+      "_key": "!actors.items!vwQw0uU9vawj0zq2.NSlFBJ8WEijMw004",
+      "name": "Костяной гребень и щетина",
+      "type": "armour",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "slug": "armour",
+        "description": "<p>Костяной гребень и щетина</p>",
+        "gmNotes": "",
+        "armourType": "primitive",
+        "locations": {
+          "head": 3,
+          "rightArm": 3,
+          "leftArm": 3,
+          "body": 3,
+          "rightLeg": 3,
+          "leftLeg": 3
+        },
+        "flakBlastBonus": false,
+        "maxAgility": null,
+        "powerArmour": {
+          "sbBonus": 0,
+          "sizeBonus": 0,
+          "powered": true,
+          "battery": {
+            "value": 10,
+            "max": 10
+          }
+        },
+        "forceField": {
+          "enabled": false,
+          "rating": 0,
+          "overloadOverride": null,
+          "overloaded": false
+        },
+        "quantity": 1,
+        "weight": 8,
+        "availability": "common",
+        "craftsmanship": "common",
+        "equipped": true,
+        "stowed": false,
+        "standardKit": false,
+        "kitPointCost": 0,
+        "isRelic": false,
+        "isTrophy": false,
+        "pattern": {
+          "worldName": "",
+          "merits": [],
+          "flaws": []
+        },
+        "source": {
+          "book": "hammer",
+          "page": "131"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 200,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ngAJsZtS78brFpNy",
+      "_key": "!actors.items!vwQw0uU9vawj0zq2.ngAJsZtS78brFpNy",
+      "name": "Четвероногое",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "slug": "quadruped",
+        "description": "<p>Четвероногое</p>",
+        "gmNotes": "",
+        "category": "creature",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": "",
+        "source": {
+          "book": "hammer",
+          "page": "134"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 300,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "R8iH5mxgdgnR5Lpt",
+      "_key": "!actors.items!vwQw0uU9vawj0zq2.R8iH5mxgdgnR5Lpt",
+      "name": "Своевольный",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "slug": "mount-trait-headstrong",
+        "description": "<p>Своевольный</p>",
+        "gmNotes": "",
+        "category": "creature",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": "",
+        "source": {
+          "book": "hammer",
+          "page": "134"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 400,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "a3XpylFJ8CXoLlBz",
+      "_key": "!actors.items!vwQw0uU9vawj0zq2.a3XpylFJ8CXoLlBz",
+      "name": "Злобный",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "slug": "mount-trait-irascible",
+        "description": "<p>Злобный</p>",
+        "gmNotes": "",
+        "category": "creature",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": "",
+        "source": {
+          "book": "hammer",
+          "page": "134"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 500,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 20400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

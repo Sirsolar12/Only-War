@@ -6,10 +6,6 @@
   "img": "icons/svg/combat.svg",
   "system": {
     "slug": "weapon-specialist",
-    "source": {
-      "book": "core",
-      "page": "82"
-    },
     "description": "<p>Основа любого гвардейского отделения — меткие стрелки и мастера специального оружия.</p>",
     "gmNotes": "",
     "tier": "core",
@@ -72,7 +68,11 @@
           "Быстрая перезарядка"
         ]
       }
-    ]
+    ],
+    "source": {
+      "book": "core",
+      "page": "82"
+    }
   },
   "effects": [],
   "folder": null,
@@ -87,7 +87,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

@@ -6,10 +6,6 @@
   "img": "icons/svg/chest.svg",
   "system": {
     "slug": "charge-pack-pistol",
-    "source": {
-      "book": "core",
-      "page": "194-196"
-    },
     "description": "<p>Энергетическая батарея на 30 выстрелов лазпистолета.</p>",
     "gmNotes": "",
     "ammoType": "standard",
@@ -41,6 +37,10 @@
       "worldName": "",
       "merits": [],
       "flaws": []
+    },
+    "source": {
+      "book": "core",
+      "page": "194-196"
     }
   },
   "effects": [],
@@ -56,7 +56,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

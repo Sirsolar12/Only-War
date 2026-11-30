@@ -106,10 +106,6 @@
       "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "defiler-battle-cannon",
-        "source": {
-          "book": "core",
-          "page": "210-217"
-        },
         "description": "<p>Бортовое орудие «Боевая пушка «Осквернителя»».</p>",
         "gmNotes": "",
         "weaponClass": "mounted",
@@ -169,6 +165,10 @@
           "worldName": "",
           "merits": [],
           "flaws": []
+        },
+        "source": {
+          "book": "core",
+          "page": "210-217"
         }
       },
       "effects": [],
@@ -184,7 +184,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -198,10 +198,6 @@
       "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "reaper-autocannon",
-        "source": {
-          "book": "core",
-          "page": "210-217"
-        },
         "description": "<p>Бортовое орудие «Спаренная автопушка «Жнец»».</p>",
         "gmNotes": "",
         "weaponClass": "mounted",
@@ -259,6 +255,10 @@
           "worldName": "",
           "merits": [],
           "flaws": []
+        },
+        "source": {
+          "book": "core",
+          "page": "210-217"
         }
       },
       "effects": [],
@@ -274,7 +274,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -288,10 +288,6 @@
       "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "twin-heavy-flamer",
-        "source": {
-          "book": "core",
-          "page": "210-217"
-        },
         "description": "<p>Бортовое орудие «Спаренный тяжёлый огнемёт».</p>",
         "gmNotes": "",
         "weaponClass": "mounted",
@@ -355,6 +351,10 @@
           "worldName": "",
           "merits": [],
           "flaws": []
+        },
+        "source": {
+          "book": "core",
+          "page": "210-217"
         }
       },
       "effects": [],
@@ -370,7 +370,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -384,17 +384,17 @@
       "img": "icons/svg/gears.svg",
       "system": {
         "slug": "walker-vehicle",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Шагоход</p>",
         "gmNotes": "",
         "category": "vehicle",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -409,7 +409,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -423,17 +423,17 @@
       "img": "icons/svg/gears.svg",
       "system": {
         "slug": "daemonic-possession",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Демоническая одержимость</p>",
         "gmNotes": "",
         "category": "vehicle",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -448,7 +448,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -468,7 +468,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

@@ -6,10 +6,6 @@
   "img": "icons/svg/skull.svg",
   "system": {
     "slug": "mutation-chaos-spawn-seed",
-    "source": {
-      "book": "core",
-      "page": "308"
-    },
     "description": "<p>Рассудок и плоть трещат по швам: Интеллект, Восприятие и Товарищество снижаются на 1к10, но персонаж получает «Регенерацию (1)».</p>",
     "gmNotes": "",
     "injuryType": "mutation",
@@ -18,7 +14,11 @@
     "damageType": "",
     "durationText": "",
     "healed": false,
-    "permanent": true
+    "permanent": true,
+    "source": {
+      "book": "core",
+      "page": "308"
+    }
   },
   "effects": [],
   "folder": null,
@@ -33,7 +33,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

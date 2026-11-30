@@ -6,10 +6,6 @@
   "img": "icons/svg/shield.svg",
   "system": {
     "slug": "close-order-drill",
-    "source": {
-      "book": "core",
-      "page": "59"
-    },
     "description": "<p>Солдаты обучены действовать плотным строем плечом к плечу со своими товарищами.</p>",
     "gmNotes": "",
     "optionType": "trainingDoctrine",
@@ -35,7 +31,11 @@
     "traits": [],
     "kitItems": [],
     "kitPointsBonus": 0,
-    "grantsFavouredWeapon": false
+    "grantsFavouredWeapon": false,
+    "source": {
+      "book": "core",
+      "page": "59"
+    }
   },
   "effects": [],
   "folder": null,
@@ -50,7 +50,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

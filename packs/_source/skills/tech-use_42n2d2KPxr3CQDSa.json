@@ -6,10 +6,6 @@
   "img": "icons/svg/book.svg",
   "system": {
     "slug": "tech-use",
-    "source": {
-      "book": "core",
-      "page": "124"
-    },
     "description": "<p>Эксплуатация и полевой ремонт механизмов, умиротворение машинных духов и взрывотехника.</p>",
     "gmNotes": "",
     "key": "techUse",
@@ -26,7 +22,11 @@
       "investigation"
     ],
     "grantedFree": false,
-    "xpPaid": null
+    "xpPaid": null,
+    "source": {
+      "book": "core",
+      "page": "124"
+    }
   },
   "effects": [],
   "folder": null,
@@ -41,7 +41,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

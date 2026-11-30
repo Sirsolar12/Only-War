@@ -141,10 +141,6 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "slug": "tusks-and-trample",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Исполинские бивни и затаптывание</p>",
         "gmNotes": "",
         "weaponClass": "melee",
@@ -202,6 +198,10 @@
           "worldName": "",
           "merits": [],
           "flaws": []
+        },
+        "source": {
+          "book": "core",
+          "page": "352-395"
         }
       },
       "effects": [],
@@ -217,7 +217,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -231,17 +231,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "size",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Размер (8)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 8,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -256,7 +256,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -270,17 +270,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-s",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Сверхъестественная Сила (+4)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 4,
         "targetCharacteristic": "s",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -295,7 +295,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -309,17 +309,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-t",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Сверхъестественная Выносливость (+4)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 4,
         "targetCharacteristic": "t",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -334,7 +334,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -348,17 +348,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "natural-armour",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Природная броня (6)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 6,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -373,7 +373,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -387,17 +387,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "quadruped",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Четвероногое</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -412,7 +412,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -426,17 +426,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "stampede",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Паникёр</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -451,7 +451,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -465,17 +465,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "fear",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Страх (2)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 2,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -490,7 +490,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -510,7 +510,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

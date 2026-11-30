@@ -6,10 +6,6 @@
   "img": "icons/svg/skull.svg",
   "system": {
     "slug": "disorder-phobia-minor",
-    "source": {
-      "book": "core",
-      "page": "305"
-    },
     "description": "<p>Навязчивый страх перед конкретным объектом или явлением (темнота, трупы, псайкеры): тест Страха (1) при столкновении.</p>",
     "gmNotes": "",
     "injuryType": "mentalDisorder",
@@ -18,7 +14,11 @@
     "damageType": "",
     "durationText": "",
     "healed": false,
-    "permanent": false
+    "permanent": false,
+    "source": {
+      "book": "core",
+      "page": "305"
+    }
   },
   "effects": [],
   "folder": null,
@@ -33,7 +33,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

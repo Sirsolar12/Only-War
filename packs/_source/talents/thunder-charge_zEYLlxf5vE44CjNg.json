@@ -6,10 +6,6 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "thunder-charge",
-    "source": {
-      "book": "core",
-      "page": "130-150"
-    },
     "description": "<p>Позволяет прорываться сквозь строй врагов при Натиске, сбивая их с ног состязательным тестом Силы и нанося 1к5 + БС урона.</p>",
     "gmNotes": "",
     "tier": 3,
@@ -22,7 +18,11 @@
     "stackable": false,
     "rank": 1,
     "grantedFree": false,
-    "xpPaid": null
+    "xpPaid": null,
+    "source": {
+      "book": "core",
+      "page": "130-150"
+    }
   },
   "effects": [],
   "folder": null,
@@ -37,7 +37,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

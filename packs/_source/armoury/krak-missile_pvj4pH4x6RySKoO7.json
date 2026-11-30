@@ -6,10 +6,6 @@
   "img": "icons/svg/explosion.svg",
   "system": {
     "slug": "krak-missile",
-    "source": {
-      "book": "core",
-      "page": "183-185"
-    },
     "description": "<p>Крак-ракета — взрывчатый боеприпас Муниторума.</p>",
     "gmNotes": "",
     "weaponClass": "heavy",
@@ -67,6 +63,10 @@
       "worldName": "",
       "merits": [],
       "flaws": []
+    },
+    "source": {
+      "book": "core",
+      "page": "183-185"
     }
   },
   "effects": [],
@@ -82,7 +82,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

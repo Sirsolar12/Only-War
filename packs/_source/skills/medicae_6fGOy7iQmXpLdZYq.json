@@ -6,10 +6,6 @@
   "img": "icons/svg/book.svg",
   "system": {
     "slug": "medicae",
-    "source": {
-      "book": "core",
-      "page": "117"
-    },
     "description": "<p>Первая помощь на поле боя, диагностика, длительный уход и полевая хирургия.</p>",
     "gmNotes": "",
     "key": "medicae",
@@ -23,7 +19,11 @@
     "bonus": 0,
     "descriptors": [],
     "grantedFree": false,
-    "xpPaid": null
+    "xpPaid": null,
+    "source": {
+      "book": "core",
+      "page": "117"
+    }
   },
   "effects": [],
   "folder": null,
@@ -38,7 +38,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

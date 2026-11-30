@@ -1,0 +1,49 @@
+{
+  "_id": "0y5uQ192H4ok2TIy",
+  "_key": "!items!0y5uQ192H4ok2TIy",
+  "name": "Два бойца",
+  "type": "order",
+  "img": "icons/svg/horn.svg",
+  "system": {
+    "slug": "two-against-the-odds",
+    "description": "<p>В контакте с товарищем враги не получают бонусов за численное превосходство против Бойца, а сам он сохраняет реакции даже застигнутым врасплох.</p>",
+    "gmNotes": "",
+    "orderType": "comrade",
+    "action": "passive",
+    "tier": 0,
+    "aptitude1": "leadership",
+    "aptitude2": "general",
+    "requiresCohesion": true,
+    "requiresTest": false,
+    "skillKey": "command",
+    "characteristic": "fel",
+    "difficulty": "challenging",
+    "xpCost": 400,
+    "prerequisites": "Специальность: Боец",
+    "active": false,
+    "grantedFree": false,
+    "xpPaid": null,
+    "source": {
+      "book": "hammer",
+      "page": "44"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 4000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

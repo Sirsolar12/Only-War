@@ -141,10 +141,6 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "slug": "great-club",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Двуручная балка / секира</p>",
         "gmNotes": "",
         "weaponClass": "melee",
@@ -199,6 +195,10 @@
           "worldName": "",
           "merits": [],
           "flaws": []
+        },
+        "source": {
+          "book": "core",
+          "page": "352-395"
         }
       },
       "effects": [],
@@ -214,7 +214,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -228,17 +228,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "size",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Размер (5)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 5,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -253,7 +253,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -267,17 +267,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-s",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Сверхъестественная Сила (+2)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 2,
         "targetCharacteristic": "s",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -292,7 +292,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -306,17 +306,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-t",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Сверхъестественная Выносливость (+2)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 2,
         "targetCharacteristic": "t",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -331,7 +331,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -345,17 +345,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "natural-armour",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Природная броня (2)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 2,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -370,7 +370,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -384,17 +384,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "brutal-charge",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Жестокий натиск (3)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 3,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -409,7 +409,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -429,7 +429,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

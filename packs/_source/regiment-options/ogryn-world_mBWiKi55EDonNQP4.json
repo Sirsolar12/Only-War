@@ -1,0 +1,78 @@
+{
+  "_id": "mBWiKi55EDonNQP4",
+  "_key": "!items!mBWiKi55EDonNQP4",
+  "name": "Огринский мир",
+  "type": "regimentOption",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "slug": "ogryn-world",
+    "description": "<p><strong>Полк нелюдей-огринов:</strong> могучие великаны с суровых планет высокой гравитации («Размер (5)», Сверхъестественные Сила и Выносливость +2, Автостабилизация).</p><p><strong>Стартовые раны:</strong> +15.</p>",
+    "gmNotes": "",
+    "optionType": "homeWorld",
+    "cost": 5,
+    "characteristicModifiers": {
+      "ws": 0,
+      "bs": 0,
+      "s": 10,
+      "t": 10,
+      "ag": -10,
+      "int": -15,
+      "per": 0,
+      "wp": 0,
+      "fel": 0
+    },
+    "characteristicChoices": [
+      {
+        "amount": 3,
+        "count": 1,
+        "options": [
+          "s",
+          "t"
+        ]
+      }
+    ],
+    "aptitude": "",
+    "woundsModifier": 15,
+    "skills": [
+      "Выживание",
+      "Запугивание"
+    ],
+    "talents": [
+      "Крепкий орешек или Железная челюсть"
+    ],
+    "traits": [
+      "Автостабилизация",
+      "Размер (5)",
+      "Коренастое",
+      "Сверхъестественная Сила (+2)",
+      "Сверхъестественная Выносливость (+2)",
+      "Неуклюжий (Нелюдь)",
+      "Но там темно!"
+    ],
+    "kitItems": [],
+    "kitPointsBonus": 0,
+    "grantsFavouredWeapon": false,
+    "source": {
+      "book": "shield",
+      "page": "25"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 6900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

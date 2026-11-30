@@ -1,0 +1,44 @@
+{
+  "_id": "8m72YTutiB7y43MU",
+  "_key": "!items!8m72YTutiB7y43MU",
+  "name": "Благословение пламени",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "sh-blessing-of-flame",
+    "description": "<p>Молитва наделяет огнемёты персонажа и союзников в 5 м особенностью «Освящённое» и +Бонус СВ к урону против демонов и псайкеров.</p>",
+    "gmNotes": "",
+    "tier": 3,
+    "aptitude1": "bs",
+    "aptitude2": "knowledge",
+    "prerequisites": "Сила Воли 45, Учёное знание (Имперская вера) +20",
+    "specialization": "",
+    "hasSpecialization": false,
+    "stackable": false,
+    "rank": 1,
+    "xpPaid": null,
+    "benefit": "Молитва наделяет огнемёты персонажа и союзников в 5 м особенностью «Освящённое» и +Бонус СВ к урону против демонов и псайкеров.",
+    "source": {
+      "book": "shield",
+      "page": "104"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 27800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

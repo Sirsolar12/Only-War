@@ -6,17 +6,17 @@
   "img": "icons/svg/gears.svg",
   "system": {
     "slug": "extremely-volatile",
-    "source": {
-      "book": "core",
-      "page": "206"
-    },
     "description": "<p>Баки прометия: двойной бросок при критическом уроне с выбором наихудшего результата.</p>",
     "gmNotes": "",
     "category": "vehicle",
     "hasRating": false,
     "rating": null,
     "targetCharacteristic": "",
-    "specialization": ""
+    "specialization": "",
+    "source": {
+      "book": "core",
+      "page": "206"
+    }
   },
   "effects": [],
   "folder": null,
@@ -31,7 +31,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

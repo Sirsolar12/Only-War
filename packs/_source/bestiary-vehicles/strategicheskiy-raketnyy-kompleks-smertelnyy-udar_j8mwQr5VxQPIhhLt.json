@@ -1,0 +1,320 @@
+{
+  "_id": "j8mwQr5VxQPIhhLt",
+  "_key": "!actors!j8mwQr5VxQPIhhLt",
+  "name": "Стратегический ракетный комплекс «Смертельный удар»",
+  "type": "vehicle",
+  "img": "icons/svg/tank.svg",
+  "system": {
+    "category": "artillery",
+    "locomotion": "tracked",
+    "structuralIntegrity": {
+      "value": 35,
+      "max": 35,
+      "critical": 0
+    },
+    "armour": {
+      "front": 30,
+      "side": 22,
+      "rear": 16
+    },
+    "manoeuvrability": -10,
+    "speed": {
+      "tactical": 12,
+      "cruising": 50,
+      "currentState": "stationary"
+    },
+    "size": 6,
+    "carryingCapacity": {
+      "passengers": 0,
+      "text": "1 межконтинентальная ракета"
+    },
+    "crew": [
+      {
+        "id": "driver",
+        "role": "driver",
+        "label": "Механик-водитель",
+        "actorUuid": null,
+        "skillKey": "operate",
+        "fallbackTarget": 40
+      },
+      {
+        "id": "gunner",
+        "role": "gunner",
+        "label": "Наводчик",
+        "actorUuid": null,
+        "skillKey": "operate",
+        "fallbackTarget": 40
+      },
+      {
+        "id": "commander",
+        "role": "commander",
+        "label": "Командир машины",
+        "actorUuid": null,
+        "skillKey": "command",
+        "fallbackTarget": 40
+      }
+    ],
+    "initiative": {
+      "bonus": 3
+    },
+    "status": {
+      "onFire": false,
+      "outOfControl": false,
+      "immobilised": false,
+      "hullDown": false,
+      "openTopped": false,
+      "enclosed": true
+    },
+    "flight": {
+      "altitude": "grounded",
+      "skimmerCapable": false,
+      "skimmerActive": false,
+      "orbitalCapable": false,
+      "turnStepMeters": 400,
+      "angleBonus": 0,
+      "gForcePenalty": 0,
+      "countermeasures": 0
+    },
+    "fortification": {
+      "criticalLimit": 5,
+      "buildSuccesses": {
+        "value": 0,
+        "max": 10
+      },
+      "buildDifficulty": "challenging",
+      "undergroundLevels": 0,
+      "reinforced": false
+    },
+    "availability": "nearUnique",
+    "source": {
+      "book": "shield",
+      "page": "131"
+    },
+    "specialRules": "Имперская бронетехника («Щит Человечества», Глава III).",
+    "notes": "<p>Пусковая установка апокалиптической мощи, стирающая с лица планеты целые крепости и армии одним пуском.</p>",
+    "gmNotes": ""
+  },
+  "prototypeToken": {
+    "name": "Стратегический ракетный комплекс «Смертельный удар»",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "icons/svg/tank.svg",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    "disposition": 1,
+    "bar1": {
+      "attribute": "structuralIntegrity"
+    },
+    "bar2": {
+      "attribute": null
+    }
+  },
+  "items": [
+    {
+      "_id": "c97Q0iTOtiK27ryZ",
+      "_key": "!actors.items!j8mwQr5VxQPIhhLt.c97Q0iTOtiK27ryZ",
+      "name": "Стратегическая ракета «Смертельный удар» (Плазменная / Вихревая)",
+      "type": "weapon",
+      "img": "icons/svg/cannon.svg",
+      "system": {
+        "slug": "deathstrike-missile",
+        "description": "<p>Бортовое орудие «Стратегическая ракета «Смертельный удар» (Плазменная / Вихревая)».</p>",
+        "gmNotes": "",
+        "weaponClass": "mounted",
+        "weaponGroup": "artillery",
+        "range": 25000,
+        "rangeFormula": "",
+        "rof": {
+          "single": true,
+          "semi": 0,
+          "full": 0
+        },
+        "damage": {
+          "formula": "6d10+20",
+          "type": "explosive",
+          "addSB": false,
+          "maxSB": null
+        },
+        "penetration": 15,
+        "clip": {
+          "value": 1,
+          "max": 1,
+          "loadedAmmoId": null
+        },
+        "reload": "extended",
+        "qualities": {
+          "blast": {
+            "value": 30
+          },
+          "concussive": {
+            "value": 10
+          },
+          "felling": {
+            "value": 8
+          }
+        },
+        "lasMode": "standard",
+        "maximalActive": false,
+        "jammed": false,
+        "twoHanded": true,
+        "requiredTalent": "",
+        "upgrades": [],
+        "mount": {
+          "slot": "hull",
+          "facingArcs": [
+            "all"
+          ],
+          "crewIndex": 1
+        },
+        "quantity": 1,
+        "weight": 40,
+        "availability": "veryRare",
+        "craftsmanship": "common",
+        "equipped": true,
+        "stowed": false,
+        "standardKit": false,
+        "kitPointCost": 0,
+        "isRelic": false,
+        "isTrophy": false,
+        "pattern": {
+          "worldName": "",
+          "merits": [],
+          "flaws": []
+        },
+        "source": {
+          "book": "shield",
+          "page": "124"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 100,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "W5SNVaOkrGmGQGRv",
+      "_key": "!actors.items!j8mwQr5VxQPIhhLt.W5SNVaOkrGmGQGRv",
+      "name": "Курсовой тяжёлый болтер",
+      "type": "weapon",
+      "img": "icons/svg/cannon.svg",
+      "system": {
+        "slug": "hull-heavy-bolter",
+        "description": "<p>Бортовое орудие «Курсовой тяжёлый болтер».</p>",
+        "gmNotes": "",
+        "weaponClass": "mounted",
+        "weaponGroup": "bolt",
+        "range": 150,
+        "rangeFormula": "",
+        "rof": {
+          "single": false,
+          "semi": 0,
+          "full": 6
+        },
+        "damage": {
+          "formula": "1d10+8",
+          "type": "explosive",
+          "addSB": false,
+          "maxSB": null
+        },
+        "penetration": 5,
+        "clip": {
+          "value": 60,
+          "max": 60,
+          "loadedAmmoId": null
+        },
+        "reload": "full",
+        "qualities": {
+          "tearing": {
+            "value": null
+          }
+        },
+        "lasMode": "standard",
+        "maximalActive": false,
+        "jammed": false,
+        "twoHanded": true,
+        "requiredTalent": "",
+        "upgrades": [],
+        "mount": {
+          "slot": "hull",
+          "facingArcs": [
+            "front"
+          ],
+          "crewIndex": 1
+        },
+        "quantity": 1,
+        "weight": 40,
+        "availability": "veryRare",
+        "craftsmanship": "common",
+        "equipped": true,
+        "stowed": false,
+        "standardKit": false,
+        "kitPointCost": 0,
+        "isRelic": false,
+        "isTrophy": false,
+        "pattern": {
+          "worldName": "",
+          "merits": [],
+          "flaws": []
+        },
+        "source": {
+          "book": "shield",
+          "page": "124"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 200,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 23300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

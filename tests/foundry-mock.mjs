@@ -435,6 +435,7 @@ export function installFoundryMock() {
       this.type = type;
       this.img = "icons/svg/mystery-man.svg";
       this.isOwner = true;
+      this.flags = {};
       this.prototypeToken = {};
       this.effects = new Map();
       const itemMap = new Map();
@@ -456,6 +457,17 @@ export function installFoundryMock() {
       }
       this.prepareData();
       uuidRegistry.set(this.uuid, this);
+    }
+
+    getFlag(scope, key) {
+      return this.flags?.[scope]?.[key];
+    }
+
+    async setFlag(scope, key, value) {
+      this.flags ??= {};
+      this.flags[scope] ??= {};
+      this.flags[scope][key] = structuredClone(value);
+      return this;
     }
 
     async _preCreate() {

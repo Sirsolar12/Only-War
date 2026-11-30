@@ -6,10 +6,6 @@
   "img": "icons/svg/shield.svg",
   "system": {
     "slug": "well-provisioned",
-    "source": {
-      "book": "core",
-      "page": "61"
-    },
     "description": "<p>Увеличенный боекомплект, рационы и +10 к тестам снабжения на топливо и запчасти для полковой техники.</p>",
     "gmNotes": "",
     "optionType": "equipmentDoctrine",
@@ -37,7 +33,11 @@
       "Дополнительные гранаты"
     ],
     "kitPointsBonus": 0,
-    "grantsFavouredWeapon": false
+    "grantsFavouredWeapon": false,
+    "source": {
+      "book": "core",
+      "page": "61"
+    }
   },
   "effects": [],
   "folder": null,
@@ -52,7 +52,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

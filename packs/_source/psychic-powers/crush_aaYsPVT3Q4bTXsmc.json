@@ -6,10 +6,6 @@
   "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "crush",
-    "source": {
-      "book": "core",
-      "page": "230"
-    },
     "description": "<p>Невидимый кулак сжимает врага в тиски: 1к10 + ПР ударного урона (ББ 2) и захват с Силой 10 × ПР каждый раунд поддержания.</p>",
     "gmNotes": "",
     "discipline": "telekinesis",
@@ -45,6 +41,10 @@
           "value": 2
         }
       }
+    },
+    "source": {
+      "book": "core",
+      "page": "230"
     }
   },
   "effects": [],
@@ -60,7 +60,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

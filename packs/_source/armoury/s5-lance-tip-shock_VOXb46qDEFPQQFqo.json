@@ -1,0 +1,71 @@
+{
+  "_id": "VOXb46qDEFPQQFqo",
+  "_key": "!items!VOXb46qDEFPQQFqo",
+  "name": "Наконечник охотничьего копья: Шоковый",
+  "type": "ammunition",
+  "img": "icons/svg/chest.svg",
+  "system": {
+    "slug": "s5-lance-tip-shock",
+    "description": "<p>Электрошоковый наконечник для захвата офицеров врага живьём.</p>",
+    "gmNotes": "",
+    "ammoType": "lanceTip",
+    "weaponGroups": [
+      "lowTech"
+    ],
+    "weaponClasses": [
+      "melee"
+    ],
+    "modifiers": {
+      "damageDelta": -2,
+      "damageType": "energy",
+      "penDelta": 0,
+      "rangeMultiplier": 1,
+      "addQualities": {
+        "shocking": {
+          "value": null
+        },
+        "snare": {
+          "value": 1
+        }
+      },
+      "removeQualities": []
+    },
+    "quantity": 1,
+    "weight": 0.5,
+    "availability": "rare",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 10,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    },
+    "source": {
+      "book": "hammer",
+      "page": "112"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 33400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

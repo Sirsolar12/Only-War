@@ -1,0 +1,93 @@
+{
+  "_id": "RB3ZXdgEBWvnlfIH",
+  "_key": "!items!RB3ZXdgEBWvnlfIH",
+  "name": "Счетверённый миномёт («Тадд-ган»)",
+  "type": "weapon",
+  "img": "icons/svg/gun.svg",
+  "system": {
+    "slug": "s5-quad-launcher-thudd-gun",
+    "description": "<p>Полевое артиллерийское орудие Крига, накрывающее позиции серией из четырёх мин подряд.</p>",
+    "gmNotes": "",
+    "weaponClass": "ordnance",
+    "weaponGroup": "artillery",
+    "range": 300,
+    "rangeFormula": "",
+    "rof": {
+      "single": false,
+      "semi": 4,
+      "full": 0
+    },
+    "damage": {
+      "formula": "2d10+4",
+      "type": "explosive",
+      "addSB": false,
+      "maxSB": null
+    },
+    "penetration": 3,
+    "clip": {
+      "value": 4,
+      "max": 4,
+      "loadedAmmoId": null
+    },
+    "reload": "2full",
+    "qualities": {
+      "blast": {
+        "value": 4
+      },
+      "indirect": {
+        "value": 4
+      },
+      "concussive": {
+        "value": 2
+      }
+    },
+    "lasMode": "standard",
+    "maximalActive": false,
+    "jammed": false,
+    "twoHanded": true,
+    "requiredTalent": "",
+    "upgrades": [],
+    "mount": {
+      "slot": "none",
+      "facingArcs": [],
+      "crewIndex": null
+    },
+    "quantity": 1,
+    "weight": 450,
+    "availability": "veryRare",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 28,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    },
+    "source": {
+      "book": "hammer",
+      "page": "110"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 30700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

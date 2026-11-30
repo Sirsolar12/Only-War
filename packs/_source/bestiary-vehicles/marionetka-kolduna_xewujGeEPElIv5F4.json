@@ -141,10 +141,6 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "slug": "shotgun",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Дробовик</p>",
         "gmNotes": "",
         "weaponClass": "basic",
@@ -199,6 +195,10 @@
           "worldName": "",
           "merits": [],
           "flaws": []
+        },
+        "source": {
+          "book": "core",
+          "page": "352-395"
         }
       },
       "effects": [],
@@ -214,7 +214,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -228,17 +228,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "from-beyond",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Потустороннее</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -253,7 +253,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -273,7 +273,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

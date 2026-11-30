@@ -6,10 +6,6 @@
   "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "telekinetic-dome",
-    "source": {
-      "book": "core",
-      "page": "230"
-    },
     "description": "<p>Окружает псайкера и союзников рядом полусферой невидимой силы, добавляющей +ПР Очков Брони на все зоны попадания.</p>",
     "gmNotes": "",
     "discipline": "telekinesis",
@@ -40,6 +36,10 @@
       "penetration": 0,
       "penPerPR": 0,
       "qualities": {}
+    },
+    "source": {
+      "book": "core",
+      "page": "230"
     }
   },
   "effects": [],
@@ -55,7 +55,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

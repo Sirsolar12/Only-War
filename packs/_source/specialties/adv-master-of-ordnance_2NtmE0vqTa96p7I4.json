@@ -1,0 +1,73 @@
+{
+  "_id": "2NtmE0vqTa96p7I4",
+  "_key": "!items!2NtmE0vqTa96p7I4",
+  "name": "Мастер-артиллерист",
+  "type": "specialty",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "slug": "adv-master-of-ordnance",
+    "description": "<p><strong>Продвинутая гвардейская специальность («Молот Императора»).</strong> Передовой корректировщик и мастер навесного огня, наводящий на врага миномётные залпы, гаубичные батареи и орбитальные удары.</p>",
+    "gmNotes": "",
+    "tier": "advanced",
+    "transitionCost": 0,
+    "startingXpBudget": 0,
+    "prerequisites": "Гвардейская специальность, веха 2500 ОО",
+    "characteristicBonus": {
+      "key": "",
+      "amount": 0,
+      "choices": []
+    },
+    "aptitudes": [
+      "per",
+      "int",
+      "leadership",
+      "ag",
+      "offence",
+      "fel"
+    ],
+    "woundsBase": 0,
+    "hasComrade": true,
+    "comradeType": "guardsman",
+    "startingSkills": [],
+    "startingTalents": [],
+    "startingTraits": [],
+    "startingGear": [
+      "Миномёт хорошего качества",
+      "Глушащие наушники",
+      "Ручной целеуказатель"
+    ],
+    "startingOrders": [],
+    "choiceGroups": [
+      {
+        "label": "Новые таланты",
+        "count": 1,
+        "options": [
+          "Аура власти и Боевое чутьё",
+          "Рассчитанный артобстрел"
+        ]
+      }
+    ],
+    "source": {
+      "book": "hammer",
+      "page": "54"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,299 @@
+{
+  "_id": "yxTHvdQ1CeGzPprs",
+  "_key": "!tables!yxTHvdQ1CeGzPprs",
+  "name": "Критические повреждения боевого скакуна (Табл. 3-28)",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Таблица критических ранений верховых животных и скакунов («Молот Императора», Глава III).</p>",
+  "results": [
+    {
+      "_id": "mA122ozNuAHARoAt",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.mA122ozNuAHARoAt",
+      "type": "text",
+      "name": "1: Испуганный храп",
+      "description": "<p>Скакун вздрагивает: всадник проходит обычный (+10) тест Выживания или теряет Частичное действие.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "rrVJHagTpsHC0m5N",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.rrVJHagTpsHC0m5N",
+      "type": "text",
+      "name": "2: Поверхностная рана",
+      "description": "<p>Зверь получает 1 уровень Усталости и встаёт на дыбы (тест Выживания +0, чтобы удержаться в седле).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "jM8ADrNOCKKRmrvI",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.jM8ADrNOCKKRmrvI",
+      "type": "text",
+      "name": "3: Подбитая бабка / лапа",
+      "description": "<p>Скорость скакуна снижена на четверть до конца боя; 1 уровень Усталости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ysvC2BI7Qbq3EnpC",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.ysvC2BI7Qbq3EnpC",
+      "type": "text",
+      "name": "4: Кровавая пена",
+      "description": "<p>Зверь впадает в ярость или панику: трудный (-10) тест Выживания каждый ход для контроля направления.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0AFE5ixGGZsxt7BB",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.0AFE5ixGGZsxt7BB",
+      "type": "text",
+      "name": "5: Разрубленная подпруга",
+      "description": "<p>Седло съезжает набок! Всадник проходит сложный (-20) тест Акробатики/Выживания или вылетает из седла.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0wv7fSfZRxSdfxD2",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.0wv7fSfZRxSdfxD2",
+      "type": "text",
+      "name": "6: Перебитое сухожилие",
+      "description": "<p>Скорость скакуна ополовинена, Кровопотеря, невозможны Галоп и Прыжки.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "x0zA16W2V3KqWatJ",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.x0zA16W2V3KqWatJ",
+      "type": "text",
+      "name": "7: Оглушающий удар",
+      "description": "<p>Скакун рушится на землю оглушённым на 1к5 раундов, придавливая ногу всадника (тест Ловкости +0 или 1к5 У урона).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Jz0fyURb6lzSOdXi",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.Jz0fyURb6lzSOdXi",
+      "type": "text",
+      "name": "8: Смертельная агония",
+      "description": "<p>Скакун бьётся в конвульсиях и умирает через 1к5 раундов без немедленной «Медики»; всадник сброшен.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ismDxUaiiqoHczZF",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.ismDxUaiiqoHczZF",
+      "type": "text",
+      "name": "9: Рухнувшая туша",
+      "description": "<p>Скакун мгновенно падает замертво на полном скаку; всадник летит кубарем на 1к5 м (1к10 У урона).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "1dbt8WaUS7JVWW5Z",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.1dbt8WaUS7JVWW5Z",
+      "type": "text",
+      "name": "10+: Кровавые ошмётки",
+      "description": "<p>Зверь разорван на куски взрывом или залпом; всадника окатывает кровью (тест СВ +0 против Подавления и падение ничком).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        10,
+        99
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 6700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

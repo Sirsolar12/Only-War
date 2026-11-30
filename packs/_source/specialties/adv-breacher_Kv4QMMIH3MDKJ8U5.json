@@ -1,0 +1,75 @@
+{
+  "_id": "Kv4QMMIH3MDKJ8U5",
+  "_key": "!items!Kv4QMMIH3MDKJ8U5",
+  "name": "Бомбист",
+  "type": "specialty",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "slug": "adv-breacher",
+    "description": "<p><strong>Продвинутая гвардейская специальность («Молот Императора»).</strong> Подрывник и осадный сапёр, обрушивающий стены дотов, закладывающий минные ловушки и проламывающий оборону неприятеля.</p>",
+    "gmNotes": "",
+    "tier": "advanced",
+    "transitionCost": 0,
+    "startingXpBudget": 0,
+    "prerequisites": "Гвардейская специальность, веха 2500 ОО",
+    "characteristicBonus": {
+      "key": "",
+      "amount": 0,
+      "choices": []
+    },
+    "aptitudes": [
+      "t",
+      "int",
+      "finesse",
+      "ag",
+      "wp",
+      "tech"
+    ],
+    "woundsBase": 0,
+    "hasComrade": true,
+    "comradeType": "guardsman",
+    "startingSkills": [],
+    "startingTalents": [],
+    "startingTraits": [],
+    "startingGear": [
+      "Подрывной заряд",
+      "Фраг-граната (x2)",
+      "Растяжка (x2)",
+      "Комби-инструмент",
+      "Респиратор (Изолирующий противогаз)"
+    ],
+    "startingOrders": [],
+    "choiceGroups": [
+      {
+        "label": "Новые таланты",
+        "count": 1,
+        "options": [
+          "Ритуал освобождения и Сопротивляемость (Страх)",
+          "Модификация боеприпасов"
+        ]
+      }
+    ],
+    "source": {
+      "book": "hammer",
+      "page": "46"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

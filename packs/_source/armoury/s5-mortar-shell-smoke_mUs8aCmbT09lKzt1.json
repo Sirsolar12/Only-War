@@ -1,0 +1,70 @@
+{
+  "_id": "mUs8aCmbT09lKzt1",
+  "_key": "!items!mUs8aCmbT09lKzt1",
+  "name": "Миномётная мина: Дымовая",
+  "type": "ammunition",
+  "img": "icons/svg/chest.svg",
+  "system": {
+    "slug": "s5-mortar-shell-smoke",
+    "description": "<p>Ставит плотную дымовую завесу радиусом 6 метров на 2к10 раундов.</p>",
+    "gmNotes": "",
+    "ammoType": "ordnanceShell",
+    "weaponGroups": [
+      "launcher",
+      "artillery"
+    ],
+    "weaponClasses": [
+      "heavy",
+      "ordnance"
+    ],
+    "modifiers": {
+      "damageDelta": -10,
+      "damageType": "impact",
+      "penDelta": 0,
+      "rangeMultiplier": 1,
+      "addQualities": {
+        "smoke": {
+          "value": 6
+        }
+      },
+      "removeQualities": []
+    },
+    "quantity": 1,
+    "weight": 1.5,
+    "availability": "common",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 3,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    },
+    "source": {
+      "book": "hammer",
+      "page": "113"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 33700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

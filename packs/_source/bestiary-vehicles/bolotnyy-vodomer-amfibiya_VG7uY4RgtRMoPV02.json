@@ -1,0 +1,401 @@
+{
+  "_id": "VG7uY4RgtRMoPV02",
+  "_key": "!actors!VG7uY4RgtRMoPV02",
+  "name": "Болотный водомер-амфибия",
+  "type": "npc",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "characteristics": {
+      "ws": {
+        "base": 30,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "bs": {
+        "base": 0,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "s": {
+        "base": 40,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "t": {
+        "base": 40,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "ag": {
+        "base": 42,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "int": {
+        "base": 10,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "per": {
+        "base": 35,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "wp": {
+        "base": 28,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "fel": {
+        "base": 8,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      }
+    },
+    "wounds": {
+      "value": 17,
+      "max": 17,
+      "critical": 0
+    },
+    "fatigue": {
+      "value": 0,
+      "bonus": 0
+    },
+    "size": 5,
+    "movement": {
+      "bonus": 0
+    },
+    "psy": {
+      "rating": 0,
+      "class": "bound",
+      "sustained": []
+    },
+    "initiative": {
+      "characteristic": "ag",
+      "bonus": 0
+    },
+    "classification": "mount",
+    "faction": "imperium",
+    "threatRating": 8,
+    "fearRating": 0,
+    "autoKillOnRighteousFury": false,
+    "leaderUuid": null,
+    "horde": {
+      "enabled": false,
+      "magnitude": {
+        "value": 30,
+        "max": 30
+      }
+    },
+    "mountRules": {
+      "riderUuid": null,
+      "saddleBonus": 5
+    },
+    "specialRules": "Боевой скакун («Молот Императора», Глава III).",
+    "notes": "<p>Перепончатоногий зверь трясинных миров, переплывающий глубокие реки с полным вьюком.</p>",
+    "gmNotes": ""
+  },
+  "prototypeToken": {
+    "name": "Болотный водомер-амфибия",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "icons/svg/pawprint.svg",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    "disposition": 1,
+    "bar1": {
+      "attribute": "wounds"
+    },
+    "bar2": {
+      "attribute": "fatigue"
+    }
+  },
+  "items": [
+    {
+      "_id": "w1nJnkfPoTqIQGb7",
+      "_key": "!actors.items!VG7uY4RgtRMoPV02.w1nJnkfPoTqIQGb7",
+      "name": "Хлесткий удар лап",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "slug": "tongue-lash",
+        "description": "<p>Хлесткий удар лап</p>",
+        "gmNotes": "",
+        "weaponClass": "melee",
+        "weaponGroup": "lowTech",
+        "range": 0,
+        "rangeFormula": "",
+        "rof": {
+          "single": false,
+          "semi": 0,
+          "full": 0
+        },
+        "damage": {
+          "formula": "1d10+2",
+          "type": "impact",
+          "addSB": true,
+          "maxSB": null
+        },
+        "penetration": 0,
+        "clip": {
+          "value": 0,
+          "max": 0,
+          "loadedAmmoId": null
+        },
+        "reload": "-",
+        "qualities": {},
+        "lasMode": "standard",
+        "maximalActive": false,
+        "jammed": false,
+        "twoHanded": false,
+        "requiredTalent": "",
+        "upgrades": [],
+        "mount": {
+          "slot": "none",
+          "facingArcs": [],
+          "crewIndex": null
+        },
+        "quantity": 1,
+        "weight": 2,
+        "availability": "common",
+        "craftsmanship": "common",
+        "equipped": true,
+        "stowed": false,
+        "standardKit": false,
+        "kitPointCost": 0,
+        "isRelic": false,
+        "isTrophy": false,
+        "pattern": {
+          "worldName": "",
+          "merits": [],
+          "flaws": []
+        },
+        "source": {
+          "book": "hammer",
+          "page": "130"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 100,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "V5UhusD4cRYVriIz",
+      "_key": "!actors.items!VG7uY4RgtRMoPV02.V5UhusD4cRYVriIz",
+      "name": "Атлетика",
+      "type": "skill",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "slug": "skill-athletics-base",
+        "description": "<p>Атлетика</p>",
+        "gmNotes": "",
+        "key": "athletics",
+        "characteristic": "s",
+        "aptitude1": "s",
+        "aptitude2": "general",
+        "isSpecialist": false,
+        "specialization": "",
+        "rank": 2,
+        "freeRanks": 0,
+        "bonus": 0,
+        "descriptors": [],
+        "grantedFree": true,
+        "xpPaid": 0,
+        "source": {
+          "book": "hammer",
+          "page": "130"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 200,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "WqJBC2kIrGy0rBqC",
+      "_key": "!actors.items!VG7uY4RgtRMoPV02.WqJBC2kIrGy0rBqC",
+      "name": "Четвероногое",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "slug": "quadruped",
+        "description": "<p>Четвероногое</p>",
+        "gmNotes": "",
+        "category": "creature",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": "",
+        "source": {
+          "book": "hammer",
+          "page": "134"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 300,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "3B0eHQdcoDIvqeMl",
+      "_key": "!actors.items!VG7uY4RgtRMoPV02.3B0eHQdcoDIvqeMl",
+      "name": "Плавающий (Скакун)",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "slug": "mount-trait-amphibious",
+        "description": "<p>Плавающий (Скакун)</p>",
+        "gmNotes": "",
+        "category": "creature",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": "",
+        "source": {
+          "book": "hammer",
+          "page": "134"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 400,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "nIaLNpqGWRElIjd1",
+      "_key": "!actors.items!VG7uY4RgtRMoPV02.nIaLNpqGWRElIjd1",
+      "name": "Нервный",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "slug": "mount-trait-skittish",
+        "description": "<p>Нервный</p>",
+        "gmNotes": "",
+        "category": "creature",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": "",
+        "source": {
+          "book": "hammer",
+          "page": "134"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 500,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 20700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

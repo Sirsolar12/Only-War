@@ -141,10 +141,6 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "slug": "big-shoota",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Большая пуляла</p>",
         "gmNotes": "",
         "weaponClass": "heavy",
@@ -199,6 +195,10 @@
           "worldName": "",
           "merits": [],
           "flaws": []
+        },
+        "source": {
+          "book": "core",
+          "page": "352-395"
         }
       },
       "effects": [],
@@ -214,7 +214,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -228,10 +228,6 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "slug": "big-choppa",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Большое рубило / Силовая клешня</p>",
         "gmNotes": "",
         "weaponClass": "melee",
@@ -286,6 +282,10 @@
           "worldName": "",
           "merits": [],
           "flaws": []
+        },
+        "source": {
+          "book": "core",
+          "page": "352-395"
         }
       },
       "effects": [],
@@ -301,7 +301,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -315,10 +315,6 @@
       "img": "icons/svg/shield.svg",
       "system": {
         "slug": "armour",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Тяжёлая броня ноба («Иви армор»)</p>",
         "gmNotes": "",
         "armourType": "carapace",
@@ -361,6 +357,10 @@
           "worldName": "",
           "merits": [],
           "flaws": []
+        },
+        "source": {
+          "book": "core",
+          "page": "352-395"
         }
       },
       "effects": [],
@@ -376,7 +376,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -390,10 +390,6 @@
       "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-intimidate-base",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Запугивание</p>",
         "gmNotes": "",
         "key": "intimidate",
@@ -407,7 +403,11 @@
         "bonus": 0,
         "descriptors": [],
         "grantedFree": true,
-        "xpPaid": 0
+        "xpPaid": 0,
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -422,7 +422,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -436,10 +436,6 @@
       "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-command-base",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Командование</p>",
         "gmNotes": "",
         "key": "command",
@@ -453,7 +449,11 @@
         "bonus": 0,
         "descriptors": [],
         "grantedFree": true,
-        "xpPaid": 0
+        "xpPaid": 0,
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -468,7 +468,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -482,17 +482,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "size",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Размер (5)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 5,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -507,7 +507,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -521,17 +521,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-s",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Сверхъестественная Сила (+2)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 2,
         "targetCharacteristic": "s",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -546,7 +546,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -560,17 +560,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-t",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Сверхъестественная Выносливость (+2)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 2,
         "targetCharacteristic": "t",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -585,7 +585,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -599,17 +599,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "brutal-charge",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Жестокий натиск (3)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 3,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -624,7 +624,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -644,7 +644,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

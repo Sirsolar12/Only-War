@@ -8,6 +8,7 @@ import {
   getSpecialtySecondaryModifiers,
   resolveCharacterAptitudes,
   resolveFateFromRoll,
+  splitCompoundGrantString,
   validatePointBuy
 } from "../../helpers/wizard-logic.mjs";
 
@@ -55,7 +56,8 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
       comradeDemeanour: this.actor?.system?.comrade?.demeanour ?? "",
       demeanour: this.actor?.system?.details?.demeanour ?? "",
       rank: this.actor?.system?.serviceRecord?.rank || game.i18n.localize("ONLY_WAR.Wizard.Character.defaultRank"),
-      age: this.actor?.system?.details?.age || "22"
+      age: this.actor?.system?.details?.age || "22",
+      tierFilter: "all"
     };
   }
 
@@ -74,6 +76,7 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
       prevStep: CharacterWizard.#onPrevStep,
       nextStep: CharacterWizard.#onNextStep,
       selectSpecialty: CharacterWizard.#onSelectSpecialty,
+      setTierFilter: CharacterWizard.#onSetTierFilter,
       selectSpecChar: CharacterWizard.#onSelectSpecChar,
       selectChoiceOption: CharacterWizard.#onSelectChoiceOption,
       setGenMethod: CharacterWizard.#onSetGenMethod,
@@ -124,8 +127,13 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
     });
   }
 
+  _startingSpecialties() {
+    return this._specialties.filter(s => s.system.tier === "core" || s.system.tier === "support");
+  }
+
   _currentSpecialtyDoc() {
-    return this._specialties.find(s => s.system.slug === this.wizardState.specialtySlug) ?? this._specialties[0] ?? null;
+    const pool = this._startingSpecialties();
+    return pool.find(s => s.system.slug === this.wizardState.specialtySlug) ?? pool[0] ?? null;
   }
 
   _currentRegimentActor() {
@@ -267,16 +275,20 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
       selected: r.id === this.wizardState.regimentActorId
     }));
 
-    const specialtiesView = this._specialties.map(s => ({
-      slug: s.system.slug,
-      name: s.name,
-      tierLabel: ONLY_WAR.SPECIALTY_TIERS[s.system.tier],
-      xpBudget: s.system.startingXpBudget,
-      woundsBase: s.system.woundsBase,
-      hasComrade: s.system.hasComrade,
-      description: s.system.description,
-      selected: s.system.slug === specDoc?.system?.slug
-    }));
+    const tierFilter = this.wizardState.tierFilter || "all";
+    const specialtiesView = this._startingSpecialties()
+      .filter(s => s.system.slug === specDoc?.system?.slug || tierFilter === "all" || s.system.tier === tierFilter)
+      .map(s => ({
+        slug: s.system.slug,
+        name: s.name,
+        tier: s.system.tier,
+        tierLabel: ONLY_WAR.SPECIALTY_TIERS[s.system.tier],
+        xpBudget: s.system.startingXpBudget,
+        woundsBase: s.system.woundsBase,
+        hasComrade: s.system.hasComrade,
+        description: s.system.description,
+        selected: s.system.slug === specDoc?.system?.slug
+      }));
 
     const specCharChoices = (specDoc?.system?.characteristicBonus?.choices ?? []).map(k => ({
       key: k,
@@ -323,6 +335,11 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
       state: this.wizardState,
       isPointBuy: this.wizardState.genMethod === "pointBuy",
       worldRegiments,
+      tierFilterButtons: [
+        { value: "all", label: "ONLY_WAR.Common.all", active: tierFilter === "all" },
+        { value: "core", label: "ONLY_WAR.SpecialtyTier.core", active: tierFilter === "core" },
+        { value: "support", label: "ONLY_WAR.SpecialtyTier.support", active: tierFilter === "support" }
+      ],
       specialtiesView,
       specDoc,
       specCharChoices,
@@ -391,6 +408,11 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
     this.render();
   }
 
+  static #onSetTierFilter(_event, target) {
+    this.wizardState.tierFilter = target.dataset.tier || "all";
+    this.render();
+  }
+
   static #onSelectSpecChar(_event, target) {
     this.wizardState.specialtyCharKey = target.dataset.charKey;
     this.render();
@@ -446,7 +468,9 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
     };
 
     // 1. Skills (from Regiment + Specialty + Choices)
-    const chosenStrings = Object.values(this.wizardState.choiceSelections).filter(Boolean);
+    const chosenStrings = Object.values(this.wizardState.choiceSelections)
+      .filter(Boolean)
+      .flatMap(raw => splitCompoundGrantString(raw));
     const skillCandidates = [...(regData.skills ?? []), ...(specDoc?.system?.startingSkills ?? []), ...chosenStrings];
 
     for (const raw of skillCandidates) {
@@ -524,7 +548,7 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
       }
     }
 
-    for (const raw of [...(regData.kitItems ?? []), ...(specDoc?.system?.startingGear ?? [])]) {
+    for (const raw of [...(regData.kitItems ?? []), ...(specDoc?.system?.startingGear ?? []), ...chosenStrings]) {
       const parsed = parseGrantedGearString(raw);
       const match = this._armoury.find(a =>
         a.name.toLowerCase() === parsed.cleanName.toLowerCase()

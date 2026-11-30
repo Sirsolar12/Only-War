@@ -6,17 +6,17 @@
   "img": "icons/svg/gears.svg",
   "system": {
     "slug": "walker-vehicle",
-    "source": {
-      "book": "core",
-      "page": "209"
-    },
     "description": "<p>Передвигается на механических ногах, игнорируя лёгкую пересечённую местность и сражаясь в ближнем бою.</p>",
     "gmNotes": "",
     "category": "vehicle",
     "hasRating": false,
     "rating": null,
     "targetCharacteristic": "",
-    "specialization": ""
+    "specialization": "",
+    "source": {
+      "book": "core",
+      "page": "209"
+    }
   },
   "effects": [],
   "folder": null,
@@ -31,7 +31,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

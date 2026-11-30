@@ -6,10 +6,6 @@
   "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "mental-fortitude",
-    "source": {
-      "book": "core",
-      "page": "234"
-    },
     "description": "<p>Ментальный бастион вокруг отделения даёт до ПР союзникам иммунитет к Подавлению огнём и бонус +5 × ПР против Страха и телепатии.</p>",
     "gmNotes": "",
     "discipline": "telepathy",
@@ -41,6 +37,10 @@
       "penetration": 0,
       "penPerPR": 0,
       "qualities": {}
+    },
+    "source": {
+      "book": "core",
+      "page": "234"
     }
   },
   "effects": [],
@@ -56,7 +56,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

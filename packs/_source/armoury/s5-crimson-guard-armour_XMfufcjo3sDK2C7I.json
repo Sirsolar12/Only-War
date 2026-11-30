@@ -1,0 +1,75 @@
+{
+  "_id": "XMfufcjo3sDK2C7I",
+  "_key": "!items!XMfufcjo3sDK2C7I",
+  "name": "Багряный доспех",
+  "type": "armour",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "slug": "s5-crimson-guard-armour",
+    "description": "<p>Герметичный алый панцирь венаториев Станков с респиратором, воксом и разъёмами конденсаторной катушки.</p>",
+    "gmNotes": "",
+    "armourType": "carapace",
+    "locations": {
+      "head": 6,
+      "rightArm": 6,
+      "leftArm": 6,
+      "body": 7,
+      "rightLeg": 6,
+      "leftLeg": 6
+    },
+    "flakBlastBonus": false,
+    "maxAgility": 45,
+    "powerArmour": {
+      "sbBonus": 0,
+      "sizeBonus": 0,
+      "powered": true,
+      "battery": {
+        "value": 24,
+        "max": 24
+      }
+    },
+    "forceField": {
+      "enabled": false,
+      "rating": 0,
+      "overloadOverride": null,
+      "overloaded": false
+    },
+    "quantity": 1,
+    "weight": 18,
+    "availability": "extremelyRare",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 28,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    },
+    "source": {
+      "book": "shield",
+      "page": "112"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 36600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

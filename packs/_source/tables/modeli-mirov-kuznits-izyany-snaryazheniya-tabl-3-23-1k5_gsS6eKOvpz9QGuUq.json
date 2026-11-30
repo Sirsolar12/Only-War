@@ -1,0 +1,164 @@
+{
+  "_id": "gsS6eKOvpz9QGuUq",
+  "_key": "!tables!gsS6eKOvpz9QGuUq",
+  "name": "Модели миров-кузниц: Изъяны снаряжения (Табл. 3-23, 1к5)",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Каноническая таблица 3-23 («Молот Императора», 1к5 строк 1–5): особенности и изъяны массового производства.</p>",
+  "results": [
+    {
+      "_id": "Hil2NHGDEFHLIlev",
+      "_key": "!tables.results!gsS6eKOvpz9QGuUq.Hil2NHGDEFHLIlev",
+      "type": "text",
+      "name": "1: Громоздкая конструкция",
+      "description": "<p>Вес предмета увеличен на 50%; его труднее спрятать (-10 к Скрытности / Ловкости рук).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "TANq2g744XPq46I4",
+      "_key": "!tables.results!gsS6eKOvpz9QGuUq.TANq2g744XPq46I4",
+      "type": "text",
+      "name": "2: Капризный дух машины",
+      "description": "<p>Оружие теряет «Надёжное» (или клинит на 94–100); снаряжение требует на 1 ЧД дольше на настройку.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "CSByPmJ6Q35ZMsOA",
+      "_key": "!tables.results!gsS6eKOvpz9QGuUq.CSByPmJ6Q35ZMsOA",
+      "type": "text",
+      "name": "3: Нестандартный калибр / питание",
+      "description": "<p>Требует особых запчастей и боеприпасов конкретной кузницы (-10 к Логистике пополнения).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "bew8C478kRFlaZ4I",
+      "_key": "!tables.results!gsS6eKOvpz9QGuUq.bew8C478kRFlaZ4I",
+      "type": "text",
+      "name": "4: Шумная работа",
+      "description": "<p>Громкий лязг, гул или выхлоп накладывают штраф -10 на тесты «Скрытности».</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "x4WJjzX9jPUm9lgF",
+      "_key": "!tables.results!gsS6eKOvpz9QGuUq.x4WJjzX9jPUm9lgF",
+      "type": "text",
+      "name": "5: Грубая отделка",
+      "description": "<p>Неудобные грани: при длительном ношении или провале на 3+ ступени вызывает -5 к следующей проверке.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d5",
+  "folder": null,
+  "sort": 6200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

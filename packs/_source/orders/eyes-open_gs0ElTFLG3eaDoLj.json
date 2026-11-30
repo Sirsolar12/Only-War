@@ -1,0 +1,49 @@
+{
+  "_id": "gs0ElTFLG3eaDoLj",
+  "_key": "!items!gs0ElTFLG3eaDoLj",
+  "name": "Не спать!",
+  "type": "order",
+  "img": "icons/svg/horn.svg",
+  "system": {
+    "slug": "eyes-open",
+    "description": "<p>Общий приказ: предупреждение о засаде позволяет союзникам и товарищам действовать нормально в раунде внезапности при успешном тесте Бдительности.</p>",
+    "gmNotes": "",
+    "orderType": "squad",
+    "action": "free",
+    "tier": 1,
+    "aptitude1": "per",
+    "aptitude2": "fieldcraft",
+    "requiresCohesion": false,
+    "requiresTest": false,
+    "skillKey": "command",
+    "characteristic": "fel",
+    "difficulty": "challenging",
+    "xpCost": 0,
+    "prerequisites": "Боевое чутьё",
+    "active": false,
+    "grantedFree": false,
+    "xpPaid": null,
+    "source": {
+      "book": "hammer",
+      "page": "95"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 9300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

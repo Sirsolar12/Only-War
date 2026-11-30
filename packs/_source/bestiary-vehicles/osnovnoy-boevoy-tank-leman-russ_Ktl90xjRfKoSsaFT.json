@@ -122,10 +122,6 @@
       "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "battle-cannon",
-        "source": {
-          "book": "core",
-          "page": "210-217"
-        },
         "description": "<p>Бортовое орудие «Боевое орудие «Леман Русс»».</p>",
         "gmNotes": "",
         "weaponClass": "mounted",
@@ -188,6 +184,10 @@
           "worldName": "",
           "merits": [],
           "flaws": []
+        },
+        "source": {
+          "book": "core",
+          "page": "210-217"
         }
       },
       "effects": [],
@@ -203,7 +203,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -217,10 +217,6 @@
       "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "hull-lascannon",
-        "source": {
-          "book": "core",
-          "page": "210-217"
-        },
         "description": "<p>Бортовое орудие «Курсовая лазпушка».</p>",
         "gmNotes": "",
         "weaponClass": "mounted",
@@ -277,6 +273,10 @@
           "worldName": "",
           "merits": [],
           "flaws": []
+        },
+        "source": {
+          "book": "core",
+          "page": "210-217"
         }
       },
       "effects": [],
@@ -292,7 +292,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -306,10 +306,6 @@
       "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "sponson-heavy-bolters",
-        "source": {
-          "book": "core",
-          "page": "210-217"
-        },
         "description": "<p>Бортовое орудие «Спонсонные тяжёлые болтеры (пара)».</p>",
         "gmNotes": "",
         "weaponClass": "mounted",
@@ -368,6 +364,10 @@
           "worldName": "",
           "merits": [],
           "flaws": []
+        },
+        "source": {
+          "book": "core",
+          "page": "210-217"
         }
       },
       "effects": [],
@@ -383,7 +383,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -397,17 +397,17 @@
       "img": "icons/svg/gears.svg",
       "system": {
         "slug": "tracked-vehicle",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Гусеничная техника</p>",
         "gmNotes": "",
         "category": "vehicle",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -422,7 +422,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -436,17 +436,17 @@
       "img": "icons/svg/gears.svg",
       "system": {
         "slug": "enclosed",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Закрытый</p>",
         "gmNotes": "",
         "category": "vehicle",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -461,7 +461,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -475,17 +475,17 @@
       "img": "icons/svg/gears.svg",
       "system": {
         "slug": "reinforced-armour",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Тяжелобронированный</p>",
         "gmNotes": "",
         "category": "vehicle",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -500,7 +500,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -514,17 +514,17 @@
       "img": "icons/svg/gears.svg",
       "system": {
         "slug": "rugged",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Простая конструкция</p>",
         "gmNotes": "",
         "category": "vehicle",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -539,7 +539,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -559,7 +559,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

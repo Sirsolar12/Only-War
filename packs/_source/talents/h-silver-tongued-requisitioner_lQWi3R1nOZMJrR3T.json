@@ -1,0 +1,44 @@
+{
+  "_id": "lQWi3R1nOZMJrR3T",
+  "_key": "!items!lQWi3R1nOZMJrR3T",
+  "name": "Красноречивый проситель",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "h-silver-tongued-requisitioner",
+    "description": "<p>Позволяет пройти проверку «Обаяния» перед тестом Снабжения, добавляя +5 за каждую ступень успеха к Логистике.</p>",
+    "gmNotes": "",
+    "tier": 2,
+    "aptitude1": "fel",
+    "aptitude2": "social",
+    "prerequisites": "Товарищество 35, Обаяние",
+    "specialization": "",
+    "hasSpecialization": false,
+    "stackable": false,
+    "rank": 1,
+    "xpPaid": null,
+    "benefit": "Позволяет пройти проверку «Обаяния» перед тестом Снабжения, добавляя +5 за каждую ступень успеха к Логистике.",
+    "source": {
+      "book": "hammer",
+      "page": "87"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 22100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}
