@@ -1,0 +1,65 @@
+{
+  "_id": "Ue1zVi1SJf3Sz9US",
+  "_key": "!items!Ue1zVi1SJf3Sz9US",
+  "name": "Модификация самолёта: Пикт-писец",
+  "type": "modification",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "slug": "s6-air-pict-recorder",
+    "description": "<p>Фотокинопулемёт и разведывательный регистратор для подтверждения воздушных побед и аэрофотосъёмки позиций врага (+10 к разведке).</p>",
+    "gmNotes": "",
+    "targetType": "aircraft",
+    "slot": "avionics",
+    "allowedWeaponClasses": [],
+    "modifiers": {
+      "hitBonus": 0,
+      "singleShotBonus": 0,
+      "damageDelta": 0,
+      "penDelta": 0,
+      "rangeDelta": 0,
+      "clipMultiplier": 1,
+      "armourFront": 0,
+      "armourSide": 0,
+      "armourRear": 0,
+      "manoeuvrability": 0,
+      "tacticalSpeed": 0
+    },
+    "quantity": 1,
+    "weight": 15,
+    "availability": "common",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 5,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    },
+    "source": {
+      "book": "brothers",
+      "page": "147"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 56300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

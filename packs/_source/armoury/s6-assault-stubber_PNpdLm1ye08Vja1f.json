@@ -1,0 +1,87 @@
+{
+  "_id": "PNpdLm1ye08Vja1f",
+  "_key": "!items!PNpdLm1ye08Vja1f",
+  "name": "Штурмстаббер",
+  "type": "weapon",
+  "img": "icons/svg/gun.svg",
+  "system": {
+    "slug": "s6-assault-stubber",
+    "description": "<p>Укороченный ручной скорострельный пулемёт диверсантов Оффицио Сабаторум и абордажных команд.</p>",
+    "gmNotes": "",
+    "weaponClass": "basic",
+    "weaponGroup": "solidProjectile",
+    "range": 75,
+    "rangeFormula": "",
+    "rof": {
+      "single": false,
+      "semi": 3,
+      "full": 6
+    },
+    "damage": {
+      "formula": "1d10+4",
+      "type": "impact",
+      "addSB": false,
+      "maxSB": null
+    },
+    "penetration": 2,
+    "clip": {
+      "value": 40,
+      "max": 40,
+      "loadedAmmoId": null
+    },
+    "reload": "full",
+    "qualities": {
+      "storm": {
+        "value": null
+      }
+    },
+    "lasMode": "standard",
+    "maximalActive": false,
+    "jammed": false,
+    "twoHanded": true,
+    "requiredTalent": "",
+    "upgrades": [],
+    "mount": {
+      "slot": "none",
+      "facingArcs": [],
+      "crewIndex": null
+    },
+    "quantity": 1,
+    "weight": 5.5,
+    "availability": "rare",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 15,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    },
+    "source": {
+      "book": "brothers",
+      "page": "86"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 50300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

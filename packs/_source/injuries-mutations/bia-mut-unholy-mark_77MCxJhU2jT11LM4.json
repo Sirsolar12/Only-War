@@ -1,0 +1,41 @@
+{
+  "_id": "77MCxJhU2jT11LM4",
+  "_key": "!items!77MCxJhU2jT11LM4",
+  "name": "Метка нечестивости",
+  "type": "injury",
+  "img": "icons/svg/biohazard.svg",
+  "system": {
+    "slug": "bia-mut-unholy-mark",
+    "description": "<p>71–75: Пульсирующая руна удваивает первую полученную за встречу Усталость, но даёт +10 к социальным тестам со слугами Хаоса.</p>",
+    "gmNotes": "",
+    "injuryType": "mutation",
+    "severity": "minor",
+    "location": "body",
+    "damageType": "",
+    "durationText": "",
+    "healed": false,
+    "permanent": true,
+    "source": {
+      "book": "brothers",
+      "page": "83"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 7400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

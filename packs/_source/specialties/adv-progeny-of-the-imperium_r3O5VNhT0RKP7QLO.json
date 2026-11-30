@@ -1,0 +1,75 @@
+{
+  "_id": "r3O5VNhT0RKP7QLO",
+  "_key": "!items!r3O5VNhT0RKP7QLO",
+  "name": "Сын Империума",
+  "type": "specialty",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "slug": "adv-progeny-of-the-imperium",
+    "description": "<p><strong>Продвинутая специальность Штурмовика («Братья по оружию»).</strong> Идеологически перекованный образец безупречного солдата Схолы Прогениум (сбрасывает 2к10+5 Безумия при переходе), ведущий в бой целые отделения тактическими командами штурмовиков.</p>",
+    "gmNotes": "",
+    "tier": "advanced",
+    "transitionCost": 0,
+    "startingXpBudget": 0,
+    "prerequisites": "Штурмовик, веха 2500 ОО",
+    "characteristicBonus": {
+      "key": "",
+      "amount": 0,
+      "choices": []
+    },
+    "aptitudes": [
+      "bs",
+      "defence",
+      "knowledge",
+      "finesse",
+      "leadership",
+      "offence",
+      "wp"
+    ],
+    "woundsBase": 0,
+    "hasComrade": false,
+    "comradeType": "guardsman",
+    "startingSkills": [],
+    "startingTalents": [],
+    "startingTraits": [],
+    "startingOrders": [],
+    "startingGear": [
+      "Пробивной лазган",
+      "Панцирный доспех штурмовика",
+      "Командирский инфопланшет"
+    ],
+    "choiceGroups": [
+      {
+        "label": "Новые таланты",
+        "count": 1,
+        "options": [
+          "Ледяное сердце и Чуткий сон",
+          "Вложенные знания"
+        ]
+      }
+    ],
+    "recommendedAdvances": [],
+    "source": {
+      "book": "brothers",
+      "page": "42"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 6800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,315 @@
+{
+  "_id": "RIJLWfRzEyMK5ZLA",
+  "_key": "!actors!RIJLWfRzEyMK5ZLA",
+  "name": "Лёгкий челнок «Арв»",
+  "type": "vehicle",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "category": "aircraft",
+    "locomotion": "aircraft",
+    "structuralIntegrity": {
+      "value": 30,
+      "max": 30,
+      "critical": 0
+    },
+    "armour": {
+      "front": 22,
+      "side": 20,
+      "rear": 16
+    },
+    "manoeuvrability": -15,
+    "speed": {
+      "tactical": 700,
+      "cruising": 1600,
+      "currentState": "full"
+    },
+    "size": 6,
+    "carryingCapacity": {
+      "passengers": 12,
+      "text": "12 пассажиров или 4 тонны припасов"
+    },
+    "crew": [
+      {
+        "id": "pilot",
+        "role": "driver",
+        "label": "Пилот",
+        "actorUuid": null,
+        "skillKey": "operate",
+        "fallbackTarget": 45
+      },
+      {
+        "id": "gunner",
+        "role": "gunner",
+        "label": "Бортстрелок / Штурман",
+        "actorUuid": null,
+        "skillKey": "operate",
+        "fallbackTarget": 40
+      }
+    ],
+    "initiative": {
+      "bonus": 4
+    },
+    "status": {
+      "onFire": false,
+      "outOfControl": false,
+      "immobilised": false,
+      "hullDown": false,
+      "openTopped": false,
+      "enclosed": true
+    },
+    "flight": {
+      "altitude": "low",
+      "skimmerCapable": true,
+      "skimmerActive": false,
+      "orbitalCapable": true,
+      "turnStepMeters": 300,
+      "angleBonus": 0,
+      "gForcePenalty": 0,
+      "countermeasures": 3
+    },
+    "fortification": {
+      "criticalLimit": 15,
+      "buildSuccesses": {
+        "value": 0,
+        "max": 10
+      },
+      "buildDifficulty": "challenging",
+      "undergroundLevels": 0,
+      "reinforced": false
+    },
+    "availability": "scarce",
+    "source": {
+      "book": "brothers",
+      "page": "140"
+    },
+    "specialRules": "Летательный аппарат («Братья по оружию», Глава IV «Аэронавтика Империалис»).",
+    "notes": "<p>Неприхотливый пузатый орбитально-атмосферный рабочий челнок Имперского Флота («Свинка»), доставляющий грузы и подкрепления под огнём.</p>",
+    "gmNotes": ""
+  },
+  "prototypeToken": {
+    "name": "Лёгкий челнок «Арв»",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "icons/svg/wing.svg",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    "disposition": 1,
+    "bar1": {
+      "attribute": "structuralIntegrity"
+    },
+    "bar2": {
+      "attribute": null
+    }
+  },
+  "items": [
+    {
+      "_id": "7re137UMGOIkvCe1",
+      "_key": "!actors.items!RIJLWfRzEyMK5ZLA.7re137UMGOIkvCe1",
+      "name": "Носовой спаренный мультилазер (опционально)",
+      "type": "weapon",
+      "img": "icons/svg/cannon.svg",
+      "system": {
+        "slug": "arvus-multilaser",
+        "description": "<p>Бортовое вооружение «Носовой спаренный мультилазер (опционально)» (nose).</p>",
+        "gmNotes": "",
+        "weaponClass": "mounted",
+        "weaponGroup": "las",
+        "range": 150,
+        "rangeFormula": "",
+        "rof": {
+          "single": false,
+          "semi": 0,
+          "full": 5
+        },
+        "damage": {
+          "formula": "2d10+10",
+          "type": "energy",
+          "addSB": false,
+          "maxSB": null
+        },
+        "penetration": 2,
+        "clip": {
+          "value": 80,
+          "max": 80,
+          "loadedAmmoId": null
+        },
+        "reload": "2full",
+        "qualities": {
+          "twinLinked": {
+            "value": null
+          }
+        },
+        "twoHanded": true,
+        "equipped": true,
+        "mount": {
+          "slot": "nose",
+          "facingArcs": [
+            "front"
+          ],
+          "crewIndex": 0
+        },
+        "source": {
+          "book": "brothers",
+          "page": "132"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 100,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "cVJ61I2prONQ7eyu",
+      "_key": "!actors.items!RIJLWfRzEyMK5ZLA.cVJ61I2prONQ7eyu",
+      "name": "Самолёт",
+      "type": "trait",
+      "img": "icons/svg/wing.svg",
+      "system": {
+        "slug": "aircraft-trait-aircraft",
+        "description": "<p>Самолёт</p>",
+        "gmNotes": "",
+        "category": "aircraft",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": "",
+        "source": {
+          "book": "brothers",
+          "page": "140"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 200,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "aC3cdUB3m25Wu18Y",
+      "_key": "!actors.items!RIJLWfRzEyMK5ZLA.aC3cdUB3m25Wu18Y",
+      "name": "Режим глиссера",
+      "type": "trait",
+      "img": "icons/svg/wing.svg",
+      "system": {
+        "slug": "aircraft-trait-skimmer-mode",
+        "description": "<p>Режим глиссера</p>",
+        "gmNotes": "",
+        "category": "aircraft",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": "",
+        "source": {
+          "book": "brothers",
+          "page": "140"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 300,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "LNizMZK2JFPypDMu",
+      "_key": "!actors.items!RIJLWfRzEyMK5ZLA.LNizMZK2JFPypDMu",
+      "name": "Выход на орбиту",
+      "type": "trait",
+      "img": "icons/svg/wing.svg",
+      "system": {
+        "slug": "aircraft-trait-orbital-capable",
+        "description": "<p>Выход на орбиту</p>",
+        "gmNotes": "",
+        "category": "aircraft",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": "",
+        "source": {
+          "book": "brothers",
+          "page": "140"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 400,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 43100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

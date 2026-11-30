@@ -1,0 +1,93 @@
+{
+  "_id": "ZZg8IADNLd25G2fL",
+  "_key": "!items!ZZg8IADNLd25G2fL",
+  "name": "Бомбы-молитвы",
+  "type": "weapon",
+  "img": "icons/svg/explosion.svg",
+  "system": {
+    "slug": "s6-prayer-bombs",
+    "description": "<p>Авиабомбы Министорума с вокс-сиренами литаний и святым серебром: «Освящённое», накладывают штраф −10 к СВ еретиков и демонов.</p>",
+    "gmNotes": "",
+    "weaponClass": "bomb",
+    "weaponGroup": "explosive",
+    "range": 0,
+    "rangeFormula": "",
+    "rof": {
+      "single": true,
+      "semi": 0,
+      "full": 0
+    },
+    "damage": {
+      "formula": "2d10+4",
+      "type": "explosive",
+      "addSB": false,
+      "maxSB": null
+    },
+    "penetration": 3,
+    "clip": {
+      "value": 1,
+      "max": 1,
+      "loadedAmmoId": null
+    },
+    "reload": "-",
+    "qualities": {
+      "bomb": {
+        "value": null
+      },
+      "blast": {
+        "value": 8
+      },
+      "sanctified": {
+        "value": null
+      }
+    },
+    "lasMode": "standard",
+    "maximalActive": false,
+    "jammed": false,
+    "twoHanded": false,
+    "requiredTalent": "",
+    "upgrades": [],
+    "mount": {
+      "slot": "bombBay",
+      "facingArcs": [],
+      "crewIndex": null
+    },
+    "quantity": 1,
+    "weight": 120,
+    "availability": "rare",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 14,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    },
+    "source": {
+      "book": "brothers",
+      "page": "132"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 50400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

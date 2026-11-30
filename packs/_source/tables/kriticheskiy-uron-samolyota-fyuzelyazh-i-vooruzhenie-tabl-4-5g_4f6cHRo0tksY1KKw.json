@@ -1,0 +1,164 @@
+{
+  "_id": "4f6cHRo0tksY1KKw",
+  "_key": "!tables!4f6cHRo0tksY1KKw",
+  "name": "Критический урон самолёта: Фюзеляж и вооружение (Табл. 4-5г)",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Критические попадания в силовой набор корпуса, бомболюк и десантный отсек («Аэронавтика Империалис», Табл. 4-5).</p>",
+  "results": [
+    {
+      "_id": "HSjwAnK90pU1Nec6",
+      "_key": "!tables.results!4f6cHRo0tksY1KKw.HSjwAnK90pU1Nec6",
+      "type": "text",
+      "name": "1–2: Сотрясение корпуса",
+      "description": "<p>Все пассажиры и стрелки проходят тест Ловкости (+0) или сбиты с ног внутри отсека.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "XryFRPcP47fQwru7",
+      "_key": "!tables.results!4f6cHRo0tksY1KKw.XryFRPcP47fQwru7",
+      "type": "text",
+      "name": "3–4: Заклинивший бомболюк / орудие",
+      "description": "<p>Одно бортовое орудие или створки бомбоотсека выведены из строя до починки.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        3,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "gFvkICx5d69u5lsa",
+      "_key": "!tables.results!4f6cHRo0tksY1KKw.gFvkICx5d69u5lsa",
+      "type": "text",
+      "name": "5–6: Шрапнель в десантном отсеке",
+      "description": "<p>1к5 случайных пассажиров несут 2к10 разрывного урона (ББ 4).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        5,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "YwCNLBmdI9KksPYn",
+      "_key": "!tables.results!4f6cHRo0tksY1KKw.YwCNLBmdI9KksPYn",
+      "type": "text",
+      "name": "7–8: Надломленный киль",
+      "description": "<p>Броня всех проекций снижена на 1к5; любая Перегрузка грозит разрушением планера.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        7,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "6F4swf0BGkqlVouN",
+      "_key": "!tables.results!4f6cHRo0tksY1KKw.6F4swf0BGkqlVouN",
+      "type": "text",
+      "name": "9+: Детонация боекомплекта!",
+      "description": "<p>Бомбы и снаряды внутри фюзеляжа взрываются разом, мгновенно уничтожая самолёт и всё живое на борту!</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        9,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 10900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

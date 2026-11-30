@@ -1,0 +1,386 @@
+{
+  "_id": "itpmgPVlFTru5NoY",
+  "_key": "!actors!itpmgPVlFTru5NoY",
+  "name": "Истребитель-бомбардировщик Хаоса «Коготь Ада»",
+  "type": "vehicle",
+  "img": "icons/svg/wing.svg",
+  "system": {
+    "category": "aircraft",
+    "locomotion": "aircraft",
+    "structuralIntegrity": {
+      "value": 40,
+      "max": 40,
+      "critical": 0
+    },
+    "armour": {
+      "front": 25,
+      "side": 25,
+      "rear": 20
+    },
+    "manoeuvrability": 10,
+    "speed": {
+      "tactical": 900,
+      "cruising": 2200,
+      "currentState": "full"
+    },
+    "size": 7,
+    "carryingCapacity": {
+      "passengers": 0,
+      "text": "Одержимый экипаж + зажигательно-осколочные бомбы"
+    },
+    "crew": [
+      {
+        "id": "pilot",
+        "role": "driver",
+        "label": "Пилот",
+        "actorUuid": null,
+        "skillKey": "operate",
+        "fallbackTarget": 45
+      },
+      {
+        "id": "gunner",
+        "role": "gunner",
+        "label": "Бортстрелок / Штурман",
+        "actorUuid": null,
+        "skillKey": "operate",
+        "fallbackTarget": 40
+      }
+    ],
+    "initiative": {
+      "bonus": 4
+    },
+    "status": {
+      "onFire": false,
+      "outOfControl": false,
+      "immobilised": false,
+      "hullDown": false,
+      "openTopped": false,
+      "enclosed": true
+    },
+    "flight": {
+      "altitude": "low",
+      "skimmerCapable": false,
+      "skimmerActive": false,
+      "orbitalCapable": true,
+      "turnStepMeters": 350,
+      "angleBonus": 0,
+      "gForcePenalty": 0,
+      "countermeasures": 0
+    },
+    "fortification": {
+      "criticalLimit": 15,
+      "buildSuccesses": {
+        "value": 0,
+        "max": 10
+      },
+      "buildDifficulty": "challenging",
+      "undergroundLevels": 0,
+      "reinforced": false
+    },
+    "availability": "veryRare",
+    "source": {
+      "book": "brothers",
+      "page": "145"
+    },
+    "specialRules": "Летательный аппарат («Братья по оружию», Глава IV «Аэронавтика Империалис»).",
+    "notes": "<p>Хищный ударный самолёт Кровавого Договора и банд Хаоса, сеющий с небес адский пламень и воющие осколки.</p>",
+    "gmNotes": ""
+  },
+  "prototypeToken": {
+    "name": "Истребитель-бомбардировщик Хаоса «Коготь Ада»",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "icons/svg/wing.svg",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    "disposition": -1,
+    "bar1": {
+      "attribute": "structuralIntegrity"
+    },
+    "bar2": {
+      "attribute": null
+    }
+  },
+  "items": [
+    {
+      "_id": "C4uomKrwvilJiWX5",
+      "_key": "!actors.items!itpmgPVlFTru5NoY.C4uomKrwvilJiWX5",
+      "name": "Носовая спаренная лазпушка",
+      "type": "weapon",
+      "img": "icons/svg/cannon.svg",
+      "system": {
+        "slug": "helltalon-twin-lascannon",
+        "description": "<p>Бортовое вооружение «Носовая спаренная лазпушка» (nose).</p>",
+        "gmNotes": "",
+        "weaponClass": "mounted",
+        "weaponGroup": "las",
+        "range": 450,
+        "rangeFormula": "",
+        "rof": {
+          "single": true,
+          "semi": 0,
+          "full": 0
+        },
+        "damage": {
+          "formula": "5d10+10",
+          "type": "energy",
+          "addSB": false,
+          "maxSB": null
+        },
+        "penetration": 10,
+        "clip": {
+          "value": 30,
+          "max": 30,
+          "loadedAmmoId": null
+        },
+        "reload": "2full",
+        "qualities": {
+          "antiAir": {
+            "value": null
+          },
+          "twinLinked": {
+            "value": null
+          }
+        },
+        "twoHanded": true,
+        "equipped": true,
+        "mount": {
+          "slot": "nose",
+          "facingArcs": [
+            "front"
+          ],
+          "crewIndex": 0
+        },
+        "source": {
+          "book": "brothers",
+          "page": "132"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 100,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "sqPEBHOvOThXosps",
+      "_key": "!actors.items!itpmgPVlFTru5NoY.sqPEBHOvOThXosps",
+      "name": "Курсовая автопушка / гранатомёт «Опустошитель»",
+      "type": "weapon",
+      "img": "icons/svg/cannon.svg",
+      "system": {
+        "slug": "helltalon-havoc-autocannon",
+        "description": "<p>Бортовое вооружение «Курсовая автопушка / гранатомёт «Опустошитель»» (wingLeft).</p>",
+        "gmNotes": "",
+        "weaponClass": "mounted",
+        "weaponGroup": "launcher",
+        "range": 300,
+        "rangeFormula": "",
+        "rof": {
+          "single": false,
+          "semi": 3,
+          "full": 6
+        },
+        "damage": {
+          "formula": "2d10+6",
+          "type": "explosive",
+          "addSB": false,
+          "maxSB": null
+        },
+        "penetration": 4,
+        "clip": {
+          "value": 60,
+          "max": 60,
+          "loadedAmmoId": null
+        },
+        "reload": "2full",
+        "qualities": {
+          "blast": {
+            "value": 4
+          }
+        },
+        "twoHanded": true,
+        "equipped": true,
+        "mount": {
+          "slot": "wingLeft",
+          "facingArcs": [
+            "front"
+          ],
+          "crewIndex": 0
+        },
+        "source": {
+          "book": "brothers",
+          "page": "132"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 200,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "JfdtTskc1DjixLKt",
+      "_key": "!actors.items!itpmgPVlFTru5NoY.JfdtTskc1DjixLKt",
+      "name": "Проклятые зажигательные бомбы",
+      "type": "weapon",
+      "img": "icons/svg/explosion.svg",
+      "system": {
+        "slug": "helltalon-incendiary-bombs",
+        "description": "<p>Бортовое вооружение «Проклятые зажигательные бомбы» (bombBay).</p>",
+        "gmNotes": "",
+        "weaponClass": "bomb",
+        "weaponGroup": "flame",
+        "range": 0,
+        "rangeFormula": "",
+        "rof": {
+          "single": true,
+          "semi": 2,
+          "full": 4
+        },
+        "damage": {
+          "formula": "3d10+6",
+          "type": "energy",
+          "addSB": false,
+          "maxSB": null
+        },
+        "penetration": 6,
+        "clip": {
+          "value": 8,
+          "max": 8,
+          "loadedAmmoId": null
+        },
+        "reload": "-",
+        "qualities": {
+          "bomb": {
+            "value": null
+          },
+          "blast": {
+            "value": 10
+          },
+          "flame": {
+            "value": null
+          }
+        },
+        "twoHanded": true,
+        "equipped": true,
+        "mount": {
+          "slot": "bombBay",
+          "facingArcs": [
+            "front"
+          ],
+          "crewIndex": 0
+        },
+        "source": {
+          "book": "brothers",
+          "page": "145"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 300,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Mz6a6ZpGlg2vJo7q",
+      "_key": "!actors.items!itpmgPVlFTru5NoY.Mz6a6ZpGlg2vJo7q",
+      "name": "Самолёт",
+      "type": "trait",
+      "img": "icons/svg/wing.svg",
+      "system": {
+        "slug": "aircraft-trait-aircraft",
+        "description": "<p>Самолёт</p>",
+        "gmNotes": "",
+        "category": "aircraft",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": "",
+        "source": {
+          "book": "brothers",
+          "page": "145"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 400,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 43800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

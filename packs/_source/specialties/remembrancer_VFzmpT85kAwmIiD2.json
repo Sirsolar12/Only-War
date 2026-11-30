@@ -1,0 +1,94 @@
+{
+  "_id": "VFzmpT85kAwmIiD2",
+  "_key": "!items!VFzmpT85kAwmIiD2",
+  "name": "Летописец",
+  "type": "specialty",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "slug": "remembrancer",
+    "description": "<p><strong>Приписанный специалист («Братья по оружию», Глава I).</strong> Фронтовой корреспондент, поэт, пикт-хроникёр или биограф командного состава. Не имеет товарища, получает начальный гонорар <strong>100 + 2к10 тронных золотых</strong> (табл. 1-1); стоимость создания составляет 600 ОО, либо <strong>300 ОО</strong> при выборе предыстории «Полковой хронист».</p>",
+    "gmNotes": "",
+    "tier": "support",
+    "transitionCost": 0,
+    "startingXpBudget": 0,
+    "prerequisites": "",
+    "characteristicBonus": {
+      "key": "fel",
+      "amount": 5,
+      "choices": [
+        "fel",
+        "ag"
+      ]
+    },
+    "aptitudes": [
+      "per",
+      "knowledge",
+      "int",
+      "ag",
+      "social",
+      "fieldcraft",
+      "fel"
+    ],
+    "woundsBase": 7,
+    "hasComrade": false,
+    "comradeType": "custom",
+    "startingSkills": [
+      "Бдительность",
+      "Обаяние",
+      "Проницательность",
+      "Ремесло (Летописец)",
+      "Сбор информации",
+      "Уклонение",
+      "Язык (Высокий готик)"
+    ],
+    "startingTalents": [
+      "Непримечательный",
+      "Владение оружием (Лазерное)"
+    ],
+    "startingTraits": [],
+    "startingOrders": [],
+    "startingGear": [
+      "Лазпистолет",
+      "Инфопланшет",
+      "Пикт-рекордер",
+      "Лёгкий флак-плащ"
+    ],
+    "choiceGroups": [
+      {
+        "label": "Предыстория летописца («Полковой хронист» даёт 300 стартовых ОО)",
+        "count": 1,
+        "options": [
+          "Полковой хронист (Связи: Имперская Гвардия)",
+          "Беглый художник (Обман и Скрытность)",
+          "Вольная птица (Торговля)",
+          "Личный биограф (Связи: Аристократия)",
+          "Осведомитель и соглядатай (Безопасность)",
+          "Эрудит (Писчая рука и Логика)"
+        ]
+      }
+    ],
+    "recommendedAdvances": [],
+    "source": {
+      "book": "brothers",
+      "page": "46"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 6900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

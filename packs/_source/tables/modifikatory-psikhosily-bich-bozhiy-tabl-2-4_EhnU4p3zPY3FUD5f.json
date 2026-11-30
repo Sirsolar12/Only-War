@@ -1,0 +1,137 @@
+{
+  "_id": "EhnU4p3zPY3FUD5f",
+  "_key": "!tables!EhnU4p3zPY3FUD5f",
+  "name": "Модификаторы психосилы «Бич Божий» (Табл. 2-4)",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Модификаторы праведного возмездия Эсхатолога в зависимости от тяжести обстановки (Глава II).</p>",
+  "results": [
+    {
+      "_id": "T7uNydA9JGRw5FJ3",
+      "_key": "!tables.results!EhnU4p3zPY3FUD5f.T7uNydA9JGRw5FJ3",
+      "type": "text",
+      "name": "1–2: Спокойная перестрелка (−20)",
+      "description": "<p>Отделение в безопасности и ведёт плановый обстрел — гнев Конца времён спит.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "hT53c9n3wULPW2qd",
+      "_key": "!tables.results!EhnU4p3zPY3FUD5f.hT53c9n3wULPW2qd",
+      "type": "text",
+      "name": "3–5: Ожесточённый бой (+0)",
+      "description": "<p>Обычная фронтовая схватка с ранеными по обе стороны.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        3,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "7fAfTwp8k7lXb4nP",
+      "_key": "!tables.results!EhnU4p3zPY3FUD5f.7fAfTwp8k7lXb4nP",
+      "type": "text",
+      "name": "6–8: Отчаянная оборона (+10)",
+      "description": "<p>Отделение окружено превосходящими силами, товарищ тяжело ранен или пал.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        6,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "d9NxcxZQj6K00wRx",
+      "_key": "!tables.results!EhnU4p3zPY3FUD5f.d9NxcxZQj6K00wRx",
+      "type": "text",
+      "name": "9–10: Последний рубеж (+20, +2 ПР)",
+      "description": "<p>Позиция сокрушена, враг торжествует среди тел павших братьев — «Бич Божий» бьёт в полную мощь!</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        9,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 9400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

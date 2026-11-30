@@ -361,6 +361,7 @@ ONLY_WAR.WEAPON_QUALITIES = {
   antiAir:        { label: "ONLY_WAR.Quality.antiAir",        parametric: false },
   balanced:       { label: "ONLY_WAR.Quality.balanced",       parametric: false },
   blast:          { label: "ONLY_WAR.Quality.blast",          parametric: true },
+  bomb:           { label: "ONLY_WAR.Quality.bomb",           parametric: false },
   concussive:     { label: "ONLY_WAR.Quality.concussive",     parametric: true },
   corrosive:      { label: "ONLY_WAR.Quality.corrosive",      parametric: false },
   crippling:      { label: "ONLY_WAR.Quality.crippling",      parametric: true },
@@ -493,13 +494,19 @@ ONLY_WAR.MODIFICATION_SLOTS = {
 
 /** Comrades, Orders, Psykers, NPCs, Vehicles, Specialties, Regiment Options, Injuries */
 ONLY_WAR.COMRADE_TYPES = {
-  guardsman: "ONLY_WAR.ComradeType.guardsman",
-  servitor:  "ONLY_WAR.ComradeType.servitor",
-  ogryn:     "ONLY_WAR.ComradeType.ogryn",
-  ratling:   "ONLY_WAR.ComradeType.ratling",
-  psyker:    "ONLY_WAR.ComradeType.psyker",
-  mount:     "ONLY_WAR.ComradeType.mount",
-  custom:    "ONLY_WAR.ComradeType.custom"
+  guardsman:        "ONLY_WAR.ComradeType.guardsman",
+  servitor:         "ONLY_WAR.ComradeType.servitor",
+  ogryn:            "ONLY_WAR.ComradeType.ogryn",
+  ratling:          "ONLY_WAR.ComradeType.ratling",
+  psyker:           "ONLY_WAR.ComradeType.psyker",
+  mystic:           "ONLY_WAR.ComradeType.mystic",
+  warden:           "ONLY_WAR.ComradeType.warden",
+  sanctionedPsyker: "ONLY_WAR.ComradeType.sanctionedPsyker",
+  disciple:         "ONLY_WAR.ComradeType.disciple",
+  zealot:           "ONLY_WAR.ComradeType.zealot",
+  brotherInArms:    "ONLY_WAR.ComradeType.brotherInArms",
+  mount:            "ONLY_WAR.ComradeType.mount",
+  custom:           "ONLY_WAR.ComradeType.custom"
 };
 
 ONLY_WAR.COMRADE_STATES = {
@@ -534,6 +541,7 @@ ONLY_WAR.PSYCHIC_DISCIPLINES = {
   pyromancy:   "ONLY_WAR.Discipline.pyromancy",
   telekinesis: "ONLY_WAR.Discipline.telekinesis",
   telepathy:   "ONLY_WAR.Discipline.telepathy",
+  eschatology: "ONLY_WAR.Discipline.eschatology",
   sanctic:     "ONLY_WAR.Discipline.sanctic",
   malefic:     "ONLY_WAR.Discipline.malefic",
   waaagh:      "ONLY_WAR.Discipline.waaagh",
@@ -576,7 +584,20 @@ ONLY_WAR.LOCOMOTION_TYPES = {
   walker:     "ONLY_WAR.Locomotion.walker",
   skimmer:    "ONLY_WAR.Locomotion.skimmer",
   aircraft:   "ONLY_WAR.Locomotion.aircraft",
+  watercraft: "ONLY_WAR.Locomotion.watercraft",
   stationary: "ONLY_WAR.Locomotion.stationary"
+};
+
+/** Aerial Manoeuvres (Brothers in Arms, Ch. IV) */
+ONLY_WAR.AERIAL_MANOEUVRES = {
+  accelerate:  { label: "ONLY_WAR.AerialManoeuvre.accelerate",  modifier: 0 },
+  immelmann:   { label: "ONLY_WAR.AerialManoeuvre.immelmann",   modifier: -20 },
+  sharpTurn:   { label: "ONLY_WAR.AerialManoeuvre.sharpTurn",   modifier: -10 },
+  sideslip:    { label: "ONLY_WAR.AerialManoeuvre.sideslip",    modifier: 0 },
+  erratic:     { label: "ONLY_WAR.AerialManoeuvre.erratic",     modifier: -10 },
+  tailing:     { label: "ONLY_WAR.AerialManoeuvre.tailing",     modifier: 0 },
+  bankingTurn: { label: "ONLY_WAR.AerialManoeuvre.bankingTurn", modifier: 0 },
+  other:       { label: "ONLY_WAR.AerialManoeuvre.other",       modifier: 0 }
 };
 
 ONLY_WAR.SPEED_STATES = {

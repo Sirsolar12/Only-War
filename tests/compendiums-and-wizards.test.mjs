@@ -26,7 +26,7 @@ describe("Stage 4: Core Rulebook Compendiums (719 docs), Wizards & Advancement",
   });
 
   it("declares all 12 Core Rulebook packs in system.json and compiles all 12 LevelDB directories", () => {
-    assert.equal(systemJson.version, "0.5.0");
+    assert.equal(systemJson.version, "0.6.0");
     assert.equal(systemJson.packs.length, 12);
     assert.equal(systemJson.packFolders.length, 3);
 
@@ -97,7 +97,7 @@ describe("Stage 4: Core Rulebook Compendiums (719 docs), Wizards & Advancement",
       }
     }
 
-    assert.equal(totalDocs, 1163);
+    assert.equal(totalDocs, 1438);
   });
 
   it("evaluates Regiment Creation point budgets, Highborn Logistics, Penal Kit penalty, and ×2 conversion", () => {
