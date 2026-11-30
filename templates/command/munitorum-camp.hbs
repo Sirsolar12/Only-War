@@ -1,0 +1,104 @@
+<div class="ow-command-body">
+  <div class="ow-panel">
+    <div class="ow-panel-header">
+      <h4>{{localize "ONLY_WAR.Command.munitorumSection"}} ({{localize "ONLY_WAR.Actor.Regiment.FIELDS.logistics.label"}}: {{baseLogistics}})</h4>
+      <button type="button" class="ow-mini-btn" data-action="syncStandardKit">
+        <i class="fa-solid fa-rotate"></i> {{localize "ONLY_WAR.Command.syncKitBtn"}}
+      </button>
+    </div>
+    <div class="ow-form-grid">
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Sheet.name"}}</label>
+        <div class="form-fields"><input type="text" name="reqItemName" value="Краг-гранаты"></div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Item.Physical.FIELDS.availability.label"}}</label>
+        <div class="form-fields">
+          <select name="reqAvailability">
+            {{selectOptions config.AVAILABILITIES labelAttr="label" localize=true}}
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Item.Physical.FIELDS.craftsmanship.label"}}</label>
+        <div class="form-fields">
+          <select name="reqCraftsmanship">
+            {{selectOptions config.CRAFTSMANSHIP localize=true}}
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Command.frontTable"}}</label>
+        <div class="form-fields">
+          <select name="reqFront">
+            <option value="contested">Позиционные бои (0)</option>
+            <option value="winning">Наступление (+10)</option>
+            <option value="securedSupply">Налаженный тыл (+20)</option>
+            <option value="losingHeavily">Отступление (−20)</option>
+            <option value="encircled">Окружение (−30)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Command.timeTable"}}</label>
+        <div class="form-fields">
+          <select name="reqTime">
+            <option value="weeksToMonths">Недели на передовой (0)</option>
+            <option value="justDeployed">Только прибыли (−10)</option>
+            <option value="monthsToYear">Полгода на фронте (+10)</option>
+            <option value="overYearVeteran">Старожилы фронта (+20)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Command.barterBonus"}}</label>
+        <div class="form-fields"><input type="number" name="reqBarter" value="0" min="0" max="6"></div>
+      </div>
+    </div>
+    <div class="ow-card-actions">
+      <button type="button" class="ow-btn" data-action="requisitionItem">
+        <i class="fa-solid fa-truck-ramp-box"></i> {{localize "ONLY_WAR.Command.submitRequisition"}}
+      </button>
+    </div>
+  </div>
+
+  <div class="ow-panel">
+    <h4>{{localize "ONLY_WAR.Command.campAndMarch"}} ({{localize "ONLY_WAR.Command.rations"}}: {{rationsDays}})</h4>
+    <div class="ow-form-inline">
+      <label>{{localize "ONLY_WAR.Command.marchHours"}} <input type="number" name="marchHours" value="8" min="1" max="16"></label>
+      <button type="button" class="ow-mini-btn" data-action="runDailyMarch">
+        <i class="fa-solid fa-person-marching"></i> {{localize "ONLY_WAR.Command.marchBtn"}}
+      </button>
+      <button type="button" class="ow-mini-btn" data-action="runNightRest">
+        <i class="fa-solid fa-campground"></i> {{localize "ONLY_WAR.Command.nightRestBtn"}}
+      </button>
+      <label>{{localize "ONLY_WAR.Actor.Character.FIELDS.pay.scrip.label"}} <input type="number" name="gambleStake" value="10" min="1"></label>
+      <button type="button" class="ow-mini-btn" data-action="playTrenchGamble">
+        <i class="fa-solid fa-dice"></i> {{localize "ONLY_WAR.Command.gambleBtn"}}
+      </button>
+    </div>
+  </div>
+
+  <div class="ow-panel">
+    <h4>{{localize "ONLY_WAR.Command.infirmaryAndMedals"}}</h4>
+    <div class="ow-form-inline">
+      <button type="button" class="ow-mini-btn" data-action="runInfirmary">
+        <i class="fa-solid fa-kit-medical"></i> {{localize "ONLY_WAR.Command.infirmaryBtn"}}
+      </button>
+      <button type="button" class="ow-mini-btn" data-action="craftSpecialAmmo">
+        <i class="fa-solid fa-screwdriver-wrench"></i> {{localize "ONLY_WAR.Command.craftAmmoBtn"}}
+      </button>
+      <select name="medalKey">
+        {{#each medals}}
+          <option value="{{this.key}}">{{this.name}}</option>
+        {{/each}}
+      </select>
+      <button type="button" class="ow-mini-btn" data-action="awardMedal">
+        <i class="fa-solid fa-medal"></i> {{localize "ONLY_WAR.Command.awardMedalBtn"}}
+      </button>
+      <button type="button" class="ow-mini-btn" data-action="replaceComrade">
+        <i class="fa-solid fa-user-shield"></i> {{localize "ONLY_WAR.Command.replaceComradeBtn"}}
+      </button>
+    </div>
+  </div>
+</div>

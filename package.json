@@ -1,6 +1,6 @@
 {
   "name": "only-war",
-  "version": "0.9.0",
+  "version": "0.10.0",
   "description": "Warhammer 40,000 Roleplay: Only War game system for Foundry Virtual Tabletop v14",
   "type": "module",
   "private": true,

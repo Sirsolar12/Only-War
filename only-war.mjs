@@ -2,8 +2,11 @@ import {
   AdvancementManager,
   CharacterSheet,
   CharacterWizard,
+  HighCommandVoxApp,
+  MunitorumCampApp,
   NpcSheet,
   OnlyWarItemSheet,
+  OperationArchitectApp,
   RegimentSheet,
   RegimentWizard,
   VehicleSheet
@@ -43,6 +46,7 @@ import * as combatRules from "./module/helpers/combat-rules.mjs";
 import * as coverEnvironment from "./module/helpers/cover-environment.mjs";
 import * as inventoryAutomation from "./module/helpers/inventory-automation.mjs";
 import * as psykanaAutomation from "./module/helpers/psykana-automation.mjs";
+import * as regimentLogistics from "./module/helpers/regiment-logistics.mjs";
 import * as rules from "./module/helpers/rules.mjs";
 import * as talentAutomation from "./module/helpers/talent-automation.mjs";
 import * as testResolution from "./module/helpers/test-resolution.mjs";
@@ -87,7 +91,10 @@ const PRELOAD_TEMPLATES = [
   "systems/only-war/templates/chat/item-card.hbs",
   "systems/only-war/templates/wizards/regiment-wizard.hbs",
   "systems/only-war/templates/wizards/character-wizard.hbs",
-  "systems/only-war/templates/wizards/advancement-manager.hbs"
+  "systems/only-war/templates/wizards/advancement-manager.hbs",
+  "systems/only-war/templates/command/munitorum-camp.hbs",
+  "systems/only-war/templates/command/operation-architect.hbs",
+  "systems/only-war/templates/command/high-command-vox.hbs"
 ];
 
 Hooks.once("init", () => {
@@ -104,15 +111,22 @@ Hooks.once("init", () => {
     psykanaAutomation,
     vehicleCombat,
     coverEnvironment,
+    regimentLogistics,
     wizardLogic,
     rolls,
     placeAreaRegion,
     RegimentWizard,
     CharacterWizard,
     AdvancementManager,
+    MunitorumCampApp,
+    OperationArchitectApp,
+    HighCommandVoxApp,
     openRegimentWizard: (actor = null) => new RegimentWizard({ actor }).render({ force: true }),
     openCharacterWizard: (actor = null) => new CharacterWizard({ actor }).render({ force: true }),
-    openAdvancementManager: actor => actor ? new AdvancementManager({ actor }).render({ force: true }) : null
+    openAdvancementManager: actor => actor ? new AdvancementManager({ actor }).render({ force: true }) : null,
+    openMunitorumCamp: (opts = {}) => new MunitorumCampApp(opts).render({ force: true }),
+    openOperationArchitect: (opts = {}) => new OperationArchitectApp(opts).render({ force: true }),
+    openHighCommandVox: (opts = {}) => new HighCommandVoxApp(opts).render({ force: true })
   };
 
   // Custom Document classes
