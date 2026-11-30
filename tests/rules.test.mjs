@@ -56,8 +56,15 @@ describe("Only War Core Rules Math (module/helpers/rules.mjs)", () => {
     assert.equal(talentXpCost(2, 1), 450);
     assert.equal(talentXpCost(3, 0), 1200);
 
-    assert.equal(orderXpCost(1, 2), 150);
-    assert.equal(orderXpCost(3, 0), 1050);
+    assert.equal(orderXpCost(1, 2), 300);
+    assert.equal(orderXpCost(1, 1), 450);
+    assert.equal(orderXpCost(1, 0), 900);
+    assert.equal(orderXpCost(2, 2), 400);
+    assert.equal(orderXpCost(2, 1), 600);
+    assert.equal(orderXpCost(2, 0), 1200);
+    assert.equal(orderXpCost(3, 2), 600);
+    assert.equal(orderXpCost(3, 1), 900);
+    assert.equal(orderXpCost(3, 0), 1800);
   });
 
   it("computes tactical & narrative movement (Tables 1-4, 1-5, 5-6) and Carrying Capacity (Table 1-7)", () => {

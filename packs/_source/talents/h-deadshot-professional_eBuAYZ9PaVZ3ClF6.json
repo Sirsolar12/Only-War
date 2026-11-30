@@ -1,0 +1,44 @@
+{
+  "_id": "eBuAYZ9PaVZ3ClF6",
+  "_key": "!items!eBuAYZ9PaVZ3ClF6",
+  "name": "Профессиональный стрелок",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "h-deadshot-professional",
+    "description": "<p>Особенность «Точное» (+1к10 урона за ступени успеха при прицеливании) начинает работать у пистолетов, тяжёлого и станкового оружия.</p>",
+    "gmNotes": "",
+    "tier": 3,
+    "aptitude1": "bs",
+    "aptitude2": "finesse",
+    "prerequisites": "Меткий стрелок, Выбор цели",
+    "specialization": "",
+    "hasSpecialization": false,
+    "stackable": false,
+    "rank": 1,
+    "xpPaid": null,
+    "benefit": "Особенность «Точное» (+1к10 урона за ступени успеха при прицеливании) начинает работать у пистолетов, тяжёлого и станкового оружия.",
+    "source": {
+      "book": "hammer",
+      "page": "93"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 24600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

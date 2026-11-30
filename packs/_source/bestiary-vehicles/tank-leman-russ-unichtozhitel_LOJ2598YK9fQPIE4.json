@@ -1,0 +1,392 @@
+{
+  "_id": "LOJ2598YK9fQPIE4",
+  "_key": "!actors!LOJ2598YK9fQPIE4",
+  "name": "Танк «Леман Русс Уничтожитель»",
+  "type": "vehicle",
+  "img": "icons/svg/tank.svg",
+  "system": {
+    "category": "ground",
+    "locomotion": "tracked",
+    "structuralIntegrity": {
+      "value": 50,
+      "max": 50,
+      "critical": 0
+    },
+    "armour": {
+      "front": 40,
+      "side": 32,
+      "rear": 20
+    },
+    "manoeuvrability": -10,
+    "speed": {
+      "tactical": 12,
+      "cruising": 35,
+      "currentState": "stationary"
+    },
+    "size": 6,
+    "carryingCapacity": {
+      "passengers": 0,
+      "text": "Экипаж 4–6 танкистов"
+    },
+    "crew": [
+      {
+        "id": "driver",
+        "role": "driver",
+        "label": "Механик-водитель",
+        "actorUuid": null,
+        "skillKey": "operate",
+        "fallbackTarget": 40
+      },
+      {
+        "id": "gunner",
+        "role": "gunner",
+        "label": "Наводчик",
+        "actorUuid": null,
+        "skillKey": "operate",
+        "fallbackTarget": 40
+      },
+      {
+        "id": "commander",
+        "role": "commander",
+        "label": "Командир машины",
+        "actorUuid": null,
+        "skillKey": "command",
+        "fallbackTarget": 40
+      }
+    ],
+    "initiative": {
+      "bonus": 3
+    },
+    "status": {
+      "onFire": false,
+      "outOfControl": false,
+      "immobilised": false,
+      "hullDown": false,
+      "openTopped": false,
+      "enclosed": true
+    },
+    "flight": {
+      "altitude": "grounded",
+      "skimmerCapable": false,
+      "skimmerActive": false,
+      "orbitalCapable": false,
+      "turnStepMeters": 400,
+      "angleBonus": 0,
+      "gForcePenalty": 0,
+      "countermeasures": 0
+    },
+    "fortification": {
+      "criticalLimit": 5,
+      "buildSuccesses": {
+        "value": 0,
+        "max": 10
+      },
+      "buildDifficulty": "challenging",
+      "undergroundLevels": 0,
+      "reinforced": false
+    },
+    "availability": "rare",
+    "source": {
+      "book": "shield",
+      "page": "129"
+    },
+    "specialRules": "Имперская бронетехника («Щит Человечества», Глава III).",
+    "notes": "<p>Танк городских боёв, чьи нестабильные субъядерные снаряды полностью игнорируют защиту любых укрытий и баррикад.</p>",
+    "gmNotes": ""
+  },
+  "prototypeToken": {
+    "name": "Танк «Леман Русс Уничтожитель»",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "icons/svg/tank.svg",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    "disposition": 1,
+    "bar1": {
+      "attribute": "structuralIntegrity"
+    },
+    "bar2": {
+      "attribute": null
+    }
+  },
+  "items": [
+    {
+      "_id": "9zdeKRPQQrzKTyds",
+      "_key": "!actors.items!LOJ2598YK9fQPIE4.9zdeKRPQQrzKTyds",
+      "name": "Нова-пушка «Уничтожитель»",
+      "type": "weapon",
+      "img": "icons/svg/cannon.svg",
+      "system": {
+        "slug": "eradicator-nova",
+        "description": "<p>Бортовое орудие «Нова-пушка «Уничтожитель»».</p>",
+        "gmNotes": "",
+        "weaponClass": "mounted",
+        "weaponGroup": "launcher",
+        "range": 180,
+        "rangeFormula": "",
+        "rof": {
+          "single": true,
+          "semi": 0,
+          "full": 0
+        },
+        "damage": {
+          "formula": "3d10+8",
+          "type": "explosive",
+          "addSB": false,
+          "maxSB": null
+        },
+        "penetration": 6,
+        "clip": {
+          "value": 30,
+          "max": 30,
+          "loadedAmmoId": null
+        },
+        "reload": "full",
+        "qualities": {
+          "blast": {
+            "value": 5
+          }
+        },
+        "lasMode": "standard",
+        "maximalActive": false,
+        "jammed": false,
+        "twoHanded": true,
+        "requiredTalent": "",
+        "upgrades": [],
+        "mount": {
+          "slot": "turret",
+          "facingArcs": [
+            "all"
+          ],
+          "crewIndex": 1
+        },
+        "quantity": 1,
+        "weight": 40,
+        "availability": "veryRare",
+        "craftsmanship": "common",
+        "equipped": true,
+        "stowed": false,
+        "standardKit": false,
+        "kitPointCost": 0,
+        "isRelic": false,
+        "isTrophy": false,
+        "pattern": {
+          "worldName": "",
+          "merits": [],
+          "flaws": []
+        },
+        "source": {
+          "book": "shield",
+          "page": "124"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 100,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "pSpUDB7ifEjTRdQd",
+      "_key": "!actors.items!LOJ2598YK9fQPIE4.pSpUDB7ifEjTRdQd",
+      "name": "Курсовой тяжёлый болтер",
+      "type": "weapon",
+      "img": "icons/svg/cannon.svg",
+      "system": {
+        "slug": "hull-heavy-bolter",
+        "description": "<p>Бортовое орудие «Курсовой тяжёлый болтер».</p>",
+        "gmNotes": "",
+        "weaponClass": "mounted",
+        "weaponGroup": "bolt",
+        "range": 150,
+        "rangeFormula": "",
+        "rof": {
+          "single": false,
+          "semi": 0,
+          "full": 6
+        },
+        "damage": {
+          "formula": "1d10+8",
+          "type": "explosive",
+          "addSB": false,
+          "maxSB": null
+        },
+        "penetration": 5,
+        "clip": {
+          "value": 60,
+          "max": 60,
+          "loadedAmmoId": null
+        },
+        "reload": "full",
+        "qualities": {
+          "tearing": {
+            "value": null
+          }
+        },
+        "lasMode": "standard",
+        "maximalActive": false,
+        "jammed": false,
+        "twoHanded": true,
+        "requiredTalent": "",
+        "upgrades": [],
+        "mount": {
+          "slot": "hull",
+          "facingArcs": [
+            "front"
+          ],
+          "crewIndex": 1
+        },
+        "quantity": 1,
+        "weight": 40,
+        "availability": "veryRare",
+        "craftsmanship": "common",
+        "equipped": true,
+        "stowed": false,
+        "standardKit": false,
+        "kitPointCost": 0,
+        "isRelic": false,
+        "isTrophy": false,
+        "pattern": {
+          "worldName": "",
+          "merits": [],
+          "flaws": []
+        },
+        "source": {
+          "book": "shield",
+          "page": "124"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 200,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "EeT8nGeNG8p6v8ul",
+      "_key": "!actors.items!LOJ2598YK9fQPIE4.EeT8nGeNG8p6v8ul",
+      "name": "Гусеничная техника",
+      "type": "trait",
+      "img": "icons/svg/gears.svg",
+      "system": {
+        "slug": "tracked-vehicle",
+        "description": "<p>Гусеничная техника</p>",
+        "gmNotes": "",
+        "category": "vehicle",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": "",
+        "source": {
+          "book": "shield",
+          "page": "129"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 300,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "W6EZMIWsEuCH9mjU",
+      "_key": "!actors.items!LOJ2598YK9fQPIE4.W6EZMIWsEuCH9mjU",
+      "name": "Усиленная броня",
+      "type": "trait",
+      "img": "icons/svg/gears.svg",
+      "system": {
+        "slug": "reinforced-armour",
+        "description": "<p>Усиленная броня</p>",
+        "gmNotes": "",
+        "category": "vehicle",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": "",
+        "source": {
+          "book": "shield",
+          "page": "129"
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 400,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 22800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

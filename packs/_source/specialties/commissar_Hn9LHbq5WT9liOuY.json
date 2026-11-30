@@ -6,10 +6,6 @@
   "img": "icons/svg/combat.svg",
   "system": {
     "slug": "commissar",
-    "source": {
-      "book": "core",
-      "page": "84"
-    },
     "description": "<p>Политический офицер Оффицио Префектус, поддерживающий железную дисциплину и боевой дух отделения. Не имеет товарища.</p>",
     "gmNotes": "",
     "tier": "support",
@@ -74,7 +70,11 @@
           "Непоколебимая вера"
         ]
       }
-    ]
+    ],
+    "source": {
+      "book": "core",
+      "page": "84"
+    }
   },
   "effects": [],
   "folder": null,
@@ -89,7 +89,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

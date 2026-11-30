@@ -1,13 +1,25 @@
 import { ONLY_WAR } from "../../config.mjs";
-import { loadPackDocuments } from "../../helpers/compendium-loader.mjs";
+import {
+  loadPackDocuments,
+  parseGrantedGearString,
+  parseGrantedSkillString
+} from "../../helpers/compendium-loader.mjs";
 import { countMatchingAptitudes, orderXpCost, skillRankXpCost, talentXpCost } from "../../helpers/rules.mjs";
-import { computePsyRatingXpCost } from "../../helpers/wizard-logic.mjs";
+import {
+  computePsyRatingXpCost,
+  computeSpecialtyMilestones,
+  computeSpentXpPreservationAdjustment,
+  isSpecialtyCompatibleWithActor,
+  resolveCharacterAptitudes,
+  splitCompoundGrantString
+} from "../../helpers/wizard-logic.mjs";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
- * Interactive Foundry VTT v14 ApplicationV2 XP Shop & Advancement Manager (`character` Actors).
- * Calculates Aptitude-matched XP costs across Characteristics, Skills, Tier 1-3 Talents, Orders, and Psychic Powers.
+ * Interactive Foundry VTT v14 ApplicationV2 XP Shop, 2,500 XP Specialty Milestone & Advancement Manager.
+ * Calculates Aptitude-matched XP costs across Characteristics, Skills, Tier 1-3 Talents, Orders/Directives,
+ * Psychic Powers, and handles Advanced/Lateral Specialty Transitions («Молот Императора» & «Щит Человечества»).
  */
 export default class AdvancementManager extends HandlebarsApplicationMixin(ApplicationV2) {
   /**
@@ -17,18 +29,29 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
   constructor(options = {}) {
     super(options);
     this.actor = options.actor;
-    this.tab = "characteristics";
+    this.tab = options.initialTab || "characteristics";
     this._loaded = false;
     this._skills = [];
     this._talents = [];
     this._orders = [];
     this._powers = [];
+    this._specialties = [];
+    this._armoury = [];
 
     this.filters = {
       search: "",
       tier: "all",
+      book: "all",
+      orderType: "all",
       specializationInput: "",
       awardAmount: 100
+    };
+
+    this.milestoneState = {
+      targetSpecialtySlug: "",
+      choiceSelections: {},
+      duplicateReplacements: [],
+      stayCharKey: ""
     };
   }
 
@@ -36,7 +59,7 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
     id: "only-war-advancement-manager",
     tag: "div",
     classes: ["only-war", "ow-wizard", "ow-advancement-manager"],
-    position: { width: 900, height: 780 },
+    position: { width: 940, height: 800 },
     window: {
       icon: "fa-solid fa-medal",
       resizable: true,
@@ -45,13 +68,20 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
     actions: {
       switchTab: AdvancementManager.#onSwitchTab,
       setTierFilter: AdvancementManager.#onSetTierFilter,
+      setBookFilter: AdvancementManager.#onSetBookFilter,
+      setOrderTypeFilter: AdvancementManager.#onSetOrderTypeFilter,
       awardXp: AdvancementManager.#onAwardXp,
       buyCharacteristic: AdvancementManager.#onBuyCharacteristic,
       buySkill: AdvancementManager.#onBuySkill,
       buyTalent: AdvancementManager.#onBuyTalent,
       buyOrder: AdvancementManager.#onBuyOrder,
       buyPsyRating: AdvancementManager.#onBuyPsyRating,
-      buyPsychicPower: AdvancementManager.#onBuyPsychicPower
+      buyPsychicPower: AdvancementManager.#onBuyPsychicPower,
+      selectMilestoneSpecialty: AdvancementManager.#onSelectMilestoneSpecialty,
+      selectMilestoneChoice: AdvancementManager.#onSelectMilestoneChoice,
+      selectStayCharacteristic: AdvancementManager.#onSelectStayCharacteristic,
+      stayInSpecialty: AdvancementManager.#onStayInSpecialty,
+      applySpecialtyTransition: AdvancementManager.#onApplySpecialtyTransition
     }
   };
 
@@ -64,13 +94,81 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
 
   async _ensureCatalogs() {
     if (this._loaded) return;
-    [this._skills, this._talents, this._orders, this._powers] = await Promise.all([
+    [
+      this._skills,
+      this._talents,
+      this._orders,
+      this._powers,
+      this._specialties,
+      this._armoury
+    ] = await Promise.all([
       loadPackDocuments("skills", { types: "skill" }),
       loadPackDocuments("talents", { types: "talent" }),
       loadPackDocuments("orders", { types: "order" }),
-      loadPackDocuments("psychic-powers", { types: "psychicPower" })
+      loadPackDocuments("psychic-powers", { types: "psychicPower" }),
+      loadPackDocuments("specialties", { types: "specialty" }),
+      loadPackDocuments("armoury", {
+        types: ["weapon", "armour", "gear", "ammunition", "modification", "cybernetic"]
+      })
     ]);
+    this._syncMilestoneDefaults();
     this._loaded = true;
+  }
+
+  _compatibleSpecialties() {
+    const sys = this.actor.system;
+    const currentName = sys.specialty?.current ?? "";
+    const rootName = sys.specialty?.history?.[0]?.name || currentName;
+    return this._specialties
+      .filter(s => isSpecialtyCompatibleWithActor(s, currentName, rootName))
+      .sort((a, b) => {
+        const tierOrder = a.system.tier === "advanced" && b.system.tier !== "advanced" ? -1
+          : a.system.tier !== "advanced" && b.system.tier === "advanced" ? 1 : 0;
+        return tierOrder || a.name.localeCompare(b.name, "ru");
+      });
+  }
+
+  _collectRegimentAptitudes() {
+    const regUuid = this.actor.system?.regiment?.actorUuid;
+    const regActor = regUuid && game?.actors ? game.actors.find(a => a.uuid === regUuid) : null;
+    if (regActor) {
+      const apts = [];
+      for (const item of regActor.items) {
+        if (item.type === "regimentOption" && item.system.aptitude) {
+          apts.push(item.system.aptitude);
+        }
+      }
+      return apts;
+    }
+
+    // Fallback if Regiment actor is not in world: preserve non-specialty aptitudes currently on Actor
+    const currentName = (this.actor.system?.specialty?.current ?? "").toLowerCase();
+    const curSpec = this._specialties.find(s => s.name.toLowerCase() === currentName);
+    const oldSpecSet = new Set(curSpec?.system?.aptitudes ?? []);
+    return [...(this.actor.system?.aptitudes ?? [])].filter(a => a !== "general" && !oldSpecSet.has(a));
+  }
+
+  _syncMilestoneDefaults() {
+    const compatible = this._compatibleSpecialties();
+    if (compatible.length && !compatible.some(s => s.system.slug === this.milestoneState.targetSpecialtySlug)) {
+      this.milestoneState.targetSpecialtySlug = compatible[0].system.slug;
+    }
+    const targetDoc = compatible.find(s => s.system.slug === this.milestoneState.targetSpecialtySlug) ?? null;
+    const nextChoices = {};
+    (targetDoc?.system?.choiceGroups ?? []).forEach((g, idx) => {
+      const prev = this.milestoneState.choiceSelections[idx];
+      nextChoices[idx] = g.options?.includes(prev) ? prev : (g.options?.[0] ?? "");
+    });
+    this.milestoneState.choiceSelections = nextChoices;
+
+    const aptSet = this.actor.system?.aptitudes ?? new Set(["general"]);
+    const matchingCharKeys = ONLY_WAR.CHARACTERISTIC_KEYS.filter(k => {
+      const meta = ONLY_WAR.CHARACTERISTICS[k];
+      return aptSet.has(meta.aptitude1) || aptSet.has(meta.aptitude2);
+    });
+    if (!matchingCharKeys.includes(this.milestoneState.stayCharKey)) {
+      this.milestoneState.stayCharKey = matchingCharKeys[0] ?? "ws";
+    }
   }
 
   async _appendXpLog(type, label, cost) {
@@ -85,15 +183,43 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
     await this.actor.update({ "system.experience.log": log });
   }
 
+  _getRedeemedMilestones() {
+    if (typeof this.actor.getFlag === "function") {
+      return this.actor.getFlag("only-war", "redeemedMilestones") ?? [];
+    }
+    return this.actor.flags?.["only-war"]?.redeemedMilestones ?? [];
+  }
+
+  async _recordRedeemedMilestone(milestoneThreshold) {
+    if (!milestoneThreshold) return;
+    const redeemed = [...this._getRedeemedMilestones()];
+    if (!redeemed.includes(milestoneThreshold)) {
+      redeemed.push(milestoneThreshold);
+      if (typeof this.actor.setFlag === "function") {
+        await this.actor.setFlag("only-war", "redeemedMilestones", redeemed);
+      } else {
+        this.actor.flags ??= {};
+        this.actor.flags["only-war"] ??= {};
+        this.actor.flags["only-war"].redeemedMilestones = redeemed;
+      }
+    }
+  }
+
   /** @override */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
     await this._ensureCatalogs();
+    this._syncMilestoneDefaults();
 
     const sys = this.actor.system;
     const aptSet = sys.aptitudes ?? new Set(["general"]);
     const availXp = sys.experience.available ?? 0;
     const query = this.filters.search.trim().toLowerCase();
+    const bookFilter = this.filters.book || "all";
+    const orderTypeFilter = this.filters.orderType || "all";
+
+    const redeemedMilestones = this._getRedeemedMilestones();
+    const milestoneInfo = computeSpecialtyMilestones(sys.experience.total, redeemedMilestones);
 
     // 1. Characteristics
     const characteristics = ONLY_WAR.CHARACTERISTIC_KEYS.map(key => {
@@ -164,6 +290,8 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
     );
     const talentRows = this._talents
       .filter(t => {
+        const book = t.system?.source?.book || "core";
+        if (bookFilter !== "all" && book !== bookFilter) return false;
         if (this.filters.tier !== "all" && String(t.system.tier) !== this.filters.tier) return false;
         if (query && !t.name.toLowerCase().includes(query) && !t.system.prerequisites.toLowerCase().includes(query)) {
           return false;
@@ -171,15 +299,17 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
         return true;
       })
       .map(t => {
+        const book = t.system?.source?.book || "core";
         const matches = countMatchingAptitudes(aptSet, t.system.aptitude1, t.system.aptitude2);
         const cost = talentXpCost(t.system.tier, matches);
-        const owned = !t.system.isSpecialist && ownedTalentNames.has(t.name.toLowerCase());
+        const owned = !t.system.hasSpecialization && ownedTalentNames.has(t.name.toLowerCase());
         return {
           slug: t.system.slug,
           name: t.name,
+          bookLabel: ONLY_WAR.SOURCE_BOOKS[book] ?? ONLY_WAR.SOURCE_BOOKS.core,
           tier: t.system.tier,
           prerequisites: t.system.prerequisites || "—",
-          isSpecialist: t.system.isSpecialist,
+          hasSpecialization: t.system.hasSpecialization,
           matches,
           cost,
           owned,
@@ -188,13 +318,23 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
       })
       .sort((a, b) => a.tier - b.tier || a.cost - b.cost || a.name.localeCompare(b.name, "ru"));
 
-    // 4. Orders & Psychic Powers
+    // 4. Orders, Specialist Advances & Servitor Directives + Psychic Powers
     const ownedOrderSlugs = new Set(
       this.actor.items.filter(i => i.type === "order").map(i => i.system.slug || i.name)
     );
     const orderRows = this._orders
-      .filter(o => !o.system.grantedFree && (!query || o.name.toLowerCase().includes(query)))
+      .filter(o => {
+        if (o.system.grantedFree) return false;
+        const book = o.system?.source?.book || "core";
+        if (bookFilter !== "all" && book !== bookFilter) return false;
+        if (orderTypeFilter !== "all" && o.system.orderType !== orderTypeFilter) return false;
+        if (query && !o.name.toLowerCase().includes(query) && !o.system.prerequisites.toLowerCase().includes(query)) {
+          return false;
+        }
+        return true;
+      })
       .map(o => {
+        const book = o.system?.source?.book || "core";
         const matches = countMatchingAptitudes(aptSet, o.system.aptitude1, o.system.aptitude2);
         const cost = o.system.xpCost > 0
           ? o.system.xpCost
@@ -203,6 +343,8 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
         return {
           slug: o.system.slug,
           name: o.name,
+          orderTypeLabel: ONLY_WAR.ORDER_TYPES[o.system.orderType] ?? ONLY_WAR.ORDER_TYPES.comrade,
+          bookLabel: ONLY_WAR.SOURCE_BOOKS[book] ?? ONLY_WAR.SOURCE_BOOKS.core,
           prerequisites: o.system.prerequisites || "—",
           cost,
           owned,
@@ -233,7 +375,68 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
         })
       : [];
 
-    // 5. XP Log
+    // 5. Specialty Milestone Context (2,500 XP Milestones)
+    const compatibleSpecs = this._compatibleSpecialties();
+    const targetSpecDoc = compatibleSpecs.find(s => s.system.slug === this.milestoneState.targetSpecialtySlug) ?? null;
+    const regAptitudes = this._collectRegimentAptitudes();
+    const transitionAptitudes = targetSpecDoc
+      ? resolveCharacterAptitudes({
+        specialtyAptitudes: targetSpecDoc.system.aptitudes ?? [],
+        regimentAptitudes: regAptitudes,
+        duplicateReplacements: this.milestoneState.duplicateReplacements
+      })
+      : { aptitudes: [], duplicateCount: 0, duplicates: [] };
+
+    const transitionReplacementSlots = Array.from({ length: transitionAptitudes.duplicateCount }, (_, idx) => {
+      const selected = this.milestoneState.duplicateReplacements[idx] ?? "";
+      return {
+        index: idx,
+        duplicateLabel: ONLY_WAR.APTITUDES[transitionAptitudes.duplicates[idx]] ?? transitionAptitudes.duplicates[idx],
+        options: ONLY_WAR.CHARACTERISTIC_KEYS.map(k => ({
+          key: k,
+          label: ONLY_WAR.APTITUDES[k],
+          selected: selected === k
+        }))
+      };
+    });
+
+    const milestoneSpecialtiesView = compatibleSpecs.map(s => {
+      const book = s.system?.source?.book || "core";
+      return {
+        slug: s.system.slug,
+        name: s.name,
+        tierLabel: ONLY_WAR.SPECIALTY_TIERS[s.system.tier],
+        bookLabel: ONLY_WAR.SOURCE_BOOKS[book] ?? ONLY_WAR.SOURCE_BOOKS.core,
+        prerequisites: s.system.prerequisites || "—",
+        description: s.system.description,
+        selected: s.system.slug === targetSpecDoc?.system?.slug
+      };
+    });
+
+    const milestoneChoiceGroups = (targetSpecDoc?.system?.choiceGroups ?? []).map((g, idx) => ({
+      index: idx,
+      label: g.label,
+      options: g.options.map(opt => ({
+        value: opt,
+        active: this.milestoneState.choiceSelections[idx] === opt
+      }))
+    }));
+
+    const stayCharacteristicOptions = ONLY_WAR.CHARACTERISTIC_KEYS
+      .filter(k => {
+        const meta = ONLY_WAR.CHARACTERISTICS[k];
+        return aptSet.has(meta.aptitude1) || aptSet.has(meta.aptitude2);
+      })
+      .map(k => ({
+        key: k,
+        abbr: ONLY_WAR.CHARACTERISTICS[k].abbr,
+        label: ONLY_WAR.CHARACTERISTICS[k].label,
+        active: this.milestoneState.stayCharKey === k
+      }));
+
+    const canRedeemMilestone = milestoneInfo.hasPendingMilestone || Boolean(game?.user?.isGM);
+
+    // 6. XP Log
     const xpLog = [...(sys.experience.log ?? [])].reverse().map(entry => ({
       ...entry,
       dateText: entry.timestamp ? new Date(entry.timestamp).toLocaleString("ru-RU") : ""
@@ -246,23 +449,53 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
       xpSpent: sys.experience.spent,
       xpAvailable: availXp,
       filters: this.filters,
+      milestoneInfo,
+      canRedeemMilestone,
+      currentSpecialtyName: sys.specialty?.current || "—",
+      currentSpecialtyTierLabel: ONLY_WAR.SPECIALTY_TIERS[sys.specialty?.tier || "core"],
+      specialtyHistory: sys.specialty?.history ?? [],
+      milestoneSpecialtiesView,
+      targetSpecDoc,
+      milestoneChoiceGroups,
+      transitionAptitudeLabels: transitionAptitudes.aptitudes.map(a => ONLY_WAR.APTITUDES[a] ?? a),
+      transitionReplacementSlots,
+      stayCharacteristicOptions,
       tabs: [
         { id: "characteristics", label: "ONLY_WAR.Wizard.Advancement.tabChars", active: this.tab === "characteristics" },
         { id: "skills", label: "ONLY_WAR.Sheet.Tabs.skills", active: this.tab === "skills" },
         { id: "talents", label: "ONLY_WAR.Sheet.Tabs.talents", active: this.tab === "talents" },
         { id: "ordersPowers", label: "ONLY_WAR.Wizard.Advancement.tabOrdersPowers", active: this.tab === "ordersPowers" },
+        {
+          id: "specialty",
+          label: "ONLY_WAR.Wizard.Advancement.tabSpecialty",
+          badge: milestoneInfo.hasPendingMilestone ? "!" : "",
+          active: this.tab === "specialty"
+        },
         { id: "log", label: "ONLY_WAR.Wizard.Advancement.tabLog", active: this.tab === "log" }
       ],
       isTabChars: this.tab === "characteristics",
       isTabSkills: this.tab === "skills",
       isTabTalents: this.tab === "talents",
       isTabOrdersPowers: this.tab === "ordersPowers",
+      isTabSpecialty: this.tab === "specialty",
       isTabLog: this.tab === "log",
       tierButtons: [
         { value: "all", label: "ONLY_WAR.Common.all", active: this.filters.tier === "all" },
         { value: "1", label: "T1", active: this.filters.tier === "1" },
         { value: "2", label: "T2", active: this.filters.tier === "2" },
         { value: "3", label: "T3", active: this.filters.tier === "3" }
+      ],
+      bookButtons: [
+        { value: "all", label: "ONLY_WAR.Common.all", active: bookFilter === "all" },
+        { value: "core", label: "ONLY_WAR.SourceBook.core", active: bookFilter === "core" },
+        { value: "hammer", label: "ONLY_WAR.SourceBook.hammer", active: bookFilter === "hammer" },
+        { value: "shield", label: "ONLY_WAR.SourceBook.shield", active: bookFilter === "shield" }
+      ],
+      orderTypeButtons: [
+        { value: "all", label: "ONLY_WAR.Common.all", active: orderTypeFilter === "all" },
+        { value: "comrade", label: "ONLY_WAR.OrderType.comrade", active: orderTypeFilter === "comrade" },
+        { value: "squad", label: "ONLY_WAR.OrderType.squad", active: orderTypeFilter === "squad" },
+        { value: "servitorDirective", label: "ONLY_WAR.OrderType.servitorDirective", active: orderTypeFilter === "servitorDirective" }
       ],
       characteristics,
       skillRows,
@@ -290,6 +523,13 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
         this.render();
       });
     }
+    for (const el of this.element.querySelectorAll("[data-milestone-dup-index]")) {
+      el.addEventListener("change", ev => {
+        const idx = Number(ev.currentTarget.dataset.milestoneDupIndex ?? 0);
+        this.milestoneState.duplicateReplacements[idx] = ev.currentTarget.value;
+        this.render();
+      });
+    }
   }
 
   static #onSwitchTab(_event, target) {
@@ -299,6 +539,226 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
 
   static #onSetTierFilter(_event, target) {
     this.filters.tier = target.dataset.tier;
+    this.render();
+  }
+
+  static #onSetBookFilter(_event, target) {
+    this.filters.book = target.dataset.book || "all";
+    this.render();
+  }
+
+  static #onSetOrderTypeFilter(_event, target) {
+    this.filters.orderType = target.dataset.orderType || "all";
+    this.render();
+  }
+
+  static #onSelectMilestoneSpecialty(_event, target) {
+    this.milestoneState.targetSpecialtySlug = target.dataset.slug;
+    this.milestoneState.duplicateReplacements = [];
+    this._syncMilestoneDefaults();
+    this.render();
+  }
+
+  static #onSelectMilestoneChoice(_event, target) {
+    const idx = Number(target.dataset.groupIndex ?? 0);
+    this.milestoneState.choiceSelections[idx] = target.dataset.option;
+    this.render();
+  }
+
+  static #onSelectStayCharacteristic(_event, target) {
+    this.milestoneState.stayCharKey = target.dataset.charKey;
+    this.render();
+  }
+
+  static async #onStayInSpecialty() {
+    const redeemed = this._getRedeemedMilestones();
+    const milestoneInfo = computeSpecialtyMilestones(this.actor.system.experience.total, redeemed);
+    if (!milestoneInfo.hasPendingMilestone && !game?.user?.isGM) return;
+
+    const charKey = this.milestoneState.stayCharKey;
+    if (!ONLY_WAR.CHARACTERISTIC_KEYS.includes(charKey)) return;
+
+    const curMod = Number(this.actor._source.system.characteristics?.[charKey]?.modifier ?? 0);
+    await this.actor.update({
+      [`system.characteristics.${charKey}.modifier`]: curMod + 5
+    });
+
+    const threshold = milestoneInfo.currentMilestone ?? milestoneInfo.nextMilestoneAt;
+    await this._recordRedeemedMilestone(threshold);
+    const charAbbr = game.i18n.localize(ONLY_WAR.CHARACTERISTICS[charKey].abbr);
+    await this._appendXpLog(
+      "milestone",
+      `Веха ${threshold} ОО: Верность специальности «${this.actor.system.specialty.current}» (+5 ${charAbbr})`,
+      0
+    );
+    ui?.notifications?.info(
+      game.i18n.localize("ONLY_WAR.Wizard.Advancement.stayAppliedNotify", { char: charAbbr })
+    );
+    this.render();
+  }
+
+  static async #onApplySpecialtyTransition() {
+    const redeemed = this._getRedeemedMilestones();
+    const milestoneInfo = computeSpecialtyMilestones(this.actor.system.experience.total, redeemed);
+    if (!milestoneInfo.hasPendingMilestone && !game?.user?.isGM) return;
+
+    const compatible = this._compatibleSpecialties();
+    const targetDoc = compatible.find(s => s.system.slug === this.milestoneState.targetSpecialtySlug);
+    if (!targetDoc) return;
+
+    const spentBefore = Number(this.actor.system.experience.spent ?? 0);
+    const oldManualAdj = Number(this.actor._source.system.experience.manualAdjustment ?? 0);
+
+    const regAptitudes = this._collectRegimentAptitudes();
+    const aptResolution = resolveCharacterAptitudes({
+      specialtyAptitudes: targetDoc.system.aptitudes ?? [],
+      regimentAptitudes: regAptitudes,
+      duplicateReplacements: this.milestoneState.duplicateReplacements
+    });
+
+    const chosenStrings = Object.values(this.milestoneState.choiceSelections)
+      .filter(Boolean)
+      .flatMap(raw => splitCompoundGrantString(raw));
+
+    const existingItemKeys = new Set(
+      this.actor.items.map(i => `${i.type}:${i.name.toLowerCase()}`)
+    );
+    const itemsToCreate = [];
+    const pushUnique = docObj => {
+      const key = `${docObj.type}:${docObj.name.toLowerCase()}`;
+      if (existingItemKeys.has(key)) return;
+      existingItemKeys.add(key);
+      itemsToCreate.push(docObj);
+    };
+
+    // Skills
+    for (const raw of [...(targetDoc.system.startingSkills ?? []), ...chosenStrings]) {
+      const parsed = parseGrantedSkillString(raw);
+      const exact = this._skills.find(
+        s => s.name.toLowerCase() === parsed.fullName.toLowerCase()
+          || (!parsed.specialization && s.name.toLowerCase() === parsed.baseName.toLowerCase())
+      );
+      const baseSkill = exact ?? this._skills.find(s => s.name.toLowerCase() === parsed.baseName.toLowerCase());
+      if (!baseSkill) continue;
+      const obj = baseSkill.toObject();
+      obj.name = parsed.fullName;
+      obj.system.specialization = parsed.specialization || obj.system.specialization;
+      obj.system.isSpecialist = Boolean(obj.system.specialization) || obj.system.isSpecialist;
+      obj.system.rank = parsed.rankDelta;
+      obj.system.freeRanks = parsed.rankDelta;
+      obj.system.grantedFree = true;
+      obj.system.xpPaid = 0;
+      pushUnique(obj);
+    }
+
+    // Talents
+    for (const raw of [...(targetDoc.system.startingTalents ?? []), ...chosenStrings]) {
+      const firstOption = String(raw).split(/\s+или\s+/i)[0].trim();
+      const match = this._talents.find(t => t.name.toLowerCase() === firstOption.toLowerCase());
+      if (match) {
+        const obj = match.toObject();
+        obj.system.grantedFree = true;
+        obj.system.xpPaid = 0;
+        pushUnique(obj);
+        continue;
+      }
+      const specMatch = firstOption.match(/^([^(]+)\(([^)]+)\)$/);
+      if (specMatch) {
+        const baseName = specMatch[1].trim();
+        const specVal = specMatch[2].trim();
+        const generic = this._talents.find(t => t.name.toLowerCase() === baseName.toLowerCase());
+        if (generic) {
+          const obj = generic.toObject();
+          obj.name = firstOption;
+          obj.system.specialization = specVal;
+          obj.system.hasSpecialization = true;
+          obj.system.grantedFree = true;
+          obj.system.xpPaid = 0;
+          pushUnique(obj);
+        }
+      }
+    }
+
+    // Orders
+    for (const raw of targetDoc.system.startingOrders ?? []) {
+      const match = this._orders.find(o => o.name.toLowerCase() === String(raw).trim().toLowerCase());
+      if (match) {
+        const obj = match.toObject();
+        obj.system.grantedFree = true;
+        obj.system.xpPaid = 0;
+        pushUnique(obj);
+      }
+    }
+
+    // Gear, Weapons, Armour & Cybernetics
+    for (const raw of [...(targetDoc.system.startingGear ?? []), ...chosenStrings]) {
+      const parsed = parseGrantedGearString(raw);
+      const match = this._armoury.find(a =>
+        a.name.toLowerCase() === parsed.cleanName.toLowerCase()
+        || a.name.toLowerCase().startsWith(parsed.cleanName.toLowerCase())
+      );
+      if (!match) continue;
+      const obj = match.toObject();
+      obj.system.quantity = parsed.quantity;
+      obj.system.craftsmanship = parsed.craftsmanship;
+      obj.system.standardKit = true;
+      pushUnique(obj);
+    }
+
+    if (itemsToCreate.length) {
+      await this.actor.createEmbeddedDocuments("Item", itemsToCreate);
+    }
+
+    const history = foundry.utils.deepClone(this.actor._source.system.specialty?.history ?? []);
+    if (!history.length && this.actor.system.specialty?.current) {
+      history.push({
+        name: this.actor.system.specialty.current,
+        tier: this.actor.system.specialty.tier || "core",
+        xpSpent: 0
+      });
+    }
+    history.push({
+      name: targetDoc.name,
+      tier: targetDoc.system.tier,
+      xpSpent: spentBefore
+    });
+
+    const transitionCost = Math.max(0, Number(targetDoc.system.transitionCost ?? 0));
+    const actorPatch = {
+      "system.specialty.current": targetDoc.name,
+      "system.specialty.tier": targetDoc.system.tier,
+      "system.specialty.history": history,
+      "system.aptitudes": aptResolution.aptitudes
+    };
+    if (targetDoc.system.comradeType && targetDoc.system.comradeType !== "guardsman") {
+      actorPatch["system.comrade.type"] = targetDoc.system.comradeType;
+    }
+
+    await this.actor.update(actorPatch);
+
+    // Preserve historical spent XP so retroactive dynamic calculation never alters past expenditures
+    const recalculatedSpentWithOldAdjustment = Number(this.actor.system.experience.spent ?? 0);
+    const preservedManualAdjustment = computeSpentXpPreservationAdjustment({
+      currentManualAdjustment: oldManualAdj,
+      spentBefore,
+      recalculatedSpentWithOldAdjustment,
+      transitionCost
+    });
+    if (preservedManualAdjustment !== oldManualAdj) {
+      await this.actor.update({ "system.experience.manualAdjustment": preservedManualAdjustment });
+    }
+
+    const threshold = milestoneInfo.currentMilestone ?? milestoneInfo.nextMilestoneAt;
+    await this._recordRedeemedMilestone(threshold);
+    await this._appendXpLog(
+      "specialty",
+      `Веха ${threshold} ОО: Переход в специальность «${targetDoc.name}»`,
+      transitionCost
+    );
+    ui?.notifications?.info(
+      game.i18n.localize("ONLY_WAR.Wizard.Advancement.transitionAppliedNotify", { name: targetDoc.name })
+    );
+    this._syncMilestoneDefaults();
     this.render();
   }
 
@@ -394,7 +854,6 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
       return;
     }
 
-    // Stackable talent (e.g. Sound Constitution)
     if (packDoc.system.stackable) {
       const existing = this.actor.items.find(i => i.type === "talent" && i.system.slug === slug);
       if (existing) {
@@ -418,7 +877,7 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
 
     const obj = packDoc.toObject();
     const specText = this.filters.specializationInput.trim();
-    if (obj.system.isSpecialist && !obj.system.specialization && specText) {
+    if (obj.system.hasSpecialization && !obj.system.specialization && specText) {
       obj.system.specialization = specText;
       obj.name = `${obj.name} (${specText})`;
     }

@@ -4,6 +4,7 @@
       {{#each tabs}}
         <button type="button" class="ow-step-btn {{#if active}}active{{/if}}" data-action="switchTab" data-tab="{{id}}">
           <span>{{localize label}}</span>
+          {{#if badge}}<span class="ow-milestone-dot">{{badge}}</span>{{/if}}
         </button>
       {{/each}}
     </div>
@@ -23,20 +24,40 @@
 
   <section class="ow-wizard-body">
     {{#unless isTabChars}}
-      {{#unless isTabLog}}
-        <div class="ow-kit-toolbar">
-          <input type="search" placeholder="{{localize 'ONLY_WAR.Wizard.searchPlaceholder'}}" value="{{filters.search}}" data-filter-field="search">
-          <input type="text" placeholder="{{localize 'ONLY_WAR.Wizard.Advancement.specPlaceholder'}}" value="{{filters.specializationInput}}" data-filter-field="specializationInput">
-          {{#if isTabTalents}}
-            <div>
-              {{#each tierButtons}}
-                <button type="button" class="ow-chip-btn {{#if active}}active{{/if}}" data-action="setTierFilter" data-tier="{{value}}">
+      {{#unless isTabSpecialty}}
+        {{#unless isTabLog}}
+          <div class="ow-kit-toolbar">
+            <input type="search" placeholder="{{localize 'ONLY_WAR.Wizard.searchPlaceholder'}}" value="{{filters.search}}" data-filter-field="search">
+            <input type="text" placeholder="{{localize 'ONLY_WAR.Wizard.Advancement.specPlaceholder'}}" value="{{filters.specializationInput}}" data-filter-field="specializationInput">
+            {{#if isTabTalents}}
+              <div>
+                {{#each tierButtons}}
+                  <button type="button" class="ow-chip-btn {{#if active}}active{{/if}}" data-action="setTierFilter" data-tier="{{value}}">
+                    {{localize label}}
+                  </button>
+                {{/each}}
+              </div>
+            {{/if}}
+          </div>
+          {{#unless isTabSkills}}
+            <div class="ow-choice-banner ow-book-filter-bar">
+              <span>{{localize "ONLY_WAR.Item.base.FIELDS.source.book.label"}}:</span>
+              {{#each bookButtons}}
+                <button type="button" class="ow-chip-btn {{#if active}}active{{/if}}" data-action="setBookFilter" data-book="{{value}}">
                   {{localize label}}
                 </button>
               {{/each}}
+              {{#if isTabOrdersPowers}}
+                <span class="ow-filter-sep">|</span>
+                {{#each orderTypeButtons}}
+                  <button type="button" class="ow-chip-btn {{#if active}}active{{/if}}" data-action="setOrderTypeFilter" data-order-type="{{value}}">
+                    {{localize label}}
+                  </button>
+                {{/each}}
+              {{/if}}
             </div>
-          {{/if}}
-        </div>
+          {{/unless}}
+        {{/unless}}
       {{/unless}}
     {{/unless}}
 
@@ -124,7 +145,10 @@
           <tbody>
             {{#each talentRows}}
               <tr>
-                <td><strong>{{name}}</strong></td>
+                <td>
+                  <strong>{{name}}</strong>
+                  <div class="ow-source-tag">{{localize bookLabel}}</div>
+                </td>
                 <td>T{{tier}}</td>
                 <td>{{prerequisites}}</td>
                 <td><span class="ow-badge">{{matches}}</span></td>
@@ -152,6 +176,7 @@
           <thead>
             <tr>
               <th>{{localize "ONLY_WAR.Common.name"}}</th>
+              <th>{{localize "ONLY_WAR.Common.type"}}</th>
               <th>{{localize "ONLY_WAR.Item.Talent.FIELDS.prerequisites.label"}}</th>
               <th>{{localize "ONLY_WAR.Wizard.cost"}}</th>
               <th></th>
@@ -160,7 +185,11 @@
           <tbody>
             {{#each orderRows}}
               <tr>
-                <td><strong>{{name}}</strong></td>
+                <td>
+                  <strong>{{name}}</strong>
+                  <div class="ow-source-tag">{{localize bookLabel}}</div>
+                </td>
+                <td>{{localize orderTypeLabel}}</td>
                 <td>{{prerequisites}}</td>
                 <td>{{cost}} {{localize "ONLY_WAR.Wizard.xpAbbr"}}</td>
                 <td>
@@ -220,22 +249,116 @@
       {{/if}}
     {{/if}}
 
+    {{#if isTabSpecialty}}
+      <div class="ow-panel">
+        <div class="ow-kit-toolbar">
+          <div>
+            <h3>{{localize "ONLY_WAR.Sheet.specialty"}}: {{currentSpecialtyName}} ({{localize currentSpecialtyTierLabel}})</h3>
+            <p class="ow-muted">
+              {{#if milestoneInfo.hasPendingMilestone}}
+                <strong>{{localize "ONLY_WAR.Wizard.Advancement.milestoneReady"}} ({{milestoneInfo.currentMilestone}} {{localize "ONLY_WAR.Wizard.xpAbbr"}})</strong>
+              {{else}}
+                {{localize "ONLY_WAR.Wizard.Advancement.nextMilestone"}}: {{milestoneInfo.nextMilestoneAt}} {{localize "ONLY_WAR.Wizard.xpAbbr"}}
+              {{/if}}
+            </p>
+          </div>
+          {{#if specialtyHistory.length}}
+            <div class="ow-chip-list">
+              {{#each specialtyHistory}}
+                <span class="ow-chip">{{name}} ({{xpSpent}} {{localize "ONLY_WAR.Wizard.xpAbbr"}})</span>
+              {{/each}}
+            </div>
+          {{/if}}
+        </div>
+
+        <div class="ow-choice-banner">
+          <span><strong>{{localize "ONLY_WAR.Wizard.Advancement.stayHeading"}}:</strong></span>
+          {{#each stayCharacteristicOptions}}
+            <button type="button" class="ow-chip-btn {{#if active}}active{{/if}}" data-action="selectStayCharacteristic" data-char-key="{{key}}">
+              {{localize abbr}} +5
+            </button>
+          {{/each}}
+          <button type="button" class="ow-btn" data-action="stayInSpecialty" {{#unless canRedeemMilestone}}disabled{{/unless}}>
+            <i class="fa-solid fa-shield-halved"></i> {{localize "ONLY_WAR.Wizard.Advancement.stayApplyBtn"}}
+          </button>
+        </div>
+      </div>
+
+      <div class="ow-panel">
+        <h3>{{localize "ONLY_WAR.Wizard.Advancement.transitionHeading"}}</h3>
+        {{#if targetSpecDoc}}
+          <div class="ow-milestone-preview">
+            <div class="ow-kit-toolbar">
+              <div>
+                <strong>{{targetSpecDoc.name}}</strong>
+                <div class="ow-chip-list">
+                  {{#each transitionAptitudeLabels}}
+                    <span class="ow-chip">{{localize this}}</span>
+                  {{/each}}
+                </div>
+              </div>
+              <button type="button" class="ow-btn" data-action="applySpecialtyTransition" {{#unless canRedeemMilestone}}disabled{{/unless}}>
+                <i class="fa-solid fa-star"></i> {{localize "ONLY_WAR.Wizard.Advancement.transitionApplyBtn"}}
+              </button>
+            </div>
+
+            {{#each milestoneChoiceGroups}}
+              <div class="ow-choice-banner">
+                <span>{{label}}:</span>
+                {{#each options}}
+                  <button type="button" class="ow-chip-btn {{#if active}}active{{/if}}" data-action="selectMilestoneChoice" data-group-index="{{../index}}" data-option="{{value}}">
+                    {{value}}
+                  </button>
+                {{/each}}
+              </div>
+            {{/each}}
+
+            {{#if transitionReplacementSlots.length}}
+              <div class="ow-choice-banner">
+                <span>{{localize "ONLY_WAR.Wizard.Character.duplicateAptitudes"}}:</span>
+                {{#each transitionReplacementSlots}}
+                  <select data-milestone-dup-index="{{index}}">
+                    {{#each options}}
+                      <option value="{{key}}" {{#if selected}}selected{{/if}}>{{localize label}}</option>
+                    {{/each}}
+                  </select>
+                {{/each}}
+              </div>
+            {{/if}}
+          </div>
+        {{/if}}
+
+        <div class="ow-option-grid">
+          {{#each milestoneSpecialtiesView}}
+            <div class="ow-option-card {{#if selected}}selected{{/if}}" data-action="selectMilestoneSpecialty" data-slug="{{slug}}">
+              <div class="ow-option-head">
+                <strong>{{name}}</strong>
+                <span class="ow-badge">{{localize tierLabel}}</span>
+              </div>
+              <div class="ow-source-tag">{{localize bookLabel}} · {{prerequisites}}</div>
+              <div class="ow-option-desc">{{{description}}}</div>
+            </div>
+          {{/each}}
+        </div>
+      </div>
+    {{/if}}
+
     {{#if isTabLog}}
       <div class="ow-panel">
         <table class="ow-table">
           <thead>
             <tr>
-              <th>{{localize "ONLY_WAR.Common.name"}}</th>
               <th>{{localize "ONLY_WAR.Common.type"}}</th>
+              <th>{{localize "ONLY_WAR.Common.name"}}</th>
               <th>{{localize "ONLY_WAR.Wizard.cost"}}</th>
-              <th>{{localize "ONLY_WAR.Wizard.Advancement.date"}}</th>
+              <th></th>
             </tr>
           </thead>
           <tbody>
             {{#each xpLog}}
               <tr>
-                <td><strong>{{label}}</strong></td>
                 <td>{{type}}</td>
+                <td>{{label}}</td>
                 <td>{{cost}} {{localize "ONLY_WAR.Wizard.xpAbbr"}}</td>
                 <td>{{dateText}}</td>
               </tr>

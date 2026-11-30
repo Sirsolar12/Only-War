@@ -1,0 +1,44 @@
+{
+  "_id": "90SbB5yASWuTwSRS",
+  "_key": "!items!90SbB5yASWuTwSRS",
+  "name": "Ритуал электрической перегрузки",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "h-rite-of-electrical-overload",
+    "description": "<p>Безоружные удары бионической конечностью или механодендритом получают особенность «Шоковое».</p>",
+    "gmNotes": "",
+    "tier": 2,
+    "aptitude1": "int",
+    "aptitude2": "tech",
+    "prerequisites": "Бионическая конечность, Технология +10",
+    "specialization": "",
+    "hasSpecialization": false,
+    "stackable": false,
+    "rank": 1,
+    "xpPaid": null,
+    "benefit": "Безоружные удары бионической конечностью или механодендритом получают особенность «Шоковое».",
+    "source": {
+      "book": "hammer",
+      "page": "89"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 22800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

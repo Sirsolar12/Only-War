@@ -1,0 +1,44 @@
+{
+  "_id": "DLTgb8TS4ClsGUm7",
+  "_key": "!items!DLTgb8TS4ClsGUm7",
+  "name": "Знаток плазменного оружия",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "h-plasma-weapon-expertise",
+    "description": "<p>Уменьшает порог «Перегрева» плазменного оружия на величину Бонуса Интеллекта или Техники (перегрев реже срабатывает).</p>",
+    "gmNotes": "",
+    "tier": 2,
+    "aptitude1": "bs",
+    "aptitude2": "tech",
+    "prerequisites": "Дальний бой 40, Владение оружием (Плазменное)",
+    "specialization": "",
+    "hasSpecialization": false,
+    "stackable": false,
+    "rank": 1,
+    "xpPaid": null,
+    "benefit": "Уменьшает порог «Перегрева» плазменного оружия на величину Бонуса Интеллекта или Техники (перегрев реже срабатывает).",
+    "source": {
+      "book": "hammer",
+      "page": "86"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 21600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

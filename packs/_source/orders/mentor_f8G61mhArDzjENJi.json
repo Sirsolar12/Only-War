@@ -6,10 +6,6 @@
   "img": "icons/svg/horn.svg",
   "system": {
     "slug": "mentor",
-    "source": {
-      "book": "core",
-      "page": "96"
-    },
     "description": "<p>Раз за сессию все слышащие Штурмовика члены отделения используют одно выбранное им умение на его ранге до конца сцены.</p>",
     "gmNotes": "",
     "orderType": "squad",
@@ -26,7 +22,11 @@
     "prerequisites": "Специальность: Штурмовик",
     "active": false,
     "grantedFree": false,
-    "xpPaid": null
+    "xpPaid": null,
+    "source": {
+      "book": "core",
+      "page": "96"
+    }
   },
   "effects": [],
   "folder": null,
@@ -41,7 +41,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

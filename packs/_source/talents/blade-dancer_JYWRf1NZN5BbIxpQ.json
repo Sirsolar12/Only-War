@@ -6,10 +6,6 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "blade-dancer",
-    "source": {
-      "book": "core",
-      "page": "130-150"
-    },
     "description": "<p>Снижает штраф за бой двумя клинками одновременно на 10 (до 0 с Амбидекстрией).</p>",
     "gmNotes": "",
     "tier": 3,
@@ -22,7 +18,11 @@
     "stackable": false,
     "rank": 1,
     "grantedFree": false,
-    "xpPaid": null
+    "xpPaid": null,
+    "source": {
+      "book": "core",
+      "page": "130-150"
+    }
   },
   "effects": [],
   "folder": null,
@@ -37,7 +37,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

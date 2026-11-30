@@ -1,0 +1,58 @@
+{
+  "_id": "2bCfcDFkBeleBEzv",
+  "_key": "!items!2bCfcDFkBeleBEzv",
+  "name": "Застрельщики",
+  "type": "regimentOption",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "slug": "skirmishers",
+    "description": "<p>Мастера тактики «ударил-отступил»: дополнительные бонусы при атаке застигнутых врасплох врагов и манёвренном отходе.</p>",
+    "gmNotes": "",
+    "optionType": "trainingDoctrine",
+    "cost": 4,
+    "characteristicModifiers": {
+      "ws": 0,
+      "bs": 0,
+      "s": 0,
+      "t": 0,
+      "ag": 0,
+      "int": 0,
+      "per": 0,
+      "wp": 0,
+      "fel": 0
+    },
+    "characteristicChoices": [],
+    "aptitude": "ag",
+    "woundsModifier": 0,
+    "skills": [],
+    "talents": [
+      "Засада или Искусный наездник"
+    ],
+    "traits": [],
+    "kitItems": [],
+    "kitPointsBonus": 0,
+    "grantsFavouredWeapon": false,
+    "source": {
+      "book": "hammer",
+      "page": "34"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 8400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

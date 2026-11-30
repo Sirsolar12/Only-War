@@ -1,0 +1,80 @@
+{
+  "_id": "VuRdvWHWU22Xc99k",
+  "_key": "!items!VuRdvWHWU22Xc99k",
+  "name": "Боец",
+  "type": "specialty",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "slug": "adv-brawler",
+    "description": "<p><strong>Продвинутая гвардейская специальность («Молот Императора»).</strong> Ожесточённый штурмовик и кулачный забияка отделения, берущий на себя самых свирепых и крупных врагов в рукопашной схватке.</p>",
+    "gmNotes": "",
+    "tier": "advanced",
+    "transitionCost": 0,
+    "startingXpBudget": 0,
+    "prerequisites": "Гвардейская специальность, веха 2500 ОО",
+    "characteristicBonus": {
+      "key": "",
+      "amount": 0,
+      "choices": []
+    },
+    "aptitudes": [
+      "ws",
+      "t",
+      "finesse",
+      "ag",
+      "offence",
+      "s"
+    ],
+    "woundsBase": 0,
+    "hasComrade": true,
+    "comradeType": "guardsman",
+    "startingSkills": [],
+    "startingTalents": [],
+    "startingTraits": [],
+    "startingGear": [
+      "Мононож высшего качества"
+    ],
+    "startingOrders": [],
+    "choiceGroups": [
+      {
+        "label": "Новые таланты",
+        "count": 1,
+        "options": [
+          "Амбидекстрия и Уличный боец",
+          "Боксёр"
+        ]
+      },
+      {
+        "label": "Специальное оружие",
+        "count": 1,
+        "options": [
+          "Двуручное оружие высшего качества",
+          "Цепной меч хорошего качества",
+          "Силовая булава среднего качества"
+        ]
+      }
+    ],
+    "source": {
+      "book": "hammer",
+      "page": "42"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

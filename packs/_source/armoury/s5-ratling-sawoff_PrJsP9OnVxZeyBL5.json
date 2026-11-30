@@ -1,0 +1,90 @@
+{
+  "_id": "PrJsP9OnVxZeyBL5",
+  "_key": "!items!PrJsP9OnVxZeyBL5",
+  "name": "Двуствольный обрез ратлингов",
+  "type": "weapon",
+  "img": "icons/svg/gun.svg",
+  "system": {
+    "slug": "s5-ratling-sawoff",
+    "description": "<p>Спрятанный под плащом карманный аргумент ратлинга-следопыта для ближних разборок.</p>",
+    "gmNotes": "",
+    "weaponClass": "pistol",
+    "weaponGroup": "solidProjectile",
+    "range": 15,
+    "rangeFormula": "",
+    "rof": {
+      "single": true,
+      "semi": 2,
+      "full": 0
+    },
+    "damage": {
+      "formula": "1d10+4",
+      "type": "impact",
+      "addSB": false,
+      "maxSB": null
+    },
+    "penetration": 0,
+    "clip": {
+      "value": 2,
+      "max": 2,
+      "loadedAmmoId": null
+    },
+    "reload": "2full",
+    "qualities": {
+      "scatter": {
+        "value": null
+      },
+      "inaccurate": {
+        "value": null
+      }
+    },
+    "lasMode": "standard",
+    "maximalActive": false,
+    "jammed": false,
+    "twoHanded": false,
+    "requiredTalent": "",
+    "upgrades": [],
+    "mount": {
+      "slot": "none",
+      "facingArcs": [],
+      "crewIndex": null
+    },
+    "quantity": 1,
+    "weight": 2,
+    "availability": "common",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 5,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    },
+    "source": {
+      "book": "shield",
+      "page": "109"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 31600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

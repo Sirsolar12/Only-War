@@ -6,10 +6,6 @@
   "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "custom-grip",
-    "source": {
-      "book": "core",
-      "page": "191-194"
-    },
     "description": "<p>Индивидуальная подгонка под руку владельца: +5 ко всем тестам атаки этим оружием (-5 для чужаков).</p>",
     "gmNotes": "",
     "targetType": "weapon",
@@ -46,6 +42,10 @@
       "worldName": "",
       "merits": [],
       "flaws": []
+    },
+    "source": {
+      "book": "core",
+      "page": "191-194"
     }
   },
   "effects": [],
@@ -61,7 +61,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

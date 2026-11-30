@@ -1,0 +1,72 @@
+{
+  "_id": "PAzB2wSZr48GA9wp",
+  "_key": "!items!PAzB2wSZr48GA9wp",
+  "name": "Постапокалиптический мир",
+  "type": "regimentOption",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "slug": "post-cataclysmic-world",
+    "description": "<p><strong>Изобретательные мародёры пепла:</strong> +10 к Выживанию при поиске воды/пищи и +10 к Технологии при сборке и починке из подручного хлама; начинают игру с 1к5 очками безумия.</p>",
+    "gmNotes": "",
+    "optionType": "homeWorld",
+    "cost": 3,
+    "characteristicModifiers": {
+      "ws": 0,
+      "bs": 0,
+      "s": 0,
+      "t": 0,
+      "ag": 0,
+      "int": 0,
+      "per": 0,
+      "wp": 0,
+      "fel": 0
+    },
+    "characteristicChoices": [
+      {
+        "amount": 3,
+        "count": 2,
+        "options": [
+          "ws",
+          "bs",
+          "per"
+        ]
+      }
+    ],
+    "aptitude": "",
+    "woundsModifier": 0,
+    "skills": [
+      "Бдительность",
+      "Выживание",
+      "Язык (Низкий готик)"
+    ],
+    "talents": [
+      "Сопротивляемость (Радиация)"
+    ],
+    "traits": [],
+    "kitItems": [],
+    "kitPointsBonus": 0,
+    "grantsFavouredWeapon": false,
+    "source": {
+      "book": "shield",
+      "page": "26"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 7000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -6,10 +6,6 @@
   "img": "icons/svg/skull.svg",
   "system": {
     "slug": "malignancy-frail",
-    "source": {
-      "book": "core",
-      "page": "307"
-    },
     "description": "<p>Порча подтачивает здоровье: Выносливость снижается на 1к10.</p>",
     "gmNotes": "",
     "injuryType": "malignancy",
@@ -18,7 +14,11 @@
     "damageType": "",
     "durationText": "",
     "healed": false,
-    "permanent": true
+    "permanent": true,
+    "source": {
+      "book": "core",
+      "page": "307"
+    }
   },
   "effects": [],
   "folder": null,
@@ -33,7 +33,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

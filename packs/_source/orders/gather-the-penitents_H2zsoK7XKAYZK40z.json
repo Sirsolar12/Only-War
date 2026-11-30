@@ -1,0 +1,49 @@
+{
+  "_id": "H2zsoK7XKAYZK40z",
+  "_key": "!items!H2zsoK7XKAYZK40z",
+  "name": "Пастырь грешников",
+  "type": "order",
+  "img": "icons/svg/horn.svg",
+  "system": {
+    "slug": "gather-the-penitents",
+    "description": "<p>Песнопевец покаяний получает дополнительного товарища-кающегося (можно приобретать число раз до Бонуса Товарищества).</p>",
+    "gmNotes": "",
+    "orderType": "squad",
+    "action": "passive",
+    "tier": 0,
+    "aptitude1": "leadership",
+    "aptitude2": "general",
+    "requiresCohesion": false,
+    "requiresTest": false,
+    "skillKey": "command",
+    "characteristic": "fel",
+    "difficulty": "challenging",
+    "xpCost": 300,
+    "prerequisites": "Специальность: Песнопевец покаяний",
+    "active": false,
+    "grantedFree": false,
+    "xpPaid": null,
+    "source": {
+      "book": "shield",
+      "page": "80"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 8500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

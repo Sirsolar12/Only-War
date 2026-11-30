@@ -1,0 +1,44 @@
+{
+  "_id": "6Hx1ROrBwY6ZmfBs",
+  "_key": "!items!6Hx1ROrBwY6ZmfBs",
+  "name": "Крепок верой",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "sh-strong-in-faith",
+    "description": "<p>Раз за бой молитва даёт бонус, равный половине Бонуса СВ, ко всем проверкам ББ, ДБ и Силы Воли до конца сцены.</p>",
+    "gmNotes": "",
+    "tier": 1,
+    "aptitude1": "wp",
+    "aptitude2": "offence",
+    "prerequisites": "Священник Министорума или 10+ очков Безумия",
+    "specialization": "",
+    "hasSpecialization": false,
+    "stackable": false,
+    "rank": 1,
+    "xpPaid": null,
+    "benefit": "Раз за бой молитва даёт бонус, равный половине Бонуса СВ, ко всем проверкам ББ, ДБ и Силы Воли до конца сцены.",
+    "source": {
+      "book": "shield",
+      "page": "99"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 25500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

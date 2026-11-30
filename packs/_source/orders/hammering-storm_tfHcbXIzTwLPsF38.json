@@ -1,0 +1,49 @@
+{
+  "_id": "tfHcbXIzTwLPsF38",
+  "_key": "!items!tfHcbXIzTwLPsF38",
+  "name": "Беспощадный обстрел",
+  "type": "order",
+  "img": "icons/svg/horn.svg",
+  "system": {
+    "slug": "hammering-storm",
+    "description": "<p>Сосредоточенная очередь Стража и товарища увеличивает бронебойность оружия на +1 за каждое попадание по цели или укрытию.</p>",
+    "gmNotes": "",
+    "orderType": "comrade",
+    "action": "full",
+    "tier": 0,
+    "aptitude1": "leadership",
+    "aptitude2": "general",
+    "requiresCohesion": true,
+    "requiresTest": false,
+    "skillKey": "command",
+    "characteristic": "fel",
+    "difficulty": "challenging",
+    "xpCost": 500,
+    "prerequisites": "Специальность: Страж",
+    "active": false,
+    "grantedFree": false,
+    "xpPaid": null,
+    "source": {
+      "book": "hammer",
+      "page": "72"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

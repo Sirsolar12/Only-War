@@ -1,0 +1,58 @@
+{
+  "_id": "hRbhp0c7pUoYnhQH",
+  "_key": "!items!hRbhp0c7pUoYnhQH",
+  "name": "Растяжка (комплект сапёра)",
+  "type": "gear",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "slug": "s5-trip-wire",
+    "description": "<p>Тонкая проволока и чека для превращения любой ручной гранаты в противопехотную мину-ловушку.</p>",
+    "gmNotes": "",
+    "gearCategory": "tool",
+    "consumable": {
+      "enabled": false,
+      "uses": {
+        "value": 1,
+        "max": 1
+      },
+      "autoDestroy": false
+    },
+    "quantity": 1,
+    "weight": 0.5,
+    "availability": "common",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 2,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    },
+    "source": {
+      "book": "hammer",
+      "page": "115"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 37400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

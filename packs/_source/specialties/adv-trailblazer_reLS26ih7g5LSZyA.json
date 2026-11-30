@@ -1,0 +1,81 @@
+{
+  "_id": "reLS26ih7g5LSZyA",
+  "_key": "!items!reLS26ih7g5LSZyA",
+  "name": "Следопыт",
+  "type": "specialty",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "slug": "adv-trailblazer",
+    "description": "<p><strong>Продвинутая специальность Ратлинга («Щит Человечества»).</strong> Пронырливый первопроходец, лазутчик и карманник, способный провести отделение любой тропой и «одолжить» всё необходимое.</p>",
+    "gmNotes": "",
+    "tier": "advanced",
+    "transitionCost": 0,
+    "startingXpBudget": 0,
+    "prerequisites": "Ратлинг, веха 2500 ОО",
+    "characteristicBonus": {
+      "key": "",
+      "amount": 0,
+      "choices": []
+    },
+    "aptitudes": [
+      "ws",
+      "finesse",
+      "ag",
+      "offence",
+      "fieldcraft",
+      "s",
+      "fel"
+    ],
+    "woundsBase": 0,
+    "hasComrade": true,
+    "comradeType": "ratling",
+    "startingSkills": [],
+    "startingTalents": [],
+    "startingTraits": [],
+    "startingGear": [
+      "Дробовик хорошего качества",
+      "Мононож"
+    ],
+    "startingOrders": [],
+    "choiceGroups": [
+      {
+        "label": "Новые таланты",
+        "count": 1,
+        "options": [
+          "Мягкое падение и Разоружение",
+          "Бывалый путешественник"
+        ]
+      },
+      {
+        "label": "Винтовка разведчика",
+        "count": 1,
+        "options": [
+          "Длиннолаз хорошего качества",
+          "Снайперская винтовка хорошего качества"
+        ]
+      }
+    ],
+    "source": {
+      "book": "shield",
+      "page": "66"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

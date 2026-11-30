@@ -1,0 +1,49 @@
+{
+  "_id": "YTiuNddkFCAs1R2b",
+  "_key": "!items!YTiuNddkFCAs1R2b",
+  "name": "Не страшитесь врага!",
+  "type": "order",
+  "img": "icons/svg/horn.svg",
+  "system": {
+    "slug": "fear-not-the-foe",
+    "description": "<p>Общий приказ: пламенный гимн немедленно выводит всех товарищей отделения из состояния Подавления огнём и Страха.</p>",
+    "gmNotes": "",
+    "orderType": "squad",
+    "action": "free",
+    "tier": 1,
+    "aptitude1": "fel",
+    "aptitude2": "leadership",
+    "requiresCohesion": false,
+    "requiresTest": false,
+    "skillKey": "command",
+    "characteristic": "fel",
+    "difficulty": "challenging",
+    "xpCost": 0,
+    "prerequisites": "Священник Министорума или 10+ очков безумия",
+    "active": false,
+    "grantedFree": false,
+    "xpPaid": null,
+    "source": {
+      "book": "shield",
+      "page": "92"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 11900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

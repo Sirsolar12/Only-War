@@ -1,0 +1,44 @@
+{
+  "_id": "NA7ULCDi0HfdOcVy",
+  "_key": "!items!NA7ULCDi0HfdOcVy",
+  "name": "Знаток мельта-оружия",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "h-melta-weapon-expertise",
+    "description": "<p>Увеличивает базовую дистанцию любого мельта-оружия на величину Бонуса Дальнего боя в метрах.</p>",
+    "gmNotes": "",
+    "tier": 2,
+    "aptitude1": "bs",
+    "aptitude2": "offence",
+    "prerequisites": "Дальний бой 40, Владение оружием (Мельта)",
+    "specialization": "",
+    "hasSpecialization": false,
+    "stackable": false,
+    "rank": 1,
+    "xpPaid": null,
+    "benefit": "Увеличивает базовую дистанцию любого мельта-оружия на величину Бонуса Дальнего боя в метрах.",
+    "source": {
+      "book": "hammer",
+      "page": "86"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 21400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

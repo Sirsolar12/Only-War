@@ -6,10 +6,6 @@
   "img": "icons/svg/shield.svg",
   "system": {
     "slug": "flak-helmet",
-    "source": {
-      "book": "core",
-      "page": "196-198"
-    },
     "description": "<p>Стандартный противоосколочный шлем Гвардии (+1 ОБ против Взрывов).</p>",
     "gmNotes": "",
     "armourType": "flak",
@@ -52,6 +48,10 @@
       "worldName": "",
       "merits": [],
       "flaws": []
+    },
+    "source": {
+      "book": "core",
+      "page": "196-198"
     }
   },
   "effects": [],
@@ -67,7 +67,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

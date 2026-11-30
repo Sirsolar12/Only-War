@@ -1,0 +1,49 @@
+{
+  "_id": "d4sxjQ9Q6DRBLb2r",
+  "_key": "!items!d4sxjQ9Q6DRBLb2r",
+  "name": "Подлатай меня",
+  "type": "order",
+  "img": "icons/svg/horn.svg",
+  "system": {
+    "slug": "patch-me-up",
+    "description": "<p>Ветеранский приказ: товарищ-ветеран немедленно перетягивает рану персонажа жгутом, останавливая эффект «Кровопотери».</p>",
+    "gmNotes": "",
+    "orderType": "comrade",
+    "action": "half",
+    "tier": 2,
+    "aptitude1": "general",
+    "aptitude2": "knowledge",
+    "requiresCohesion": true,
+    "requiresTest": false,
+    "skillKey": "command",
+    "characteristic": "fel",
+    "difficulty": "challenging",
+    "xpCost": 0,
+    "prerequisites": "Товарищ-ветеран",
+    "active": false,
+    "grantedFree": false,
+    "xpPaid": null,
+    "source": {
+      "book": "hammer",
+      "page": "96"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 9600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

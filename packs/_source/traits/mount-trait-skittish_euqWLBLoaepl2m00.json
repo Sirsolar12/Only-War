@@ -1,0 +1,39 @@
+{
+  "_id": "euqWLBLoaepl2m00",
+  "_key": "!items!euqWLBLoaepl2m00",
+  "name": "Нервный",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "slug": "mount-trait-skittish",
+    "description": "<p>Боится громких взрывов и пламени: накладывает штраф -10 на тесты против Подавления и Страха без шор.</p>",
+    "gmNotes": "",
+    "category": "creature",
+    "hasRating": false,
+    "rating": null,
+    "targetCharacteristic": "",
+    "specialization": "",
+    "source": {
+      "book": "hammer",
+      "page": "135"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 15400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

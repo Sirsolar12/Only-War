@@ -1,0 +1,63 @@
+{
+  "_id": "DsXmNfm0Hpq81G8Q",
+  "_key": "!items!DsXmNfm0Hpq81G8Q",
+  "name": "Ударный полк",
+  "type": "regimentOption",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "slug": "close-assault-regiment",
+    "description": "<p>Штурмовые части ближнего боя для яростной зачистки траншей, абордажа и городских укреплений.</p>",
+    "gmNotes": "",
+    "optionType": "regimentType",
+    "cost": 3,
+    "characteristicModifiers": {
+      "ws": 3,
+      "bs": 0,
+      "s": 0,
+      "t": 0,
+      "ag": 0,
+      "int": -3,
+      "per": 0,
+      "wp": 0,
+      "fel": 0
+    },
+    "characteristicChoices": [],
+    "aptitude": "",
+    "woundsModifier": 0,
+    "skills": [
+      "Уклонение"
+    ],
+    "talents": [
+      "Молниеносные рефлексы"
+    ],
+    "traits": [],
+    "kitItems": [
+      "Боевой дробовик",
+      "Гвардейский флак-доспех"
+    ],
+    "kitPointsBonus": 0,
+    "grantsFavouredWeapon": false,
+    "source": {
+      "book": "shield",
+      "page": "29"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 8100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

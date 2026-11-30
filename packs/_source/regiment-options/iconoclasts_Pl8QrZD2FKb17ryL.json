@@ -1,0 +1,56 @@
+{
+  "_id": "Pl8QrZD2FKb17ryL",
+  "_key": "!items!Pl8QrZD2FKb17ryL",
+  "name": "Вольнодумцы",
+  "type": "regimentOption",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "slug": "iconoclasts",
+    "description": "<p><strong>В тени света Императора (+3 очка полка):</strong> подозрение Экклезиархии накладывает штраф -10 на социальные тесты со священниками и набожными имперцами.</p>",
+    "gmNotes": "",
+    "optionType": "drawback",
+    "cost": -3,
+    "characteristicModifiers": {
+      "ws": 0,
+      "bs": 0,
+      "s": 0,
+      "t": 0,
+      "ag": 0,
+      "int": 0,
+      "per": 0,
+      "wp": 0,
+      "fel": 0
+    },
+    "characteristicChoices": [],
+    "aptitude": "",
+    "woundsModifier": 0,
+    "skills": [],
+    "talents": [],
+    "traits": [],
+    "kitItems": [],
+    "kitPointsBonus": 0,
+    "grantsFavouredWeapon": false,
+    "source": {
+      "book": "shield",
+      "page": "32"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 12000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

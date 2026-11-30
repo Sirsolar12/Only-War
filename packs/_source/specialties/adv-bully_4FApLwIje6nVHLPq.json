@@ -1,0 +1,80 @@
+{
+  "_id": "4FApLwIje6nVHLPq",
+  "_key": "!items!4FApLwIje6nVHLPq",
+  "name": "Вышибала",
+  "type": "specialty",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "slug": "adv-bully",
+    "description": "<p><strong>Продвинутая специальность Огрина («Щит Человечества»).</strong> Живой таран в неостановимом неистовстве, проламывающий ряды нобов и хаоситов ради защиты своих «малышей»-сослуживцев.</p>",
+    "gmNotes": "",
+    "tier": "advanced",
+    "transitionCost": 0,
+    "startingXpBudget": 0,
+    "prerequisites": "Огрин, веха 2500 ОО",
+    "characteristicBonus": {
+      "key": "",
+      "amount": 0,
+      "choices": []
+    },
+    "aptitudes": [
+      "ws",
+      "t",
+      "offence",
+      "fieldcraft",
+      "s",
+      "wp"
+    ],
+    "woundsBase": 0,
+    "hasComrade": true,
+    "comradeType": "guardsman",
+    "startingSkills": [],
+    "startingTalents": [],
+    "startingTraits": [],
+    "startingGear": [
+      "Фраг-граната (x2)"
+    ],
+    "startingOrders": [],
+    "choiceGroups": [
+      {
+        "label": "Новые таланты",
+        "count": 1,
+        "options": [
+          "Неистовство и Крепкий орешек",
+          "Гневный защитник"
+        ]
+      },
+      {
+        "label": "Оружие крушителя",
+        "count": 1,
+        "options": [
+          "Кулак-крушитель хорошего качества",
+          "Двуручное оружие хорошего качества",
+          "Боевой молот высшего качества"
+        ]
+      }
+    ],
+    "source": {
+      "book": "shield",
+      "page": "54"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

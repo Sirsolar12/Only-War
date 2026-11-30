@@ -1,0 +1,49 @@
+{
+  "_id": "R2UBtdO0dMWvpmoE",
+  "_key": "!items!R2UBtdO0dMWvpmoE",
+  "name": "Готовься к залпу!",
+  "type": "order",
+  "img": "icons/svg/horn.svg",
+  "system": {
+    "slug": "line-up-the-shot",
+    "description": "<p>Наводка по целеуказанию товарища даёт всем бортовым стрелкам машины +10 к попаданию и +2 к бронебойности по выбранной цели до конца раунда.</p>",
+    "gmNotes": "",
+    "orderType": "comrade",
+    "action": "half",
+    "tier": 0,
+    "aptitude1": "leadership",
+    "aptitude2": "general",
+    "requiresCohesion": true,
+    "requiresTest": false,
+    "skillKey": "command",
+    "characteristic": "fel",
+    "difficulty": "challenging",
+    "xpCost": 400,
+    "prerequisites": "Специальность: Танковый ас",
+    "active": false,
+    "grantedFree": false,
+    "xpPaid": null,
+    "source": {
+      "book": "hammer",
+      "page": "76"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

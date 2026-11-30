@@ -6,10 +6,6 @@
   "img": "icons/svg/shield.svg",
   "system": {
     "slug": "die-hards",
-    "source": {
-      "book": "core",
-      "page": "59"
-    },
     "description": "<p>Склонность: Выносливость. Бойцы смело встречают любые ужасы войны лицом к лицу.</p>",
     "gmNotes": "",
     "optionType": "trainingDoctrine",
@@ -33,7 +29,11 @@
     "traits": [],
     "kitItems": [],
     "kitPointsBonus": 0,
-    "grantsFavouredWeapon": false
+    "grantsFavouredWeapon": false,
+    "source": {
+      "book": "core",
+      "page": "59"
+    }
   },
   "effects": [],
   "folder": null,
@@ -48,7 +48,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

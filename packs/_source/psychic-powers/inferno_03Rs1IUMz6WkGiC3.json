@@ -6,10 +6,6 @@
   "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "inferno",
-    "source": {
-      "book": "core",
-      "page": "226"
-    },
     "description": "<p>Призывает бушующий огненный смерч «Взрыв (2 × ПР)», сжигающий всех внутри на 2к10 + ПР урона (ББ 6, Зажигательное).</p>",
     "gmNotes": "",
     "discipline": "pyromancy",
@@ -48,6 +44,10 @@
           "value": null
         }
       }
+    },
+    "source": {
+      "book": "core",
+      "page": "226"
     }
   },
   "effects": [],
@@ -63,7 +63,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

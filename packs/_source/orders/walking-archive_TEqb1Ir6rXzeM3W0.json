@@ -1,0 +1,49 @@
+{
+  "_id": "TEqb1Ir6rXzeM3W0",
+  "_key": "!items!TEqb1Ir6rXzeM3W0",
+  "name": "Ходячая библиотека",
+  "type": "order",
+  "img": "icons/svg/horn.svg",
+  "system": {
+    "slug": "walking-archive",
+    "description": "<p>С помощью товарища-служки Пастырь-эрудит получает +20 ко всем тестам «Языка», «Обыденного», «Учёного» и «Запретного знания».</p>",
+    "gmNotes": "",
+    "orderType": "comrade",
+    "action": "passive",
+    "tier": 0,
+    "aptitude1": "leadership",
+    "aptitude2": "general",
+    "requiresCohesion": true,
+    "requiresTest": false,
+    "skillKey": "command",
+    "characteristic": "fel",
+    "difficulty": "challenging",
+    "xpCost": 400,
+    "prerequisites": "Специальность: Пастырь-эрудит",
+    "active": false,
+    "grantedFree": false,
+    "xpPaid": null,
+    "source": {
+      "book": "shield",
+      "page": "76"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 8200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

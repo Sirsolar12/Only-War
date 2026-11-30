@@ -1,0 +1,44 @@
+{
+  "_id": "KwCFV1q5BmJvEKn0",
+  "_key": "!items!KwCFV1q5BmJvEKn0",
+  "name": "Жажда отмщения",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "sh-thirst-for-vengeance",
+    "description": "<p>Когда товарищ или союзник выбывает из строя на глазах персонажа, он получает +10 к атакам и +2 к урону до конца боя.</p>",
+    "gmNotes": "",
+    "tier": 2,
+    "aptitude1": "fel",
+    "aptitude2": "offence",
+    "prerequisites": "Ближний бой 40, Сила Воли 40",
+    "specialization": "",
+    "hasSpecialization": false,
+    "stackable": false,
+    "rank": 1,
+    "xpPaid": null,
+    "benefit": "Когда товарищ или союзник выбывает из строя на глазах персонажа, он получает +10 к атакам и +2 к урону до конца боя.",
+    "source": {
+      "book": "shield",
+      "page": "101"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 26900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

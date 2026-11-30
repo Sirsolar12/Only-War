@@ -6,10 +6,6 @@
   "img": "icons/svg/skull.svg",
   "system": {
     "slug": "malignancy-bloodlust",
-    "source": {
-      "book": "core",
-      "page": "307"
-    },
     "description": "<p>Ранив врага, персонаж обязан пройти средний (+0) тест Силы Воли, чтобы не добивать поверженных противников.</p>",
     "gmNotes": "",
     "injuryType": "malignancy",
@@ -18,7 +14,11 @@
     "damageType": "",
     "durationText": "",
     "healed": false,
-    "permanent": true
+    "permanent": true,
+    "source": {
+      "book": "core",
+      "page": "307"
+    }
   },
   "effects": [],
   "folder": null,
@@ -33,7 +33,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

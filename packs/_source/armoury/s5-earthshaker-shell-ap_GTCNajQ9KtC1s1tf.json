@@ -1,0 +1,72 @@
+{
+  "_id": "GTCNajQ9KtC1s1tf",
+  "_key": "!items!GTCNajQ9KtC1s1tf",
+  "name": "Снаряд «Сотрясателя»: Бетонобойный",
+  "type": "ammunition",
+  "img": "icons/svg/chest.svg",
+  "system": {
+    "slug": "s5-earthshaker-shell-ap",
+    "description": "<p>Бронебойно-бетонобойный снаряд калибра 132 мм для вскрытия бункеров и сверхтяжёлых танков.</p>",
+    "gmNotes": "",
+    "ammoType": "ordnanceShell",
+    "weaponGroups": [
+      "artillery"
+    ],
+    "weaponClasses": [
+      "ordnance",
+      "mounted"
+    ],
+    "modifiers": {
+      "damageDelta": 6,
+      "damageType": "explosive",
+      "penDelta": 6,
+      "rangeMultiplier": 1,
+      "addQualities": {
+        "blast": {
+          "value": 4
+        },
+        "felling": {
+          "value": 4
+        }
+      },
+      "removeQualities": []
+    },
+    "quantity": 1,
+    "weight": 18,
+    "availability": "rare",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 15,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    },
+    "source": {
+      "book": "hammer",
+      "page": "113"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 34000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -6,10 +6,6 @@
   "img": "icons/svg/book.svg",
   "system": {
     "slug": "acrobatics",
-    "source": {
-      "book": "core",
-      "page": "111"
-    },
     "description": "<p>Равновесие, прыжки, освобождение от пут и акробатическое отступление из боя.</p>",
     "gmNotes": "",
     "key": "acrobatics",
@@ -25,7 +21,11 @@
       "movement"
     ],
     "grantedFree": false,
-    "xpPaid": null
+    "xpPaid": null,
+    "source": {
+      "book": "core",
+      "page": "111"
+    }
   },
   "effects": [],
   "folder": null,
@@ -40,7 +40,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

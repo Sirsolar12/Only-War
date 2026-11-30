@@ -4,7 +4,7 @@ import path from "node:path";
 
 const BASE62 = "0123456789ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz";
 const FIXED_TIMESTAMP = 1732924800000;
-const SYSTEM_VERSION = "0.4.0";
+const SYSTEM_VERSION = "0.5.0";
 const CORE_VERSION = "14.369";
 const BUILDER_USER_ID = "onlywarbuilder00";
 
@@ -122,6 +122,8 @@ export function makeItemDoc({
     };
   });
 
+  const { source: sysSource, ...restSystem } = system;
+
   return {
     _id,
     _key,
@@ -130,14 +132,14 @@ export function makeItemDoc({
     img,
     system: {
       slug,
+      description: "",
+      gmNotes: "",
+      ...restSystem,
       source: {
         book: "core",
         page: "",
-        ...(system.source ?? {})
-      },
-      description: "",
-      gmNotes: "",
-      ...system
+        ...(sysSource ?? {})
+      }
     },
     effects: cleanEffects,
     folder: null,

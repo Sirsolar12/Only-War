@@ -6,10 +6,6 @@
   "img": "icons/svg/skull.svg",
   "system": {
     "slug": "disorder-compulsion-acute",
-    "source": {
-      "book": "core",
-      "page": "305"
-    },
     "description": "<p>Острая мания полностью управляет поведением бойца (очень сложный -30 тест СВ).</p>",
     "gmNotes": "",
     "injuryType": "mentalDisorder",
@@ -18,7 +14,11 @@
     "damageType": "",
     "durationText": "",
     "healed": false,
-    "permanent": true
+    "permanent": true,
+    "source": {
+      "book": "core",
+      "page": "305"
+    }
   },
   "effects": [],
   "folder": null,
@@ -33,7 +33,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

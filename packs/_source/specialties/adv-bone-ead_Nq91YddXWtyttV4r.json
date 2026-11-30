@@ -1,0 +1,81 @@
+{
+  "_id": "Nq91YddXWtyttV4r",
+  "_key": "!items!Nq91YddXWtyttV4r",
+  "name": "Башковитый",
+  "type": "specialty",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "slug": "adv-bone-ead",
+    "description": "<p><strong>Продвинутая специальность Огрина («Щит Человечества»).</strong> Прошедший биохимическое улучшение мозга сержант-огрин, способный понимать тактические приказы и вести сородичей и людей в атаку.</p>",
+    "gmNotes": "",
+    "tier": "advanced",
+    "transitionCost": 0,
+    "startingXpBudget": 0,
+    "prerequisites": "Огрин, веха 2500 ОО",
+    "characteristicBonus": {
+      "key": "",
+      "amount": 0,
+      "choices": []
+    },
+    "aptitudes": [
+      "ws",
+      "t",
+      "bs",
+      "leadership",
+      "offence",
+      "s"
+    ],
+    "woundsBase": 0,
+    "hasComrade": true,
+    "comradeType": "guardsman",
+    "startingSkills": [],
+    "startingTalents": [],
+    "startingTraits": [],
+    "startingGear": [
+      "Кортикальный имплантат «Башковитого» хорошего качества",
+      "Фраг-граната (x2)",
+      "Крак-граната"
+    ],
+    "startingOrders": [],
+    "choiceGroups": [
+      {
+        "label": "Новые таланты",
+        "count": 1,
+        "options": [
+          "Амбидекстрия и Сопротивляемость (Страх)",
+          "Авторитетный огрин"
+        ]
+      },
+      {
+        "label": "Оружие командира огринов",
+        "count": 1,
+        "options": [
+          "Дробовик «Потрошитель» хорошего качества",
+          "Шоковая дубинка хорошего качества и Болтер"
+        ]
+      }
+    ],
+    "source": {
+      "book": "shield",
+      "page": "50"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

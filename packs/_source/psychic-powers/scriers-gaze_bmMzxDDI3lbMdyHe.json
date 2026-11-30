@@ -6,10 +6,6 @@
   "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "scriers-gaze",
-    "source": {
-      "book": "core",
-      "page": "228"
-    },
     "description": "<p>Бесплотный взор псайкера обозревает удалённое место или следит за известной целью на расстоянии до ПР километров.</p>",
     "gmNotes": "",
     "discipline": "divination",
@@ -40,6 +36,10 @@
       "penetration": 0,
       "penPerPR": 0,
       "qualities": {}
+    },
+    "source": {
+      "book": "core",
+      "page": "228"
     }
   },
   "effects": [],
@@ -55,7 +55,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

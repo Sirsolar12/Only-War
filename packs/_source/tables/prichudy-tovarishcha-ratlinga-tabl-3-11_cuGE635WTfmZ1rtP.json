@@ -1,0 +1,245 @@
+{
+  "_id": "cuGE635WTfmZ1rtP",
+  "_key": "!tables!cuGE635WTfmZ1rtP",
+  "name": "Причуды товарища-ратлинга (Табл. 3-11)",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Характер и проделки товарища-ратлинга («Щит Человечества», Табл. 3-11).</p>",
+  "results": [
+    {
+      "_id": "KOOoDhcehYjOVOnc",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.KOOoDhcehYjOVOnc",
+      "type": "text",
+      "name": "01–12: Неутомимый шулер",
+      "description": "<p>Тасует краплёную колоду Таро даже на снайперской лёжке.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        12
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "MzFlxzToynkwFa9f",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.MzFlxzToynkwFa9f",
+      "type": "text",
+      "name": "13–25: Фронтовой гурман",
+      "description": "<p>Умудряется сварить ароматное рагу даже из трупного крахмала и диких кореньев.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        13,
+        25
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Wyy1XMBZqdSApVRc",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.Wyy1XMBZqdSApVRc",
+      "type": "text",
+      "name": "26–38: Липкие пальцы",
+      "description": "<p>«Случайно» находит потерянные зажигалки и фляжки сержантов соседних взводов.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        26,
+        38
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "MxduDOFL9wrpwHnK",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.MxduDOFL9wrpwHnK",
+      "type": "text",
+      "name": "39–50: Записной щёголь",
+      "description": "<p>Носит трофейный шёлковый шарф и начищает пуговицы даже в болотной жиже.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        39,
+        50
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Uxap14IXFqnbRXO5",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.Uxap14IXFqnbRXO5",
+      "type": "text",
+      "name": "51–63: Любитель поспать",
+      "description": "<p>Мгновенно засыпает в любом ящике из-под снарядов в перерывах между перестрелками.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        51,
+        63
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "MHA1Kjt9MDuvCyR2",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.MHA1Kjt9MDuvCyR2",
+      "type": "text",
+      "name": "64–75: Сплетник штаба",
+      "description": "<p>Знает все слухи о романах, растратах и провалах офицеров на три полка вокруг.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        64,
+        75
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Qr8dAhA831CgP6w7",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.Qr8dAhA831CgP6w7",
+      "type": "text",
+      "name": "76–88: Самогонщик",
+      "description": "<p>Носит за спиной миниатюрный медный змеевик, выдающий жгучий амасек.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        76,
+        88
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "OGPkUYgE0v7DiQjc",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.OGPkUYgE0v7DiQjc",
+      "type": "text",
+      "name": "89–100: Задиристый коротышка",
+      "description": "<p>Отпускает едкие шуточки в адрес самых огромных огринов и штурмовиков.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        89,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d100",
+  "folder": null,
+  "sort": 6900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

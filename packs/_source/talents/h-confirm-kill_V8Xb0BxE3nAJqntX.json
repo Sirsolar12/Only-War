@@ -1,0 +1,44 @@
+{
+  "_id": "V8Xb0BxE3nAJqntX",
+  "_key": "!items!V8Xb0BxE3nAJqntX",
+  "name": "Контрольный выстрел",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "h-confirm-kill",
+    "description": "<p>Позволяет пройти проверку Восприятия перед выстрелом и добавить её ступени успеха к ступеням успеха теста Дальнего боя.</p>",
+    "gmNotes": "",
+    "tier": 3,
+    "aptitude1": "per",
+    "aptitude2": "offence",
+    "prerequisites": "Восприятие 45, Бугрящиеся бицепсы",
+    "specialization": "",
+    "hasSpecialization": false,
+    "stackable": false,
+    "rank": 1,
+    "xpPaid": null,
+    "benefit": "Позволяет пройти проверку Восприятия перед выстрелом и добавить её ступени успеха к ступеням успеха теста Дальнего боя.",
+    "source": {
+      "book": "hammer",
+      "page": "91"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 23400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

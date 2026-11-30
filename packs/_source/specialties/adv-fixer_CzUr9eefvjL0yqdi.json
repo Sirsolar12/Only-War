@@ -1,0 +1,81 @@
+{
+  "_id": "CzUr9eefvjL0yqdi",
+  "_key": "!items!CzUr9eefvjL0yqdi",
+  "name": "Шеф",
+  "type": "specialty",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "slug": "adv-fixer",
+    "description": "<p><strong>Продвинутая специальность Ратлинга («Щит Человечества»).</strong> Негласный король чёрного рынка, кашевар и главарь ватаги подельников-ратлингов, достающий дефицитное снаряжение из-под земли.</p>",
+    "gmNotes": "",
+    "tier": "advanced",
+    "transitionCost": 0,
+    "startingXpBudget": 0,
+    "prerequisites": "Ратлинг, веха 2500 ОО",
+    "characteristicBonus": {
+      "key": "",
+      "amount": 0,
+      "choices": []
+    },
+    "aptitudes": [
+      "bs",
+      "int",
+      "finesse",
+      "leadership",
+      "ag",
+      "social",
+      "fel"
+    ],
+    "woundsBase": 0,
+    "hasComrade": true,
+    "comradeType": "ratling",
+    "startingSkills": [],
+    "startingTalents": [],
+    "startingTraits": [],
+    "startingGear": [
+      "Хамелеолиновый плащ",
+      "Кухонные принадлежности"
+    ],
+    "startingOrders": [],
+    "choiceGroups": [
+      {
+        "label": "Новые таланты",
+        "count": 1,
+        "options": [
+          "Боевое чутьё и Полиглот",
+          "Снабжение по-ратлингски"
+        ]
+      },
+      {
+        "label": "Оружие дельца",
+        "count": 1,
+        "options": [
+          "Длиннолаз хорошего качества",
+          "Снайперская винтовка хорошего качества"
+        ]
+      }
+    ],
+    "source": {
+      "book": "shield",
+      "page": "70"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

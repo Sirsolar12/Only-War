@@ -1,0 +1,218 @@
+{
+  "_id": "3zyFhDsA5d9QOMAs",
+  "_key": "!tables!3zyFhDsA5d9QOMAs",
+  "name": "Сбои и особенности товарища-сервитора (Табл. 3-12)",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Остаточные рефлексы и сбои когитатора сервитора («Щит Человечества», Табл. 3-12).</p>",
+  "results": [
+    {
+      "_id": "p0iI3y78LH5ZHJqT",
+      "_key": "!tables.results!3zyFhDsA5d9QOMAs.p0iI3y78LH5ZHJqT",
+      "type": "text",
+      "name": "01–15: Бесконечный псалом",
+      "description": "<p>Вокс-решётка тихо транслирует зацикленные бинарные литании Омниссии.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        15
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "B5VDU2zC0KduVNlU",
+      "_key": "!tables.results!3zyFhDsA5d9QOMAs.B5VDU2zC0KduVNlU",
+      "type": "text",
+      "name": "16–30: Эхо прошлой жизни",
+      "description": "<p>Иногда замирает на секунду, глядя в небо или на пламя костра живым человеческим взглядом.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        16,
+        30
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "gSwqWuvDq4AKbPBv",
+      "_key": "!tables.results!3zyFhDsA5d9QOMAs.gSwqWuvDq4AKbPBv",
+      "type": "text",
+      "name": "31–45: Подтекание священного масла",
+      "description": "<p>Оставляет за собой маслянистые капли с запахом озона и ладана.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        31,
+        45
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "GWXv7BPlvxxWnmdJ",
+      "_key": "!tables.results!3zyFhDsA5d9QOMAs.GWXv7BPlvxxWnmdJ",
+      "type": "text",
+      "name": "46–60: Дёрганый сервопривод",
+      "description": "<p>Левое плечо ритмично щёлкает каждые шесть секунд, как метроном.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        46,
+        60
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "l51RhUA3aM3acOb0",
+      "_key": "!tables.results!3zyFhDsA5d9QOMAs.l51RhUA3aM3acOb0",
+      "type": "text",
+      "name": "61–75: Буквальное исполнение",
+      "description": "<p>Не останавливается перед закрытой дверью, если не приказали открыть — пытается пройти сквозь неё.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        61,
+        75
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "klsP9ZWwG9SxprXn",
+      "_key": "!tables.results!3zyFhDsA5d9QOMAs.klsP9ZWwG9SxprXn",
+      "type": "text",
+      "name": "76–90: Запах формалина и стали",
+      "description": "<p>Животные и обычные гвардейцы нервно сторонятся безмолвного киборга.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        76,
+        90
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "GIxHo6AZ8GT2kBSI",
+      "_key": "!tables.results!3zyFhDsA5d9QOMAs.GIxHo6AZ8GT2kBSI",
+      "type": "text",
+      "name": "91–100: Преданный машинный дух",
+      "description": "<p>Автоматически поворачивает бронещит в сторону любой угрозы своему техножрецу.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        91,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d100",
+  "folder": null,
+  "sort": 7000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

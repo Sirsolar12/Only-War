@@ -1,0 +1,39 @@
+{
+  "_id": "G8hBarxuGPYnT5h5",
+  "_key": "!items!G8hBarxuGPYnT5h5",
+  "name": "Развёрнутая система вокс-связи",
+  "type": "trait",
+  "img": "icons/svg/gears.svg",
+  "system": {
+    "slug": "vehicle-trait-vox-relay",
+    "description": "<p>Мощный командный вокс-ретранслятор пробивает помехи в радиусе десятков километров и даёт +10 к Командованию и вызову артподдержки.</p>",
+    "gmNotes": "",
+    "category": "vehicle",
+    "hasRating": false,
+    "rating": null,
+    "targetCharacteristic": "",
+    "specialization": "",
+    "source": {
+      "book": "shield",
+      "page": "122"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 16200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

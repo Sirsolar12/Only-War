@@ -6,10 +6,6 @@
   "img": "icons/svg/horn.svg",
   "system": {
     "slug": "medicae-auxilia",
-    "source": {
-      "book": "core",
-      "page": "76"
-    },
     "description": "<p>При длительном уходе товарищ оказывает помощь как владеющий «Медикой», а Военврач не получает штрафов за избыток пациентов.</p>",
     "gmNotes": "",
     "orderType": "comrade",
@@ -26,7 +22,11 @@
     "prerequisites": "Специальность: Военный врач",
     "active": false,
     "grantedFree": false,
-    "xpPaid": null
+    "xpPaid": null,
+    "source": {
+      "book": "core",
+      "page": "76"
+    }
   },
   "effects": [],
   "folder": null,
@@ -41,7 +41,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

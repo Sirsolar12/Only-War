@@ -141,10 +141,6 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "slug": "servo-claw",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Промышленный манипулятор</p>",
         "gmNotes": "",
         "weaponClass": "melee",
@@ -199,6 +195,10 @@
           "worldName": "",
           "merits": [],
           "flaws": []
+        },
+        "source": {
+          "book": "core",
+          "page": "352-395"
         }
       },
       "effects": [],
@@ -214,7 +214,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -228,10 +228,6 @@
       "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-techUse-base",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Технология</p>",
         "gmNotes": "",
         "key": "techUse",
@@ -245,7 +241,11 @@
         "bonus": 0,
         "descriptors": [],
         "grantedFree": true,
-        "xpPaid": 0
+        "xpPaid": 0,
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -260,7 +260,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -274,17 +274,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "machine",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Машина (4)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 4,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -299,7 +299,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -313,17 +313,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "sturdy",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Коренастое</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -338,7 +338,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -358,7 +358,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

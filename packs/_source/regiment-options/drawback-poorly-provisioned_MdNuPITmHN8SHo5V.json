@@ -6,10 +6,6 @@
   "img": "icons/svg/shield.svg",
   "system": {
     "slug": "drawback-poorly-provisioned",
-    "source": {
-      "book": "core",
-      "page": "62"
-    },
     "description": "<p>Даёт +3 очка создания полка, но снижает стартовый бюджет стандартного набора на 10 очков.</p>",
     "gmNotes": "",
     "optionType": "drawback",
@@ -33,7 +29,11 @@
     "traits": [],
     "kitItems": [],
     "kitPointsBonus": -10,
-    "grantsFavouredWeapon": false
+    "grantsFavouredWeapon": false,
+    "source": {
+      "book": "core",
+      "page": "62"
+    }
   },
   "effects": [],
   "folder": null,
@@ -48,7 +48,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

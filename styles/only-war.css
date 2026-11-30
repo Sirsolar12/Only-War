@@ -669,3 +669,41 @@
   font-weight: 700;
 }
 
+.only-war.ow-wizard .ow-source-tag {
+  font-size: 0.72rem;
+  color: rgba(212, 175, 55, 0.85);
+  margin: 0.1rem 0 0.25rem;
+}
+
+.only-war.ow-wizard .ow-book-filter-bar {
+  margin-bottom: 0.65rem;
+}
+
+.only-war.ow-wizard .ow-filter-sep {
+  opacity: 0.45;
+  margin: 0 0.25rem;
+}
+
+.only-war.ow-wizard .ow-milestone-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 1.1rem;
+  height: 1.1rem;
+  margin-left: 0.25rem;
+  border-radius: 999px;
+  background: #c0392b;
+  color: #fff;
+  font-size: 0.72rem;
+  font-weight: 700;
+}
+
+.only-war.ow-wizard .ow-milestone-preview {
+  padding: 0.65rem 0.75rem;
+  margin-bottom: 0.75rem;
+  border: 1px solid rgba(212, 175, 55, 0.55);
+  border-radius: 4px;
+  background: rgba(34, 39, 30, 0.75);
+}
+
+

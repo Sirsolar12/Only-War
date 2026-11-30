@@ -6,10 +6,6 @@
   "img": "icons/svg/eye.svg",
   "system": {
     "slug": "baleful-eye",
-    "source": {
-      "book": "core",
-      "page": "204-205"
-    },
     "description": "<p>Встроенный в глазницу пробивной лазпистолет (дальность 10 м, 1к10+4 Е, ББ 7).</p>",
     "gmNotes": "",
     "location": "head",
@@ -29,6 +25,10 @@
       "worldName": "",
       "merits": [],
       "flaws": []
+    },
+    "source": {
+      "book": "core",
+      "page": "204-205"
     }
   },
   "effects": [],
@@ -44,7 +44,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

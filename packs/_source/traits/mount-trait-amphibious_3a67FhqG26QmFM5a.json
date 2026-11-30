@@ -1,0 +1,39 @@
+{
+  "_id": "3a67FhqG26QmFM5a",
+  "_key": "!items!3a67FhqG26QmFM5a",
+  "name": "Плавающий (Скакун)",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "slug": "mount-trait-amphibious",
+    "description": "<p>Передвигается в воде с полной тактической скоростью и не несёт штрафов при форсировании рек и болот.</p>",
+    "gmNotes": "",
+    "category": "creature",
+    "hasRating": false,
+    "rating": null,
+    "targetCharacteristic": "",
+    "specialization": "",
+    "source": {
+      "book": "hammer",
+      "page": "135"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 15500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

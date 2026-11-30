@@ -1,0 +1,56 @@
+{
+  "_id": "zlWyVYLLLVxiIID6",
+  "_key": "!items!zlWyVYLLLVxiIID6",
+  "name": "Плохое снабжение",
+  "type": "regimentOption",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "slug": "poorly-provisioned",
+    "description": "<p><strong>Недовооружённые и голодные (+4 очка полка):</strong> вдвое меньше стандартного боекомплекта и пайков, штраф -10 к тестам Снабжения и -10 очков стандартного полкового набора.</p>",
+    "gmNotes": "",
+    "optionType": "drawback",
+    "cost": -4,
+    "characteristicModifiers": {
+      "ws": 0,
+      "bs": 0,
+      "s": 0,
+      "t": 0,
+      "ag": 0,
+      "int": 0,
+      "per": 0,
+      "wp": 0,
+      "fel": 0
+    },
+    "characteristicChoices": [],
+    "aptitude": "",
+    "woundsModifier": 0,
+    "skills": [],
+    "talents": [],
+    "traits": [],
+    "kitItems": [],
+    "kitPointsBonus": -10,
+    "grantsFavouredWeapon": false,
+    "source": {
+      "book": "hammer",
+      "page": "38"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 11300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

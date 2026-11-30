@@ -1,0 +1,49 @@
+{
+  "_id": "VE58T1tijeLyAuDc",
+  "_key": "!items!VE58T1tijeLyAuDc",
+  "name": "Всё не так уж плохо...",
+  "type": "order",
+  "img": "icons/svg/horn.svg",
+  "system": {
+    "slug": "its-not-as-bad",
+    "description": "<p>Трудный (-10) тест «Медики» с помощью товарища позволяет пациенту временно игнорировать штрафы от критического урона до конца сцены.</p>",
+    "gmNotes": "",
+    "orderType": "comrade",
+    "action": "full",
+    "tier": 0,
+    "aptitude1": "leadership",
+    "aptitude2": "general",
+    "requiresCohesion": true,
+    "requiresTest": true,
+    "skillKey": "medicae",
+    "characteristic": "int",
+    "difficulty": "difficult",
+    "xpCost": 600,
+    "prerequisites": "Специальность: Полевой хирургеон",
+    "active": false,
+    "grantedFree": false,
+    "xpPaid": null,
+    "source": {
+      "book": "hammer",
+      "page": "64"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 5300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

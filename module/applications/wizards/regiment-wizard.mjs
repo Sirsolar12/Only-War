@@ -35,7 +35,8 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
       drawbackSlugs: new Set(),
       convertRemainingToKit: true,
       kitQuantities: new Map(),
-      kitSearch: ""
+      kitSearch: "",
+      bookFilter: "all"
     };
 
     this._hydrateFromActor();
@@ -58,6 +59,7 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
       selectSingleOption: RegimentWizard.#onSelectSingleOption,
       toggleMultiOption: RegimentWizard.#onToggleMultiOption,
       toggleHomeWorldChar: RegimentWizard.#onToggleHomeWorldChar,
+      setBookFilter: RegimentWizard.#onSetBookFilter,
       toggleConvertKit: RegimentWizard.#onToggleConvertKit,
       adjustKitItem: RegimentWizard.#onAdjustKitItem,
       applyRegiment: RegimentWizard.#onApplyRegiment
@@ -155,25 +157,33 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
     const context = await super._prepareContext(options);
     await this._ensureCatalogs();
 
+    const bookFilter = this.wizardState.bookFilter || "all";
     const byType = type =>
       this._regimentOptions
         .filter(d => d.system.optionType === type)
-        .map(doc => ({
-          slug: doc.system.slug,
-          name: doc.name,
-          cost: doc.system.cost,
-          absCost: Math.abs(doc.system.cost),
-          description: doc.system.description,
-          skills: doc.system.skills,
-          talents: doc.system.talents,
-          kitItems: doc.system.kitItems,
-          selected:
+        .map(doc => {
+          const book = doc.system?.source?.book || "core";
+          const selected =
             (type === "homeWorld" && this.wizardState.homeWorldSlug === doc.system.slug)
             || (type === "commandingOfficer" && this.wizardState.commanderSlug === doc.system.slug)
             || (type === "regimentType" && this.wizardState.regimentTypeSlug === doc.system.slug)
             || this.wizardState.doctrineSlugs.has(doc.system.slug)
-            || this.wizardState.drawbackSlugs.has(doc.system.slug)
-        }));
+            || this.wizardState.drawbackSlugs.has(doc.system.slug);
+          return {
+            slug: doc.system.slug,
+            name: doc.name,
+            book,
+            bookLabel: ONLY_WAR.SOURCE_BOOKS[book] ?? ONLY_WAR.SOURCE_BOOKS.core,
+            cost: doc.system.cost,
+            absCost: Math.abs(doc.system.cost),
+            description: doc.system.description,
+            skills: doc.system.skills,
+            talents: doc.system.talents,
+            kitItems: doc.system.kitItems,
+            selected
+          };
+        })
+        .filter(entry => entry.selected || bookFilter === "all" || entry.book === bookFilter);
 
     const homeWorldDoc = this._regimentOptions.find(d => d.system.slug === this.wizardState.homeWorldSlug) ?? null;
     const hwChoiceGroup = homeWorldDoc?.system?.characteristicChoices?.[0] ?? null;
@@ -211,15 +221,25 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
 
     const query = this.wizardState.kitSearch.trim().toLowerCase();
     const filteredKitCatalog = this._armouryItems
-      .filter(i => !query || i.name.toLowerCase().includes(query))
-      .slice(0, 80)
-      .map(i => ({
-        slug: i.system.slug,
-        name: i.name,
-        typeLabel: `TYPES.Item.${i.type}`,
-        cost: i.system.kitPointCost,
-        quantity: this.wizardState.kitQuantities.get(i.system.slug) ?? 0
-      }));
+      .filter(i => {
+        const book = i.system?.source?.book || "core";
+        if (bookFilter !== "all" && book !== bookFilter && !(this.wizardState.kitQuantities.get(i.system.slug) > 0)) {
+          return false;
+        }
+        return !query || i.name.toLowerCase().includes(query);
+      })
+      .slice(0, 100)
+      .map(i => {
+        const book = i.system?.source?.book || "core";
+        return {
+          slug: i.system.slug,
+          name: i.name,
+          bookLabel: ONLY_WAR.SOURCE_BOOKS[book] ?? ONLY_WAR.SOURCE_BOOKS.core,
+          typeLabel: `TYPES.Item.${i.type}`,
+          cost: i.system.kitPointCost,
+          quantity: this.wizardState.kitQuantities.get(i.system.slug) ?? 0
+        };
+      });
 
     const charSummary = ONLY_WAR.CHARACTERISTIC_KEYS.map(k => {
       const val = evaluation.characteristicModifiers[k] ?? 0;
@@ -245,6 +265,12 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
       isStep3: this.step === 3,
       isStep4: this.step === 4,
       state: this.wizardState,
+      bookFilterButtons: [
+        { value: "all", label: "ONLY_WAR.Common.all", active: bookFilter === "all" },
+        { value: "core", label: "ONLY_WAR.SourceBook.core", active: bookFilter === "core" },
+        { value: "hammer", label: "ONLY_WAR.SourceBook.hammer", active: bookFilter === "hammer" },
+        { value: "shield", label: "ONLY_WAR.SourceBook.shield", active: bookFilter === "shield" }
+      ],
       homeWorlds: byType("homeWorld"),
       homeWorldChoiceCount: hwChoiceGroup?.count ?? 0,
       homeWorldCharOptions,
@@ -340,6 +366,11 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
     this.render();
   }
 
+  static #onSetBookFilter(_event, target) {
+    this.wizardState.bookFilter = target.dataset.book || "all";
+    this.render();
+  }
+
   static #onToggleConvertKit() {
     this.wizardState.convertRemainingToKit = !this.wizardState.convertRemainingToKit;
     this.render();
@@ -387,7 +418,7 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
       ),
       kitPoints: {
         budget: 30,
-        bonus: evaluation.convertedKitPoints
+        bonus: evaluation.convertedKitPoints + evaluation.kitPointsBonusFromOptions
       },
       logistics: {
         baseRating: evaluation.baseLogistics

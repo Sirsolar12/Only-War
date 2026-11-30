@@ -141,10 +141,6 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "slug": "laspistol",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Лазпистолет</p>",
         "gmNotes": "",
         "weaponClass": "pistol",
@@ -199,6 +195,10 @@
           "worldName": "",
           "merits": [],
           "flaws": []
+        },
+        "source": {
+          "book": "core",
+          "page": "352-395"
         }
       },
       "effects": [],
@@ -214,7 +214,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -228,10 +228,6 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "slug": "force-staff",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Психосиловой посох</p>",
         "gmNotes": "",
         "weaponClass": "melee",
@@ -289,6 +285,10 @@
           "worldName": "",
           "merits": [],
           "flaws": []
+        },
+        "source": {
+          "book": "core",
+          "page": "352-395"
         }
       },
       "effects": [],
@@ -304,7 +304,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -318,10 +318,6 @@
       "img": "icons/svg/shield.svg",
       "system": {
         "slug": "armour",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Бронированная мантия Астра Телепатика</p>",
         "gmNotes": "",
         "armourType": "flak",
@@ -364,6 +360,10 @@
           "worldName": "",
           "merits": [],
           "flaws": []
+        },
+        "source": {
+          "book": "core",
+          "page": "352-395"
         }
       },
       "effects": [],
@@ -379,7 +379,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -393,10 +393,6 @@
       "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-psyniscience-base",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Психическое чутьё</p>",
         "gmNotes": "",
         "key": "psyniscience",
@@ -410,7 +406,11 @@
         "bonus": 0,
         "descriptors": [],
         "grantedFree": true,
-        "xpPaid": 0
+        "xpPaid": 0,
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -425,7 +425,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -439,17 +439,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "psyker",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Псайкер</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -464,7 +464,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -478,17 +478,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "soul-bonded",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Духовные путы</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -503,7 +503,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -517,17 +517,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-senses",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        },
         "description": "<p>Сверхъестественные чувства (45)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 45,
         "targetCharacteristic": "",
-        "specialization": ""
+        "specialization": "",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        }
       },
       "effects": [],
       "folder": null,
@@ -542,7 +542,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.4.0",
+        "systemVersion": "0.5.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -562,7 +562,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

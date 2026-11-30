@@ -1,0 +1,39 @@
+{
+  "_id": "KN2Z7JC1TeTB1Guk",
+  "_key": "!items!KN2Z7JC1TeTB1Guk",
+  "name": "Приспособленный",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "slug": "mount-trait-sure-footed",
+    "description": "<p>Скакун игнорирует штрафы пересечённой местности в родном ландшафте (горы, джунгли, пустыни или снега).</p>",
+    "gmNotes": "",
+    "category": "creature",
+    "hasRating": false,
+    "rating": null,
+    "targetCharacteristic": "",
+    "specialization": "Местность",
+    "source": {
+      "book": "hammer",
+      "page": "135"
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 15600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

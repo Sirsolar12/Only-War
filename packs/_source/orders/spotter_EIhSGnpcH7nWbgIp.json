@@ -6,10 +6,6 @@
   "img": "icons/svg/horn.svg",
   "system": {
     "slug": "spotter",
-    "source": {
-      "book": "core",
-      "page": "90"
-    },
     "description": "<p>В контакте с товарищем Ратлинг получает бонусы от прицеливания, совершённого товарищем, при стрельбе из «Точного» оружия.</p>",
     "gmNotes": "",
     "orderType": "comrade",
@@ -26,7 +22,11 @@
     "prerequisites": "Специальность: Ратлинг",
     "active": false,
     "grantedFree": false,
-    "xpPaid": null
+    "xpPaid": null,
+    "source": {
+      "book": "core",
+      "page": "90"
+    }
   },
   "effects": [],
   "folder": null,
@@ -41,7 +41,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

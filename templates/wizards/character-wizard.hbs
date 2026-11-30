@@ -40,6 +40,14 @@
 
       <div class="ow-panel">
         <h3>{{localize "ONLY_WAR.Sheet.specialty"}}</h3>
+        <div class="ow-choice-banner ow-book-filter-bar">
+          <span>{{localize "ONLY_WAR.Common.type"}}:</span>
+          {{#each tierFilterButtons}}
+            <button type="button" class="ow-chip-btn {{#if active}}active{{/if}}" data-action="setTierFilter" data-tier="{{value}}">
+              {{localize label}}
+            </button>
+          {{/each}}
+        </div>
         {{#if specCharChoices.length}}
           <div class="ow-choice-banner">
             <span>{{localize "ONLY_WAR.Wizard.Character.pickSpecChar"}}:</span>
@@ -69,6 +77,7 @@
                 <strong>{{name}}</strong>
                 <span class="ow-badge">{{xpBudget}} {{localize "ONLY_WAR.Wizard.xpAbbr"}}</span>
               </div>
+              <div class="ow-source-tag">{{localize tierLabel}}</div>
               <div class="ow-option-desc">{{{description}}}</div>
             </div>
           {{/each}}

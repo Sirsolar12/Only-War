@@ -1,0 +1,99 @@
+{
+  "_id": "yP7Vkl43ZOSCDKsf",
+  "_key": "!journal!yP7Vkl43ZOSCDKsf",
+  "name": "Дополнение II: «Щит Человечества» — Вспомогательные войска, Сервиторы и Танки",
+  "pages": [
+    {
+      "_id": "1uX38tjwdtqkgNUI",
+      "_key": "!journal.pages!yP7Vkl43ZOSCDKsf.1uX38tjwdtqkgNUI",
+      "name": "Техножрецы, Министорум и Нелюди",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "\n            <h2>Специалисты поддержки («Щит Человечества», Главы I–III)</h2>\n            <ul>\n              <li><strong>Адептус Механикус:</strong> Продвинутые пути <em>Багряный идеал</em>, <em>Великий зодчий</em> и <em>Машиновед-примас</em>. Используют <strong>Интегрированное оружие</strong> (питающееся от конденсаторной катушки с бонусом к урону и пробиванию) и управляют <strong>Товарищами-сервиторами</strong> с помощью боевых и инженерных <strong>Директив сервиторов</strong>.</li>\n              <li><strong>Огрины:</strong> <em>Башковитый</em> (с кортикальным имплантатом), <em>Вышибала</em> и <em>Пушкарь</em>.</li>\n              <li><strong>Ратлинги:</strong> <em>Парень не промах</em>, <em>Следопыт</em> и <em>Шеф</em>.</li>\n              <li><strong>Адептус Министорум:</strong> <em>Пастырь-эрудит</em>, <em>Песнопевец покаяний</em>, <em>Пламенный проповедник</em> и <em>Прелат-воин</em>.</li>\n            </ul>\n          "
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "l8iI9g0hW3k0w2Zu",
+      "_key": "!journal.pages!yP7Vkl43ZOSCDKsf.l8iI9g0hW3k0w2Zu",
+      "name": "Бронетанковый парк Имперской Гвардии",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "\n            <h2>Расширенный парк бронетехники («Щит Человечества», Глава III)</h2>\n            <p>В компендиуме «Бестиарий и техника» доступны все 23 новые машины Имперской Гвардии: БРЭМ «Атлас», «Троянец», «Саламандра» (командная и разведывательная), «Страж-погрузчик», «Дьявольский пёс», «Гибельный волк», пять модификаций «Леман Русса» («Каратель», «Палач», «Истребитель», «Уничтожитель», «Разрушитель»), четыре артсистемы («Грифон», «Медуза», «Колосс», «Смертельный удар») и семь сверхтяжёлых машин на шасси «Гибельного клинка» («Гибельный молот», «Гибельный меч», «Роковой молот», «Карающий клинок», «Теневой меч», «Грозовой владыка», «Меч бури»), а также 14 штатных модификаций бронетехники!</p>\n          "
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 2000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.5.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "categories": [],
+  "folder": null,
+  "sort": 2100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.5.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

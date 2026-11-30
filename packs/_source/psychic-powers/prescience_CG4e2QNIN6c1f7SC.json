@@ -6,10 +6,6 @@
   "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "prescience",
-    "source": {
-      "book": "core",
-      "page": "227"
-    },
     "description": "<p>Направляя нити грядущего, псайкер даёт союзникам в радиусе действия бонус +2 × ПР ко всем тестам Ближнего и Дальнего боя.</p>",
     "gmNotes": "",
     "discipline": "divination",
@@ -40,6 +36,10 @@
       "penetration": 0,
       "penPerPR": 0,
       "qualities": {}
+    },
+    "source": {
+      "book": "core",
+      "page": "227"
     }
   },
   "effects": [],
@@ -55,7 +55,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.4.0",
+    "systemVersion": "0.5.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"
