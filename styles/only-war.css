@@ -728,3 +728,20 @@
 
 
 
+
+/* Stage 11: Tactical HUDs & Hololith Cogitator Mode */
+.ow-cockpit-hud .ow-hud-container,
+.ow-squad-hud .ow-squad-hud-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  padding: 0.45rem;
+}
+.ow-token-hud-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px;
+}
+body.ow-hololith-mode #board {
+  filter: sepia(100%) hue-rotate(85deg) saturate(260%) brightness(0.88) contrast(1.2);
+}

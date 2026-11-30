@@ -1,0 +1,66 @@
+<div class="ow-gm-console-body">
+  <div class="ow-panel">
+    <h4>{{localize "ONLY_WAR.GM.squadMatrix"}}</h4>
+    <table class="ow-table">
+      <thead>
+        <tr>
+          <th>{{localize "ONLY_WAR.Sheet.name"}}</th>
+          <th>ОЗ (Крит)</th>
+          <th>Уст</th>
+          <th>ОС</th>
+          <th>ОБ/ОП</th>
+          <th>Погл.</th>
+          <th>Бдит.</th>
+          <th>Товарищ</th>
+        </tr>
+      </thead>
+      <tbody>
+        {{#each squadRows}}
+          <tr>
+            <td><button type="button" class="ow-roll-link" data-action="openActorSheet" data-actor-id="{{this.id}}">{{this.name}}</button></td>
+            <td>{{this.wounds}} ({{this.critical}})</td>
+            <td>{{this.fatigue}}</td>
+            <td>{{this.fate}}</td>
+            <td>{{this.insanity}} / {{this.corruption}}</td>
+            <td>{{this.bodySoak}}</td>
+            <td>{{this.passiveAwareness}}</td>
+            <td>{{this.comrade}}</td>
+          </tr>
+        {{/each}}
+      </tbody>
+    </table>
+  </div>
+
+  <div class="ow-panel">
+    <h4>{{localize "ONLY_WAR.GM.blindAndRequestRolls"}}</h4>
+    <div class="ow-card-actions">
+      <button type="button" class="ow-mini-btn" data-action="blindGroupRoll" data-skill="awareness">👁 Тайная Бдительность</button>
+      <button type="button" class="ow-mini-btn" data-action="blindGroupRoll" data-skill="stealth">👣 Тайная Скрытность</button>
+      <button type="button" class="ow-mini-btn" data-action="blindGroupRoll" data-skill="psyniscience">🔮 Тайное Пси-чутьё</button>
+      <button type="button" class="ow-mini-btn" data-action="postRequestRoll" data-req="pinning">⚠ Подавление</button>
+      <button type="button" class="ow-mini-btn" data-action="postRequestRoll" data-req="fear1">💀 Страх (1)</button>
+      <button type="button" class="ow-mini-btn" data-action="postRequestRoll" data-req="fear3">💀 Страх (3)</button>
+      <button type="button" class="ow-mini-btn" data-action="postRequestRoll" data-req="gas">☣ Газ</button>
+    </div>
+  </div>
+
+  <div class="ow-panel">
+    <h4>{{localize "ONLY_WAR.GM.battlefieldDirector"}}</h4>
+    <div class="ow-form-inline">
+      <select name="barrageKey">
+        {{#each barrages}}
+          <option value="{{this.key}}">{{this.label}} ({{this.shells}}×, {{this.damageFormula}})</option>
+        {{/each}}
+      </select>
+      <button type="button" class="ow-btn" data-action="fireArtilleryBarrage">
+        <i class="fa-solid fa-explosion"></i> {{localize "ONLY_WAR.GM.fireBarrageBtn"}}
+      </button>
+    </div>
+    <div class="ow-card-actions">
+      <button type="button" class="ow-mini-btn" data-action="placeHazardZone" data-hazard="minefield">💣 Минное поле</button>
+      <button type="button" class="ow-mini-btn" data-action="placeHazardZone" data-hazard="promethiumFire">🔥 Пожар прометия</button>
+      <button type="button" class="ow-mini-btn" data-action="placeHazardZone" data-hazard="toxicGas">☣ Газовое облако</button>
+      <button type="button" class="ow-mini-btn" data-action="placeHazardZone" data-hazard="smoke">🌫 Дымовая завеса</button>
+    </div>
+  </div>
+</div>

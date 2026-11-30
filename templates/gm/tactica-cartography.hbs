@@ -1,0 +1,36 @@
+<div class="ow-cartography-body">
+  <div class="ow-panel">
+    <div class="ow-panel-header">
+      <h4>{{localize "ONLY_WAR.Cartography.hololithAndStaff"}}</h4>
+      <button type="button" class="ow-mini-btn {{#if hololithActive}}ow-badge--success{{/if}}" data-action="toggleHololith">
+        <i class="fa-solid fa-satellite-dish"></i> {{localize "ONLY_WAR.Cartography.hololithBtn"}}
+      </button>
+    </div>
+    <p>{{localize "ONLY_WAR.Cartography.hololithHint"}}</p>
+  </div>
+
+  <div class="ow-panel">
+    <h4>{{localize "ONLY_WAR.Cartography.engineerBrush"}}</h4>
+    <div class="ow-card-actions">
+      <button type="button" class="ow-mini-btn" data-action="stampEngineerBrush" data-preset="sandbags">🧱 Бруствер (8 ОБ)</button>
+      <button type="button" class="ow-mini-btn" data-action="stampEngineerBrush" data-preset="rockrete">🛡 Рокрит (16 ОБ)</button>
+      <button type="button" class="ow-mini-btn" data-action="stampEngineerBrush" data-preset="bunker">🏰 ДОТ (32 ОБ)</button>
+      <button type="button" class="ow-mini-btn" data-action="stampEngineerBrush" data-preset="wire">⛓ Колючая проволока</button>
+      <button type="button" class="ow-mini-btn" data-action="stampEngineerBrush" data-preset="promethiumBarrel">🛢 Бочки прометия</button>
+    </div>
+  </div>
+
+  <div class="ow-panel">
+    <h4>{{localize "ONLY_WAR.Cartography.skirmishGen"}}</h4>
+    <div class="ow-form-inline">
+      <select name="biomeKey">
+        {{#each biomes}}
+          <option value="{{this.key}}">{{this.label}}</option>
+        {{/each}}
+      </select>
+      <button type="button" class="ow-btn" data-action="runSkirmishGenerator">
+        <i class="fa-solid fa-map"></i> {{localize "ONLY_WAR.Cartography.generateMapBtn"}}
+      </button>
+    </div>
+  </div>
+</div>

@@ -1250,7 +1250,9 @@
       "dropRucksack": "Сбросить вещмешок (СвД)",
       "useGear": "Применить препарат / гаджет",
       "sustainPower": "Поддерживать",
-      "spawnCompanion": "Создать / Открыть спутника"
+      "spawnCompanion": "Создать / Открыть спутника",
+      "size": "Размер",
+      "reactionsLeft": "Реакции"
     },
     "Phenomena": {
       "darkForeboding": {
@@ -1679,6 +1681,55 @@
       "requestSupportBtn": "Запросить поддержку",
       "debriefHeader": "Послебоевой Рапорт Полковнику",
       "submitDebriefBtn": "Подать рапорт и выдать награды"
+    },
+    "HUD": {
+      "cockpitTitle": "Тактический пульт боя и техники",
+      "squadTitle": "Сводка отделения (Squad HUD)",
+      "selectTokenHint": "Выделите токен гвардейца или боевой машины на сцене."
+    },
+    "GM": {
+      "consoleTitle": "Пульт Мастера и Режиссёр Поля Боя",
+      "squadMatrix": "Живая матрица взвода",
+      "blindAndRequestRolls": "Тайные проверки и запросы бросков",
+      "battlefieldDirector": "Режиссёр артналётов и опасных зон",
+      "fireBarrageBtn": "Нанести удар по площади",
+      "screenTitle": "Интерактивная Ширма Мастера (F10)",
+      "combatQuickRef": "Памятка модификаторов боя и укрытий"
+    },
+    "Studio": {
+      "fearRating": "Рейтинг Страха",
+      "autoKillRF": "Авто-смерть на Праведном гневе",
+      "armourMode": "Режим брони НИП",
+      "importerTitle": "Импортёр текстовых статблоков d100",
+      "importerHeader": "Вставьте текст статблока НИП или Техники (RU / EN)",
+      "importBtn": "Разобрать и создать актёра",
+      "adversaryTitle": "Конструктор Врагов, Орд, Немезид и Асов",
+      "overlayTemplate": "Шаблон-накладка",
+      "threatLevel": "Уровень угрозы",
+      "createAdversaryBtn": "Создать противника",
+      "forgeTitle": "Оружейная Кузница Миров-Кузниц и Реликвий",
+      "forgeTradition": "Традиция Мира-Кузницы / Реликвия",
+      "forgeBtn": "Выковать предмет",
+      "effectBuilderTitle": "Визуальный конструктор ActiveEffect V2",
+      "effectTarget": "Модифицируемый параметр",
+      "applyEffectBtn": "Создать эффект",
+      "browserTitle": "Умный Браузер Компендиумов и Генератор Таблиц",
+      "searchPlaceholder": "Поиск по 1 438 документам…",
+      "searchBtn": "Найти",
+      "rollTableGen": "Быстрый генератор RollTable из строк",
+      "createTableBtn": "Создать таблицу"
+    },
+    "Cartography": {
+      "title": "Картографический Штаб «Tactica Imperialis»",
+      "hololithAndStaff": "Штабной Гололит когитатора",
+      "hololithBtn": "Режим Гололита",
+      "hololithHint": "Переключает тактический изумрудный светофильтр гололита для брифинга взвода.",
+      "engineerBrush": "Инженерная кисть укреплений и объектов",
+      "skirmishGen": "Процедурный генератор поля боя (7 биомов)",
+      "generateMapBtn": "Сгенерировать тактическую разметку"
+    },
+    "CombatStance": {
+      "overwatch": "Сверхбдительность"
     }
   }
 }

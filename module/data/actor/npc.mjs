@@ -75,6 +75,7 @@ export default class NpcData extends CreatureActorData {
     this.effectiveFearRating = Math.max(this.fearRating, this.traitsSummary?.fearRating ?? 0);
 
     // Horde bonus damage dice (1d10 per 10 full Magnitude, max +2d10)
+    this.horde.isHorde = Boolean(this.horde.enabled);
     if (this.horde.enabled) {
       this.horde.magnitude.value = Math.max(0, Math.min(this.horde.magnitude.max, this.horde.magnitude.value));
       this.horde.damageBonusDice = Math.min(2, Math.floor(this.horde.magnitude.value / 10));

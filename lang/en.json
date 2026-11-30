@@ -1250,7 +1250,9 @@
       "dropRucksack": "Drop Rucksack (Free)",
       "useGear": "Use Chem / Gadget",
       "sustainPower": "Sustain",
-      "spawnCompanion": "Spawn / Open Companion"
+      "spawnCompanion": "Spawn / Open Companion",
+      "size": "Size",
+      "reactionsLeft": "Reactions"
     },
     "Phenomena": {
       "darkForeboding": {
@@ -1679,6 +1681,55 @@
       "requestSupportBtn": "Request Support",
       "debriefHeader": "After-Action Debrief",
       "submitDebriefBtn": "Submit Debrief & Award Squad"
+    },
+    "HUD": {
+      "cockpitTitle": "Tactical Combat & Cockpit HUD",
+      "squadTitle": "Squad HUD",
+      "selectTokenHint": "Select a Guardsman or Vehicle token on the scene."
+    },
+    "GM": {
+      "consoleTitle": "GM Command Console & Battlefield Director",
+      "squadMatrix": "Live Squad Matrix",
+      "blindAndRequestRolls": "Blind Group Rolls & Request Rolls",
+      "battlefieldDirector": "Artillery Barrage & Hazard Director",
+      "fireBarrageBtn": "Launch Barrage",
+      "screenTitle": "Interactive GM Screen (F10)",
+      "combatQuickRef": "Combat & Cover Quick Reference"
+    },
+    "Studio": {
+      "fearRating": "Fear Rating",
+      "autoKillRF": "Auto-Kill on Righteous Fury",
+      "armourMode": "NPC Armour Mode",
+      "importerTitle": "d100 Text Statblock Importer",
+      "importerHeader": "Paste NPC or Vehicle Statblock Text (RU / EN)",
+      "importBtn": "Parse & Create Actor",
+      "adversaryTitle": "Adversary, Horde, Nemesis & Ace Workshop",
+      "overlayTemplate": "Overlay Template",
+      "threatLevel": "Threat Level",
+      "createAdversaryBtn": "Create Adversary",
+      "forgeTitle": "Forge-World Pattern & Relic Forge",
+      "forgeTradition": "Forge-World Tradition / Relic",
+      "forgeBtn": "Forge Item",
+      "effectBuilderTitle": "Visual ActiveEffect V2 Builder",
+      "effectTarget": "Target Attribute",
+      "applyEffectBtn": "Create Effect",
+      "browserTitle": "Smart Compendium Browser & RollTable Generator",
+      "searchPlaceholder": "Search across all 1,438 documents…",
+      "searchBtn": "Search",
+      "rollTableGen": "Instant RollTable Generator",
+      "createTableBtn": "Create RollTable"
+    },
+    "Cartography": {
+      "title": "Tactica Imperialis Cartography Suite",
+      "hololithAndStaff": "Cogitator Hololith Briefing",
+      "hololithBtn": "Hololith Mode",
+      "hololithHint": "Toggles emerald cogitator hololith scanfilter for operational briefings.",
+      "engineerBrush": "Combat Engineer Cover & Prop Stamps",
+      "skirmishGen": "Procedural Skirmish Battlefield Generator (7 Biomes)",
+      "generateMapBtn": "Generate Battlefield Layout"
+    },
+    "CombatStance": {
+      "overwatch": "Overwatch"
     }
   }
 }

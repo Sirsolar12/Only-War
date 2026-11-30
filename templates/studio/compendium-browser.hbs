@@ -1,0 +1,35 @@
+<div class="ow-studio-body">
+  <div class="ow-panel">
+    <div class="ow-form-inline">
+      <input type="text" name="q" value="{{query}}" placeholder="{{localize 'ONLY_WAR.Studio.searchPlaceholder'}}">
+      <select name="pack">
+        <option value="all">Все 12 компендиумов (1 438)</option>
+        {{#each packOptions}}
+          <option value="{{this.id}}" {{#if (eq ../selectedPack this.id)}}selected{{/if}}>{{this.label}}</option>
+        {{/each}}
+      </select>
+      <button type="button" class="ow-btn" data-action="applySearch">
+        <i class="fa-solid fa-magnifying-glass"></i> {{localize "ONLY_WAR.Studio.searchBtn"}}
+      </button>
+    </div>
+    <ul class="ow-item-list">
+      {{#each entries}}
+        <li class="ow-item-row">
+          <button type="button" class="ow-roll-link" data-action="openCompendiumDoc" data-uuid="{{this.uuid}}">{{this.name}}</button>
+          <span class="ow-item-sub">{{this.packLabel}}</span>
+        </li>
+      {{/each}}
+    </ul>
+  </div>
+
+  <div class="ow-panel">
+    <h4>{{localize "ONLY_WAR.Studio.rollTableGen"}}</h4>
+    <input type="text" name="rtTitle" value="Случайные находки на поле боя">
+    <textarea name="rtLines" rows="4" placeholder="Ящик сухого пайка&#10;Неразорвавшийся снаряд&#10;Вокс-передатчик сержанта"></textarea>
+    <div class="ow-card-actions">
+      <button type="button" class="ow-mini-btn" data-action="generateRollTable">
+        <i class="fa-solid fa-table-list"></i> {{localize "ONLY_WAR.Studio.createTableBtn"}}
+      </button>
+    </div>
+  </div>
+</div>

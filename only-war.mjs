@@ -1,7 +1,14 @@
 import {
   AdvancementManager,
+  AdversaryWorkshopApp,
+  ArmouryRelicForgeApp,
   CharacterSheet,
   CharacterWizard,
+  CombatCockpitHud,
+  CompendiumBrowserApp,
+  EffectBuilderApp,
+  GmCommandConsoleApp,
+  GmScreenApp,
   HighCommandVoxApp,
   MunitorumCampApp,
   NpcSheet,
@@ -9,9 +16,16 @@ import {
   OperationArchitectApp,
   RegimentSheet,
   RegimentWizard,
+  SquadHudApp,
+  StatblockImporterApp,
   VehicleSheet
 } from "./module/applications/_module.mjs";
+import { registerTokenAndCombatHudHooks } from "./module/applications/hud/token-combat-hooks.mjs";
 import { placeAreaRegion } from "./module/canvas/regions.mjs";
+import TacticaCartographyApp, * as tacticaCartography from "./module/canvas/tactica-cartography.mjs";
+import * as tacticalAuras from "./module/canvas/tactical-auras.mjs";
+import { registerOnlyWarTokenRuler } from "./module/canvas/token-ruler.mjs";
+import * as tokenRuler from "./module/canvas/token-ruler.mjs";
 import { ONLY_WAR, STATUS_EFFECTS, SYSTEM_ID } from "./module/config.mjs";
 import {
   AmmunitionData,
@@ -94,8 +108,21 @@ const PRELOAD_TEMPLATES = [
   "systems/only-war/templates/wizards/advancement-manager.hbs",
   "systems/only-war/templates/command/munitorum-camp.hbs",
   "systems/only-war/templates/command/operation-architect.hbs",
-  "systems/only-war/templates/command/high-command-vox.hbs"
+  "systems/only-war/templates/command/high-command-vox.hbs",
+  "systems/only-war/templates/hud/combat-cockpit-hud.hbs",
+  "systems/only-war/templates/hud/squad-hud.hbs",
+  "systems/only-war/templates/gm/gm-command-console.hbs",
+  "systems/only-war/templates/gm/gm-screen.hbs",
+  "systems/only-war/templates/gm/tactica-cartography.hbs",
+  "systems/only-war/templates/studio/statblock-importer.hbs",
+  "systems/only-war/templates/studio/adversary-workshop.hbs",
+  "systems/only-war/templates/studio/armoury-relic-forge.hbs",
+  "systems/only-war/templates/studio/effect-builder.hbs",
+  "systems/only-war/templates/studio/compendium-browser.hbs"
 ];
+
+let _cockpitHudInstance = null;
+let _squadHudInstance = null;
 
 Hooks.once("init", () => {
   CONFIG.ONLY_WAR = ONLY_WAR;
@@ -112,6 +139,9 @@ Hooks.once("init", () => {
     vehicleCombat,
     coverEnvironment,
     regimentLogistics,
+    tokenRuler,
+    tacticalAuras,
+    tacticaCartography,
     wizardLogic,
     rolls,
     placeAreaRegion,
@@ -121,12 +151,38 @@ Hooks.once("init", () => {
     MunitorumCampApp,
     OperationArchitectApp,
     HighCommandVoxApp,
+    CombatCockpitHud,
+    SquadHudApp,
+    GmCommandConsoleApp,
+    GmScreenApp,
+    TacticaCartographyApp,
+    StatblockImporterApp,
+    AdversaryWorkshopApp,
+    ArmouryRelicForgeApp,
+    EffectBuilderApp,
+    CompendiumBrowserApp,
     openRegimentWizard: (actor = null) => new RegimentWizard({ actor }).render({ force: true }),
     openCharacterWizard: (actor = null) => new CharacterWizard({ actor }).render({ force: true }),
     openAdvancementManager: actor => actor ? new AdvancementManager({ actor }).render({ force: true }) : null,
     openMunitorumCamp: (opts = {}) => new MunitorumCampApp(opts).render({ force: true }),
     openOperationArchitect: (opts = {}) => new OperationArchitectApp(opts).render({ force: true }),
-    openHighCommandVox: (opts = {}) => new HighCommandVoxApp(opts).render({ force: true })
+    openHighCommandVox: (opts = {}) => new HighCommandVoxApp(opts).render({ force: true }),
+    openCombatHud: () => {
+      _cockpitHudInstance ??= new CombatCockpitHud();
+      return _cockpitHudInstance.render({ force: true });
+    },
+    openSquadHud: () => {
+      _squadHudInstance ??= new SquadHudApp();
+      return _squadHudInstance.render({ force: true });
+    },
+    openGmConsole: () => new GmCommandConsoleApp().render({ force: true }),
+    openGmScreen: () => new GmScreenApp().render({ force: true }),
+    openCartography: () => new TacticaCartographyApp().render({ force: true }),
+    openStatblockImporter: () => new StatblockImporterApp().render({ force: true }),
+    openAdversaryWorkshop: () => new AdversaryWorkshopApp().render({ force: true }),
+    openArmouryForge: () => new ArmouryRelicForgeApp().render({ force: true }),
+    openEffectBuilder: (parentDoc = null) => new EffectBuilderApp({ parentDoc }).render({ force: true }),
+    openCompendiumBrowser: () => new CompendiumBrowserApp().render({ force: true })
   };
 
   // Custom Document classes
@@ -162,6 +218,22 @@ Hooks.once("init", () => {
   });
 
   registerOnlyWarRegionBehaviors();
+  registerOnlyWarTokenRuler();
+  registerTokenAndCombatHudHooks({
+    getCockpitHud: () => _cockpitHudInstance,
+    getSquadHud: () => _squadHudInstance
+  });
+
+  if (globalThis.game?.keybindings?.register) {
+    game.keybindings.register(SYSTEM_ID, "openGmScreen", {
+      name: "ONLY_WAR.GM.screenTitle",
+      editable: [{ key: "F10" }],
+      onDown: () => {
+        new GmScreenApp().render({ force: true });
+        return true;
+      }
+    });
+  }
 
   // Register ApplicationV2 Document Sheets (Foundry VTT v14)
   const { DocumentSheetConfig } = foundry.applications.apps;
