@@ -3,7 +3,7 @@
   "_key": "!items!8PNAEY0VVc7xz30Z",
   "name": "Пробивной лазпистолет",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "hotshot-laspistol",
     "description": "<p>Пробивной лазпистолет — стандартное вооружение Арсенала Империума.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!PSDWarQQonWiqTUD",
   "name": "Подствольный гранатомёт",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "aux-grenade-launcher",
     "description": "<p>Компактный однозарядный гранатомёт (45 м), закреплённый под стволом винтовки.</p>",

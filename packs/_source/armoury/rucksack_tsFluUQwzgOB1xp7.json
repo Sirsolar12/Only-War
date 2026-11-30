@@ -3,7 +3,7 @@
   "_key": "!items!tsFluUQwzgOB1xp7",
   "name": "Армейский ранец и спальник",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "rucksack",
     "description": "<p>Вместительный походный вещмешок на 30 кг снаряжения и одеяло.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!9jaV3B4SPL43uSYs",
   "name": "Затерявшиеся в Варпе",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "warp-delayed",
     "description": "<p><strong>В списках не значатся (+4 очка полка):</strong> любой дубль на тесте Снабжения означает автоматический провал из-за бюрократической путаницы эпох; старт с 1к5 очками безумия.</p>",

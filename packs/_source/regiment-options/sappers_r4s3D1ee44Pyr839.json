@@ -3,7 +3,7 @@
   "_key": "!items!r4s3D1ee44Pyr839",
   "name": "Сапёры",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "sappers",
     "description": "<p>Военные инженеры и минёры: +10 к возведению и подрыву укреплений, прокладке подкопов и обезвреживанию ловушек.</p>",

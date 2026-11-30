@@ -3,7 +3,7 @@
   "_key": "!items!EGelB4cPEryMP5xo",
   "name": "Засада",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-ambush",
     "description": "<p>Атаки по беззаботным (застигнутым врасплох) целям наносят +1 дополнительный урон за каждые 2 ступени успеха.</p>",

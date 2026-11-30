@@ -3,7 +3,7 @@
   "_key": "!items!1ej3qkKiQQZ6h7fu",
   "name": "Священные реликвии",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "sacred-relics-doctrine",
     "description": "<p>Отделение несёт в бой чтимый реликварий со святыми мощами (+10 против Страха и Подавления в радиусе видимости ковчега; утрата реликвии грозит бесчестьем).</p>",

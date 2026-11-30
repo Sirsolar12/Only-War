@@ -3,7 +3,7 @@
   "_key": "!items!T58ZslEWJZ8yu1E5",
   "name": "Модификация машины: Танковый авгур-сканер",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s5-veh-augur-array",
     "description": "<p>Бортовой радар засекает засады в 100 м и даёт +5 к стрельбе сквозь дым и туман.</p>",

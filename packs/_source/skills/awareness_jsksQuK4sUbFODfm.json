@@ -3,7 +3,7 @@
   "_key": "!items!jsksQuK4sUbFODfm",
   "name": "Бдительность",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "awareness",
     "description": "<p>Обнаружение засад, ловушек, скрытых врагов и чтение по губам.</p>",

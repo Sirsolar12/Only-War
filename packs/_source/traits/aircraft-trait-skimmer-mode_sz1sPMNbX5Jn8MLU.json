@@ -3,7 +3,7 @@
   "_key": "!items!sz1sPMNbX5Jn8MLU",
   "name": "Режим глиссера",
   "type": "trait",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "aircraft-trait-skimmer-mode",
     "description": "<p>Двигатели с изменяемым вектором тяги позволяют переключаться между скоростным самолётным полётом и режимом зависания глиссера у земли.</p>",

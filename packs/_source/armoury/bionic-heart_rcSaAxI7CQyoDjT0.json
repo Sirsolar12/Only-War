@@ -3,7 +3,7 @@
   "_key": "!items!rcSaAxI7CQyoDjT0",
   "name": "Бионическое сердце",
   "type": "cybernetic",
-  "img": "icons/svg/eye.svg",
+  "img": "systems/only-war/assets/icons/bionics.svg",
   "system": {
     "slug": "bionic-heart",
     "description": "<p>Добавляет +1 Очко Брони на корпус и даёт талант «Спринт».</p>",
@@ -31,7 +31,33 @@
       "page": "204-205"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "XX5KjpbyhZ99U1RE",
+      "_key": "!items.effects!rcSaAxI7CQyoDjT0.XX5KjpbyhZ99U1RE",
+      "name": "Бионическое сердце",
+      "img": "systems/only-war/assets/icons/bionics.svg",
+      "disabled": false,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.movement.bonus",
+            "type": "add",
+            "value": 1
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 19900,
   "ownership": {

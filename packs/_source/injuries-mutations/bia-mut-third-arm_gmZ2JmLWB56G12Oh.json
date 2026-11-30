@@ -3,7 +3,7 @@
   "_key": "!items!gmZ2JmLWB56G12Oh",
   "name": "Третья рука",
   "type": "injury",
-  "img": "icons/svg/biohazard.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "bia-mut-third-arm",
     "description": "<p>86–90: Дарует «Многорукое (3)» и «Автостабилизацию» при удержании тяжёлого оружия тремя руками, но требует перешивки любой брони (−1 ОБ).</p>",

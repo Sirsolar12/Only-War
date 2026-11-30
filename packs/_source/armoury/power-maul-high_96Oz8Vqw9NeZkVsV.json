@@ -3,7 +3,7 @@
   "_key": "!items!96Oz8Vqw9NeZkVsV",
   "name": "Силовая булава (полная мощность)",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "power-maul-high",
     "description": "<p>Силовая булава (полная мощность) — оружие ближнего боя (+ Бонус Силы к урону).</p>",

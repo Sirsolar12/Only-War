@@ -3,7 +3,7 @@
   "_key": "!items!kOb7RU2mAJ32evhl",
   "name": "Кортикальный имплантат «Башковитого»",
   "type": "cybernetic",
-  "img": "icons/svg/eye.svg",
+  "img": "systems/only-war/assets/icons/bionics.svg",
   "system": {
     "slug": "s5-bone-ead-implant",
     "description": "<p>Биохимический стимулятор коры мозга огринов: увеличивает Интеллект на +10 и позволяет отдавать тактические приказы.</p>",

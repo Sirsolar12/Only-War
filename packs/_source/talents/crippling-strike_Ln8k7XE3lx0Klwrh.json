@@ -3,7 +3,7 @@
   "_key": "!items!Ln8k7XE3lx0Klwrh",
   "name": "Калечащий удар",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "crippling-strike",
     "description": "<p>Рукопашные атаки персонажа увеличивают наносимый критический урон на +2 (или +4, если у цели не осталось ран).</p>",

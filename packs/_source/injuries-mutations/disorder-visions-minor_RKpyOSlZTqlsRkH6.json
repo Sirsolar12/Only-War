@@ -3,7 +3,7 @@
   "_key": "!items!RKpyOSlZTqlsRkH6",
   "name": "Видения и голоса (Малые)",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "disorder-visions-minor",
     "description": "<p>Шёпот павших товарищей и призрачные образы на краю зрения в минуты стресса (-10 к Бдительности).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!5iLv9T1e4TOaKDmL",
   "name": "Модификация машины: Бульдозерный отвал",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s5-veh-dozer-blade",
     "description": "<p>Позволяет танку без снижения скорости проходить завалы и баррикады и даёт +2 к лобовой броне от наземных мин и тарана.</p>",

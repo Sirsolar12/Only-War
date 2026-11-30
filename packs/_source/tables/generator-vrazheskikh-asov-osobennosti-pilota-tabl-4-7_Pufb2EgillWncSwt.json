@@ -2,7 +2,7 @@
   "_id": "Pufb2EgillWncSwt",
   "_key": "!tables!Pufb2EgillWncSwt",
   "name": "Генератор вражеских асов: Особенности пилота (Табл. 4-7)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Десять черт прославленных вражеских асов Внешнего фронта («Аэронавтика Империалис», Табл. 4-7).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1: Прирождённый хищник",
       "description": "<p>Ас получает +10 ко всем тестам при выполнении манёвра «Сесть на хвост» и никогда не теряет захваченную цель в облаках.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "2: Железные жилы",
       "description": "<p>Полностью игнорирует штрафы от Перегрузок (G-Force) вплоть до −30 при крутых виражах и выходе из пике.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         2,
@@ -66,7 +66,7 @@
       "name": "3: Снайпер небес",
       "description": "<p>Стрельба курсовым оружием самолёта получает свойство «Точное» и +2 к Бронебойности.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         3,
@@ -93,7 +93,7 @@
       "name": "4: Неуловимый призрак",
       "description": "<p>Один раз за раунд ас может выполнить реакцию уклонения самолёта («Бочка» / «Уход на солнце») с бонусом +15.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         4,
@@ -120,7 +120,7 @@
       "name": "5: Хозяин облаков",
       "description": "<p>Использует грозовые фронты и солнце себе на пользу: враги несут штраф −20 к обнаружению и наведению ракет.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         5,
@@ -147,7 +147,7 @@
       "name": "6: Сорвиголова бреющего полёта",
       "description": "<p>Не несёт штрафов за полёт на Сверхмалой высоте между зданиями и кронами и получает +10 к бомбометанию.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         6,
@@ -174,7 +174,7 @@
       "name": "7: Хладнокровный ветеран",
       "description": "<p>Иммунен к Страху и Подавлению; может тушить пожар и выводить машину из штопора с бонусом +20.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         7,
@@ -201,7 +201,7 @@
       "name": "8: Истребитель гигантов",
       "description": "<p>Специализируется на тяжёлых бомбардировщиках и «Валькириях»: +10 к попаданию и +2 к броскам критического урона по ним.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         8,
@@ -228,7 +228,7 @@
       "name": "9: Крылатый дуэлянт",
       "description": "<p>Вызывает лучшего имперского пилота на поединок по воксу, получая Переброс промахов против выбранного соперника.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         9,
@@ -255,7 +255,7 @@
       "name": "10: Легенда фронта",
       "description": "<p>Бросьте дважды по этой таблице (перебрасывая десятки) и увеличьте «Управление» и «Дальний бой» аса ещё на +10!</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         10,

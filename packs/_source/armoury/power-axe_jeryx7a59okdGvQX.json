@@ -3,7 +3,7 @@
   "_key": "!items!jeryx7a59okdGvQX",
   "name": "Силовой топор",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "power-axe",
     "description": "<p>Силовой топор — оружие ближнего боя (+ Бонус Силы к урону).</p>",

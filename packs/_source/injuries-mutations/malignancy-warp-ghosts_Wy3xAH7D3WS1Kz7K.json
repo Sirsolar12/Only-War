@@ -3,7 +3,7 @@
   "_key": "!items!Wy3xAH7D3WS1Kz7K",
   "name": "Призраки Варпа",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "malignancy-warp-ghosts",
     "description": "<p>Тени и отражения живут собственной зловещей жизнью (-10 к Товариществу с суеверными солдатами).</p>",

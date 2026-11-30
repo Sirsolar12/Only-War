@@ -3,7 +3,7 @@
   "_key": "!actors!A0fKdcQK6F1aEe2R",
   "name": "Гигантский полярный волк",
   "type": "npc",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!A0fKdcQK6F1aEe2R.ErwSP4y8DjFStYJg",
       "name": "Волчьи челюсти",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "fangs",
         "description": "<p>Волчьи челюсти</p>",
@@ -228,7 +228,7 @@
       "_key": "!actors.items!A0fKdcQK6F1aEe2R.5eFKUydRa5flgUaO",
       "name": "Густой ледяной мех",
       "type": "armour",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/only-war/assets/icons/flak-armour.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Густой ледяной мех</p>",
@@ -303,7 +303,7 @@
       "_key": "!actors.items!A0fKdcQK6F1aEe2R.3vfgRuWPGZnzyyC2",
       "name": "Бдительность",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-awareness-base",
         "description": "<p>Бдительность</p>",
@@ -349,7 +349,7 @@
       "_key": "!actors.items!A0fKdcQK6F1aEe2R.veUbC1ZagsEoq4Yv",
       "name": "Выживание",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-survival-base",
         "description": "<p>Выживание</p>",
@@ -395,7 +395,7 @@
       "_key": "!actors.items!A0fKdcQK6F1aEe2R.dumEdmgzOyhmfUQ6",
       "name": "Четвероногое",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "quadruped",
         "description": "<p>Четвероногое</p>",
@@ -434,7 +434,7 @@
       "_key": "!actors.items!A0fKdcQK6F1aEe2R.S1Yuzg1XJqT90kXJ",
       "name": "Верный (Скакун)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "mount-trait-loyal",
         "description": "<p>Верный (Скакун)</p>",
@@ -473,7 +473,7 @@
       "_key": "!actors.items!A0fKdcQK6F1aEe2R.QfD7LDTegGhMxMh6",
       "name": "Приспособленный (Льды и снега)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "mount-trait-sure-footed",
         "description": "<p>Приспособленный (Льды и снега)</p>",

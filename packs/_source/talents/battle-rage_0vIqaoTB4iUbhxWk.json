@@ -3,7 +3,7 @@
   "_key": "!items!0vIqaoTB4iUbhxWk",
   "name": "Боевая ярость",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "battle-rage",
     "description": "<p>Позволяет совершать реакцию «Парирование» в состоянии «Неистовства» и перебрасывать тесты выхода из ярости.</p>",

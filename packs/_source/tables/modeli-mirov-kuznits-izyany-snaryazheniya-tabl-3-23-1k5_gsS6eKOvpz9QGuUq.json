@@ -2,7 +2,7 @@
   "_id": "gsS6eKOvpz9QGuUq",
   "_key": "!tables!gsS6eKOvpz9QGuUq",
   "name": "Модели миров-кузниц: Изъяны снаряжения (Табл. 3-23, 1к5)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Каноническая таблица 3-23 («Молот Императора», 1к5 строк 1–5): особенности и изъяны массового производства.</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1: Громоздкая конструкция",
       "description": "<p>Вес предмета увеличен на 50%; его труднее спрятать (-10 к Скрытности / Ловкости рук).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "2: Капризный дух машины",
       "description": "<p>Оружие теряет «Надёжное» (или клинит на 94–100); снаряжение требует на 1 ЧД дольше на настройку.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         2,
@@ -66,7 +66,7 @@
       "name": "3: Нестандартный калибр / питание",
       "description": "<p>Требует особых запчастей и боеприпасов конкретной кузницы (-10 к Логистике пополнения).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         3,
@@ -93,7 +93,7 @@
       "name": "4: Шумная работа",
       "description": "<p>Громкий лязг, гул или выхлоп накладывают штраф -10 на тесты «Скрытности».</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         4,
@@ -120,7 +120,7 @@
       "name": "5: Грубая отделка",
       "description": "<p>Неудобные грани: при длительном ношении или провале на 3+ ступени вызывает -5 к следующей проверке.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         5,

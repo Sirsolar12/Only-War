@@ -65,6 +65,22 @@ export default class BaseOnlyWarActorSheet extends HandlebarsApplicationMixin(Ac
     return options;
   }
 
+  /** @override — Bind live instant sheet search/filter input (`[data-ow-sheet-search]`)! */
+  async _onRender(context, options) {
+    await super._onRender?.(context, options);
+    const searchInput = this.element?.querySelector?.("[data-ow-sheet-search]");
+    if (searchInput && !searchInput._owBound) {
+      searchInput._owBound = true;
+      searchInput.addEventListener("input", () => {
+        const q = searchInput.value.trim().toLowerCase();
+        for (const row of this.element.querySelectorAll(".ow-item-row, .ow-skill-row")) {
+          const text = (row.textContent || "").toLowerCase();
+          row.style.display = (!q || text.includes(q)) ? "" : "none";
+        }
+      });
+    }
+  }
+
   /** @override */
   _onFirstRender(context, options) {
     super._onFirstRender(context, options);

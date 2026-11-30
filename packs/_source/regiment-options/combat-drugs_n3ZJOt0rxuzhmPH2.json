@@ -3,7 +3,7 @@
   "_key": "!items!n3ZJOt0rxuzhmPH2",
   "name": "Боевые наркотики",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "combat-drugs",
     "description": "<p>В стандартный полковой набор входят инъектор и боевые стимуляторы.</p>",

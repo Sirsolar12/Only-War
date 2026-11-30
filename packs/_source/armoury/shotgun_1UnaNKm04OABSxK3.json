@@ -3,7 +3,7 @@
   "_key": "!items!1UnaNKm04OABSxK3",
   "name": "Дробовик",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "shotgun",
     "description": "<p>Дробовик — стандартное вооружение Арсенала Империума.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!z7OzsrLkDBQ3tgcE",
   "name": "Пылкая преданность",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "fierce-loyalty",
     "description": "<p>Если товарищ Огрина в ближнем бою вне контакта с Огрином, Огрин впадает в «Неистовство» и получает дополнительно +10 к Силе и Выносливости.</p>",
@@ -28,7 +28,33 @@
       "page": "88"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "UUe4iOv6udhljyTI",
+      "_key": "!items.effects!z7OzsrLkDBQ3tgcE.UUe4iOv6udhljyTI",
+      "name": "Пылкая преданность",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 1900,
   "ownership": {

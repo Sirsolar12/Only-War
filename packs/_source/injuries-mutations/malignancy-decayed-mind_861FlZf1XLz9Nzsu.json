@@ -3,7 +3,7 @@
   "_key": "!items!861FlZf1XLz9Nzsu",
   "name": "Угасание разума",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "malignancy-decayed-mind",
     "description": "<p>Порча разъедает рассудок: Интеллект снижается на 1к10.</p>",

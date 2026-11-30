@@ -3,7 +3,7 @@
   "_key": "!items!HlWOOCNdB03fFibl",
   "name": "Ремесленный (Вспомогательный) механодендрит",
   "type": "cybernetic",
-  "img": "icons/svg/eye.svg",
+  "img": "systems/only-war/assets/icons/bionics.svg",
   "system": {
     "slug": "utility-mechadendrite",
     "description": "<p>Универсальное инженерное щупальце (+10 к «Технологии», кадило с благовониями и защитный разрядник).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!gs0ElTFLG3eaDoLj",
   "name": "Не спать!",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "eyes-open",
     "description": "<p>Общий приказ: предупреждение о засаде позволяет союзникам и товарищам действовать нормально в раунде внезапности при успешном тесте Бдительности.</p>",
@@ -28,7 +28,33 @@
       "page": "95"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "ad4pWu545EkVIU0Z",
+      "_key": "!items.effects!gs0ElTFLG3eaDoLj.ad4pWu545EkVIU0Z",
+      "name": "Не спать!",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 9300,
   "ownership": {

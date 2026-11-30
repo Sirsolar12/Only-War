@@ -3,7 +3,7 @@
   "_key": "!items!zrlXLkRMxg4MNtbB",
   "name": "Ручной огнемёт",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "hand-flamer",
     "description": "<p>Ручной огнемёт — стандартное вооружение Арсенала Империума.</p>",

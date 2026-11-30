@@ -3,7 +3,7 @@
   "_key": "!items!U8ubcDe2idz4Q08d",
   "name": "Дымовая граната",
   "type": "weapon",
-  "img": "icons/svg/explosion.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "smoke-grenade",
     "description": "<p>Дымовая граната — взрывчатый боеприпас Муниторума.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!1dndoiOlNv0DTn3o",
   "name": "Сломленные потерями",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "scarred-by-loss",
     "description": "<p><strong>Психическая травма (+2 очка полка):</strong> 1к10 стартовых очков безумия; при провале теста Силы Воли на 3+ ступени боец оглушён до конца следующего хода.</p>",

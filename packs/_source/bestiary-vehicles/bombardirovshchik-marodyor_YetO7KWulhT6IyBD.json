@@ -3,7 +3,7 @@
   "_key": "!actors!YetO7KWulhT6IyBD",
   "name": "Бомбардировщик «Мародёр»",
   "type": "vehicle",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/aircraft-valkyrie.svg",
   "system": {
     "category": "aircraft",
     "locomotion": "aircraft",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!YetO7KWulhT6IyBD.sEn4q8A33f3MHEEn",
       "name": "Носовая спаренная лазпушка",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "marauder-nose-lascannon",
         "description": "<p>Бортовое вооружение «Носовая спаренная лазпушка» (nose).</p>",
@@ -184,7 +184,7 @@
       "_key": "!actors.items!YetO7KWulhT6IyBD.2UjXPcNuHZv1uUgE",
       "name": "Верхняя и кормовая турели спаренных тяж. болтеров",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/bolter.svg",
       "system": {
         "slug": "marauder-turret-bolters",
         "description": "<p>Бортовое вооружение «Верхняя и кормовая турели спаренных тяж. болтеров» (turret).</p>",
@@ -263,7 +263,7 @@
       "_key": "!actors.items!YetO7KWulhT6IyBD.9kDo7JtZ87RBpfOo",
       "name": "Бомбовая нагрузка «Мародёра»",
       "type": "weapon",
-      "img": "icons/svg/explosion.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "marauder-bomb-bay",
         "description": "<p>Бортовое вооружение «Бомбовая нагрузка «Мародёра»» (bombBay).</p>",
@@ -336,7 +336,7 @@
       "_key": "!actors.items!YetO7KWulhT6IyBD.El4jpCc7rc3iVWkp",
       "name": "Самолёт",
       "type": "trait",
-      "img": "icons/svg/wing.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "aircraft-trait-aircraft",
         "description": "<p>Самолёт</p>",
@@ -375,7 +375,7 @@
       "_key": "!actors.items!YetO7KWulhT6IyBD.n2mfBxQY5kDMjuE5",
       "name": "Выход на орбиту",
       "type": "trait",
-      "img": "icons/svg/wing.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "aircraft-trait-orbital-capable",
         "description": "<p>Выход на орбиту</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!aiW7lI1MyLWMBJ49",
   "name": "Дуэль",
   "type": "order",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "duel-stance",
     "description": "<p><strong>Стойка поединщика (Свободное действие в поединке 1 на 1):</strong> пока ни одна сторона не вмешивается извне, дуэлянт получает +10 к Парированию против своего визави и +1 Ступень Успеха при встречных рукопашных проверках; нарушение чести поединка соратниками лишает сторону боевого духа (−10 к СВ отряда).</p>",
@@ -28,7 +28,33 @@
       "page": "51"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "wdXOQ0DrR8EHPgWA",
+      "_key": "!items.effects!aiW7lI1MyLWMBJ49.wdXOQ0DrR8EHPgWA",
+      "name": "Дуэль",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 16700,
   "ownership": {

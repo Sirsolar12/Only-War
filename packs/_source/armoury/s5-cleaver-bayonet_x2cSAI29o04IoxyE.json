@@ -3,7 +3,7 @@
   "_key": "!items!x2cSAI29o04IoxyE",
   "name": "Тяжёлый штык-тесак",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s5-cleaver-bayonet",
     "description": "<p>Широкий пилообразный тесак под стволом (1к10+1 Р, ББ 1 в рукопашной и для рубки колючей проволоки).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!Ne7TNkq2fH6i3bkW",
   "name": "Лазутчики",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "infiltrators",
     "description": "<p>При совместной скрытности отделения двое и более бойцов могут использовать наилучший показатель Ловкости в группе для тестов «Скрытности».</p>",

@@ -28,6 +28,17 @@ import { placeAreaRegion } from "../canvas/regions.mjs";
  * Custom Actor Document class for Only War (Foundry VTT v14).
  */
 export default class OnlyWarActor extends Actor {
+  static getDefaultArtwork(actorData = {}) {
+    const map = {
+      character: "systems/only-war/assets/icons/guardsman.svg",
+      npc: "systems/only-war/assets/icons/adversary.svg",
+      vehicle: "systems/only-war/assets/icons/tank-chimera.svg",
+      regiment: "systems/only-war/assets/icons/regiment-banner.svg"
+    };
+    const img = map[actorData.type] || "systems/only-war/assets/icons/guardsman.svg";
+    return { img, texture: { src: img } };
+  }
+
   /** @override */
   async _preCreate(data, options, user) {
     const allowed = await super._preCreate(data, options, user);
@@ -475,11 +486,12 @@ export default class OnlyWarActor extends Actor {
           if (ef.flags?.["only-war"]?.chemKey) await ef.delete();
         }
       } else if (chem.changes.length > 0) {
+        const chemMods = chem.changes;
         await ActiveEffect.implementation.create(
           {
             name: item.name,
-            img: item.img || "icons/svg/regen.svg",
-            system: { changes: chem.changes },
+            img: item.img || "systems/only-war/assets/icons/medikit-chem.svg",
+            system: { changes: chemMods },
             flags: { "only-war": { chemKey: chem.matchedKey } }
           },
           { parent: this }

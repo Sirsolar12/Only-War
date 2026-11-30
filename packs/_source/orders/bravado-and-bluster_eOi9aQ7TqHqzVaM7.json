@@ -3,7 +3,7 @@
   "_key": "!items!eOi9aQ7TqHqzVaM7",
   "name": "Хвастовство и бравада",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "bravado-and-bluster",
     "description": "<p>Каждый помогающий товарищ даёт Шефу +10 к тестам «Обаяния», «Обмана», «Торговли» и «Запугивания».</p>",
@@ -28,7 +28,33 @@
       "page": "72"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "NVSP54jHr8tHu5l6",
+      "_key": "!items.effects!eOi9aQ7TqHqzVaM7.NVSP54jHr8tHu5l6",
+      "name": "Хвастовство и бравада",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 8000,
   "ownership": {

@@ -3,7 +3,7 @@
   "_key": "!items!5MJqxzsXouTumCuq",
   "name": "Цепной нож",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "chainknife",
     "description": "<p>Цепной нож — оружие ближнего боя (+ Бонус Силы к урону).</p>",

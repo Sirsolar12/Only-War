@@ -3,7 +3,7 @@
   "_key": "!items!vR9z8pKxFT3XS7dR",
   "name": "Мастер лазерного оружия",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-las-weapon-mastery",
     "description": "<p>Увеличивает урон лазерного оружия на +1 за каждые 2 ступени успеха в тесте Дальнего боя.</p>",

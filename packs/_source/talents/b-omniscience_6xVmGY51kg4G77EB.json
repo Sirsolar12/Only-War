@@ -3,7 +3,7 @@
   "_key": "!items!6xVmGY51kg4G77EB",
   "name": "Всеведение",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "b-omniscience",
     "description": "<p>Трата 1 Очка Судьбы в начале встречи добавляет +ПР к Инициативе и позволяет раз за встречу заменить результат любого своего броска к100 на значение Силы Воли.</p>",

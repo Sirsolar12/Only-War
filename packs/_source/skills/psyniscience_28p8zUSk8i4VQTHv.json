@@ -3,7 +3,7 @@
   "_key": "!items!28p8zUSk8i4VQTHv",
   "name": "Психическое чутьё",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "psyniscience",
     "description": "<p>Ощущение потоков Имматериума, обнаружение псайкеров, демонов и разрывов Варпа.</p>",

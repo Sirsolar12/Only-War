@@ -2,7 +2,7 @@
   "_id": "9IA6lLEDw54519EV",
   "_key": "!tables!9IA6lLEDw54519EV",
   "name": "Побочные эффекты боевых стимуляторов и наркотиков (Табл. 3-15)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Откат и привыкание при злоупотреблении препаратами Таблицы 3-14 («Братья по оружию», Глава III).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1–3: Тремор и жажда",
       "description": "<p>Штраф −10 к Ловкости и Дальнему бою на 1к5 часов.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "4–6: Химическое истощение",
       "description": "<p>Персонаж немедленно получает 2 уровня Усталости, снимаемые только полным сном.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         4,
@@ -66,7 +66,7 @@
       "name": "7–8: Психотическая вспышка",
       "description": "<p>1к5 Очков Безумия и приступ подозрительности или ярости на 10 минут.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         7,
@@ -93,7 +93,7 @@
       "name": "9–10: Стойкая зависимость",
       "description": "<p>Без новой дозы каждые 24 часа все характеристики получают штраф −10 до прохождения курса детоксикации.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         9,

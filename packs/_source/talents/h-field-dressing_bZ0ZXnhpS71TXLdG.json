@@ -3,7 +3,7 @@
   "_key": "!items!bZ0ZXnhpS71TXLdG",
   "name": "Мгновенная перевязка",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-field-dressing",
     "description": "<p>При успешном оказании Первой помощи («Медика») одновременно останавливает Кровопотерю у пациента.</p>",

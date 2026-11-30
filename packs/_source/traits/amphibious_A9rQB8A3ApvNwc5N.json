@@ -3,7 +3,7 @@
   "_key": "!items!A9rQB8A3ApvNwc5N",
   "name": "Амфибия",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "amphibious",
     "description": "<p>Существо одинаково свободно дышит воздухом и под водой.</p>",

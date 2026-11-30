@@ -3,7 +3,7 @@
   "_key": "!items!uyBh1OyfREwwXgn5",
   "name": "Обыденное знание",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "common-lore",
     "description": "<p>Повседневные знания об организациях, истории, войнах и устройстве Империума.</p>",

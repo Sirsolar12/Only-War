@@ -3,7 +3,7 @@
   "_key": "!items!rpBui6uqDCVrYJ5W",
   "name": "Оружейный бронещиток",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s5-gun-shield",
     "description": "<p>Наствольный стальной щиток даёт стрелку +2 Очка Брони на руки и голову/корпус при стрельбе с упора.</p>",

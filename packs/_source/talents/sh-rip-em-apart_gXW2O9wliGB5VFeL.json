@@ -3,7 +3,7 @@
   "_key": "!items!gXW2O9wliGB5VFeL",
   "name": "Рви их на части!",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-rip-em-apart",
     "description": "<p>За трату 1 Очка Судьбы при критическом ударе в ближнем бою огрин добавляет свой полный Бонус Силы к броску по таблице Критического урона.</p>",

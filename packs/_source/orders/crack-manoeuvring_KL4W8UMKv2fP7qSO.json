@@ -3,7 +3,7 @@
   "_key": "!items!KL4W8UMKv2fP7qSO",
   "name": "Резкий разворот",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "crack-manoeuvring",
     "description": "<p>Когда Танковый ас и его товарищ находятся в одной машине, водитель получает +10 ко всем тестам маневрирования и уклонения техники.</p>",
@@ -28,7 +28,33 @@
       "page": "76"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "U8Yxya1XDKbbKKUu",
+      "_key": "!items.effects!KL4W8UMKv2fP7qSO.U8Yxya1XDKbbKKUu",
+      "name": "Резкий разворот",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 5800,
   "ownership": {

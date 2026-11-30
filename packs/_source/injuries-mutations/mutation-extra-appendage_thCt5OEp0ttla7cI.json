@@ -3,7 +3,7 @@
   "_key": "!items!thCt5OEp0ttla7cI",
   "name": "Лишняя конечность",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "mutation-extra-appendage",
     "description": "<p>Вырастает дополнительная рука или щупальце, дающее особенность «Многорукое (3)».</p>",

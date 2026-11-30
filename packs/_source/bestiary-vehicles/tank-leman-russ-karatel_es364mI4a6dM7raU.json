@@ -3,7 +3,7 @@
   "_key": "!actors!es364mI4a6dM7raU",
   "name": "Танк «Леман Русс Каратель»",
   "type": "vehicle",
-  "img": "icons/svg/tank.svg",
+  "img": "systems/only-war/assets/icons/tank-chimera.svg",
   "system": {
     "category": "ground",
     "locomotion": "tracked",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!es364mI4a6dM7raU.euRK0JFerQPfpoD0",
       "name": "Роторная пушка «Каратель»",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "punisher-gatling",
         "description": "<p>Бортовое орудие «Роторная пушка «Каратель»».</p>",
@@ -208,7 +208,7 @@
       "_key": "!actors.items!es364mI4a6dM7raU.KEY1cGVNSGBi87In",
       "name": "Курсовой тяжёлый болтер",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/bolter.svg",
       "system": {
         "slug": "hull-heavy-bolter",
         "description": "<p>Бортовое орудие «Курсовой тяжёлый болтер».</p>",
@@ -297,7 +297,7 @@
       "_key": "!actors.items!es364mI4a6dM7raU.KlD59PunwFP5Y3gI",
       "name": "Гусеничная техника",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "tracked-vehicle",
         "description": "<p>Гусеничная техника</p>",
@@ -336,7 +336,7 @@
       "_key": "!actors.items!es364mI4a6dM7raU.Z9T4PD9EAlQOOUMt",
       "name": "Усиленная броня",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "reinforced-armour",
         "description": "<p>Усиленная броня</p>",

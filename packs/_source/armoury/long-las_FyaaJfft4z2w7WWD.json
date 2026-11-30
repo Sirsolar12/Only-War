@@ -3,7 +3,7 @@
   "_key": "!items!FyaaJfft4z2w7WWD",
   "name": "Длиннолаз",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "long-las",
     "description": "<p>Длиннолаз — стандартное вооружение Арсенала Империума.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!yDu3bVkfLMnyN2xh",
   "name": "Истребительный полк",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "hunter-killer",
     "description": "<p>Мобильные противотанковые и ударные экипажи шагоходов «Страж» и огнемётных машин «Цербер».</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!fM88KmjbB9FYWw40",
   "name": "Привычка к пустоте",
   "type": "trait",
-  "img": "icons/svg/aura.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "creature-trait-void-accustomed",
     "description": "<p>Существо привычно к невесомости и низкой гравитации, не несёт штрафов при манёврах в вакууме и герметичных отсеках станций.</p>",

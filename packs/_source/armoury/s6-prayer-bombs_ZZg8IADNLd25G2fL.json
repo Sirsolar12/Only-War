@@ -3,7 +3,7 @@
   "_key": "!items!ZZg8IADNLd25G2fL",
   "name": "Бомбы-молитвы",
   "type": "weapon",
-  "img": "icons/svg/explosion.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s6-prayer-bombs",
     "description": "<p>Авиабомбы Министорума с вокс-сиренами литаний и святым серебром: «Освящённое», накладывают штраф −10 к СВ еретиков и демонов.</p>",

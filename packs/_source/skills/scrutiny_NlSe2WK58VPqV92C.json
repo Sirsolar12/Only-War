@@ -3,7 +3,7 @@
   "_key": "!items!NlSe2WK58VPqV92C",
   "name": "Проницательность",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "scrutiny",
     "description": "<p>Чтение языка тела, распознавание лжи и скрытых мотивов собеседника.</p>",

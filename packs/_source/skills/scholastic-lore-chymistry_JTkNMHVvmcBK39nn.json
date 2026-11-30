@@ -3,7 +3,7 @@
   "_key": "!items!JTkNMHVvmcBK39nn",
   "name": "Учёное знание (Химия)",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "scholastic-lore-chymistry",
     "description": "<p>Специализированное умение «Учёное знание (Химия)».</p>",

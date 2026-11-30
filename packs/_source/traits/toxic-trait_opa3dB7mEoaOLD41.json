@@ -3,7 +3,7 @@
   "_key": "!items!opa3dB7mEoaOLD41",
   "name": "Токсичное",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "toxic-trait",
     "description": "<p>Успешно ранивший существо в рукопашной проходит тест Выносливости со штрафом -10 × рейтинг или получает 1к10 прямого урона.</p>",

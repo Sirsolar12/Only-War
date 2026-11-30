@@ -3,7 +3,7 @@
   "_key": "!items!vKhpDOhSVkd4l8Za",
   "name": "Немощная плоть",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "malignancy-frail",
     "description": "<p>Порча подтачивает здоровье: Выносливость снижается на 1к10.</p>",

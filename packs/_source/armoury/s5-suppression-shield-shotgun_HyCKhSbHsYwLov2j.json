@@ -3,7 +3,7 @@
   "_key": "!items!HyCKhSbHsYwLov2j",
   "name": "Подавляющий щит со встроенным дробовиком",
   "type": "weapon",
-  "img": "icons/svg/gun.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s5-suppression-shield-shotgun",
     "description": "<p>Штурмовой щит (+2 ОБ руке и корпусу) с интегрированным короткоствольным дробовиком.</p>",

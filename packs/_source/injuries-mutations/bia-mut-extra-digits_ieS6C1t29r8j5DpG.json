@@ -3,7 +3,7 @@
   "_key": "!items!ieS6C1t29r8j5DpG",
   "name": "Лишние пальцы",
   "type": "injury",
-  "img": "icons/svg/biohazard.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "bia-mut-extra-digits",
     "description": "<p>61–65: На руках или ногах отрастает 1к5−1 (мин. 1) лишних пальцев — явное клеймо мутанта в глазах Комиссариата и Экклезиархии.</p>",

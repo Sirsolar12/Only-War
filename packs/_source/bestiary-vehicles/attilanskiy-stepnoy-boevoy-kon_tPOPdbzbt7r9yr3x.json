@@ -3,7 +3,7 @@
   "_key": "!actors!tPOPdbzbt7r9yr3x",
   "name": "Аттиланский степной боевой конь",
   "type": "npc",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!tPOPdbzbt7r9yr3x.ThajgFbmwEStZF04",
       "name": "Стальные подковы",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "hooves",
         "description": "<p>Стальные подковы</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!tPOPdbzbt7r9yr3x.VIVp47c7XvVsG2Op",
       "name": "Атлетика",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-athletics-base",
         "description": "<p>Атлетика</p>",
@@ -271,7 +271,7 @@
       "_key": "!actors.items!tPOPdbzbt7r9yr3x.eBxS6ySlBNoc66ia",
       "name": "Выживание",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-survival-base",
         "description": "<p>Выживание</p>",
@@ -317,7 +317,7 @@
       "_key": "!actors.items!tPOPdbzbt7r9yr3x.ohh313D5vJkhqJkR",
       "name": "Четвероногое",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "quadruped",
         "description": "<p>Четвероногое</p>",
@@ -356,7 +356,7 @@
       "_key": "!actors.items!tPOPdbzbt7r9yr3x.P0HZMONYNqF8A2dw",
       "name": "Верный (Скакун)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "mount-trait-loyal",
         "description": "<p>Верный (Скакун)</p>",
@@ -395,7 +395,7 @@
       "_key": "!actors.items!tPOPdbzbt7r9yr3x.KplxGD4QRJ42z2Mg",
       "name": "Рождённый под седлом",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "mount-trait-born-mount",
         "description": "<p>Рождённый под седлом</p>",

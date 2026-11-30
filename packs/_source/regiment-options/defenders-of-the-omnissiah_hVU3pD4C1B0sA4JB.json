@@ -3,7 +3,7 @@
   "_key": "!items!hVU3pD4C1B0sA4JB",
   "name": "Защитники Омниссии",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "defenders-of-the-omnissiah",
     "description": "<p>Полки, связанные священными клятвами с Культом Машины и обученные литаниям ухода за духами оружия (склонность «Техника»).</p>",

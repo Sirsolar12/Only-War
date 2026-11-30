@@ -3,7 +3,7 @@
   "_key": "!items!VdgNJHrlAsnuIxe2",
   "name": "Меткий выстрел",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "deadeye-shot",
     "description": "<p>Снижает штраф за объявленный выстрел в дистанционном бою с -20 до -10.</p>",

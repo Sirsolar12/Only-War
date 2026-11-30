@@ -3,7 +3,7 @@
   "_key": "!items!Je2P51e5Pj1k3V2T",
   "name": "Землепроходец",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "terrain-expert",
     "description": "<p>В контакте с товарищем Разведчик получает +10 к «Скрытности» и «Выживанию», а враги несут штраф -20 на выслеживание отряда.</p>",
@@ -28,7 +28,33 @@
       "page": "68"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "Q3U9QERUnt9SvxC1",
+      "_key": "!items.effects!Je2P51e5Pj1k3V2T.Q3U9QERUnt9SvxC1",
+      "name": "Землепроходец",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 5400,
   "ownership": {

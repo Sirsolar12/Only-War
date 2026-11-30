@@ -3,7 +3,7 @@
   "_key": "!items!r41sm4u0iHpUwTx4",
   "name": "Ракетная установка",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/bolter.svg",
   "system": {
     "slug": "missile-launcher",
     "description": "<p>Ракетная установка — стандартное вооружение Арсенала Империума.</p>",

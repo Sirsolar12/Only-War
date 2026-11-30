@@ -3,7 +3,7 @@
   "_key": "!actors!Z8E4f1aMaN3901ix",
   "name": "Сверхтяжёлый осадный танк «Карающий клинок» («Хеллхаммер»)",
   "type": "vehicle",
-  "img": "icons/svg/tank.svg",
+  "img": "systems/only-war/assets/icons/tank-chimera.svg",
   "system": {
     "category": "ground",
     "locomotion": "tracked",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!Z8E4f1aMaN3901ix.8imcwoXBTxGlfZhr",
       "name": "Пушка «Адский молот»",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/bolter.svg",
       "system": {
         "slug": "hellhammer-cannon",
         "description": "<p>Бортовое орудие «Пушка «Адский молот»».</p>",
@@ -211,7 +211,7 @@
       "_key": "!actors.items!Z8E4f1aMaN3901ix.LbXAyinQ1raa1fxb",
       "name": "Курсовое орудие «Разрушитель»",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/bolter.svg",
       "system": {
         "slug": "demolisher-hull",
         "description": "<p>Бортовое орудие «Курсовое орудие «Разрушитель»».</p>",
@@ -300,7 +300,7 @@
       "_key": "!actors.items!Z8E4f1aMaN3901ix.JQ3FcUOoGi2Oj45E",
       "name": "Сверхтяжёлая техника",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "super-heavy",
         "description": "<p>Сверхтяжёлая техника</p>",
@@ -339,7 +339,7 @@
       "_key": "!actors.items!Z8E4f1aMaN3901ix.eoNr48B9myEf5dlp",
       "name": "Усиленная броня",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "reinforced-armour",
         "description": "<p>Усиленная броня</p>",

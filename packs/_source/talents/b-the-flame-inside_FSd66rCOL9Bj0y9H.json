@@ -3,7 +3,7 @@
   "_key": "!items!FSd66rCOL9Bj0y9H",
   "name": "Внутреннее пламя",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "b-the-flame-inside",
     "description": "<p>Очищающий внутренний жар позволяет перебрасывать броски на Мутации и даёт +10 к сопротивлению холоду и скверне плоти.</p>",

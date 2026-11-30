@@ -3,7 +3,7 @@
   "_key": "!items!b4fUt9eVoJkWI3bF",
   "name": "Фобия (Малая)",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "disorder-phobia-minor",
     "description": "<p>Навязчивый страх перед конкретным объектом или явлением (темнота, трупы, псайкеры): тест Страха (1) при столкновении.</p>",

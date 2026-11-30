@@ -3,7 +3,7 @@
   "_key": "!items!CoNTak0QY1oSrvND",
   "name": "Помоги ему!",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "back-them-up",
     "description": "<p>Герой временно прикомандировывает своих товарищей к другим персонажам отделения (+5 к их тестам против Страха и Подавления за каждого товарища).</p>",
@@ -28,7 +28,33 @@
       "page": "52"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "0Pp67RwJRGJoGm41",
+      "_key": "!items.effects!CoNTak0QY1oSrvND.0Pp67RwJRGJoGm41",
+      "name": "Помоги ему!",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 4500,
   "ownership": {

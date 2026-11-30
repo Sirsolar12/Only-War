@@ -3,7 +3,7 @@
   "_key": "!items!VpcKuXDgG2SIoft1",
   "name": "Корабль",
   "type": "trait",
-  "img": "icons/svg/castle.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "vehicle-trait-watercraft",
     "description": "<p>Водное судно: передвигается исключительно по рекам, озёрам и морям; потеря целостности корпуса приводит к затоплению.</p>",

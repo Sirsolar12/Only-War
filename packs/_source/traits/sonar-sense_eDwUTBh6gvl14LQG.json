@@ -3,7 +3,7 @@
   "_key": "!items!eDwUTBh6gvl14LQG",
   "name": "Сонар",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "sonar-sense",
     "description": "<p>Эхолокация твёрдых объектов в радиусе 30 метров.</p>",

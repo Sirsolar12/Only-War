@@ -3,7 +3,7 @@
   "_key": "!items!6mOKCj4yQCr6vARX",
   "name": "Варп-чутьё",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "warp-sense",
     "description": "<p>Позволяет проходить пассивные тесты «Психического чутья» в качестве Свободного действия.</p>",

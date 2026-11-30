@@ -3,7 +3,7 @@
   "_key": "!items!OPhotLcA01jsFDNf",
   "name": "Дозатор токсина",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "tox-dispenser",
     "description": "<p>За ЧД подаёт яд на лезвие клинка, наделяя его особенностью «Токсичное (2)» на 1 раунд.</p>",

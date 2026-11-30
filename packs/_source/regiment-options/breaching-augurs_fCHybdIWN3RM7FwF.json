@@ -3,7 +3,7 @@
   "_key": "!items!fCHybdIWN3RM7FwF",
   "name": "Бурильная техника",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "breaching-augurs",
     "description": "<p>Отделению придана подземная мельта-бурильная машина «Аид» для внезапных прорывов сквозь скалы и бункеры.</p>",

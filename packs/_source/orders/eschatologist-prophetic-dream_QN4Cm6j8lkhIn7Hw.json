@@ -3,7 +3,7 @@
   "_key": "!items!QN4Cm6j8lkhIn7Hw",
   "name": "Вещий сон",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "eschatologist-prophetic-dream",
     "description": "<p><strong>Улучшение Эсхатолога (500 ОО, 1к5 часов):</strong> погружает товарища и до БСВ союзников в апокалиптический транс. Пробудившиеся получают 1 очко Безумия или Порчи, но до конца сессии обретают таланты «Страдалец», «Сопротивляемость (Страх)» и общую «Ненависть», а эсхатолог получает +10 к Товариществу при общении с ними.</p>",
@@ -28,7 +28,33 @@
       "page": "32"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "CQMQwFzsaA8pdcxF",
+      "_key": "!items.effects!QN4Cm6j8lkhIn7Hw.CQMQwFzsaA8pdcxF",
+      "name": "Вещий сон",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 15200,
   "ownership": {

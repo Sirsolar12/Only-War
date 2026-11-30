@@ -3,7 +3,7 @@
   "_key": "!items!2sLPX0xWHlpREil3",
   "name": "Модификация самолёта Хаоса: Демоническая одержимость",
   "type": "modification",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-chaos-daemonic-possession",
     "description": "<p>В корпусе машины заточён хищный демон Стигийских бездн: самолёт сражается и летает сам (ДБ 40, Управление +10) даже после гибели пилота.</p>",

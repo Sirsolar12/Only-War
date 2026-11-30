@@ -3,7 +3,7 @@
   "_key": "!items!WDpqHeYDYRp08qbg",
   "name": "Электромагнитная граната",
   "type": "weapon",
-  "img": "icons/svg/explosion.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "haywire-grenade",
     "description": "<p>Электромагнитная граната — взрывчатый боеприпас Муниторума.</p>",

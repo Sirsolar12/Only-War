@@ -3,7 +3,7 @@
   "_key": "!items!tH5dVcmV5DJL3Q7w",
   "name": "Огненная форма",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "fiery-form",
     "description": "<p>Псайкера окутывает живое пламя: даёт «Страх (2)», иммунитет к огню и наносит 1к10 + ПР огненного урона всем врагам в ближнем бою.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!q8kEwAxhj62Iw3JA",
   "name": "Запугивание",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "intimidate",
     "description": "<p>Принуждение врагов и подчинённых к повиновению угрозой силы или суровым обликом.</p>",

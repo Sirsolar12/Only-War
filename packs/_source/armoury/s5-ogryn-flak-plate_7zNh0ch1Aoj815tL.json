@@ -3,7 +3,7 @@
   "_key": "!items!7zNh0ch1Aoj815tL",
   "name": "Навесная флак-броня огрина",
   "type": "armour",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "s5-ogryn-flak-plate",
     "description": "<p>Склёпанные из траков «Химеры» и бронеплит латы для гигантов-огринов.</p>",

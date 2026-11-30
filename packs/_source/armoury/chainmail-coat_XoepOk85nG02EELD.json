@@ -3,7 +3,7 @@
   "_key": "!items!XoepOk85nG02EELD",
   "name": "Кольчуга",
   "type": "armour",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "chainmail-coat",
     "description": "<p>Стальная кольчужная рубаха феодальных миров (Примитивная броня).</p>",

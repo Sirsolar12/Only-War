@@ -3,7 +3,7 @@
   "_key": "!items!pvj4pH4x6RySKoO7",
   "name": "Крак-ракета",
   "type": "weapon",
-  "img": "icons/svg/explosion.svg",
+  "img": "systems/only-war/assets/icons/bolter.svg",
   "system": {
     "slug": "krak-missile",
     "description": "<p>Крак-ракета — взрывчатый боеприпас Муниторума.</p>",

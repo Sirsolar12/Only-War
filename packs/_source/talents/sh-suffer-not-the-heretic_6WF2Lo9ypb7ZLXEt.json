@@ -3,7 +3,7 @@
   "_key": "!items!6WF2Lo9ypb7ZLXEt",
   "name": "Не дай жить еретику",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-suffer-not-the-heretic",
     "description": "<p>Атакуя врагов, к которым испытывает «Ненависть», персонаж увеличивает Бронебойность своего оружия на величину Бонуса Силы Воли.</p>",

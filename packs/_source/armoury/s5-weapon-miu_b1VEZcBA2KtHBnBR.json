@@ -3,7 +3,7 @@
   "_key": "!items!b1VEZcBA2KtHBnBR",
   "name": "Оружейный БМУ (Блок мыслеуправления)",
   "type": "cybernetic",
-  "img": "icons/svg/eye.svg",
+  "img": "systems/only-war/assets/icons/bionics.svg",
   "system": {
     "slug": "s5-weapon-miu",
     "description": "<p>Нейроинтерфейс связывает плечевое/механодендритное оружие с разумом, позволяя стрелять из него Свободным действием раз в раунд.</p>",

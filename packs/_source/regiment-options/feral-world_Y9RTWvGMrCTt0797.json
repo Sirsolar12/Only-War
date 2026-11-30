@@ -3,7 +3,7 @@
   "_key": "!items!Y9RTWvGMrCTt0797",
   "name": "Дикий мир",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "feral-world",
     "description": "<p><strong>Неграмотные:</strong> говорят на племенном диалекте/Низком готике, но не умеют читать и писать без изучения «Языка».</p><p><strong>Примитивная дикость:</strong> в ближнем бою низкотехнологичное оружие теряет особенность «Примитивное»; штраф -10 к Технологии и Общению с формальными имперскими чинами.</p><p><strong>Стартовые раны:</strong> +2.</p>",

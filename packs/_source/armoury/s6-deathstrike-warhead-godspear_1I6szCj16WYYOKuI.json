@@ -3,7 +3,7 @@
   "_key": "!items!1I6szCj16WYYOKuI",
   "name": "Боеголовка «Смертельного удара»: Осколочно-фугасная («Годспир»)",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "s6-deathstrike-warhead-godspear",
     "description": "<p>Конвенциональная сверхмощная фугасная боеголовка Северова домината для площадного уничтожения колонн.</p>",

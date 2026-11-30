@@ -3,7 +3,7 @@
   "_key": "!items!mErOiMy4FJnpqpU0",
   "name": "Кастет / Боевые перчатки",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "s5-knuckle-dusters",
     "description": "<p>Стальные накладки на костяшки кулаков для окопных потасовок.</p>",

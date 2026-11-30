@@ -3,7 +3,7 @@
   "_key": "!items!CFC60cB6NcgP2P6x",
   "name": "Охотник на танки",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-tank-hunter",
     "description": "<p>При стрельбе по бронетехнике увеличивает Бронебойность оружия на величину Бонуса Дальнего боя.</p>",

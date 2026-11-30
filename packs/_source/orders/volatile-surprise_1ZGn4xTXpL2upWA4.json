@@ -3,7 +3,7 @@
   "_key": "!items!1ZGn4xTXpL2upWA4",
   "name": "Взрывной сюрприз",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "volatile-surprise",
     "description": "<p>Бомбист посылает товарища заложить взрывчатку, проходя тест «Технологии» со штрафом -10 в точке нахождения товарища.</p>",
@@ -28,7 +28,33 @@
       "page": "48"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "3FY6FwjjxWF4eWoO",
+      "_key": "!items.effects!1ZGn4xTXpL2upWA4.3FY6FwjjxWF4eWoO",
+      "name": "Взрывной сюрприз",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 4300,
   "ownership": {

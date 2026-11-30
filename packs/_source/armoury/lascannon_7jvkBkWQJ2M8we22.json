@@ -3,7 +3,7 @@
   "_key": "!items!7jvkBkWQJ2M8we22",
   "name": "Лазпушка",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "lascannon",
     "description": "<p>Лазпушка — стандартное вооружение Арсенала Империума.</p>",

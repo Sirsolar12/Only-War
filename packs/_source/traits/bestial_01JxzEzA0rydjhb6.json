@@ -3,7 +3,7 @@
   "_key": "!items!01JxzEzA0rydjhb6",
   "name": "Зверь",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "bestial",
     "description": "<p>Руководствуется инстинктами: не требует тестов Выживания в родной среде, но проходит Силу Воли при ранении или испуге.</p>",

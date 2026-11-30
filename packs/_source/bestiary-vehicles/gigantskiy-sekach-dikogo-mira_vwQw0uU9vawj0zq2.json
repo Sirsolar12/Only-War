@@ -3,7 +3,7 @@
   "_key": "!actors!vwQw0uU9vawj0zq2",
   "name": "Гигантский секач дикого мира",
   "type": "npc",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!vwQw0uU9vawj0zq2.rJZDb3xyAGY0JxIz",
       "name": "Бритвенные клыки",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "tusks",
         "description": "<p>Бритвенные клыки</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!vwQw0uU9vawj0zq2.NSlFBJ8WEijMw004",
       "name": "Костяной гребень и щетина",
       "type": "armour",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/only-war/assets/icons/flak-armour.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Костяной гребень и щетина</p>",
@@ -300,7 +300,7 @@
       "_key": "!actors.items!vwQw0uU9vawj0zq2.ngAJsZtS78brFpNy",
       "name": "Четвероногое",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "quadruped",
         "description": "<p>Четвероногое</p>",
@@ -339,7 +339,7 @@
       "_key": "!actors.items!vwQw0uU9vawj0zq2.R8iH5mxgdgnR5Lpt",
       "name": "Своевольный",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "mount-trait-headstrong",
         "description": "<p>Своевольный</p>",
@@ -378,7 +378,7 @@
       "_key": "!actors.items!vwQw0uU9vawj0zq2.a3XpylFJ8CXoLlBz",
       "name": "Злобный",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "mount-trait-irascible",
         "description": "<p>Злобный</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!JQSQxlFFATRPs5tV",
   "name": "Полк мобильной разведки",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "rapid-recon-regiment",
     "description": "<p>Сверхманёвренные эскадроны штурмовых внедорожников «Таурос» и «Таурос Венатор» (машина на каждого бойца или «Венатор» на двоих).</p>",

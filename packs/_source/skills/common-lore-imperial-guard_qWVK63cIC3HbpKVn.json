@@ -3,7 +3,7 @@
   "_key": "!items!qWVK63cIC3HbpKVn",
   "name": "Обыденное знание (Имперская Гвардия)",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "common-lore-imperial-guard",
     "description": "<p>Специализированное умение «Обыденное знание (Имперская Гвардия)».</p>",

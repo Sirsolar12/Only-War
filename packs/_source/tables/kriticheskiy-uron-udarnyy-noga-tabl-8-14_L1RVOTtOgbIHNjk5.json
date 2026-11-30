@@ -2,7 +2,7 @@
   "_id": "L1RVOTtOgbIHNjk5",
   "_key": "!tables!L1RVOTtOgbIHNjk5",
   "name": "Критический урон: Ударный — Нога (Табл. 8-14)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Таблица критического урона (Ударный — Нога), Глава VIII Базовой книги правил.</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1: Ушиб голени",
       "description": "<p>Скорость снижена на 1 м до конца боя.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "2: Подсечка",
       "description": "<p>Цель сбита с ног (ничком) и получает 1 усталость.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         2,
@@ -66,7 +66,7 @@
       "name": "3: Растяжение связок",
       "description": "<p>Скорость передвижения ополовинена, -10 к Уклонению и 1 усталость.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         3,
@@ -93,7 +93,7 @@
       "name": "4: Разбитая коленная чашечка",
       "description": "<p>Цель падает ничком, скорость ополовинена, -20 к Уклонению и 2 усталости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         4,
@@ -120,7 +120,7 @@
       "name": "5: Трещина бедренной кости",
       "description": "<p>Цель не может бегать и совершать Натиск; падает ничком и получает 1к5 усталости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         5,
@@ -147,7 +147,7 @@
       "name": "6: Перелом лодыжки",
       "description": "<p>Травма лишает опоры: ползание со скоростью 1 м, Кровопотеря и оглушение на 1 раунд.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         6,
@@ -174,7 +174,7 @@
       "name": "7: Открытый перелом голени",
       "description": "<p>Нога вывернута под неестественным углом: Кровопотеря, оглушение на 1к5 раундов, 1к5 усталости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         7,
@@ -201,7 +201,7 @@
       "name": "8: Раздробленная стопа",
       "description": "<p>Травма «Потерянная ступня», Кровопотеря и сбивание с ног.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         8,
@@ -228,7 +228,7 @@
       "name": "9: Оторванная нога",
       "description": "<p>Травма «Потерянная нога», артериальная Кровопотеря и потеря сознания.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         9,
@@ -255,7 +255,7 @@
       "name": "10+: Размозжённый таз",
       "description": "<p>Удар дробит тазовые кости и бедренную артерию. Мгновенная смерть.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         10,

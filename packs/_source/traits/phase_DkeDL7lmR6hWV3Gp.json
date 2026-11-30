@@ -3,7 +3,7 @@
   "_key": "!items!DkeDL7lmR6hWV3Gp",
   "name": "Фазовое",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "phase",
     "description": "<p>Частичное действие для перехода в бесплотную фазу и обратно.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!STxqsTatFuaLLAow",
   "name": "Герой",
   "type": "specialty",
-  "img": "icons/svg/combat.svg",
+  "img": "systems/only-war/assets/icons/specialty-star.svg",
   "system": {
     "slug": "adv-commander",
     "description": "<p><strong>Продвинутая гвардейская специальность («Молот Императора»).</strong> Пламенный фронтовой лидер и пример доблести, вокруг которого сплачиваются товарищи и целые взводы под шквальным огнём.</p>",

@@ -3,7 +3,7 @@
   "_key": "!actors!D14OFItXA5ZCkjzJ",
   "name": "Огнемётный танк «Цербер»",
   "type": "vehicle",
-  "img": "icons/svg/tank.svg",
+  "img": "systems/only-war/assets/icons/tank-chimera.svg",
   "system": {
     "category": "ground",
     "locomotion": "tracked",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!D14OFItXA5ZCkjzJ.cw1yJVAUksyQtPHt",
       "name": "Огнемётная пушка «Инферно»",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "inferno-cannon",
         "description": "<p>Бортовое орудие «Огнемётная пушка «Инферно»».</p>",
@@ -203,7 +203,7 @@
       "_key": "!actors.items!D14OFItXA5ZCkjzJ.zqd85J17CjEiV1kM",
       "name": "Курсовой тяжёлый болтер",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/bolter.svg",
       "system": {
         "slug": "hull-heavy-bolter",
         "description": "<p>Бортовое орудие «Курсовой тяжёлый болтер».</p>",
@@ -292,7 +292,7 @@
       "_key": "!actors.items!D14OFItXA5ZCkjzJ.DzN1TZYvkq6yh2iE",
       "name": "Гусеничная техника",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "tracked-vehicle",
         "description": "<p>Гусеничная техника</p>",
@@ -331,7 +331,7 @@
       "_key": "!actors.items!D14OFItXA5ZCkjzJ.LlzTqWSmbx8YFUa2",
       "name": "Закрытый",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "enclosed",
         "description": "<p>Закрытый</p>",
@@ -370,7 +370,7 @@
       "_key": "!actors.items!D14OFItXA5ZCkjzJ.qMl93oAH8zXHYAT3",
       "name": "Взрывоопасный",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "extremely-volatile",
         "description": "<p>Взрывоопасный</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!XvaixLs5WocDryGK",
   "name": "Сервиторы-сопровождающие",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "servitor-accompaniment",
     "description": "<p>Гвардейцы этого полка вправе брать товарищей-сервиторов (многозадачных или рабочих моделей) вместо обычных товарищей-пехотинцев.</p>",

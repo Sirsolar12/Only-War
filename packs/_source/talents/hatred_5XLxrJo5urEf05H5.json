@@ -3,7 +3,7 @@
   "_key": "!items!5XLxrJo5urEf05H5",
   "name": "Ненависть",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "hatred",
     "description": "<p>Бонус +10 ко всем тестам Ближнего боя против выбранной группы врагов; требует теста Силы Воли для отступления от них.</p>",

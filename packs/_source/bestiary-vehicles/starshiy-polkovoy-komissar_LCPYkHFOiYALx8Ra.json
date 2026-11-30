@@ -3,7 +3,7 @@
   "_key": "!actors!LCPYkHFOiYALx8Ra",
   "name": "Старший полковой комиссар",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!LCPYkHFOiYALx8Ra.ey0u6MpbmrQuK3om",
       "name": "Болт-пистолет",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/bolter.svg",
       "system": {
         "slug": "bolt-pistol",
         "description": "<p>Болт-пистолет</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!LCPYkHFOiYALx8Ra.qX84IMhqHvzYPWz3",
       "name": "Силовой меч",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "power-sword",
         "description": "<p>Силовой меч</p>",
@@ -315,7 +315,7 @@
       "_key": "!actors.items!LCPYkHFOiYALx8Ra.oSf3vpm0FmExc623",
       "name": "Панцирный нагрудник и флак-шинель",
       "type": "armour",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/only-war/assets/icons/flak-armour.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Панцирный нагрудник и флак-шинель</p>",
@@ -390,7 +390,7 @@
       "_key": "!actors.items!LCPYkHFOiYALx8Ra.gk52CNcFJnF23kjc",
       "name": "Командование",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-command-base",
         "description": "<p>Командование</p>",
@@ -436,7 +436,7 @@
       "_key": "!actors.items!LCPYkHFOiYALx8Ra.PjnjH1ub6mkSTvQF",
       "name": "Запугивание",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-intimidate-base",
         "description": "<p>Запугивание</p>",
@@ -482,7 +482,7 @@
       "_key": "!actors.items!LCPYkHFOiYALx8Ra.l7dNGvSbqNho4QUv",
       "name": "Парирование",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-parry-base",
         "description": "<p>Парирование</p>",
@@ -528,7 +528,7 @@
       "_key": "!actors.items!LCPYkHFOiYALx8Ra.HK1IlE1TthAyNpje",
       "name": "Печать Судьбы (2)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "touched-by-fates",
         "description": "<p>Печать Судьбы (2)</p>",

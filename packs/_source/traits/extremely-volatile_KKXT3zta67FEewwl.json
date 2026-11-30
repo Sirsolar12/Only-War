@@ -3,7 +3,7 @@
   "_key": "!items!KKXT3zta67FEewwl",
   "name": "Взрывоопасный",
   "type": "trait",
-  "img": "icons/svg/gears.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "extremely-volatile",
     "description": "<p>Баки прометия: двойной бросок при критическом уроне с выбором наихудшего результата.</p>",

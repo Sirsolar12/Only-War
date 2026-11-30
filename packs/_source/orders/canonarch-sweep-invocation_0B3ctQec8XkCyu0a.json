@@ -3,7 +3,7 @@
   "_key": "!items!0B3ctQec8XkCyu0a",
   "name": "Общее воззвание",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "canonarch-sweep-invocation",
     "description": "<p><strong>Приказ Канонарха (500 ОО, Полное действие):</strong> каждый член хора в контакте даёт канонарху +5 к тесту сотворения психосилы в этот ход и +1 дополнительную Ступень Успеха при успехе (+5 к броскам Психических феноменов за каждого участника хора).</p>",
@@ -28,7 +28,33 @@
       "page": "24"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "jRQhmBYERlYVdpIG",
+      "_key": "!items.effects!0B3ctQec8XkCyu0a.jRQhmBYERlYVdpIG",
+      "name": "Общее воззвание",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 14900,
   "ownership": {

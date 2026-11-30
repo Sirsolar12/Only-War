@@ -3,7 +3,7 @@
   "_key": "!items!uVpHVM09P0FlV2Rr",
   "name": "Уклонение",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "dodge",
     "description": "<p>Реакция уклонения от рукопашных и дистанционных атак в бою.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!HU5S95kYJNL39Sko",
   "name": "Арбалет",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "crossbow",
     "description": "<p>Арбалет — стандартное вооружение Арсенала Империума.</p>",

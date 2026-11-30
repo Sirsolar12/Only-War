@@ -3,7 +3,7 @@
   "_key": "!items!V1BuEvZzytndVs1u",
   "name": "Верховой манёвр: Вольтижировка",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "mount-evasive-riding",
     "description": "<p>Средний (+0) тест «Выживания»: скакун петляет на полном скаку; враги получают штраф -20 (-10 за доп. ступени успеха) на стрельбу по всаднику и зверю.</p>",
@@ -28,7 +28,33 @@
       "page": "124"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "A26l5OaPbSjM6tKY",
+      "_key": "!items.effects!V1BuEvZzytndVs1u.A26l5OaPbSjM6tKY",
+      "name": "Верховой манёвр: Вольтижировка",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 10400,
   "ownership": {

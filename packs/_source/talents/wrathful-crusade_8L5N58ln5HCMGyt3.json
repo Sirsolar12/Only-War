@@ -3,7 +3,7 @@
   "_key": "!items!8L5N58ln5HCMGyt3",
   "name": "На крыльях гнева",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "wrathful-crusade",
     "description": "<p>Позволяет разжигать праведную ненависть (+20 к тестам Обаяния для разжигания гнева; эффект длится целую сцену).</p>",

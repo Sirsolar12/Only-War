@@ -3,7 +3,7 @@
   "_key": "!items!eWZUYtr9tTE8C7xu",
   "name": "Бортстрелок Аэронавтики (Стрелок)",
   "type": "specialty",
-  "img": "icons/svg/combat.svg",
+  "img": "systems/only-war/assets/icons/specialty-star.svg",
   "system": {
     "slug": "aero-turret-gunner",
     "description": "<p><strong>Лётная специальность Аэронавтики («Братья по оружию», Глава IV).</strong> Оператор турельных установок, бомбардир и мастер воздушного заградительного огня на тяжёлых бомбардировщиках «Мародёр» и ударных «Вендеттах».</p>",

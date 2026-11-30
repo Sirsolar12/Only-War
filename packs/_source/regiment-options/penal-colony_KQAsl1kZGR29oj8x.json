@@ -3,7 +3,7 @@
   "_key": "!items!KQAsl1kZGR29oj8x",
   "name": "Штрафная колония",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "penal-colony",
     "description": "<p><strong>Барыги:</strong> +10 на тесты снабжения для получения контрабанды и нелегальных товаров.</p><p><strong>Негодяи и отбросы:</strong> бюджет стандартного полкового набора снижен на 15 очков (до базовых 15).</p><p><strong>Стартовые раны:</strong> +1.</p>",

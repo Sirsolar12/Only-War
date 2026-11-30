@@ -3,7 +3,7 @@
   "_key": "!items!WNqJfdkCd8k3OI8g",
   "name": "Сервочереп-фамильяр (Разведывательный / Медицинский)",
   "type": "cybernetic",
-  "img": "icons/svg/eye.svg",
+  "img": "systems/only-war/assets/icons/bionics.svg",
   "system": {
     "slug": "s5-servo-skull-monotask",
     "description": "<p>Парящий череп ветерана с антигравом, ауспиком (+10 к Бдительности) или хирургическими пилами (+10 к Медике).</p>",

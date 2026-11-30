@@ -3,7 +3,7 @@
   "_key": "!items!hRbhp0c7pUoYnhQH",
   "name": "Растяжка (комплект сапёра)",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s5-trip-wire",
     "description": "<p>Тонкая проволока и чека для превращения любой ручной гранаты в противопехотную мину-ловушку.</p>",

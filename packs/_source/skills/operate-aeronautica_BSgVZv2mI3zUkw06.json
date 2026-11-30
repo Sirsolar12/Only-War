@@ -3,7 +3,7 @@
   "_key": "!items!BSgVZv2mI3zUkw06",
   "name": "Управление (Воздушный транспорт)",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "operate-aeronautica",
     "description": "<p>Специализированное умение «Управление (Воздушный транспорт)».</p>",

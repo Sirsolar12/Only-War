@@ -3,7 +3,7 @@
   "_key": "!items!6YJ61nbvyzBXPSWr",
   "name": "Навязчивая идея или привычка (Тяжёлая)",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "disorder-compulsion-severe",
     "description": "<p>Болезненная мания: сложный (-20) тест СВ, чтобы прервать ритуал.</p>",

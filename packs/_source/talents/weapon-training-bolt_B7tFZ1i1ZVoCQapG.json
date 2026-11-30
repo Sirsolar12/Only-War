@@ -3,7 +3,7 @@
   "_key": "!items!B7tFZ1i1ZVoCQapG",
   "name": "Владение оружием (Болтерное)",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "weapon-training-bolt",
     "description": "<p>Использование болтерного оружия без штрафа -20.</p>",

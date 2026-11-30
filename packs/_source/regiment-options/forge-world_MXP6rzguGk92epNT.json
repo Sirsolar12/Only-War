@@ -3,7 +3,7 @@
   "_key": "!items!MXP6rzguGk92epNT",
   "name": "Мир-кузница",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "forge-world",
     "description": "<p><strong>Благословлённые Омниссией:</strong> связь с техножречеством даёт талант «Связи (Адептус Механикус)» и «Ритуал освобождения» или «Оружейник».</p><p><strong>Чуждые Экклезиархии:</strong> штраф -10 на социальные тесты с набожными слугами Министорума.</p><p><strong>Стартовые раны:</strong> -1.</p>",

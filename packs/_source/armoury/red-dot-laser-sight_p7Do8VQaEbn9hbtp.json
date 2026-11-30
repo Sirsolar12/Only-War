@@ -3,7 +3,7 @@
   "_key": "!items!p7Do8VQaEbn9hbtp",
   "name": "Коллиматорный лазерный целеуказатель",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "red-dot-laser-sight",
     "description": "<p>Даёт бонус +10 к тестам Дальнего боя при совершении одиночного выстрела.</p>",

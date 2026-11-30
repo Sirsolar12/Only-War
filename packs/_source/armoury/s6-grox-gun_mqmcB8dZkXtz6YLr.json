@@ -3,7 +3,7 @@
   "_key": "!items!mqmcB8dZkXtz6YLr",
   "name": "Гроксово ружьё",
   "type": "weapon",
-  "img": "icons/svg/gun.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s6-grox-gun",
     "description": "<p>Крупнокалиберный штуцер погонщиков гроксов, способный свалить разъярённого зверя или орка одним выстрелом.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!2UHHPakVq3cwtD9J",
   "name": "Регент хора",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "canonarch-regent-of-choir",
     "description": "<p><strong>Пассивное улучшение (600 ОО):</strong> канонарх получает дополнительного товарища в свой хор (до Бонуса Силы Воли раз; при первой покупке может бесплатно взять «Ученика» или «Мистика»).</p>",
@@ -28,7 +28,33 @@
       "page": "24"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "0kDVNMVWBDQYLxtq",
+      "_key": "!items.effects!2UHHPakVq3cwtD9J.0kDVNMVWBDQYLxtq",
+      "name": "Регент хора",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 14800,
   "ownership": {

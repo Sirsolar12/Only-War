@@ -3,7 +3,7 @@
   "_key": "!items!o166auvINiIOL6RD",
   "name": "Помповый дробовик",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "pump-action-shotgun",
     "description": "<p>Помповый дробовик — стандартное вооружение Арсенала Империума.</p>",

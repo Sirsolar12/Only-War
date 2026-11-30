@@ -3,7 +3,7 @@
   "_key": "!items!XE4J02UbTqbL6esA",
   "name": "Зажигательная речь",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-rousing-oration",
     "description": "<p>Раз за сессию за 1 Очко Судьбы пламенная речь даёт всему подразделению +10 ко всем тестам и временные раны на всю сцену.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!DLTgb8TS4ClsGUm7",
   "name": "Знаток плазменного оружия",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-plasma-weapon-expertise",
     "description": "<p>Уменьшает порог «Перегрева» плазменного оружия на величину Бонуса Интеллекта или Техники (перегрев реже срабатывает).</p>",

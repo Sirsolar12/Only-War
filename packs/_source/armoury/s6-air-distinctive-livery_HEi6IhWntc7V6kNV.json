@@ -3,7 +3,7 @@
   "_key": "!items!HEi6IhWntc7V6kNV",
   "name": "Модификация самолёта: Приметная раскраска",
   "type": "modification",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-distinctive-livery",
     "description": "<p>Яркая эмблема эскадрильи («Акулий оскал», «Охотники» и др.): повышает боевой дух союзной пехоты внизу (+10 против Страха).</p>",

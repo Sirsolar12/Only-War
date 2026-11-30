@@ -3,7 +3,7 @@
   "_key": "!items!gKnz1dZt8zUCWDc2",
   "name": "В бой!",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "close-quarters",
     "description": "<p>Товарищ помогает в рукопашной, заходя врагу во фланг и предоставляя персонажу бонус <strong>+10</strong> за численное превосходство.</p>",
@@ -28,7 +28,33 @@
       "page": "261"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "lKYYEFK5Xnq9xJ8Q",
+      "_key": "!items.effects!gKnz1dZt8zUCWDc2.lKYYEFK5Xnq9xJ8Q",
+      "name": "В бой!",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.ws.modifier",
+            "type": "add",
+            "value": 10
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 200,
   "ownership": {

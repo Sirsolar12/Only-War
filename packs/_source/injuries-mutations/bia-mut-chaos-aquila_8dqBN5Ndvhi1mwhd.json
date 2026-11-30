@@ -3,7 +3,7 @@
   "_key": "!items!8dqBN5Ndvhi1mwhd",
   "name": "Аквила Хаоса",
   "type": "injury",
-  "img": "icons/svg/biohazard.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "bia-mut-chaos-aquila",
     "description": "<p>01–05: Из шеи вырастает кричащая и плюющаяся вторая голова-уродец: все тесты врагов, атакующих персонажа или уклоняющихся от его ударов вблизи, получают штраф −10.</p>",

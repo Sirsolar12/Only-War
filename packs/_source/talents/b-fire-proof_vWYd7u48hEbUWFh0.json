@@ -3,7 +3,7 @@
   "_key": "!items!vWYd7u48hEbUWFh0",
   "name": "Несгораемый",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "b-fire-proof",
     "description": "<p>Полная невосприимчивость к обычному и психическому огню: персонаж не получает урона от огненного оружия и никогда не загорается.</p>",

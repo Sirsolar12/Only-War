@@ -3,7 +3,7 @@
   "_key": "!items!0gk5RNJJRsMSCED7",
   "name": "Смещающее поле",
   "type": "armour",
-  "img": "icons/svg/aura.svg",
+  "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "displacer-field",
     "description": "<p>Варп-генератор (Защита 55): при срабатывании телепортирует владельца на 2к10 м в случайном направлении.</p>",

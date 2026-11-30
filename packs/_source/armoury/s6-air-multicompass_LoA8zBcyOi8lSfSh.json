@@ -3,7 +3,7 @@
   "_key": "!items!LoA8zBcyOi8lSfSh",
   "name": "Модификация самолёта: Мультикомпас",
   "type": "modification",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-multicompass",
     "description": "<p>Изначально встроенный гирокомпас Аэронавтики: даёт +15 ко всем проверкам «Навигации (Воздушная)» в бурю, облачность и ночью.</p>",

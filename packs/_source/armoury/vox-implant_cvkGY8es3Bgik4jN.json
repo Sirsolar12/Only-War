@@ -3,7 +3,7 @@
   "_key": "!items!cvkGY8es3Bgik4jN",
   "name": "Вокс-имплантат",
   "type": "cybernetic",
-  "img": "icons/svg/eye.svg",
+  "img": "systems/only-war/assets/icons/bionics.svg",
   "system": {
     "slug": "vox-implant",
     "description": "<p>Голосовой синтезатор в гортани (при Хорошем качестве усиливает голос как мегафон).</p>",

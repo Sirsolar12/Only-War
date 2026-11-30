@@ -3,7 +3,7 @@
   "_key": "!items!42n2d2KPxr3CQDSa",
   "name": "Технология",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "tech-use",
     "description": "<p>Эксплуатация и полевой ремонт механизмов, умиротворение машинных духов и взрывотехника.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!g1G3RXSGj4poK8Vt",
   "name": "Двуручное оружие",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "s5-great-weapon",
     "description": "<p>Огромный двуручный клеймор или секира штурмовых Бойцов.</p>",

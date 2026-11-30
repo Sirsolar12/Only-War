@@ -3,7 +3,7 @@
   "_key": "!items!u4W6Vf28UUa7wSGJ",
   "name": "Владение оружием (Плазменное)",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "weapon-training-plasma",
     "description": "<p>Использование плазменного оружия без штрафа -20.</p>",

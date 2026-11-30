@@ -3,7 +3,7 @@
   "_key": "!items!Bt7SkdSWK8p9WGk4",
   "name": "Аристократия",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "highborn",
     "description": "<p><strong>Плавная речь:</strong> не получают «Язык (Низкий готик)» при создании, но свободно говорят на нём без тестов.</p><p><strong>Изобилие ресурсов:</strong> стартовый уровень снабжения отделения +10.</p><p><strong>Долг и честь:</strong> -10 на Обаяние, Сбор информации и Обман с простолюдинами; +10 со знатью и властями.</p><p><strong>Стартовые раны:</strong> -1.</p>",

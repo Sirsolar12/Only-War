@@ -3,7 +3,7 @@
   "_key": "!items!7ZgtQQdO0qWY1Cap",
   "name": "Диагностор",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "diagnostor",
     "description": "<p>Медицинский сканер даёт +20 к «Медике» при диагностике болезней, ядов и внутренних травм.</p>",

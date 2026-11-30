@@ -3,7 +3,7 @@
   "_key": "!items!h30Gy8Q1c6NX2Y1m",
   "name": "Твёрдая рука",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "steady-hand",
     "description": "<p>В контакте с товарищем Бомбист уменьшает ступени провала на тестах взрывотехники («Технология») на свой Бонус Ловкости (до минимума 1).</p>",
@@ -28,7 +28,33 @@
       "page": "48"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "ZQ6HsmrrCt3R1FG2",
+      "_key": "!items.effects!h30Gy8Q1c6NX2Y1m.ZQ6HsmrrCt3R1FG2",
+      "name": "Твёрдая рука",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 4200,
   "ownership": {

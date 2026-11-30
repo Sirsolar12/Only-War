@@ -2,7 +2,7 @@
   "_id": "zPBfooLNuwynjgu6",
   "_key": "!tables!zPBfooLNuwynjgu6",
   "name": "Критический урон укреплений (Табл. 3-3)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Критические повреждения фортификационных сооружений («Братья по оружию», Глава III; полное разрушение наступает при 15+ крит. урона).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1–2: Осыпающаяся крошка",
       "description": "<p>Пыль и осколки камнебетона заполняют каземат: гарнизон проходит тест Выносливости (+10) или получает −10 к обзору на 1 раунд.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "3–4: Трещины в кладке",
       "description": "<p>Броня поражённой стены снижается на 1к5 единиц навсегда.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         3,
@@ -66,7 +66,7 @@
       "name": "5–6: Сорванная амбразура",
       "description": "<p>Ударная волна бьёт внутрь: 1к5 случайных бойцов гарнизона получают 1к10 ударного урона и Подавление.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         5,
@@ -93,7 +93,7 @@
       "name": "7–8: Частичный обвал перекрытия",
       "description": "<p>Часть свода обрушивается: все внутри проходят тест Ловкости (+0) или получают 2к10 У урона (ББ 2) и оказываются прижаты.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         7,
@@ -120,7 +120,7 @@
       "name": "9–10: Брешь в стене!",
       "description": "<p>В укреплении зияет пролом шириной 2 метра; Броня секции ополовинена.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         9,
@@ -147,7 +147,7 @@
       "name": "11–14: Детонация погреба и пожар",
       "description": "<p>Внутренние коммуникации охвачены огнём; гарнизон несёт 2к10 Э урона, выход заблокирован завалом.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         11,
@@ -174,7 +174,7 @@
       "name": "15+: Полное обрушение укрепления!",
       "description": "<p>Сооружение рушится до основания в облаке пыли! Весь гарнизон проходит тяжёлый (−20) тест Ловкости или погребён под тоннами обломков (4к10+10 У урона).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         15,

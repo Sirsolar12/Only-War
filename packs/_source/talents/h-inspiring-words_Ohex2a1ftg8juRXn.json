@@ -3,7 +3,7 @@
   "_key": "!items!Ohex2a1ftg8juRXn",
   "name": "Вдохновляющие слова",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-inspiring-words",
     "description": "<p>Позволяет применять особое действие «Вдохновение» («Командование») за Частичное действие вместо Полного.</p>",

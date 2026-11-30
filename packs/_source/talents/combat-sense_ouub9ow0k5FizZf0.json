@@ -3,7 +3,7 @@
   "_key": "!items!ouub9ow0k5FizZf0",
   "name": "Боевое чутьё",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "combat-sense",
     "description": "<p>Персонаж может использовать Бонус Восприятия вместо Бонуса Ловкости при бросках Инициативы.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!FWtbpdyaudVq6WiV",
   "name": "Обострённые чувства",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "heightened-senses",
     "description": "<p>Бонус +10 ко всем тестам, опирающимся на выбранное чувство (Зрение, Слух, Обоняние, Вкус, Осязание).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!DABmwSqlipjwF7rg",
   "name": "Модификация самолёта Хаоса: Печати порчи",
   "type": "modification",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-chaos-tainted-seals",
     "description": "<p>Богохульные руны и нечестивые свитки отводят выстрелы праведников (+2 к Броне от обычного оружия, уязвимость к «Освящённому»).</p>",

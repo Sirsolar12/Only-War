@@ -3,7 +3,7 @@
   "_key": "!items!YU38kBKNdODHqRou",
   "name": "Гротескное уродство",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "mutation-grotesque",
     "description": "<p>Тело перекручивается и асимметрично разрастается: Товарищество падает на 2к10, но Выносливость растёт на +5.</p>",

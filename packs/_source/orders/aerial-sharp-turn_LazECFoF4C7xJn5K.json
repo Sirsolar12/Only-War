@@ -3,7 +3,7 @@
   "_key": "!items!LazECFoF4C7xJn5K",
   "name": "Воздушный манёвр: Резкий разворот",
   "type": "order",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "aerial-sharp-turn",
     "description": "<p><strong>Воздушный манёвр (−10, Частичное действие):</strong> пилот закладывает вираж с экстремальной перегрузкой, сокращая обязательный «Шаг разворота» самолёта вдвое (экипаж проходит проверку Стойкости от перегрузки при 3+ СУ).</p>",
@@ -28,7 +28,33 @@
       "page": "129"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "r4FzgexPpCOnbi0Z",
+      "_key": "!items.effects!LazECFoF4C7xJn5K.r4FzgexPpCOnbi0Z",
+      "name": "Воздушный манёвр: Резкий разворот",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 17000,
   "ownership": {

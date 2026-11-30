@@ -3,7 +3,7 @@
   "_key": "!items!x1K76pSWmysGI4j3",
   "name": "Инфошип Механикус",
   "type": "cybernetic",
-  "img": "icons/svg/eye.svg",
+  "img": "systems/only-war/assets/icons/bionics.svg",
   "system": {
     "slug": "s5-data-spike",
     "description": "<p>Выдвижной когитаторный штырь (+10 к взлому систем и передаче бинарных команд технодухам; 1к5 Р в бою).</p>",

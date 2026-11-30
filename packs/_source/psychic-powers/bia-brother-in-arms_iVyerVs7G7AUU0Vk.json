@@ -3,7 +3,7 @@
   "_key": "!items!iVyerVs7G7AUU0Vk",
   "name": "Брат по оружию",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "bia-brother-in-arms",
     "description": "<p>Взывает к бессмертному духу павших солдат Императора (+5 при «Обыденном знании (Война)»): рядом с псайкером воплощается призрачный гвардеец «Брат по оружию», выступающий его товарищем и исполняющий приказ «Смерть врагам!».</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!M8Dl1vmr6QvA2WNT",
   "name": "Ремесло (Картограф)",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "trade-cartographer",
     "description": "<p>Специализированный навык «Ремесло (Картограф)».</p>",

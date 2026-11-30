@@ -1252,7 +1252,8 @@
       "sustainPower": "Sustain",
       "spawnCompanion": "Spawn / Open Companion",
       "size": "Size",
-      "reactionsLeft": "Reactions"
+      "reactionsLeft": "Reactions",
+      "liveFilter": "Filter..."
     },
     "Phenomena": {
       "darkForeboding": {

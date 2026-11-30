@@ -3,7 +3,7 @@
   "_key": "!items!2ahZOHLJsQ3HI1a3",
   "name": "Воздушный манёвр: Сесть на хвост",
   "type": "order",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "aerial-tailing",
     "description": "<p><strong>Воздушный манёвр (Встречный тест Пилотирования, Полное действие):</strong> заняв позицию в кормовой полусфере вражеского самолёта, победивший пилот получает бонус угла захода +20 ко всем атакам курсовым оружием по жертве на следующий раунд!</p>",
@@ -28,7 +28,33 @@
       "page": "130"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "UWYyu9lgyD3DuEdt",
+      "_key": "!items.effects!2ahZOHLJsQ3HI1a3.UWYyu9lgyD3DuEdt",
+      "name": "Воздушный манёвр: Сесть на хвост",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 17300,
   "ownership": {

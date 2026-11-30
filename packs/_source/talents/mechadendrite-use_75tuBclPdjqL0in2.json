@@ -3,7 +3,7 @@
   "_key": "!items!75tuBclPdjqL0in2",
   "name": "Механодендрит",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "mechadendrite-use",
     "description": "<p>Позволяет устанавливать и использовать выбранный класс механодендритов (Вспомогательный, Оружейный, Манипуляторный).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!aSXGgKV2iVYI11gH",
   "name": "Гвардейский флак-доспех",
   "type": "armour",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "imperial-guard-flak-armour",
     "description": "<p>Полный уставной комплект брони Астра Милитарум (даёт 5 ОБ против Взрывов при непрямом попадании).</p>",

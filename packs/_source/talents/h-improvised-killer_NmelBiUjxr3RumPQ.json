@@ -3,7 +3,7 @@
   "_key": "!items!NmelBiUjxr3RumPQ",
   "name": "Изобретательный убийца",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-improvised-killer",
     "description": "<p>Импровизированное оружие в руках персонажа теряет «Примитивное» и наносит повышенный урон (1к10).</p>",

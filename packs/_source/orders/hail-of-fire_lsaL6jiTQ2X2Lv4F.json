@@ -3,7 +3,7 @@
   "_key": "!items!lsaL6jiTQ2X2Lv4F",
   "name": "Скоординированный огонь",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "hail-of-fire",
     "description": "<p>В контакте с товарищем все цели, атакованные Стрелком в этом ходу, обязаны пройти средний (+0) тест на подавление огнём.</p>",
@@ -28,7 +28,33 @@
       "page": "82"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "jKLNBJB8MRVseZFP",
+      "_key": "!items.effects!lsaL6jiTQ2X2Lv4F.jKLNBJB8MRVseZFP",
+      "name": "Скоординированный огонь",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 1500,
   "ownership": {

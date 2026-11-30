@@ -3,7 +3,7 @@
   "_key": "!items!3a67FhqG26QmFM5a",
   "name": "Плавающий (Скакун)",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "mount-trait-amphibious",
     "description": "<p>Передвигается в воде с полной тактической скоростью и не несёт штрафов при форсировании рек и болот.</p>",

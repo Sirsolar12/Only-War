@@ -3,7 +3,7 @@
   "_key": "!items!7l9sdWl6LoR3b24s",
   "name": "Оглушающая граната",
   "type": "weapon",
-  "img": "icons/svg/explosion.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "stun-grenade",
     "description": "<p>Оглушающая граната — взрывчатый боеприпас Муниторума.</p>",

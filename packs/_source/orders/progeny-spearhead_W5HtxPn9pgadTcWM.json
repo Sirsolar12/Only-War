@@ -3,7 +3,7 @@
   "_key": "!items!W5HtxPn9pgadTcWM",
   "name": "Остриё копья",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "progeny-spearhead",
     "description": "<p><strong>Команда Штурмовиков (Свободное действие при Натиске):</strong> ведомое подразделение проходит сложный (−20) тест ДБ (+5 × численность): за каждую СУ командир получает +10 к Уклонению до следующего хода, а каждые 3 СУ наносят попадание по цели натиска.</p>",
@@ -28,7 +28,33 @@
       "page": "44"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "mJlieF54VQ88Ehxx",
+      "_key": "!items.effects!W5HtxPn9pgadTcWM.mJlieF54VQ88Ehxx",
+      "name": "Остриё копья",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 16000,
   "ownership": {

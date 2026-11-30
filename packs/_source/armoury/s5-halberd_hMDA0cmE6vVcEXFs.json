@@ -3,7 +3,7 @@
   "_key": "!items!hMDA0cmE6vVcEXFs",
   "name": "Алебарда",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "s5-halberd",
     "description": "<p>Тяжёлое древковое оружие феодальных полков для срывания всадников из седла.</p>",

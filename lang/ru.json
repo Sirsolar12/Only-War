@@ -1252,7 +1252,8 @@
       "sustainPower": "Поддерживать",
       "spawnCompanion": "Создать / Открыть спутника",
       "size": "Размер",
-      "reactionsLeft": "Реакции"
+      "reactionsLeft": "Реакции",
+      "liveFilter": "Поиск..."
     },
     "Phenomena": {
       "darkForeboding": {

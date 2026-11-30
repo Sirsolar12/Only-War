@@ -3,7 +3,7 @@
   "_key": "!items!wAt0gs7KNAGUKoGS",
   "name": "Силовой топор Омниссии",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "s5-omnissian-axe",
     "description": "<p>Священный двуручный силовой топор-жезл техножрецов Адептус Механикус (служит также комби-инструментом +10).</p>",

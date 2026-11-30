@@ -3,7 +3,7 @@
   "_key": "!items!Ts1v3orAWebBKBSb",
   "name": "Кибернетические глаза",
   "type": "cybernetic",
-  "img": "icons/svg/eye.svg",
+  "img": "systems/only-war/assets/icons/bionics.svg",
   "system": {
     "slug": "cybernetic-senses-sight",
     "description": "<p>Заменяют зрение: защищают от ослепления; Хорошее качество даёт фотовизор и +10 к зрительной Бдительности.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!z2inpIUiznJRoIDm",
   "name": "Снаряжение диверсантов",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "covert-strike-gear",
     "description": "<p>Костюм из синтекожи и тепловизионные очки каждому бойцу, а также +10 к Снабжению на хамелеолин, глушители, гравишюты, ауспики и взрывчатку.</p>",

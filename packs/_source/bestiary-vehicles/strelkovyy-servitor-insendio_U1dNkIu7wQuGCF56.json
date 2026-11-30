@@ -3,7 +3,7 @@
   "_key": "!actors!U1dNkIu7wQuGCF56",
   "name": "Стрелковый сервитор «Инсендио»",
   "type": "npc",
-  "img": "icons/svg/gears.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!U1dNkIu7wQuGCF56.5xqWuhRbsF4YjyTN",
       "name": "Встроенный тяжёлый огнемёт",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "integrated-flamer",
         "description": "<p>Встроенный тяжёлый огнемёт</p>",
@@ -228,7 +228,7 @@
       "_key": "!actors.items!U1dNkIu7wQuGCF56.sHFMaZti56HiKcPZ",
       "name": "Термостойкий панцирь (Машина 4)",
       "type": "armour",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/only-war/assets/icons/flak-armour.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Термостойкий панцирь (Машина 4)</p>",
@@ -303,7 +303,7 @@
       "_key": "!actors.items!U1dNkIu7wQuGCF56.ooegriDCCaYU8yc1",
       "name": "Машина",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "machine",
         "description": "<p>Машина</p>",

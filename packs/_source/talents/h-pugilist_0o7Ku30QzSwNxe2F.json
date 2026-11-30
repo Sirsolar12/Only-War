@@ -3,7 +3,7 @@
   "_key": "!items!0o7Ku30QzSwNxe2F",
   "name": "Боксёр",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-pugilist",
     "description": "<p>При безоружной стандартной атаке или объявленном ударе действие «Финт» совершается как Свободное действие.</p>",

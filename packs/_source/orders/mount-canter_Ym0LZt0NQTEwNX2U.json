@@ -3,7 +3,7 @@
   "_key": "!items!Ym0LZt0NQTEwNX2U",
   "name": "Верховой манёвр: Рысь",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "mount-canter",
     "description": "<p>Ровный аллюр на Частичное или Полное перемещение скакуна без штрафов на стрельбу у опытного кавалериста.</p>",
@@ -28,7 +28,33 @@
       "page": "125"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "5dlqnnlCntNaLVgc",
+      "_key": "!items.effects!Ym0LZt0NQTEwNX2U.5dlqnnlCntNaLVgc",
+      "name": "Верховой манёвр: Рысь",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 11000,
   "ownership": {

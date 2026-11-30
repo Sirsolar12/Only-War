@@ -3,7 +3,7 @@
   "_key": "!items!Sw2FjrotbiEDkjQv",
   "name": "Бугрящиеся бицепсы",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "bulging-biceps",
     "description": "<p>Позволяет стрелять из тяжёлого оружия без опоры без штрафа -30 и даёт +20 к «Поднятию тяжестей» (Атлетика).</p>",

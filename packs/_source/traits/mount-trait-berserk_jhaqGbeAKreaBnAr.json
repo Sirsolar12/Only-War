@@ -3,7 +3,7 @@
   "_key": "!items!jhaqGbeAKreaBnAr",
   "name": "Берсерк (Скакун)",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "mount-trait-berserk",
     "description": "<p>Впав в боевое бешенство в ближнем бою, зверь получает Неистовство, но требует трудного (-10) теста «Выживания» для отвода из схватки.</p>",

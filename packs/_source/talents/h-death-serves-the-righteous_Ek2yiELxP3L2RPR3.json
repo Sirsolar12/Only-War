@@ -3,7 +3,7 @@
   "_key": "!items!Ek2yiELxP3L2RPR3",
   "name": "Смерть служит праведникам",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-death-serves-the-righteous",
     "description": "<p>Раз за бой за трату Очка Судьбы позволяет обратить выпавшую «1» на кости урона сразу в «10» (вызывая Праведный гнев!).</p>",

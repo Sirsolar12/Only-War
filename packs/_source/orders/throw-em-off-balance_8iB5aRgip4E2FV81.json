@@ -3,7 +3,7 @@
   "_key": "!items!8iB5aRgip4E2FV81",
   "name": "Выведем его из равновесия!",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "throw-em-off-balance",
     "description": "<p>Товарищ-ратлинг метким выстрелом сбивает шаг цели: при ранении противник проходит тест Выносливости или оказывается Оглушён на 1 раунд.</p>",
@@ -28,7 +28,33 @@
       "page": "94"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "RT4DsQixKrFor3HX",
+      "_key": "!items.effects!8iB5aRgip4E2FV81.RT4DsQixKrFor3HX",
+      "name": "Выведем его из равновесия!",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 12600,
   "ownership": {

@@ -3,7 +3,7 @@
   "_key": "!items!ojVLDSW21vVaryxl",
   "name": "Мультиключ",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "multikey",
     "description": "<p>Электронно-механическая отмычка даёт +30 к тестам умения «Безопасность» при вскрытии замков.</p>",

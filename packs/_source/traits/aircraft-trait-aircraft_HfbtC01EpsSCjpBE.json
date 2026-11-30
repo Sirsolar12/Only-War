@@ -3,7 +3,7 @@
   "_key": "!items!HfbtC01EpsSCjpBE",
   "name": "Самолёт",
   "type": "trait",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "aircraft-trait-aircraft",
     "description": "<p>Атмосферный летательный аппарат Аэронавтики: обязан поддерживать минимальную скорость полёта, использует эшелоны высоты и шаг разворота.</p>",

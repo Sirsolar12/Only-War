@@ -3,7 +3,7 @@
   "_key": "!items!zEYLlxf5vE44CjNg",
   "name": "Ураганный натиск",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "thunder-charge",
     "description": "<p>Позволяет прорываться сквозь строй врагов при Натиске, сбивая их с ног состязательным тестом Силы и нанося 1к5 + БС урона.</p>",

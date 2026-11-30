@@ -3,7 +3,7 @@
   "_key": "!items!vJzfi3Y0GINqnIsL",
   "name": "Мешок «чеснока»",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-caltrops-bag",
     "description": "<p>Россыпь четырёхконечных железных шипов: покрывает квадрат 4×4 м, нанося 1к5 разрывного урона в ногу и замедляя пехоту и кавалерию.</p>",

@@ -3,7 +3,7 @@
   "_key": "!actors!Pj1kEq0OKWkIy1jE",
   "name": "Самоходный миномёт «Грифон»",
   "type": "vehicle",
-  "img": "icons/svg/tank.svg",
+  "img": "systems/only-war/assets/icons/tank-chimera.svg",
   "system": {
     "category": "artillery",
     "locomotion": "tracked",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!Pj1kEq0OKWkIy1jE.aszXlzi7iE7UVf2W",
       "name": "Тяжёлый миномёт «Грифон»",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "griffon-mortar",
         "description": "<p>Бортовое орудие «Тяжёлый миномёт «Грифон»».</p>",
@@ -214,7 +214,7 @@
       "_key": "!actors.items!Pj1kEq0OKWkIy1jE.is060jO8ze3XRXlt",
       "name": "Курсовой тяжёлый болтер",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/bolter.svg",
       "system": {
         "slug": "hull-heavy-bolter",
         "description": "<p>Бортовое орудие «Курсовой тяжёлый болтер».</p>",
@@ -303,7 +303,7 @@
       "_key": "!actors.items!Pj1kEq0OKWkIy1jE.r1FyCfVsT4fUegEQ",
       "name": "Открытый",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "open-topped",
         "description": "<p>Открытый</p>",

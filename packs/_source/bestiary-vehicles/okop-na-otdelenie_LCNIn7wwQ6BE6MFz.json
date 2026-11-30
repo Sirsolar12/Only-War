@@ -3,7 +3,7 @@
   "_key": "!actors!LCNIn7wwQ6BE6MFz",
   "name": "Окоп на отделение",
   "type": "vehicle",
-  "img": "icons/svg/castle.svg",
+  "img": "systems/only-war/assets/icons/fortification-bunker.svg",
   "system": {
     "category": "fortification",
     "locomotion": "stationary",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!LCNIn7wwQ6BE6MFz.yiDlVxlxLrBngFSM",
       "name": "Укрепление",
       "type": "trait",
-      "img": "icons/svg/castle.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "vehicle-trait-fortification",
         "description": "<p>Укрепление</p>",

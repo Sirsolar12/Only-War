@@ -3,7 +3,7 @@
   "_key": "!items!9bLYRCoy7xpyIAaF",
   "name": "Телепатическая связь",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "telepathic-link",
     "description": "<p>Безмолвный мысленный обмен с союзником (до 1 км × ПР для знакомых разумов) или чтение поверхностных мыслей врага при состязательном тесте.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!Wq9Msodkg0ETsC17",
   "name": "Флак-бригантина",
   "type": "armour",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "s6-flak-brigandine",
     "description": "<p>Усиленный пластинами пластали флак-нагрудник осадных полков и провостов.</p>",

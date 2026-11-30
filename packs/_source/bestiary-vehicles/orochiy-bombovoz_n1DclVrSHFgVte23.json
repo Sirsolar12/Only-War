@@ -3,7 +3,7 @@
   "_key": "!actors!n1DclVrSHFgVte23",
   "name": "Орочий «Бомбовоз»",
   "type": "vehicle",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/aircraft-valkyrie.svg",
   "system": {
     "category": "aircraft",
     "locomotion": "aircraft",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!n1DclVrSHFgVte23.MwlKum1TCPDv2TLG",
       "name": "Счетверённые большие пулялы («Дакка!»)",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "ork-bommer-shootas",
         "description": "<p>Бортовое вооружение «Счетверённые большие пулялы («Дакка!»)» (nose).</p>",
@@ -190,7 +190,7 @@
       "_key": "!actors.items!n1DclVrSHFgVte23.AN2y9raj3OuVhuQ5",
       "name": "Жгучие и бум-бомбы",
       "type": "weapon",
-      "img": "icons/svg/explosion.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "ork-burna-bombs",
         "description": "<p>Бортовое вооружение «Жгучие и бум-бомбы» (bombBay).</p>",
@@ -266,7 +266,7 @@
       "_key": "!actors.items!n1DclVrSHFgVte23.k56Uji85scfrCB4R",
       "name": "Самолёт",
       "type": "trait",
-      "img": "icons/svg/wing.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "aircraft-trait-aircraft",
         "description": "<p>Самолёт</p>",

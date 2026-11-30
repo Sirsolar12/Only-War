@@ -3,7 +3,7 @@
   "_key": "!items!XZZWvPE9FBiyW0tR",
   "name": "Запретное знание (Ксеносы)",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "forbidden-lore-xenos",
     "description": "<p>Специализированное умение «Запретное знание (Ксеносы)».</p>",

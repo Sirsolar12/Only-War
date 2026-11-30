@@ -3,7 +3,7 @@
   "_key": "!items!F08qifbAwB2UtPjO",
   "name": "Песнопевец покаяний",
   "type": "specialty",
-  "img": "icons/svg/combat.svg",
+  "img": "systems/only-war/assets/icons/specialty-star.svg",
   "system": {
     "slug": "adv-chantor-of-penitence",
     "description": "<p><strong>Продвинутая специальность Адептус Министорум («Щит Человечества»).</strong> Непреклонный предводитель кающихся грешников, ведущий хор фанатиков сквозь ураганный огонь под громогласные гимны искупления.</p>",

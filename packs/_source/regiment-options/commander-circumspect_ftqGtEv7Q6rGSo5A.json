@@ -3,7 +3,7 @@
   "_key": "!items!ftqGtEv7Q6rGSo5A",
   "name": "Перестраховщик",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "commander-circumspect",
     "description": "<p>Осторожный тактик, приучивший солдат тщательно оценивать обстановку перед ударом.</p>",

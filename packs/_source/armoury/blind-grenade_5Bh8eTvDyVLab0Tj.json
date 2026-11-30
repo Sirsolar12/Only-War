@@ -3,7 +3,7 @@
   "_key": "!items!5Bh8eTvDyVLab0Tj",
   "name": "Слепящая граната",
   "type": "weapon",
-  "img": "icons/svg/explosion.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "blind-grenade",
     "description": "<p>Слепящая граната — взрывчатый боеприпас Муниторума.</p>",

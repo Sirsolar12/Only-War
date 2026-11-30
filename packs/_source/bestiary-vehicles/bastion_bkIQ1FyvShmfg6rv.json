@@ -3,7 +3,7 @@
   "_key": "!actors!bkIQ1FyvShmfg6rv",
   "name": "Бастион",
   "type": "vehicle",
-  "img": "icons/svg/castle.svg",
+  "img": "systems/only-war/assets/icons/fortification-bunker.svg",
   "system": {
     "category": "fortification",
     "locomotion": "stationary",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!bkIQ1FyvShmfg6rv.DdYqRmOViyzX7lOz",
       "name": "Укрепление",
       "type": "trait",
-      "img": "icons/svg/castle.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "vehicle-trait-fortification",
         "description": "<p>Укрепление</p>",
@@ -142,7 +142,7 @@
       "_key": "!actors.items!bkIQ1FyvShmfg6rv.ndrjfj4MY4q2l4va",
       "name": "Амбразурные тяжёлые болтеры (×4)",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/bolter.svg",
       "system": {
         "slug": "bastion-heavy-bolters",
         "description": "<p>Бортовое вооружение «Амбразурные тяжёлые болтеры (×4)» (sponsonLeft).</p>",

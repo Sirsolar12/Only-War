@@ -3,7 +3,7 @@
   "_key": "!items!rSl5uG6gM3uA2lCh",
   "name": "Оружейник",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "weapon-tech",
     "description": "<p>Раз за бой на 1 раунд увеличивает урон и ББ мельта-, плазменного, силового или экзотического оружия на Бонус Интеллекта.</p>",

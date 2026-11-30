@@ -3,7 +3,7 @@
   "_key": "!actors!MwfyjQj9U0ZvWpsh",
   "name": "Монозадачный сервитор (Товарищ Техножреца)",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!MwfyjQj9U0ZvWpsh.ted2Lpxu9AfI4osA",
       "name": "Промышленный манипулятор",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "servo-claw",
         "description": "<p>Промышленный манипулятор</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!MwfyjQj9U0ZvWpsh.bSQFjV2qFry85AND",
       "name": "Технология",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-techUse-base",
         "description": "<p>Технология</p>",
@@ -271,7 +271,7 @@
       "_key": "!actors.items!MwfyjQj9U0ZvWpsh.6QL6phUW3G316H3W",
       "name": "Машина (4)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "machine",
         "description": "<p>Машина (4)</p>",
@@ -310,7 +310,7 @@
       "_key": "!actors.items!MwfyjQj9U0ZvWpsh.phDU17VfdfuwvGLs",
       "name": "Коренастое",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "sturdy",
         "description": "<p>Коренастое</p>",

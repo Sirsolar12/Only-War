@@ -3,7 +3,7 @@
   "_key": "!items!X4HUwOrCjpbwpHT9",
   "name": "Шоковая дубинка",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "shock-maul",
     "description": "<p>Шоковая дубинка — оружие ближнего боя (+ Бонус Силы к урону).</p>",

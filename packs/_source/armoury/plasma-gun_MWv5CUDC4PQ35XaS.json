@@ -3,7 +3,7 @@
   "_key": "!items!MWv5CUDC4PQ35XaS",
   "name": "Плазменный ружейный комплекс (Плазмаган)",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/plasma.svg",
   "system": {
     "slug": "plasma-gun",
     "description": "<p>Плазменный ружейный комплекс (Плазмаган) — стандартное вооружение Арсенала Империума.</p>",

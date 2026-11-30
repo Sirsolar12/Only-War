@@ -3,7 +3,7 @@
   "_key": "!actors!HPufFJTtOVLH3q79",
   "name": "Орк-коммандо",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!HPufFJTtOVLH3q79.hwrImRhGaxS42kt5",
       "name": "Шута с глушителем",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "shoota",
         "description": "<p>Шута с глушителем</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!HPufFJTtOVLH3q79.c41hrm9qIxagWMRR",
       "name": "Большой тесак коммандо",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "throat-slitta",
         "description": "<p>Большой тесак коммандо</p>",
@@ -308,7 +308,7 @@
       "_key": "!actors.items!HPufFJTtOVLH3q79.0hvBNOwSaxbGYdux",
       "name": "Маскировочная броня",
       "type": "armour",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/only-war/assets/icons/flak-armour.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Маскировочная броня</p>",
@@ -383,7 +383,7 @@
       "_key": "!actors.items!HPufFJTtOVLH3q79.Ks0CfvjgieEUP65E",
       "name": "Скрытность",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-stealth-base",
         "description": "<p>Скрытность</p>",
@@ -429,7 +429,7 @@
       "_key": "!actors.items!HPufFJTtOVLH3q79.lV73SNPDkNGnQYOF",
       "name": "Бдительность",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-awareness-base",
         "description": "<p>Бдительность</p>",
@@ -475,7 +475,7 @@
       "_key": "!actors.items!HPufFJTtOVLH3q79.n9pWkfiXjpO84RiS",
       "name": "Сверхъестественная Выносливость (+2)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "unnatural-t",
         "description": "<p>Сверхъестественная Выносливость (+2)</p>",

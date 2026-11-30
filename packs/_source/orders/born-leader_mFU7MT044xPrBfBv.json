@@ -3,7 +3,7 @@
   "_key": "!items!mFU7MT044xPrBfBv",
   "name": "Прирождённый лидер",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "born-leader",
     "description": "<p>Герой получает одного дополнительного товарища (можно приобретать до 4 раз).</p>",
@@ -28,7 +28,33 @@
       "page": "52"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "qwkccQ4zFb6HYAUh",
+      "_key": "!items.effects!mFU7MT044xPrBfBv.qwkccQ4zFb6HYAUh",
+      "name": "Прирождённый лидер",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 4400,
   "ownership": {

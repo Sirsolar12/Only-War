@@ -3,7 +3,7 @@
   "_key": "!items!wF0aAzEza5QpSglQ",
   "name": "Навигация (Воздушная)",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "navigate-aeronautica",
     "description": "<p>Специализированное умение «Навигация (Воздушная)».</p>",

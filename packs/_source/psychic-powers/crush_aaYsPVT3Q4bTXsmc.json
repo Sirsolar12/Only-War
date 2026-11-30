@@ -3,7 +3,7 @@
   "_key": "!items!aaYsPVT3Q4bTXsmc",
   "name": "Сжатие",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "crush",
     "description": "<p>Невидимый кулак сжимает врага в тиски: 1к10 + ПР ударного урона (ББ 2) и захват с Силой 10 × ПР каждый раунд поддержания.</p>",

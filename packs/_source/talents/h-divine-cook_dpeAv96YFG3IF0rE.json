@@ -3,7 +3,7 @@
   "_key": "!items!dpeAv96YFG3IF0rE",
   "name": "Божественный повар",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-divine-cook",
     "description": "<p>Приготовление горячего блюда даёт отделению бонус +10 к тестам против Страха и Подавления огнём на сутки.</p>",

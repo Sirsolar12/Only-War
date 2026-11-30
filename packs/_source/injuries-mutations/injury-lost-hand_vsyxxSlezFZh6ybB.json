@@ -3,7 +3,7 @@
   "_key": "!items!vsyxxSlezFZh6ybB",
   "name": "Потерянная кисть",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "injury-lost-hand",
     "description": "<p>Невозможно удерживать двуручное оружие или предметы этой рукой (-20 к двуручным задачам) до протезирования.</p>",

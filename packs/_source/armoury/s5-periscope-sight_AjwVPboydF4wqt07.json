@@ -3,7 +3,7 @@
   "_key": "!items!AjwVPboydF4wqt07",
   "name": "Окопный перископический прицел",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s5-periscope-sight",
     "description": "<p>Позволяет вести прицельный огонь из окопа или из-за угла (-10 к ДБ), оставаясь в полном укрытии.</p>",

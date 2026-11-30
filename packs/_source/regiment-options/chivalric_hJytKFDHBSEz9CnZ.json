@@ -3,7 +3,7 @@
   "_key": "!items!hJytKFDHBSEz9CnZ",
   "name": "Культ рыцарства",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "chivalric",
     "description": "<p><strong>Кодекс чести (+3 очка полка):</strong> трудный (-10) тест Силы Воли перед любой попыткой применить «Обман», ударить в спину или устроить нечестную засаду.</p>",

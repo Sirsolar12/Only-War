@@ -3,7 +3,7 @@
   "_key": "!items!1n9mw21UCp1U9jcS",
   "name": "Не трусить!",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "do-not-falter",
     "description": "<p>При применении «Вдохновления» Прелатом-воином все воодушевлённые союзники получают временные раны и иммунитет к Подавлению на 1 раунд.</p>",
@@ -28,7 +28,33 @@
       "page": "88"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "rFA4yTY7GeJ0tE3B",
+      "_key": "!items.effects!1n9mw21UCp1U9jcS.rFA4yTY7GeJ0tE3B",
+      "name": "Не трусить!",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 8900,
   "ownership": {

@@ -3,7 +3,7 @@
   "_key": "!items!AYCDLWOUI3CdkOG2",
   "name": "Страх",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "fear",
     "description": "<p>Вызывает у врагов тест Страха со штрафом 0 / -10 / -20 / -30 при рейтинге 1–4.</p>",

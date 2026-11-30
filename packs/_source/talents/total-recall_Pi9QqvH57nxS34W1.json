@@ -3,7 +3,7 @@
   "_key": "!items!Pi9QqvH57nxS34W1",
   "name": "Мнемоник",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "total-recall",
     "description": "<p>Персонаж автоматически помнит общие факты, а подробнейшие детали вспоминает тестом Интеллекта.</p>",

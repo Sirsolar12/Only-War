@@ -48,6 +48,8 @@ import {
   WeaponData
 } from "./module/data/_module.mjs";
 import { registerChatHooks } from "./module/dice/chat.mjs";
+import { buildHotbarMacroScript, executeHotbarMacro, registerHotbarDropHook } from "./module/helpers/hotbar-macros.mjs";
+import * as spinwardAtlas from "./module/helpers/spinward-atlas.mjs";
 import * as rolls from "./module/dice/rolls.mjs";
 import {
   OnlyWarActiveEffect,
@@ -182,7 +184,10 @@ Hooks.once("init", () => {
     openAdversaryWorkshop: () => new AdversaryWorkshopApp().render({ force: true }),
     openArmouryForge: () => new ArmouryRelicForgeApp().render({ force: true }),
     openEffectBuilder: (parentDoc = null) => new EffectBuilderApp({ parentDoc }).render({ force: true }),
-    openCompendiumBrowser: () => new CompendiumBrowserApp().render({ force: true })
+    openCompendiumBrowser: () => new CompendiumBrowserApp().render({ force: true }),
+    buildHotbarMacroScript,
+    executeHotbarMacro,
+    spinwardAtlas
   };
 
   // Custom Document classes
@@ -219,6 +224,7 @@ Hooks.once("init", () => {
 
   registerOnlyWarRegionBehaviors();
   registerOnlyWarTokenRuler();
+  registerHotbarDropHook();
   registerTokenAndCombatHudHooks({
     getCockpitHud: () => _cockpitHudInstance,
     getSquadHud: () => _squadHudInstance

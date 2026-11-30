@@ -3,7 +3,7 @@
   "_key": "!items!6Hx1ROrBwY6ZmfBs",
   "name": "Крепок верой",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-strong-in-faith",
     "description": "<p>Раз за бой молитва даёт бонус, равный половине Бонуса СВ, ко всем проверкам ББ, ДБ и Силы Воли до конца сцены.</p>",

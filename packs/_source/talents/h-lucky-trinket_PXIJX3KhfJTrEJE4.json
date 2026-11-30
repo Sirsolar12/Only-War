@@ -3,7 +3,7 @@
   "_key": "!items!PXIJX3KhfJTrEJE4",
   "name": "Любимая безделушка",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-lucky-trinket",
     "description": "<p>Знаковый талисман командира даёт +10 к социальным тестам с однополчанами и позволяет отдать дополнительный Общий приказ в раунд.</p>",

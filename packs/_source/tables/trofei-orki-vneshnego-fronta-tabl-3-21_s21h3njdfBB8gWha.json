@@ -2,7 +2,7 @@
   "_id": "s21h3njdfBB8gWha",
   "_key": "!tables!s21h3njdfBB8gWha",
   "name": "Трофеи: Орки Внешнего фронта (Табл. 3-21)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Трофеи с зеленокожих захватчиков Вааагх! Гримтофа (Глава III).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "01–35: Горсть орочьих зубов («Жубы»)",
       "description": "<p>Ходовая валюта среди наёмников и охотников за головами.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "36–65: Тяжёлое зазубренное рубило",
       "description": "<p>Внушительный кусок стали (требует Силы 40+ для удобного хвата человеком).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         36,
@@ -66,7 +66,7 @@
       "name": "66–85: Рогатый железный наплечник ноба",
       "description": "<p>Можно перековать в щиток или повесить на броню танка для устрашения зеленокожих.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         66,
@@ -93,7 +93,7 @@
       "name": "86–100: Причудливая гаусс-штуковина мека",
       "description": "<p>Техножрецы полка с радостью выменяют её на редкие батареи или модификации!</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         86,

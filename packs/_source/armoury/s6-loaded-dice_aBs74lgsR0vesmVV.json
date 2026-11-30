@@ -3,7 +3,7 @@
   "_key": "!items!aBs74lgsR0vesmVV",
   "name": "Печёные кости",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-loaded-dice",
     "description": "<p>Утяжелённые свинцом игральные кости (+10 к шулерским проверкам в окопных играх, но горе шулеру при разоблачении!).</p>",

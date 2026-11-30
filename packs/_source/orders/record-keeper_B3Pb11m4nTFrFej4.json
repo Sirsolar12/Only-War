@@ -3,7 +3,7 @@
   "_key": "!items!B3Pb11m4nTFrFej4",
   "name": "Архивариус",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "record-keeper",
     "description": "<p>Бонус +20 ко всем тестам Интеллекта при припоминании фактов талантом «Мнемоник» в присутствии товарища.</p>",
@@ -28,7 +28,33 @@
       "page": "76"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "yRfuv1NAUso9ndI7",
+      "_key": "!items.effects!B3Pb11m4nTFrFej4.yRfuv1NAUso9ndI7",
+      "name": "Архивариус",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 8300,
   "ownership": {

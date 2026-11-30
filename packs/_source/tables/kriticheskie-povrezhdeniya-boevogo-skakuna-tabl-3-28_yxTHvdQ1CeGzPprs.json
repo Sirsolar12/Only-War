@@ -2,7 +2,7 @@
   "_id": "yxTHvdQ1CeGzPprs",
   "_key": "!tables!yxTHvdQ1CeGzPprs",
   "name": "Критические повреждения боевого скакуна (Табл. 3-28)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Таблица критических ранений верховых животных и скакунов («Молот Императора», Глава III).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1: Испуганный храп",
       "description": "<p>Скакун вздрагивает: всадник проходит обычный (+10) тест Выживания или теряет Частичное действие.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "2: Поверхностная рана",
       "description": "<p>Зверь получает 1 уровень Усталости и встаёт на дыбы (тест Выживания +0, чтобы удержаться в седле).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         2,
@@ -66,7 +66,7 @@
       "name": "3: Подбитая бабка / лапа",
       "description": "<p>Скорость скакуна снижена на четверть до конца боя; 1 уровень Усталости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         3,
@@ -93,7 +93,7 @@
       "name": "4: Кровавая пена",
       "description": "<p>Зверь впадает в ярость или панику: трудный (-10) тест Выживания каждый ход для контроля направления.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         4,
@@ -120,7 +120,7 @@
       "name": "5: Разрубленная подпруга",
       "description": "<p>Седло съезжает набок! Всадник проходит сложный (-20) тест Акробатики/Выживания или вылетает из седла.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         5,
@@ -147,7 +147,7 @@
       "name": "6: Перебитое сухожилие",
       "description": "<p>Скорость скакуна ополовинена, Кровопотеря, невозможны Галоп и Прыжки.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         6,
@@ -174,7 +174,7 @@
       "name": "7: Оглушающий удар",
       "description": "<p>Скакун рушится на землю оглушённым на 1к5 раундов, придавливая ногу всадника (тест Ловкости +0 или 1к5 У урона).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         7,
@@ -201,7 +201,7 @@
       "name": "8: Смертельная агония",
       "description": "<p>Скакун бьётся в конвульсиях и умирает через 1к5 раундов без немедленной «Медики»; всадник сброшен.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         8,
@@ -228,7 +228,7 @@
       "name": "9: Рухнувшая туша",
       "description": "<p>Скакун мгновенно падает замертво на полном скаку; всадник летит кубарем на 1к5 м (1к10 У урона).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         9,
@@ -255,7 +255,7 @@
       "name": "10+: Кровавые ошмётки",
       "description": "<p>Зверь разорван на куски взрывом или залпом; всадника окатывает кровью (тест СВ +0 против Подавления и падение ничком).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         10,

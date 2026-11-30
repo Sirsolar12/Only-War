@@ -3,7 +3,7 @@
   "_key": "!items!Izwh5dC60nmuWaHU",
   "name": "Монозаточка",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "mono",
     "description": "<p>Мономолекулярная кромка убирает «Примитивное» у низкотехнологичного клинка и даёт +2 к бронебойности.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!9XJxbvH7uhIlUoRZ",
   "name": "Безобидный",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-overlooked",
     "description": "<p>Враг, ещё не атаковавший персонажа в этой сцене, должен пройти тест Интеллекта (+20), иначе выберет более крупную цель в 5 м.</p>",

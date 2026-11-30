@@ -3,7 +3,7 @@
   "_key": "!items!7ok5Mg6FNtgg2QCC",
   "name": "Меценат",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "commander-patron",
     "description": "<p><strong>Покровитель полка:</strong> богатый и влиятельный полковник тратит личные средства и связи на образцовое оснащение своего полка и содержание летописцев. Полк получает «Обаяние», «Связи (Аристократия)» и +2 бонусных очка стандартного набора.</p>",

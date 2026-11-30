@@ -3,7 +3,7 @@
   "_key": "!actors!RIJLWfRzEyMK5ZLA",
   "name": "Лёгкий челнок «Арв»",
   "type": "vehicle",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/aircraft-valkyrie.svg",
   "system": {
     "category": "aircraft",
     "locomotion": "aircraft",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!RIJLWfRzEyMK5ZLA.7re137UMGOIkvCe1",
       "name": "Носовой спаренный мультилазер (опционально)",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "arvus-multilaser",
         "description": "<p>Бортовое вооружение «Носовой спаренный мультилазер (опционально)» (nose).</p>",
@@ -181,7 +181,7 @@
       "_key": "!actors.items!RIJLWfRzEyMK5ZLA.cVJ61I2prONQ7eyu",
       "name": "Самолёт",
       "type": "trait",
-      "img": "icons/svg/wing.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "aircraft-trait-aircraft",
         "description": "<p>Самолёт</p>",
@@ -220,7 +220,7 @@
       "_key": "!actors.items!RIJLWfRzEyMK5ZLA.aC3cdUB3m25Wu18Y",
       "name": "Режим глиссера",
       "type": "trait",
-      "img": "icons/svg/wing.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "aircraft-trait-skimmer-mode",
         "description": "<p>Режим глиссера</p>",
@@ -259,7 +259,7 @@
       "_key": "!actors.items!RIJLWfRzEyMK5ZLA.LNizMZK2JFPypDMu",
       "name": "Выход на орбиту",
       "type": "trait",
-      "img": "icons/svg/wing.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "aircraft-trait-orbital-capable",
         "description": "<p>Выход на орбиту</p>",

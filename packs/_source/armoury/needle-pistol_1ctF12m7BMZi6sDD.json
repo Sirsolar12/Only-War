@@ -3,7 +3,7 @@
   "_key": "!items!1ctF12m7BMZi6sDD",
   "name": "Игольчатый пистолет",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "needle-pistol",
     "description": "<p>Игольчатый пистолет — стандартное вооружение Арсенала Империума.</p>",

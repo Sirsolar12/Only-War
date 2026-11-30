@@ -3,7 +3,7 @@
   "_key": "!items!zM0m0A8Xi0LWLvup",
   "name": "Воздаяние благочестивому",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "pietys-reward",
     "description": "<p>Когда видимый союзник тратит Очко Судьбы, Прелат-воин сложным (-20) тестом «Командования» дарует ему бонус +10 ко всем тестам на следующий ход.</p>",
@@ -28,7 +28,33 @@
       "page": "88"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "AFvPtT042BTDa2R8",
+      "_key": "!items.effects!zM0m0A8Xi0LWLvup.AFvPtT042BTDa2R8",
+      "name": "Воздаяние благочестивому",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 9000,
   "ownership": {

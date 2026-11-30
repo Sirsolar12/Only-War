@@ -3,7 +3,7 @@
   "_key": "!actors!caQso1nX4j7H0msn",
   "name": "Придворный драгун Северова домината",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "classification": "elite",
     "characteristics": {
@@ -145,7 +145,7 @@
       "_key": "!actors.items!caQso1nX4j7H0msn.2Wkx1bVWcXWQo9w4",
       "name": "Пробивной лазган драгуна",
       "type": "weapon",
-      "img": "icons/svg/gun.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "dragoon-hellgun",
         "description": "<p>Пробивной лазган драгуна</p>",
@@ -209,7 +209,7 @@
       "_key": "!actors.items!caQso1nX4j7H0msn.hmiYWkMYWzw47frV",
       "name": "Мономолекулярная сабля",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "dragoon-sabre",
         "description": "<p>Мономолекулярная сабля</p>",
@@ -277,7 +277,7 @@
       "_key": "!actors.items!caQso1nX4j7H0msn.Xzgm6tqeA6QA8VgD",
       "name": "Багрово-золотой панцирный доспех драгуна",
       "type": "armour",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/only-war/assets/icons/flak-armour.svg",
       "system": {
         "slug": "npc-armour",
         "description": "<p>Багрово-золотой панцирный доспех драгуна</p>",
@@ -323,7 +323,7 @@
       "_key": "!actors.items!caQso1nX4j7H0msn.NrVVkns0runCuXQg",
       "name": "Уклонение",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-dodge-base",
         "description": "<p>Уклонение</p>",
@@ -363,7 +363,7 @@
       "_key": "!actors.items!caQso1nX4j7H0msn.bdjOyVO9Ml85hnd6",
       "name": "Парирование",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-parry-base",
         "description": "<p>Парирование</p>",
@@ -403,7 +403,7 @@
       "_key": "!actors.items!caQso1nX4j7H0msn.2srjSkTP6IpGG6L2",
       "name": "Командование",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-command-base",
         "description": "<p>Командование</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!jsMDvsSUM1Sfl77r",
   "name": "Верховой манёвр: Сокрушительный натиск",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "mount-crushing-charge",
     "description": "<p>Таранная кавалерийская атака (+20 к ББ, Бонус Силы скакуна добавляется к урону оружия ближнего боя всадника вместо его собственного БС!).</p>",
@@ -28,7 +28,33 @@
       "page": "125"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "NbQhl6PN7LGNYP8F",
+      "_key": "!items.effects!jsMDvsSUM1Sfl77r.NbQhl6PN7LGNYP8F",
+      "name": "Верховой манёвр: Сокрушительный натиск",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 11100,
   "ownership": {

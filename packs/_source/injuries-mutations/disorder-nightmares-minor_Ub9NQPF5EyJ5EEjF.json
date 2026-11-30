@@ -3,7 +3,7 @@
   "_key": "!items!Ub9NQPF5EyJ5EEjF",
   "name": "Ночные кошмары (Малые)",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "disorder-nightmares-minor",
     "description": "<p>Тревожные сны о пережитых боях: средний (+0) тест СВ после сна или пробуждение с 1 уровнем усталости.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!2D5F4qOyAYeGl8q4",
   "name": "Агония",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "bia-agony",
     "description": "<p>Биомант выворачивает болевые рецепторы жертвы: трудный (−10) встречный тест Силы Воли наносит цели 1 уровень Усталости и Оглушение на 1 раунд (при Полном действии и 3+ СУ — сбивает с ног в судорогах и заставляет выронить предмет).</p>",

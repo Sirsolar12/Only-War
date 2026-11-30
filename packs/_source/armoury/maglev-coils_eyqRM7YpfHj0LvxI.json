@@ -3,7 +3,7 @@
   "_key": "!items!eyqRM7YpfHj0LvxI",
   "name": "Левитационная катушка",
   "type": "cybernetic",
-  "img": "icons/svg/eye.svg",
+  "img": "systems/only-war/assets/icons/bionics.svg",
   "system": {
     "slug": "maglev-coils",
     "description": "<p>Гравитационные индукторы для замедления падения и таланта «Левитационная трансценденция».</p>",

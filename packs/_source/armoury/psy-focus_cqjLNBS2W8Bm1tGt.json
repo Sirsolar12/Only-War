@@ -3,7 +3,7 @@
   "_key": "!items!cqjLNBS2W8Bm1tGt",
   "name": "Психофокус",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "psy-focus",
     "description": "<p>Освящённый талисман концентрации даёт +10 ко всем тестам Сотворения психосил.</p>",

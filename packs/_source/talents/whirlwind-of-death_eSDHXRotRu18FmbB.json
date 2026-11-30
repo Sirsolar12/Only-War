@@ -3,7 +3,7 @@
   "_key": "!items!eSDHXRotRu18FmbB",
   "name": "Вихрь смерти",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "whirlwind-of-death",
     "description": "<p>Частичное действие: по одной стандартной рукопашной атаке по каждому противнику в ближнем бою (до максимума Бонуса Ближнего боя).</p>",

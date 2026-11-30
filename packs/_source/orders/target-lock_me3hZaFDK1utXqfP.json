@@ -3,7 +3,7 @@
   "_key": "!items!me3hZaFDK1utXqfP",
   "name": "Захват цели",
   "type": "order",
-  "img": "icons/svg/gears.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "target-lock",
     "description": "<p>Раз за сцену сервитор помечает цель: выстрел интегрированным оружием получает «Точное» и +2 × Бонус Интеллекта к урону.</p>",
@@ -28,7 +28,33 @@
       "page": "40"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "anZGEQdk4bsboCFE",
+      "_key": "!items.effects!me3hZaFDK1utXqfP.anZGEQdk4bsboCFE",
+      "name": "Захват цели",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 6100,
   "ownership": {

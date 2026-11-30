@@ -3,7 +3,7 @@
   "_key": "!items!tfBtmElKuB54umAD",
   "name": "Ремесло (Химик)",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "trade-chymist",
     "description": "<p>Специализированное умение «Ремесло (Химик)».</p>",

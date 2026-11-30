@@ -3,7 +3,7 @@
   "_key": "!items!sPRreJnC7224NHRD",
   "name": "Обыденное знание (Культ Машины)",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "common-lore-machine-cult",
     "description": "<p>Специализированный навык «Обыденное знание (Культ Машины)».</p>",

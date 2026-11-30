@@ -3,7 +3,7 @@
   "_key": "!items!srwcWCCYxYM9oTwa",
   "name": "Осквернённая плоть",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "mutation-corrupted-flesh",
     "description": "<p>Под кожей шевелятся варп-паразиты: при получении критического урона брызги ихора жгут всех рядом (1к5 урона).</p>",

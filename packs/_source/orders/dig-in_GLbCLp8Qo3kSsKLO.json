@@ -3,7 +3,7 @@
   "_key": "!items!GLbCLp8Qo3kSsKLO",
   "name": "Окапывайся!",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "dig-in",
     "description": "<p>Средний (+0) тест «Командования»: товарищи сооружают укрытия (+4 Очка Брони укрытия для союзников в контакте с товарищами).</p>",
@@ -28,7 +28,33 @@
       "page": "52"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "qAnPxRgAAt0K9qRn",
+      "_key": "!items.effects!GLbCLp8Qo3kSsKLO.qAnPxRgAAt0K9qRn",
+      "name": "Окапывайся!",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 4600,
   "ownership": {

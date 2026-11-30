@@ -3,7 +3,7 @@
   "_key": "!items!BLCYxQChkvONh6jq",
   "name": "Странная тяга",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "malignancy-strange-addiction",
     "description": "<p>Противоестественная потребность поедать пепел, сырое мясо, землю или машинное масло (тест СВ каждый день).</p>",

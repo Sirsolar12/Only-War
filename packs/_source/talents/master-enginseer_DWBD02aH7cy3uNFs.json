@@ -3,7 +3,7 @@
   "_key": "!items!DWBD02aH7cy3uNFs",
   "name": "Мастер-машиновед",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "master-enginseer",
     "description": "<p>Даёт +10 к тестам ремонта «Технологии»; трата Очка Судьбы автоматически добавляет ступени успеха, равные Бонусу Интеллекта.</p>",

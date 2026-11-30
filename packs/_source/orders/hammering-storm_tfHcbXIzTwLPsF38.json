@@ -3,7 +3,7 @@
   "_key": "!items!tfHcbXIzTwLPsF38",
   "name": "Беспощадный обстрел",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "hammering-storm",
     "description": "<p>Сосредоточенная очередь Стража и товарища увеличивает бронебойность оружия на +1 за каждое попадание по цели или укрытию.</p>",
@@ -28,7 +28,33 @@
       "page": "72"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "AKv36Y6fWH1NiUSs",
+      "_key": "!items.effects!tfHcbXIzTwLPsF38.AKv36Y6fWH1NiUSs",
+      "name": "Беспощадный обстрел",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 5700,
   "ownership": {

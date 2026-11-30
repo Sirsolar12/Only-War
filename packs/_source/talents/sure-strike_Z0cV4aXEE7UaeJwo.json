@@ -3,7 +3,7 @@
   "_key": "!items!Z0cV4aXEE7UaeJwo",
   "name": "Верный удар",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sure-strike",
     "description": "<p>Снижает штраф за объявленный удар в ближнем бою с -20 до -10.</p>",

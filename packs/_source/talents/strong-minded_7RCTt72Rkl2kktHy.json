@@ -3,7 +3,7 @@
   "_key": "!items!7RCTt72Rkl2kktHy",
   "name": "Могучий разум",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "strong-minded",
     "description": "<p>Позволяет перебрасывать проваленные тесты Силы Воли при сопротивлении психосилам, воздействующим на разум.</p>",

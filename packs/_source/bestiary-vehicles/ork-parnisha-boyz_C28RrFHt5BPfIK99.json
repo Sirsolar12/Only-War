@@ -3,7 +3,7 @@
   "_key": "!actors!C28RrFHt5BPfIK99",
   "name": "Орк-парниша (Бойз)",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!C28RrFHt5BPfIK99.Q0K0Om6eXUsGVYIp",
       "name": "Пуляла (Слагга)",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "slugga",
         "description": "<p>Пуляла (Слагга)</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!C28RrFHt5BPfIK99.551zjdS8sqVCy6Z1",
       "name": "Рубило (Чоппа)",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "choppa",
         "description": "<p>Рубило (Чоппа)</p>",
@@ -312,7 +312,7 @@
       "_key": "!actors.items!C28RrFHt5BPfIK99.OI9h4VRgQ3OCRZYu",
       "name": "Железные пластины и шкуры",
       "type": "armour",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/only-war/assets/icons/flak-armour.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Железные пластины и шкуры</p>",
@@ -387,7 +387,7 @@
       "_key": "!actors.items!C28RrFHt5BPfIK99.HW3k2ej2rU3VBu3u",
       "name": "Запугивание",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-intimidate-base",
         "description": "<p>Запугивание</p>",
@@ -433,7 +433,7 @@
       "_key": "!actors.items!C28RrFHt5BPfIK99.v2pAAnu5Kw4WscES",
       "name": "Сверхъестественная Выносливость (+2)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "unnatural-t",
         "description": "<p>Сверхъестественная Выносливость (+2)</p>",
@@ -472,7 +472,7 @@
       "_key": "!actors.items!C28RrFHt5BPfIK99.VAmiGsIOZYebavNx",
       "name": "Жестокий натиск (2)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "brutal-charge",
         "description": "<p>Жестокий натиск (2)</p>",

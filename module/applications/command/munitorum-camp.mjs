@@ -208,11 +208,12 @@ export default class MunitorumCampApp extends HandlebarsApplicationMixin(Applica
     if (!this.actor) return;
     const medalKey = this.element?.querySelector("[name='medalKey']")?.value || "eagleOrdinary";
     const medal = IMPERIAL_MEDALS[medalKey] ?? IMPERIAL_MEDALS.eagleOrdinary;
+    const medalMods = medal["changes"];
     await ActiveEffect.implementation.create(
       {
         name: medal.name,
-        img: "icons/svg/shield.svg",
-        system: { changes: medal.changes }
+        img: "systems/only-war/assets/icons/specialty-star.svg",
+        system: { changes: medalMods }
       },
       { parent: this.actor }
     );

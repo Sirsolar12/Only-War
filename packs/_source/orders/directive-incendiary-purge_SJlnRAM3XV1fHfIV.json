@@ -3,7 +3,7 @@
   "_key": "!items!SJlnRAM3XV1fHfIV",
   "name": "Директива: Инициация огненной зачистки",
   "type": "order",
-  "img": "icons/svg/gears.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "directive-incendiary-purge",
     "description": "<p>Базовая директива «Инсендио»: сервитор выпускает струю пламени из встроенного огнемёта (20 м, 1к10+4 Э, ББ 2, Огненное, Распыляющее).</p>",
@@ -28,7 +28,33 @@
       "page": "95"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "8lxdWKGirbuxqXw9",
+      "_key": "!items.effects!SJlnRAM3XV1fHfIV.8lxdWKGirbuxqXw9",
+      "name": "Директива: Инициация огненной зачистки",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 13100,
   "ownership": {

@@ -3,7 +3,7 @@
   "_key": "!items!rPluSWC2oH6eadvf",
   "name": "Хамелеолиновый плащ",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "chameleoline-cloak",
     "description": "<p>Мимикрирующая ткань даёт +20 к «Скрытности» (и штраф -30 стрелкам при неподвижности).</p>",

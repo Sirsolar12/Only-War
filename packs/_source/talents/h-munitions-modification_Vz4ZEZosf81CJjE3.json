@@ -3,7 +3,7 @@
   "_key": "!items!Vz4ZEZosf81CJjE3",
   "name": "Модификация боеприпасов",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-munitions-modification",
     "description": "<p>Позволяет дорабатывать взрывчатку и гранаты, увеличивая урон, рейтинг «Взрыва» или «Дымового».</p>",

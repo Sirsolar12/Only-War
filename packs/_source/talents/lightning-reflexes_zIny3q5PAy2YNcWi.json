@@ -3,7 +3,7 @@
   "_key": "!items!zIny3q5PAy2YNcWi",
   "name": "Молниеносные рефлексы",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "lightning-reflexes",
     "description": "<p>При определении инициативы персонаж делает два броска 1к10 и выбирает наибольший.</p>",
@@ -24,7 +24,33 @@
       "page": "130-150"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "8znuO4mOQW5B9Sgg",
+      "_key": "!items.effects!zIny3q5PAy2YNcWi.8znuO4mOQW5B9Sgg",
+      "name": "Молниеносные рефлексы",
+      "img": "systems/only-war/assets/icons/talent-aquila.svg",
+      "disabled": false,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.initiative.bonus",
+            "type": "add",
+            "value": 2
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 2300,
   "ownership": {

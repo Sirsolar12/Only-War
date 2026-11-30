@@ -3,7 +3,7 @@
   "_key": "!items!zZY7tmMPZ1JouFA9",
   "name": "Сошки / Тренога",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "bipod",
     "description": "<p>Опора для стрельбы без отдачи из основного или тяжёлого оружия.</p>",

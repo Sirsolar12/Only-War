@@ -3,7 +3,7 @@
   "_key": "!items!uGFzTkqWPSwZTjhZ",
   "name": "Знаток лазерного оружия",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-las-weapon-expertise",
     "description": "<p>Враги несут штраф -5 за каждую ступень успеха стрелка (до -20) при попытке Уклониться от выстрела из лаз-оружия.</p>",

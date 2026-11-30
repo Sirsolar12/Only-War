@@ -3,7 +3,7 @@
   "_key": "!items!cxUZftxf6kssG47U",
   "name": "Властелин машин",
   "type": "order",
-  "img": "icons/svg/gears.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "machine-lord",
     "description": "<p>Средний (+0) тест «Технологии»: прямое управление позволяет нескольким сервиторам одновременно выполнить боевые директивы в один ход.</p>",
@@ -28,7 +28,33 @@
       "page": "48"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "2WaIiXy75OFXUdos",
+      "_key": "!items.effects!cxUZftxf6kssG47U.2WaIiXy75OFXUdos",
+      "name": "Властелин машин",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 6600,
   "ownership": {

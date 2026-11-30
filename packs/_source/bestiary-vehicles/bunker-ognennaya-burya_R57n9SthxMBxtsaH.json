@@ -3,7 +3,7 @@
   "_key": "!actors!R57n9SthxMBxtsaH",
   "name": "Бункер «Огненная буря»",
   "type": "vehicle",
-  "img": "icons/svg/castle.svg",
+  "img": "systems/only-war/assets/icons/fortification-bunker.svg",
   "system": {
     "category": "fortification",
     "locomotion": "stationary",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!R57n9SthxMBxtsaH.5YVv3BQDBjar48z2",
       "name": "Укрепление",
       "type": "trait",
-      "img": "icons/svg/castle.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "vehicle-trait-fortification",
         "description": "<p>Укрепление</p>",
@@ -142,7 +142,7 @@
       "_key": "!actors.items!R57n9SthxMBxtsaH.UGwIKF5Y6uqKio3o",
       "name": "Спаренные сдвоенные лазпушки «Огненная буря»",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "firestorm-quad-lascannon",
         "description": "<p>Бортовое вооружение «Спаренные сдвоенные лазпушки «Огненная буря»» (turret).</p>",

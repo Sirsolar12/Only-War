@@ -3,7 +3,7 @@
   "_key": "!items!ooK2lBDci07Yqvmg",
   "name": "Штык / Цепной штык",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "melee-attachment",
     "description": "<p>Позволяет использовать стрелковое оружие в рукопашной как копьё (1к10 Р).</p>",

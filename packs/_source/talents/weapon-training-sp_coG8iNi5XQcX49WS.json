@@ -3,7 +3,7 @@
   "_key": "!items!coG8iNi5XQcX49WS",
   "name": "Владение оружием (Стаб)",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "weapon-training-sp",
     "description": "<p>Использование огнестрельного стаб-оружия без штрафа -20.</p>",

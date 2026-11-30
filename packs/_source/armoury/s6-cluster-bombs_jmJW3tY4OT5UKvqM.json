@@ -3,7 +3,7 @@
   "_key": "!items!jmJW3tY4OT5UKvqM",
   "name": "Кассетные бомбы",
   "type": "weapon",
-  "img": "icons/svg/explosion.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s6-cluster-bombs",
     "description": "<p>Раскрываются в воздухе сотнями противопехотных суббоеприпасов, выкашивая живую силу и лёгкую технику.</p>",

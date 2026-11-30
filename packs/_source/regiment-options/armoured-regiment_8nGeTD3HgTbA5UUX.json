@@ -3,7 +3,7 @@
   "_key": "!items!8nGeTD3HgTbA5UUX",
   "name": "Танковый полк",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "armoured-regiment",
     "description": "<p>Стальной кулак Имперской Гвардии, ведущий в бой могучие танки «Леман Русс».</p>",

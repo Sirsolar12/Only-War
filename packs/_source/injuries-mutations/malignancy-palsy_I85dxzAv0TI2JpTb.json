@@ -3,7 +3,7 @@
   "_key": "!items!I85dxzAv0TI2JpTb",
   "name": "Паралич (Злокачественность)",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "malignancy-palsy",
     "description": "<p>Неуёмная дрожь конечностей снижает Ловкость персонажа на 1к10 навсегда.</p>",

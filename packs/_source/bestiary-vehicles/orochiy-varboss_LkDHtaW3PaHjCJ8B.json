@@ -3,7 +3,7 @@
   "_key": "!actors!LkDHtaW3PaHjCJ8B",
   "name": "Орочий Варбосс",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!LkDHtaW3PaHjCJ8B.QOR8raP1IgybwnkV",
       "name": "Спаренная дакка-пушка",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "twin-dakka-gun",
         "description": "<p>Спаренная дакка-пушка</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!LkDHtaW3PaHjCJ8B.CYTAFGgfUW2TX5qo",
       "name": "Силовая клешня Варбосса",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "power-klaw",
         "description": "<p>Силовая клешня Варбосса</p>",
@@ -318,7 +318,7 @@
       "_key": "!actors.items!LkDHtaW3PaHjCJ8B.HPyBypSi4wOG3Fig",
       "name": "Мегаброня Варбосса",
       "type": "armour",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/only-war/assets/icons/flak-armour.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Мегаброня Варбосса</p>",
@@ -393,7 +393,7 @@
       "_key": "!actors.items!LkDHtaW3PaHjCJ8B.aGBB2YHaswD3WbzE",
       "name": "Запугивание",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-intimidate-base",
         "description": "<p>Запугивание</p>",
@@ -439,7 +439,7 @@
       "_key": "!actors.items!LkDHtaW3PaHjCJ8B.Kn68KThc5bXOFzZq",
       "name": "Командование",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-command-base",
         "description": "<p>Командование</p>",
@@ -485,7 +485,7 @@
       "_key": "!actors.items!LkDHtaW3PaHjCJ8B.rayra5YjLDWo9i6Y",
       "name": "Размер (6)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "size",
         "description": "<p>Размер (6)</p>",
@@ -524,7 +524,7 @@
       "_key": "!actors.items!LkDHtaW3PaHjCJ8B.gw8icCttDM7Azpe9",
       "name": "Сверхъестественная Сила (+3)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "unnatural-s",
         "description": "<p>Сверхъестественная Сила (+3)</p>",
@@ -563,7 +563,7 @@
       "_key": "!actors.items!LkDHtaW3PaHjCJ8B.w7Daa6viHQkLVhSH",
       "name": "Сверхъестественная Выносливость (+3)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "unnatural-t",
         "description": "<p>Сверхъестественная Выносливость (+3)</p>",
@@ -602,7 +602,7 @@
       "_key": "!actors.items!LkDHtaW3PaHjCJ8B.Xq7oXCfOJxByvv09",
       "name": "Автостабилизация",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "auto-stabilized",
         "description": "<p>Автостабилизация</p>",
@@ -641,7 +641,7 @@
       "_key": "!actors.items!LkDHtaW3PaHjCJ8B.dxLey9DbciecaVy1",
       "name": "Страх (2)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "fear",
         "description": "<p>Страх (2)</p>",
@@ -680,7 +680,7 @@
       "_key": "!actors.items!LkDHtaW3PaHjCJ8B.DPnE4tbiquEc12Nj",
       "name": "Печать Судьбы (3)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "touched-by-fates",
         "description": "<p>Печать Судьбы (3)</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!44s1vOkPk5CBYmF5",
   "name": "Мгновенная реакция",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "rapid-reaction",
     "description": "<p>При захвате врасплох успешный средний (+0) тест Ловкости позволяет действовать нормально в раунде внезапности.</p>",

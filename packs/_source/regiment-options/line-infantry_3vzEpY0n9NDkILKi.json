@@ -3,7 +3,7 @@
   "_key": "!items!3vzEpY0n9NDkILKi",
   "name": "Полк линейной пехоты",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "line-infantry",
     "description": "<p>Становой хребет Имперской Гвардии, опора любого наступления и любой обороны.</p>",

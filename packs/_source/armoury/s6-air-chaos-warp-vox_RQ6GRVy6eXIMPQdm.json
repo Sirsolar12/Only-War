@@ -3,7 +3,7 @@
   "_key": "!items!RQ6GRVy6eXIMPQdm",
   "name": "Модификация самолёта Хаоса: Вещатель Варпа",
   "type": "modification",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-chaos-warp-vox",
     "description": "<p>Вокс-рупоры исторгают с небес нечеловеческий вой демонов, накладывая штраф −10 на тесты Страха и Подавления у наземных войск под самолётом.</p>",

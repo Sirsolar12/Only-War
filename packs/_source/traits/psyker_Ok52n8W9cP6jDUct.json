@@ -3,7 +3,7 @@
   "_key": "!items!Ok52n8W9cP6jDUct",
   "name": "Псайкер",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "psyker",
     "description": "<p>Способность направлять энергии Варпа, изучать Пси-рейтинг и психосилы.</p>",

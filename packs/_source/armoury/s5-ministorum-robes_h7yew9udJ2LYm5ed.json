@@ -3,7 +3,7 @@
   "_key": "!items!h7yew9udJ2LYm5ed",
   "name": "Ряса Министорума",
   "type": "armour",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "s5-ministorum-robes",
     "description": "<p>Шитая броненитью ряса полкового проповедника (+5 к Обаянию и Командованию среди верующих).</p>",

@@ -3,7 +3,7 @@
   "_key": "!actors!3lrqM9ok622CA1jB",
   "name": "Тяжёлый истребитель «Гром»",
   "type": "vehicle",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/aircraft-valkyrie.svg",
   "system": {
     "category": "aircraft",
     "locomotion": "aircraft",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!3lrqM9ok622CA1jB.xaKRcnkNJJk7pjXQ",
       "name": "Четыре курсовые автопушки",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "tbolt-quad-autocannons",
         "description": "<p>Бортовое вооружение «Четыре курсовые автопушки» (nose).</p>",
@@ -184,7 +184,7 @@
       "_key": "!actors.items!3lrqM9ok622CA1jB.u0VOMW0684z2a0qO",
       "name": "Спаренная носовая лазпушка",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "tbolt-twin-lascannon",
         "description": "<p>Бортовое вооружение «Спаренная носовая лазпушка» (nose).</p>",
@@ -257,7 +257,7 @@
       "_key": "!actors.items!3lrqM9ok622CA1jB.n86WYtVg9hVg56Hc",
       "name": "Самолёт",
       "type": "trait",
-      "img": "icons/svg/wing.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "aircraft-trait-aircraft",
         "description": "<p>Самолёт</p>",
@@ -296,7 +296,7 @@
       "_key": "!actors.items!3lrqM9ok622CA1jB.9oDxtkJ0G5iEvjJ0",
       "name": "Выход на орбиту",
       "type": "trait",
-      "img": "icons/svg/wing.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "aircraft-trait-orbital-capable",
         "description": "<p>Выход на орбиту</p>",

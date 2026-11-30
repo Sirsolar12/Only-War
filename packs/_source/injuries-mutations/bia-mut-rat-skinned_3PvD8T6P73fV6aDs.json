@@ -3,7 +3,7 @@
   "_key": "!items!3PvD8T6P73fV6aDs",
   "name": "Крысокожий",
   "type": "injury",
-  "img": "icons/svg/biohazard.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "bia-mut-rat-skinned",
     "description": "<p>56–60: Шерсть подульевого зверочеловека обманывает чутье зверей, давая +10 к «Выживанию» и «Скрытности» против животных.</p>",

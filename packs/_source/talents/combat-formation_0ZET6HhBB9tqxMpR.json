@@ -3,7 +3,7 @@
   "_key": "!items!0ZET6HhBB9tqxMpR",
   "name": "Боевое построение",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "combat-formation",
     "description": "<p>Союзники отделения могут использовать Бонус Интеллекта персонажа для инициативы; все члены отделения получают +1 к броску инициативы.</p>",

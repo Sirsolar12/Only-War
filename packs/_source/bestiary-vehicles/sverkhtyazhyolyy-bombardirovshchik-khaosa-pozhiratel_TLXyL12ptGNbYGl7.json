@@ -3,7 +3,7 @@
   "_key": "!actors!TLXyL12ptGNbYGl7",
   "name": "Сверхтяжёлый бомбардировщик Хаоса «Пожиратель»",
   "type": "vehicle",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/aircraft-valkyrie.svg",
   "system": {
     "category": "aircraft",
     "locomotion": "aircraft",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!TLXyL12ptGNbYGl7.V7FzrrtcdeQy9kuE",
       "name": "Оборонительные батареи спаренных автопушек",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "harbinger-turret-autocannons",
         "description": "<p>Бортовое вооружение «Оборонительные батареи спаренных автопушек» (turret).</p>",
@@ -190,7 +190,7 @@
       "_key": "!actors.items!TLXyL12ptGNbYGl7.OKAkfydvplJSkgJM",
       "name": "Ковровый сброс адских и зажигательных авиабомб",
       "type": "weapon",
-      "img": "icons/svg/explosion.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "harbinger-hellfire-bombs",
         "description": "<p>Бортовое вооружение «Ковровый сброс адских и зажигательных авиабомб» (bombBay).</p>",
@@ -266,7 +266,7 @@
       "_key": "!actors.items!TLXyL12ptGNbYGl7.Bvvvjthx9tqYS0Th",
       "name": "Самолёт",
       "type": "trait",
-      "img": "icons/svg/wing.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "aircraft-trait-aircraft",
         "description": "<p>Самолёт</p>",
@@ -305,7 +305,7 @@
       "_key": "!actors.items!TLXyL12ptGNbYGl7.7f07vbNZL3RtFQnx",
       "name": "Сверхтяжёлая техника",
       "type": "trait",
-      "img": "icons/svg/castle.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "super-heavy",
         "description": "<p>Сверхтяжёлая техника</p>",

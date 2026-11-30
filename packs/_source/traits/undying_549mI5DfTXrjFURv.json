@@ -3,7 +3,7 @@
   "_key": "!items!549mI5DfTXrjFURv",
   "name": "Неумирающее",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "undying",
     "description": "<p>Иммунитет к болезням, ядам, токсинам, асфиксии и вакууму.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!aiIkRWs9VOgXoYL6",
   "name": "Боеголовка «Смертельного удара»: Плазменная",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "s6-deathstrike-warhead-plasma",
     "description": "<p>Штатная термоплазменная межконтинентальная боеголовка ракеты «Смертельный удар», испаряющая целые укрепрайоны.</p>",

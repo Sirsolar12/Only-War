@@ -3,7 +3,7 @@
   "_key": "!items!XcByD5AlSiilDpHo",
   "name": "Гневный защитник",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-wrathful-protector",
     "description": "<p>Атакуя врага, который ранил союзника с прошлого хода персонажа, персонаж наносит дополнительно +3 к урону в ближнем бою.</p>",

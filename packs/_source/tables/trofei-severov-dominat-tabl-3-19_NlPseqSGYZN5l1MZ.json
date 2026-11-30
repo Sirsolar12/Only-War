@@ -2,7 +2,7 @@
   "_id": "NlPseqSGYZN5l1MZ",
   "_key": "!tables!NlPseqSGYZN5l1MZ",
   "name": "Трофеи: Северов доминат (Табл. 3-19)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Трофеи с поля боя против сепаратистов герцога Севера XIII (Глава III).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "01–25: Багровый эполет или кокарда",
       "description": "<p>Памятный сувенир (1к5 тронов в полковой лавке).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "26–50: Гвардейский медальон Северова домината",
       "description": "<p>Серебряный жетон офицера (интересует полковую разведку: +5 к докладу).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         26,
@@ -66,7 +66,7 @@
       "name": "51–75: Фляга культанского амасека",
       "description": "<p>Отменный выдержанный напиток (+10 к Торговле или Товариществу у костра).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         51,
@@ -93,7 +93,7 @@
       "name": "76–90: Мономолекулярный кортик драгуна",
       "description": "<p>Изящный трофейный клинок хорошего качества.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         76,
@@ -120,7 +120,7 @@
       "name": "91–100: Шифроблокнот штабного курьера!",
       "description": "<p>Ценнейшая разведывательная находка (награда командования и медаль при сдаче!).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         91,

@@ -3,7 +3,7 @@
   "_key": "!items!J6F95Y4S3Xbq6tmp",
   "name": "Имперский Флот",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "imperial-navy-origin",
     "description": "<p><strong>Сыны пустоты и палуб Аэронавтики (+3 Лов, +3 Инт, −3 Вын):</strong> выходцы с боевых кораблей Имперского Флота и орбитальных авиабаз Аэронавтики Империалис. Привычны к перегрузкам и невесомости, получают навыки лётного управления и воздушной навигации, талант «Ритуал освобождения», но −1 к стартовым ранам.</p>",

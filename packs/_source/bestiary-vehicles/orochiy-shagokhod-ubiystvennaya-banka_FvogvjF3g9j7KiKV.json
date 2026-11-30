@@ -3,7 +3,7 @@
   "_key": "!actors!FvogvjF3g9j7KiKV",
   "name": "Орочий шагоход «Убийственная банка»",
   "type": "vehicle",
-  "img": "icons/svg/tank.svg",
+  "img": "systems/only-war/assets/icons/tank-chimera.svg",
   "system": {
     "category": "walker",
     "locomotion": "walker",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!FvogvjF3g9j7KiKV.P8zafz7O5WTgwhCF",
       "name": "Ракетница",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/bolter.svg",
       "system": {
         "slug": "rokkit-launcha",
         "description": "<p>Бортовое орудие «Ракетница».</p>",
@@ -192,7 +192,7 @@
       "_key": "!actors.items!FvogvjF3g9j7KiKV.FLyG7qaxUrRN7f8B",
       "name": "Клешня «Банки»",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "kan-klaw",
         "description": "<p>Бортовое орудие «Клешня «Банки»».</p>",
@@ -281,7 +281,7 @@
       "_key": "!actors.items!FvogvjF3g9j7KiKV.x6kFQXYyaPcqFzuK",
       "name": "Шагоход",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "walker-vehicle",
         "description": "<p>Шагоход</p>",
@@ -320,7 +320,7 @@
       "_key": "!actors.items!FvogvjF3g9j7KiKV.muZP88taZisczPmT",
       "name": "Закрытый",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "enclosed",
         "description": "<p>Закрытый</p>",
@@ -359,7 +359,7 @@
       "_key": "!actors.items!FvogvjF3g9j7KiKV.jkgaB53qLkl8HwpF",
       "name": "Развалюха",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "ramshackle",
         "description": "<p>Развалюха</p>",

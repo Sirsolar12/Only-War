@@ -3,7 +3,7 @@
   "_key": "!items!BrT2jMxIbqD2DmBc",
   "name": "Полк лёгкой пехоты",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "light-infantry",
     "description": "<p>Манёвренные застрельщики и мастера засад на пересечённой местности.</p>",

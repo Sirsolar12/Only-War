@@ -3,7 +3,7 @@
   "_key": "!items!RrUIgo982w8qwLBm",
   "name": "Горячка боя",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-drug-battle-fever",
     "description": "<p>Боевой инъектор: даёт талант «Неистовство» и +10 к Выносливости на 2к10 раундов, но по окончании вызывает 1к5 уровней Усталости.</p>",

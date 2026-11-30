@@ -3,7 +3,7 @@
   "_key": "!items!SCbOlOXx2GD2qwD9",
   "name": "Капитан Империума",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-captain-of-the-imperium",
     "description": "<p>Сплачивает разнородное отделение (гвардейцы, огрины, ратлинги, техножрецы, священники): все союзники в связи получают +10 к приказам и СВ.</p>",

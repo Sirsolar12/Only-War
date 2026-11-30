@@ -3,7 +3,7 @@
   "_key": "!items!GmmRSG6GP1JiEiqU",
   "name": "Модификация машины: Поисковый прожектор",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s5-veh-searchlight",
     "description": "<p>Мощный дуговой прожектор высвечивает цели на дистанции до 150 метров в ночном бою.</p>",

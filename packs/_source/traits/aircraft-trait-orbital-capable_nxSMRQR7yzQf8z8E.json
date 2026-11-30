@@ -3,7 +3,7 @@
   "_key": "!items!nxSMRQR7yzQf8z8E",
   "name": "Выход на орбиту",
   "type": "trait",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "aircraft-trait-orbital-capable",
     "description": "<p>Герметичный воздушно-космический аппарат способен подниматься с поверхности планеты на низкую орбиту и совершать орбитальный спуск.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!j6YOVFZrypoaihNu",
   "name": "Акробатика",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "acrobatics",
     "description": "<p>Равновесие, прыжки, освобождение от пут и акробатическое отступление из боя.</p>",

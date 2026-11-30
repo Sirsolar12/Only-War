@@ -3,7 +3,7 @@
   "_key": "!actors!VG7uY4RgtRMoPV02",
   "name": "Болотный водомер-амфибия",
   "type": "npc",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!VG7uY4RgtRMoPV02.w1nJnkfPoTqIQGb7",
       "name": "Хлесткий удар лап",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "tongue-lash",
         "description": "<p>Хлесткий удар лап</p>",
@@ -221,7 +221,7 @@
       "_key": "!actors.items!VG7uY4RgtRMoPV02.V5UhusD4cRYVriIz",
       "name": "Атлетика",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-athletics-base",
         "description": "<p>Атлетика</p>",
@@ -267,7 +267,7 @@
       "_key": "!actors.items!VG7uY4RgtRMoPV02.WqJBC2kIrGy0rBqC",
       "name": "Четвероногое",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "quadruped",
         "description": "<p>Четвероногое</p>",
@@ -306,7 +306,7 @@
       "_key": "!actors.items!VG7uY4RgtRMoPV02.3B0eHQdcoDIvqeMl",
       "name": "Плавающий (Скакун)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "mount-trait-amphibious",
         "description": "<p>Плавающий (Скакун)</p>",
@@ -345,7 +345,7 @@
       "_key": "!actors.items!VG7uY4RgtRMoPV02.nIaLNpqGWRElIjd1",
       "name": "Нервный",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "mount-trait-skittish",
         "description": "<p>Нервный</p>",

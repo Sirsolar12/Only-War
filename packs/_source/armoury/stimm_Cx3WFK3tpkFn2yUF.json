@@ -3,7 +3,7 @@
   "_key": "!items!Cx3WFK3tpkFn2yUF",
   "name": "Стимм",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "stimm",
     "description": "<p>На 3к10 раундов позволяет полностью игнорировать штрафы от ранений, критического урона и усталости.</p>",

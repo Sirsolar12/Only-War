@@ -3,7 +3,7 @@
   "_key": "!items!p9Zav94mecaSCcDG",
   "name": "Танковый ас",
   "type": "specialty",
-  "img": "icons/svg/combat.svg",
+  "img": "systems/only-war/assets/icons/specialty-star.svg",
   "system": {
     "slug": "adv-tank-ace",
     "description": "<p><strong>Продвинутая гвардейская специальность («Молот Императора»).</strong> Виртуозный командир и механик-водитель бронемашины, слившийся воедино со стальным зверем и своим экипажем.</p>",

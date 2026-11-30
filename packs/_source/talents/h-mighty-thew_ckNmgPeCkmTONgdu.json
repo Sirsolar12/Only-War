@@ -3,7 +3,7 @@
   "_key": "!items!ckNmgPeCkmTONgdu",
   "name": "Силач",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-mighty-thew",
     "description": "<p>Позволяет раз за сцену временно получить (или усилить на +2) черту «Сверхъестественная Сила» ценой уровня Усталости.</p>",

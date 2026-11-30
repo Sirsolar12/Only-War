@@ -3,7 +3,7 @@
   "_key": "!items!3Abe7LVHzfy2Ue7t",
   "name": "Обыденное знание (Адептус Астра Телепатика)",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "common-lore-astra-telepathica",
     "description": "<p>Специализированное умение «Обыденное знание (Адептус Астра Телепатика)».</p>",

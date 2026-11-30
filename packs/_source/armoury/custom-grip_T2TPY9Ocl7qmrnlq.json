@@ -3,7 +3,7 @@
   "_key": "!items!T2TPY9Ocl7qmrnlq",
   "name": "Анатомическая рукоять",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "custom-grip",
     "description": "<p>Индивидуальная подгонка под руку владельца: +5 ко всем тестам атаки этим оружием (-5 для чужаков).</p>",

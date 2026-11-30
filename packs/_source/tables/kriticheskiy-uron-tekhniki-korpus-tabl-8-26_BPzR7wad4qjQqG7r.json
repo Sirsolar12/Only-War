@@ -2,7 +2,7 @@
   "_id": "BPzR7wad4qjQqG7r",
   "_key": "!tables!BPzR7wad4qjQqG7r",
   "name": "Критический урон техники: Корпус (Табл. 8-26)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Критический урон техники: Корпус (Табл. 8-26) (Глава VIII Базовой книги правил).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1–2: Сноп искр в отделении",
       "description": "<p>Все члены экипажа и десант оглушены грохотом (-10 к тестам на 1 раунд).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "3–4: Пробоина в бронелисте",
       "description": "<p>Броня поражённой проекции корпуса снижается на 1к5 очков.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         3,
@@ -66,7 +66,7 @@
       "name": "5–6: Возгорание топливопровода",
       "description": "<p>Машина охвачена пламенем («Пожар»): 1к10 урона прочности в раунд и риск взрыва.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         5,
@@ -93,7 +93,7 @@
       "name": "7–8: Поражение боевого отделения",
       "description": "<p>Случайный член экипажа или пассажир получает 2к10 взрывного урона, машина загорается.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         7,
@@ -120,7 +120,7 @@
       "name": "9–10: Детонация боеукладки!",
       "description": "<p>Боекомплект взрывается изнутри: машина уничтожена, экипаж гибнет (без сжигания Судьбы), «Взрыв (10)» 3к10+10 урона вокруг.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         9,

@@ -3,7 +3,7 @@
   "_key": "!items!DYxigy1960KmQPg6",
   "name": "Бойня (Слот)",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "slaught",
     "description": "<p>Боевой стимулятор рефлексов: +3 к Бонусам Ловкости и Восприятия на 2к10 минут (с риском истощения).</p>",

@@ -3,7 +3,7 @@
   "_key": "!actors!vO4P3oQFWasuaf44",
   "name": "Тяжёлый боевой сервитор корпуса «Преторианец»",
   "type": "npc",
-  "img": "icons/svg/gears.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!vO4P3oQFWasuaf44.n8JnMqh2ECOwWLW0",
       "name": "Тяжёлая плазменная пушка / Мультимельта",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/plasma.svg",
       "system": {
         "slug": "praetorian-plasma",
         "description": "<p>Тяжёлая плазменная пушка / Мультимельта</p>",
@@ -228,7 +228,7 @@
       "_key": "!actors.items!vO4P3oQFWasuaf44.4BhZICECkK6EP4kr",
       "name": "Силовая клешня «Преторианца»",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "praetorian-claw",
         "description": "<p>Силовая клешня «Преторианца»</p>",
@@ -315,7 +315,7 @@
       "_key": "!actors.items!vO4P3oQFWasuaf44.ghrIE6eSOIWNltLZ",
       "name": "Гусеничное бронешасси «Преторианец» (Машина 6)",
       "type": "armour",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/only-war/assets/icons/flak-armour.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Гусеничное бронешасси «Преторианец» (Машина 6)</p>",
@@ -390,7 +390,7 @@
       "_key": "!actors.items!vO4P3oQFWasuaf44.ng7D2r9JROq6E6V5",
       "name": "Машина",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "machine",
         "description": "<p>Машина</p>",
@@ -429,7 +429,7 @@
       "_key": "!actors.items!vO4P3oQFWasuaf44.UIzCxtyOCBHdjQBG",
       "name": "Автостабилизация",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "auto-stabilised",
         "description": "<p>Автостабилизация</p>",

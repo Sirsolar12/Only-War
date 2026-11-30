@@ -3,7 +3,7 @@
   "_key": "!items!1yeouWDbpwqxzjFt",
   "name": "Псевдокожа",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-drug-synth-skin",
     "description": "<p>Аэрозольный полимерный бинт: мгновенно герметизирует ожоги и Кровотечение, а также защищает кожу от контактных токсинов на 6 часов.</p>",

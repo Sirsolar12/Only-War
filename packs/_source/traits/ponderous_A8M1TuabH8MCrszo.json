@@ -3,7 +3,7 @@
   "_key": "!items!A8M1TuabH8MCrszo",
   "name": "Неуклюжий (Техника)",
   "type": "trait",
-  "img": "icons/svg/gears.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "ponderous",
     "description": "<p>Не может применять «Педаль в пол!», а движение на тактической скорости требует Полного действия.</p>",

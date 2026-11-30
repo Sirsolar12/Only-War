@@ -3,7 +3,7 @@
   "_key": "!items!fTGSEYyOqj7wDDtF",
   "name": "Укрепление",
   "type": "trait",
-  "img": "icons/svg/castle.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "vehicle-trait-fortification",
     "description": "<p>Неподвижное фортификационное сооружение: попадания по нему происходят автоматически (с удвоенной ББ для взрывчатки внутри), критический урон определяется по Таблице 3-3 (разрушение при 15+ крит. урона).</p>",

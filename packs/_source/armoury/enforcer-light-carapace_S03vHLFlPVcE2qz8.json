@@ -3,7 +3,7 @@
   "_key": "!items!S03vHLFlPVcE2qz8",
   "name": "Лёгкий панцирный доспех арбитров",
   "type": "armour",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "enforcer-light-carapace",
     "description": "<p>Полный комплект панцирной брони сил правопорядка.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!Eu3UV19wsqY946Gm",
   "name": "Знаток цепного оружия",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-chain-weapon-expertise",
     "description": "<p>При атаке цепным оружием особенность «Разрывное» даёт ещё одну дополнительную кость на выбор наибольшего урона.</p>",

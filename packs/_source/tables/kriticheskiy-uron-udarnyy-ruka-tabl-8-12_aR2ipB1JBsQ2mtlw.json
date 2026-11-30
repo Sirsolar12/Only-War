@@ -2,7 +2,7 @@
   "_id": "aR2ipB1JBsQ2mtlw",
   "_key": "!tables!aR2ipB1JBsQ2mtlw",
   "name": "Критический урон: Ударный — Рука (Табл. 8-12)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Таблица критического урона (Ударный — Рука), Глава VIII Базовой книги правил.</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1: Ушиб локтя",
       "description": "<p>Предмет в руке выронен на землю.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "2: Вывих пальцев",
       "description": "<p>Штраф -10 ко всем проверкам этой рукой и 1 усталость.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         2,
@@ -66,7 +66,7 @@
       "name": "3: Онемевшая конечность",
       "description": "<p>Рука бесполезна на 1 раунд, предмет выронен, 1 усталость.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         3,
@@ -93,7 +93,7 @@
       "name": "4: Трещина лучевой кости",
       "description": "<p>Рука бесполезна до медпомощи, цель получает 2 усталости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         4,
@@ -120,7 +120,7 @@
       "name": "5: Вывих плеча",
       "description": "<p>Оружие отлетает на 1к5 м; рука бесполезна, цель получает 1к5 усталости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         5,
@@ -147,7 +147,7 @@
       "name": "6: Раздробленная кисть",
       "description": "<p>Кисть сломана: Кровопотеря, оглушение на 1 раунд, постоянное снижение Ловкости на 1к5.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         6,
@@ -174,7 +174,7 @@
       "name": "7: Открытый перелом",
       "description": "<p>Рука сломана пополам: Кровопотеря, 1к5 усталости и оглушение на 1к5 раундов.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         7,
@@ -201,7 +201,7 @@
       "name": "8: Размозжённое предплечье",
       "description": "<p>Травма «Потерянная кисть», Кровопотеря и потеря сознания при провале Выносливости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         8,
@@ -228,7 +228,7 @@
       "name": "9: Оторванная рука",
       "description": "<p>Рука оторвана с корнем («Потерянная рука»), сильнейшая Кровопотеря и шок.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         9,
@@ -255,7 +255,7 @@
       "name": "10+: Смятая грудная клетка через плечо",
       "description": "<p>Удар вгоняет ключицу в сердце. Мгновенная смерть.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         10,

@@ -3,7 +3,7 @@
   "_key": "!items!aWgYFbNmkXv4L81o",
   "name": "Светоносный удар",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "luminen-shock",
     "description": "<p>Рукопашное касание наносит 1к10 + Бонус Силы Воли энергетического урона (Шоковое) ценой 1 уровня усталости при провале Выносливости.</p>",

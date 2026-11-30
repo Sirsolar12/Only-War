@@ -3,7 +3,7 @@
   "_key": "!items!91V6VCHIbxrBnxkM",
   "name": "Подозрительность порчи",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "malignancy-paranoid-suspicion",
     "description": "<p>Персонаж убеждён, что сослуживцы замышляют предательство (-10 к Товариществу и взаимодействию с отделением).</p>",

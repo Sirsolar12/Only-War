@@ -3,7 +3,7 @@
   "_key": "!items!acsaQkjqa6lB6UYx",
   "name": "Бронебойные пули «Стоппер»",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "man-stopper-bullets",
     "description": "<p>Твёрдосплавный сердечник увеличивает Бронебойность стаб-оружия и снайперских винтовок на +3.</p>",

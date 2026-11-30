@@ -3,7 +3,7 @@
   "_key": "!items!HctuDTckI8GNct2x",
   "name": "Природное оружие",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "natural-weapons",
     "description": "<p>Когти и клыки наносят 1к10 + БС урона (Примитивное 7); существо всегда считается вооружённым.</p>",

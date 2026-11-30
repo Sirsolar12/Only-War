@@ -3,7 +3,7 @@
   "_key": "!items!PAzB2wSZr48GA9wp",
   "name": "Постапокалиптический мир",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "post-cataclysmic-world",
     "description": "<p><strong>Изобретательные мародёры пепла:</strong> +10 к Выживанию при поиске воды/пищи и +10 к Технологии при сборке и починке из подручного хлама; начинают игру с 1к5 очками безумия.</p>",

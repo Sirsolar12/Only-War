@@ -3,7 +3,7 @@
   "_key": "!items!k7g20219w5oRjjbk",
   "name": "Сетемёт",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "webber",
     "description": "<p>Сетемёт — стандартное вооружение Арсенала Империума.</p>",

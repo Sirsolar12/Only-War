@@ -3,7 +3,7 @@
   "_key": "!items!PrJsP9OnVxZeyBL5",
   "name": "Двуствольный обрез ратлингов",
   "type": "weapon",
-  "img": "icons/svg/gun.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s5-ratling-sawoff",
     "description": "<p>Спрятанный под плащом карманный аргумент ратлинга-следопыта для ближних разборок.</p>",

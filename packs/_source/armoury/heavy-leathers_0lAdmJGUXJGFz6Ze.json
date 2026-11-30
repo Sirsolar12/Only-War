@@ -3,7 +3,7 @@
   "_key": "!items!0lAdmJGUXJGFz6Ze",
   "name": "Тяжёлая кожаная куртка",
   "type": "armour",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "heavy-leathers",
     "description": "<p>Плотная проклёпанная кожа или шкура зверя.</p>",

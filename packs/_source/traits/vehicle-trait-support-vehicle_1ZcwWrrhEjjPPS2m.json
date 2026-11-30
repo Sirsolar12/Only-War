@@ -3,7 +3,7 @@
   "_key": "!items!1ZcwWrrhEjjPPS2m",
   "name": "Машина поддержки",
   "type": "trait",
-  "img": "icons/svg/gears.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "vehicle-trait-support-vehicle",
     "description": "<p>Инженерная или эвакуационная спецмашина даёт +20 ко всем проверкам полевого ремонта и эвакуации подбитой бронетехники.</p>",

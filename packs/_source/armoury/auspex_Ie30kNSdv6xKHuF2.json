@@ -3,7 +3,7 @@
   "_key": "!items!Ie30kNSdv6xKHuF2",
   "name": "Ауспик (Биосканер)",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "auspex",
     "description": "<p>Даёт +20 к Бдительности и позволяет засекать движение, радиацию и формы жизни сквозь стены на 50 м.</p>",

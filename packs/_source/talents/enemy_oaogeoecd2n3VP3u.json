@@ -3,7 +3,7 @@
   "_key": "!items!oaogeoecd2n3VP3u",
   "name": "Враг",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "enemy",
     "description": "<p>Штраф -10 на тесты Товарищества при взаимодействии с представителями указанной организации.</p>",

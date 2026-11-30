@@ -3,7 +3,7 @@
   "_key": "!items!Dymz663iM8D8k2zJ",
   "name": "Трофей: Нечестивый гримуар понтификара",
   "type": "gear",
-  "img": "icons/svg/bones.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-trophy-heretic-grimoire",
     "description": "<p>Опасная трофейная книжица проклятий Пропащих и проклятых (табл. 3-20; хранение грозит трибуналом Вигилантума и 1к5 Порчи при чтении!).</p>",

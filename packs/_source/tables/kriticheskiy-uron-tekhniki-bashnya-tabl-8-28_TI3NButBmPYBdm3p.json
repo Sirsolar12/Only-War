@@ -2,7 +2,7 @@
   "_id": "TI3NButBmPYBdm3p",
   "_key": "!tables!TI3NButBmPYBdm3p",
   "name": "Критический урон техники: Башня (Табл. 8-28)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Критический урон техники: Башня (Табл. 8-28) (Глава VIII Базовой книги правил).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1–2: Перекос погона башни",
       "description": "<p>Штраф -10 к стрельбе из всех башенных орудий на 1 раунд.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "3–4: Заклинивший поворотный привод",
       "description": "<p>Башня блокирована в текущем секторе обстрела до ремонта.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         3,
@@ -66,7 +66,7 @@
       "name": "5–6: Осколки в башне",
       "description": "<p>Командир и наводчик башни получают по 1к10 разрывного урона и оглушены на 1 раунд.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         5,
@@ -93,7 +93,7 @@
       "name": "7–8: Выведенная из строя башня",
       "description": "<p>Все орудия в башне замолкают до ремонта, машина загорается.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         7,
@@ -120,7 +120,7 @@
       "name": "9–10: Отрыв башни!",
       "description": "<p>Взрыв срывает башню с погона и отбрасывает на 2к10 м. Машина уничтожена.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         9,

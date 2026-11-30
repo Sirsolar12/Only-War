@@ -3,7 +3,7 @@
   "_key": "!items!q7DuXOKUjKoKIVqw",
   "name": "Торговля",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "commerce",
     "description": "<p>Оценка стоимости товаров, бартер и заключение сделок на чёрном рынке и в тылу.</p>",

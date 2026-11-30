@@ -3,7 +3,7 @@
   "_key": "!items!CBJGGJk2YdZdR0WV",
   "name": "Закалённые бойцы",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "hardened-fighters",
     "description": "<p>+2 к Ближнему бою, талант «Уличный боец» и монозаточка для полкового клинка.</p>",

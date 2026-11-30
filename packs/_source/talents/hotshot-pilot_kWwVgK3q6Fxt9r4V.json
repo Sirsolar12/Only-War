@@ -3,7 +3,7 @@
   "_key": "!items!kWwVgK3q6Fxt9r4V",
   "name": "Ас",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "hotshot-pilot",
     "description": "<p>Все специализации «Управления» считаются изученными (Обученный +0), а уже изученные получают бонус +10 (половина БЛ добавляется к броне уклоняющейся техники при маневрировании).</p>",

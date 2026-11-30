@@ -3,7 +3,7 @@
   "_key": "!items!swyuf4mh60m2RnTD",
   "name": "Палочка лхо (пачка)",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "lho-sticks",
     "description": "<p>Лёгкий успокаивающий растительный табак солдат Гвардии.</p>",

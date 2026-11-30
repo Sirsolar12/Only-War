@@ -3,7 +3,7 @@
   "_key": "!items!GMCSlHDuZN84WtqA",
   "name": "Полевой шовный пакет",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "field-suture",
     "description": "<p>Одноразовый набор скоб и синтекожи, дающий +30 к тесту остановки Кровопотери.</p>",

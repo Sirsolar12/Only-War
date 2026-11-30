@@ -3,7 +3,7 @@
   "_key": "!items!8Jej0nHd1WDxv30Q",
   "name": "Язык",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "linguistics",
     "description": "<p>Чтение, письмо, шифры и владение языками и кодами Империума и ксеносов.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!zVKJR7QdWapNWG1J",
   "name": "Винтовка ратлингов",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "ratling-rifle",
     "description": "<p>Винтовка ратлингов — стандартное вооружение Арсенала Империума.</p>",

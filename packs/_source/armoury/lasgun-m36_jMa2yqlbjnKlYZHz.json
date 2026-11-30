@@ -3,7 +3,7 @@
   "_key": "!items!jMa2yqlbjnKlYZHz",
   "name": "Лазган М36",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "lasgun-m36",
     "description": "<p>Лазган М36 — стандартное вооружение Арсенала Империума.</p>",

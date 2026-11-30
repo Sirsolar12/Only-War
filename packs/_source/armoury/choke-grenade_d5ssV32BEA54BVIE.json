@@ -3,7 +3,7 @@
   "_key": "!items!d5ssV32BEA54BVIE",
   "name": "Удушающая граната",
   "type": "weapon",
-  "img": "icons/svg/explosion.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "choke-grenade",
     "description": "<p>Удушающая граната — взрывчатый боеприпас Муниторума.</p>",

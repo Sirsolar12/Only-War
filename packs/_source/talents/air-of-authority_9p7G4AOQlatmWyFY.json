@@ -3,7 +3,7 @@
   "_key": "!items!9p7G4AOQlatmWyFY",
   "name": "Аура власти",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "air-of-authority",
     "description": "<p>Умение «Командование» воздействует на 1к10 + Бонус Товарищества целей, в том числе не находящихся под прямым началом персонажа.</p>",

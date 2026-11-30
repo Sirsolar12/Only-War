@@ -3,7 +3,7 @@
   "_key": "!items!kt6zdvOzbnegls20",
   "name": "Лёгкий панцирь Сабаторума",
   "type": "armour",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "s6-sabatorum-light-carapace",
     "description": "<p>Матово-чёрный бесшумный панцирный доспех оперативников Оффицио Сабаторум: не накладывает штрафов к «Скрытности».</p>",

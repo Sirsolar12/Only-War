@@ -3,7 +3,7 @@
   "_key": "!items!7C2MDIUdvc6vMDwP",
   "name": "Тяжёлый осадный миномёт",
   "type": "weapon",
-  "img": "icons/svg/gun.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s5-heavy-mortar",
     "description": "<p>Стационарная мортира осадных полков для разрушения блиндажей.</p>",

@@ -2,7 +2,7 @@
   "_id": "C52OA21iFB2lV5sB",
   "_key": "!tables!C52OA21iFB2lV5sB",
   "name": "Модели миров-кузниц: Изъяны бионики (Табл. 3-27)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Побочные эффекты и капризы бионики («Молот Императора», Табл. 3-27).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1–2: Грубая хромированная сталь",
       "description": "<p>Устрашающий вид: -5 к Обаянию, но +5 к Запугиванию гражданских.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "3–4: Фантомное гудение",
       "description": "<p>Тихий гул сервомоторов накладывает -5 на Скрытность в полной тишине.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         3,
@@ -66,7 +66,7 @@
       "name": "5–6: Зависимость от священных масел",
       "description": "<p>Требует регулярного умащения раз в неделю, иначе даёт -5 к проверкам.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         5,
@@ -93,7 +93,7 @@
       "name": "7–8: Холодный металл",
       "description": "<p>При экстремальном морозе требует обогрева (-5 к Ловкости на холоде).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         7,
@@ -120,7 +120,7 @@
       "name": "9–10: Нервный тик",
       "description": "<p>При получении Шока или Страха конечность непроизвольно вздрагивает.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         9,

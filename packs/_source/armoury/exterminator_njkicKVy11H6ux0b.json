@@ -3,7 +3,7 @@
   "_key": "!items!njkicKVy11H6ux0b",
   "name": "Экстерминатор (одноразовый огнемёт)",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "exterminator",
     "description": "<p>Однозарядный пиропатрон (Огнемёт, 15 м, 1к10+4 Е, ББ 2, Распыление, Зажигательное).</p>",

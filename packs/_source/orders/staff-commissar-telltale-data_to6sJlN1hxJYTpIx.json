@@ -3,7 +3,7 @@
   "_key": "!items!to6sJlN1hxJYTpIx",
   "name": "Красноречивые данные",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "staff-commissar-telltale-data",
     "description": "<p><strong>Пассивное улучшение (400 ОО):</strong> штабной комиссар применяет модификатор важности задания (табл. 6-3 БКП) в качестве бонуса к социальным тестам на военных советах, переговорах с командирами и запросах подкреплений или снабжения.</p>",
@@ -28,7 +28,33 @@
       "page": "16"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "x9gybDkygUzH1Jiz",
+      "_key": "!items.effects!to6sJlN1hxJYTpIx.x9gybDkygUzH1Jiz",
+      "name": "Красноречивые данные",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 14200,
   "ownership": {

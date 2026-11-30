@@ -3,7 +3,7 @@
   "_key": "!items!mCMmaXrqxncxO0Iy",
   "name": "Калечащий выстрел",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sharpshooter",
     "description": "<p>Дистанционные атаки персонажа увеличивают наносимый критический урон на +2.</p>",

@@ -2,7 +2,7 @@
   "_id": "C4K4U1WaD8uSWu1b",
   "_key": "!tables!C4K4U1WaD8uSWu1b",
   "name": "Критический урон: Разрывной — Корпус (Табл. 8-17)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Таблица критического урона (Разрывной — Корпус), Глава VIII Базовой книги правил.</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1: Распоротая форма",
       "description": "<p>1 уровень усталости (при отсутствии брони — Кровопотеря).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "2: Порез груди",
       "description": "<p>Кровопотеря и 1 уровень усталости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         2,
@@ -66,7 +66,7 @@
       "name": "3: Вспоротый доспех",
       "description": "<p>Броня на корпусе снижена на 2; Кровопотеря и 2 усталости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         3,
@@ -93,7 +93,7 @@
       "name": "4: Глубокая колотая рана",
       "description": "<p>Кровопотеря, цель падает ничком и оглушена на 1 раунд.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         4,
@@ -120,7 +120,7 @@
       "name": "5: Рассечение живота",
       "description": "<p>Сильная Кровопотеря, штраф -20 к Ловкости и 1к5 усталости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         5,
@@ -147,7 +147,7 @@
       "name": "6: Пробитое лёгкое",
       "description": "<p>Травма «Обожжённые/пробитые лёгкие», Кровопотеря и оглушение на 1к5 раундов.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         6,
@@ -174,7 +174,7 @@
       "name": "7: Вывалившиеся внутренности",
       "description": "<p>Цель удерживает кишки руками (может только ползти), двойная Кровопотеря.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         7,
@@ -201,7 +201,7 @@
       "name": "8: Рассечённая печень",
       "description": "<p>Цель теряет сознание от болевого шока, двойная Кровопотеря и -1к10 Выносливости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         8,
@@ -228,7 +228,7 @@
       "name": "9: Пронзённое сердце",
       "description": "<p>Клинок входит прямо в сердце. Смерть в конце раунда.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         9,
@@ -255,7 +255,7 @@
       "name": "10+: Выпотрошен и разрублен пополам",
       "description": "<p>Торс разрублен надвое в фонтане крови (тест СВ у свидетелей). Мгновенная смерть.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         10,

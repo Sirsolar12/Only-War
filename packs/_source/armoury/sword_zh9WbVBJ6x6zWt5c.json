@@ -3,7 +3,7 @@
   "_key": "!items!zh9WbVBJ6x6zWt5c",
   "name": "Меч",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "sword",
     "description": "<p>Меч — оружие ближнего боя (+ Бонус Силы к урону).</p>",

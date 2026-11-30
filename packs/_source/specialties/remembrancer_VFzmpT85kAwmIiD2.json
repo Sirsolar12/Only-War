@@ -3,7 +3,7 @@
   "_key": "!items!VFzmpT85kAwmIiD2",
   "name": "Летописец",
   "type": "specialty",
-  "img": "icons/svg/combat.svg",
+  "img": "systems/only-war/assets/icons/specialty-star.svg",
   "system": {
     "slug": "remembrancer",
     "description": "<p><strong>Приписанный специалист («Братья по оружию», Глава I).</strong> Фронтовой корреспондент, поэт, пикт-хроникёр или биограф командного состава. Не имеет товарища, получает начальный гонорар <strong>100 + 2к10 тронных золотых</strong> (табл. 1-1); стоимость создания составляет 600 ОО, либо <strong>300 ОО</strong> при выборе предыстории «Полковой хронист».</p>",

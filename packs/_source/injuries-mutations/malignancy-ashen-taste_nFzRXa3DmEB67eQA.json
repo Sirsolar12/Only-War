@@ -3,7 +3,7 @@
   "_key": "!items!nFzRXa3DmEB67eQA",
   "name": "Вкус пепла",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "malignancy-ashen-taste",
     "description": "<p>Обычная пища кажется отвратительной трухой; отдых и пайки восстанавливают усталость вдвое медленнее.</p>",

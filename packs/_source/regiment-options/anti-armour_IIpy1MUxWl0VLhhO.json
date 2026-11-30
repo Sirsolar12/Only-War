@@ -3,7 +3,7 @@
   "_key": "!items!IIpy1MUxWl0VLhhO",
   "name": "Бронебойщики",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "anti-armour",
     "description": "<p>Специалисты по уничтожению вражеской бронетехники: дополнительно +2 к бронебойности против машин и переброс 1 на урон по технике.</p>",

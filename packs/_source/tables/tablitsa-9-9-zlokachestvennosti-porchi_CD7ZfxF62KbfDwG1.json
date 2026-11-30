@@ -2,7 +2,7 @@
   "_id": "CD7ZfxF62KbfDwG1",
   "_key": "!tables!CD7ZfxF62KbfDwG1",
   "name": "Таблица 9-9: Злокачественности порчи",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Тёмные недуги души и плоти при накоплении Очков Порчи (стр. 307).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "Паралич",
       "description": "<p>Ловкость снижена на 1к10 из-за постоянной дрожи рук.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "Чёрное сердце",
       "description": "<p>-10 к Обаянию, +10 к Запугиванию; жестокость и бессердечие.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         11,
@@ -66,7 +66,7 @@
       "name": "Проклятая судьба",
       "description": "<p>При трате Очка Судьбы бросьте 1к10: на 7–10 оно сгорает впустую.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         16,
@@ -93,7 +93,7 @@
       "name": "Кожные язвы",
       "description": "<p>Незаживающие гнойники и струпья (-10 к Обаянию).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         21,
@@ -120,7 +120,7 @@
       "name": "Ночные глаза",
       "description": "<p>Дневной свет слепит (-10 к зрению на свету без защитных очков).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         29,
@@ -147,7 +147,7 @@
       "name": "Мрачная одержимость",
       "description": "<p>-10 к Восприятию и Бдительности из-за навязчивых мыслей о смерти.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         34,
@@ -174,7 +174,7 @@
       "name": "Ведьмина метка",
       "description": "<p>Уродливое родимое пятно или шрам в форме нечестивой руны.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         41,
@@ -201,7 +201,7 @@
       "name": "Немощная плоть",
       "description": "<p>Выносливость снижается на 1к10.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         46,
@@ -228,7 +228,7 @@
       "name": "Кровожадность",
       "description": "<p>Тест Силы Воли (+0), чтобы не добивать раненых врагов.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         53,
@@ -255,7 +255,7 @@
       "name": "Провалы в памяти",
       "description": "<p>В минуты стресса персонаж теряет память и творит мрачные дела.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         59,
@@ -282,7 +282,7 @@
       "name": "Странная тяга",
       "description": "<p>Тяга поедать пепел, сырое мясо или машинное масло.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         66,
@@ -309,7 +309,7 @@
       "name": "Призраки Варпа",
       "description": "<p>Тени и зеркала шепчут и корчат гримасы рядом с персонажем (-10 Тов).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         73,
@@ -336,7 +336,7 @@
       "name": "Истощение",
       "description": "<p>Сила снижается на 1к10.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         79,
@@ -363,7 +363,7 @@
       "name": "Могильный холод",
       "description": "<p>От кожи веет холодом и инеем (-10 к маскировке возле животных и ауспиков).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         86,
@@ -390,7 +390,7 @@
       "name": "Угасание разума",
       "description": "<p>Интеллект снижается на 1к10.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         93,

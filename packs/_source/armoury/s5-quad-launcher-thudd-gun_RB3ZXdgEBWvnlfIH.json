@@ -3,7 +3,7 @@
   "_key": "!items!RB3ZXdgEBWvnlfIH",
   "name": "Счетверённый миномёт («Тадд-ган»)",
   "type": "weapon",
-  "img": "icons/svg/gun.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s5-quad-launcher-thudd-gun",
     "description": "<p>Полевое артиллерийское орудие Крига, накрывающее позиции серией из четырёх мин подряд.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!2TA5D63JWuNiEOMJ",
   "name": "Мастер клинков",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "blademaster",
     "description": "<p>Раз за раунд позволяет перебросить проваленный тест атаки клинковым оружием ближнего боя.</p>",

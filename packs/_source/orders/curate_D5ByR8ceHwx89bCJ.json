@@ -3,7 +3,7 @@
   "_key": "!items!D5ByR8ceHwx89bCJ",
   "name": "Викарий",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "curate",
     "description": "<p>Когда Священник вызывает праведный гнев в ближнем бою, товарищ в контакте дарует временное очко судьбы любому видимому ИП до конца сцены.</p>",
@@ -28,7 +28,33 @@
       "page": "86"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "oGN1NRh9J31ru3VL",
+      "_key": "!items.effects!D5ByR8ceHwx89bCJ.oGN1NRh9J31ru3VL",
+      "name": "Викарий",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 2400,
   "ownership": {

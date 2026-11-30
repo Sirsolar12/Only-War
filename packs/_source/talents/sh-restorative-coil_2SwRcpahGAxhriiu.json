@@ -3,7 +3,7 @@
   "_key": "!items!2SwRcpahGAxhriiu",
   "name": "Целебная катушка",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-restorative-coil",
     "description": "<p>Позволяет направлять поглощённую электроэнергию внешних генераторов на мгновенную регенерацию 1к5 + БВ ран за Полное действие.</p>",

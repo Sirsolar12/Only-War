@@ -3,7 +3,7 @@
   "_key": "!items!n5IcYcj1rJG746hS",
   "name": "Неистовый натиск",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "furious-assault",
     "description": "<p>При успешной атаке «Всесокрушающий удар» персонаж может потратить свою Реакцию на дополнительную рукопашную атаку.</p>",

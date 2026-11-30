@@ -3,7 +3,7 @@
   "_key": "!items!5Mllnti6dLZ4am1r",
   "name": "Обречённые",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "doomed",
     "description": "<p><strong>Ходячие мертвецы (+7 очков полка):</strong> бойцы полка не могут сжигать Очки Судьбы для спасения от верной гибели и получают штраф -10 к тестам Снабжения и выживания при бедствиях.</p>",

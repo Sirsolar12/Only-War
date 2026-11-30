@@ -3,7 +3,7 @@
   "_key": "!items!pgxpQ1zjfTlNrI12",
   "name": "Не так уж и темно",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-not-so-dark",
     "description": "<p>Смягчает клаустрофобию черты «Но там темно!»: огрин проходит обычный (+10) вместо трудного тест СВ при входе в тесные укрытия и БМП.</p>",

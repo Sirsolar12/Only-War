@@ -3,7 +3,7 @@
   "_key": "!items!6fGOy7iQmXpLdZYq",
   "name": "Медика",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "medicae",
     "description": "<p>Первая помощь на поле боя, диагностика, длительный уход и полевая хирургия.</p>",

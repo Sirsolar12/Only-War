@@ -3,7 +3,7 @@
   "_key": "!items!elaN9J5HPd3uNQZT",
   "name": "Флак-перчатки",
   "type": "armour",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "flak-gauntlets",
     "description": "<p>Армированные противоосколочные наручи.</p>",

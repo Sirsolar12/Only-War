@@ -3,7 +3,7 @@
   "_key": "!items!v4306N23bqpSFoim",
   "name": "Прикрыть огнём!",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "covering-fire",
     "description": "<p>Общий приказ: в следующем раунде все игровые персонажи и их товарищи в контакте получают <strong>+10 к Уклонению</strong>.</p>",
@@ -28,7 +28,33 @@
       "page": "80"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "AhuFxZ95oR8ASwMi",
+      "_key": "!items.effects!v4306N23bqpSFoim.AhuFxZ95oR8ASwMi",
+      "name": "Прикрыть огнём!",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 500,
   "ownership": {

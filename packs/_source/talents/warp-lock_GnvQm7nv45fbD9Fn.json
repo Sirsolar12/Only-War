@@ -3,7 +3,7 @@
   "_key": "!items!GnvQm7nv45fbD9Fn",
   "name": "Варп-блок",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "warp-lock",
     "description": "<p>Один раз за сессию псайкер может полностью отменить выпавший Варп-феномен, получив взамен 1к5 прямого урона в голову.</p>",

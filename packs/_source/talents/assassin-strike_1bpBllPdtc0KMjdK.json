@@ -3,7 +3,7 @@
   "_key": "!items!1bpBllPdtc0KMjdK",
   "name": "Удар и отскок",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "assassin-strike",
     "description": "<p>После рукопашной атаки средний (+0) тест «Акробатики» позволяет отойти из ближнего боя на частичное перемещение в качестве Свободного действия.</p>",

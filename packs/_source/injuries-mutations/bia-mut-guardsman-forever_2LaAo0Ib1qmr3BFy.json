@@ -3,7 +3,7 @@
   "_key": "!items!2LaAo0Ib1qmr3BFy",
   "name": "Гвардеец навсегда",
   "type": "injury",
-  "img": "icons/svg/biohazard.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "bia-mut-guardsman-forever",
     "description": "<p>21–25: Плоть и нервы намертво врастают в надетую униформу и броню: доспех невозможно снять без чудовищной боли, но персонаж становится иммунен к Кровотечению.</p>",

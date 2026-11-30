@@ -3,7 +3,7 @@
   "_key": "!items!dJQJVtvuJ0hTN3dq",
   "name": "Стремительная атака",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "swift-attack",
     "description": "<p>Открывает действие «Стремительная атака» (Полное действие, +0 к ББ, доп. удар за каждые 2 доп. ступени успеха).</p>",

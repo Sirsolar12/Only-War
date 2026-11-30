@@ -3,7 +3,7 @@
   "_key": "!items!eN1XZS0VnBOpw600",
   "name": "Прорицание",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "divination-ritual",
     "description": "<p>Ритуал чтения Императорского Таро или вещих знамений, приоткрывающий ключевые события грядущего задания.</p>",

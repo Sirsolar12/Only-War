@@ -3,7 +3,7 @@
   "_key": "!items!4AKoUnctSoNsPLKg",
   "name": "Гибельная воронка",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "vortex-of-doom",
     "description": "<p>Разверзает зияющий вихрь в Имматериум («Взрыв (ПР)»), наносящий 2к10 + 2 × ПР урона с ББ 10 и затягивающий всё вокруг.</p>",

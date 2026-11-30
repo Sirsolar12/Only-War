@@ -3,7 +3,7 @@
   "_key": "!items!6BNhquB7La3bHmuZ",
   "name": "Обыденное знание (Война)",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "common-lore-war",
     "description": "<p>Специализированное умение «Обыденное знание (Война)».</p>",
