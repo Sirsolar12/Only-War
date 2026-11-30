@@ -23,7 +23,9 @@ export default class CyberneticData extends PhysicalItemData {
         initial: "internal"
       }),
       installed: new BooleanField({ required: true, initial: true }),
-      locationToughnessBonus: new NumberField({ required: true, nullable: false, integer: true, initial: 0 })
+      locationToughnessBonus: new NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+      locationArmourBonus: new NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+      allLocationsArmourBonus: new NumberField({ required: true, nullable: false, integer: true, initial: 0 })
     };
   }
 }

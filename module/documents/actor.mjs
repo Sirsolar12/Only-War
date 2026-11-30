@@ -1,11 +1,15 @@
 import { ONLY_WAR } from "../config.mjs";
 import {
   rollCharacteristicTest,
+  rollExtendedTest,
+  rollFearTest,
   rollLogisticsTest,
   rollPsychicPower,
   rollSkillTest,
   rollWeaponAttack
 } from "../dice/rolls.mjs";
+import { computeMedicaeFirstAid } from "../helpers/test-resolution.mjs";
+import { computeCombatTurnStartTick } from "../helpers/weapon-qualities.mjs";
 
 /**
  * Custom Actor Document class for Only War (Foundry VTT v14).
@@ -108,17 +112,286 @@ export default class OnlyWarActor extends Actor {
   }
 
   /**
-   * Check whether this Actor owns a Talent with the given canonical `slug`.
+   * Check whether this Actor owns a Talent with the given canonical `slug` (or matching localized name).
    */
   hasTalent(slug, specialization = "") {
+    const normSlug = slug.trim().toLowerCase();
     const normSpec = specialization.trim().toLowerCase();
     for (const item of this.items) {
-      if (item.type !== "talent" || item.system.slug !== slug) continue;
+      if (item.type !== "talent") continue;
+      const itemSlug = (item.system.slug || item.system.ruleKey || "").trim().toLowerCase();
+      if (itemSlug !== normSlug) continue;
       if (!normSpec || item.system.specialization.trim().toLowerCase() === normSpec) {
         return true;
       }
     }
     return false;
+  }
+
+  /**
+   * Check whether this Actor owns a Trait with the given canonical `slug` (returning its rating or `true`).
+   */
+  hasTrait(slug) {
+    const normSlug = slug.trim().toLowerCase();
+    for (const item of this.items) {
+      if (item.type === "trait" && (item.system.slug || "").trim().toLowerCase() === normSlug) {
+        return item.system.rating > 0 ? item.system.rating : true;
+      }
+    }
+    return false;
+  }
+
+  /**
+   * Spend 1 Fate Point for any of the 5 core Only War Fate uses:
+   * `"reroll"` | `"bonus10"` | `"extraDoS"` | `"initiative10"` | `"healWounds"`.
+   */
+  async spendFate(useKey = "reroll") {
+    const cur = Number(this.system.fate?.value ?? 0);
+    if (cur <= 0) {
+      ui?.notifications?.warn(game.i18n.localize("ONLY_WAR.Notify.noFatePoints"));
+      return false;
+    }
+
+    await this.update({ "system.fate.value": cur - 1 });
+
+    if (useKey === "healWounds" && this.system.wounds) {
+      const roll = await new Roll("1d5").evaluate();
+      const nextWounds = Math.min(this.system.wounds.max, this.system.wounds.value + roll.total);
+      const updates = { "system.wounds.value": nextWounds };
+      if ((this.statuses?.has?.("stunned") || (this.system.combatState?.stunRounds ?? 0) > 0) && this.system.combatState) {
+        updates["system.combatState.stunRounds"] = 0;
+        await this.toggleStatusEffect?.("stunned", { active: false });
+      }
+      await this.update(updates);
+      await roll.toMessage({
+        speaker: ChatMessage.implementation.getSpeaker({ actor: this }),
+        flavor: `${this.name} — ${game.i18n.localize("ONLY_WAR.FateUse.healWounds")} (+${roll.total})`
+      });
+    } else if (useKey === "initiative10") {
+      const combat = game.combat;
+      const combatant = combat?.combatants?.find(c => c.actorId === this.id);
+      if (combatant) {
+        const initBonus = this.system.initiative?.totalBonus ?? this.system.characteristics?.ag?.bonus ?? 3;
+        await combatant.update({ initiative: 10 + initBonus });
+      }
+    }
+
+    return true;
+  }
+
+  /**
+   * Permanently burn 1 Fate Point (`fate.max - 1`) to survive lethal damage at 0 Wounds.
+   */
+  async burnFate() {
+    const max = Number(this.system.fate?.max ?? 0);
+    if (max <= 0) return false;
+    const nextMax = Math.max(0, max - 1);
+    const updates = {
+      "system.fate.max": nextMax,
+      "system.fate.value": Math.min(Number(this.system.fate?.value ?? 0), nextMax)
+    };
+    if (this.system.wounds) {
+      updates["system.wounds.value"] = Math.max(1, this.system.wounds.value);
+    }
+    await this.update(updates);
+    await this.toggleStatusEffect?.("dead", { active: false });
+    await this.toggleStatusEffect?.("bleeding", { active: false });
+    await this.toggleStatusEffect?.("onFire", { active: false });
+    return true;
+  }
+
+  /**
+   * Update Combat Stance or Aim Mode in `system.combatState`.
+   */
+  async setCombatStance(stanceKey = "none") {
+    if (!this.system.combatState || !(stanceKey in ONLY_WAR.COMBAT_STANCES)) return;
+    await this.update({ "system.combatState.stance": stanceKey });
+    if (stanceKey === "overwatch") await this.toggleStatusEffect?.("overwatch", { active: true });
+    else if (this.statuses?.has?.("overwatch")) await this.toggleStatusEffect?.("overwatch", { active: false });
+  }
+
+  async setAimMode(aimKey = "none") {
+    if (!this.system.combatState || !(aimKey in ONLY_WAR.AIM_MODES)) return;
+    await this.update({ "system.combatState.aim": aimKey });
+  }
+
+  /**
+   * Consume 1 Reaction in the current Combat Round if available.
+   */
+  async consumeReaction() {
+    if (!this.system.combatState) return true;
+    const avail = this.system.combatState.availableReactions ?? 1;
+    if (avail <= 0) {
+      ui?.notifications?.warn(`${this.name}: ${game.i18n.localize("ONLY_WAR.Notify.noReactionsLeft")}`);
+      return false;
+    }
+    await this.update({ "system.combatState.reactionsUsed": (this.system.combatState.reactionsUsed ?? 0) + 1 });
+    return true;
+  }
+
+  /**
+   * Perform Medicae First Aid on `targetActor` (defaults to `this`).
+   */
+  async performFirstAid(targetActor = null) {
+    const patient = targetActor || ([...(game.user?.targets ?? [])][0]?.actor) || this;
+    if (!patient?.system?.wounds) return null;
+
+    const alreadyTreated = Boolean(patient.system.combatState?.firstAidReceived);
+    if (alreadyTreated) {
+      ui?.notifications?.warn(`${patient.name}: ${game.i18n.localize("ONLY_WAR.Notify.firstAidAlreadyUsed")}`);
+      return null;
+    }
+
+    const hasMasterChirurgeon = this.hasTalent("master-chirurgeon");
+    const preCalc = computeMedicaeFirstAid({
+      woundsValue: patient.system.wounds.value,
+      woundsMax: patient.system.wounds.max,
+      criticalDamage: patient.system.wounds.critical ?? 0,
+      targetTB: patient.system.characteristics?.t?.bonus ?? 3,
+      healerIntB: this.system.characteristics?.int?.bonus ?? 3,
+      hasMasterChirurgeon,
+      alreadyTreated
+    });
+
+    const msg = await this.rollSkill("medicae", {
+      situationalMod: preCalc.testPenalty
+    });
+    if (!msg) return null;
+
+    const state = msg.getFlag("only-war", "state");
+    const rollTotal = msg.rolls?.[0]?.total ?? 100;
+    const success = rollTotal <= (state?.effectiveTarget ?? 0);
+    const dos = success ? 1 + Math.floor(((state?.effectiveTarget ?? 0) - rollTotal) / 10) + (state?.unnaturalDoS ?? 0) : 0;
+
+    if (success) {
+      const healRes = computeMedicaeFirstAid({
+        woundsValue: patient.system.wounds.value,
+        woundsMax: patient.system.wounds.max,
+        criticalDamage: patient.system.wounds.critical ?? 0,
+        targetTB: patient.system.characteristics?.t?.bonus ?? 3,
+        healerIntB: this.system.characteristics?.int?.bonus ?? 3,
+        success: true,
+        dos,
+        hasMasterChirurgeon,
+        alreadyTreated: false
+      });
+      if (healRes.woundsHealed > 0) {
+        await patient.update({
+          "system.wounds.value": healRes.newWounds,
+          "system.combatState.firstAidReceived": true
+        });
+        ui?.notifications?.info(`${patient.name}: +${healRes.woundsHealed} ${game.i18n.localize("ONLY_WAR.Actor.base.FIELDS.wounds.label")}`);
+      }
+    }
+    return msg;
+  }
+
+  /**
+   * Execute start-of-turn lifecycle ticks during Combat (`onFire`, `bleeding`, `regeneration`, `stunRounds`, reactions reset).
+   */
+  async onCombatTurnStart() {
+    if (!this.system.combatState || !this.system.wounds) return null;
+
+    const isOnFire = this.statuses?.has?.("onFire") ?? false;
+    const isBleeding = this.statuses?.has?.("bleeding") ?? false;
+    const regenTrait = this.hasTrait("regeneration");
+    const regenRating = typeof regenTrait === "number" ? regenTrait : (regenTrait ? 1 : 0);
+
+    let fireDamageRoll = 0;
+    if (isOnFire) {
+      const r = await new Roll("1d10").evaluate();
+      fireDamageRoll = r.total;
+    }
+
+    let bleedDeathRoll = 50;
+    let bleedReroll = 50;
+    if (isBleeding) {
+      const b1 = await new Roll("1d100").evaluate();
+      bleedDeathRoll = b1.total;
+      if (this.hasTalent("die-hard")) {
+        const b2 = await new Roll("1d100").evaluate();
+        bleedReroll = b2.total;
+      }
+    }
+
+    let regenToughnessSuccess = false;
+    if (regenRating > 0 && this.system.wounds.value < this.system.wounds.max && !isOnFire) {
+      const tRoll = await new Roll("1d100").evaluate();
+      regenToughnessSuccess = tRoll.total <= (this.system.characteristics?.t?.total ?? 30);
+    }
+
+    const tick = computeCombatTurnStartTick({
+      currentWounds: this.system.wounds.value,
+      maxWounds: this.system.wounds.max,
+      toughnessBonus: this.system.characteristics?.t?.bonus ?? 3,
+      stunRounds: this.system.combatState.stunRounds ?? 0,
+      stance: this.system.combatState.stance ?? "none",
+      isOnFire,
+      isBleeding,
+      regenerationRating: regenRating,
+      hasDieHard: this.hasTalent("die-hard"),
+      fireDamageRoll,
+      bleedDeathRoll,
+      bleedReroll,
+      regenToughnessSuccess
+    });
+
+    await this.update({
+      "system.wounds.value": tick.nextWounds,
+      "system.combatState.stunRounds": tick.nextStunRounds,
+      "system.combatState.stance": tick.nextStance,
+      "system.combatState.reactionsUsed": 0,
+      "system.combatState.actionsUsed": { half: 0, full: false, free: 0 }
+    });
+
+    if (tick.nextStunRounds === 0 && (this.system.combatState.stunRounds ?? 0) > 0) {
+      await this.toggleStatusEffect?.("stunned", { active: false });
+    }
+    if (tick.bledOut) {
+      await this.toggleStatusEffect?.("dead", { active: true });
+    }
+
+    return tick;
+  }
+
+  /**
+   * Create an embedded Critical `injury` Item and apply statuses (`bleeding`, `stunned`, `crippled`, `dead`).
+   */
+  async applyCriticalInjury(lookupResult, descriptionText = "") {
+    if (!lookupResult) return null;
+    const locLabel = game.i18n.localize(ONLY_WAR.HIT_LOCATIONS[lookupResult.location]?.label ?? "ONLY_WAR.HitLocation.body");
+    const name = `${lookupResult.tableNameMatch} (${lookupResult.clampedCrit}) — ${locLabel}`;
+
+    const created = await Item.implementation.create(
+      {
+        name,
+        type: "injury",
+        system: {
+          location: lookupResult.location || "body",
+          severity: lookupResult.clampedCrit || 1,
+          disablesLimb: Boolean(lookupResult.disablesLimb),
+          seversLimb: Boolean(lookupResult.seversLimb),
+          description: descriptionText ? `<p>${descriptionText}</p>` : ""
+        }
+      },
+      { parent: this }
+    );
+
+    if (lookupResult.inflictsBleeding) await this.toggleStatusEffect?.("bleeding", { active: true });
+    if (lookupResult.inflictsStun > 0) {
+      await this.toggleStatusEffect?.("stunned", { active: true });
+      if (this.system.combatState) {
+        await this.update({ "system.combatState.stunRounds": Math.max(this.system.combatState.stunRounds ?? 0, lookupResult.inflictsStun) });
+      }
+    }
+    if (lookupResult.disablesLimb || lookupResult.seversLimb) {
+      await this.toggleStatusEffect?.("crippled", { active: true });
+    }
+    if (lookupResult.instantDeath) {
+      await this.toggleStatusEffect?.("dead", { active: true });
+    }
+
+    return created;
   }
 
   /**
@@ -133,6 +406,20 @@ export default class OnlyWarActor extends Actor {
    */
   async rollSkill(skillKey, options = {}) {
     return rollSkillTest(this, skillKey, options);
+  }
+
+  /**
+   * Roll an Extended Skill test.
+   */
+  async rollExtended(options = {}) {
+    return rollExtendedTest(this, options);
+  }
+
+  /**
+   * Roll a Fear test (1..4).
+   */
+  async rollFear(fearRating = 1, options = {}) {
+    return rollFearTest(this, fearRating, options);
   }
 
   /**

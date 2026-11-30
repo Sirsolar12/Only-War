@@ -1,5 +1,62 @@
 <section class="tab {{tab.cssClass}}" data-group="primary" data-tab="combat">
   <div class="ow-panel">
+    <div class="ow-panel-header">
+      <h4>{{localize "ONLY_WAR.Sheet.tacticalRound"}}</h4>
+      <button type="button" class="ow-mini-btn" data-action="resetRoundState" data-tooltip="ONLY_WAR.Sheet.resetRound">
+        <i class="fa-solid fa-arrows-rotate"></i> {{localize "ONLY_WAR.Sheet.resetRound"}} ({{system.combatState.availableReactions}}/{{system.combatState.maxReactions}})
+      </button>
+    </div>
+    <div class="ow-grid-3">
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Sheet.combatStance"}}</label>
+        <div class="form-fields">
+          <select name="system.combatState.stance">
+            {{#each config.COMBAT_STANCES as |meta key|}}
+              <option value="{{key}}" {{#if (eq ../system.combatState.stance key)}}selected{{/if}}>{{localize meta.label}}</option>
+            {{/each}}
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Dialog.aim"}}</label>
+        <div class="form-fields">
+          <select name="system.combatState.aim">
+            {{#each config.AIM_MODES as |meta key|}}
+              <option value="{{key}}" {{#if (eq ../system.combatState.aim key)}}selected{{/if}}>{{localize meta.label}}</option>
+            {{/each}}
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Sheet.coverAp"}}</label>
+        <div class="form-fields">
+          <input type="number" name="system.combatState.coverAp" value="{{system.combatState.coverAp}}" min="0" step="1">
+        </div>
+      </div>
+    </div>
+    <div class="ow-card-actions">
+      <button type="button" class="ow-mini-btn" data-action="rollSkill" data-skill="dodge">
+        <i class="fa-solid fa-person-running"></i> {{localize "ONLY_WAR.Skill.dodge"}}
+      </button>
+      <button type="button" class="ow-mini-btn" data-action="rollSkill" data-skill="parry">
+        <i class="fa-solid fa-shield"></i> {{localize "ONLY_WAR.Skill.parry"}}
+      </button>
+      <button type="button" class="ow-mini-btn" data-action="performFirstAid">
+        <i class="fa-solid fa-kit-medical"></i> {{localize "ONLY_WAR.Sheet.firstAid"}}
+      </button>
+      <button type="button" class="ow-mini-btn" data-action="rollFear">
+        <i class="fa-solid fa-ghost"></i> {{localize "ONLY_WAR.Roll.fearTest"}}
+      </button>
+      <button type="button" class="ow-mini-btn" data-action="spendFateHeal">
+        <i class="fa-solid fa-heart-pulse"></i> {{localize "ONLY_WAR.FateUse.healWounds"}}
+      </button>
+      <button type="button" class="ow-mini-btn" data-action="spendFateInit">
+        <i class="fa-solid fa-bolt-lightning"></i> {{localize "ONLY_WAR.FateUse.initiative10"}}
+      </button>
+    </div>
+  </div>
+
+  <div class="ow-panel">
     <h4>{{localize "ONLY_WAR.Sheet.armourAndSoak"}}</h4>
     <div class="ow-locations-grid">
       {{#each hitLocationsView}}
@@ -35,14 +92,24 @@
               {{this.system.damage.formula}} ({{localize (lookup (lookup ../config.DAMAGE_TYPES this.system.effectiveDamageType) "label")}})
               • {{localize "ONLY_WAR.Roll.penAbbr"}} {{this.system.effectivePenetration}}
               • {{this.system.effectiveRange}} м
-              {{#if this.system.clip.max}}• {{this.system.clip.value}}/{{this.system.clip.max}}{{/if}}
+              {{#if this.system.effectiveClipMax}}• {{this.system.clip.value}}/{{this.system.effectiveClipMax}}{{/if}}
             </span>
           </div>
           <div class="ow-item-controls">
             {{#if (eq this.system.weaponGroup "las")}}
               <button type="button" class="ow-mini-btn" data-action="cycleLasMode">{{this.system.lasMode}}</button>
             {{/if}}
-            {{#if this.system.clip.max}}
+            {{#if (eq this.system.weaponClass "heavy")}}
+              <button type="button" class="ow-mini-btn {{#if this.system.isEffectivelyBraced}}ow-badge--success{{/if}}" data-action="toggleWeaponBraced">
+                {{localize "ONLY_WAR.Sheet.brace"}}
+              </button>
+            {{/if}}
+            {{#if this.system.qualities.maximal}}
+              <button type="button" class="ow-mini-btn {{#if this.system.maximalActive}}ow-badge--danger{{/if}}" data-action="toggleWeaponMaximal">
+                {{localize "ONLY_WAR.Quality.maximal"}}
+              </button>
+            {{/if}}
+            {{#if this.system.effectiveClipMax}}
               <button type="button" class="ow-icon-btn" data-action="reloadWeapon" data-tooltip="ONLY_WAR.Sheet.reload">
                 <i class="fa-solid fa-rotate-right"></i>
               </button>

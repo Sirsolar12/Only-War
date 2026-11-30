@@ -3,7 +3,7 @@
   "type": "system",
   "title": "Only War (Warhammer 40,000 Roleplay)",
   "description": "Игровая система Warhammer 40,000 Roleplay: Only War для Foundry VTT v14 (Базовая книга правил + Молот Императора, Щит Человечества, Братья по оружию).",
-  "version": "0.6.0",
+  "version": "0.7.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.369",

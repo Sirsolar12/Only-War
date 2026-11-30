@@ -30,7 +30,14 @@ export default class BaseOnlyWarActorSheet extends HandlebarsApplicationMixin(Ac
       reloadWeapon: BaseOnlyWarActorSheet.#onReloadWeapon,
       clearWeaponJam: BaseOnlyWarActorSheet.#onClearWeaponJam,
       cycleLasMode: BaseOnlyWarActorSheet.#onCycleLasMode,
+      toggleWeaponBraced: BaseOnlyWarActorSheet.#onToggleWeaponBraced,
+      toggleWeaponMaximal: BaseOnlyWarActorSheet.#onToggleWeaponMaximal,
       placeWeaponRegion: BaseOnlyWarActorSheet.#onPlaceWeaponRegion,
+      performFirstAid: BaseOnlyWarActorSheet.#onPerformFirstAid,
+      rollFear: BaseOnlyWarActorSheet.#onRollFear,
+      spendFateHeal: BaseOnlyWarActorSheet.#onSpendFateHeal,
+      spendFateInit: BaseOnlyWarActorSheet.#onSpendFateInit,
+      resetRoundState: BaseOnlyWarActorSheet.#onResetRoundState,
       createEffect: BaseOnlyWarActorSheet.#onCreateEffect,
       editEffect: BaseOnlyWarActorSheet.#onEditEffect,
       toggleEffect: BaseOnlyWarActorSheet.#onToggleEffect,
@@ -281,6 +288,43 @@ export default class BaseOnlyWarActorSheet extends HandlebarsApplicationMixin(Ac
     const idx = order.indexOf(weapon.system.lasMode);
     const next = order[(idx + 1) % order.length];
     await weapon.update({ "system.lasMode": next });
+  }
+
+  static async #onToggleWeaponBraced(_event, target) {
+    if (!this.isEditable) return;
+    const weapon = this._getEmbeddedItem(target);
+    if (!weapon || weapon.type !== "weapon") return;
+    await weapon.update({ "system.braced": !weapon.system.braced });
+  }
+
+  static async #onToggleWeaponMaximal(_event, target) {
+    if (!this.isEditable) return;
+    const weapon = this._getEmbeddedItem(target);
+    if (!weapon || weapon.type !== "weapon") return;
+    await weapon.update({ "system.maximalActive": !weapon.system.maximalActive });
+  }
+
+  static async #onPerformFirstAid() {
+    await this.actor.performFirstAid?.();
+  }
+
+  static async #onRollFear() {
+    await this.actor.rollFear?.(1);
+  }
+
+  static async #onSpendFateHeal() {
+    if (!this.isEditable) return;
+    await this.actor.spendFate?.("healWounds");
+  }
+
+  static async #onSpendFateInit() {
+    if (!this.isEditable) return;
+    await this.actor.spendFate?.("initiative10");
+  }
+
+  static async #onResetRoundState() {
+    if (!this.isEditable) return;
+    await this.actor.onCombatTurnStart?.();
   }
 
   static async #onPlaceWeaponRegion(_event, target) {

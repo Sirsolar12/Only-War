@@ -19,6 +19,20 @@
     </div>
   </div>
 
+  {{#if extendedState}}
+    <div class="ow-meta-note">
+      <strong>{{localize "ONLY_WAR.Roll.extendedTest"}}:</strong>
+      {{extendedState.accumulatedDoS}} / {{extendedState.requiredDoS}} {{localize "ONLY_WAR.Roll.dosAbbr"}}
+      ({{extendedState.attemptsUsed}}/{{extendedState.maxAttempts}})
+      {{#if extendedState.completed}} — <strong>{{localize "ONLY_WAR.Roll.extendedCompleted"}}!</strong>{{/if}}
+      {{#if extendedState.failed}} — <strong>{{localize "ONLY_WAR.Roll.extendedFailed"}}!</strong>{{/if}}
+    </div>
+  {{/if}}
+
+  {{#if opposedOutcomeText}}
+    <div class="ow-alert ow-alert--warning">{{opposedOutcomeText}}</div>
+  {{/if}}
+
   {{#if breakdown.length}}
     <div class="ow-breakdown">
       {{#each breakdown}}
@@ -28,6 +42,21 @@
   {{/if}}
 
   <footer class="ow-card-actions">
+    {{#if isOpposed}}
+      <button type="button" data-ow-action="replyOpposed">
+        <i class="fa-solid fa-scale-balanced"></i> {{localize "ONLY_WAR.Roll.replyOpposed"}}
+      </button>
+    {{/if}}
+    {{#if canStepExtended}}
+      <button type="button" data-ow-action="stepExtended">
+        <i class="fa-solid fa-forward-step"></i> {{localize "ONLY_WAR.Roll.nextExtendedStep"}}
+      </button>
+    {{/if}}
+    {{#if canFateExtraDoS}}
+      <button type="button" data-ow-action="fateExtraDoS">
+        <i class="fa-solid fa-plus"></i> {{localize "ONLY_WAR.Roll.fateExtraDoS"}}
+      </button>
+    {{/if}}
     {{#if canFateReroll}}
       <button type="button" data-ow-action="fateReroll">
         <i class="fa-solid fa-star"></i> {{localize "ONLY_WAR.Roll.fateReroll"}}

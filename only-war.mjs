@@ -40,6 +40,8 @@ import {
 } from "./module/documents/_module.mjs";
 import * as combatRules from "./module/helpers/combat-rules.mjs";
 import * as rules from "./module/helpers/rules.mjs";
+import * as testResolution from "./module/helpers/test-resolution.mjs";
+import * as weaponQualities from "./module/helpers/weapon-qualities.mjs";
 import * as wizardLogic from "./module/helpers/wizard-logic.mjs";
 
 const PRELOAD_TEMPLATES = [
@@ -87,6 +89,8 @@ Hooks.once("init", () => {
     config: ONLY_WAR,
     rules,
     combatRules,
+    testResolution,
+    weaponQualities,
     wizardLogic,
     rolls,
     placeAreaRegion,
@@ -193,6 +197,49 @@ Hooks.once("init", () => {
 
   // Register interactive Chat Card & Socket hooks
   registerChatHooks();
+
+  // Start-of-turn Combat lifecycle hook (Reactions reset, On Fire, Bleeding, Regeneration, Stun tick)
+  Hooks.on("updateCombat", async (combat, changed) => {
+    if (!game.user?.isActiveGM) return;
+    if (!("turn" in changed) && !("round" in changed)) return;
+    const combatant = combat.combatant;
+    const actor = combatant?.actor;
+    if (actor?.onCombatTurnStart) {
+      await actor.onCombatTurnStart();
+    }
+  });
+
+  // Psychology 10-point threshold checks (Table 9-8 Mental Trauma & Table 9-9 Malignancy / Mutation)
+  Hooks.on("preUpdateActor", (actor, changes, options) => {
+    if (actor.type !== "character") return;
+    const nextIns = foundry.utils.getProperty(changes, "system.insanity.points");
+    const nextCor = foundry.utils.getProperty(changes, "system.corruption.points");
+    if (nextIns === undefined && nextCor === undefined) return;
+    options.owPrevPsychology = {
+      insanity: actor.system.insanity?.points ?? 0,
+      corruption: actor.system.corruption?.points ?? 0
+    };
+  });
+
+  Hooks.on("updateActor", async (actor, _changes, options, userId) => {
+    if (game.user?.id !== userId || !options.owPrevPsychology) return;
+    const check = weaponQualities.checkPsychologyThresholds({
+      previousInsanity: options.owPrevPsychology.insanity,
+      newInsanity: actor.system.insanity?.points ?? 0,
+      previousCorruption: options.owPrevPsychology.corruption,
+      newCorruption: actor.system.corruption?.points ?? 0
+    });
+    if (check.triggersMentalTrauma) {
+      ui?.notifications?.warn(
+        game.i18n.localize("ONLY_WAR.Notify.insanityThreshold", { name: actor.name, pts: check.insanityThresholdReached })
+      );
+    }
+    if (check.triggersCorruptionTest) {
+      ui?.notifications?.warn(
+        game.i18n.localize("ONLY_WAR.Notify.corruptionThreshold", { name: actor.name, pts: check.corruptionThresholdReached })
+      );
+    }
+  });
 
   // Preload ApplicationV2 & Chat Handlebars templates
   foundry.applications.handlebars.loadTemplates(PRELOAD_TEMPLATES);

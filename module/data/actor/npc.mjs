@@ -1,5 +1,5 @@
 import { ONLY_WAR } from "../../config.mjs";
-import { resourceField } from "../fields.mjs";
+import { hitLocationsSchema, resourceField } from "../fields.mjs";
 import CreatureActorData from "./base-creature.mjs";
 
 const {
@@ -48,6 +48,17 @@ export default class NpcData extends CreatureActorData {
       mountRules: new SchemaField({
         riderUuid: new DocumentUUIDField({ type: "Actor", required: false, nullable: true, initial: null }),
         saddleBonus: new NumberField({ required: true, nullable: false, integer: true, initial: 0 })
+      }),
+
+      customArmour: new SchemaField({
+        mode: new StringField({
+          required: true,
+          blank: false,
+          choices: { items: "ONLY_WAR.NpcArmour.items", simple: "ONLY_WAR.NpcArmour.simple", locations: "ONLY_WAR.NpcArmour.locations" },
+          initial: "items"
+        }),
+        simple: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
+        locations: hitLocationsSchema(0)
       }),
 
       specialRules: new HTMLField({ required: true, blank: true, initial: "" }),

@@ -549,7 +549,14 @@
       "bleeding": "Bleeding",
       "grappling": "Grappling",
       "fatigued": "Fatigued",
-      "fearShock": "Shock"
+      "fearShock": "Shock",
+      "overwatch": "Overwatch",
+      "delayed": "Delayed",
+      "snared": "Snared",
+      "crippled": "Crippled",
+      "corroded": "Corroded Armour",
+      "hallucinating": "Hallucinating",
+      "haywire": "Haywire Static"
     },
     "Setting": {
       "schemaVersion": {
@@ -1001,7 +1008,12 @@
       "pushBonus": "Push PR Bonus",
       "favouredWeapon": "Regiment Favoured Weapon (+10)",
       "vehicleFacing": "Vehicle Armour Facing",
-      "burnFateConfirm": "Burn 1 Fate Point permanently (reducing Fate threshold by 1)?"
+      "burnFateConfirm": "Burn 1 Fate Point permanently (reducing Fate threshold by 1)?",
+      "assistCount": "Assistants (0–2)",
+      "fearRating": "Fear Rating",
+      "isOpposed": "Opposed Test",
+      "measuredDistance": "Measured Distance",
+      "twoWeapon": "Two-Weapon Fighting"
     },
     "Roll": {
       "success": "Success",
@@ -1031,7 +1043,33 @@
       "rollPhenomena": "Psychic Phenomena (Table 7-2)",
       "rollPerils": "Perils of the Warp (Table 7-3)",
       "phenomenaTitle": "Table 7-2: Psychic Phenomena",
-      "perilsTitle": "Table 7-3: Perils of the Warp"
+      "perilsTitle": "Table 7-3: Perils of the Warp",
+      "applyCriticalInjury": "Record Critical Injury",
+      "attackerDestroyedByPowerField": "Attacker weapon destroyed by Power Field",
+      "destroyedByPowerField": "Destroyed by Power Field",
+      "extendedCompleted": "Completed",
+      "extendedFailed": "Failed",
+      "extendedTest": "Extended Test",
+      "fateExtraDoS": "+1 DoS (Fate)",
+      "fearImmune": "Immune to this Fear rating",
+      "fearTest": "Fear Test",
+      "nextExtendedStep": "Next Step",
+      "opposedTie": "Tie",
+      "outOfRange": "Out of Range",
+      "overheatedAlert": "OVERHEATED! Suffered {dmg} arm wounds{dropped}!",
+      "reaction": "Reaction",
+      "reactionEvadedAll": "All hits evaded!",
+      "replyOpposed": "Opposed Reply",
+      "rollHaywire": "Roll Haywire",
+      "saveConcussive": "Toughness vs Concussive",
+      "saveFlame": "Agility vs Flame",
+      "saveHallucinogenic": "Toughness vs Hallucinogen",
+      "saveShocking": "Toughness vs Shocking",
+      "saveSnare": "Agility vs Snare",
+      "saveToxic": "Toughness vs Toxic",
+      "scatter": "Scatter",
+      "shockTable": "Shock Table",
+      "weaponDropped": "weapon dropped"
     },
     "Notify": {
       "weaponJammed": "Weapon is jammed! Clear the jam first.",
@@ -1041,7 +1079,13 @@
       "noFatePoints": "No Fate Points remaining.",
       "insufficientXp": "Insufficient available Experience Points (XP).",
       "selectOrTargetCreature": "Select or target a Character or NPC token first.",
-      "selectOrTargetVehicle": "Select or target a Vehicle token first."
+      "selectOrTargetVehicle": "Select or target a Vehicle token first.",
+      "cannotParry": "This attack cannot be parried!",
+      "corruptionThreshold": "{name}: reached Corruption threshold ({pts}) — test for Malignancy / Mutation!",
+      "firstAidAlreadyUsed": "First Aid has already been applied since last injury.",
+      "insanityThreshold": "{name}: reached Insanity threshold ({pts}) — roll Mental Trauma!",
+      "noReactionsLeft": "No Reactions remaining this round!",
+      "weaponRecharging": "Weapon is recharging (Recharge quality) and skips this round!"
     },
     "Sheet": {
       "Label": {
@@ -1178,7 +1222,13 @@
       "medalPlaceholder": "Medal / commendation...",
       "punishments": "Disciplinary Punishments",
       "punishmentPlaceholder": "Punishment...",
-      "fallenComrades": "Fallen Comrades"
+      "fallenComrades": "Fallen Comrades",
+      "brace": "Brace",
+      "combatStance": "Combat Stance",
+      "coverAp": "Cover (AP)",
+      "firstAid": "First Aid",
+      "resetRound": "New Turn",
+      "tacticalRound": "Tactical Round & Actions"
     },
     "Phenomena": {
       "darkForeboding": {
@@ -1426,6 +1476,117 @@
         "transitionAppliedNotify": "Character transitioned to Specialty \"{name}\"!",
         "date": "Date"
       }
+    },
+    "Atmosphere": {
+      "breathable": "Breathable Atmosphere",
+      "toxic": "Toxic Atmosphere",
+      "vacuum": "Vacuum / Depressurized",
+      "extremeCold": "Extreme Cold",
+      "extremeHeat": "Extreme Heat",
+      "radiation": "Radiation Zone",
+      "underwater": "Underwater"
+    },
+    "Cover": {
+      "none": "No Cover (0 AP)",
+      "light": "Light Cover (4 AP — wood, brush)",
+      "medium": "Medium Cover (8 AP — sandbags, brick)",
+      "heavy": "Heavy Cover (16 AP — rockcrete, flakboard)",
+      "fortified": "Fortified (32 AP — bunker, plasteel)"
+    },
+    "DuelStance": {
+      "none": "No Duel Stance",
+      "aggressive": "Aggressive Stance (+10 WS, −10 Parry)",
+      "defensive": "Defensive Stance (+15 Parry, −10 WS)",
+      "measured": "Measured Stance (+5 WS, +5 Parry)",
+      "mobile": "Mobile Stance (+10 Dodge)"
+    },
+    "FateUse": {
+      "reroll": "Re-roll Failed Test",
+      "bonus10": "+10 Before Rolling",
+      "preBonus10": "+10 Before Rolling",
+      "extraDoS": "+1 Degree of Success",
+      "initiative10": "Count 10 on Initiative",
+      "instantInit10": "Count 10 on Initiative",
+      "healWounds": "Recover 1d5 Wounds / Clear Stun",
+      "heal1d5": "Recover 1d5 Wounds",
+      "recoverStun": "Recover Instantly from Stun",
+      "burn": "Burn Fate (Survive)"
+    },
+    "Formation": {
+      "none": "No Formation",
+      "spearhead": "Armoured Spearhead",
+      "firingLine": "Firing Line",
+      "mobileColumn": "Mobile Column",
+      "wolfpack": "Wolfpack Squadron",
+      "artillery": "Artillery Battery"
+    },
+    "FrontCondition": {
+      "quietRear": "Quiet Rear (+30)",
+      "dominant": "Total Dominance (+20)",
+      "winning": "Winning Front (+10)",
+      "stalemate": "Grinding Stalemate (+0)",
+      "contested": "Fiercely Contested (−10)",
+      "losing": "Retreating Front (−20)",
+      "cutOff": "Cut Off / Besieged (−30)"
+    },
+    "Grapple": {
+      "none": "Not Grappled",
+      "controlling": "Controlling Grapple",
+      "grappled": "Grappled"
+    },
+    "Gravity": {
+      "zero": "Zero Gravity (0g)",
+      "low": "Low Gravity",
+      "normal": "Normal Gravity (1g)",
+      "high": "High Gravity"
+    },
+    "Haywire": {
+      "insignificant": "Insignificant Static",
+      "minor": "Minor Haywire (−10 Tech)",
+      "major": "Major Haywire (−20, half vehicle speed)",
+      "deadened": "Deadened Tech (systems stalled)",
+      "overload": "Haywire Overload (disabled 1d5 rounds)"
+    },
+    "NpcArmour": {
+      "items": "Equipped Armour Items",
+      "simple": "Single AP Value (All Locations)",
+      "locations": "Manual Per-Location AP"
+    },
+    "OperationType": {
+      "assault": "Assault Operation",
+      "defense": "Defensive Hold",
+      "recon": "Long-Range Recon",
+      "sabotage": "Sabotage Raid",
+      "airDrop": "Airborne Drop",
+      "armouredPush": "Armoured Breakthrough",
+      "zoneMortalis": "Boarding / Zone Mortalis"
+    },
+    "Scatter": {
+      "n": "North (↑)",
+      "ne": "North-East (↗)",
+      "e": "East (→)",
+      "se": "South-East (↘)",
+      "s": "South (↓)",
+      "sw": "South-West (↙)",
+      "w": "West (←)",
+      "nw": "North-West (↖)"
+    },
+    "Stance": {
+      "none": "Standard Posture",
+      "allOut": "All-Out Attack (+20 WS, no reactions)",
+      "guarded": "Guarded Attack (−10 attack, +10 defense)",
+      "defensive": "Defensive Stance (+1 reaction, −20 enemy WS)",
+      "charge": "Charge (+10 WS)",
+      "run": "Run (−20 enemy BS, +20 enemy WS)",
+      "overwatch": "Overwatch",
+      "delay": "Delayed Action"
+    },
+    "TimeAtFront": {
+      "lessThanWeek": "Less than 1 Week (−10)",
+      "weeksToMonths": "1 Week to 3 Months (+0)",
+      "overThreeMonth": "Over 3 Months (+10)",
+      "overOneYear": "Over 1 Year (+20)",
+      "veteranYears": "Multi-Year Veterans (+30)"
     }
   }
 }
