@@ -1,0 +1,93 @@
+{
+  "_id": "FyaaJfft4z2w7WWD",
+  "_key": "!items!FyaaJfft4z2w7WWD",
+  "name": "Длиннолаз",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "slug": "long-las",
+    "source": {
+      "book": "core",
+      "page": "172-182"
+    },
+    "description": "<p>Длиннолаз — стандартное вооружение Арсенала Империума.</p>",
+    "gmNotes": "",
+    "weaponClass": "basic",
+    "weaponGroup": "las",
+    "range": 150,
+    "rangeFormula": "",
+    "rof": {
+      "single": true,
+      "semi": 0,
+      "full": 0
+    },
+    "damage": {
+      "formula": "1d10+3",
+      "type": "energy",
+      "addSB": false,
+      "maxSB": null
+    },
+    "penetration": 1,
+    "clip": {
+      "value": 40,
+      "max": 40,
+      "loadedAmmoId": null
+    },
+    "reload": "full",
+    "qualities": {
+      "accurate": {
+        "value": null
+      },
+      "felling": {
+        "value": 4
+      },
+      "reliable": {
+        "value": null
+      }
+    },
+    "lasMode": "standard",
+    "maximalActive": false,
+    "jammed": false,
+    "twoHanded": true,
+    "requiredTalent": "",
+    "upgrades": [],
+    "mount": {
+      "slot": "none",
+      "facingArcs": [],
+      "crewIndex": null
+    },
+    "quantity": 1,
+    "weight": 4.5,
+    "availability": "scarce",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 10,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

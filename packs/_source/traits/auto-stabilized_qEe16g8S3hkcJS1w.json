@@ -1,0 +1,39 @@
+{
+  "_id": "qEe16g8S3hkcJS1w",
+  "_key": "!items!qEe16g8S3hkcJS1w",
+  "name": "Автостабилизация",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "slug": "auto-stabilized",
+    "source": {
+      "book": "core",
+      "page": "151"
+    },
+    "description": "<p>Тяжёлое оружие существа всегда считается установленным на опору.</p>",
+    "gmNotes": "",
+    "category": "creature",
+    "hasRating": false,
+    "rating": null,
+    "targetCharacteristic": "",
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

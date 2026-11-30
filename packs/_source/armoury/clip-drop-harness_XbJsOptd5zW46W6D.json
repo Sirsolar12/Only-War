@@ -1,0 +1,58 @@
+{
+  "_id": "XbJsOptd5zW46W6D",
+  "_key": "!items!XbJsOptd5zW46W6D",
+  "name": "Страховочная сбруя",
+  "type": "gear",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "slug": "clip-drop-harness",
+    "source": {
+      "book": "core",
+      "page": "199-203"
+    },
+    "description": "<p>Даёт +30 к «Атлетике» при скалолазании и предотвращает падение при срыве.</p>",
+    "gmNotes": "",
+    "gearCategory": "tool",
+    "consumable": {
+      "enabled": false,
+      "uses": {
+        "value": 1,
+        "max": 1
+      },
+      "autoDestroy": false
+    },
+    "quantity": 1,
+    "weight": 2,
+    "availability": "common",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 3,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 17200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "_id": "Lsa5EaGnT6F4pSXq",
+  "_key": "!items!Lsa5EaGnT6F4pSXq",
+  "name": "Ужас",
+  "type": "psychicPower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "slug": "terrify",
+    "source": {
+      "book": "core",
+      "page": "234"
+    },
+    "description": "<p>Обрушивает кошмары в сознание врагов в конусе 30°: все живые цели проходят тест Страха с рейтингом ПР / 2 (округление вверх).</p>",
+    "gmNotes": "",
+    "discipline": "telepathy",
+    "subtypes": [
+      "Атака",
+      "Телепатия"
+    ],
+    "action": "half",
+    "focusPower": {
+      "characteristic": "wp",
+      "skillKey": "",
+      "difficulty": "challenging",
+      "opposed": false,
+      "opposedCharacteristic": "wp",
+      "opposedSkill": ""
+    },
+    "range": "10 м × ПР",
+    "sustained": "no",
+    "xpCost": 300,
+    "prerequisites": "Психический вопль",
+    "grantedFree": false,
+    "xpPaid": null,
+    "attack": {
+      "enabled": false,
+      "mode": "bolt",
+      "damageFormula": "1d10",
+      "damagePerPR": 1,
+      "damageType": "energy",
+      "penetration": 0,
+      "penPerPR": 0,
+      "qualities": {}
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

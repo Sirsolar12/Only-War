@@ -1,0 +1,62 @@
+{
+  "_id": "ACV9BC159ClA7ruf",
+  "_key": "!journal!ACV9BC159ClA7ruf",
+  "name": "04. Создание персонажа и Склонности (Глава III)",
+  "pages": [
+    {
+      "_id": "l5ow2fyhf22Jowa0",
+      "_key": "!journal.pages!ACV9BC159ClA7ruf.l5ow2fyhf22Jowa0",
+      "name": "Этапы создания бойца и трата Опыта",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<h2>Последовательность создания персонажа</h2>\n<ol>\n  <li><strong>Генерация характеристик:</strong> 2к10 + 20 по каждой из 9 характеристик (или распределение 100 очков к базе 20, от 23 до 40) + модификаторы полка и специальности.</li>\n  <li><strong>Выбор специальности:</strong> Гвардеец (600 стартовых ОО, с товарищем) или Прикомандированный специалист (300 стартовых ОО).</li>\n  <li><strong>Склонности:</strong> все персонажи получают склонность «Общая». Если при создании две склонности совпадают, дубликат заменяется любой склонностью с названием характеристики!</li>\n  <li><strong>Раны и Судьба:</strong> база ран специальности + модификатор полка + 1к5; бросок 1к10 Судьбы (1–7 = 1 ОС, 8–9 = 2 ОС, 10 = 3 ОС).</li>\n  <li><strong>Трата опыта (Таблицы 3-14, 3-16, 3-18):</strong> стоимость характеристик, умений и талантов зависит от числа совпадающих склонностей (2, 1 или 0).</li>\n</ol>"
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "categories": [],
+  "folder": null,
+  "sort": 400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

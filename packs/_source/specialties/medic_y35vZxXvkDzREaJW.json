@@ -1,0 +1,98 @@
+{
+  "_id": "y35vZxXvkDzREaJW",
+  "_key": "!items!y35vZxXvkDzREaJW",
+  "name": "Военный врач",
+  "type": "specialty",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "slug": "medic",
+    "source": {
+      "book": "core",
+      "page": "76"
+    },
+    "description": "<p>Полевые медики отделения, спасающие жизни товарищей под шквальным огнём врага.</p>",
+    "gmNotes": "",
+    "tier": "core",
+    "transitionCost": 0,
+    "startingXpBudget": 600,
+    "prerequisites": "",
+    "characteristicBonus": {
+      "key": "int",
+      "amount": 5,
+      "choices": []
+    },
+    "aptitudes": [
+      "per",
+      "bs",
+      "knowledge",
+      "int",
+      "fieldcraft",
+      "wp"
+    ],
+    "woundsBase": 8,
+    "hasComrade": true,
+    "comradeType": "guardsman",
+    "startingSkills": [
+      "Медика",
+      "Учёное знание (Химия)"
+    ],
+    "startingTalents": [
+      "Владение оружием (Низкотехнологичное)"
+    ],
+    "startingTraits": [],
+    "startingGear": [
+      "Диагностор",
+      "Инъектор",
+      "Медицинский набор"
+    ],
+    "startingOrders": [
+      "Огонь!",
+      "В бой!",
+      "В укрытие!"
+    ],
+    "choiceGroups": [
+      {
+        "label": "Выбор умения",
+        "count": 1,
+        "options": [
+          "Проницательность",
+          "Ремесло (Химик)"
+        ]
+      },
+      {
+        "label": "Выбор владения оружием",
+        "count": 1,
+        "options": [
+          "Владение оружием (Лазерное)",
+          "Владение оружием (Стаб)"
+        ]
+      },
+      {
+        "label": "Выбор таланта",
+        "count": 1,
+        "options": [
+          "Ледяное сердце",
+          "Страдалец"
+        ]
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

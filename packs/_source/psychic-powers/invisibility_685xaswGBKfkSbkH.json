@@ -1,0 +1,64 @@
+{
+  "_id": "685xaswGBKfkSbkH",
+  "_key": "!items!685xaswGBKfkSbkH",
+  "name": "Стирание",
+  "type": "psychicPower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "slug": "invisibility",
+    "source": {
+      "book": "core",
+      "page": "233"
+    },
+    "description": "<p>Стирает образ псайкера из сознания живых существ в пределах 15 × ПР м: даёт +10 × ПР к Скрытности и штраф -5 × ПР врагам на попадание.</p>",
+    "gmNotes": "",
+    "discipline": "telepathy",
+    "subtypes": [
+      "Концентрация",
+      "Телепатия"
+    ],
+    "action": "half",
+    "focusPower": {
+      "characteristic": "wp",
+      "skillKey": "",
+      "difficulty": "challenging",
+      "opposed": false,
+      "opposedCharacteristic": "wp",
+      "opposedSkill": ""
+    },
+    "range": "На себя",
+    "sustained": "half",
+    "xpCost": 200,
+    "prerequisites": "",
+    "grantedFree": false,
+    "xpPaid": null,
+    "attack": {
+      "enabled": false,
+      "mode": "bolt",
+      "damageFormula": "1d10",
+      "damagePerPR": 1,
+      "damageType": "energy",
+      "penetration": 0,
+      "penPerPR": 0,
+      "qualities": {}
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -258,6 +258,7 @@ export function installFoundryMock() {
     },
     applications: {
       api: {
+        ApplicationV2: MockDocumentSheetV2,
         HandlebarsApplicationMixin: Base => class extends Base {},
         DialogV2: {
           prompt: async () => null,

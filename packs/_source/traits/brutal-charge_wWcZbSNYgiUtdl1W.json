@@ -1,0 +1,39 @@
+{
+  "_id": "wWcZbSNYgiUtdl1W",
+  "_key": "!items!wWcZbSNYgiUtdl1W",
+  "name": "Жестокий натиск",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "slug": "brutal-charge",
+    "source": {
+      "book": "core",
+      "page": "152"
+    },
+    "description": "<p>Наносит дополнительный урон в размере рейтинга при каждой атаке в раунд «Натиска».</p>",
+    "gmNotes": "",
+    "category": "creature",
+    "hasRating": true,
+    "rating": 3,
+    "targetCharacteristic": "",
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "_id": "VZ0p7Oc0H748ztgs",
+  "_key": "!items!VZ0p7Oc0H748ztgs",
+  "name": "Внутренний энергорезервуар",
+  "type": "cybernetic",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "slug": "internal-reservoir",
+    "source": {
+      "book": "core",
+      "page": "204-205"
+    },
+    "description": "<p>Позволяет накапливать заряд катушки потенции без получения усталости раз в сутки.</p>",
+    "gmNotes": "",
+    "location": "internal",
+    "installed": true,
+    "locationToughnessBonus": 0,
+    "quantity": 1,
+    "weight": 1,
+    "availability": "rare",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 15,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 20900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

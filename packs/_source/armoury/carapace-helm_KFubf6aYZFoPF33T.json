@@ -1,0 +1,75 @@
+{
+  "_id": "KFubf6aYZFoPF33T",
+  "_key": "!items!KFubf6aYZFoPF33T",
+  "name": "Панцирный шлем",
+  "type": "armour",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "slug": "carapace-helm",
+    "source": {
+      "book": "core",
+      "page": "196-198"
+    },
+    "description": "<p>Керамито-армапластовый шлем ветеранов.</p>",
+    "gmNotes": "",
+    "armourType": "carapace",
+    "locations": {
+      "head": 4,
+      "rightArm": 0,
+      "leftArm": 0,
+      "body": 0,
+      "rightLeg": 0,
+      "leftLeg": 0
+    },
+    "flakBlastBonus": false,
+    "maxAgility": null,
+    "powerArmour": {
+      "sbBonus": 0,
+      "sizeBonus": 0,
+      "powered": true,
+      "battery": {
+        "value": 10,
+        "max": 10
+      }
+    },
+    "forceField": {
+      "enabled": false,
+      "rating": 0,
+      "overloadOverride": null,
+      "overloaded": false
+    },
+    "quantity": 1,
+    "weight": 2,
+    "availability": "rare",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 8,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 13700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "_id": "yp2PXyrO9Ljt3IYW",
+  "_key": "!items!yp2PXyrO9Ljt3IYW",
+  "name": "Гусеничная техника",
+  "type": "trait",
+  "img": "icons/svg/gears.svg",
+  "system": {
+    "slug": "tracked-vehicle",
+    "source": {
+      "book": "core",
+      "page": "206"
+    },
+    "description": "<p>-10 к маневрированию, +10 к преодолению пересечённой местности; удвоенное время ремонта ходовой части.</p>",
+    "gmNotes": "",
+    "category": "vehicle",
+    "hasRating": false,
+    "rating": null,
+    "targetCharacteristic": "",
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 4700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

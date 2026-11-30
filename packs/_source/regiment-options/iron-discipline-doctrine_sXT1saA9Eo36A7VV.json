@@ -1,0 +1,56 @@
+{
+  "_id": "sXT1saA9Eo36A7VV",
+  "_key": "!items!sXT1saA9Eo36A7VV",
+  "name": "Железная дисциплина (Доктрина)",
+  "type": "regimentOption",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "slug": "iron-discipline-doctrine",
+    "source": {
+      "book": "core",
+      "page": "59"
+    },
+    "description": "<p>Склонность: Сила Воли. Непреклонная верность долгу и командованию.</p>",
+    "gmNotes": "",
+    "optionType": "trainingDoctrine",
+    "cost": 3,
+    "characteristicModifiers": {
+      "ws": 0,
+      "bs": 0,
+      "s": 0,
+      "t": 0,
+      "ag": 0,
+      "int": 0,
+      "per": 0,
+      "wp": 0,
+      "fel": 0
+    },
+    "characteristicChoices": [],
+    "aptitude": "wp",
+    "woundsModifier": 0,
+    "skills": [],
+    "talents": [],
+    "traits": [],
+    "kitItems": [],
+    "kitPointsBonus": 0,
+    "grantsFavouredWeapon": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

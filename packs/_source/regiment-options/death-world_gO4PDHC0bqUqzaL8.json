@@ -1,0 +1,70 @@
+{
+  "_id": "gO4PDHC0bqUqzaL8",
+  "_key": "!items!gO4PDHC0bqUqzaL8",
+  "name": "Мир смерти",
+  "type": "regimentOption",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "slug": "death-world",
+    "source": {
+      "book": "core",
+      "page": "50"
+    },
+    "description": "<p><strong>Неграмотные:</strong> говорят на Низком готике, но не умеют читать и писать без изучения умения.</p><p><strong>Недоверие к чужакам:</strong> штраф -10 на социальные тесты в официальной обстановке и с чужаками.</p><p><strong>Стартовые раны:</strong> +2.</p>",
+    "gmNotes": "",
+    "optionType": "homeWorld",
+    "cost": 3,
+    "characteristicModifiers": {
+      "ws": 0,
+      "bs": 0,
+      "s": 0,
+      "t": 0,
+      "ag": 0,
+      "int": 0,
+      "per": 0,
+      "wp": 0,
+      "fel": 0
+    },
+    "characteristicChoices": [
+      {
+        "amount": 3,
+        "count": 2,
+        "options": [
+          "per",
+          "s",
+          "t"
+        ]
+      }
+    ],
+    "aptitude": "",
+    "woundsModifier": 2,
+    "skills": [
+      "Выживание (+10)"
+    ],
+    "talents": [
+      "Чуткий сон или Молниеносные рефлексы или Сопротивляемость (Токсины)"
+    ],
+    "traits": [],
+    "kitItems": [],
+    "kitPointsBonus": 0,
+    "grantsFavouredWeapon": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "_id": "v4306N23bqpSFoim",
+  "_key": "!items!v4306N23bqpSFoim",
+  "name": "Прикрыть огнём!",
+  "type": "order",
+  "img": "icons/svg/horn.svg",
+  "system": {
+    "slug": "covering-fire",
+    "source": {
+      "book": "core",
+      "page": "80"
+    },
+    "description": "<p>Общий приказ: в следующем раунде все игровые персонажи и их товарищи в контакте получают <strong>+10 к Уклонению</strong>.</p>",
+    "gmNotes": "",
+    "orderType": "squad",
+    "action": "free",
+    "tier": 0,
+    "aptitude1": "leadership",
+    "aptitude2": "general",
+    "requiresCohesion": true,
+    "requiresTest": false,
+    "skillKey": "command",
+    "characteristic": "fel",
+    "difficulty": "challenging",
+    "xpCost": 200,
+    "prerequisites": "Специальность: Сержант",
+    "active": false,
+    "grantedFree": false,
+    "xpPaid": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

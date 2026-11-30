@@ -1,0 +1,45 @@
+{
+  "_id": "e2oMa5Ur2h6AAs43",
+  "_key": "!items!e2oMa5Ur2h6AAs43",
+  "name": "Разоружение",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "disarm",
+    "source": {
+      "book": "core",
+      "page": "130-150"
+    },
+    "description": "<p>Полное действие и состязательный тест Ближнего боя, чтобы выбить оружие из рук противника.</p>",
+    "gmNotes": "",
+    "tier": 1,
+    "aptitude1": "ws",
+    "aptitude2": "defence",
+    "prerequisites": "Ловкость 30",
+    "prereqData": [],
+    "isSpecialist": false,
+    "specialization": "",
+    "stackable": false,
+    "rank": 1,
+    "grantedFree": false,
+    "xpPaid": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

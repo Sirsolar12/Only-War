@@ -1,0 +1,45 @@
+{
+  "_id": "qZCzM3acT4cw2LId",
+  "_key": "!items!qZCzM3acT4cw2LId",
+  "name": "Бронник",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "armour-monger",
+    "source": {
+      "book": "core",
+      "page": "130-150"
+    },
+    "description": "<p>Уход за собственным доспехом даёт +2 Очка Брони на все защищаемые им зоны попадания (требует 1 часа обслуживания в день).</p>",
+    "gmNotes": "",
+    "tier": 2,
+    "aptitude1": "int",
+    "aptitude2": "tech",
+    "prerequisites": "Интеллект 35, Технология, Ремесло (Оружейник)",
+    "prereqData": [],
+    "isSpecialist": false,
+    "specialization": "",
+    "stackable": false,
+    "rank": 1,
+    "grantedFree": false,
+    "xpPaid": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 4500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

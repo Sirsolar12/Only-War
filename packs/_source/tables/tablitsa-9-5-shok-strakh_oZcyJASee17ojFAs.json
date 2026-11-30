@@ -1,0 +1,245 @@
+{
+  "_id": "oZcyJASee17ojFAs",
+  "_key": "!tables!oZcyJASee17ojFAs",
+  "name": "Таблица 9-5: Шок (Страх)",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Последствия проваленного теста против Страха (+10 к броску за каждую ступень неудачи, стр. 302).</p>",
+  "results": [
+    {
+      "_id": "BE446w5pAclfR3yK",
+      "_key": "!tables.results!oZcyJASee17ojFAs.BE446w5pAclfR3yK",
+      "type": "text",
+      "name": "Холодный пот",
+      "description": "<p>Персонаж вздрагивает, но берёт себя в руки: штраф -10 к следующему действию.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        20
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "4NH0vp8JqaBPixyl",
+      "_key": "!tables.results!oZcyJASee17ojFAs.4NH0vp8JqaBPixyl",
+      "type": "text",
+      "name": "Дрожь в коленях",
+      "description": "<p>Боец потрясён: может совершать только Частичные действия в свой следующий ход и получает -10 ко всем тестам до конца боя.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        21,
+        40
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ngZ4h1ZQFRf7qJR7",
+      "_key": "!tables.results!oZcyJASee17ojFAs.ngZ4h1ZQFRf7qJR7",
+      "type": "text",
+      "name": "Оцепенение",
+      "description": "<p>Персонаж застывает от ужаса и не может предпринимать действий, пока не пройдёт тест Силы Воли в начале своего хода (+1 усталость).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        41,
+        60
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "2qw64jHBRSx3dRf3",
+      "_key": "!tables.results!oZcyJASee17ojFAs.2qw64jHBRSx3dRf3",
+      "type": "text",
+      "name": "Паническое отступление",
+      "description": "<p>Персонаж бросается прочь от источника страха в укрытие, получает +1к5 Очков Безумия и остаётся подавленным до успешного теста СВ.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        61,
+        80
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "nsasHuObKVAAOlI7",
+      "_key": "!tables.results!oZcyJASee17ojFAs.nsasHuObKVAAOlI7",
+      "type": "text",
+      "name": "Животный ужас",
+      "description": "<p>Боец кричит, роняет предметы из рук, падает на колени или бежит сломя голову (+1к5 Очков Безумия и 1к5 усталости).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        81,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "O27gmQtniSVg09Wm",
+      "_key": "!tables.results!oZcyJASee17ojFAs.O27gmQtniSVg09Wm",
+      "type": "text",
+      "name": "Обморок",
+      "description": "<p>Сознание не выдерживает кошмара: персонаж падает в обморок на 1к5 раундов и получает +1к5 Очков Безумия.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        101,
+        120
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "w3uhWVCl2ashQGcL",
+      "_key": "!tables.results!oZcyJASee17ojFAs.w3uhWVCl2ashQGcL",
+      "type": "text",
+      "name": "Истерическое безумие",
+      "description": "<p>Боец палит очередями в пустоту или бьётся в рыданиях на 1к5 раундов (+2к5 Очков Безумия).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        121,
+        139
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "VzdoUPWAcjC4oxG1",
+      "_key": "!tables.results!oZcyJASee17ojFAs.VzdoUPWAcjC4oxG1",
+      "type": "text",
+      "name": "Разрыв сердца!",
+      "description": "<p>Персонаж получает 1к5+1 Очков Безумия и обязан пройти средний (+0) тест Выносливости или умереть на месте от остановки сердца!</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        140,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d100",
+  "folder": null,
+  "sort": 2400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "_id": "ukjkGpxdxU1C42EA",
+  "_key": "!items!ukjkGpxdxU1C42EA",
+  "name": "Улучшенный медицинский чемодан",
+  "type": "gear",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "slug": "advanced-medikit",
+    "source": {
+      "book": "core",
+      "page": "199-203"
+    },
+    "description": "<p>Полевой хирургический комплекс, позволяющий применять «Медику» даже без изучения (+20 обученному врачу).</p>",
+    "gmNotes": "",
+    "gearCategory": "medical",
+    "consumable": {
+      "enabled": false,
+      "uses": {
+        "value": 1,
+        "max": 1
+      },
+      "autoDestroy": false
+    },
+    "quantity": 1,
+    "weight": 5,
+    "availability": "rare",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 18,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 18600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

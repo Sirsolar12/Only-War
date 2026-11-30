@@ -1,0 +1,39 @@
+{
+  "_id": "ziKbHA632q2DXD95",
+  "_key": "!items!ziKbHA632q2DXD95",
+  "name": "Размер (5)",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "slug": "size-hulking",
+    "source": {
+      "book": "core",
+      "page": "154"
+    },
+    "description": "<p>Крупный размер (огрин, орк-ноб, космодесантник): +10 на попадание по существу, -10 к Скрытности, скорость БЛ + 1.</p>",
+    "gmNotes": "",
+    "category": "creature",
+    "hasRating": true,
+    "rating": 5,
+    "targetCharacteristic": "",
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

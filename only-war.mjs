@@ -1,8 +1,11 @@
 import {
+  AdvancementManager,
   CharacterSheet,
+  CharacterWizard,
   NpcSheet,
   OnlyWarItemSheet,
   RegimentSheet,
+  RegimentWizard,
   VehicleSheet
 } from "./module/applications/_module.mjs";
 import { placeAreaRegion } from "./module/canvas/regions.mjs";
@@ -37,6 +40,7 @@ import {
 } from "./module/documents/_module.mjs";
 import * as combatRules from "./module/helpers/combat-rules.mjs";
 import * as rules from "./module/helpers/rules.mjs";
+import * as wizardLogic from "./module/helpers/wizard-logic.mjs";
 
 const PRELOAD_TEMPLATES = [
   "systems/only-war/templates/actor/character-header.hbs",
@@ -71,7 +75,10 @@ const PRELOAD_TEMPLATES = [
   "systems/only-war/templates/chat/damage-card.hbs",
   "systems/only-war/templates/chat/psychic-card.hbs",
   "systems/only-war/templates/chat/phenomena-card.hbs",
-  "systems/only-war/templates/chat/item-card.hbs"
+  "systems/only-war/templates/chat/item-card.hbs",
+  "systems/only-war/templates/wizards/regiment-wizard.hbs",
+  "systems/only-war/templates/wizards/character-wizard.hbs",
+  "systems/only-war/templates/wizards/advancement-manager.hbs"
 ];
 
 Hooks.once("init", () => {
@@ -80,8 +87,15 @@ Hooks.once("init", () => {
     config: ONLY_WAR,
     rules,
     combatRules,
+    wizardLogic,
     rolls,
-    placeAreaRegion
+    placeAreaRegion,
+    RegimentWizard,
+    CharacterWizard,
+    AdvancementManager,
+    openRegimentWizard: (actor = null) => new RegimentWizard({ actor }).render({ force: true }),
+    openCharacterWizard: (actor = null) => new CharacterWizard({ actor }).render({ force: true }),
+    openAdvancementManager: actor => actor ? new AdvancementManager({ actor }).render({ force: true }) : null
   };
 
   // Custom Document classes

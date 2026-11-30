@@ -1,0 +1,45 @@
+{
+  "_id": "VdgNJHrlAsnuIxe2",
+  "_key": "!items!VdgNJHrlAsnuIxe2",
+  "name": "Меткий выстрел",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "deadeye-shot",
+    "source": {
+      "book": "core",
+      "page": "130-150"
+    },
+    "description": "<p>Снижает штраф за объявленный выстрел в дистанционном бою с -20 до -10.</p>",
+    "gmNotes": "",
+    "tier": 1,
+    "aptitude1": "bs",
+    "aptitude2": "finesse",
+    "prerequisites": "Дальний бой 30",
+    "prereqData": [],
+    "isSpecialist": false,
+    "specialization": "",
+    "stackable": false,
+    "rank": 1,
+    "grantedFree": false,
+    "xpPaid": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

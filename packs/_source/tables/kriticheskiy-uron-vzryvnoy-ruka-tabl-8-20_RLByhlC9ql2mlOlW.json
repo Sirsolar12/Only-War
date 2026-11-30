@@ -1,0 +1,299 @@
+{
+  "_id": "RLByhlC9ql2mlOlW",
+  "_key": "!tables!RLByhlC9ql2mlOlW",
+  "name": "Критический урон: Взрывной — Рука (Табл. 8-20)",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Таблица критического урона (Взрывной — Рука), Глава VIII Базовой книги правил.</p>",
+  "results": [
+    {
+      "_id": "zDbOGlzqLUNC8roN",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.zDbOGlzqLUNC8roN",
+      "type": "text",
+      "name": "1: Вырванное из рук оружие",
+      "description": "<p>Предмет отлетает на 1к5 м в случайном направлении.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "uSKS6q2tqa5b1WGL",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.uSKS6q2tqa5b1WGL",
+      "type": "text",
+      "name": "2: Осколки в предплечье",
+      "description": "<p>Кровопотеря и 1 уровень усталости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "mNMoP7OcvKlUh5Ff",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.mNMoP7OcvKlUh5Ff",
+      "type": "text",
+      "name": "3: Развороченный наруч",
+      "description": "<p>Броня на руке уничтожена; рука онемела на 1 раунд, 2 усталости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "6z6lZoboQZXwqab3",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.6z6lZoboQZXwqab3",
+      "type": "text",
+      "name": "4: Иссечённая осколками кисть",
+      "description": "<p>Кровопотеря, предмет выронен, рука бесполезна до перевязки.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "wNQ7LwSUz6Nx2sLF",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.wNQ7LwSUz6Nx2sLF",
+      "type": "text",
+      "name": "5: Вывернутый взрывом сустав",
+      "description": "<p>Цель отброшена ничком, Кровопотеря и 1к5 усталости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "zujLH1huwhqopSLC",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.zujLH1huwhqopSLC",
+      "type": "text",
+      "name": "6: Оторванные пальцы",
+      "description": "<p>Тяжёлое увечье кисти (-20 к проверкам рукой), Кровопотеря и оглушение на 1 раунд.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "KFEXJH1kzF38rV0R",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.KFEXJH1kzF38rV0R",
+      "type": "text",
+      "name": "7: Разнесённая кисть",
+      "description": "<p>Травма «Потерянная кисть», Кровопотеря и оглушение на 1к5 раундов.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "vDqddwj001o43epM",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.vDqddwj001o43epM",
+      "type": "text",
+      "name": "8: Оторванная взрывом рука",
+      "description": "<p>Травма «Потерянная рука», цель отброшена на 1к5 м ничком с Кровопотерей.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "fLlBQzdrDNMEz0Uj",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.fLlBQzdrDNMEz0Uj",
+      "type": "text",
+      "name": "9: Кровавые лохмотья плеча",
+      "description": "<p>Травма «Потерянная рука», двойная Кровопотеря и смерть через 2 раунда без Медики.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "NgW7KtQDPsNcfL8h",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.NgW7KtQDPsNcfL8h",
+      "type": "text",
+      "name": "10+: Цепная детонация",
+      "description": "<p>Взрыв отрывает руку вместе с половиной грудной клетки. Мгновенная смерть.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        10,
+        99
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 1400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

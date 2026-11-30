@@ -1,0 +1,45 @@
+{
+  "_id": "I3cLIg3m8C22S148",
+  "_key": "!items!I3cLIg3m8C22S148",
+  "name": "Неистовство",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "frenzy",
+    "source": {
+      "book": "core",
+      "page": "130-150"
+    },
+    "description": "<p>Полное действие для впадения в боевую ярость: +10 к ББ, Силе, Выносливости и Силе Воли, -20 к ДБ, Интеллекту и Товариществу, иммунитет к страху, подавлению и оглушению.</p>",
+    "gmNotes": "",
+    "tier": 1,
+    "aptitude1": "s",
+    "aptitude2": "offence",
+    "prerequisites": "",
+    "prereqData": [],
+    "isSpecialist": false,
+    "specialization": "",
+    "stackable": false,
+    "rank": 1,
+    "grantedFree": false,
+    "xpPaid": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

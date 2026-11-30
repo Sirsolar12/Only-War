@@ -1,0 +1,58 @@
+{
+  "_id": "N2NTmr5jFW7ndrcV",
+  "_key": "!items!N2NTmr5jFW7ndrcV",
+  "name": "Обскура",
+  "type": "gear",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "slug": "obscura",
+    "source": {
+      "book": "core",
+      "page": "199-203"
+    },
+    "description": "<p>Запрещённый наркотик забвения (снимает стресс, но вызывает -20 к ББ/ДБ и привыкание).</p>",
+    "gmNotes": "",
+    "gearCategory": "drug",
+    "consumable": {
+      "enabled": true,
+      "uses": {
+        "value": 1,
+        "max": 1
+      },
+      "autoDestroy": false
+    },
+    "quantity": 1,
+    "weight": 0.1,
+    "availability": "rare",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 8,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 16100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "_id": "bE0CVXwvZrGjBse3",
+  "_key": "!items!bE0CVXwvZrGjBse3",
+  "name": "Микро-бусина (Личный вокс)",
+  "type": "gear",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "slug": "micro-bead",
+    "source": {
+      "book": "core",
+      "page": "199-203"
+    },
+    "description": "<p>Внутриушной переговорный приёмопередатчик с дальностью связи до 1 километра.</p>",
+    "gmNotes": "",
+    "gearCategory": "comms",
+    "consumable": {
+      "enabled": false,
+      "uses": {
+        "value": 1,
+        "max": 1
+      },
+      "autoDestroy": false
+    },
+    "quantity": 1,
+    "weight": 0,
+    "availability": "average",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 4,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 18700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

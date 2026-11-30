@@ -1,0 +1,45 @@
+{
+  "_id": "gfZ8Cf78Fv0GvHmH",
+  "_key": "!items!gfZ8Cf78Fv0GvHmH",
+  "name": "Нокдаун",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "takedown",
+    "source": {
+      "book": "core",
+      "page": "130-150"
+    },
+    "description": "<p>Специальная оглушающая рукопашная атака: при нанесении хотя бы 1 урона враг проходит тест Выносливости или оглушается на 1 раунд и падает ничком.</p>",
+    "gmNotes": "",
+    "tier": 1,
+    "aptitude1": "ws",
+    "aptitude2": "offence",
+    "prerequisites": "",
+    "prereqData": [],
+    "isSpecialist": false,
+    "specialization": "",
+    "stackable": false,
+    "rank": 1,
+    "grantedFree": false,
+    "xpPaid": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

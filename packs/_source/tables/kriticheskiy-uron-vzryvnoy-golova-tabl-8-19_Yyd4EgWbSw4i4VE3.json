@@ -1,0 +1,299 @@
+{
+  "_id": "Yyd4EgWbSw4i4VE3",
+  "_key": "!tables!Yyd4EgWbSw4i4VE3",
+  "name": "Критический урон: Взрывной — Голова (Табл. 8-19)",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Таблица критического урона (Взрывной — Голова), Глава VIII Базовой книги правил.</p>",
+  "results": [
+    {
+      "_id": "meBBdTrXS2uZhmP3",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.meBBdTrXS2uZhmP3",
+      "type": "text",
+      "name": "1: Оглушительный хлопок",
+      "description": "<p>Цель оглушена звоном в ушах (-10 к Бдительности) и получает 1 усталость.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "diQUz7fMc0ok3fHV",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.diQUz7fMc0ok3fHV",
+      "type": "text",
+      "name": "2: Осколочные порезы лица",
+      "description": "<p>Кровопотеря и -10 к ББ/ДБ на 1 раунд.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "WTk6bn1KT8l5xafy",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.WTk6bn1KT8l5xafy",
+      "type": "text",
+      "name": "3: Сорванный шлем",
+      "description": "<p>Шлем сорван ударной волной (0 ОБ на голове до поднятия), оглушение на 1 раунд.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "kKCOQtN07gEL9Vz1",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.kKCOQtN07gEL9Vz1",
+      "type": "text",
+      "name": "4: Лопнувшие барабанные перепонки",
+      "description": "<p>Цель полностью оглохла на 1к5 часов, сбита с ног и получает 2 усталости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "bSSe7V7LTOQ5V9g5",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.bSSe7V7LTOQ5V9g5",
+      "type": "text",
+      "name": "5: Осколки в лице",
+      "description": "<p>Кровопотеря, оглушение на 1к5 раундов, 1к5 усталости и уродливые шрамы.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "p1irakte5PpqTYnD",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.p1irakte5PpqTYnD",
+      "type": "text",
+      "name": "6: Выбитый взрывом глаз",
+      "description": "<p>Травма «Потерянный глаз», Кровопотеря и оглушение на 1к5 раундов.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "hfqA0axBgJdxpDuR",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.hfqA0axBgJdxpDuR",
+      "type": "text",
+      "name": "7: Тяжёлая баротравма",
+      "description": "<p>Цель без сознания на 1к5 часов, Кровопотеря из ушей и глаз, 1к10 усталости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "eDD1c9R0qzB23ot1",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.eDD1c9R0qzB23ot1",
+      "type": "text",
+      "name": "8: Сорванная челюсть",
+      "description": "<p>Нижняя часть лица разворочена осколками: двойная Кровопотеря и потеря сознания.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "F4N18CbMYR3VdgbF",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.F4N18CbMYR3VdgbF",
+      "type": "text",
+      "name": "9: Осколок в мозгу",
+      "description": "<p>Крупный осколок пробивает лобную кость. Мгновенная смерть.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "r7PKmpKvqqRjFacA",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.r7PKmpKvqqRjFacA",
+      "type": "text",
+      "name": "10+: Красный туман",
+      "description": "<p>Голова бесследно исчезает во вспышке взрыва, забрызгивая товарищей (+2 Очка Безумия рядом).</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        10,
+        99
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 1300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

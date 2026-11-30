@@ -1,0 +1,45 @@
+{
+  "_id": "CvwyxDbtWL2U5N3N",
+  "_key": "!items!CvwyxDbtWL2U5N3N",
+  "name": "Владение оружием (Лазерное)",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "weapon-training-las",
+    "source": {
+      "book": "core",
+      "page": "130-150"
+    },
+    "description": "<p>Использование лазерного оружия всех классов (пистолеты, основное) без штрафа -20.</p>",
+    "gmNotes": "",
+    "tier": 1,
+    "aptitude1": "general",
+    "aptitude2": "finesse",
+    "prerequisites": "",
+    "prereqData": [],
+    "isSpecialist": true,
+    "specialization": "Лазерное",
+    "stackable": false,
+    "rank": 1,
+    "grantedFree": false,
+    "xpPaid": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 11200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

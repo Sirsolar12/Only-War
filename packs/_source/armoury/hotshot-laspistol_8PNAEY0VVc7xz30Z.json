@@ -1,0 +1,83 @@
+{
+  "_id": "8PNAEY0VVc7xz30Z",
+  "_key": "!items!8PNAEY0VVc7xz30Z",
+  "name": "Пробивной лазпистолет",
+  "type": "weapon",
+  "img": "icons/svg/sword.svg",
+  "system": {
+    "slug": "hotshot-laspistol",
+    "source": {
+      "book": "core",
+      "page": "172-182"
+    },
+    "description": "<p>Пробивной лазпистолет — стандартное вооружение Арсенала Империума.</p>",
+    "gmNotes": "",
+    "weaponClass": "pistol",
+    "weaponGroup": "las",
+    "range": 20,
+    "rangeFormula": "",
+    "rof": {
+      "single": true,
+      "semi": 2,
+      "full": 0
+    },
+    "damage": {
+      "formula": "1d10+4",
+      "type": "energy",
+      "addSB": false,
+      "maxSB": null
+    },
+    "penetration": 7,
+    "clip": {
+      "value": 40,
+      "max": 40,
+      "loadedAmmoId": null
+    },
+    "reload": "2full",
+    "qualities": {},
+    "lasMode": "standard",
+    "maximalActive": false,
+    "jammed": false,
+    "twoHanded": false,
+    "requiredTalent": "",
+    "upgrades": [],
+    "mount": {
+      "slot": "none",
+      "facingArcs": [],
+      "crewIndex": null
+    },
+    "quantity": 1,
+    "weight": 4,
+    "availability": "rare",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 15,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

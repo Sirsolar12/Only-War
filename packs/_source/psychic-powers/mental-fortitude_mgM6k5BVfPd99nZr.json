@@ -1,0 +1,64 @@
+{
+  "_id": "mgM6k5BVfPd99nZr",
+  "_key": "!items!mgM6k5BVfPd99nZr",
+  "name": "Крепость разума",
+  "type": "psychicPower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "slug": "mental-fortitude",
+    "source": {
+      "book": "core",
+      "page": "234"
+    },
+    "description": "<p>Ментальный бастион вокруг отделения даёт до ПР союзникам иммунитет к Подавлению огнём и бонус +5 × ПР против Страха и телепатии.</p>",
+    "gmNotes": "",
+    "discipline": "telepathy",
+    "subtypes": [
+      "Концентрация",
+      "Телепатия"
+    ],
+    "action": "half",
+    "focusPower": {
+      "characteristic": "wp",
+      "skillKey": "",
+      "difficulty": "challenging",
+      "opposed": false,
+      "opposedCharacteristic": "wp",
+      "opposedSkill": ""
+    },
+    "range": "5 м × ПР (радиус)",
+    "sustained": "half",
+    "xpCost": 300,
+    "prerequisites": "Телепатическая связь",
+    "grantedFree": false,
+    "xpPaid": null,
+    "attack": {
+      "enabled": false,
+      "mode": "bolt",
+      "damageFormula": "1d10",
+      "damagePerPR": 1,
+      "damageType": "energy",
+      "penetration": 0,
+      "penPerPR": 0,
+      "qualities": {}
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

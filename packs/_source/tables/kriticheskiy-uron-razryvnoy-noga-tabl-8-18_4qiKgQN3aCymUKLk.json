@@ -1,0 +1,299 @@
+{
+  "_id": "4qiKgQN3aCymUKLk",
+  "_key": "!tables!4qiKgQN3aCymUKLk",
+  "name": "Критический урон: Разрывной — Нога (Табл. 8-18)",
+  "img": "icons/svg/d20-grey.svg",
+  "description": "<p>Таблица критического урона (Разрывной — Нога), Глава VIII Базовой книги правил.</p>",
+  "results": [
+    {
+      "_id": "Ats3j9iRfkESuHNX",
+      "_key": "!tables.results!4qiKgQN3aCymUKLk.Ats3j9iRfkESuHNX",
+      "type": "text",
+      "name": "1: Рваная царапина",
+      "description": "<p>1 уровень усталости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "S5ZgKhs3xJbqhAdJ",
+      "_key": "!tables.results!4qiKgQN3aCymUKLk.S5ZgKhs3xJbqhAdJ",
+      "type": "text",
+      "name": "2: Рассечённое бедро",
+      "description": "<p>Кровопотеря и скорость снижена на 2 м.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "y5vzKjB4nx4SEVLx",
+      "_key": "!tables.results!4qiKgQN3aCymUKLk.y5vzKjB4nx4SEVLx",
+      "type": "text",
+      "name": "3: Подрезанное сухожилие",
+      "description": "<p>Цель падает ничком, Кровопотеря и скорость ополовинена.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "EEzy89LaGwV9WjgH",
+      "_key": "!tables.results!4qiKgQN3aCymUKLk.EEzy89LaGwV9WjgH",
+      "type": "text",
+      "name": "4: Изорванная икра",
+      "description": "<p>Броня на ноге снижена на 2; Кровопотеря, падение ничком и 2 усталости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "tjy3ek36YeQ2FAa0",
+      "_key": "!tables.results!4qiKgQN3aCymUKLk.tjy3ek36YeQ2FAa0",
+      "type": "text",
+      "name": "5: Рассечённое колено",
+      "description": "<p>Невозможно бегать и уклоняться; Кровопотеря и 1к5 усталости.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "QP4mXztJ62m7c9p6",
+      "_key": "!tables.results!4qiKgQN3aCymUKLk.QP4mXztJ62m7c9p6",
+      "type": "text",
+      "name": "6: Вскрытая бедренная вена",
+      "description": "<p>Двойная Кровопотеря, цель падает ничком и оглушена на 1к5 раундов.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "34eMR4n8Iiwyi6P1",
+      "_key": "!tables.results!4qiKgQN3aCymUKLk.34eMR4n8Iiwyi6P1",
+      "type": "text",
+      "name": "7: Отрубленная стопа",
+      "description": "<p>Травма «Потерянная ступня», Кровопотеря и падение ничком.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "CC6iZezczuvOa4SY",
+      "_key": "!tables.results!4qiKgQN3aCymUKLk.CC6iZezczuvOa4SY",
+      "type": "text",
+      "name": "8: Отсечённая ниже колена нога",
+      "description": "<p>Травма «Потерянная нога», двойная Кровопотеря и оглушение на 1к5 раундов.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "byNXLL0324ZPoPfA",
+      "_key": "!tables.results!4qiKgQN3aCymUKLk.byNXLL0324ZPoPfA",
+      "type": "text",
+      "name": "9: Отрубленное бедро",
+      "description": "<p>Травма «Потерянная нога»; смерть от кровопотери за 2 раунда без наложения жгута.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Jtq4mdPHet6eQBIa",
+      "_key": "!tables.results!4qiKgQN3aCymUKLk.Jtq4mdPHet6eQBIa",
+      "type": "text",
+      "name": "10+: Рассечение паховой артерии и таза",
+      "description": "<p>Ноги отсечены одним ударом. Мгновенная смерть.</p>",
+      "documentUuid": null,
+      "img": "icons/svg/d20-black.svg",
+      "weight": 1,
+      "range": [
+        10,
+        99
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 1200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

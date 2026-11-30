@@ -1,0 +1,93 @@
+{
+  "_id": "LXcjtU8IuW5XEUdK",
+  "_key": "!items!LXcjtU8IuW5XEUdK",
+  "name": "Водитель",
+  "type": "specialty",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "slug": "operator",
+    "source": {
+      "book": "core",
+      "page": "78"
+    },
+    "description": "<p>Механики-водители и пилоты боевой техники Имперской Гвардии.</p>",
+    "gmNotes": "",
+    "tier": "core",
+    "transitionCost": 0,
+    "startingXpBudget": 600,
+    "prerequisites": "",
+    "characteristicBonus": {
+      "key": "ag",
+      "amount": 5,
+      "choices": []
+    },
+    "aptitudes": [
+      "bs",
+      "int",
+      "ag",
+      "fieldcraft",
+      "tech",
+      "fel"
+    ],
+    "woundsBase": 6,
+    "hasComrade": true,
+    "comradeType": "guardsman",
+    "startingSkills": [
+      "Управление (Наземный транспорт)",
+      "Технология"
+    ],
+    "startingTalents": [
+      "Владение оружием (Низкотехнологичное)",
+      "Ритуал освобождения"
+    ],
+    "startingTraits": [],
+    "startingGear": [
+      "Ауспик",
+      "Блок мыслеуправления (БМУ)",
+      "Комби-инструмент",
+      "Инфопланшет",
+      "Лазерный резак"
+    ],
+    "startingOrders": [
+      "Огонь!",
+      "В бой!",
+      "В укрытие!"
+    ],
+    "choiceGroups": [
+      {
+        "label": "Выбор умения",
+        "count": 1,
+        "options": [
+          "Обыденное знание (Техника)",
+          "Навигация (Наземная)"
+        ]
+      },
+      {
+        "label": "Выбор владения оружием",
+        "count": 1,
+        "options": [
+          "Владение оружием (Лазерное)",
+          "Владение оружием (Стаб)"
+        ]
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

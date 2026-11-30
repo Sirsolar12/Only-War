@@ -1,0 +1,41 @@
+{
+  "_id": "6OJq2DqQzXRY1tFT",
+  "_key": "!items!6OJq2DqQzXRY1tFT",
+  "name": "Бритвенные когти",
+  "type": "injury",
+  "img": "icons/svg/skull.svg",
+  "system": {
+    "slug": "mutation-clawed-fiend",
+    "source": {
+      "book": "core",
+      "page": "308"
+    },
+    "description": "<p>Пальцы превращаются в костяные лезвия: особенность «Природное оружие» (1к10 + БС разрывного урона), штраф -10 к тонкой моторике.</p>",
+    "gmNotes": "",
+    "injuryType": "mutation",
+    "severity": "severe",
+    "location": "rightArm",
+    "damageType": "",
+    "durationText": "",
+    "healed": false,
+    "permanent": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 3700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

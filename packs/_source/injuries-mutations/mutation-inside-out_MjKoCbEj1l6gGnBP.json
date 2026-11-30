@@ -1,0 +1,41 @@
+{
+  "_id": "MjKoCbEj1l6gGnBP",
+  "_key": "!items!MjKoCbEj1l6gGnBP",
+  "name": "Вывернутая плоть",
+  "type": "injury",
+  "img": "icons/svg/skull.svg",
+  "system": {
+    "slug": "mutation-inside-out",
+    "source": {
+      "book": "core",
+      "page": "308"
+    },
+    "description": "<p>Мышцы и жилы обнажаются наружу: даёт «Страх (2)», но снижает Выносливость на 5 и обрекает на немедленную казнь в Империуме.</p>",
+    "gmNotes": "",
+    "injuryType": "mutation",
+    "severity": "permanent",
+    "location": "body",
+    "damageType": "",
+    "durationText": "",
+    "healed": false,
+    "permanent": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 4400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "_id": "2sG5o14zLMTWmdv5",
+  "_key": "!items!2sG5o14zLMTWmdv5",
+  "name": "Навязчивая идея или привычка (Малая)",
+  "type": "injury",
+  "img": "icons/svg/skull.svg",
+  "system": {
+    "slug": "disorder-compulsion-minor",
+    "source": {
+      "book": "core",
+      "page": "305"
+    },
+    "description": "<p>Ритуал чистки оружия, пересчёта патронов или молитв: средний (+0) тест СВ, чтобы воздержаться (-10 ко всем тестам при невозможности).</p>",
+    "gmNotes": "",
+    "injuryType": "mentalDisorder",
+    "severity": "minor",
+    "location": "general",
+    "damageType": "",
+    "durationText": "",
+    "healed": false,
+    "permanent": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

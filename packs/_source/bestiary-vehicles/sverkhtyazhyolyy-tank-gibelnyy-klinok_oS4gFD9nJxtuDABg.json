@@ -1,0 +1,623 @@
+{
+  "_id": "oS4gFD9nJxtuDABg",
+  "_key": "!actors!oS4gFD9nJxtuDABg",
+  "name": "Сверхтяжёлый танк «Гибельный клинок»",
+  "type": "vehicle",
+  "img": "icons/svg/tank.svg",
+  "system": {
+    "category": "ground",
+    "locomotion": "tracked",
+    "structuralIntegrity": {
+      "value": 120,
+      "max": 120,
+      "critical": 0
+    },
+    "armour": {
+      "front": 45,
+      "side": 38,
+      "rear": 30
+    },
+    "manoeuvrability": -20,
+    "speed": {
+      "tactical": 8,
+      "cruising": 25,
+      "currentState": "stationary"
+    },
+    "size": 8,
+    "carryingCapacity": {
+      "passengers": 0,
+      "text": "Экипаж 10 танкистов"
+    },
+    "crew": [
+      {
+        "id": "commander",
+        "role": "commander",
+        "label": "Командир сверхтяжёлого танка",
+        "actorUuid": null,
+        "skillKey": "command",
+        "fallbackTarget": 50
+      },
+      {
+        "id": "driver",
+        "role": "driver",
+        "label": "Старший механик-водитель",
+        "actorUuid": null,
+        "skillKey": "operate",
+        "fallbackTarget": 45
+      },
+      {
+        "id": "gunner",
+        "role": "gunner",
+        "label": "Главный канонир",
+        "actorUuid": null,
+        "skillKey": "operate",
+        "fallbackTarget": 50
+      }
+    ],
+    "initiative": {
+      "bonus": 3
+    },
+    "status": {
+      "onFire": false,
+      "outOfControl": false,
+      "immobilised": false,
+      "hullDown": false,
+      "openTopped": false,
+      "enclosed": true
+    },
+    "flight": {
+      "altitude": "grounded",
+      "skimmerCapable": false,
+      "skimmerActive": false,
+      "orbitalCapable": false,
+      "turnStepMeters": 400,
+      "angleBonus": 0,
+      "gForcePenalty": 0,
+      "countermeasures": 0
+    },
+    "fortification": {
+      "criticalLimit": 5,
+      "buildSuccesses": {
+        "value": 0,
+        "max": 10
+      },
+      "buildDifficulty": "challenging",
+      "undergroundLevels": 0,
+      "reinforced": false
+    },
+    "availability": "nearUnique",
+    "source": {
+      "book": "core",
+      "page": "217"
+    },
+    "specialRules": "",
+    "notes": "<p>Древняя стальная крепость Астра Милитарум, воплощение гнева Императора.</p>",
+    "gmNotes": ""
+  },
+  "prototypeToken": {
+    "name": "Сверхтяжёлый танк «Гибельный клинок»",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 2,
+    "height": 2,
+    "texture": {
+      "src": "icons/svg/tank.svg",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    "disposition": 1,
+    "bar1": {
+      "attribute": "structuralIntegrity"
+    },
+    "bar2": {
+      "attribute": null
+    }
+  },
+  "items": [
+    {
+      "_id": "IXWk3giHNS0lnG32",
+      "_key": "!actors.items!oS4gFD9nJxtuDABg.IXWk3giHNS0lnG32",
+      "name": "Орудие «Гибельный клинок»",
+      "type": "weapon",
+      "img": "icons/svg/cannon.svg",
+      "system": {
+        "slug": "baneblade-cannon",
+        "source": {
+          "book": "core",
+          "page": "210-217"
+        },
+        "description": "<p>Бортовое орудие «Орудие «Гибельный клинок»».</p>",
+        "gmNotes": "",
+        "weaponClass": "mounted",
+        "weaponGroup": "artillery",
+        "range": 1000,
+        "rangeFormula": "",
+        "rof": {
+          "single": true,
+          "semi": 0,
+          "full": 0
+        },
+        "damage": {
+          "formula": "5d10+15",
+          "type": "explosive",
+          "addSB": false,
+          "maxSB": null
+        },
+        "penetration": 12,
+        "clip": {
+          "value": 20,
+          "max": 20,
+          "loadedAmmoId": null
+        },
+        "reload": "full",
+        "qualities": {
+          "blast": {
+            "value": 15
+          },
+          "concussive": {
+            "value": 5
+          },
+          "reliable": {
+            "value": null
+          }
+        },
+        "lasMode": "standard",
+        "maximalActive": false,
+        "jammed": false,
+        "twoHanded": true,
+        "requiredTalent": "",
+        "upgrades": [],
+        "mount": {
+          "slot": "turret",
+          "facingArcs": [
+            "all"
+          ],
+          "crewIndex": 1
+        },
+        "quantity": 1,
+        "weight": 40,
+        "availability": "veryRare",
+        "craftsmanship": "common",
+        "equipped": true,
+        "stowed": false,
+        "standardKit": false,
+        "kitPointCost": 0,
+        "isRelic": false,
+        "isTrophy": false,
+        "pattern": {
+          "worldName": "",
+          "merits": [],
+          "flaws": []
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 100,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "CfgTMdCL4laHlBnn",
+      "_key": "!actors.items!oS4gFD9nJxtuDABg.CfgTMdCL4laHlBnn",
+      "name": "Штурмовая мортира «Разрушитель»",
+      "type": "weapon",
+      "img": "icons/svg/cannon.svg",
+      "system": {
+        "slug": "demolisher-cannon",
+        "source": {
+          "book": "core",
+          "page": "210-217"
+        },
+        "description": "<p>Бортовое орудие «Штурмовая мортира «Разрушитель»».</p>",
+        "gmNotes": "",
+        "weaponClass": "mounted",
+        "weaponGroup": "artillery",
+        "range": 100,
+        "rangeFormula": "",
+        "rof": {
+          "single": true,
+          "semi": 0,
+          "full": 0
+        },
+        "damage": {
+          "formula": "4d10+20",
+          "type": "explosive",
+          "addSB": false,
+          "maxSB": null
+        },
+        "penetration": 10,
+        "clip": {
+          "value": 12,
+          "max": 12,
+          "loadedAmmoId": null
+        },
+        "reload": "full",
+        "qualities": {
+          "blast": {
+            "value": 10
+          },
+          "concussive": {
+            "value": 5
+          }
+        },
+        "lasMode": "standard",
+        "maximalActive": false,
+        "jammed": false,
+        "twoHanded": true,
+        "requiredTalent": "",
+        "upgrades": [],
+        "mount": {
+          "slot": "hull",
+          "facingArcs": [
+            "front"
+          ],
+          "crewIndex": 1
+        },
+        "quantity": 1,
+        "weight": 40,
+        "availability": "veryRare",
+        "craftsmanship": "common",
+        "equipped": true,
+        "stowed": false,
+        "standardKit": false,
+        "kitPointCost": 0,
+        "isRelic": false,
+        "isTrophy": false,
+        "pattern": {
+          "worldName": "",
+          "merits": [],
+          "flaws": []
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 200,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "rpxn1m1KtAE1Rsy3",
+      "_key": "!actors.items!oS4gFD9nJxtuDABg.rpxn1m1KtAE1Rsy3",
+      "name": "Башенные лазпушки спонсонов",
+      "type": "weapon",
+      "img": "icons/svg/cannon.svg",
+      "system": {
+        "slug": "sponson-lascannons",
+        "source": {
+          "book": "core",
+          "page": "210-217"
+        },
+        "description": "<p>Бортовое орудие «Башенные лазпушки спонсонов».</p>",
+        "gmNotes": "",
+        "weaponClass": "mounted",
+        "weaponGroup": "las",
+        "range": 300,
+        "rangeFormula": "",
+        "rof": {
+          "single": true,
+          "semi": 0,
+          "full": 0
+        },
+        "damage": {
+          "formula": "5d10+10",
+          "type": "energy",
+          "addSB": false,
+          "maxSB": null
+        },
+        "penetration": 10,
+        "clip": {
+          "value": 10,
+          "max": 10,
+          "loadedAmmoId": null
+        },
+        "reload": "2full",
+        "qualities": {
+          "proven": {
+            "value": 3
+          }
+        },
+        "lasMode": "standard",
+        "maximalActive": false,
+        "jammed": false,
+        "twoHanded": true,
+        "requiredTalent": "",
+        "upgrades": [],
+        "mount": {
+          "slot": "sponsonLeft",
+          "facingArcs": [
+            "front",
+            "left",
+            "right"
+          ],
+          "crewIndex": 1
+        },
+        "quantity": 1,
+        "weight": 40,
+        "availability": "veryRare",
+        "craftsmanship": "common",
+        "equipped": true,
+        "stowed": false,
+        "standardKit": false,
+        "kitPointCost": 0,
+        "isRelic": false,
+        "isTrophy": false,
+        "pattern": {
+          "worldName": "",
+          "merits": [],
+          "flaws": []
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 300,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "gXVNpmEdLlBoYMBT",
+      "_key": "!actors.items!oS4gFD9nJxtuDABg.gXVNpmEdLlBoYMBT",
+      "name": "Спаренные тяжёлые болтеры (x3)",
+      "type": "weapon",
+      "img": "icons/svg/cannon.svg",
+      "system": {
+        "slug": "twin-heavy-bolters",
+        "source": {
+          "book": "core",
+          "page": "210-217"
+        },
+        "description": "<p>Бортовое орудие «Спаренные тяжёлые болтеры (x3)».</p>",
+        "gmNotes": "",
+        "weaponClass": "mounted",
+        "weaponGroup": "bolt",
+        "range": 150,
+        "rangeFormula": "",
+        "rof": {
+          "single": false,
+          "semi": 0,
+          "full": 6
+        },
+        "damage": {
+          "formula": "1d10+8",
+          "type": "explosive",
+          "addSB": false,
+          "maxSB": null
+        },
+        "penetration": 5,
+        "clip": {
+          "value": 120,
+          "max": 120,
+          "loadedAmmoId": null
+        },
+        "reload": "full",
+        "qualities": {
+          "tearing": {
+            "value": null
+          },
+          "twinLinked": {
+            "value": null
+          }
+        },
+        "lasMode": "standard",
+        "maximalActive": false,
+        "jammed": false,
+        "twoHanded": true,
+        "requiredTalent": "",
+        "upgrades": [],
+        "mount": {
+          "slot": "hull",
+          "facingArcs": [
+            "front"
+          ],
+          "crewIndex": 1
+        },
+        "quantity": 1,
+        "weight": 40,
+        "availability": "veryRare",
+        "craftsmanship": "common",
+        "equipped": true,
+        "stowed": false,
+        "standardKit": false,
+        "kitPointCost": 0,
+        "isRelic": false,
+        "isTrophy": false,
+        "pattern": {
+          "worldName": "",
+          "merits": [],
+          "flaws": []
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 400,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "YbhJZGcagExRb6DC",
+      "_key": "!actors.items!oS4gFD9nJxtuDABg.YbhJZGcagExRb6DC",
+      "name": "Сверхтяжёлый",
+      "type": "trait",
+      "img": "icons/svg/gears.svg",
+      "system": {
+        "slug": "super-heavy",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
+        "description": "<p>Сверхтяжёлый</p>",
+        "gmNotes": "",
+        "category": "vehicle",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 500,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "pWjlnsQ0MGVX6pHu",
+      "_key": "!actors.items!oS4gFD9nJxtuDABg.pWjlnsQ0MGVX6pHu",
+      "name": "Тяжелобронированный",
+      "type": "trait",
+      "img": "icons/svg/gears.svg",
+      "system": {
+        "slug": "reinforced-armour",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
+        "description": "<p>Тяжелобронированный</p>",
+        "gmNotes": "",
+        "category": "vehicle",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 600,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "GvJ1iT7npzF66eut",
+      "_key": "!actors.items!oS4gFD9nJxtuDABg.GvJ1iT7npzF66eut",
+      "name": "Закрытый",
+      "type": "trait",
+      "img": "icons/svg/gears.svg",
+      "system": {
+        "slug": "enclosed",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
+        "description": "<p>Закрытый</p>",
+        "gmNotes": "",
+        "category": "vehicle",
+        "hasRating": false,
+        "rating": null,
+        "targetCharacteristic": "",
+        "specialization": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 700,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

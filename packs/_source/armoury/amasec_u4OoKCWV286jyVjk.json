@@ -1,0 +1,58 @@
+{
+  "_id": "u4OoKCWV286jyVjk",
+  "_key": "!items!u4OoKCWV286jyVjk",
+  "name": "Амасек (фляга)",
+  "type": "gear",
+  "img": "icons/svg/item-bag.svg",
+  "system": {
+    "slug": "amasec",
+    "source": {
+      "book": "core",
+      "page": "199-203"
+    },
+    "description": "<p>Крепкий дистиллированный алкоголь для поднятия боевого духа.</p>",
+    "gmNotes": "",
+    "gearCategory": "ration",
+    "consumable": {
+      "enabled": true,
+      "uses": {
+        "value": 1,
+        "max": 1
+      },
+      "autoDestroy": false
+    },
+    "quantity": 1,
+    "weight": 0.5,
+    "availability": "average",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 4,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 16800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

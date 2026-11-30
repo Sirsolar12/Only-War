@@ -1,0 +1,41 @@
+{
+  "_id": "fQVCR8V2vuZk9Prr",
+  "_key": "!items!fQVCR8V2vuZk9Prr",
+  "name": "Фобия (Тяжёлая)",
+  "type": "injury",
+  "img": "icons/svg/skull.svg",
+  "system": {
+    "slug": "disorder-phobia-severe",
+    "source": {
+      "book": "core",
+      "page": "305"
+    },
+    "description": "<p>Сильный иррациональный ужас перед объектом фобии: тест Страха (2) при столкновении.</p>",
+    "gmNotes": "",
+    "injuryType": "mentalDisorder",
+    "severity": "severe",
+    "location": "general",
+    "damageType": "",
+    "durationText": "",
+    "healed": false,
+    "permanent": false
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

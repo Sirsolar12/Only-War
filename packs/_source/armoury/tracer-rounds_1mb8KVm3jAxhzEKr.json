@@ -1,0 +1,65 @@
+{
+  "_id": "1mb8KVm3jAxhzEKr",
+  "_key": "!items!1mb8KVm3jAxhzEKr",
+  "name": "Трассирующие патроны",
+  "type": "ammunition",
+  "img": "icons/svg/chest.svg",
+  "system": {
+    "slug": "tracer-rounds",
+    "source": {
+      "book": "core",
+      "page": "194-196"
+    },
+    "description": "<p>При стрельбе длинной очередью дают +5 к Дальнему бою (или подсвечивают цель напарникам).</p>",
+    "gmNotes": "",
+    "ammoType": "special",
+    "weaponGroups": [
+      "solidProjectile"
+    ],
+    "weaponClasses": [
+      "basic",
+      "heavy"
+    ],
+    "modifiers": {
+      "damageDelta": 0,
+      "damageType": "",
+      "penDelta": 0,
+      "rangeMultiplier": 1,
+      "addQualities": {},
+      "removeQualities": []
+    },
+    "quantity": 1,
+    "weight": 0.4,
+    "availability": "average",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 4,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 11800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

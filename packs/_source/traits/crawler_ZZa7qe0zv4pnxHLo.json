@@ -1,0 +1,39 @@
+{
+  "_id": "ZZa7qe0zv4pnxHLo",
+  "_key": "!items!ZZa7qe0zv4pnxHLo",
+  "name": "Ползучее",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "slug": "crawler",
+    "source": {
+      "book": "core",
+      "page": "154"
+    },
+    "description": "<p>Базовая скорость ополовинена (округление вверх), но отсутствуют штрафы за пересечённую местность.</p>",
+    "gmNotes": "",
+    "category": "creature",
+    "hasRating": false,
+    "rating": null,
+    "targetCharacteristic": "",
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

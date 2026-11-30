@@ -1,0 +1,67 @@
+{
+  "_id": "bfbg7AMwhOfygXxn",
+  "_key": "!items!bfbg7AMwhOfygXxn",
+  "name": "Тепловизионный прицел",
+  "type": "modification",
+  "img": "icons/svg/wrench.svg",
+  "system": {
+    "slug": "preysense-sight",
+    "source": {
+      "book": "core",
+      "page": "191-194"
+    },
+    "description": "<p>Устраняет штрафы за темноту и даёт +20 к Восприятию по тепловому следу в ночи.</p>",
+    "gmNotes": "",
+    "targetType": "weapon",
+    "slot": "sight",
+    "allowedWeaponClasses": [
+      "basic"
+    ],
+    "modifiers": {
+      "hitBonus": 0,
+      "singleShotBonus": 0,
+      "damageDelta": 0,
+      "penDelta": 0,
+      "rangeDelta": 0,
+      "clipMultiplier": 1,
+      "armourFront": 0,
+      "armourSide": 0,
+      "armourRear": 0,
+      "manoeuvrability": 0,
+      "tacticalSpeed": 0
+    },
+    "quantity": 1,
+    "weight": 0.5,
+    "availability": "veryRare",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 15,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 9900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

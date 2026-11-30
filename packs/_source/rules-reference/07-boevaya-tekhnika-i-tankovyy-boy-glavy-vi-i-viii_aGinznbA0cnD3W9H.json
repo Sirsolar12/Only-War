@@ -1,0 +1,62 @@
+{
+  "_id": "aGinznbA0cnD3W9H",
+  "_key": "!journal!aGinznbA0cnD3W9H",
+  "name": "07. Боевая техника и танковый бой (Главы VI и VIII)",
+  "pages": [
+    {
+      "_id": "dJSpifPNgiXNBGvF",
+      "_key": "!journal.pages!aGinznbA0cnD3W9H.dJSpifPNgiXNBGvF",
+      "name": "Зоны попадания, Броня и Прочность техники",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<h2>Поражение боевой техники</h2>\n<ul>\n  <li><strong>Проекции брони:</strong> Лоб, Борт и Корма определяются положением стрелка относительно корпуса машины.</li>\n  <li><strong>Зоны попадания по технике (Таблица 8-24, перевёрнутый бросок атаки):</strong>\n    <ul>\n      <li><strong>01–20:</strong> Ходовая часть</li>\n      <li><strong>21–60:</strong> Корпус</li>\n      <li><strong>61–80:</strong> Орудие</li>\n      <li><strong>81–00:</strong> Башня (если башни нет — Корпус)</li>\n    </ul>\n  </li>\n  <li><strong>Структурная прочность и критический урон:</strong> когда Прочность падает до 0, весь избыточный урон наносит Критический урон по соответствующей зоне попадания (Таблицы 8-25..8-28). Кроме того, Праведный гнев по технике всегда наносит 1к5 критического урона даже при полной прочности!</li>\n</ul>"
+      },
+      "image": {},
+      "video": {
+        "controls": true,
+        "volume": 0.5
+      },
+      "src": null,
+      "system": {},
+      "sort": 1000,
+      "ownership": {
+        "default": -1
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "categories": [],
+  "folder": null,
+  "sort": 700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

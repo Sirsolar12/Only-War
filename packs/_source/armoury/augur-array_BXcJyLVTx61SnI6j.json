@@ -1,0 +1,52 @@
+{
+  "_id": "BXcJyLVTx61SnI6j",
+  "_key": "!items!BXcJyLVTx61SnI6j",
+  "name": "Аугурный модуль",
+  "type": "cybernetic",
+  "img": "icons/svg/eye.svg",
+  "system": {
+    "slug": "augur-array",
+    "source": {
+      "book": "core",
+      "page": "204-205"
+    },
+    "description": "<p>Вживлённый в череп ауспик, позволяющий сканировать пространство силой мысли.</p>",
+    "gmNotes": "",
+    "location": "implant",
+    "installed": true,
+    "locationToughnessBonus": 0,
+    "quantity": 1,
+    "weight": 0.5,
+    "availability": "rare",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 18,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 20200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

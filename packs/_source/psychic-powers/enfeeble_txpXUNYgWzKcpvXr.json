@@ -1,0 +1,64 @@
+{
+  "_id": "txpXUNYgWzKcpvXr",
+  "_key": "!items!txpXUNYgWzKcpvXr",
+  "name": "Немощность",
+  "type": "psychicPower",
+  "img": "icons/svg/lightning.svg",
+  "system": {
+    "slug": "enfeeble",
+    "source": {
+      "book": "core",
+      "page": "222"
+    },
+    "description": "<p>Состязательный тест СВ против Выносливости цели: снижает Силу и Выносливость врага на 5 × ПР и наносит 1 уровень усталости.</p>",
+    "gmNotes": "",
+    "discipline": "biomancy",
+    "subtypes": [
+      "Атака",
+      "Концентрация"
+    ],
+    "action": "half",
+    "focusPower": {
+      "characteristic": "wp",
+      "skillKey": "",
+      "difficulty": "challenging",
+      "opposed": true,
+      "opposedCharacteristic": "t",
+      "opposedSkill": ""
+    },
+    "range": "10 м × ПР",
+    "sustained": "half",
+    "xpCost": 300,
+    "prerequisites": "Сила Воли 35",
+    "grantedFree": false,
+    "xpPaid": null,
+    "attack": {
+      "enabled": false,
+      "mode": "bolt",
+      "damageFormula": "1d10",
+      "damagePerPR": 1,
+      "damageType": "energy",
+      "penetration": 0,
+      "penPerPR": 0,
+      "qualities": {}
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

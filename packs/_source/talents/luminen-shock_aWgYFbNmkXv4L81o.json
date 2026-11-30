@@ -1,0 +1,45 @@
+{
+  "_id": "aWgYFbNmkXv4L81o",
+  "_key": "!items!aWgYFbNmkXv4L81o",
+  "name": "Светоносный удар",
+  "type": "talent",
+  "img": "icons/svg/upgrade.svg",
+  "system": {
+    "slug": "luminen-shock",
+    "source": {
+      "book": "core",
+      "page": "130-150"
+    },
+    "description": "<p>Рукопашное касание наносит 1к10 + Бонус Силы Воли энергетического урона (Шоковое) ценой 1 уровня усталости при провале Выносливости.</p>",
+    "gmNotes": "",
+    "tier": 2,
+    "aptitude1": "ws",
+    "aptitude2": "tech",
+    "prerequisites": "Имплантаты Механикус, светоносные батареи",
+    "prereqData": [],
+    "isSpecialist": false,
+    "specialization": "",
+    "stackable": false,
+    "rank": 1,
+    "grantedFree": false,
+    "xpPaid": null
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 7300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

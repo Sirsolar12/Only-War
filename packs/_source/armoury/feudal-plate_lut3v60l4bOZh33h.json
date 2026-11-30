@@ -1,0 +1,75 @@
+{
+  "_id": "lut3v60l4bOZh33h",
+  "_key": "!items!lut3v60l4bOZh33h",
+  "name": "Феодальные латы",
+  "type": "armour",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "slug": "feudal-plate",
+    "source": {
+      "book": "core",
+      "page": "196-198"
+    },
+    "description": "<p>Кованые стальные доспехи низкотехнологичных миров.</p>",
+    "gmNotes": "",
+    "armourType": "primitive",
+    "locations": {
+      "head": 5,
+      "rightArm": 5,
+      "leftArm": 5,
+      "body": 5,
+      "rightLeg": 5,
+      "leftLeg": 5
+    },
+    "flakBlastBonus": false,
+    "maxAgility": 25,
+    "powerArmour": {
+      "sbBonus": 0,
+      "sizeBonus": 0,
+      "powered": true,
+      "battery": {
+        "value": 10,
+        "max": 10
+      }
+    },
+    "forceField": {
+      "enabled": false,
+      "rating": 0,
+      "overloadOverride": null,
+      "overloaded": false
+    },
+    "quantity": 1,
+    "weight": 30,
+    "availability": "scarce",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 6,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 12800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

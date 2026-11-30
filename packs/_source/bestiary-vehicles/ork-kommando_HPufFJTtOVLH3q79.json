@@ -1,0 +1,531 @@
+{
+  "_id": "HPufFJTtOVLH3q79",
+  "_key": "!actors!HPufFJTtOVLH3q79",
+  "name": "Орк-коммандо",
+  "type": "npc",
+  "img": "icons/svg/mystery-man.svg",
+  "system": {
+    "characteristics": {
+      "ws": {
+        "base": 46,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "bs": {
+        "base": 32,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "s": {
+        "base": 44,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "t": {
+        "base": 45,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "ag": {
+        "base": 38,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "int": {
+        "base": 28,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "per": {
+        "base": 38,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "wp": {
+        "base": 35,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      },
+      "fel": {
+        "base": 25,
+        "advance": 0,
+        "modifier": 0,
+        "damage": 0,
+        "unnatural": 0
+      }
+    },
+    "wounds": {
+      "value": 16,
+      "max": 16,
+      "critical": 0
+    },
+    "fatigue": {
+      "value": 0,
+      "bonus": 0
+    },
+    "size": 4,
+    "movement": {
+      "bonus": 0
+    },
+    "psy": {
+      "rating": 0,
+      "class": "bound",
+      "sustained": []
+    },
+    "initiative": {
+      "characteristic": "ag",
+      "bonus": 0
+    },
+    "classification": "elite",
+    "faction": "orks",
+    "threatRating": 15,
+    "fearRating": 0,
+    "autoKillOnRighteousFury": false,
+    "leaderUuid": null,
+    "horde": {
+      "enabled": false,
+      "magnitude": {
+        "value": 30,
+        "max": 30
+      }
+    },
+    "mountRules": {
+      "riderUuid": null,
+      "saddleBonus": 0
+    },
+    "specialRules": "",
+    "notes": "<p>Хитрый орочий диверсант, обожающий подкрадываться к часовым сзади с ножом и связкой гранат.</p>",
+    "gmNotes": ""
+  },
+  "prototypeToken": {
+    "name": "Орк-коммандо",
+    "displayName": 20,
+    "actorLink": false,
+    "width": 1,
+    "height": 1,
+    "texture": {
+      "src": "icons/svg/mystery-man.svg",
+      "scaleX": 1,
+      "scaleY": 1
+    },
+    "disposition": -1,
+    "bar1": {
+      "attribute": "wounds"
+    },
+    "bar2": {
+      "attribute": "fatigue"
+    }
+  },
+  "items": [
+    {
+      "_id": "hwrImRhGaxS42kt5",
+      "_key": "!actors.items!HPufFJTtOVLH3q79.hwrImRhGaxS42kt5",
+      "name": "Шута с глушителем",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "slug": "shoota",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
+        "description": "<p>Шута с глушителем</p>",
+        "gmNotes": "",
+        "weaponClass": "basic",
+        "weaponGroup": "solidProjectile",
+        "range": 60,
+        "rangeFormula": "",
+        "rof": {
+          "single": true,
+          "semi": 3,
+          "full": 6
+        },
+        "damage": {
+          "formula": "1d10+4",
+          "type": "impact",
+          "addSB": false,
+          "maxSB": null
+        },
+        "penetration": 0,
+        "clip": {
+          "value": 30,
+          "max": 30,
+          "loadedAmmoId": null
+        },
+        "reload": "full",
+        "qualities": {
+          "unreliable": {
+            "value": null
+          }
+        },
+        "lasMode": "standard",
+        "maximalActive": false,
+        "jammed": false,
+        "twoHanded": true,
+        "requiredTalent": "",
+        "upgrades": [],
+        "mount": {
+          "slot": "none",
+          "facingArcs": [],
+          "crewIndex": null
+        },
+        "quantity": 1,
+        "weight": 2,
+        "availability": "common",
+        "craftsmanship": "common",
+        "equipped": true,
+        "stowed": false,
+        "standardKit": false,
+        "kitPointCost": 0,
+        "isRelic": false,
+        "isTrophy": false,
+        "pattern": {
+          "worldName": "",
+          "merits": [],
+          "flaws": []
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 100,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "c41hrm9qIxagWMRR",
+      "_key": "!actors.items!HPufFJTtOVLH3q79.c41hrm9qIxagWMRR",
+      "name": "Большой тесак коммандо",
+      "type": "weapon",
+      "img": "icons/svg/sword.svg",
+      "system": {
+        "slug": "throat-slitta",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
+        "description": "<p>Большой тесак коммандо</p>",
+        "gmNotes": "",
+        "weaponClass": "melee",
+        "weaponGroup": "lowTech",
+        "range": 0,
+        "rangeFormula": "",
+        "rof": {
+          "single": false,
+          "semi": 0,
+          "full": 0
+        },
+        "damage": {
+          "formula": "1d10+3",
+          "type": "rending",
+          "addSB": true,
+          "maxSB": null
+        },
+        "penetration": 2,
+        "clip": {
+          "value": 0,
+          "max": 0,
+          "loadedAmmoId": null
+        },
+        "reload": "-",
+        "qualities": {},
+        "lasMode": "standard",
+        "maximalActive": false,
+        "jammed": false,
+        "twoHanded": false,
+        "requiredTalent": "",
+        "upgrades": [],
+        "mount": {
+          "slot": "none",
+          "facingArcs": [],
+          "crewIndex": null
+        },
+        "quantity": 1,
+        "weight": 2,
+        "availability": "common",
+        "craftsmanship": "common",
+        "equipped": true,
+        "stowed": false,
+        "standardKit": false,
+        "kitPointCost": 0,
+        "isRelic": false,
+        "isTrophy": false,
+        "pattern": {
+          "worldName": "",
+          "merits": [],
+          "flaws": []
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 200,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0hvBNOwSaxbGYdux",
+      "_key": "!actors.items!HPufFJTtOVLH3q79.0hvBNOwSaxbGYdux",
+      "name": "Маскировочная броня",
+      "type": "armour",
+      "img": "icons/svg/shield.svg",
+      "system": {
+        "slug": "armour",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
+        "description": "<p>Маскировочная броня</p>",
+        "gmNotes": "",
+        "armourType": "primitive",
+        "locations": {
+          "head": 3,
+          "rightArm": 3,
+          "leftArm": 3,
+          "body": 3,
+          "rightLeg": 3,
+          "leftLeg": 3
+        },
+        "flakBlastBonus": false,
+        "maxAgility": null,
+        "powerArmour": {
+          "sbBonus": 0,
+          "sizeBonus": 0,
+          "powered": true,
+          "battery": {
+            "value": 10,
+            "max": 10
+          }
+        },
+        "forceField": {
+          "enabled": false,
+          "rating": 0,
+          "overloadOverride": null,
+          "overloaded": false
+        },
+        "quantity": 1,
+        "weight": 8,
+        "availability": "common",
+        "craftsmanship": "common",
+        "equipped": true,
+        "stowed": false,
+        "standardKit": false,
+        "kitPointCost": 0,
+        "isRelic": false,
+        "isTrophy": false,
+        "pattern": {
+          "worldName": "",
+          "merits": [],
+          "flaws": []
+        }
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 300,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Ks0CfvjgieEUP65E",
+      "_key": "!actors.items!HPufFJTtOVLH3q79.Ks0CfvjgieEUP65E",
+      "name": "Скрытность",
+      "type": "skill",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "slug": "skill-stealth-base",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
+        "description": "<p>Скрытность</p>",
+        "gmNotes": "",
+        "key": "stealth",
+        "characteristic": "ag",
+        "aptitude1": "ag",
+        "aptitude2": "general",
+        "isSpecialist": false,
+        "specialization": "",
+        "rank": 3,
+        "freeRanks": 0,
+        "bonus": 0,
+        "descriptors": [],
+        "grantedFree": true,
+        "xpPaid": 0
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 400,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "lV73SNPDkNGnQYOF",
+      "_key": "!actors.items!HPufFJTtOVLH3q79.lV73SNPDkNGnQYOF",
+      "name": "Бдительность",
+      "type": "skill",
+      "img": "icons/svg/book.svg",
+      "system": {
+        "slug": "skill-awareness-base",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
+        "description": "<p>Бдительность</p>",
+        "gmNotes": "",
+        "key": "awareness",
+        "characteristic": "per",
+        "aptitude1": "per",
+        "aptitude2": "general",
+        "isSpecialist": false,
+        "specialization": "",
+        "rank": 2,
+        "freeRanks": 0,
+        "bonus": 0,
+        "descriptors": [],
+        "grantedFree": true,
+        "xpPaid": 0
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 500,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "n9pWkfiXjpO84RiS",
+      "_key": "!actors.items!HPufFJTtOVLH3q79.n9pWkfiXjpO84RiS",
+      "name": "Сверхъестественная Выносливость (+2)",
+      "type": "trait",
+      "img": "icons/svg/pawprint.svg",
+      "system": {
+        "slug": "unnatural-t",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
+        "description": "<p>Сверхъестественная Выносливость (+2)</p>",
+        "gmNotes": "",
+        "category": "creature",
+        "hasRating": true,
+        "rating": 2,
+        "targetCharacteristic": "t",
+        "specialization": ""
+      },
+      "effects": [],
+      "folder": null,
+      "sort": 600,
+      "ownership": {
+        "default": 0
+      },
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.4.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "effects": [],
+  "folder": null,
+  "sort": 3500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

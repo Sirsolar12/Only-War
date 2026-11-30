@@ -1,0 +1,75 @@
+{
+  "_id": "XoepOk85nG02EELD",
+  "_key": "!items!XoepOk85nG02EELD",
+  "name": "Кольчуга",
+  "type": "armour",
+  "img": "icons/svg/shield.svg",
+  "system": {
+    "slug": "chainmail-coat",
+    "source": {
+      "book": "core",
+      "page": "196-198"
+    },
+    "description": "<p>Стальная кольчужная рубаха феодальных миров (Примитивная броня).</p>",
+    "gmNotes": "",
+    "armourType": "primitive",
+    "locations": {
+      "head": 0,
+      "rightArm": 3,
+      "leftArm": 3,
+      "body": 3,
+      "rightLeg": 3,
+      "leftLeg": 3
+    },
+    "flakBlastBonus": false,
+    "maxAgility": 35,
+    "powerArmour": {
+      "sbBonus": 0,
+      "sizeBonus": 0,
+      "powered": true,
+      "battery": {
+        "value": 10,
+        "max": 10
+      }
+    },
+    "forceField": {
+      "enabled": false,
+      "rating": 0,
+      "overloadOverride": null,
+      "overloaded": false
+    },
+    "quantity": 1,
+    "weight": 15,
+    "availability": "common",
+    "craftsmanship": "common",
+    "equipped": false,
+    "stowed": false,
+    "standardKit": false,
+    "kitPointCost": 3,
+    "isRelic": false,
+    "isTrophy": false,
+    "pattern": {
+      "worldName": "",
+      "merits": [],
+      "flaws": []
+    }
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 12700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,95 @@
+{
+  "_id": "rrfRBxVsVw7dIuQH",
+  "_key": "!items!rrfRBxVsVw7dIuQH",
+  "name": "Огрин",
+  "type": "specialty",
+  "img": "icons/svg/combat.svg",
+  "system": {
+    "slug": "ogryn",
+    "source": {
+      "book": "core",
+      "page": "88"
+    },
+    "description": "<p>Могучий нелюдь-здоровяк (+10 Сил, +10 Вын, -15 Инт, -10 Лов), сокрушающий врагов в первых рядах атаки.</p>",
+    "gmNotes": "",
+    "tier": "support",
+    "transitionCost": 0,
+    "startingXpBudget": 300,
+    "prerequisites": "",
+    "characteristicBonus": {
+      "key": "s",
+      "amount": 10,
+      "choices": []
+    },
+    "aptitudes": [
+      "ws",
+      "t",
+      "bs",
+      "defence",
+      "offence",
+      "s"
+    ],
+    "woundsBase": 25,
+    "hasComrade": true,
+    "comradeType": "ogryn",
+    "startingSkills": [],
+    "startingTalents": [
+      "Владение оружием (Стаб)",
+      "Владение оружием (Тяжёлое)"
+    ],
+    "startingTraits": [
+      "Автостабилизация",
+      "Коренастое",
+      "Неуклюжий (Нелюдь)",
+      "Но там темно!",
+      "Размер (5)",
+      "Сверхъестественная Выносливость (+2)",
+      "Сверхъестественная Сила (+2)"
+    ],
+    "startingGear": [
+      "Дробовик «Потрошитель»",
+      "Фраг-граната x3"
+    ],
+    "startingOrders": [
+      "Огонь!",
+      "В бой!",
+      "В укрытие!"
+    ],
+    "choiceGroups": [
+      {
+        "label": "Выбор умения",
+        "count": 1,
+        "options": [
+          "Запугивание",
+          "Выживание"
+        ]
+      },
+      {
+        "label": "Выбор таланта",
+        "count": 1,
+        "options": [
+          "Крепкий орешек",
+          "Железная челюсть"
+        ]
+      }
+    ]
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

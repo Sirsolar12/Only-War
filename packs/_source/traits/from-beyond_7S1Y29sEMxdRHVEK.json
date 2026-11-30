@@ -1,0 +1,39 @@
+{
+  "_id": "7S1Y29sEMxdRHVEK",
+  "_key": "!items!7S1Y29sEMxdRHVEK",
+  "name": "Потустороннее",
+  "type": "trait",
+  "img": "icons/svg/pawprint.svg",
+  "system": {
+    "slug": "from-beyond",
+    "source": {
+      "book": "core",
+      "page": "154"
+    },
+    "description": "<p>Иммунитет к Страху, Подавлению огнём, Очкам Безумия и ментальным психосилам.</p>",
+    "gmNotes": "",
+    "category": "creature",
+    "hasRating": false,
+    "rating": null,
+    "targetCharacteristic": "",
+    "specialization": ""
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 2700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

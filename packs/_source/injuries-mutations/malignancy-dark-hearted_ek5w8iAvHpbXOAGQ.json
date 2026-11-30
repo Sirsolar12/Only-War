@@ -1,0 +1,41 @@
+{
+  "_id": "ek5w8iAvHpbXOAGQ",
+  "_key": "!items!ek5w8iAvHpbXOAGQ",
+  "name": "Чёрное сердце",
+  "type": "injury",
+  "img": "icons/svg/skull.svg",
+  "system": {
+    "slug": "malignancy-dark-hearted",
+    "source": {
+      "book": "core",
+      "page": "307"
+    },
+    "description": "<p>Душа ожесточается: персонаж становится жестоким и бессердечным (-10 к Обаянию, +10 к Запугиванию; тест СВ чтобы пощадить).</p>",
+    "gmNotes": "",
+    "injuryType": "malignancy",
+    "severity": "minor",
+    "location": "general",
+    "damageType": "",
+    "durationText": "",
+    "healed": false,
+    "permanent": true
+  },
+  "effects": [],
+  "folder": null,
+  "sort": 1700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {},
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.4.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}
