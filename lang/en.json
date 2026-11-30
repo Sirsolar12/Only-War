@@ -751,12 +751,6 @@
         "regimentSaved": "Regiment “{name}” saved to the world.",
         "characterCreated": "Character “{name}” created."
       }
-    },
-    "Pack": {
-      "skills": "Skills",
-      "talents": "Talents",
-      "traits": "Traits",
-      "reference": "Rules Reference"
     }
   }
 }
