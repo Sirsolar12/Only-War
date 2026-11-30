@@ -29,187 +29,66 @@
   },
   "ONLY_WAR": {
     "Characteristic": {
-      "ws": {
-        "label": "Ближний бой",
-        "abbr": "ББ"
-      },
-      "bs": {
-        "label": "Дальний бой",
-        "abbr": "ДБ"
-      },
-      "s": {
-        "label": "Сила",
-        "abbr": "С"
-      },
-      "t": {
-        "label": "Выносливость",
-        "abbr": "Вын"
-      },
-      "ag": {
-        "label": "Ловкость",
-        "abbr": "Лов"
-      },
-      "int": {
-        "label": "Интеллект",
-        "abbr": "Инт"
-      },
-      "per": {
-        "label": "Восприятие",
-        "abbr": "Вос"
-      },
-      "wp": {
-        "label": "Сила Воли",
-        "abbr": "СВ"
-      },
-      "fel": {
-        "label": "Товарищество",
-        "abbr": "Тов"
-      }
+      "ws": { "label": "Ближний бой", "abbr": "ББ" },
+      "bs": { "label": "Дальний бой", "abbr": "ДБ" },
+      "s": { "label": "Сила", "abbr": "С" },
+      "t": { "label": "Выносливость", "abbr": "Вын" },
+      "ag": { "label": "Ловкость", "abbr": "Лов" },
+      "int": { "label": "Интеллект", "abbr": "Инт" },
+      "per": { "label": "Восприятие", "abbr": "Вос" },
+      "wp": { "label": "Сила Воли", "abbr": "СВ" },
+      "fel": { "label": "Товарищество", "abbr": "Тов" }
     },
     "Aptitude": {
-      "universal": {
-        "label": "Универсальная"
-      },
-      "ws": {
-        "label": "Ближний бой"
-      },
-      "bs": {
-        "label": "Дальний бой"
-      },
-      "s": {
-        "label": "Сила"
-      },
-      "t": {
-        "label": "Выносливость"
-      },
-      "ag": {
-        "label": "Ловкость"
-      },
-      "int": {
-        "label": "Интеллект"
-      },
-      "per": {
-        "label": "Восприятие"
-      },
-      "wp": {
-        "label": "Сила Воли"
-      },
-      "fel": {
-        "label": "Товарищество"
-      },
-      "defense": {
-        "label": "Защита"
-      },
-      "knowledge": {
-        "label": "Знания"
-      },
-      "finesse": {
-        "label": "Искусность"
-      },
-      "leadership": {
-        "label": "Лидерство"
-      },
-      "attack": {
-        "label": "Нападение"
-      },
-      "communication": {
-        "label": "Общение"
-      },
-      "fieldcraft": {
-        "label": "Полевые навыки"
-      },
-      "psyker": {
-        "label": "Псайкерство"
-      },
-      "technical": {
-        "label": "Техника"
-      }
+      "universal": { "label": "Универсальная" },
+      "ws": { "label": "Ближний бой" },
+      "bs": { "label": "Дальний бой" },
+      "s": { "label": "Сила" },
+      "t": { "label": "Выносливость" },
+      "ag": { "label": "Ловкость" },
+      "int": { "label": "Интеллект" },
+      "per": { "label": "Восприятие" },
+      "wp": { "label": "Сила Воли" },
+      "fel": { "label": "Товарищество" },
+      "defense": { "label": "Защита" },
+      "knowledge": { "label": "Знания" },
+      "finesse": { "label": "Искусность" },
+      "leadership": { "label": "Лидерство" },
+      "attack": { "label": "Нападение" },
+      "communication": { "label": "Общение" },
+      "fieldcraft": { "label": "Полевые навыки" },
+      "psyker": { "label": "Псайкерство" },
+      "technical": { "label": "Техника" }
     },
     "Skill": {
-      "acrobatics": {
-        "label": "Акробатика"
-      },
-      "athletics": {
-        "label": "Атлетика"
-      },
-      "awareness": {
-        "label": "Бдительность"
-      },
-      "security": {
-        "label": "Безопасность"
-      },
-      "survival": {
-        "label": "Выживание"
-      },
-      "interrogation": {
-        "label": "Допрос"
-      },
-      "forbiddenLore": {
-        "label": "Запретное знание"
-      },
-      "intimidation": {
-        "label": "Запугивание"
-      },
-      "command": {
-        "label": "Командование"
-      },
-      "dexterity": {
-        "label": "Ловкость рук"
-      },
-      "logic": {
-        "label": "Логика"
-      },
-      "medicae": {
-        "label": "Медика"
-      },
-      "navigation": {
-        "label": "Навигация"
-      },
-      "charm": {
-        "label": "Обаяние"
-      },
-      "deceive": {
-        "label": "Обман"
-      },
-      "commonLore": {
-        "label": "Обыденное знание"
-      },
-      "parry": {
-        "label": "Парирование"
-      },
-      "scrutiny": {
-        "label": "Проницательность"
-      },
-      "psyniscience": {
-        "label": "Психическое чутьё"
-      },
-      "trade": {
-        "label": "Ремесло"
-      },
-      "inquiry": {
-        "label": "Сбор информации"
-      },
-      "stealth": {
-        "label": "Скрытность"
-      },
-      "techUse": {
-        "label": "Технология"
-      },
-      "barter": {
-        "label": "Торговля"
-      },
-      "dodge": {
-        "label": "Уклонение"
-      },
-      "drive": {
-        "label": "Управление"
-      },
-      "scholasticLore": {
-        "label": "Учёное знание"
-      },
-      "language": {
-        "label": "Язык"
-      }
+      "acrobatics": { "label": "Акробатика" },
+      "athletics": { "label": "Атлетика" },
+      "awareness": { "label": "Бдительность" },
+      "security": { "label": "Безопасность" },
+      "survival": { "label": "Выживание" },
+      "interrogation": { "label": "Допрос" },
+      "forbiddenLore": { "label": "Запретное знание" },
+      "intimidation": { "label": "Запугивание" },
+      "command": { "label": "Командование" },
+      "dexterity": { "label": "Ловкость рук" },
+      "logic": { "label": "Логика" },
+      "medicae": { "label": "Медика" },
+      "navigation": { "label": "Навигация" },
+      "charm": { "label": "Обаяние" },
+      "deceive": { "label": "Обман" },
+      "commonLore": { "label": "Обыденное знание" },
+      "parry": { "label": "Парирование" },
+      "scrutiny": { "label": "Проницательность" },
+      "psyniscience": { "label": "Психическое чутьё" },
+      "trade": { "label": "Ремесло" },
+      "inquiry": { "label": "Сбор информации" },
+      "stealth": { "label": "Скрытность" },
+      "techUse": { "label": "Технология" },
+      "barter": { "label": "Торговля" },
+      "dodge": { "label": "Уклонение" },
+      "drive": { "label": "Управление" },
+      "scholasticLore": { "label": "Учёное знание" },
+      "language": { "label": "Язык" }
     },
     "SkillRank": {
       "0": "Не обучен",
@@ -246,130 +125,46 @@
     "Actor": {
       "base": {
         "FIELDS": {
-          "biography": {
-            "label": "Биография"
-          },
+          "biography": { "label": "Биография" },
           "wounds": {
             "label": "Раны",
-            "value": {
-              "label": "Текущие раны"
-            },
-            "max": {
-              "label": "Максимум ран"
-            }
+            "value": { "label": "Текущие раны" },
+            "max": { "label": "Максимум ран" }
           },
-          "fatigue": {
-            "label": "Усталость"
-          },
+          "fatigue": { "label": "Усталость" },
           "fate": {
             "label": "Очки судьбы",
-            "value": {
-              "label": "Доступно очков судьбы"
-            },
-            "max": {
-              "label": "Максимум очков судьбы"
-            }
+            "value": { "label": "Доступно очков судьбы" },
+            "max": { "label": "Максимум очков судьбы" }
           },
-          "insanity": {
-            "label": "Очки безумия"
-          },
-          "corruption": {
-            "label": "Очки порчи"
-          },
+          "insanity": { "label": "Очки безумия" },
+          "corruption": { "label": "Очки порчи" },
           "xp": {
             "label": "Опыт",
-            "unspent": {
-              "label": "Непотраченный опыт (ОО)"
-            },
-            "spent": {
-              "label": "Потраченный опыт (ОО)"
-            }
+            "unspent": { "label": "Непотраченный опыт (ОО)" },
+            "spent": { "label": "Потраченный опыт (ОО)" }
           },
-          "aptitudes": {
-            "label": "Склонности"
-          },
+          "aptitudes": { "label": "Склонности" },
           "characteristics": {
             "label": "Характеристики",
-            "ws": {
-              "label": "Ближний бой",
-              "value": {
-                "label": "Значение Ближнего боя"
-              }
-            },
-            "bs": {
-              "label": "Дальний бой",
-              "value": {
-                "label": "Значение Дальнего боя"
-              }
-            },
-            "s": {
-              "label": "Сила",
-              "value": {
-                "label": "Значение Силы"
-              }
-            },
-            "t": {
-              "label": "Выносливость",
-              "value": {
-                "label": "Значение Выносливости"
-              }
-            },
-            "ag": {
-              "label": "Ловкость",
-              "value": {
-                "label": "Значение Ловкости"
-              }
-            },
-            "int": {
-              "label": "Интеллект",
-              "value": {
-                "label": "Значение Интеллекта"
-              }
-            },
-            "per": {
-              "label": "Восприятие",
-              "value": {
-                "label": "Значение Восприятия"
-              }
-            },
-            "wp": {
-              "label": "Сила Воли",
-              "value": {
-                "label": "Значение Силы Воли"
-              }
-            },
-            "fel": {
-              "label": "Товарищество",
-              "value": {
-                "label": "Значение Товарищества"
-              }
-            }
+            "ws": { "label": "Ближний бой", "value": { "label": "Значение Ближнего боя" } },
+            "bs": { "label": "Дальний бой", "value": { "label": "Значение Дальнего боя" } },
+            "s": { "label": "Сила", "value": { "label": "Значение Силы" } },
+            "t": { "label": "Выносливость", "value": { "label": "Значение Выносливости" } },
+            "ag": { "label": "Ловкость", "value": { "label": "Значение Ловкости" } },
+            "int": { "label": "Интеллект", "value": { "label": "Значение Интеллекта" } },
+            "per": { "label": "Восприятие", "value": { "label": "Значение Восприятия" } },
+            "wp": { "label": "Сила Воли", "value": { "label": "Значение Силы Воли" } },
+            "fel": { "label": "Товарищество", "value": { "label": "Значение Товарищества" } }
           }
         }
       },
       "character": {
         "FIELDS": {
-          "origin": {
-            "label": "Родной мир"
-          },
-          "regiment": {
-            "label": "Полк"
-          },
-          "specialty": {
-            "label": "Специальность"
-          },
-          "rank": {
-            "label": "Звание"
-          },
-          "companion": {
-            "label": "Товарищ",
-            "name": {
-              "label": "Имя товарища"
-            },
-            "personality": {
-              "label": "Характер товарища"
-            }
-          }
+          "origin": { "label": "Родной мир" },
+          "regiment": { "label": "Полк" },
+          "specialty": { "label": "Специальность" },
+          "rank": { "label": "Звание" }
         }
       },
       "npc": {
@@ -379,9 +174,7 @@
     "Item": {
       "base": {
         "FIELDS": {
-          "description": {
-            "label": "Описание"
-          },
+          "description": { "label": "Описание" },
           "formula": {
             "label": "Формула броска",
             "hint": "Формула костей для произвольного броска, например 1d10+3."
@@ -390,120 +183,60 @@
       },
       "skill": {
         "FIELDS": {
-          "key": {
-            "label": "Умение"
-          },
-          "rank": {
-            "label": "Ранг"
-          },
-          "specialization": {
-            "label": "Специализация"
-          }
+          "key": { "label": "Умение" },
+          "rank": { "label": "Ранг" },
+          "specialization": { "label": "Специализация" }
         }
       },
       "talent": {
         "FIELDS": {
-          "level": {
-            "label": "Уровень"
-          },
-          "aptitude1": {
-            "label": "Склонность 1"
-          },
-          "aptitude2": {
-            "label": "Склонность 2"
-          },
-          "requirements": {
-            "label": "Требования"
-          },
-          "specialization": {
-            "label": "Специализация"
-          },
-          "maxTaken": {
-            "label": "Максимум покупок"
-          }
+          "level": { "label": "Уровень" },
+          "aptitude1": { "label": "Склонность 1" },
+          "aptitude2": { "label": "Склонность 2" },
+          "requirements": { "label": "Требования" },
+          "specialization": { "label": "Специализация" },
+          "maxTaken": { "label": "Максимум покупок" }
         }
       },
       "trait": {
         "FIELDS": {
-          "source": {
-            "label": "Источник"
-          }
+          "source": { "label": "Источник" }
         }
       },
       "weapon": {
         "FIELDS": {
-          "weaponClass": {
-            "label": "Класс"
-          },
-          "damage": {
-            "label": "Урон"
-          },
-          "penetration": {
-            "label": "Пробитие (ПБ)"
-          },
-          "range": {
-            "label": "Дистанция"
-          },
+          "weaponClass": { "label": "Класс" },
+          "damage": { "label": "Урон" },
+          "penetration": { "label": "Пробитие (ПБ)" },
+          "range": { "label": "Дистанция" },
           "rof": {
             "label": "Скорострельность",
-            "single": {
-              "label": "Одиноч."
-            },
-            "semi": {
-              "label": "Полуавт."
-            },
-            "auto": {
-              "label": "Авто"
-            },
+            "single": { "label": "Одиноч." },
+            "semi": { "label": "Полуавт." },
+            "auto": { "label": "Авто" },
             "hint": "Одиночные / полуавтоматические / автоматические выстрелы."
           },
-          "clip": {
-            "label": "Магазин"
-          },
-          "reload": {
-            "label": "Перезарядка"
-          },
-          "weight": {
-            "label": "Вес"
-          },
-          "availability": {
-            "label": "Доступность"
-          },
-          "special": {
-            "label": "Особенности"
-          }
+          "clip": { "label": "Магазин" },
+          "reload": { "label": "Перезарядка" },
+          "weight": { "label": "Вес" },
+          "availability": { "label": "Доступность" },
+          "special": { "label": "Особенности" }
         }
       },
       "armor": {
         "FIELDS": {
-          "ap": {
-            "label": "Очки брони"
-          },
-          "zones": {
-            "label": "Зоны защиты"
-          },
-          "weight": {
-            "label": "Вес"
-          },
-          "availability": {
-            "label": "Доступность"
-          },
-          "special": {
-            "label": "Особенности"
-          }
+          "ap": { "label": "Очки брони" },
+          "zones": { "label": "Зоны защиты" },
+          "weight": { "label": "Вес" },
+          "availability": { "label": "Доступность" },
+          "special": { "label": "Особенности" }
         }
       },
       "gear": {
         "FIELDS": {
-          "quantity": {
-            "label": "Количество"
-          },
-          "weight": {
-            "label": "Вес"
-          },
-          "availability": {
-            "label": "Доступность"
-          }
+          "quantity": { "label": "Количество" },
+          "weight": { "label": "Вес" },
+          "availability": { "label": "Доступность" }
         }
       }
     },
@@ -558,199 +291,6 @@
       "SkillUntrained": "«{name}» — специализированное умение: требуется хотя бы ранг «Обученный».",
       "NoFormula": "У «{name}» нет формулы броска.",
       "InvalidFormula": "Недопустимая формула у «{name}»: {formula}"
-    },
-    "Homeworld": {
-      "aristocracy": "Аристократия",
-      "imperialWorld": "Имперский мир",
-      "penitent": "Кающиеся грешники",
-      "deathWorld": "Мир смерти",
-      "fortressWorld": "Мир-крепость",
-      "hiveWorld": "Мир-улей",
-      "schola": "Схола Прогениум",
-      "penalColony": "Штрафная колония"
-    },
-    "Commander": {
-      "inactive": "Бездеятельный",
-      "rebel": "Бунтарь",
-      "melancholic": "Меланхолик",
-      "optimist": "Оптимист",
-      "paranoid": "Параноик",
-      "cautious": "Перестраховщик",
-      "stubborn": "Упрямец",
-      "phlegmatic": "Флегматик",
-      "choleric": "Холерик"
-    },
-    "RegimentType": {
-      "airborne": "Десантный",
-      "gunship": "Истребительный",
-      "lightInfantry": "Лёгкая пехота",
-      "lineInfantry": "Линейная пехота",
-      "mechanized": "Механизированная",
-      "siege": "Осадная",
-      "scout": "Разведывательный",
-      "tank": "Танковый"
-    },
-    "TrainingDoctrine": {
-      "survivors": "Выживальщики",
-      "ironDiscipline": "Железная дисциплина",
-      "hardened": "Закалённые бойцы",
-      "swornEnemy": "Заклятый враг",
-      "toughNuts": "Крепкие орешки",
-      "sharpshooters": "Меткие стрелки",
-      "drill": "Строевая подготовка"
-    },
-    "GearDoctrine": {
-      "augmetics": "Аугментика",
-      "combatDrugs": "Боевые наркотики",
-      "explosives": "Взрывчатка",
-      "warriorWeapons": "Оружие воинов",
-      "trophies": "Трофеи",
-      "chameleoline": "Хамелеолин",
-      "goodSupply": "Хорошее снабжение"
-    },
-    "Specialty": {
-      "driver": "Водитель",
-      "medic": "Военный врач",
-      "sergeant": "Сержант",
-      "heavyWeapons": "Тяжёлое вооружение",
-      "gunslinger": "Стрелок",
-      "commissar": "Комиссар",
-      "ogryn": "Огрин",
-      "ratling": "Ратлинг",
-      "sanctionedPsyker": "Псайкер",
-      "priest": "Священник",
-      "techPriest": "Техножрец",
-      "stormtrooper": "Штурмовик"
-    },
-    "NameType": {
-      "primitive": "Примитивное",
-      "low": "Низкое",
-      "high": "Высокое",
-      "archaic": "Архаичное",
-      "informal": "Неформальное"
-    },
-    "Wizard": {
-      "menuName": "Мастеры создания",
-      "menuLabel": "Открыть мастеры создания…",
-      "launcherTitle": "Мастеры создания",
-      "launcherHint": "Выберите, что создать:",
-      "openRegiment": "Создать полк",
-      "openRegimentHint": "Пошаговый мастер по правилам гл. II: родной мир, командир, тип и доктрины на 12 очков.",
-      "openCharacter": "Создать персонажа",
-      "openCharacterHint": "Характеристики, специальность, раны, судьба, опыт и личность — с учётом сохранённого полка.",
-      "regimentTitle": "Создание полка",
-      "characterTitle": "Создание персонажа",
-      "back": "Назад",
-      "next": "Далее",
-      "points": "очк.",
-      "pointsTotal": "12 очков",
-      "saveRegiment": "Сохранить полк",
-      "createCharacter": "Создать персонажа",
-      "Step": {
-        "homeworld": "Родной мир",
-        "commander": "Командир",
-        "type": "Тип полка",
-        "doctrines": "Доктрины",
-        "review": "Итог",
-        "characteristics": "Характеристики",
-        "specialty": "Специальность",
-        "vitals": "Раны и судьба",
-        "identity": "Личность"
-      },
-      "Method": {
-        "random": "2к10+20 (случайно)",
-        "point": "Распределение очков"
-      },
-      "Gender": {
-        "male": "Мужской",
-        "female": "Женский"
-      },
-      "Label": {
-        "gender": "Пол",
-        "regimentName": "Название полка",
-        "regimentNameHint": "Например: 11-й полк Светлого Клинка",
-        "chooseHomeworld": "Выберите родной мир",
-        "homeworldCharacteristics": "Характеристики родного мира",
-        "pickN": "Выберите {n} характеристики — каждая получает +3.",
-        "chooseCommander": "Выберите командира полка",
-        "commanderHint": "Личность командира отразилась на всём полке: его умения и таланты получают все бойцы.",
-        "chooseType": "Выберите тип полка (ровно один)",
-        "typeHint": "Тип определяет характеристики, снаряжение и роль полка на поле боя.",
-        "trainingDoctrines": "Тренировочные доктрины",
-        "gearDoctrines": "Доктрины снаряжения",
-        "spent": "Потрачено",
-        "doctrines": "Доктрины",
-        "aptitude": "Склонность",
-        "summary": "Итог",
-        "standardKit": "Стандартный набор",
-        "extraKitBudget": "Дополнительное снаряжение: {n} очков (30 + 2 за каждое неиспользованное очко создания).",
-        "notes": "Заметки и договорённости",
-        "notesHint": "Например: излюбленное оружие полка, уточнения по доктринам, дополнительное снаряжение.",
-        "homeworld": "Родной мир",
-        "commander": "Командир",
-        "type": "Тип",
-        "characteristics": "Характеристики",
-        "aptitudes": "Склонности",
-        "wounds": "Раны",
-        "fate": "Судьба",
-        "xp": "Опыт",
-        "name": "Имя",
-        "personality": "Характер",
-        "origin": "Происхождение",
-        "regiment": "Полк",
-        "rank": "Звание",
-        "companion": "Товарищ",
-        "companionName": "Имя товарища",
-        "companionPersonality": "Характер товарища",
-        "rollAll": "Бросить все",
-        "rollOne": "Бросить одну",
-        "randomHint": "Бросьте 2к10+20 для каждой характеристики (значения можно поправить вручную).",
-        "poolSpent": "Распределено",
-        "poolLeft": "Осталось",
-        "pointHint": "Распределите ровно 100 очков: не более 20 в одну характеристику.",
-        "specialistHint": "★ — приписанный специалист (300 ОО); остальные — архетипы гвардейцев (600 ОО).",
-        "characteristicChoice": "Выбор характеристики",
-        "skills": "Умения",
-        "skillChoice": "Умение на выбор",
-        "talents": "Таланты",
-        "traits": "Особенности",
-        "gear": "Снаряжение",
-        "aptitudeConflicts": "Дубликат склонности (можно заменить)",
-        "noReplacement": "Не заменять",
-        "base": "основа",
-        "rollWounds": "Бросить 1к5",
-        "rollFate": "Бросить судьбу",
-        "rolled": "Выпало",
-        "xpHint": "Стартовый опыт ещё не потрачен и записан в лист персонажа.",
-        "nameType": "Тип имени",
-        "rollName": "Имя",
-        "roll": "Бросить",
-        "specialty": "Специальность"
-      },
-      "Error": {
-        "regimentName": "Укажите название полка.",
-        "homeworld": "Выберите родной мир.",
-        "homeworldChoices": "Выберите {n} характеристики родного мира.",
-        "commander": "Выберите командира.",
-        "regimentType": "Выберите тип полка.",
-        "overBudget": "Потрачено {spent} из {max} очков — уберите лишнее.",
-        "tooManyDoctrines": "Не более {max} доктрин (включая тип полка).",
-        "rollAll": "Сначала бросьте все характеристики.",
-        "pointPool": "Распределено {spent} из {pool} очков.",
-        "method": "Выберите метод получения характеристик.",
-        "specialty": "Выберите специальность.",
-        "characteristicChoice": "Выберите характеристику специальности.",
-        "skillChoice": "Выберите умение во всех группах с выбором.",
-        "talentChoice": "Выберите талант: {source}.",
-        "wounds": "Укажите количество ран (бросьте кубик или введите вручную).",
-        "fate": "Бросьте судьбу.",
-        "characterName": "Укажите имя персонажа.",
-        "noRegiment": "Сначала создайте полк в мастере создания полка."
-      },
-      "Notice": {
-        "regimentSaved": "Полк «{name}» сохранён в мире.",
-        "characterCreated": "Персонаж «{name}» создан."
-      }
     }
   }
 }

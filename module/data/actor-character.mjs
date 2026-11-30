@@ -1,6 +1,6 @@
 import BaseActorData from "./actor-base.mjs";
 
-const { SchemaField, StringField } = foundry.data.fields;
+const { StringField } = foundry.data.fields;
 
 /**
  * Player character data: a Guardsman or an attached specialist («Шаг 2: Выбор специальности»,
@@ -18,12 +18,7 @@ export default class CharacterData extends BaseActorData {
       origin: new StringField({ required: true, blank: true, initial: "" }),
       regiment: new StringField({ required: true, blank: true, initial: "" }),
       specialty: new StringField({ required: true, blank: true, initial: "" }),
-      rank: new StringField({ required: true, blank: true, initial: "" }),
-      /** Товарищ отделения: имя и характер (Табл. 3-19…3-21), заполняется мастером создания. */
-      companion: new SchemaField({
-        name: new StringField({ required: true, blank: true, initial: "" }),
-        personality: new StringField({ required: true, blank: true, initial: "" })
-      })
+      rank: new StringField({ required: true, blank: true, initial: "" })
     });
   }
 }

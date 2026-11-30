@@ -130,10 +130,7 @@ CharacterData extends BaseActorData
 ├─ origin: StringField        // Родной мир / происхождение
 ├─ regiment: StringField      // Полк
 ├─ specialty: StringField     // Специальность (1 из 12)
-├─ rank: StringField          // Звание/должность (строка, отыгрышное)
-└─ companion: SchemaField     // Товарищ отделения (Табл. 3-19…3-21)
-   ├─ name: StringField
-   └─ personality: StringField
+└─ rank: StringField          // Звание/должность (строка, отыгрышное)
 
 NPCData extends BaseActorData   // без дополнительных полей
 ```
