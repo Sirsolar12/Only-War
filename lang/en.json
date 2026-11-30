@@ -21,6 +21,12 @@
       "specialty": "Specialty",
       "regimentOption": "Regiment Option",
       "injury": "Injury / Disorder / Mutation"
+    },
+    "RegionBehavior": {
+      "minefield": "Minefield (Only War)",
+      "promethiumFire": "Promethium Fire (Only War)",
+      "toxicGas": "Toxic Gas / Radiation (Only War)",
+      "destructibleCover": "Destructible Cover (Only War)"
     }
   },
   "ONLY_WAR": {
@@ -549,7 +555,14 @@
       "bleeding": "Bleeding",
       "grappling": "Grappling",
       "fatigued": "Fatigued",
-      "fearShock": "Shock"
+      "fearShock": "Shock",
+      "overwatch": "Overwatch",
+      "delayed": "Delayed",
+      "snared": "Snared",
+      "crippled": "Crippled",
+      "corroded": "Corroded Armour",
+      "hallucinating": "Hallucinating",
+      "haywire": "Haywire Static"
     },
     "Setting": {
       "schemaVersion": {
@@ -985,7 +998,17 @@
       "front": "Front",
       "side": "Side",
       "rear": "Rear",
-      "gunner": "Gunner"
+      "gunner": "Gunner",
+      "hullDown": "Hull-Down",
+      "speedState": "Speed State",
+      "formation": "Formation",
+      "evasiveManoeuvre": "Evasive Manoeuvre",
+      "ramAttack": "Ram / Tank Shock",
+      "damageControl": "Extinguish / Repair",
+      "carpetBomb": "Carpet Bombing",
+      "passengers": "Passenger Compartment",
+      "embark": "Embark",
+      "disembark": "Disembark"
     },
     "Dialog": {
       "roll": "Roll d100",
@@ -1001,7 +1024,12 @@
       "pushBonus": "Push PR Bonus",
       "favouredWeapon": "Regiment Favoured Weapon (+10)",
       "vehicleFacing": "Vehicle Armour Facing",
-      "burnFateConfirm": "Burn 1 Fate Point permanently (reducing Fate threshold by 1)?"
+      "burnFateConfirm": "Burn 1 Fate Point permanently (reducing Fate threshold by 1)?",
+      "assistCount": "Assistants (0–2)",
+      "fearRating": "Fear Rating",
+      "isOpposed": "Opposed Test",
+      "measuredDistance": "Measured Distance",
+      "twoWeapon": "Two-Weapon Fighting"
     },
     "Roll": {
       "success": "Success",
@@ -1031,7 +1059,34 @@
       "rollPhenomena": "Psychic Phenomena (Table 7-2)",
       "rollPerils": "Perils of the Warp (Table 7-3)",
       "phenomenaTitle": "Table 7-2: Psychic Phenomena",
-      "perilsTitle": "Table 7-3: Perils of the Warp"
+      "perilsTitle": "Table 7-3: Perils of the Warp",
+      "applyCriticalInjury": "Record Critical Injury",
+      "attackerDestroyedByPowerField": "Attacker weapon destroyed by Power Field",
+      "destroyedByPowerField": "Destroyed by Power Field",
+      "extendedCompleted": "Completed",
+      "extendedFailed": "Failed",
+      "extendedTest": "Extended Test",
+      "fateExtraDoS": "+1 DoS (Fate)",
+      "fearImmune": "Immune to this Fear rating",
+      "fearTest": "Fear Test",
+      "nextExtendedStep": "Next Step",
+      "opposedTie": "Tie",
+      "outOfRange": "Out of Range",
+      "overheatedAlert": "OVERHEATED! Suffered {dmg} arm wounds{dropped}!",
+      "reaction": "Reaction",
+      "reactionEvadedAll": "All hits evaded!",
+      "replyOpposed": "Opposed Reply",
+      "rollHaywire": "Roll Haywire",
+      "saveConcussive": "Toughness vs Concussive",
+      "saveFlame": "Agility vs Flame",
+      "saveHallucinogenic": "Toughness vs Hallucinogen",
+      "saveShocking": "Toughness vs Shocking",
+      "saveSnare": "Agility vs Snare",
+      "saveToxic": "Toughness vs Toxic",
+      "scatter": "Scatter",
+      "shockTable": "Shock Table",
+      "weaponDropped": "weapon dropped",
+      "channelForce": "Channel Force Strike"
     },
     "Notify": {
       "weaponJammed": "Weapon is jammed! Clear the jam first.",
@@ -1041,7 +1096,13 @@
       "noFatePoints": "No Fate Points remaining.",
       "insufficientXp": "Insufficient available Experience Points (XP).",
       "selectOrTargetCreature": "Select or target a Character or NPC token first.",
-      "selectOrTargetVehicle": "Select or target a Vehicle token first."
+      "selectOrTargetVehicle": "Select or target a Vehicle token first.",
+      "cannotParry": "This attack cannot be parried!",
+      "corruptionThreshold": "{name}: reached Corruption threshold ({pts}) — test for Malignancy / Mutation!",
+      "firstAidAlreadyUsed": "First Aid has already been applied since last injury.",
+      "insanityThreshold": "{name}: reached Insanity threshold ({pts}) — roll Mental Trauma!",
+      "noReactionsLeft": "No Reactions remaining this round!",
+      "weaponRecharging": "Weapon is recharging (Recharge quality) and skips this round!"
     },
     "Sheet": {
       "Label": {
@@ -1178,7 +1239,21 @@
       "medalPlaceholder": "Medal / commendation...",
       "punishments": "Disciplinary Punishments",
       "punishmentPlaceholder": "Punishment...",
-      "fallenComrades": "Fallen Comrades"
+      "fallenComrades": "Fallen Comrades",
+      "brace": "Brace",
+      "combatStance": "Combat Stance",
+      "coverAp": "Cover (AP)",
+      "firstAid": "First Aid",
+      "resetRound": "New Turn",
+      "tacticalRound": "Tactical Round & Actions",
+      "specialtyAbility": "Specialty Ability",
+      "dropRucksack": "Drop Rucksack (Free)",
+      "useGear": "Use Chem / Gadget",
+      "sustainPower": "Sustain",
+      "spawnCompanion": "Spawn / Open Companion",
+      "size": "Size",
+      "reactionsLeft": "Reactions",
+      "liveFilter": "Filter..."
     },
     "Phenomena": {
       "darkForeboding": {
@@ -1426,6 +1501,236 @@
         "transitionAppliedNotify": "Character transitioned to Specialty \"{name}\"!",
         "date": "Date"
       }
+    },
+    "Atmosphere": {
+      "breathable": "Breathable Atmosphere",
+      "toxic": "Toxic Atmosphere",
+      "vacuum": "Vacuum / Depressurized",
+      "extremeCold": "Extreme Cold",
+      "extremeHeat": "Extreme Heat",
+      "radiation": "Radiation Zone",
+      "underwater": "Underwater"
+    },
+    "Cover": {
+      "none": "No Cover (0 AP)",
+      "light": "Light Wood / Furniture (4 AP)",
+      "sandbags": "Sandbag Parapet (8 AP)",
+      "masonry": "Masonry / Ruin Wall (12 AP)",
+      "rockrete": "Rockrete / Plasteel (16 AP)",
+      "bunker": "Bunker / Pillbox (32 AP)",
+      "medium": "Medium Cover (8 AP)",
+      "heavy": "Heavy Cover (16 AP)",
+      "fortified": "Fortified / Bunker (32 AP)"
+    },
+    "DuelStance": {
+      "none": "No Duel Stance",
+      "aggressive": "Aggressive Stance (+10 WS, −10 Parry)",
+      "defensive": "Defensive Stance (+15 Parry, −10 WS)",
+      "measured": "Measured Stance (+5 WS, +5 Parry)",
+      "mobile": "Mobile Stance (+10 Dodge)"
+    },
+    "FateUse": {
+      "reroll": "Re-roll Failed Test",
+      "bonus10": "+10 Before Rolling",
+      "preBonus10": "+10 Before Rolling",
+      "extraDoS": "+1 Degree of Success",
+      "initiative10": "Count 10 on Initiative",
+      "instantInit10": "Count 10 on Initiative",
+      "healWounds": "Recover 1d5 Wounds / Clear Stun",
+      "heal1d5": "Recover 1d5 Wounds",
+      "recoverStun": "Recover Instantly from Stun",
+      "burn": "Burn Fate (Survive)"
+    },
+    "Formation": {
+      "none": "No Formation",
+      "spearhead": "Armoured Spearhead",
+      "firingLine": "Firing Line",
+      "mobileColumn": "Mobile Column",
+      "wolfpack": "Wolfpack Squadron",
+      "artillery": "Artillery Battery"
+    },
+    "FrontCondition": {
+      "quietRear": "Quiet Rear (+30)",
+      "dominant": "Total Dominance (+20)",
+      "winning": "Winning Front (+10)",
+      "stalemate": "Grinding Stalemate (+0)",
+      "contested": "Fiercely Contested (−10)",
+      "losing": "Retreating Front (−20)",
+      "cutOff": "Cut Off / Besieged (−30)"
+    },
+    "Grapple": {
+      "none": "Not Grappled",
+      "controlling": "Controlling Grapple",
+      "grappled": "Grappled"
+    },
+    "Gravity": {
+      "zero": "Zero Gravity (0g)",
+      "low": "Low Gravity",
+      "normal": "Normal Gravity (1g)",
+      "high": "High Gravity"
+    },
+    "Haywire": {
+      "insignificant": "Insignificant Static",
+      "minor": "Minor Haywire (−10 Tech)",
+      "major": "Major Haywire (−20, half vehicle speed)",
+      "deadened": "Deadened Tech (systems stalled)",
+      "overload": "Haywire Overload (disabled 1d5 rounds)"
+    },
+    "NpcArmour": {
+      "items": "Equipped Armour Items",
+      "simple": "Single AP Value (All Locations)",
+      "locations": "Manual Per-Location AP"
+    },
+    "OperationType": {
+      "assault": "Assault Operation",
+      "defense": "Defensive Hold",
+      "recon": "Long-Range Recon",
+      "sabotage": "Sabotage Raid",
+      "airDrop": "Airborne Drop",
+      "armouredPush": "Armoured Breakthrough",
+      "zoneMortalis": "Boarding / Zone Mortalis"
+    },
+    "Scatter": {
+      "n": "North (↑)",
+      "ne": "North-East (↗)",
+      "e": "East (→)",
+      "se": "South-East (↘)",
+      "s": "South (↓)",
+      "sw": "South-West (↙)",
+      "w": "West (←)",
+      "nw": "North-West (↖)"
+    },
+    "Stance": {
+      "none": "Standard Posture",
+      "allOut": "All-Out Attack (+20 WS, no reactions)",
+      "guarded": "Guarded Attack (−10 attack, +10 defense)",
+      "defensive": "Defensive Stance (+1 reaction, −20 enemy WS)",
+      "charge": "Charge (+10 WS)",
+      "run": "Run (−20 enemy BS, +20 enemy WS)",
+      "overwatch": "Overwatch",
+      "delay": "Delayed Action"
+    },
+    "TimeAtFront": {
+      "lessThanWeek": "Less than 1 Week (−10)",
+      "weeksToMonths": "1 Week to 3 Months (+0)",
+      "overThreeMonth": "Over 3 Months (+10)",
+      "overOneYear": "Over 1 Year (+20)",
+      "veteranYears": "Multi-Year Veterans (+30)"
+    },
+    "Region": {
+      "minefield": "Minefield",
+      "minefieldTriggered": "Mine Detonation!",
+      "promethiumFire": "Promethium Fire",
+      "toxicHazard": "Environmental Hazard",
+      "destructibleCover": "Destructible Cover"
+    },
+    "Command": {
+      "munitorumTitle": "Munitorum, Field Camp & Infirmary",
+      "munitorumBtn": "Munitorum / Camp",
+      "opsBtn": "Operation Architect",
+      "voxBtn": "High Command / Vox",
+      "munitorumSection": "Departmento Munitorum Requisition",
+      "syncKitBtn": "Sync Standard Kit to Squad",
+      "kitSynced": "Regimental Standard Kit synchronized to squad!",
+      "frontTable": "Front Conditions (Table 6-4)",
+      "timeTable": "Time at Front (Table 6-5)",
+      "barterBonus": "Barter / Trophies",
+      "submitRequisition": "Submit Requisition",
+      "campAndMarch": "Field Camp, March & Trench Gambling",
+      "rations": "Rations (days)",
+      "marchHours": "March Hours",
+      "marchBtn": "Daily March",
+      "marchReport": "Daily March Report",
+      "nightRestBtn": "Night Watch & Rest",
+      "gambleBtn": "Play Dice / Tarot",
+      "infirmaryAndMedals": "Infirmary, Crafting, Medals & Replacements",
+      "infirmaryBtn": "Infirmary Care",
+      "craftAmmoBtn": "Modify Ammunition",
+      "awardMedalBtn": "Award Medal",
+      "replaceComradeBtn": "Memorial + New Comrade",
+      "operationArchitectTitle": "Operation Architect",
+      "opOrderHeader": "Operational Order & Intelligence",
+      "generateOpBtn": "Generate Operation",
+      "codeName": "Operation Codename",
+      "opType": "Operation Type",
+      "intelAccuracy": "Intel Accuracy",
+      "hoursRemaining": "Hours Remaining",
+      "primaryObjective": "Primary Objective",
+      "secondaryObjective": "Secondary Objective",
+      "secretDirective": "Secret Directive",
+      "complication": "Sudden Complication",
+      "saveOpBtn": "Save Order",
+      "opSaved": "Operational Order saved to Regiment sheet.",
+      "broadcastOpBtn": "Broadcast Briefing",
+      "whisperSecretBtn": "Whisper Secret Directive",
+      "massBattleTracker": "Mass Battle Advantage Tracker",
+      "imperialAdvance": "Imperial Advance",
+      "enemyPush": "Enemy Counterattack",
+      "highCommandTitle": "High Command & Vox-Net",
+      "officersStanding": "High Command Officer Standing",
+      "saveStandingsBtn": "Save Standings",
+      "commander": "Regimental Commander",
+      "commissar": "Regimental Commissar",
+      "quartermaster": "Chief Quartermaster",
+      "mechanicus": "Magos Enginseer",
+      "ministorum": "Ministorum Confessor",
+      "voxTerminal": "Vox-Dispatch Terminal",
+      "voxSender": "Sender Callsign",
+      "voxStatic": "Vox Static",
+      "sendVoxBtn": "Transmit Vox Dispatch",
+      "supportRequestHeader": "Request High Command Support",
+      "requestSupportBtn": "Request Support",
+      "debriefHeader": "After-Action Debrief",
+      "submitDebriefBtn": "Submit Debrief & Award Squad"
+    },
+    "HUD": {
+      "cockpitTitle": "Tactical Combat & Cockpit HUD",
+      "squadTitle": "Squad HUD",
+      "selectTokenHint": "Select a Guardsman or Vehicle token on the scene."
+    },
+    "GM": {
+      "consoleTitle": "GM Command Console & Battlefield Director",
+      "squadMatrix": "Live Squad Matrix",
+      "blindAndRequestRolls": "Blind Group Rolls & Request Rolls",
+      "battlefieldDirector": "Artillery Barrage & Hazard Director",
+      "fireBarrageBtn": "Launch Barrage",
+      "screenTitle": "Interactive GM Screen (F10)",
+      "combatQuickRef": "Combat & Cover Quick Reference"
+    },
+    "Studio": {
+      "fearRating": "Fear Rating",
+      "autoKillRF": "Auto-Kill on Righteous Fury",
+      "armourMode": "NPC Armour Mode",
+      "importerTitle": "d100 Text Statblock Importer",
+      "importerHeader": "Paste NPC or Vehicle Statblock Text (RU / EN)",
+      "importBtn": "Parse & Create Actor",
+      "adversaryTitle": "Adversary, Horde, Nemesis & Ace Workshop",
+      "overlayTemplate": "Overlay Template",
+      "threatLevel": "Threat Level",
+      "createAdversaryBtn": "Create Adversary",
+      "forgeTitle": "Forge-World Pattern & Relic Forge",
+      "forgeTradition": "Forge-World Tradition / Relic",
+      "forgeBtn": "Forge Item",
+      "effectBuilderTitle": "Visual ActiveEffect V2 Builder",
+      "effectTarget": "Target Attribute",
+      "applyEffectBtn": "Create Effect",
+      "browserTitle": "Smart Compendium Browser & RollTable Generator",
+      "searchPlaceholder": "Search across all 1,438 documents…",
+      "searchBtn": "Search",
+      "rollTableGen": "Instant RollTable Generator",
+      "createTableBtn": "Create RollTable"
+    },
+    "Cartography": {
+      "title": "Tactica Imperialis Cartography Suite",
+      "hololithAndStaff": "Cogitator Hololith Briefing",
+      "hololithBtn": "Hololith Mode",
+      "hololithHint": "Toggles emerald cogitator hololith scanfilter for operational briefings.",
+      "engineerBrush": "Combat Engineer Cover & Prop Stamps",
+      "skirmishGen": "Procedural Skirmish Battlefield Generator (7 Biomes)",
+      "generateMapBtn": "Generate Battlefield Layout"
+    },
+    "CombatStance": {
+      "overwatch": "Overwatch"
     }
   }
 }

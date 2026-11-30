@@ -3,7 +3,7 @@
   "_key": "!items!0MpZN1yzZKa0yeVJ",
   "name": "Демоническое",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "daemonic",
     "description": "<p>Увеличивает Бонус Выносливости против немагического урона на величину рейтинга; иммунитет к ядам и болезням.</p>",

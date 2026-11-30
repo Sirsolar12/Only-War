@@ -3,7 +3,7 @@
   "_key": "!items!i8P5fwG8r0MATiwK",
   "name": "Тяжеловоз",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-pack-mule",
     "description": "<p>При расчёте грузоподъёмности и длительности форсированного марша к сумме БС + БВ добавляется ещё +2.</p>",

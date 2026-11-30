@@ -3,7 +3,7 @@
   "_key": "!items!2bCfcDFkBeleBEzv",
   "name": "Застрельщики",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "skirmishers",
     "description": "<p>Мастера тактики «ударил-отступил»: дополнительные бонусы при атаке застигнутых врасплох врагов и манёвренном отходе.</p>",

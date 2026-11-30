@@ -1,0 +1,42 @@
+<div class="ow-studio-body">
+  <div class="ow-panel">
+    <h4>{{localize "ONLY_WAR.Studio.adversaryTitle"}}</h4>
+    <div class="ow-form-grid">
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Sheet.name"}}</label>
+        <div class="form-fields"><input type="text" name="advName" value="Гвардеец Кровавого Договора"></div>
+      </div>
+      <div class="form-group">
+        <label>Фракция</label>
+        <div class="form-fields">
+          <select name="advFaction">
+            {{selectOptions config.FACTIONS localize=true}}
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Studio.overlayTemplate"}}</label>
+        <div class="form-fields">
+          <select name="advTemplate">
+            {{#each templates}}
+              <option value="{{this.key}}">{{this.label}}</option>
+            {{/each}}
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Studio.threatLevel"}} (1–10)</label>
+        <div class="form-fields"><input type="number" name="advThreat" value="4" min="1" max="10"></div>
+      </div>
+      <div class="form-group">
+        <label><input type="checkbox" name="advHorde"> Орда</label>
+        <div class="form-fields"><input type="number" name="advMag" value="30" min="10" max="100"></div>
+      </div>
+    </div>
+    <div class="ow-card-actions">
+      <button type="button" class="ow-btn" data-action="createAdversary">
+        <i class="fa-solid fa-plus"></i> {{localize "ONLY_WAR.Studio.createAdversaryBtn"}}
+      </button>
+    </div>
+  </div>
+</div>

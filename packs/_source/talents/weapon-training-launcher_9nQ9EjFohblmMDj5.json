@@ -3,7 +3,7 @@
   "_key": "!items!9nQ9EjFohblmMDj5",
   "name": "Владение оружием (Пусковое)",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "weapon-training-launcher",
     "description": "<p>Использование гранатомётов, ракетных установок и миномётов без штрафа -20.</p>",

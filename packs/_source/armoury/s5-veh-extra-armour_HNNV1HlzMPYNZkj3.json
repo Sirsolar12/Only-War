@@ -3,7 +3,7 @@
   "_key": "!items!HNNV1HlzMPYNZkj3",
   "name": "Модификация машины: Дополнительная накладная броня",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s5-veh-extra-armour",
     "description": "<p>Керамитовые экраны увеличивают броню (Лоб +2, Борт +2, Корма +1) ценой -5 к Маневренности.</p>",

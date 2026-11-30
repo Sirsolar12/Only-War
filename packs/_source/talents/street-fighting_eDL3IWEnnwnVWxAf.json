@@ -3,7 +3,7 @@
   "_key": "!items!eDL3IWEnnwnVWxAf",
   "name": "Уличный боец",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "street-fighting",
     "description": "<p>При критическом ударе ножом, кастетом или голыми руками добавляет +2 к значению критического урона.</p>",

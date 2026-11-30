@@ -3,7 +3,7 @@
   "_key": "!items!tyEQZ5BwaC4LMI8Q",
   "name": "Идеальный уход",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-impeccable-upkeep",
     "description": "<p>Часовой ритуал обслуживания временно повышает Качество одного выбранного оружия или доспеха на одну ступень на следующий бой.</p>",

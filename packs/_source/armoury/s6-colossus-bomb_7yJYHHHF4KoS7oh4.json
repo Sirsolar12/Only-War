@@ -3,7 +3,7 @@
   "_key": "!items!7yJYHHHF4KoS7oh4",
   "name": "Бомба «Колосс»",
   "type": "weapon",
-  "img": "icons/svg/explosion.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s6-colossus-bomb",
     "description": "<p>Сверхтяжёлая 5-тонная бетонобойная авиабомба бомбардировщика «Мародёр Колосс» (табл. 4-4) для уничтожения бункеров и бастионов одним сбросом.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!bvgvH3FCfArQLvOk",
   "name": "Полк сверхтяжёлых танков",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "super-heavy-armoured-regiment",
     "description": "<p>Элитные экипажи исполинских сухопутных линкоров — «Гибельного клинка», «Меча мрака» или «Владыки бури» (один сверхтяжёлый танк на отделение).</p>",

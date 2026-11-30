@@ -3,7 +3,7 @@
   "_key": "!items!2z8cPsyksAjhDWbw",
   "name": "Ремесло (Оружейник)",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "trade-armourer",
     "description": "<p>Специализированное умение «Ремесло (Оружейник)».</p>",

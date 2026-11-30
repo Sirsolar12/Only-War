@@ -3,7 +3,7 @@
   "_key": "!items!9MMetGm6ROUcF7om",
   "name": "Потерянный глаз",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "injury-lost-eye",
     "description": "<p>Штраф -10 на все тесты Дальнего боя и зрительной Бдительности до установки бионического глаза.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!ngxVxovGTM61Tvh7",
   "name": "Зрячие бельма",
   "type": "injury",
-  "img": "icons/svg/biohazard.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "bia-mut-seeing-cataracts",
     "description": "<p>51–55: Глаза затягиваются слепыми бельмами, но шёпот в черепе даёт комбинацию особенностей «Слепое» и «Эхолокация».</p>",

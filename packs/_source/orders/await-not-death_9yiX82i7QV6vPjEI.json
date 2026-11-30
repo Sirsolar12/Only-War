@@ -3,7 +3,7 @@
   "_key": "!items!9yiX82i7QV6vPjEI",
   "name": "Не ждите смерти!",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "await-not-death",
     "description": "<p>Общий приказ: охваченные религиозным экстазом товарищи отделения закрывают грудью своих персонажей от смертельных попаданий до конца раунда.</p>",
@@ -28,7 +28,33 @@
       "page": "92"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "Gx9nJOT53n6Yyixf",
+      "_key": "!items.effects!9yiX82i7QV6vPjEI.Gx9nJOT53n6Yyixf",
+      "name": "Не ждите смерти!",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 11800,
   "ownership": {

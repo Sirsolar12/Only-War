@@ -3,7 +3,7 @@
   "_key": "!items!2ntgZcTPOzTdgqrT",
   "name": "Тянучая пушка орков",
   "type": "weapon",
-  "img": "icons/svg/gun.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s6-ork-traktor-kannon",
     "description": "<p>Орочье гравитационно-магнитное зенитное орудие «Небострела» (табл. 4-6), захватывающее самолёты лучом и швыряющее их оземь!</p>",

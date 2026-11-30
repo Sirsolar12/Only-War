@@ -3,7 +3,7 @@
   "_key": "!items!SyWF4tpzqJXCdvXa",
   "name": "Мастер психосилового оружия",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "b-force-weapon-mastery",
     "description": "<p>Удары психосиловым оружием наносят дополнительно +ПР урона и Бронебойности, а направление пси-силы в клинок выполняется как Свободное действие.</p>",

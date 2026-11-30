@@ -3,7 +3,7 @@
   "_key": "!items!n5GWupfqfo1fbv6V",
   "name": "Барабанный ручной гранатомёт «Восс»",
   "type": "weapon",
-  "img": "icons/svg/gun.svg",
+  "img": "systems/only-war/assets/icons/bolter.svg",
   "system": {
     "slug": "s5-revolving-grenade-launcher",
     "description": "<p>Шестизарядный револьверный гранатомёт, позволяющий класть гранаты серией.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!Pl8QrZD2FKb17ryL",
   "name": "Вольнодумцы",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "iconoclasts",
     "description": "<p><strong>В тени света Императора (+3 очка полка):</strong> подозрение Экклезиархии накладывает штраф -10 на социальные тесты со священниками и набожными имперцами.</p>",

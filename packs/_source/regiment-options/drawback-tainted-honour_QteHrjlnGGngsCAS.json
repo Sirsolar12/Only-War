@@ -3,7 +3,7 @@
   "_key": "!items!QteHrjlnGGngsCAS",
   "name": "Запятнанная честь",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "drawback-tainted-honour",
     "description": "<p>Даёт +3 очка создания полка. Полк опозорен былым проступком: штраф -10 на социальные тесты с другими частями Гвардии и Комиссариатом.</p>",

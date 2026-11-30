@@ -3,7 +3,7 @@
   "_key": "!actors!Rph6aZsygAA0F2JU",
   "name": "Штурмовой бомбардировщик «Мародёр Разрушитель»",
   "type": "vehicle",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/aircraft-valkyrie.svg",
   "system": {
     "category": "aircraft",
     "locomotion": "aircraft",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!Rph6aZsygAA0F2JU.pwTF55B4kj0x8d4E",
       "name": "Шесть спаренных носовых автопушек",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "mdestroyer-nose-autocannons",
         "description": "<p>Бортовое вооружение «Шесть спаренных носовых автопушек» (nose).</p>",
@@ -184,7 +184,7 @@
       "_key": "!actors.items!Rph6aZsygAA0F2JU.JfQmeKHPqnJbg67L",
       "name": "Кормовая спаренная штурмовая пушка",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "mdestroyer-tail-assault",
         "description": "<p>Бортовое вооружение «Кормовая спаренная штурмовая пушка» (tail).</p>",
@@ -260,7 +260,7 @@
       "_key": "!actors.items!Rph6aZsygAA0F2JU.RxLBij5S6m86SIVK",
       "name": "Самолёт",
       "type": "trait",
-      "img": "icons/svg/wing.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "aircraft-trait-aircraft",
         "description": "<p>Самолёт</p>",

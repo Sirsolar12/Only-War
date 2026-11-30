@@ -3,7 +3,7 @@
   "_key": "!items!rHq5ntTIDKw253rW",
   "name": "Последняя предосторожность",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "ultimate-sanction",
     "description": "<p>В контакте с товарищем псайкер может получить 1к5 прямого урона (без ОБ и БВ), чтобы перебросить результат по таблице 7-2 «Варп-феномены».</p>",
@@ -28,7 +28,33 @@
       "page": "92"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "OF6UcuguxscnAmd3",
+      "_key": "!items.effects!rHq5ntTIDKw253rW.OF6UcuguxscnAmd3",
+      "name": "Последняя предосторожность",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 2200,
   "ownership": {

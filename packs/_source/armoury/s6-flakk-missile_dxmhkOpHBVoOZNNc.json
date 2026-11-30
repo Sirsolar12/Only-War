@@ -3,7 +3,7 @@
   "_key": "!items!dxmhkOpHBVoOZNNc",
   "name": "Флакк-ракета",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "s6-flakk-missile",
     "description": "<p>Зенитная ракета с дистанционным радиовзрывателем для пехотных ракетных установок (табл. 3-Ф-1): получает свойство «Зенитное» против авиации и летунов.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!M63gLTApBktSHzJW",
   "name": "Миномётная мина: Осветительная («Люстра»)",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "s5-mortar-shell-illum",
     "description": "<p>Парашютная осветительная ракета заливает светом квадрат 100×100 м, отменяя темноту и давая +10 по целям.</p>",

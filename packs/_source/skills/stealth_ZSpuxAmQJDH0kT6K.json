@@ -3,7 +3,7 @@
   "_key": "!items!ZSpuxAmQJDH0kT6K",
   "name": "Скрытность",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "stealth",
     "description": "<p>Маскировка на местности, бесшумное передвижение и скрытное преследование.</p>",

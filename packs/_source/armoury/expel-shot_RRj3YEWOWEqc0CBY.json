@@ -3,7 +3,7 @@
   "_key": "!items!RRj3YEWOWEqc0CBY",
   "name": "Зажигательная картечь «Инферно»",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "expel-shot",
     "description": "<p>Фосфорные заряды для дробовиков наделяют выстрел особенностью «Зажигательное».</p>",

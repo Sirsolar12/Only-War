@@ -3,7 +3,7 @@
   "_key": "!items!u8qhR0Rbkf02cDKO",
   "name": "Модификация машины: Противогранатная сетка",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s5-veh-anti-grenade-mesh",
     "description": "<p>Металлическая сетка над открытым боевым отделением не даёт забрасывать ручные гранаты внутрь рубки.</p>",

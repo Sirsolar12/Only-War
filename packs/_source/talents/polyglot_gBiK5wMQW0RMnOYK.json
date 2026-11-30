@@ -3,7 +3,7 @@
   "_key": "!items!gBiK5wMQW0RMnOYK",
   "name": "Полиглот",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "polyglot",
     "description": "<p>Позволяет понимать основы незнакомых языков средним (-20) тестом Интеллекта/Языка.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!ChNtwAeCwuSq7UKh",
   "name": "Болты «Адское пламя»",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "s5-hellfire-bolts",
     "description": "<p>Мутагенная кислота вместо сердечника: Праведный гнев на 9–10 и «Токсичное (3)» против живых существ и тиранидов.</p>",

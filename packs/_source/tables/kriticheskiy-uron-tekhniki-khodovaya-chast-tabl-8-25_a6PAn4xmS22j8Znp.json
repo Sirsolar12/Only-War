@@ -2,7 +2,7 @@
   "_id": "a6PAn4xmS22j8Znp",
   "_key": "!tables!a6PAn4xmS22j8Znp",
   "name": "Критический урон техники: Ходовая часть (Табл. 8-25)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Критический урон техники: Ходовая часть (Табл. 8-25) (Глава VIII Базовой книги правил).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1–2: Сбитая гусеница / рывок руля",
       "description": "<p>Водитель проходит средний (+0) тест Управления или машина теряет управление.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "3–4: Повреждение привода",
       "description": "<p>Тактическая и крейсерская скорость машины уменьшаются вдвое до ремонта.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         3,
@@ -66,7 +66,7 @@
       "name": "5–6: Заклинивший рулевой механизм",
       "description": "<p>Штраф -20 ко всем тестам Управления и потеря управления.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         5,
@@ -93,7 +93,7 @@
       "name": "7–8: Разрушенная ходовая часть",
       "description": "<p>Машина полностью обездвижена («Обездвижена») до капитального ремонта.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         7,
@@ -120,7 +120,7 @@
       "name": "9–10: Катастрофическое крушение",
       "description": "<p>Ходовая разрушена на полном ходу: машина переворачивается, все внутри получают 2к10 ударного урона.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         9,

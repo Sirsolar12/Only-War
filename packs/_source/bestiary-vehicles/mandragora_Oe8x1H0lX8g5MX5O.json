@@ -3,7 +3,7 @@
   "_key": "!actors!Oe8x1H0lX8g5MX5O",
   "name": "Мандрагора",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!Oe8x1H0lX8g5MX5O.d5r2z8pz1DTYO6Zt",
       "name": "Гибельный всполох",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "baleblast",
         "description": "<p>Гибельный всполох</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!Oe8x1H0lX8g5MX5O.d3Le2MkYUlZdsiop",
       "name": "Клинок мерцающей стали",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "glimmersteel-blade",
         "description": "<p>Клинок мерцающей стали</p>",
@@ -312,7 +312,7 @@
       "_key": "!actors.items!Oe8x1H0lX8g5MX5O.pCf2dSQSxgiPIWHT",
       "name": "Скрытность",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-stealth-base",
         "description": "<p>Скрытность</p>",
@@ -358,7 +358,7 @@
       "_key": "!actors.items!Oe8x1H0lX8g5MX5O.u4miV402mLSJ0D9d",
       "name": "Уклонение",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-dodge-base",
         "description": "<p>Уклонение</p>",
@@ -404,7 +404,7 @@
       "_key": "!actors.items!Oe8x1H0lX8g5MX5O.lTTbO8ow3P2ISQvJ",
       "name": "Страх (2)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "fear",
         "description": "<p>Страх (2)</p>",
@@ -443,7 +443,7 @@
       "_key": "!actors.items!Oe8x1H0lX8g5MX5O.pYOMhtQDlIJb1G2L",
       "name": "Сверхъестественная Ловкость (+2)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "unnatural-ag",
         "description": "<p>Сверхъестественная Ловкость (+2)</p>",
@@ -482,7 +482,7 @@
       "_key": "!actors.items!Oe8x1H0lX8g5MX5O.4VR1Fy8jJ3ZAnuxR",
       "name": "Ночное зрение",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "dark-sight",
         "description": "<p>Ночное зрение</p>",

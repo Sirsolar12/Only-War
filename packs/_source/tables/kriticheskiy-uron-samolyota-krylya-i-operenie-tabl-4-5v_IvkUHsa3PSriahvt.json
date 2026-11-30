@@ -2,7 +2,7 @@
   "_id": "IvkUHsa3PSriahvt",
   "_key": "!tables!IvkUHsa3PSriahvt",
   "name": "Критический урон самолёта: Крылья и оперение (Табл. 4-5в)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Критические попадания в плоскости крыла, элероны и пилоны подвески («Аэронавтика Империалис», Табл. 4-5).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1–2: Рваная обшивка",
       "description": "<p>Вибрация на виражах накладывает −10 на все воздушные манёвры.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "3–4: Сорванный пилон вооружения",
       "description": "<p>Случайная крыльевая ракета или бомба сорвана с креплений и потеряна.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         3,
@@ -66,7 +66,7 @@
       "name": "5–6: Заклинившие элероны",
       "description": "<p>Шаг разворота удвоен; самолёт может поворачивать только в одну сторону.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         5,
@@ -93,7 +93,7 @@
       "name": "7–8: Смертельный штопор!",
       "description": "<p>Тяжёлый (−20) тест «Управления» для вывода машины, иначе падение на 2 эшелона высоты за раунд.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         7,
@@ -120,7 +120,7 @@
       "name": "9+: Оторванное крыло!",
       "description": "<p>Крыло отламывается у самого корня! Самолёт камнем несётся к земле (катапультирование с −30).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         9,

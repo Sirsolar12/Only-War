@@ -3,7 +3,7 @@
   "_key": "!items!nwm0OMdMvDChFBNf",
   "name": "Фраг-ракета",
   "type": "weapon",
-  "img": "icons/svg/explosion.svg",
+  "img": "systems/only-war/assets/icons/bolter.svg",
   "system": {
     "slug": "frag-missile",
     "description": "<p>Фраг-ракета — взрывчатый боеприпас Муниторума.</p>",

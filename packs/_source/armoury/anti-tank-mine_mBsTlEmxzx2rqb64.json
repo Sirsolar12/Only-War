@@ -3,7 +3,7 @@
   "_key": "!items!mBsTlEmxzx2rqb64",
   "name": "Противотанковая мина",
   "type": "weapon",
-  "img": "icons/svg/explosion.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "anti-tank-mine",
     "description": "<p>Противотанковая мина — взрывчатый боеприпас Муниторума.</p>",

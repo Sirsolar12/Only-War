@@ -3,7 +3,7 @@
   "_key": "!items!5ZFmm23UgzqaQIH3",
   "name": "Болт-пистолет",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/bolter.svg",
   "system": {
     "slug": "bolt-pistol",
     "description": "<p>Болт-пистолет — стандартное вооружение Арсенала Империума.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!pZm3QORVmD506Evr",
   "name": "Кулак-крушитель (Огринский кастет)",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "s5-crusher-fist",
     "description": "<p>Массивная гидравлическая силовая перчатка Вышибал-огринов, превращающая удар кулака в танковый таран.</p>",

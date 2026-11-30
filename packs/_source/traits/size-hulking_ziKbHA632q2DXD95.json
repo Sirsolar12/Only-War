@@ -3,7 +3,7 @@
   "_key": "!items!ziKbHA632q2DXD95",
   "name": "Размер (5)",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "size-hulking",
     "description": "<p>Крупный размер (огрин, орк-ноб, космодесантник): +10 на попадание по существу, -10 к Скрытности, скорость БЛ + 1.</p>",

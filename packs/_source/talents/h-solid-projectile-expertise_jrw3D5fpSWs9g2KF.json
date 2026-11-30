@@ -3,7 +3,7 @@
   "_key": "!items!jrw3D5fpSWs9g2KF",
   "name": "Знаток стаб-оружия",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-solid-projectile-expertise",
     "description": "<p>Перезарядка стаб-оружия сразу после устранения Осечки выполняется как Свободное действие.</p>",

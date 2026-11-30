@@ -3,7 +3,7 @@
   "_key": "!items!8ikM1mPcl3XKjWwL",
   "name": "Алхимический прометий",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "s6-alchemical-promethium",
     "description": "<p>Зеленоватая алхимическая огнесмесь полков химзащиты: горит даже под водой и разъедает керамитовую броню (+2 урона, +2 ББ, Едкое).</p>",

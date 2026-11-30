@@ -1,14 +1,60 @@
 import { ONLY_WAR, SYSTEM_ID } from "../config.mjs";
-import { placeAreaRegion } from "../canvas/regions.mjs";
+import { placeAreaRegion, shiftRegionByMeters } from "../canvas/regions.mjs";
 import {
   computeCreatureDamageApplication,
   computeVehicleDamageApplication,
   evaluateForceFieldRoll
 } from "../helpers/combat-rules.mjs";
 import { evaluateD100 } from "../helpers/rules.mjs";
-import { rollDamageFromState, rollWarpTable } from "./rolls.mjs";
+import { resolveOpposedTest } from "../helpers/test-resolution.mjs";
+import {
+  computeGraviticBonus,
+  computeSanctifiedTaintedModifiers,
+  computeScatterOffset,
+  resolveConcussiveHit,
+  resolveCorrosiveShred,
+  resolveCripplingEffect,
+  resolveFlameHit,
+  resolveHallucinogenicHit,
+  resolveHaywireField,
+  resolveShockingHit,
+  resolveSnareHit,
+  resolveToxicHit
+} from "../helpers/weapon-qualities.mjs";
+import {
+  rollCriticalInjury,
+  rollDamageFromState,
+  rollExtendedTest,
+  rollReactionTest,
+  rollWarpTable
+} from "./rolls.mjs";
+import {
+  computeOpposedPsychicDefense,
+  resolveForceWeaponChannel
+} from "../helpers/psykana-automation.mjs";
+import { computePassiveSurvivabilityModifiers } from "../helpers/talent-automation.mjs";
+import {
+  evaluateCreatureTraitProfile,
+  evaluateWarpInstabilityCheck
+} from "../helpers/trait-order-automation.mjs";
+import {
+  degradeCoverAp,
+  evaluateCoverProtection
+} from "../helpers/cover-environment.mjs";
+import {
+  computeAttackFacing,
+  computeHordeMagnitudeLoss,
+  resolveVehicleCriticalHit,
+  resolveWatercraftHullBreach
+} from "../helpers/vehicle-combat.mjs";
 
 const SOCKET_CHANNEL = `system.${SYSTEM_ID}`;
+
+const TPL = {
+  test: "systems/only-war/templates/chat/test-card.hbs",
+  attack: "systems/only-war/templates/chat/attack-card.hbs",
+  psychic: "systems/only-war/templates/chat/psychic-card.hbs"
+};
 
 /**
  * Resolve target Actors for damage application:
@@ -22,13 +68,28 @@ function resolveTargetActors(filterFn) {
 }
 
 /**
- * Apply a single Creature hit (checking Force Field, AP, Pen, TB, Wounds, and Critical overflow).
+ * Resolve Defender Actor for Dodge / Parry / Opposed reactions:
+ * prefers controlled tokens, falling back to `game.user.character`.
+ */
+function resolveDefenderActor() {
+  const controlled = (globalThis.canvas?.tokens?.controlled ?? [])
+    .map(t => t.actor)
+    .filter(a => a && (a.type === "character" || a.type === "npc"));
+  if (controlled.length > 0) return controlled[0];
+  if (game.user?.character) return game.user.character;
+  ui?.notifications?.warn(game.i18n.localize("ONLY_WAR.Notify.selectOrTargetCreature"));
+  return null;
+}
+
+/**
+ * Apply a single Creature hit (checking Force Field, Cover AP, Armour, Corrosive, Gravitic,
+ * Sanctified/Tainted, Pen, TB, Wounds, First Aid reset, and Critical overflow auto-lookup).
  */
 export async function applyCreatureHitToActor(targetActor, damageState, hitIndex = 0) {
   const hit = damageState.hits?.[hitIndex];
   if (!targetActor || !hit) return;
 
-  // If the current client does not own the target Actor, delegate via system socket to active GM
+  // Delegate via system socket if not owner
   if (!targetActor.isOwner) {
     game.socket?.emit(SOCKET_CHANNEL, {
       action: "applyCreatureDamage",
@@ -63,27 +124,103 @@ export async function applyCreatureHitToActor(targetActor, damageState, hitIndex
     }
   }
 
-  // 2. Compute Armour, Penetration, Toughness Bonus, and Net Damage
+  // 2. Compute Armour, Dual-Mode Cover + Degradation, Weapon Quality modifiers, Penetration, Toughness Bonus, and Net Damage
   const loc = hit.location || "body";
   const locArmour = targetActor.system.armour?.[loc];
+  const qualities = damageState.qualities ?? {};
+  const rawCoverAp = Number(targetActor.system.combatState?.coverAp ?? 0);
+  const coverEval = evaluateCoverProtection({
+    coverAp: rawCoverAp,
+    coverage: rawCoverAp >= 32 ? "enclosed" : (rawCoverAp >= 12 ? "high" : "partial"),
+    hitLocation: loc,
+    isProne: Boolean(targetActor.statuses?.has?.("prone")),
+    ignoresCover: Boolean(qualities.spray || qualities.warpWeapon)
+  });
+  const coverAp = coverEval.effectiveCoverAp;
+  const effectiveAp = (locArmour?.armorPoints ?? 0) + coverAp;
   const charT = targetActor.system.characteristics?.t;
 
+  if (coverAp > 0 && targetActor.system.combatState) {
+    const deg = degradeCoverAp({
+      currentCoverAp: rawCoverAp,
+      rawDamage: hit.totalDamage,
+      penetration: damageState.penetration ?? 0,
+      isExplosive: damageState.damageType === "explosive",
+      isWreckerOrMelta: Boolean(qualities.melta || qualities.wrecker)
+    });
+    if (deg.degradedBy > 0) {
+      await targetActor.update({ "system.combatState.coverAp": deg.nextCoverAp });
+    }
+  }
+
+  // Sanctified / Tainted / Warp Weapon / Gravitic
+  const daemonicBonus = targetActor.system.traitsSummary?.daemonicBonus ?? 0;
+  const attackerActor = damageState.actorUuid ? await fromUuid(damageState.actorUuid) : null;
+  const stMod = computeSanctifiedTaintedModifiers({
+    qualities,
+    isWarpDamage: damageState.damageType === "warp",
+    targetDaemonicBonus: daemonicBonus,
+    attackerCorruptionBonus: Math.floor((attackerActor?.system?.corruption?.points ?? 0) / 10),
+    attackerDaemonicBonus: attackerActor?.system?.traitsSummary?.daemonicBonus ?? 0
+  });
+  const gravMod = computeGraviticBonus({
+    hasGravitic: Boolean(qualities.gravitic),
+    targetLocationAp: effectiveAp
+  });
+
+  // Corrosive AP shred
+  let corrosiveOverflow = 0;
+  if (qualities.corrosive) {
+    const shredRoll = await new Roll("1d10").evaluate();
+    const wornItem = targetActor.items.find(
+      i => i.type === "armour" && i.system.equipped && !i.system.forceField?.enabled && (i.system.locations?.[loc] ?? 0) > 0
+    );
+    const currentWornAp = locArmour?.worn ?? 0;
+    const prevDmg = Number(wornItem?.system?.locationDamage?.[loc] ?? 0);
+    const shred = resolveCorrosiveShred({
+      shredRoll: shredRoll.total,
+      currentLocationAp: currentWornAp,
+      currentLocationDamage: prevDmg
+    });
+    if (wornItem && shred.shreddedAp > 0) {
+      await wornItem.update({ [`system.locationDamage.${loc}`]: shred.nextLocationDamage });
+      await targetActor.toggleStatusEffect?.("corroded", { active: true });
+    }
+    corrosiveOverflow = shred.overflowAcidWounds;
+  }
+
+  const baseRawDamage = Number(hit.totalDamage || 0) + stMod.extraDamage + gravMod.bonusDamage;
+  const effectiveDaemonicTB = stMod.ignoreDaemonicTB ? 0 : daemonicBonus;
+  const baseTBWithoutDaemonic = Math.max(
+    0,
+    (locArmour?.toughnessBonus ?? charT?.bonus ?? 0) - (charT?.unnatural ?? 0) - daemonicBonus
+  );
+
   const applied = computeCreatureDamageApplication({
-    rawDamage: hit.totalDamage,
+    rawDamage: baseRawDamage,
     penetration: damageState.penetration ?? 0,
-    locationArmour: locArmour?.armorPoints ?? 0,
-    baseTB: (locArmour?.toughnessBonus ?? charT?.bonus ?? 0) - (charT?.unnatural ?? 0),
+    locationArmour: effectiveAp,
+    baseTB: baseTBWithoutDaemonic,
     unnaturalTB: charT?.unnatural ?? 0,
-    daemonicTB: 0,
+    daemonicTB: effectiveDaemonicTB,
     fellingRating: damageState.fellingRating ?? 0,
     hasRazorSharp: Boolean(damageState.hasRazorSharp),
     hitDoS: damageState.hitDoS ?? 1,
     isMeltaShortRange: Boolean(damageState.isMeltaShortRange),
-    isIgnoreArmour: damageState.damageType === "warp",
+    isIgnoreArmour: stMod.ignoreMundaneArmour,
     currentWounds: targetActor.system.wounds.value,
     currentCritical: targetActor.system.wounds.critical,
     righteousFury: hit.righteousFury
   });
+
+  const totalNetWounds = applied.netDamage + corrosiveOverflow;
+  const finalWounds = Math.max(0, targetActor.system.wounds.value - totalNetWounds);
+
+  // True Grit reduces incoming Critical Damage increase by TB (min 1)
+  const prevCrit = targetActor.system.wounds.critical ?? 0;
+  const critIncrease = Math.max(0, applied.newCritical - prevCrit);
+  const surv = computePassiveSurvivabilityModifiers(targetActor, { incomingCritical: critIncrease });
+  const adjustedNewCritical = critIncrease > 0 ? prevCrit + surv.reducedCritical : applied.newCritical;
 
   // Optional Troop instant kill on Righteous Fury (Core p. 16)
   const instantKillTroop = Boolean(
@@ -93,17 +230,86 @@ export async function applyCreatureHitToActor(targetActor, damageState, hitIndex
       && targetActor.system.autoKillOnRighteousFury
   );
 
-  await targetActor.update({
-    "system.wounds.value": instantKillTroop ? 0 : applied.newWounds,
-    "system.wounds.critical": applied.newCritical
-  });
+  // Warp Instability check for Daemons suffering >= 1 net wound
+  let warpBanished = false;
+  let postInstabilityWounds = instantKillTroop ? 0 : finalWounds;
+  const traitProf = evaluateCreatureTraitProfile(targetActor);
+  if (totalNetWounds > 0 && traitProf.hasWarpInstability && postInstabilityWounds > 0) {
+    const wpRoll = await new Roll("1d100").evaluate();
+    const instab = evaluateWarpInstabilityCheck({
+      wpRoll: wpRoll.total,
+      wpTotal: targetActor.system.characteristics?.wp?.total ?? 30,
+      currentWounds: postInstabilityWounds
+    });
+    if (!instab.passed) {
+      postInstabilityWounds = instab.remainingWounds;
+      warpBanished = instab.banished;
+    }
+  }
 
-  if (instantKillTroop || (applied.newWounds <= 0 && applied.newCritical >= 10)) {
+  const updates = {
+    "system.wounds.value": postInstabilityWounds,
+    "system.wounds.critical": adjustedNewCritical
+  };
+
+  // Horde Magnitude Loss & Rout Test check
+  if (targetActor.type === "npc" && targetActor.system.horde?.isHorde && totalNetWounds > 0) {
+    const hordeRes = computeHordeMagnitudeLoss({
+      baseHitsDealingDamage: 1,
+      blastRating: qualities.blast?.value ?? 0,
+      isFlameOrSpray: Boolean(qualities.flame || qualities.spray),
+      isExplosive: damageState.damageType === "explosive",
+      hasPowerField: Boolean(qualities.powerField),
+      righteousFuryTriggers: hit.righteousFury ? 1 : 0,
+      currentMagnitude: targetActor.system.horde.magnitude.value,
+      maxMagnitude: targetActor.system.horde.magnitude.max
+    });
+    updates["system.horde.magnitude.value"] = hordeRes.nextMagnitude;
+    if (hordeRes.triggersRoutTest) {
+      await targetActor.rollCharacteristic?.("wp", {
+        situationalMod: hordeRes.majorRoutPenalty,
+        skipDialog: true,
+        title: `${targetActor.name} — Rout Test`
+      });
+    }
+  }
+  if (totalNetWounds > 0 && targetActor.system.combatState) {
+    updates["system.combatState.firstAidReceived"] = false;
+  }
+
+  // Crippling (X)
+  if (qualities.crippling?.value > 0 && totalNetWounds > 0 && targetActor.system.combatState) {
+    const crip = resolveCripplingEffect({ netWounds: totalNetWounds, cripplingRating: qualities.crippling.value });
+    updates["system.combatState.crippledRating"] = Math.max(
+      targetActor.system.combatState.crippledRating ?? 0,
+      crip.crippledRating
+    );
+    await targetActor.toggleStatusEffect?.("crippled", { active: true });
+  }
+
+  await targetActor.update(updates);
+
+  // Concussive auto-Prone when raw damage > Target SB
+  if (qualities.concussive && baseRawDamage > (targetActor.system.characteristics?.s?.bonus ?? 3)) {
+    await targetActor.toggleStatusEffect?.("prone", { active: true });
+  }
+
+  if (instantKillTroop || warpBanished || (postInstabilityWounds <= 0 && adjustedNewCritical >= 10)) {
     await targetActor.toggleStatusEffect?.("dead", { active: true });
   }
 
+  // Auto-roll Critical Table when Critical Damage increases or Righteous Fury triggers!
+  if (!instantKillTroop && !warpBanished && (adjustedNewCritical > prevCrit || applied.triggersRighteousFuryCrit)) {
+    const critTotal = Math.max(1, adjustedNewCritical || hit.critRoll || 1);
+    await rollCriticalInjury(targetActor, {
+      damageType: damageState.damageType || "impact",
+      hitLocation: loc,
+      criticalTotal: stMod.doubleDaemonCrit ? critTotal * 2 : critTotal
+    });
+  }
+
   ui?.notifications?.info(
-    `${targetActor.name}: −${applied.netDamage} ${game.i18n.localize("ONLY_WAR.Actor.base.FIELDS.wounds.label")} (${applied.newWounds}/${targetActor.system.wounds.max})`
+    `${targetActor.name}: −${totalNetWounds} ${game.i18n.localize("ONLY_WAR.Actor.base.FIELDS.wounds.label")} (${updates["system.wounds.value"]}/${targetActor.system.wounds.max})`
   );
 }
 
@@ -115,6 +321,15 @@ export async function applyVehicleHitToActor(targetVehicle, damageState, hitInde
   if (!targetVehicle || !hit) return;
 
   let facing = explicitFacing;
+  if (!facing) {
+    // Auto-calculate Facing from Attacker Token -> Vehicle Token geometry if both tokens are on canvas!
+    const atkActor = damageState.actorUuid ? await fromUuid(damageState.actorUuid) : null;
+    const atkTok = atkActor?.getActiveTokens?.()?.[0];
+    const vehTok = targetVehicle.getActiveTokens?.()?.[0];
+    if (atkTok?.center && vehTok?.center) {
+      facing = computeAttackFacing(atkTok.center, vehTok.center, vehTok.document?.rotation ?? 0);
+    }
+  }
   if (!facing) {
     const { DialogV2 } = foundry.applications.api;
     const content = `
@@ -171,6 +386,30 @@ export async function applyVehicleHitToActor(targetVehicle, damageState, hitInde
     "system.structuralIntegrity.critical": applied.newCritical
   });
 
+  if (applied.newCritical > (targetVehicle.system.structuralIntegrity.critical ?? 0) || applied.triggersRighteousFuryCrit) {
+    const vCrit = resolveVehicleCriticalHit({ hitLocation: hit.vehicleLocation || "hull", critTotal: Math.max(1, applied.newCritical) });
+    const critUpdates = {};
+    if (vCrit.immobilised) critUpdates["system.status.immobilised"] = true;
+    if (vCrit.onFire) critUpdates["system.status.onFire"] = true;
+    if (vCrit.outOfControl) critUpdates["system.status.outOfControl"] = true;
+    if (Object.keys(critUpdates).length > 0) await targetVehicle.update(critUpdates);
+  }
+
+  if (targetVehicle.system.locomotion === "watercraft" && applied.netDamage > 0) {
+    const sink = resolveWatercraftHullBreach({
+      currentSinkingProgress: targetVehicle.system.sinkingProgress ?? 0,
+      hullBreached: true
+    });
+    await targetVehicle.update({ "system.sinkingProgress": sink.sinkingProgress });
+  }
+
+  if (applied.newCritical > 0 || applied.triggersRighteousFuryCrit) {
+    await rollCriticalInjury(targetVehicle, {
+      vehicleLocation: "hull",
+      criticalTotal: Math.max(1, applied.newCritical || hit.critRoll || 1)
+    });
+  }
+
   ui?.notifications?.info(
     `${targetVehicle.name}: −${applied.netDamage} ${game.i18n.localize("ONLY_WAR.Actor.Vehicle.FIELDS.structuralIntegrity.label")} (${applied.newSI}/${targetVehicle.system.structuralIntegrity.max})`
   );
@@ -200,7 +439,7 @@ async function handleFateReroll(message) {
   });
 
   const content = await foundry.applications.handlebars.renderTemplate(
-    "systems/only-war/templates/chat/test-card.hbs",
+    TPL.test,
     {
       title: `${state.title || state.weaponName || state.powerName} (${game.i18n.localize("ONLY_WAR.Roll.fateReroll")})`,
       subtitle: state.subtitle || state.attackModeLabel || state.modeLabel || "",
@@ -208,6 +447,7 @@ async function handleFateReroll(message) {
       effectiveTarget: state.effectiveTarget,
       ...outcome,
       breakdown: state.breakdown ?? [],
+      canFateExtraDoS: outcome.success && (actor.system.fate?.value ?? 0) > 0,
       canFateReroll: false
     }
   );
@@ -215,8 +455,231 @@ async function handleFateReroll(message) {
   await newRoll.toMessage({
     speaker: ChatMessage.implementation.getSpeaker({ actor }),
     content,
-    flags: { [SYSTEM_ID]: { state: { ...state, rerolled: true } } }
+    flags: { [SYSTEM_ID]: { state: { ...state, ...outcome, rollTotal: newRoll.total, rerolled: true } } }
   });
+}
+
+/**
+ * Spend 1 Fate Point after a successful roll to gain +1 Degree of Success (`+1 СУ`).
+ */
+async function handleFateExtraDoS(message) {
+  const rawState = message.getFlag(SYSTEM_ID, "state");
+  if (!rawState || !rawState.success || rawState.fateExtraUsed) return;
+  const state = foundry.utils.deepClone(rawState);
+  const actor = state.actorUuid ? await fromUuid(state.actorUuid) : null;
+  if (!actor?.isOwner) return;
+
+  const ok = await actor.spendFate?.("extraDoS");
+  if (!ok) return;
+
+  state.fateExtraUsed = true;
+  state.dos = Number(state.dos || 1) + 1;
+
+  const tpl = state.kind === "attack" ? TPL.attack : (state.kind === "psychic" ? TPL.psychic : TPL.test);
+  const content = await foundry.applications.handlebars.renderTemplate(tpl, {
+    ...state,
+    canFateExtraDoS: false,
+    canFateReroll: false
+  });
+  await message.update({ content, flags: { [SYSTEM_ID]: { state } } });
+}
+
+/**
+ * Handle Defender Dodge / Parry reaction on an Attack Card, reducing `hitCount` & `hitLocations` before soak!
+ */
+async function handleReaction(message, reactionKind) {
+  const rawState = message.getFlag(SYSTEM_ID, "state");
+  if (!rawState) return;
+  const defender = resolveDefenderActor();
+  if (!defender) return;
+
+  const res = await rollReactionTest(defender, reactionKind, rawState);
+  if (!res) return;
+
+  const state = foundry.utils.deepClone(rawState);
+  state.hitCount = res.remainingHits;
+  state.hitLocations = res.remainingLocations;
+  state.hitLocationLabels = state.hitLocations.map(k => game.i18n.localize(ONLY_WAR.HIT_LOCATIONS[k]?.label ?? "ONLY_WAR.HitLocation.body"));
+  state.hitLocationsJoined = state.hitLocationLabels.join(", ");
+  state.canRollDamage = res.remainingHits > 0;
+
+  const skillLabel = game.i18n.localize(reactionKind === "parry" ? "ONLY_WAR.Skill.parry" : "ONLY_WAR.Skill.dodge");
+  state.reactionSummary = `${res.defenderName} (${skillLabel} ${res.rollTotal}/${res.effectiveTarget}) — ${
+    res.fullyEvaded
+      ? game.i18n.localize("ONLY_WAR.Roll.reactionEvadedAll")
+      : `${game.i18n.localize("ONLY_WAR.Roll.hits")}: ${res.remainingHits}`
+  }${res.powerFieldNote ?? ""}`;
+
+  const content = await foundry.applications.handlebars.renderTemplate(TPL.attack, state);
+  await message.update({ content, flags: { [SYSTEM_ID]: { state } } });
+}
+
+/**
+ * Roll Scatter Diagram 8-1 on a missed Thrown / Blast / Indirect attack and shift any placed Region!
+ */
+async function handleScatter(message) {
+  const rawState = message.getFlag(SYSTEM_ID, "state");
+  if (!rawState) return;
+  const state = foundry.utils.deepClone(rawState);
+  const attacker = state.actorUuid ? await fromUuid(state.actorUuid) : null;
+
+  const dirRoll = await new Roll("1d10").evaluate();
+  const indirectRating = Number(state.indirectRating || 0);
+  const distRoll = await new Roll(indirectRating > 0 ? `${indirectRating}d10` : "1d5").evaluate();
+
+  const scatter = computeScatterOffset({
+    directionRoll: dirRoll.total,
+    distanceMeters: distRoll.total,
+    indirectRating,
+    indirectDiceTotal: indirectRating > 0 ? distRoll.total : null,
+    perceptionBonus: attacker?.system?.characteristics?.per?.bonus ?? 3
+  });
+
+  state.scatterSummary = `${game.i18n.localize(scatter.directionLabel)} — ${scatter.finalDistanceMeters}m`;
+  state.canScatter = false;
+
+  if (state.placedRegionUuid) {
+    const regionDoc = await fromUuid(state.placedRegionUuid);
+    if (regionDoc) await shiftRegionByMeters(regionDoc, scatter.dxMeters, scatter.dyMeters, { autoTarget: true });
+  }
+
+  const content = await foundry.applications.handlebars.renderTemplate(TPL.attack, state);
+  await message.update({ content, flags: { [SYSTEM_ID]: { state } } });
+}
+
+/**
+ * Handle Opposed Test reply from a selected defender token against a Test/Psychic card!
+ */
+async function handleReplyOpposed(message) {
+  const rawState = message.getFlag(SYSTEM_ID, "state");
+  if (!rawState) return;
+  const defender = resolveDefenderActor();
+  if (!defender) return;
+
+  const state = foundry.utils.deepClone(rawState);
+  const attacker = state.actorUuid ? await fromUuid(state.actorUuid) : null;
+  const charKey = state.opposedCharKey || "wp";
+  const skillKey = state.opposedSkillKey || "";
+
+  let defTarget = defender.system.characteristics?.[charKey]?.total ?? 30;
+  let defUnnaturalDoS = defender.system.characteristics?.[charKey]?.unnaturalDoS ?? 0;
+  if (skillKey) {
+    const skInfo = defender.getSkillTarget(skillKey);
+    defTarget = skInfo.target;
+    defUnnaturalDoS = skInfo.unnaturalDoS;
+  } else if (state.kind === "psychic") {
+    const psyDef = computeOpposedPsychicDefense({
+      defender,
+      baseCharacteristicTotal: defTarget
+    });
+    defTarget = psyDef.effectiveTarget;
+  }
+
+  const roll = await new Roll("1d100").evaluate();
+  const defOutcome = evaluateD100(roll.total, Math.max(1, Math.min(100, defTarget)), { unnaturalDoS: defUnnaturalDoS });
+
+  const opposed = resolveOpposedTest(
+    { success: state.success, dos: state.dos, dof: state.dof },
+    defOutcome,
+    {
+      attackerCharBonus: attacker?.system?.characteristics?.[state.charKey || "wp"]?.bonus ?? 3,
+      defenderCharBonus: defender.system.characteristics?.[charKey]?.bonus ?? 3
+    }
+  );
+
+  const winnerName = opposed.winner === "attacker"
+    ? (attacker?.name ?? "Attacker")
+    : (opposed.winner === "defender" ? defender.name : game.i18n.localize("ONLY_WAR.Roll.opposedTie"));
+
+  state.opposedOutcomeText = `${defender.name} (${roll.total}/${defTarget}) → ${winnerName} (${opposed.netDoS} ${game.i18n.localize("ONLY_WAR.Roll.dosAbbr")})`;
+  const tpl = state.kind === "psychic" ? TPL.psychic : TPL.test;
+  const content = await foundry.applications.handlebars.renderTemplate(tpl, state);
+  await message.update({ content, flags: { [SYSTEM_ID]: { state } } });
+}
+
+/**
+ * Handle 1-click Weapon Quality Save / Effect buttons (`flame`, `shocking`, `concussive`, `toxic`, `snare`, `hallucinogenic`, `haywire`).
+ */
+async function handleQualitySave(qualityKey, rating = 0) {
+  if (qualityKey === "haywire") {
+    const roll = await new Roll("1d10").evaluate();
+    const hw = resolveHaywireField({ roll: roll.total, haywireRating: rating });
+    for (const v of resolveTargetActors(a => a.type === "vehicle")) {
+      await v.toggleStatusEffect?.("haywire", { active: true });
+    }
+    ui?.notifications?.info(`${game.i18n.localize("ONLY_WAR.Quality.haywire")} (${hw.total}): ${game.i18n.localize(`ONLY_WAR.Haywire.${hw.intensityKey}`)}`);
+    return;
+  }
+
+  const targets = resolveTargetActors(a => a.type === "character" || a.type === "npc");
+  if (!targets.length) {
+    ui?.notifications?.warn(game.i18n.localize("ONLY_WAR.Notify.selectOrTargetCreature"));
+    return;
+  }
+
+  for (const actor of targets) {
+    const r = await new Roll("1d100").evaluate();
+    if (qualityKey === "flame") {
+      const res = resolveFlameHit({ agRoll: r.total, targetAg: actor.system.characteristics?.ag?.total ?? 30 });
+      if (res.catchesFire) await actor.toggleStatusEffect?.("onFire", { active: true });
+      ui?.notifications?.info(`${actor.name} (${r.total}): ${res.catchesFire ? game.i18n.localize("ONLY_WAR.Status.onFire") : game.i18n.localize("ONLY_WAR.Roll.success")}`);
+    } else if (qualityKey === "shocking") {
+      const res = resolveShockingHit({
+        netWounds: 1,
+        tRoll: r.total,
+        targetT: actor.system.characteristics?.t?.total ?? 30,
+        locationArmour: actor.system.armour?.body?.armorPoints ?? 0
+      });
+      if (res.stunned) {
+        await actor.toggleStatusEffect?.("stunned", { active: true });
+        await actor.update({
+          "system.combatState.stunRounds": res.stunRounds,
+          "system.fatigue.value": (actor.system.fatigue?.value ?? 0) + res.fatigueGained
+        });
+      }
+    } else if (qualityKey === "concussive") {
+      const res = resolveConcussiveHit({
+        tRoll: r.total,
+        targetT: actor.system.characteristics?.t?.total ?? 30,
+        concussiveRating: rating,
+        rawDamage: 0,
+        targetSB: actor.system.characteristics?.s?.bonus ?? 3
+      });
+      if (res.stunned) {
+        await actor.toggleStatusEffect?.("stunned", { active: true });
+        await actor.update({ "system.combatState.stunRounds": res.stunRounds });
+      }
+    } else if (qualityKey === "toxic") {
+      const toxDmg = await new Roll("1d10").evaluate();
+      const res = resolveToxicHit({
+        netWounds: 1,
+        tRoll: r.total,
+        targetT: actor.system.characteristics?.t?.total ?? 30,
+        toxicRating: rating,
+        bonusDamageRoll: toxDmg.total
+      });
+      if (res.poisoned) {
+        await actor.update({ "system.wounds.value": Math.max(0, actor.system.wounds.value - res.extraUnsoakedWounds) });
+        ui?.notifications?.warn(`${actor.name}: −${res.extraUnsoakedWounds} (${game.i18n.localize("ONLY_WAR.Quality.toxic")})`);
+      }
+    } else if (qualityKey === "snare") {
+      const res = resolveSnareHit({
+        agRoll: r.total,
+        targetAg: actor.system.characteristics?.ag?.total ?? 30,
+        snareRating: rating
+      });
+      if (res.snared) await actor.toggleStatusEffect?.("snared", { active: true });
+    } else if (qualityKey === "hallucinogenic") {
+      const delRoll = await new Roll("1d10").evaluate();
+      const res = resolveHallucinogenicHit({
+        tRoll: r.total,
+        targetT: actor.system.characteristics?.t?.total ?? 30,
+        rating,
+        delusionRoll: delRoll.total
+      });
+      if (res.hallucinating) await actor.toggleStatusEffect?.("hallucinating", { active: true });
+    }
+  }
 }
 
 /**
@@ -255,15 +718,73 @@ export function registerChatHooks() {
           for (const t of targets) {
             await applyVehicleHitToActor(t, state, hitIndex);
           }
+        } else if (action === "applyCriticalInjury" && state?.lookup && !state.applied) {
+          const target = state.targetUuid ? await fromUuid(state.targetUuid) : resolveDefenderActor();
+          if (target?.applyCriticalInjury) {
+            await target.applyCriticalInjury(state.lookup, state.summaryText);
+            const nextState = foundry.utils.deepClone(state);
+            nextState.applied = true;
+            await message.update({ flags: { [SYSTEM_ID]: { state: nextState } } });
+          }
+        } else if (action === "reactDodge") {
+          await handleReaction(message, "dodge");
+        } else if (action === "reactParry") {
+          await handleReaction(message, "parry");
+        } else if (action === "rollScatter") {
+          await handleScatter(message);
+        } else if (action === "fateExtraDoS") {
+          await handleFateExtraDoS(message);
         } else if (action === "fateReroll") {
           await handleFateReroll(message);
+        } else if (action === "replyOpposed") {
+          await handleReplyOpposed(message);
+        } else if (action === "stepExtended" && state?.extendedState) {
+          const actor = state.actorUuid ? await fromUuid(state.actorUuid) : null;
+          if (actor) {
+            await rollExtendedTest(actor, {
+              skillKey: state.skillKey,
+              difficulty: state.difficulty,
+              situationalMod: state.situationalMod,
+              extendedState: state.extendedState
+            });
+          }
+        } else if (action === "qualitySave") {
+          await handleQualitySave(btn.dataset.quality, Number(btn.dataset.rating || 0));
+        } else if (action === "channelForce" && state) {
+          const attacker = state.actorUuid ? await fromUuid(state.actorUuid) : null;
+          const targets = resolveTargetActors(a => a.type === "character" || a.type === "npc");
+          if (attacker && targets.length > 0) {
+            const target = targets[0];
+            const pRoll = await new Roll("1d100").evaluate();
+            const tRoll = await new Roll("1d100").evaluate();
+            const d10Roll = await new Roll("5d10").evaluate();
+            const d10Faces = d10Roll.dice[0]?.results?.map(r => r.result) ?? [5, 5, 5, 5, 5];
+            const ch = resolveForceWeaponChannel({
+              psykerRoll: pRoll.total,
+              psykerWP: attacker.system.characteristics?.wp?.total ?? 40,
+              psykerWPB: attacker.system.characteristics?.wp?.bonus ?? 4,
+              targetRoll: tRoll.total,
+              targetWP: target.system.characteristics?.wp?.total ?? 30,
+              targetWPB: target.system.characteristics?.wp?.bonus ?? 3,
+              d10Results: d10Faces
+            });
+            if (ch.channeled) {
+              await target.update({ "system.wounds.value": Math.max(0, target.system.wounds.value - ch.extraUnsoakedWounds) });
+              ui?.notifications?.info(`${attacker.name} → ${target.name}: −${ch.extraUnsoakedWounds} (${game.i18n.localize("ONLY_WAR.Roll.channelForce")})`);
+            }
+          }
         } else if (action === "placeRegion") {
-          await placeAreaRegion({
+          const regionDoc = await placeAreaRegion({
             shapeType: btn.dataset.shape || "circle",
             radiusMeters: Number(btn.dataset.radius || 3),
             angle: Number(btn.dataset.angle || 30),
             label: state?.weaponName || "Only War AoE"
           });
+          if (regionDoc && state) {
+            const nextState = foundry.utils.deepClone(state);
+            nextState.placedRegionUuid = regionDoc.uuid;
+            await message.update({ flags: { [SYSTEM_ID]: { state: nextState } } });
+          }
         } else if (action === "rollPhenomena") {
           const actor = state?.actorUuid ? await fromUuid(state.actorUuid) : null;
           await rollWarpTable({ actor, modifier: Number(btn.dataset.mod || 0), isPerils: false });

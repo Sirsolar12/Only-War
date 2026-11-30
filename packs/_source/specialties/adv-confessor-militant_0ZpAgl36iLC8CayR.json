@@ -3,7 +3,7 @@
   "_key": "!items!0ZpAgl36iLC8CayR",
   "name": "Пастырь-эрудит",
   "type": "specialty",
-  "img": "icons/svg/combat.svg",
+  "img": "systems/only-war/assets/icons/specialty-star.svg",
   "system": {
     "slug": "adv-confessor-militant",
     "description": "<p><strong>Продвинутая специальность Адептус Министорум («Щит Человечества»).</strong> Учёный богослов и духовник полка, знающий слабости ксеносов и еретиков по древним трактатам и исцеляющий души солдат от безумия.</p>",

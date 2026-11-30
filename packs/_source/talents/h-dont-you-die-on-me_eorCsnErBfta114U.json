@@ -3,7 +3,7 @@
   "_key": "!items!eorCsnErBfta114U",
   "name": "Только попробуй сдохнуть!",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-dont-you-die-on-me",
     "description": "<p>Позволяет успешным тестом «Медики» вернуть к жизни союзника, погибшего от кровопотери или критического шока не более БИ раундов назад.</p>",

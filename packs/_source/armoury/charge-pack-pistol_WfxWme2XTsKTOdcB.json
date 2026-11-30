@@ -3,7 +3,7 @@
   "_key": "!items!WfxWme2XTsKTOdcB",
   "name": "Батарея (пистолетная)",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "charge-pack-pistol",
     "description": "<p>Энергетическая батарея на 30 выстрелов лазпистолета.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!HbY1BKxBdUXn2k4k",
   "name": "Владение оружием (Силовое)",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "weapon-training-power",
     "description": "<p>Использование силового оружия без штрафа -20.</p>",

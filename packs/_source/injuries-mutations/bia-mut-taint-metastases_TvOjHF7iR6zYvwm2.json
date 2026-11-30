@@ -3,7 +3,7 @@
   "_key": "!items!TvOjHF7iR6zYvwm2",
   "name": "Метастазы скверны",
   "type": "injury",
-  "img": "icons/svg/biohazard.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "bia-mut-taint-metastases",
     "description": "<p>66–70: Плотные опухоли дают «Природную броню (2)» и позволяют зажимать в ране вражеские режущие клинки при успешном тесте Выносливости.</p>",

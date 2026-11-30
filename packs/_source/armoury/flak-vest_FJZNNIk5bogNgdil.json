@@ -3,7 +3,7 @@
   "_key": "!items!FJZNNIk5bogNgdil",
   "name": "Флак-жилет",
   "type": "armour",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "flak-vest",
     "description": "<p>Противоосколочный бронежилет для защиты корпуса (+1 ОБ против Взрывов).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!eBuAYZ9PaVZ3ClF6",
   "name": "Профессиональный стрелок",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-deadshot-professional",
     "description": "<p>Особенность «Точное» (+1к10 урона за ступени успеха при прицеливании) начинает работать у пистолетов, тяжёлого и станкового оружия.</p>",

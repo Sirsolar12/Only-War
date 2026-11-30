@@ -3,7 +3,7 @@
   "_key": "!items!ztq49oZ3Rh6qk5BV",
   "name": "Полк механизированной пехоты",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "mechanised-infantry",
     "description": "<p>Мотострелковые подразделения «Бронированного кулака», идущие в бой на БМП «Химера».</p>",

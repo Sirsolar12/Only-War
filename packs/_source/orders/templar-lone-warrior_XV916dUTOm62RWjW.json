@@ -3,7 +3,7 @@
   "_key": "!items!XV916dUTOm62RWjW",
   "name": "Одиночка",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "templar-lone-warrior",
     "description": "<p><strong>Пассивное улучшение (200 ОО):</strong> когда храмовник сражается без товарища, он добавляет половину своего базового Пси-рейтинга (округляя вверх) к броскам Инициативы.</p>",
@@ -28,7 +28,33 @@
       "page": "28"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "eupbPDeNSV0L0hDD",
+      "_key": "!items.effects!XV916dUTOm62RWjW.eupbPDeNSV0L0hDD",
+      "name": "Одиночка",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 15100,
   "ownership": {

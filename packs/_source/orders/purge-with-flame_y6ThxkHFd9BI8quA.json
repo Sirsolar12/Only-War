@@ -3,7 +3,7 @@
   "_key": "!items!y6ThxkHFd9BI8quA",
   "name": "Очистить огнём!",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "purge-with-flame",
     "description": "<p>Товарищ подаёт прометий под давлением: дистанция огнемёта персонажа увеличивается на +10 м, а враги получают -10 на Ловкость против возгорания.</p>",
@@ -28,7 +28,33 @@
       "page": "92"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "Bt7SO03QWJgViVFm",
+      "_key": "!items.effects!y6ThxkHFd9BI8quA.Bt7SO03QWJgViVFm",
+      "name": "Очистить огнём!",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 12000,
   "ownership": {

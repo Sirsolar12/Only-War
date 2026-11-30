@@ -3,7 +3,7 @@
   "_key": "!items!b7e7fG7RjWbfQo3n",
   "name": "Громогласное проклятие",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-thunderous-denunciation",
     "description": "<p>Гневная проповедь за Полное действие заставляет всех врагов в пределах слышимости пройти тест Страха (2) (или Страха (3) за Очко Судьбы).</p>",

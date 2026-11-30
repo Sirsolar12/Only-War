@@ -3,7 +3,7 @@
   "_key": "!items!6ML06sIO1vtCCTkG",
   "name": "Ремонтно-эвакуационный полк",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "salvage-and-recovery-regiment",
     "description": "<p>Инженерно-ремонтные части на тягачах БРЭМ «Атлант», возвращающие подбитые танки в строй прямо под огнём врага (+10 к ремонту техники).</p>",

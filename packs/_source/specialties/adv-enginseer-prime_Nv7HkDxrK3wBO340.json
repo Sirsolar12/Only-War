@@ -3,7 +3,7 @@
   "_key": "!items!Nv7HkDxrK3wBO340",
   "name": "Машиновед-примас",
   "type": "specialty",
-  "img": "icons/svg/combat.svg",
+  "img": "systems/only-war/assets/icons/specialty-star.svg",
   "system": {
     "slug": "adv-enginseer-prime",
     "description": "<p><strong>Продвинутая специальность Адептус Механикус («Щит Человечества»).</strong> Старший фронтовой техножрец и повелитель когорты боевых и инженерных сервиторов, координирующий их единым когитаторным разумом.</p>",

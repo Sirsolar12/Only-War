@@ -3,7 +3,7 @@
   "_key": "!items!VF3m4Yl4NlBRLXec",
   "name": "Сверхтяжёлый",
   "type": "trait",
-  "img": "icons/svg/gears.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "super-heavy",
     "description": "<p>Колоссальный танк: игнорирует пересечённую местность и низкие преграды; включает «Неуклюжий».</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!U8S5RQfeCB3PH9mr",
   "name": "Силовой меч",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "power-sword",
     "description": "<p>Силовой меч — оружие ближнего боя (+ Бонус Силы к урону).</p>",

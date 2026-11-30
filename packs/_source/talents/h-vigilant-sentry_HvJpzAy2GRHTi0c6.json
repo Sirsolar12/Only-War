@@ -3,7 +3,7 @@
   "_key": "!items!HvJpzAy2GRHTi0c6",
   "name": "Неусыпный страж",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-vigilant-sentry",
     "description": "<p>Позволяет использовать Восприятие вместо Ловкости для инициативы и проверок при «Контроле сектора».</p>",

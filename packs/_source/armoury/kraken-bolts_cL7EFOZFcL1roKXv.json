@@ -3,7 +3,7 @@
   "_key": "!items!cL7EFOZFcL1roKXv",
   "name": "Болты «Кракен»",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "kraken-bolts",
     "description": "<p>Адамантиевый сердечник увеличивает ББ болтера до 8 и увеличивает дальность стрельбы на 50%.</p>",

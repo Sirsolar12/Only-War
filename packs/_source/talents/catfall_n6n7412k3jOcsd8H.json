@@ -3,7 +3,7 @@
   "_key": "!items!n6n7412k3jOcsd8H",
   "name": "Мягкое падение",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "catfall",
     "description": "<p>Уменьшает эффективную высоту падения на Бонус Ловкости метров; +20 к Акробатике при прыжках.</p>",

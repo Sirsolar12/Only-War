@@ -3,7 +3,7 @@
   "_key": "!items!FvT26GzepVkrANFu",
   "name": "Точный удар",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "precise-blow",
     "description": "<p>Объявленный удар в ближнем бою больше не несёт никакого штрафа (+0 вместо -10).</p>",

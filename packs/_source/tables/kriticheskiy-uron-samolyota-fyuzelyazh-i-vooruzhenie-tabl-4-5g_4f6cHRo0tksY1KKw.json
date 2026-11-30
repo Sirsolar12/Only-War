@@ -2,7 +2,7 @@
   "_id": "4f6cHRo0tksY1KKw",
   "_key": "!tables!4f6cHRo0tksY1KKw",
   "name": "Критический урон самолёта: Фюзеляж и вооружение (Табл. 4-5г)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Критические попадания в силовой набор корпуса, бомболюк и десантный отсек («Аэронавтика Империалис», Табл. 4-5).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1–2: Сотрясение корпуса",
       "description": "<p>Все пассажиры и стрелки проходят тест Ловкости (+0) или сбиты с ног внутри отсека.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "3–4: Заклинивший бомболюк / орудие",
       "description": "<p>Одно бортовое орудие или створки бомбоотсека выведены из строя до починки.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         3,
@@ -66,7 +66,7 @@
       "name": "5–6: Шрапнель в десантном отсеке",
       "description": "<p>1к5 случайных пассажиров несут 2к10 разрывного урона (ББ 4).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         5,
@@ -93,7 +93,7 @@
       "name": "7–8: Надломленный киль",
       "description": "<p>Броня всех проекций снижена на 1к5; любая Перегрузка грозит разрушением планера.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         7,
@@ -120,7 +120,7 @@
       "name": "9+: Детонация боекомплекта!",
       "description": "<p>Бомбы и снаряды внутри фюзеляжа взрываются разом, мгновенно уничтожая самолёт и всё живое на борту!</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         9,

@@ -3,7 +3,7 @@
   "_key": "!actors!lZXLhkVbRJVaChSc",
   "name": "Брат по оружию",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "classification": "troop",
     "characteristics": {
@@ -145,7 +145,7 @@
       "_key": "!actors.items!lZXLhkVbRJVaChSc.UzPksKVMvnXN3iA6",
       "name": "Призрачный лазган и штык",
       "type": "weapon",
-      "img": "icons/svg/gun.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "spectral-lasgun",
         "description": "<p>Призрачный лазган и штык</p>",
@@ -216,7 +216,7 @@
       "_key": "!actors.items!lZXLhkVbRJVaChSc.6wkIUcclFgNcDXgX",
       "name": "Потустороннее",
       "type": "trait",
-      "img": "icons/svg/aura.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "from-beyond",
         "description": "<p>Потустороннее</p>",
@@ -255,7 +255,7 @@
       "_key": "!actors.items!lZXLhkVbRJVaChSc.LJNbZXtjEKBTqU1G",
       "name": "Воплощённый кошмар",
       "type": "trait",
-      "img": "icons/svg/aura.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "stuff-of-nightmares",
         "description": "<p>Воплощённый кошмар</p>",

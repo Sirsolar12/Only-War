@@ -3,7 +3,7 @@
   "_key": "!items!CvwyxDbtWL2U5N3N",
   "name": "Владение оружием (Лазерное)",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "weapon-training-las",
     "description": "<p>Использование лазерного оружия всех классов (пистолеты, основное) без штрафа -20.</p>",

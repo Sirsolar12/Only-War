@@ -3,7 +3,7 @@
   "_key": "!items!vHGFgtxQRAxOegdt",
   "name": "Подражатель",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "mimic",
     "description": "<p>Позволяет точно воспроизводить чужой голос и манеру речи после часа наблюдения.</p>",

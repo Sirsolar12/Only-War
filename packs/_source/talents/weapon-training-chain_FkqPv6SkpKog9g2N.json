@@ -3,7 +3,7 @@
   "_key": "!items!FkqPv6SkpKog9g2N",
   "name": "Владение оружием (Цепное)",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "weapon-training-chain",
     "description": "<p>Использование цепных мечей, топоров и эвисцераторов без штрафа -20.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!LokGbx7EYbKxD65g",
   "name": "Кибернетический слух",
   "type": "cybernetic",
-  "img": "icons/svg/eye.svg",
+  "img": "systems/only-war/assets/icons/bionics.svg",
   "system": {
     "slug": "cybernetic-senses-hearing",
     "description": "<p>Защищает от звуковой глухоты; Хорошее качество даёт +10 к слуховой Бдительности и встроенный микро-вокс.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!cHiRXH7f0hJkqqST",
   "name": "Модификация машины: Дымовые гранатомёты",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s5-veh-smoke-launchers",
     "description": "<p>Однократный залп окутывает машину плотным дымом (Дым 6), давая укрытие и -20 к попаданиям врага.</p>",

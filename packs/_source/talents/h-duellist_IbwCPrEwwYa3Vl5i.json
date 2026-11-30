@@ -3,7 +3,7 @@
   "_key": "!items!IbwCPrEwwYa3Vl5i",
   "name": "Поединщик",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-duellist",
     "description": "<p>В рукопашном поединке один на один без посторонних бойцов даёт бонус к попаданию и Парированию.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!p3lIGUHLStLmPFRM",
   "name": "Чёрный прометий",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "s6-black-promethium",
     "description": "<p>Густая неочищенная смесь, окутывающая поражённый сектор плотным чёрным дымом («Дымовое (4)») и трудносбиваемым пламенем (−20 к тушению).</p>",

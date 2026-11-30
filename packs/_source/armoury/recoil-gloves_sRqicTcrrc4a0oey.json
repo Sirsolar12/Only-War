@@ -3,7 +3,7 @@
   "_key": "!items!sRqicTcrrc4a0oey",
   "name": "Перчатки гашения отдачи",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "recoil-gloves",
     "description": "<p>Позволяют стрелять из основного оружия одной рукой без штрафа -20.</p>",

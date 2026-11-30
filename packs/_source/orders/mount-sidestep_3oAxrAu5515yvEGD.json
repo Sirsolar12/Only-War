@@ -3,7 +3,7 @@
   "_key": "!items!3oAxrAu5515yvEGD",
   "name": "Верховой манёвр: Отскок",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "mount-sidestep",
     "description": "<p>Реакция: напряжённый (-40, или -20 с «Искусным наездником») тест «Выживания» позволяет увести и всадника, и скакуна из-под атаки и сместиться на 2 м.</p>",
@@ -28,7 +28,33 @@
       "page": "125"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "U4EiHhZsFmB3f0K5",
+      "_key": "!items.effects!3oAxrAu5515yvEGD.U4EiHhZsFmB3f0K5",
+      "name": "Верховой манёвр: Отскок",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 10900,
   "ownership": {

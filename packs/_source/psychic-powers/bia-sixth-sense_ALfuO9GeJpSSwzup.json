@@ -3,7 +3,7 @@
   "_key": "!items!ALfuO9GeJpSSwzup",
   "name": "Шестое чувство",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "bia-sixth-sense",
     "description": "<p>Псайкер ощущает биение сердец и ток крови всех живых существ в радиусе 15 м × ПР сквозь дым, стены и укрытия, получая иммунитет к Внезапности от живых врагов и +10 к «Бдительности».</p>",

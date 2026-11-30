@@ -3,7 +3,7 @@
   "_key": "!actors!itpmgPVlFTru5NoY",
   "name": "Истребитель-бомбардировщик Хаоса «Коготь Ада»",
   "type": "vehicle",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/aircraft-valkyrie.svg",
   "system": {
     "category": "aircraft",
     "locomotion": "aircraft",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!itpmgPVlFTru5NoY.C4uomKrwvilJiWX5",
       "name": "Носовая спаренная лазпушка",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "helltalon-twin-lascannon",
         "description": "<p>Бортовое вооружение «Носовая спаренная лазпушка» (nose).</p>",
@@ -184,7 +184,7 @@
       "_key": "!actors.items!itpmgPVlFTru5NoY.sqPEBHOvOThXosps",
       "name": "Курсовая автопушка / гранатомёт «Опустошитель»",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/bolter.svg",
       "system": {
         "slug": "helltalon-havoc-autocannon",
         "description": "<p>Бортовое вооружение «Курсовая автопушка / гранатомёт «Опустошитель»» (wingLeft).</p>",
@@ -254,7 +254,7 @@
       "_key": "!actors.items!itpmgPVlFTru5NoY.JfdtTskc1DjixLKt",
       "name": "Проклятые зажигательные бомбы",
       "type": "weapon",
-      "img": "icons/svg/explosion.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "helltalon-incendiary-bombs",
         "description": "<p>Бортовое вооружение «Проклятые зажигательные бомбы» (bombBay).</p>",
@@ -330,7 +330,7 @@
       "_key": "!actors.items!itpmgPVlFTru5NoY.Mz6a6ZpGlg2vJo7q",
       "name": "Самолёт",
       "type": "trait",
-      "img": "icons/svg/wing.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "aircraft-trait-aircraft",
         "description": "<p>Самолёт</p>",

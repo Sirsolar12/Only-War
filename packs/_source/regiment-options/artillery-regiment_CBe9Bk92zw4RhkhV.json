@@ -3,7 +3,7 @@
   "_key": "!items!CBe9Bk92zw4RhkhV",
   "name": "Артиллерийский полк",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "artillery-regiment",
     "description": "<p>Полки дальнобойной огневой поддержки, вооружённые батареями «Василисков», тяжёлых миномётов и гаубиц «Сотрясатель».</p>",

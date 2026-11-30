@@ -3,7 +3,7 @@
   "_key": "!items!RvSMeXOKJjSdh48g",
   "name": "Печать Отродья",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "mutation-chaos-spawn-seed",
     "description": "<p>Рассудок и плоть трещат по швам: Интеллект, Восприятие и Товарищество снижаются на 1к10, но персонаж получает «Регенерацию (1)».</p>",

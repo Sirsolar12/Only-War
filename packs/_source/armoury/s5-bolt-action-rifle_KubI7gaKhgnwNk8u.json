@@ -3,7 +3,7 @@
   "_key": "!items!KubI7gaKhgnwNk8u",
   "name": "Винтовка с продольно-скользящим затвором",
   "type": "weapon",
-  "img": "icons/svg/gun.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s5-bolt-action-rifle",
     "description": "<p>Простая и безотказная магазинная винтовка фронтирных и аграрных миров.</p>",

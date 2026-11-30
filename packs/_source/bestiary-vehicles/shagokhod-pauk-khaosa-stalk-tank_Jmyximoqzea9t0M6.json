@@ -3,7 +3,7 @@
   "_key": "!actors!Jmyximoqzea9t0M6",
   "name": "Шагоход-паук Хаоса («Сталк-танк»)",
   "type": "vehicle",
-  "img": "icons/svg/tank.svg",
+  "img": "systems/only-war/assets/icons/tank-chimera.svg",
   "system": {
     "category": "walker",
     "locomotion": "walker",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!Jmyximoqzea9t0M6.Pk4grUFETdRUMiLd",
       "name": "Спаренные импульсные мультилазеры",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "pulse-lasers",
         "description": "<p>Бортовое орудие «Спаренные импульсные мультилазеры».</p>",
@@ -192,7 +192,7 @@
       "_key": "!actors.items!Jmyximoqzea9t0M6.voBfvuud7HyPP0tM",
       "name": "Шагоход",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "walker-vehicle",
         "description": "<p>Шагоход</p>",
@@ -231,7 +231,7 @@
       "_key": "!actors.items!Jmyximoqzea9t0M6.fxmF4CGVOZjpo4CE",
       "name": "Закрытый",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "enclosed",
         "description": "<p>Закрытый</p>",

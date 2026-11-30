@@ -3,7 +3,7 @@
   "_key": "!items!WPRNSB058jXCYR7H",
   "name": "Офицерское оружие",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sidearm",
     "description": "<p>Снижает штраф за одновременную атаку одноручным клинком и пистолетом на 10 (до 0 с Амбидекстрией).</p>",

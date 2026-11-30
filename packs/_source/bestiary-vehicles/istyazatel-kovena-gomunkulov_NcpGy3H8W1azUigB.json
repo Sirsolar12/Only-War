@@ -3,7 +3,7 @@
   "_key": "!actors!NcpGy3H8W1azUigB",
   "name": "Истязатель ковена гомункулов",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!NcpGy3H8W1azUigB.Or1R5ypMdu8GwkaG",
       "name": "Отравленные хирургические клинки",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "poisoned-blades",
         "description": "<p>Отравленные хирургические клинки</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!NcpGy3H8W1azUigB.JAA4qCLdm4avsPAS",
       "name": "Искорёженная плоть и костяные пластины",
       "type": "armour",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/only-war/assets/icons/flak-armour.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Искорёженная плоть и костяные пластины</p>",
@@ -300,7 +300,7 @@
       "_key": "!actors.items!NcpGy3H8W1azUigB.GR5opDhqun2g4Nvo",
       "name": "Сверхъестественная Выносливость (+2)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "unnatural-t",
         "description": "<p>Сверхъестественная Выносливость (+2)</p>",
@@ -339,7 +339,7 @@
       "_key": "!actors.items!NcpGy3H8W1azUigB.mLW6Kb120yeqAD23",
       "name": "Страх (1)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "fear",
         "description": "<p>Страх (1)</p>",

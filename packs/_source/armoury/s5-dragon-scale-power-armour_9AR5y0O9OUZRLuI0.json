@@ -3,7 +3,7 @@
   "_key": "!items!9AR5y0O9OUZRLuI0",
   "name": "Силовой доспех «Драконья чешуя»",
   "type": "armour",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "s5-dragon-scale-power-armour",
     "description": "<p>Древний силовой доспех магосов-военачальников Механикус (+2 к Бонусу Силы, БМУ-синхронизация).</p>",

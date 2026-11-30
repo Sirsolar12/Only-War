@@ -3,7 +3,7 @@
   "_key": "!items!hkf7c735Grvf0vDN",
   "name": "Устрашающее присутствие",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "galvanising-presence",
     "description": "<p>Применяя «Устрашение» (Командование), Комиссар воздействует на всё отделение (включая ИП) и считается имеющим «Страх (2)».</p>",
@@ -28,7 +28,33 @@
       "page": "84"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "8Xdpk8GM8XAWNtEL",
+      "_key": "!items.effects!hkf7c735Grvf0vDN.8Xdpk8GM8XAWNtEL",
+      "name": "Устрашающее присутствие",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 1600,
   "ownership": {

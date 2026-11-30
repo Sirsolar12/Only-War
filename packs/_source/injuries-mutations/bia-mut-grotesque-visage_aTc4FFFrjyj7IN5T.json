@@ -3,7 +3,7 @@
   "_key": "!items!aTc4FFFrjyj7IN5T",
   "name": "Гротеск",
   "type": "injury",
-  "img": "icons/svg/biohazard.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "bia-mut-grotesque-visage",
     "description": "<p>31–35: Чудовищная асимметрия и лоскутное лицо дают +20 к «Запугиванию», но делают мирное социальное общение почти невозможным.</p>",

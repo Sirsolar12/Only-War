@@ -3,7 +3,7 @@
   "_key": "!actors!Xbym4WtZQamGR463",
   "name": "Орочий «Смертолёт»",
   "type": "vehicle",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/aircraft-valkyrie.svg",
   "system": {
     "category": "aircraft",
     "locomotion": "skimmer",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!Xbym4WtZQamGR463.PvlMKFmQh4MGg4Zy",
       "name": "Спаренные ракетомёты «Смертолёта»",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/bolter.svg",
       "system": {
         "slug": "kopta-rokkits",
         "description": "<p>Бортовое вооружение «Спаренные ракетомёты «Смертолёта»» (nose).</p>",
@@ -181,7 +181,7 @@
       "_key": "!actors.items!Xbym4WtZQamGR463.pmz0NwjNd4fW2d28",
       "name": "Вращающиеся винты-мясорубки",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "kopta-blades",
         "description": "<p>Бортовое вооружение «Вращающиеся винты-мясорубки» (hull).</p>",
@@ -251,7 +251,7 @@
       "_key": "!actors.items!Xbym4WtZQamGR463.JvK2Q4DOi8QzdzQP",
       "name": "Режим глиссера",
       "type": "trait",
-      "img": "icons/svg/wing.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "aircraft-trait-skimmer-mode",
         "description": "<p>Режим глиссера</p>",

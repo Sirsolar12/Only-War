@@ -2,7 +2,7 @@
   "_id": "ov1qm6tbVvY3JwJv",
   "_key": "!tables!ov1qm6tbVvY3JwJv",
   "name": "Причуды товарища-огрина (Табл. 3-10)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Характер и привычки товарища-огрина («Щит Человечества», Табл. 3-10).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "01–12: Коллекционер блестяшек",
       "description": "<p>Собирает гильзы, пуговицы и значки в жестянку из-под пайка и страшно гордится ими.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "13–25: Бездонный желудок",
       "description": "<p>Постоянно жуёт грибные брикеты, ремешки или трофейные сапоги.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         13,
@@ -66,7 +66,7 @@
       "name": "26–38: Набожный верзила",
       "description": "<p>Носит на шее покорёженную крышку люка с намалёванной Аквилой и целует её перед боем.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         26,
@@ -93,7 +93,7 @@
       "name": "39–50: Боится темноты",
       "description": "<p>Жмётся плечом к «Боссу» в тёмных бункерах, тихо поскуливая, пока не включат фонарь.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         39,
@@ -120,7 +120,7 @@
       "name": "51–63: Любитель обнимашек",
       "description": "<p>Победно стискивает выживших сослуживцев в медвежьих объятиях после каждого боя.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         51,
@@ -147,7 +147,7 @@
       "name": "64–75: Считает на пальцах",
       "description": "<p>Старательно загибает огромные пальцы после каждого убитого врага (но сбивается после четырёх).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         64,
@@ -174,7 +174,7 @@
       "name": "76–88: Громовой хохот",
       "description": "<p>Заливисто гогочет при каждом взрыве и очереди тяжёлого стаббера.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         76,
@@ -201,7 +201,7 @@
       "name": "89–100: Верный пёс",
       "description": "<p>Спит поперёк входа в палатку своего персонажа, никого не подпуская без пароля.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         89,

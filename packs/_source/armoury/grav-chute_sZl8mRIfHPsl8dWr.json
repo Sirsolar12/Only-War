@@ -3,7 +3,7 @@
   "_key": "!items!sZl8mRIfHPsl8dWr",
   "name": "Гравишют",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "grav-chute",
     "description": "<p>Антигравитационный ранец для безопасного десантирования с орбиты или «Валькирии».</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!VR7I6OwST8ZgSenZ",
   "name": "Подрывной заряд (1 кг)",
   "type": "weapon",
-  "img": "icons/svg/explosion.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "demo-charge",
     "description": "<p>Подрывной заряд (1 кг) — взрывчатый боеприпас Муниторума.</p>",

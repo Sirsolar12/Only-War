@@ -3,7 +3,7 @@
   "_key": "!items!16zLLFyp36t2EF82",
   "name": "Инфернобомбы",
   "type": "weapon",
-  "img": "icons/svg/explosion.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s6-inferno-bombs",
     "description": "<p>Напалмово-прометиевые авиабомбы, превращающие целый квартал или линию траншей в бушующее море огня.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!3mqohXRocsYthZRS",
   "name": "Недреманное око",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "unblinking-watcher",
     "description": "<p>В контакте с товарищем действия «Контроль сектора» и «Огонь на подавление» Стража накрывают сектор 90° вместо обычных 45°.</p>",
@@ -28,7 +28,33 @@
       "page": "72"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "piToVg7XPL3VKGXW",
+      "_key": "!items.effects!3mqohXRocsYthZRS.piToVg7XPL3VKGXW",
+      "name": "Недреманное око",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 5600,
   "ownership": {

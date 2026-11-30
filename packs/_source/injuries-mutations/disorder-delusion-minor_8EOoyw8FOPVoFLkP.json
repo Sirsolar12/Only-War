@@ -3,7 +3,7 @@
   "_key": "!items!8EOoyw8FOPVoFLkP",
   "name": "Заблуждение (Малое)",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "disorder-delusion-minor",
     "description": "<p>Стойкое ложное убеждение (вера в особую миссию, заговор или неуязвимость): средний (+0) тест СВ, чтобы действовать вопреки ему.</p>",

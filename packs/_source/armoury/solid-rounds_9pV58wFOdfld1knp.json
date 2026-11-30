@@ -3,7 +3,7 @@
   "_key": "!items!9pV58wFOdfld1knp",
   "name": "Стандартные пули (обойма)",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "solid-rounds",
     "description": "<p>Стандартные патроны для стаб- и автооружия.</p>",

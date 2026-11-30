@@ -3,7 +3,7 @@
   "_key": "!items!6NmOj24GZd5ium0m",
   "name": "Имперский мир",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "imperial-world",
     "description": "<p><strong>Блаженное неведение:</strong> штраф -5 на все тесты умения «Запретное знание».</p><p><strong>Убей мутанта:</strong> талант «Ненависть (Мутанты)».</p>",

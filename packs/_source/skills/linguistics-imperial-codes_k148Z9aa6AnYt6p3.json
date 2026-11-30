@@ -3,7 +3,7 @@
   "_key": "!items!k148Z9aa6AnYt6p3",
   "name": "Язык (Имперские коды)",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "linguistics-imperial-codes",
     "description": "<p>Специализированное умение «Язык (Имперские коды)».</p>",

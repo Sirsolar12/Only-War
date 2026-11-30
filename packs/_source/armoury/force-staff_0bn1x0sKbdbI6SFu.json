@@ -3,7 +3,7 @@
   "_key": "!items!0bn1x0sKbdbI6SFu",
   "name": "Психосиловой посох",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "force-staff",
     "description": "<p>Психосиловой посох — оружие ближнего боя (+ Бонус Силы к урону).</p>",

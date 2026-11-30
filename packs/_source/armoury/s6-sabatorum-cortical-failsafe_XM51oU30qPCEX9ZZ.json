@@ -3,7 +3,7 @@
   "_key": "!items!XM51oU30qPCEX9ZZ",
   "name": "Ментальный предохранитель Сабаторума",
   "type": "cybernetic",
-  "img": "icons/svg/eye.svg",
+  "img": "systems/only-war/assets/icons/bionics.svg",
   "system": {
     "slug": "s6-sabatorum-cortical-failsafe",
     "description": "<p>Неизвлекаемый церебральный имплантат Оффицио Сабаторум, блокирующий выдачу секретов организации даже под пытками или телепатией.</p>",

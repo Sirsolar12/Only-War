@@ -3,7 +3,7 @@
   "_key": "!items!RpTBawDmNFrs1brI",
   "name": "Рождённый под седлом",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "mount-trait-born-mount",
     "description": "<p>Идеально выезженный строевой скакун даёт всаднику бонус +10 ко всем проверкам верховых манёвров.</p>",

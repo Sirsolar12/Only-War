@@ -3,7 +3,7 @@
   "_key": "!items!ovXRQp3Sd2dwYzwP",
   "name": "Миномётная мина: Зажигательная",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "s5-mortar-shell-incendiary",
     "description": "<p>Термитно-прометиевая мина для выжигания траншей и растительности.</p>",

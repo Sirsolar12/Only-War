@@ -3,7 +3,7 @@
   "_key": "!items!b2cey3PG1amkOKJW",
   "name": "Страдалец",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "jaded",
     "description": "<p>Мирские ужасы (трупы, кровь, пытки, ксеносы без ауры Варпа) не вызывают страха и не приносят очков безумия.</p>",

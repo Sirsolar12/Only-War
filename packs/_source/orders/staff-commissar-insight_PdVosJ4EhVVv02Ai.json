@@ -3,7 +3,7 @@
   "_key": "!items!PdVosJ4EhVVv02Ai",
   "name": "Озарение",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "staff-commissar-insight",
     "description": "<p><strong>Пассивное улучшение (300 ОО):</strong> на предпоходном инструктаже рутинный (+20) тест «Учёного знания (Тактика Империалис)» позволяет сформулировать второстепенную тактическую цель операции и добавить 2 дополнительных предмета в список запрашиваемого снаряжения.</p>",
@@ -28,7 +28,33 @@
       "page": "16"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "NooNMTunLCi2Vouh",
+      "_key": "!items.effects!PdVosJ4EhVVv02Ai.NooNMTunLCi2Vouh",
+      "name": "Озарение",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 14300,
   "ownership": {

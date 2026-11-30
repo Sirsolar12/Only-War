@@ -3,7 +3,7 @@
   "_key": "!actors!gAi2ZWyi6kX3h1rQ",
   "name": "Кибермастиф",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!gAi2ZWyi6kX3h1rQ.ae6f6V1XpL0EbMsZ",
       "name": "Пласталевые челюсти",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "steel-jaws",
         "description": "<p>Пласталевые челюсти</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!gAi2ZWyi6kX3h1rQ.5KbTSj8BIlvXPRuq",
       "name": "Бдительность",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-awareness-base",
         "description": "<p>Бдительность</p>",
@@ -271,7 +271,7 @@
       "_key": "!actors.items!gAi2ZWyi6kX3h1rQ.sDPhgREzufZgKQte",
       "name": "Машина (4)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "machine",
         "description": "<p>Машина (4)</p>",
@@ -310,7 +310,7 @@
       "_key": "!actors.items!gAi2ZWyi6kX3h1rQ.wcLM2afnBa8QN54Y",
       "name": "Четвероногое",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "quadruped",
         "description": "<p>Четвероногое</p>",
@@ -349,7 +349,7 @@
       "_key": "!actors.items!gAi2ZWyi6kX3h1rQ.3v3KR5xpIIgc05Il",
       "name": "Ночное зрение",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "dark-sight",
         "description": "<p>Ночное зрение</p>",

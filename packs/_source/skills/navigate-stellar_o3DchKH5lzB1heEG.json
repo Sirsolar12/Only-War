@@ -3,7 +3,7 @@
   "_key": "!items!o3DchKH5lzB1heEG",
   "name": "Навигация (Звёздная)",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "navigate-stellar",
     "description": "<p>Специализированный навык «Навигация (Звёздная)».</p>",

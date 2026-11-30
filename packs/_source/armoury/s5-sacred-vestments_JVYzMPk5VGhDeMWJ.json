@@ -3,7 +3,7 @@
   "_key": "!items!JVYzMPk5VGhDeMWJ",
   "name": "Священные одеяния Экклезиархии",
   "type": "armour",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "s5-sacred-vestments",
     "description": "<p>Золототканые облачения Песнопевцев покаяний (+10 к Вдохновению и проверкам против Страха).</p>",

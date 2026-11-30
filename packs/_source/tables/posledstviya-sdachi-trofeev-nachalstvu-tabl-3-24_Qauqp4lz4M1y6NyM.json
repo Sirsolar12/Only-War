@@ -2,7 +2,7 @@
   "_id": "Qauqp4lz4M1y6NyM",
   "_key": "!tables!Qauqp4lz4M1y6NyM",
   "name": "Последствия сдачи трофеев начальству (Табл. 3-24)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Реакция штаба, Комиссариата и Механикус на добровольную сдачу трофея (Глава III).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "01–15: Подозрение в ереси!",
       "description": "<p>Дознаватель Вигилантума устраивает строгий допрос о том, не успел ли боец оскверниться находкой.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "16–45: Холодная конфискация по уставу",
       "description": "<p>Трофей забирают под расписку в архив или печь без лишних слов.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         16,
@@ -66,7 +66,7 @@
       "name": "46–75: Благодарность в личное дело",
       "description": "<p>Командир объявляет благодарность перед строем (+5 к следующей Логистике отделения).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         46,
@@ -93,7 +93,7 @@
       "name": "76–95: Денежная премия или паёк",
       "description": "<p>Казначейство выплачивает премию 2к10 × 5 тронов или ящик отменного амасека.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         76,
@@ -120,7 +120,7 @@
       "name": "96–100: Представление к награде!",
       "description": "<p>Находка оказалась ключевой уликой разведки: боец получает Печать чистоты или полковую медаль!</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         96,

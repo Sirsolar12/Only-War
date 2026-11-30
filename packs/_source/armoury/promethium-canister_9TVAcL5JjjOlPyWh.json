@@ -3,7 +3,7 @@
   "_key": "!items!9TVAcL5JjjOlPyWh",
   "name": "Баллон прометия",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "promethium-canister",
     "description": "<p>Топливный бак очищенного прометия для огнемётов.</p>",

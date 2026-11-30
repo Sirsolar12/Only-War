@@ -3,7 +3,7 @@
   "_key": "!items!zUyRs39nTM5I4ahQ",
   "name": "Атлетика",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "athletics",
     "description": "<p>Бег на выносливость, плавание, лазанье, поднятие тяжестей и превозмогание усталости.</p>",

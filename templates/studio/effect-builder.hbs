@@ -1,0 +1,40 @@
+<div class="ow-studio-body">
+  <div class="ow-panel">
+    <h4>{{localize "ONLY_WAR.Studio.effectBuilderTitle"}}</h4>
+    <div class="ow-form-grid">
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Sheet.name"}}</label>
+        <div class="form-fields"><input type="text" name="efName" value="Боевой стимулятор"></div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Studio.effectTarget"}}</label>
+        <div class="form-fields">
+          <select name="efKey">
+            {{#each targets}}
+              <option value="{{this.key}}">{{this.label}}</option>
+            {{/each}}
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Режим</label>
+        <div class="form-fields">
+          <select name="efMode">
+            <option value="add">Прибавить (+)</option>
+            <option value="multiply">Умножить (×)</option>
+            <option value="override">Заменить (=)</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Значение</label>
+        <div class="form-fields"><input type="number" name="efVal" value="10"></div>
+      </div>
+    </div>
+    <div class="ow-card-actions">
+      <button type="button" class="ow-btn" data-action="createVisualEffect">
+        <i class="fa-solid fa-bolt"></i> {{localize "ONLY_WAR.Studio.applyEffectBtn"}}
+      </button>
+    </div>
+  </div>
+</div>

@@ -3,7 +3,7 @@
   "_key": "!items!VWbJxygUZHw3bE18",
   "name": "Быстросъёмный ремень",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "quick-release",
     "description": "<p>Позволяет мгновенно убирать оружие за спину в качестве Свободного действия.</p>",

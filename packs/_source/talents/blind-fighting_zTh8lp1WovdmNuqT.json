@@ -3,7 +3,7 @@
   "_key": "!items!zTh8lp1WovdmNuqT",
   "name": "Бой вслепую",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "blind-fighting",
     "description": "<p>Вдвое снижает все штрафы на Ближний бой от темноты, тумана, дыма и слепоты.</p>",

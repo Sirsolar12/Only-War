@@ -3,7 +3,7 @@
   "_key": "!actors!bCwDeZPI7q7TiFSY",
   "name": "Орочий «Боевой фургон»",
   "type": "vehicle",
-  "img": "icons/svg/tank.svg",
+  "img": "systems/only-war/assets/icons/tank-chimera.svg",
   "system": {
     "category": "ground",
     "locomotion": "tracked",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!bCwDeZPI7q7TiFSY.xLmLAFb1l1T7UMd4",
       "name": "Пушка «Убивала»",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "killkannon",
         "description": "<p>Бортовое орудие «Пушка «Убивала»».</p>",
@@ -203,7 +203,7 @@
       "_key": "!actors.items!bCwDeZPI7q7TiFSY.OxtcQCZmOn22waB4",
       "name": "Большие пулялы (x3)",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "big-shootas",
         "description": "<p>Бортовое орудие «Большие пулялы (x3)».</p>",
@@ -292,7 +292,7 @@
       "_key": "!actors.items!bCwDeZPI7q7TiFSY.3iyk7b67rgBj4UKT",
       "name": "Гусеничная техника",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "tracked-vehicle",
         "description": "<p>Гусеничная техника</p>",
@@ -331,7 +331,7 @@
       "_key": "!actors.items!bCwDeZPI7q7TiFSY.bwRAEVP3K77mh3kz",
       "name": "Открытый",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "open-topped",
         "description": "<p>Открытый</p>",
@@ -370,7 +370,7 @@
       "_key": "!actors.items!bCwDeZPI7q7TiFSY.hgCGI4hYOaeBM4jD",
       "name": "Развалюха",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "ramshackle",
         "description": "<p>Развалюха</p>",

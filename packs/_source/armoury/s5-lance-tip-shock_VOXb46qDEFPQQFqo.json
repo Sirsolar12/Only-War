@@ -3,7 +3,7 @@
   "_key": "!items!VOXb46qDEFPQQFqo",
   "name": "Наконечник охотничьего копья: Шоковый",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "s5-lance-tip-shock",
     "description": "<p>Электрошоковый наконечник для захвата офицеров врага живьём.</p>",

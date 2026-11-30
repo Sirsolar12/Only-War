@@ -3,7 +3,7 @@
   "_key": "!items!Q8KPMp6It9zsAcIy",
   "name": "Шквал лазогня",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "lasgun-barrage",
     "description": "<p>Если персонаж не перемещался в свой ход, стрельба очередью из лазерного оружия приносит +1 дополнительную ступень успеха.</p>",

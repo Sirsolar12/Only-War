@@ -3,7 +3,7 @@
   "_key": "!items!j2gkg1oBvxswjrNS",
   "name": "Пробивной лазпистолет «Соллекс-Гаст»",
   "type": "weapon",
-  "img": "icons/svg/gun.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s6-sollex-gast-hellpistol",
     "description": "<p>Тяжёлый офицерский и штурмовой пробивной лазпистолет культа Соллекс.</p>",

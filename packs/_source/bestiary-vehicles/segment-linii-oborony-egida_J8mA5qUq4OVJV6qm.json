@@ -3,7 +3,7 @@
   "_key": "!actors!J8mA5qUq4OVJV6qm",
   "name": "Сегмент линии обороны «Эгида»",
   "type": "vehicle",
-  "img": "icons/svg/castle.svg",
+  "img": "systems/only-war/assets/icons/fortification-bunker.svg",
   "system": {
     "category": "fortification",
     "locomotion": "stationary",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!J8mA5qUq4OVJV6qm.XpJ1O2xa0I7cSRyf",
       "name": "Укрепление",
       "type": "trait",
-      "img": "icons/svg/castle.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "vehicle-trait-fortification",
         "description": "<p>Укрепление</p>",

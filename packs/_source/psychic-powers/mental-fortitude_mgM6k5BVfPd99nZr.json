@@ -3,7 +3,7 @@
   "_key": "!items!mgM6k5BVfPd99nZr",
   "name": "Крепость разума",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "mental-fortitude",
     "description": "<p>Ментальный бастион вокруг отделения даёт до ПР союзникам иммунитет к Подавлению огнём и бонус +5 × ПР против Страха и телепатии.</p>",

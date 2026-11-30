@@ -3,7 +3,7 @@
   "_key": "!items!9O5J0xYf1tmqvsQL",
   "name": "Огринское оружие",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "ogryn-weapons-doctrine",
     "description": "<p>+10 ко всем тестам Снабжения на «Огриноустойчивое» оружие; персонажи-огрины получают дробовик «Потрошитель» среднего качества и 4 магазина в стандартный набор.</p>",

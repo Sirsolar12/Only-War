@@ -3,7 +3,7 @@
   "_key": "!items!NA7ULCDi0HfdOcVy",
   "name": "Знаток мельта-оружия",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-melta-weapon-expertise",
     "description": "<p>Увеличивает базовую дистанцию любого мельта-оружия на величину Бонуса Дальнего боя в метрах.</p>",

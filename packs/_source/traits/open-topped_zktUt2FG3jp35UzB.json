@@ -3,7 +3,7 @@
   "_key": "!items!zktUt2FG3jp35UzB",
   "name": "Открытый",
   "type": "trait",
-  "img": "icons/svg/gears.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "open-topped",
     "description": "<p>Пассажиры могут вести огонь из личного оружия, но уязвимы для объявленных выстрелов, Взрывов и Распыления.</p>",

@@ -1,0 +1,46 @@
+<div class="ow-studio-body">
+  <div class="ow-panel">
+    <h4>{{localize "ONLY_WAR.Studio.forgeTitle"}}</h4>
+    <div class="ow-form-grid">
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Sheet.name"}}</label>
+        <div class="form-fields"><input type="text" name="wName" value="Кантраэль М36"></div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Studio.forgeTradition"}}</label>
+        <div class="form-fields">
+          <select name="wTradition">
+            {{#each traditions}}
+              <option value="{{this.key}}">{{this.name}}</option>
+            {{/each}}
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Item.Physical.FIELDS.craftsmanship.label"}}</label>
+        <div class="form-fields">
+          <select name="wCraft">
+            {{selectOptions config.CRAFTSMANSHIP localize=true}}
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Item.Weapon.FIELDS.range.label"}}</label>
+        <div class="form-fields"><input type="number" name="wRange" value="100"></div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Item.Weapon.FIELDS.damage.formula.label"}}</label>
+        <div class="form-fields"><input type="text" name="wDmg" value="1d10+3"></div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Item.Weapon.FIELDS.penetration.label"}}</label>
+        <div class="form-fields"><input type="number" name="wPen" value="0"></div>
+      </div>
+    </div>
+    <div class="ow-card-actions">
+      <button type="button" class="ow-btn" data-action="forgeWeapon">
+        <i class="fa-solid fa-fire-burner"></i> {{localize "ONLY_WAR.Studio.forgeBtn"}}
+      </button>
+    </div>
+  </div>
+</div>

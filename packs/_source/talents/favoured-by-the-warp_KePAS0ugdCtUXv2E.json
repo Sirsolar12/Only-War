@@ -3,7 +3,7 @@
   "_key": "!items!KePAS0ugdCtUXv2E",
   "name": "Благосклонность Варпа",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "favoured-by-the-warp",
     "description": "<p>При броске по таблице 7-2 «Варп-феномены» (если это не Варп-прорыв) псайкер бросает дважды и выбирает любой результат.</p>",

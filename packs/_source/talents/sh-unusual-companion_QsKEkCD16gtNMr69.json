@@ -3,7 +3,7 @@
   "_key": "!items!QsKEkCD16gtNMr69",
   "name": "Необычный спутник",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-unusual-companion",
     "description": "<p>По согласованию с Мастером персонаж получает нестандартного товарища (огрина, ратлинга или сервитора при наличии подготовки).</p>",

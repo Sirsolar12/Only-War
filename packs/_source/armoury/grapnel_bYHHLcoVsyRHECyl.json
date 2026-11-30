@@ -3,7 +3,7 @@
   "_key": "!items!bYHHLcoVsyRHECyl",
   "name": "Абордажная кошка с тросом",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "grapnel",
     "description": "<p>Пневматический крюк-кошка со стальным тросом длиной 100 метров.</p>",

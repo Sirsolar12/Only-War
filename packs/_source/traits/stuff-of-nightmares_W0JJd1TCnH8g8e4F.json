@@ -3,7 +3,7 @@
   "_key": "!items!W0JJd1TCnH8g8e4F",
   "name": "Порождение кошмаров",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "stuff-of-nightmares",
     "description": "<p>Иммунитет к ядам, болезням, оглушению и нелетальному критическому урону от обычного оружия.</p>",

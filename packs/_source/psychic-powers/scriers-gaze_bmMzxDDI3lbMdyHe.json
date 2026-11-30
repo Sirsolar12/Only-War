@@ -3,7 +3,7 @@
   "_key": "!items!bmMzxDDI3lbMdyHe",
   "name": "Взор провидца",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "scriers-gaze",
     "description": "<p>Бесплотный взор псайкера обозревает удалённое место или следит за известной целью на расстоянии до ПР километров.</p>",

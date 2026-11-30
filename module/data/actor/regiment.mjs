@@ -65,6 +65,42 @@ export default class RegimentData extends foundry.abstract.TypeDataModel {
         notes: new HTMLField({ required: true, blank: true, initial: "" })
       }),
 
+      commandStanding: new SchemaField({
+        commander: new NumberField({ required: true, nullable: false, integer: true, min: -50, max: 50, initial: 0 }),
+        commissar: new NumberField({ required: true, nullable: false, integer: true, min: -50, max: 50, initial: 0 }),
+        quartermaster: new NumberField({ required: true, nullable: false, integer: true, min: -50, max: 50, initial: 0 }),
+        mechanicus: new NumberField({ required: true, nullable: false, integer: true, min: -50, max: 50, initial: 0 }),
+        ministorum: new NumberField({ required: true, nullable: false, integer: true, min: -50, max: 50, initial: 0 })
+      }),
+
+      massBattle: new SchemaField({
+        advantage: new NumberField({ required: true, nullable: false, integer: true, min: -100, max: 100, initial: 0 }),
+        phase: new StringField({ required: true, blank: true, initial: "" })
+      }),
+
+      camp: new SchemaField({
+        rationsDays: new NumberField({ required: true, nullable: false, min: 0, initial: 7 }),
+        fuelUnits: new NumberField({ required: true, nullable: false, min: 0, initial: 10 }),
+        watchRoster: new ArrayField(new StringField({ required: true, blank: false }))
+      }),
+
+      activeOperation: new SchemaField({
+        codeName: new StringField({ required: true, blank: true, initial: "" }),
+        operationType: new StringField({
+          required: true,
+          blank: false,
+          choices: ONLY_WAR.OPERATION_TYPES,
+          initial: "assault"
+        }),
+        primaryObjective: new StringField({ required: true, blank: true, initial: "" }),
+        secondaryObjective: new StringField({ required: true, blank: true, initial: "" }),
+        secretDirective: new StringField({ required: true, blank: true, initial: "" }),
+        secretRecipientRole: new StringField({ required: true, blank: true, initial: "" }),
+        intelAccuracy: new NumberField({ required: true, nullable: false, integer: true, min: 0, max: 100, initial: 75 }),
+        hoursRemaining: new NumberField({ required: true, nullable: false, min: 0, initial: 24 }),
+        complication: new StringField({ required: true, blank: true, initial: "" })
+      }),
+
       history: new HTMLField({ required: true, blank: true, initial: "" }),
       gmNotes: new HTMLField({ required: true, blank: true, gmOnly: true, initial: "" })
     };

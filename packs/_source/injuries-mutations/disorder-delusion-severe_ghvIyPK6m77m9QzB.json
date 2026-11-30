@@ -3,7 +3,7 @@
   "_key": "!items!ghvIyPK6m77m9QzB",
   "name": "Заблуждение (Тяжёлое)",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "disorder-delusion-severe",
     "description": "<p>Глубокий бред, искажающий оценку происходящего (сложный -20 тест СВ).</p>",

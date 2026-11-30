@@ -3,7 +3,7 @@
   "_key": "!items!1lOH7okZG8bjnTXc",
   "name": "Сверхъестественная Ловкость (+2)",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "unnatural-ag",
     "description": "<p>Увеличивает Бонус Ловкости на +2 и даёт +1 ступень успеха в тестах Ловкости.</p>",

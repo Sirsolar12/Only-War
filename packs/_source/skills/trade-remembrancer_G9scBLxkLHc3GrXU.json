@@ -3,7 +3,7 @@
   "_key": "!items!G9scBLxkLHc3GrXU",
   "name": "Ремесло (Летописец)",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "trade-remembrancer",
     "description": "<p>Специализированный навык «Ремесло (Летописец)» («Братья по оружию»).</p>",

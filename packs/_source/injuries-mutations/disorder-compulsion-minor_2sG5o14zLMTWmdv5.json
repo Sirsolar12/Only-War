@@ -3,7 +3,7 @@
   "_key": "!items!2sG5o14zLMTWmdv5",
   "name": "Навязчивая идея или привычка (Малая)",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "disorder-compulsion-minor",
     "description": "<p>Ритуал чистки оружия, пересчёта патронов или молитв: средний (+0) тест СВ, чтобы воздержаться (-10 ко всем тестам при невозможности).</p>",

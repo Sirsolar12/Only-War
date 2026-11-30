@@ -3,7 +3,7 @@
   "_key": "!items!3JKcF67EpuxJfylI",
   "name": "Малочисленные",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "few-in-number",
     "description": "<p><strong>Ограниченная численность (+5 очков полка):</strong> для восполнения павших товарищей отделение обязано пройти сложный (-20) тест Снабжения в бою или простой (+10) в тылу.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!vvJvc1bbkNbrKufY",
   "name": "Огненный луч",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "molten-beam",
     "description": "<p>Ослепительный луч плазмы плавит танковую броню: 1к10 + 5 + (2 × ПР) энергетического урона, ББ = 3 × ПР, «Мельта».</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!oTknoSmxRCswCa6Z",
   "name": "Парящее",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "hoverer",
     "description": "<p>Позволяет парить на высоте до 2 метров со скоростью, равной рейтингу.</p>",

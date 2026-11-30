@@ -3,7 +3,7 @@
   "_key": "!items!Gda4APKwQd55yXgK",
   "name": "Расстояние, высота, поправка на ветер?",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "range-elevation-windage",
     "description": "<p>Баллистический расчёт товарища-ратлинга отменяет все штрафы за дистанцию и ветер и добавляет +10 к одиночному выстрелу.</p>",
@@ -28,7 +28,33 @@
       "page": "94"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "zyNVl2BDPf76Dn44",
+      "_key": "!items.effects!Gda4APKwQd55yXgK.zyNVl2BDPf76Dn44",
+      "name": "Расстояние, высота, поправка на ветер?",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 12800,
   "ownership": {

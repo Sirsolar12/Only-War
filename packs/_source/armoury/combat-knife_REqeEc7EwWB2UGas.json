@@ -3,7 +3,7 @@
   "_key": "!items!REqeEc7EwWB2UGas",
   "name": "Боевой нож",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "combat-knife",
     "description": "<p>Боевой нож — оружие ближнего боя (+ Бонус Силы к урону).</p>",

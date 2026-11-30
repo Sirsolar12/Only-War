@@ -3,7 +3,7 @@
   "_key": "!items!RQHq2scemljCudXr",
   "name": "Булькающее горло",
   "type": "injury",
-  "img": "icons/svg/biohazard.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "bia-mut-gurgling-throat",
     "description": "<p>06–10: Раздутое и обросшее плёнками горло непрерывно хрипит, но действует как врождённый лёгочный фильтр против газов и токсинов.</p>",

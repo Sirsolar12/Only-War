@@ -4,6 +4,14 @@
     <div class="ow-card-subtitle">{{damageTypeLabel}} • {{localize "ONLY_WAR.Roll.penAbbr"}} {{penetration}}</div>
   </header>
 
+  {{#if activeQualityBadges.length}}
+    <div class="ow-breakdown">
+      {{#each activeQualityBadges}}
+        <span class="ow-chip">{{this}}</span>
+      {{/each}}
+    </div>
+  {{/if}}
+
   <div class="ow-damage-hits">
     {{#each hits}}
       <div class="ow-damage-hit-row" data-hit-index="{{@index}}">
@@ -28,4 +36,25 @@
       </div>
     {{/each}}
   </div>
+
+  {{#if qualitySaveButtons.length}}
+    <footer class="ow-card-actions">
+      {{#if canChannelForce}}
+        <button type="button" data-ow-action="channelForce">
+          <i class="fa-solid fa-wand-sparkles"></i> {{localize "ONLY_WAR.Roll.channelForce"}}
+        </button>
+      {{/if}}
+      {{#each qualitySaveButtons}}
+        <button type="button" data-ow-action="qualitySave" data-quality="{{this.key}}" data-rating="{{this.rating}}">
+          <i class="fa-solid fa-bolt"></i> {{this.label}}
+        </button>
+      {{/each}}
+    </footer>
+  {{else if canChannelForce}}
+    <footer class="ow-card-actions">
+      <button type="button" data-ow-action="channelForce">
+        <i class="fa-solid fa-wand-sparkles"></i> {{localize "ONLY_WAR.Roll.channelForce"}}
+      </button>
+    </footer>
+  {{/if}}
 </div>

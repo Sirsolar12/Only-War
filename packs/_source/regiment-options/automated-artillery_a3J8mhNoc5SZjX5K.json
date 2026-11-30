@@ -3,7 +3,7 @@
   "_key": "!items!a3J8mhNoc5SZjX5K",
   "name": "Автоматизированная артиллерия",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "automated-artillery",
     "description": "<p>Каждому отделению придана автоматическая сторожевая орудийная турель «Тарантул».</p>",

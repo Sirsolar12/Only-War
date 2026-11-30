@@ -3,7 +3,7 @@
   "_key": "!items!sf5gwDNA7wrT3FVk",
   "name": "Сверхъестественная Выносливость (+2)",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "unnatural-t",
     "description": "<p>Увеличивает Бонус Выносливости на +2 и даёт +1 ступень успеха в тестах Выносливости.</p>",

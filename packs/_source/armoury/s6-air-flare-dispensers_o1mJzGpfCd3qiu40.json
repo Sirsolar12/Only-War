@@ -3,7 +3,7 @@
   "_key": "!items!o1mJzGpfCd3qiu40",
   "name": "Модификация самолёта: Ложные цели",
   "type": "modification",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-flare-dispensers",
     "description": "<p>Кассеты тепловых ловушек и дипольных отражателей (3 залпа): Реакцией навязывают врагу переброс успешного зенитного или ракетного попадания.</p>",

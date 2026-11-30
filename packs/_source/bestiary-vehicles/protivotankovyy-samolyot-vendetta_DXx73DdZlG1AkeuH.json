@@ -3,7 +3,7 @@
   "_key": "!actors!DXx73DdZlG1AkeuH",
   "name": "Противотанковый самолёт «Вендетта»",
   "type": "vehicle",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/aircraft-valkyrie.svg",
   "system": {
     "category": "aircraft",
     "locomotion": "aircraft",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!DXx73DdZlG1AkeuH.v6uA92d7IhE9ZDwX",
       "name": "Три спаренные лазпушки",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "vendetta-twin-lascannons",
         "description": "<p>Бортовое вооружение «Три спаренные лазпушки» (wingLeft).</p>",
@@ -184,7 +184,7 @@
       "_key": "!actors.items!DXx73DdZlG1AkeuH.x96TNMWe66k92t9J",
       "name": "Самолёт",
       "type": "trait",
-      "img": "icons/svg/wing.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "aircraft-trait-aircraft",
         "description": "<p>Самолёт</p>",
@@ -223,7 +223,7 @@
       "_key": "!actors.items!DXx73DdZlG1AkeuH.wLxRdP6lktO446pj",
       "name": "Режим глиссера",
       "type": "trait",
-      "img": "icons/svg/wing.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "aircraft-trait-skimmer-mode",
         "description": "<p>Режим глиссера</p>",

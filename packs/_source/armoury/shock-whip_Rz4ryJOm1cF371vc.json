@@ -3,7 +3,7 @@
   "_key": "!items!Rz4ryJOm1cF371vc",
   "name": "Шоковый кнут",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "shock-whip",
     "description": "<p>Шоковый кнут — оружие ближнего боя (+ Бонус Силы к урону).</p>",

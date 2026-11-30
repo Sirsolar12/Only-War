@@ -3,7 +3,7 @@
   "_key": "!items!6aiaRa0q3oc9fSmr",
   "name": "Казнокрад",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "commander-embezzler",
     "description": "<p><strong>Рука руку моет (0 очков):</strong> командир нечист на руку и торгует казённым имуществом, вынуждая бойцов крутиться самим. Гвардейцы получают «Торговлю» и «Обман», но базовые официальные тесты Снабжения получают штраф −5 (зато +10 на подпольный обмен и чёрный рынок).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!d4sxjQ9Q6DRBLb2r",
   "name": "Подлатай меня",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "patch-me-up",
     "description": "<p>Ветеранский приказ: товарищ-ветеран немедленно перетягивает рану персонажа жгутом, останавливая эффект «Кровопотери».</p>",
@@ -28,7 +28,33 @@
       "page": "96"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "6Ggf8OCvn4vhBDMj",
+      "_key": "!items.effects!d4sxjQ9Q6DRBLb2r.6Ggf8OCvn4vhBDMj",
+      "name": "Подлатай меня",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 9600,
   "ownership": {

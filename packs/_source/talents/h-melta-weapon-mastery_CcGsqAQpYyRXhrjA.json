@@ -3,7 +3,7 @@
   "_key": "!items!CcGsqAQpYyRXhrjA",
   "name": "Мастер мельта-оружия",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-melta-weapon-mastery",
     "description": "<p>Увеличивает Бронебойность мельта-оружия на +1 за каждую ступень успеха и расширяет ближнюю зону мельта-эффекта.</p>",

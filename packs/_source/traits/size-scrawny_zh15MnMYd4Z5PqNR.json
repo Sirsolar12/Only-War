@@ -3,7 +3,7 @@
   "_key": "!items!zh15MnMYd4Z5PqNR",
   "name": "Размер (3)",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "size-scrawny",
     "description": "<p>Небольшой размер (ратлинг, гретчин): -10 на попадание по существу, +10 к Скрытности, скорость БЛ - 1.</p>",

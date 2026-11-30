@@ -3,7 +3,7 @@
   "_key": "!items!CIdEWxZ97bBlhC0M",
   "name": "Бойцы ближнего боя",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "close-quarters-battle",
     "description": "<p>+10 ко всем тестам Ближнего боя в тесных коридорах, бункерах и плотной застройке; лазкарабин оснащён модификацией «Компактная».</p>",

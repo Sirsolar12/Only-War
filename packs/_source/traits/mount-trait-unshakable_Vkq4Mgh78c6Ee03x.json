@@ -3,7 +3,7 @@
   "_key": "!items!Vkq4Mgh78c6Ee03x",
   "name": "Хладнокровный",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "mount-trait-unshakable",
     "description": "<p>Генетически или хирургически приученный к канонаде зверь иммунен к Подавлению огнём и Страху (1).</p>",

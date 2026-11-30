@@ -2,7 +2,7 @@
   "_id": "cuGE635WTfmZ1rtP",
   "_key": "!tables!cuGE635WTfmZ1rtP",
   "name": "Причуды товарища-ратлинга (Табл. 3-11)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Характер и проделки товарища-ратлинга («Щит Человечества», Табл. 3-11).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "01–12: Неутомимый шулер",
       "description": "<p>Тасует краплёную колоду Таро даже на снайперской лёжке.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "13–25: Фронтовой гурман",
       "description": "<p>Умудряется сварить ароматное рагу даже из трупного крахмала и диких кореньев.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         13,
@@ -66,7 +66,7 @@
       "name": "26–38: Липкие пальцы",
       "description": "<p>«Случайно» находит потерянные зажигалки и фляжки сержантов соседних взводов.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         26,
@@ -93,7 +93,7 @@
       "name": "39–50: Записной щёголь",
       "description": "<p>Носит трофейный шёлковый шарф и начищает пуговицы даже в болотной жиже.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         39,
@@ -120,7 +120,7 @@
       "name": "51–63: Любитель поспать",
       "description": "<p>Мгновенно засыпает в любом ящике из-под снарядов в перерывах между перестрелками.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         51,
@@ -147,7 +147,7 @@
       "name": "64–75: Сплетник штаба",
       "description": "<p>Знает все слухи о романах, растратах и провалах офицеров на три полка вокруг.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         64,
@@ -174,7 +174,7 @@
       "name": "76–88: Самогонщик",
       "description": "<p>Носит за спиной миниатюрный медный змеевик, выдающий жгучий амасек.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         76,
@@ -201,7 +201,7 @@
       "name": "89–100: Задиристый коротышка",
       "description": "<p>Отпускает едкие шуточки в адрес самых огромных огринов и штурмовиков.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         89,

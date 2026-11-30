@@ -3,7 +3,7 @@
   "_key": "!items!yee0TdmkZnGz5fzK",
   "name": "Огненное дыхание",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "flame-breath",
     "description": "<p>Псайкер выдыхает тридцатиметровый конус огня («Распыление», «Зажигательное») с уроном 1к10 + ПР и ББ 2.</p>",

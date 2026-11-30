@@ -2,7 +2,7 @@
   "_id": "QKc7Pz2geCXkf7SP",
   "_key": "!tables!QKc7Pz2geCXkf7SP",
   "name": "Критический урон: Энергетический — Голова (Табл. 8-7)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Таблица критического урона (Энергетический — Голова), Глава VIII Базовой книги правил.</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1: Опалённая кожа",
       "description": "<p>Цель ослеплена вспышкой на 1 раунд (-10 ко всем тестам).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "2: Ожог лица",
       "description": "<p>Цель ослеплена на 1 раунд и получает 1 уровень усталости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         2,
@@ -66,7 +66,7 @@
       "name": "3: Повреждение шлема и кожи",
       "description": "<p>Броня на голове уменьшается на 1; цель оглушена на 1 раунд.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         3,
@@ -93,7 +93,7 @@
       "name": "4: Выжженные брови и уши",
       "description": "<p>Цель оглушена на 1 раунд, ослеплена на 1к5 раундов и получает 2 усталости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         4,
@@ -120,7 +120,7 @@
       "name": "5: Вскипевшая плоть",
       "description": "<p>Цель оглушена на 1к5 раундов, получает 3 усталости и шрамы (-5 к Товариществу навсегда).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         5,
@@ -147,7 +147,7 @@
       "name": "6: Обугленный лик",
       "description": "<p>Цель ослеплена на 1к10 часов, оглушена на 1к5 раундов и получает 1к5 усталости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         6,
@@ -174,7 +174,7 @@
       "name": "7: Выжженный глаз",
       "description": "<p>Один глаз уничтожен («Потерянный глаз»), цель сбита с ног и оглушена на 1к10 раундов.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         7,
@@ -201,7 +201,7 @@
       "name": "8: Спечённый череп",
       "description": "<p>Цель теряет сознание на 1к5 часов, получает постоянный урон Интеллекту и Восприятию (1к10).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         8,
@@ -228,7 +228,7 @@
       "name": "9: Вскипевший мозг",
       "description": "<p>Голова окутана пламенем: мгновенная смерть, если не потрачено сжигание Судьбы.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         9,
@@ -255,7 +255,7 @@
       "name": "10+: Испепеление головы",
       "description": "<p>Череп взрывается облаком раскалённого пепла. Мгновенная гибель, всех рядом окатывает ужасом (тест СВ или 1к5 Очков Безумия).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         10,

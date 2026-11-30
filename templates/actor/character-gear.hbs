@@ -7,6 +7,9 @@
       <button type="button" class="ow-mini-btn" data-action="rollLogistics">
         <i class="fa-solid fa-boxes-stacked"></i> {{localize "ONLY_WAR.Actor.Regiment.FIELDS.logistics.label"}}
       </button>
+      <button type="button" class="ow-mini-btn" data-action="dropRucksack">
+        <i class="fa-solid fa-person-hiking"></i> {{localize "ONLY_WAR.Sheet.dropRucksack"}}
+      </button>
     </div>
     <div class="ow-form-inline">
       <label>{{localize "ONLY_WAR.Actor.Character.FIELDS.pay.thrones.label"}}
@@ -34,6 +37,11 @@
               <span class="ow-item-sub">×{{this.system.quantity}} • {{this.system.totalWeight}} кг</span>
             </div>
             <div class="ow-item-controls">
+              {{#if (eq this.type "gear")}}
+                <button type="button" class="ow-icon-btn" data-action="useConsumable" data-tooltip="ONLY_WAR.Sheet.useGear">
+                  <i class="fa-solid fa-syringe"></i>
+                </button>
+              {{/if}}
               {{#if (eq this.type "cybernetic")}}
                 <button type="button" class="ow-mini-btn {{#if this.system.installed}}ow-badge--success{{/if}}" data-action="toggleInstalled">
                   {{#if this.system.installed}}{{localize "ONLY_WAR.Sheet.installed"}}{{else}}{{localize "ONLY_WAR.Sheet.uninstalled"}}{{/if}}

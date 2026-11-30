@@ -3,7 +3,7 @@
   "_key": "!items!nbwaR2abHbRquyKX",
   "name": "Сила слова",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "remembrancer-power-of-words",
     "description": "<p><strong>Пассивное улучшение (300 ОО):</strong> при каждом повышении или снижении Уровня снабжения отделения трудный (−10) тест «Ремесла (Летописец)» увеличивает прирост снабжения на +1 или уменьшает его потерю на 1.</p>",
@@ -28,7 +28,33 @@
       "page": "50"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "FCPVQAS6149HaXja",
+      "_key": "!items.effects!nbwaR2abHbRquyKX.FCPVQAS6149HaXja",
+      "name": "Сила слова",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 16300,
   "ownership": {

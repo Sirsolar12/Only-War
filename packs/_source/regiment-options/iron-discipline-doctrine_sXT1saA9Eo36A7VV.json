@@ -3,7 +3,7 @@
   "_key": "!items!sXT1saA9Eo36A7VV",
   "name": "Железная дисциплина (Доктрина)",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "iron-discipline-doctrine",
     "description": "<p>Склонность: Сила Воли. Непреклонная верность долгу и командованию.</p>",

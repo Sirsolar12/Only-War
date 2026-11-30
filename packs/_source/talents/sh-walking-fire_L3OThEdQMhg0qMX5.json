@@ -3,7 +3,7 @@
   "_key": "!items!L3OThEdQMhg0qMX5",
   "name": "Огневой натиск",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-walking-fire",
     "description": "<p>Позволяет во время движения «Натиском» вести огонь Длинной очередью из стрелкового оружия вместо рукопашной атаки.</p>",

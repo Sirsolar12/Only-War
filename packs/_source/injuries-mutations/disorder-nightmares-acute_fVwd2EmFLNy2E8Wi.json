@@ -3,7 +3,7 @@
   "_key": "!items!fVwd2EmFLNy2E8Wi",
   "name": "Ночные кошмары (Острые)",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "disorder-nightmares-acute",
     "description": "<p>Непрекращающийся ужас во сне: сложный (-20) тест СВ каждую ночь или 2 уровня усталости.</p>",

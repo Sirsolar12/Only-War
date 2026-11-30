@@ -1,4 +1,7 @@
 import { ONLY_WAR } from "../../config.mjs";
+import HighCommandVoxApp from "../command/high-command-vox.mjs";
+import MunitorumCampApp from "../command/munitorum-camp.mjs";
+import OperationArchitectApp from "../command/operation-architect.mjs";
 import RegimentWizard from "../wizards/regiment-wizard.mjs";
 import BaseOnlyWarActorSheet from "./base-actor-sheet.mjs";
 
@@ -13,6 +16,9 @@ export default class RegimentSheet extends BaseOnlyWarActorSheet {
     position: { width: 820, height: 780 },
     actions: {
       openRegimentWizard: RegimentSheet.#onOpenRegimentWizard,
+      openMunitorumCamp: RegimentSheet.#onOpenMunitorumCamp,
+      openOperationArchitect: RegimentSheet.#onOpenOperationArchitect,
+      openHighCommandVox: RegimentSheet.#onOpenHighCommandVox,
       openActorUuid: RegimentSheet.#onOpenActorUuid,
       removeSquadMember: RegimentSheet.#onRemoveSquadMember,
       removeSquadVehicle: RegimentSheet.#onRemoveSquadVehicle,
@@ -150,6 +156,18 @@ export default class RegimentSheet extends BaseOnlyWarActorSheet {
   static #onOpenRegimentWizard() {
     if (!this.isEditable) return;
     new RegimentWizard({ actor: this.actor }).render({ force: true });
+  }
+
+  static #onOpenMunitorumCamp() {
+    new MunitorumCampApp({ regiment: this.actor }).render({ force: true });
+  }
+
+  static #onOpenOperationArchitect() {
+    new OperationArchitectApp({ regiment: this.actor }).render({ force: true });
+  }
+
+  static #onOpenHighCommandVox() {
+    new HighCommandVoxApp({ regiment: this.actor }).render({ force: true });
   }
 
   static async #onOpenActorUuid(_event, target) {

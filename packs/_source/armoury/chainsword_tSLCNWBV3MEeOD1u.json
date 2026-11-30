@@ -3,7 +3,7 @@
   "_key": "!items!tSLCNWBV3MEeOD1u",
   "name": "Цепной меч",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "chainsword",
     "description": "<p>Цепной меч — оружие ближнего боя (+ Бонус Силы к урону).</p>",

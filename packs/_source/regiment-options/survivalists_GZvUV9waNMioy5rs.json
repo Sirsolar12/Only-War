@@ -3,7 +3,7 @@
   "_key": "!items!GZvUV9waNMioy5rs",
   "name": "Выживальщики",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "survivalists",
     "description": "<p>Склонность: Ловкость. Переброс проваленных тестов Выживания и Навигации (Наземная) в избранном типе местности.</p>",

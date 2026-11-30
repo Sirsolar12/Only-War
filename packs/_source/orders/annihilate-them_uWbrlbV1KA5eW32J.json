@@ -3,7 +3,7 @@
   "_key": "!items!uWbrlbV1KA5eW32J",
   "name": "Уничтожить их!",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "annihilate-them",
     "description": "<p>Трудный (-10) тест «Командования» (+10 за каждого товарища в хоре): атаки Песнопевца и союзников получают «Разрывное» до конца следующего хода.</p>",
@@ -28,7 +28,33 @@
       "page": "80"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "KZES0K3QSOoUF4TP",
+      "_key": "!items.effects!uWbrlbV1KA5eW32J.KZES0K3QSOoUF4TP",
+      "name": "Уничтожить их!",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 8600,
   "ownership": {

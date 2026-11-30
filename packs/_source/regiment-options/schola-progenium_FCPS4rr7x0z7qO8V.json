@@ -3,7 +3,7 @@
   "_key": "!items!FCPS4rr7x0z7qO8V",
   "name": "Схола Прогениум",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "schola-progenium",
     "description": "<p><strong>Лишь смерть окончит служение:</strong> суровая выучка Схолы Прогениум даёт талант «Аура власти» или «Непоколебимая вера» и +1 рану.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!iCEysrQZgbgVCj2m",
   "name": "Неуклюжий (Нелюдь)",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "clumsy-abhuman",
     "description": "<p>Огрин не может пользоваться оружием обычного человеческого размера без особенности «Огриноустойчивое» (-20 к тонким манипуляциям).</p>",

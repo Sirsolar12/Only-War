@@ -3,7 +3,7 @@
   "_key": "!actors!xewujGeEPElIv5F4",
   "name": "Марионетка колдуна",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!xewujGeEPElIv5F4.BkkFzVIG3bJhpDT2",
       "name": "Дробовик",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "shotgun",
         "description": "<p>Дробовик</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!xewujGeEPElIv5F4.Je7hVZ7HYe1KrNpY",
       "name": "Потустороннее",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "from-beyond",
         "description": "<p>Потустороннее</p>",

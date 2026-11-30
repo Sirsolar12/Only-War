@@ -3,7 +3,7 @@
   "_key": "!items!QIkchXq4a3QVR7V7",
   "name": "Лазерная винтовка Станков",
   "type": "weapon",
-  "img": "icons/svg/gun.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s5-lathe-lasrifle",
     "description": "<p>Тяжёлая интегрированная лазерная винтовка венаториев Миров-Станков, питаемая от конденсаторной катушки.</p>",

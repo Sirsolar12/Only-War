@@ -3,7 +3,7 @@
   "_key": "!items!DsYZJEcRL7n3vepH",
   "name": "Директива: Процедура устранения преград",
   "type": "order",
-  "img": "icons/svg/gears.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "directive-obstacle-clearance",
     "description": "<p>Базовая директива шахтёрского сервитора: адамантиевые буры проделывают проход в каменной или пласталевой стене.</p>",
@@ -28,7 +28,33 @@
       "page": "96"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "GCeJjF1OA40mo9Rb",
+      "_key": "!items.effects!DsYZJEcRL7n3vepH.GCeJjF1OA40mo9Rb",
+      "name": "Директива: Процедура устранения преград",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 13600,
   "ownership": {

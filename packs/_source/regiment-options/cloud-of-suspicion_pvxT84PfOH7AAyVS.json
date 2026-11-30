@@ -3,7 +3,7 @@
   "_key": "!items!pvxT84PfOH7AAyVS",
   "name": "Тень подозрений",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "cloud-of-suspicion",
     "description": "<p><strong>Под надзором (+3 очка полка):</strong> талант «Враг (Инквизиция / Адептус Арбитес / Комиссариат)» и «Паранойя»; любая неудача привлекает карательное расследование.</p>",

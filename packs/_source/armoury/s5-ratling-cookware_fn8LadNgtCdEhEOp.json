@@ -3,7 +3,7 @@
   "_key": "!items!fn8LadNgtCdEhEOp",
   "name": "Кухонные принадлежности ратлинга",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s5-ratling-cookware",
     "description": "<p>Набор сковородок, специй и котелков (+10 к «Ремеслу (Повар)»; горячий обед поднимает дух отделения, давая +5 к СВ на день).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!BseIn1lNOAqJJK5X",
   "name": "Батареи «Сабель»",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "sabre-battery",
     "description": "<p>Каждый боец расчёта обеспечен оборонительной орудийной платформой «Сабля» со спаренным вооружением.</p>",

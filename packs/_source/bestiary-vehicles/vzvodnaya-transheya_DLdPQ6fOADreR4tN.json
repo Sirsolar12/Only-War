@@ -3,7 +3,7 @@
   "_key": "!actors!DLdPQ6fOADreR4tN",
   "name": "Взводная траншея",
   "type": "vehicle",
-  "img": "icons/svg/castle.svg",
+  "img": "systems/only-war/assets/icons/fortification-bunker.svg",
   "system": {
     "category": "fortification",
     "locomotion": "stationary",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!DLdPQ6fOADreR4tN.iT2KwU3BVpOEuir6",
       "name": "Укрепление",
       "type": "trait",
-      "img": "icons/svg/castle.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "vehicle-trait-fortification",
         "description": "<p>Укрепление</p>",

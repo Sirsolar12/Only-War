@@ -3,7 +3,7 @@
   "_key": "!actors!MqmBF1vtw6Fp8Qc5",
   "name": "Огневая точка",
   "type": "vehicle",
-  "img": "icons/svg/castle.svg",
+  "img": "systems/only-war/assets/icons/fortification-bunker.svg",
   "system": {
     "category": "fortification",
     "locomotion": "stationary",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!MqmBF1vtw6Fp8Qc5.ujfRN4Kmn4ydL1dp",
       "name": "Укрепление",
       "type": "trait",
-      "img": "icons/svg/castle.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "vehicle-trait-fortification",
         "description": "<p>Укрепление</p>",

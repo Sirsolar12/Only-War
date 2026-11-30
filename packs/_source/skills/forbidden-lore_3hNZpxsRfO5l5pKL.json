@@ -3,7 +3,7 @@
   "_key": "!items!3hNZpxsRfO5l5pKL",
   "name": "Запретное знание",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "forbidden-lore",
     "description": "<p>Тайные и опасные сведения о ксеносах, ереси, мутантах, псайкерах, Варпе и археотехе.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!RfnsMOc1JhuuOlVq",
   "name": "Влияние на Муниторум",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "munitorum-influence",
     "description": "<p>Повышает базовый Уровень снабжения отделения на +5 (не складывается от нескольких персонажей).</p>",

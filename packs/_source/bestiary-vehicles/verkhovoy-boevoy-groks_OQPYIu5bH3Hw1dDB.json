@@ -3,7 +3,7 @@
   "_key": "!actors!OQPYIu5bH3Hw1dDB",
   "name": "Верховой боевой грокс",
   "type": "npc",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!OQPYIu5bH3Hw1dDB.TIgzMUZWqxNuwtBj",
       "name": "Челюсти и рога грокса",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "grox-jaws",
         "description": "<p>Челюсти и рога грокса</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!OQPYIu5bH3Hw1dDB.XvwT0rqnlYzaByM3",
       "name": "Толстая чешуйчатая шкура",
       "type": "armour",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/only-war/assets/icons/flak-armour.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Толстая чешуйчатая шкура</p>",
@@ -300,7 +300,7 @@
       "_key": "!actors.items!OQPYIu5bH3Hw1dDB.1e52FmY4wFdm0sMj",
       "name": "Четвероногое",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "quadruped",
         "description": "<p>Четвероногое</p>",
@@ -339,7 +339,7 @@
       "_key": "!actors.items!OQPYIu5bH3Hw1dDB.e3717vjQgf4zresz",
       "name": "Берсерк (Скакун)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "mount-trait-berserk",
         "description": "<p>Берсерк (Скакун)</p>",
@@ -378,7 +378,7 @@
       "_key": "!actors.items!OQPYIu5bH3Hw1dDB.R3kAvbwc6tje25vC",
       "name": "Дурной нрав",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "mount-trait-ill-tempered",
         "description": "<p>Дурной нрав</p>",

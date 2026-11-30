@@ -3,7 +3,7 @@
   "_key": "!items!1pOmKyGHVVU994yF",
   "name": "Сияющий образец",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "blazing-exemplar",
     "description": "<p>Если проповедник вызывает праведный гнев в этом ходу, все союзники в контакте с его товарищем получают праведный гнев на 9–10 до конца следующего хода.</p>",
@@ -28,7 +28,33 @@
       "page": "84"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "tiLD3vzO90UJexXU",
+      "_key": "!items.effects!1pOmKyGHVVU994yF.tiLD3vzO90UJexXU",
+      "name": "Сияющий образец",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 8800,
   "ownership": {

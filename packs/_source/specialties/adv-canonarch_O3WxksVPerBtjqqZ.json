@@ -3,7 +3,7 @@
   "_key": "!items!O3WxksVPerBtjqqZ",
   "name": "Канонарх",
   "type": "specialty",
-  "img": "icons/svg/combat.svg",
+  "img": "systems/only-war/assets/icons/specialty-star.svg",
   "system": {
     "slug": "adv-canonarch",
     "description": "<p><strong>Продвинутая специальность Санкционированного псайкера («Братья по оружию»).</strong> Наставник и регент боевого хора псайкеров Схоластики Псайкана, объединяющий мощь учеников и мистиков в едином сокрушительном воззвании (в вопросах жалованья приравнен к офицерам).</p>",

@@ -3,7 +3,7 @@
   "_key": "!actors!Ktl90xjRfKoSsaFT",
   "name": "Основной боевой танк «Леман Русс»",
   "type": "vehicle",
-  "img": "icons/svg/tank.svg",
+  "img": "systems/only-war/assets/icons/tank-chimera.svg",
   "system": {
     "category": "ground",
     "locomotion": "tracked",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!Ktl90xjRfKoSsaFT.IKqaC4reKoKseb4f",
       "name": "Боевое орудие «Леман Русс»",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "battle-cannon",
         "description": "<p>Бортовое орудие «Боевое орудие «Леман Русс»».</p>",
@@ -214,7 +214,7 @@
       "_key": "!actors.items!Ktl90xjRfKoSsaFT.S6vu1HiA0mqJNaio",
       "name": "Курсовая лазпушка",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "hull-lascannon",
         "description": "<p>Бортовое орудие «Курсовая лазпушка».</p>",
@@ -303,7 +303,7 @@
       "_key": "!actors.items!Ktl90xjRfKoSsaFT.zBwZyVh0B7pyNenY",
       "name": "Спонсонные тяжёлые болтеры (пара)",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/bolter.svg",
       "system": {
         "slug": "sponson-heavy-bolters",
         "description": "<p>Бортовое орудие «Спонсонные тяжёлые болтеры (пара)».</p>",
@@ -394,7 +394,7 @@
       "_key": "!actors.items!Ktl90xjRfKoSsaFT.HvX1r7rLYhovFslk",
       "name": "Гусеничная техника",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "tracked-vehicle",
         "description": "<p>Гусеничная техника</p>",
@@ -433,7 +433,7 @@
       "_key": "!actors.items!Ktl90xjRfKoSsaFT.5gkmHgo2JfkQGZr8",
       "name": "Закрытый",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "enclosed",
         "description": "<p>Закрытый</p>",
@@ -472,7 +472,7 @@
       "_key": "!actors.items!Ktl90xjRfKoSsaFT.T0hsRCXaG6ywxU1t",
       "name": "Тяжелобронированный",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "reinforced-armour",
         "description": "<p>Тяжелобронированный</p>",
@@ -511,7 +511,7 @@
       "_key": "!actors.items!Ktl90xjRfKoSsaFT.qlklBWaBavLWKNLF",
       "name": "Простая конструкция",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "rugged",
         "description": "<p>Простая конструкция</p>",

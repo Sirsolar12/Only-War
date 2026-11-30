@@ -3,7 +3,7 @@
   "_key": "!items!0psjZ69J4qwlrzEb",
   "name": "Галлюциногенная граната",
   "type": "weapon",
-  "img": "icons/svg/explosion.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "hallucinogen-grenade",
     "description": "<p>Галлюциногенная граната — взрывчатый боеприпас Муниторума.</p>",

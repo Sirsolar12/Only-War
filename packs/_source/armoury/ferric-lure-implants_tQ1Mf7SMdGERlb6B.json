@@ -3,7 +3,7 @@
   "_key": "!items!tQ1Mf7SMdGERlb6B",
   "name": "Магнитные имплантаты",
   "type": "cybernetic",
-  "img": "icons/svg/eye.svg",
+  "img": "systems/only-war/assets/icons/bionics.svg",
   "system": {
     "slug": "ferric-lure-implants",
     "description": "<p>Электромагниты в ладони открывают доступ к таланту «Зов железа».</p>",

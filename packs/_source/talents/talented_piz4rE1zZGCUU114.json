@@ -3,7 +3,7 @@
   "_key": "!items!piz4rE1zZGCUU114",
   "name": "Мастерство",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "talented",
     "description": "<p>Потратив Очко Судьбы, персонаж автоматически преуспевает в тесте выбранного умения с числом ступеней успеха, равным бонусу характеристики.</p>",

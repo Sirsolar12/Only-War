@@ -3,7 +3,7 @@
   "_key": "!items!sxgNPv5No2b4K94d",
   "name": "Владение оружием (Мельта)",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "weapon-training-melta",
     "description": "<p>Использование мельта-оружия без штрафа -20.</p>",

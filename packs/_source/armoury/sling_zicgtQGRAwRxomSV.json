@@ -3,7 +3,7 @@
   "_key": "!items!zicgtQGRAwRxomSV",
   "name": "Праща",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "sling",
     "description": "<p>Праща — стандартное вооружение Арсенала Империума.</p>",

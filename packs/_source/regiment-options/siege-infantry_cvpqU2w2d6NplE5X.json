@@ -3,7 +3,7 @@
   "_key": "!items!cvpqU2w2d6NplE5X",
   "name": "Полк осадной пехоты",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "siege-infantry",
     "description": "<p>Мастера траншейной войны и многолетних осадных операций.</p>",

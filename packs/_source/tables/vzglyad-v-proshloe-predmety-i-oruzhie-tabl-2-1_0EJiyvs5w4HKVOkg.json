@@ -2,7 +2,7 @@
   "_id": "0EJiyvs5w4HKVOkg",
   "_key": "!tables!0EJiyvs5w4HKVOkg",
   "name": "Взгляд в прошлое: Предметы и оружие (Табл. 2-1)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Отпечатки психометрии на личных вещах и оружии (психосила Прорицания «Взгляд в прошлое», Глава II).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1–2: Тусклый след",
       "description": "<p>Смутный образ последнего человека, державшего предмет в руках в последние сутки.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "3–5: Сильная эмоция",
       "description": "<p>Яркая вспышка ярости, ужаса или скорби владельца в момент последнего боя.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         3,
@@ -66,7 +66,7 @@
       "name": "6–8: Кровавая память",
       "description": "<p>Точное видение последнего убийства, совершённого этим клинком или стволом (+10 к Расследованию).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         6,
@@ -93,7 +93,7 @@
       "name": "9–10: Истинная история",
       "description": "<p>Полная цепь владельцев и ключевых событий со дня ковки предмета (+20 к знаниям о реликвии).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         9,

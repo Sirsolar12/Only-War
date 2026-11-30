@@ -3,7 +3,7 @@
   "_key": "!actors!3c8QRCY49r6DPUaT",
   "name": "Грузовой шагоход «Страж-погрузчик»",
   "type": "vehicle",
-  "img": "icons/svg/tank.svg",
+  "img": "systems/only-war/assets/icons/tank-chimera.svg",
   "system": {
     "category": "walker",
     "locomotion": "walker",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!3c8QRCY49r6DPUaT.f415RBAfCcqvE5Hf",
       "name": "Гидравлические погрузочные клешни",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "powerlifter-claws",
         "description": "<p>Гидравлические погрузочные клешни</p>",
@@ -209,7 +209,7 @@
       "_key": "!actors.items!3c8QRCY49r6DPUaT.0TGNWPl4kdA1Fv0O",
       "name": "Шагоход",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "walker-vehicle",
         "description": "<p>Шагоход</p>",
@@ -248,7 +248,7 @@
       "_key": "!actors.items!3c8QRCY49r6DPUaT.IT7TE0C6gYbUsHyK",
       "name": "Открытый",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "open-topped",
         "description": "<p>Открытый</p>",

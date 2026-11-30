@@ -3,7 +3,7 @@
   "_key": "!items!hUFi7O2y25pujkhx",
   "name": "Солнечная вспышка",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "sunburst",
     "description": "<p>Ослепительный взрыв белого жара с радиусом «Взрыв (ПР)», наносящий 1к10 + ПР энергетического урона (ББ = ПР, Шоковое).</p>",

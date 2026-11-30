@@ -3,7 +3,7 @@
   "_key": "!items!WWdq8LAfyulAyFf9",
   "name": "Холерик",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "commander-choleric",
     "description": "<p>Решительный воин с передовой; его подчинённые всегда готовы мгновенно вступить в бой.</p>",

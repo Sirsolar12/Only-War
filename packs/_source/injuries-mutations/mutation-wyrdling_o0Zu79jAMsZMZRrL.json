@@ -3,7 +3,7 @@
   "_key": "!items!o0Zu79jAMsZMZRrL",
   "name": "Дикий псайкер",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "mutation-wyrdling",
     "description": "<p>Пробуждается неконтролируемый дар Варпа: Пси-рейтинг 1 (или +1 к имеющемуся) и случайная психосила, но каждый бросок грозит Варп-феноменом.</p>",

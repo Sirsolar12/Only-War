@@ -3,7 +3,7 @@
   "_key": "!items!DS2zoWleGN3HHDPS",
   "name": "Владение оружием",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "weapon-training",
     "description": "<p>Позволяет использовать выбранную группу оружия без штрафа -20 за отсутствие подготовки.</p>",

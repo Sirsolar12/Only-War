@@ -3,7 +3,7 @@
   "_key": "!items!l4yu046AL551Pc1b",
   "name": "Печати чистоты",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-purity-seals",
     "description": "<p>Восковая печать и пергамент с благословением за проявленную доблесть: даёт +10 против Страха или единоразовый переброс теста Силы Воли против скверны.</p>",

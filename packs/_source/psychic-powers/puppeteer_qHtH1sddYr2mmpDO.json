@@ -3,7 +3,7 @@
   "_key": "!items!qHtH1sddYr2mmpDO",
   "name": "Кукловод",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "puppeteer",
     "description": "<p>Полностью подчиняет тело и разум жертвы воле псайкера при победе в состязательном (-20) тесте Силы Воли.</p>",

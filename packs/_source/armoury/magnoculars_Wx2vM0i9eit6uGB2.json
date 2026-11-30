@@ -3,7 +3,7 @@
   "_key": "!items!Wx2vM0i9eit6uGB2",
   "name": "Магнокль (Полевой бинокль)",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "magnoculars",
     "description": "<p>Электронный бинокль с дальномером, компасом и тепловым усилением.</p>",

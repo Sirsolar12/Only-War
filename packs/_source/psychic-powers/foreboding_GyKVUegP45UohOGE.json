@@ -3,7 +3,7 @@
   "_key": "!items!GyKVUegP45UohOGE",
   "name": "Предчувствие",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "foreboding",
     "description": "<p>В качестве Реакции на вражескую атаку позволяет уклониться от удара с использованием теста Прорицания (+10 Восприятие) вместо Уклонения.</p>",

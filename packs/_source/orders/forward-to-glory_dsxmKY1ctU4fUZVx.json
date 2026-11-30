@@ -3,7 +3,7 @@
   "_key": "!items!dsxmKY1ctU4fUZVx",
   "name": "Вперёд, к славе!",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "forward-to-glory",
     "description": "<p>Товарищ устремляется в атаку вместе с персонажем, добавляя дополнительно +10 к Ближнему бою и +2 к урону при Натиске.</p>",
@@ -28,7 +28,33 @@
       "page": "95"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "SbQhlWOVBBUXplUv",
+      "_key": "!items.effects!dsxmKY1ctU4fUZVx.SbQhlWOVBBUXplUv",
+      "name": "Вперёд, к славе!",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.movement.bonus",
+            "type": "add",
+            "value": 2
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 9100,
   "ownership": {

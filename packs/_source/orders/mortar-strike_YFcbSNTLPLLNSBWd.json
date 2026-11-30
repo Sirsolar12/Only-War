@@ -3,7 +3,7 @@
   "_key": "!items!YFcbSNTLPLLNSBWd",
   "name": "Миномётный удар",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "mortar-strike",
     "description": "<p>Мастер-артиллерист ведёт навесной огонь из оружия товарища с закрытой позиции на расстоянии вокс-связи, используя собственные характеристики.</p>",
@@ -28,7 +28,33 @@
       "page": "56"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "LPqZCWAxwKDm9Ooa",
+      "_key": "!items.effects!YFcbSNTLPLLNSBWd.LPqZCWAxwKDm9Ooa",
+      "name": "Миномётный удар",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 4800,
   "ownership": {

@@ -3,7 +3,7 @@
   "_key": "!items!G1Mct2im7O3tLKA1",
   "name": "Трофей: Орочья связка зубов («Жубы»)",
   "type": "gear",
-  "img": "icons/svg/bones.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-trophy-ork-teef-pouch",
     "description": "<p>Крупные клыки поверженного ноба (табл. 3-21): предмет гордости охотника за головами и твёрдая валюта у наёмников фронтира.</p>",

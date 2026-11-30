@@ -3,7 +3,7 @@
   "_key": "!items!sFVAoZJMlaA07p17",
   "name": "Вложенные знания",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "infused-knowledge",
     "description": "<p>Все умения Обыденного и Учёного знания считаются изученными на ранге 1 (+0), а уже изученные получают +1 ступень успеха.</p>",

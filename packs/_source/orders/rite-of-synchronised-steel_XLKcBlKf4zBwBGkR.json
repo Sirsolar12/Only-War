@@ -3,7 +3,7 @@
   "_key": "!items!XLKcBlKf4zBwBGkR",
   "name": "Ритуал синхронизированной стали",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "rite-of-synchronised-steel",
     "description": "<p>Подключившись к технике через БМУ, Великий зодчий использует свой Интеллект вместо Ловкости для всех тестов «Управления».</p>",
@@ -28,7 +28,33 @@
       "page": "44"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "DKIcNM5WXIO9NOvh",
+      "_key": "!items.effects!XLKcBlKf4zBwBGkR.DKIcNM5WXIO9NOvh",
+      "name": "Ритуал синхронизированной стали",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 6200,
   "ownership": {

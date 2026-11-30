@@ -3,7 +3,7 @@
   "_key": "!items!y5F06ugeTA3PAfo3",
   "name": "Вызов на поединок",
   "type": "order",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "duel-challenge",
     "description": "<p><strong>Поединок (Частичное действие):</strong> встречный тест «Командования», «Запугивания» или «Обаяния» против Силы Воли вражеского командира/чемпиона в пределах видимости. Проигравший вызов трус несёт штраф −10 к СВ и Командованию (а его подчинённые теряют бонусы лидера), тогда как принятый вызов связывает обоих в честной «Дуэли» один на один.</p>",
@@ -28,7 +28,33 @@
       "page": "51"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "lG1GyKH6Vfs5MzaY",
+      "_key": "!items.effects!y5F06ugeTA3PAfo3.lG1GyKH6Vfs5MzaY",
+      "name": "Вызов на поединок",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 16600,
   "ownership": {

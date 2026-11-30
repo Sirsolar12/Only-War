@@ -3,7 +3,7 @@
   "_key": "!items!XUFaMSTfISk5tnOt",
   "name": "Оружие воинов",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "warrior-weapons",
     "description": "<p>Умение «Парирование»; главное оружие заменяется на лазпистолет и низкотехнологичное клинковое оружие.</p>",

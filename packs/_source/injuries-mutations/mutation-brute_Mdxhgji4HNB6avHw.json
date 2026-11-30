@@ -3,7 +3,7 @@
   "_key": "!items!Mdxhgji4HNB6avHw",
   "name": "Чудовищная комплекция",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "mutation-brute",
     "description": "<p>Мутант раздаётся в плечах: +10 к Силе, +10 к Выносливости, +2 раны и -10 к Ловкости.</p>",

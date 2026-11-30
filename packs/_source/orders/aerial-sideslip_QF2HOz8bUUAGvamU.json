@@ -3,7 +3,7 @@
   "_key": "!items!QF2HOz8bUUAGvamU",
   "name": "Воздушный манёвр: Скольжение",
   "type": "order",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "aerial-sideslip",
     "description": "<p><strong>Воздушный манёвр (+0, Частичное действие):</strong> скольжение на крыло смещает машину вбок на расстояние до Тактической скорости без смены курса, уводя самолёт с линии зенитного огня (+10 к Уклонению от наземной ПВО).</p>",
@@ -28,7 +28,33 @@
       "page": "129"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "lB1smuSO9rBPCyDL",
+      "_key": "!items.effects!QF2HOz8bUUAGvamU.lB1smuSO9rBPCyDL",
+      "name": "Воздушный манёвр: Скольжение",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 17100,
   "ownership": {

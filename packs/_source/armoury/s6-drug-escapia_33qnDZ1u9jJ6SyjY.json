@@ -3,7 +3,7 @@
   "_key": "!items!33qnDZ1u9jJ6SyjY",
   "name": "Эскапия",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-drug-escapia",
     "description": "<p>Запрещённый сновидческий наркотик окопного чёрного рынка, временно снимающий приступы психических расстройств с риском привыкания.</p>",

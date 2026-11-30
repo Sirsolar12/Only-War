@@ -3,7 +3,7 @@
   "_key": "!items!XbJsOptd5zW46W6D",
   "name": "Страховочная сбруя",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "clip-drop-harness",
     "description": "<p>Даёт +30 к «Атлетике» при скалолазании и предотвращает падение при срыве.</p>",

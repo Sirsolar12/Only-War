@@ -3,7 +3,7 @@
   "_key": "!items!T6tFTXuFrDFKIUbq",
   "name": "Машина",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "machine",
     "description": "<p>Не дышит, иммунна к вакууму, холоду и воздействию на разум; даёт Очки Брони равные рейтингу (не складываются с доспехами).</p>",

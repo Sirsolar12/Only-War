@@ -3,7 +3,7 @@
   "_key": "!items!55y27EvPxEjmMxP2",
   "name": "Полевая униформа полка",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "uniform-guard",
     "description": "<p>Стандартное обмундирование Имперской Гвардии.</p>",

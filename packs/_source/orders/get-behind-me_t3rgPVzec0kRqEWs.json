@@ -3,7 +3,7 @@
   "_key": "!items!t3rgPVzec0kRqEWs",
   "name": "Прячься за меня!",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "get-behind-me",
     "description": "<p>Могучий Огрин заслоняет маленького товарища своим телом, предоставляя ему укрытие с Очками Брони равными Бонусу Выносливости Огрина.</p>",
@@ -28,7 +28,33 @@
       "page": "93"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "nA7Pp3JxHmARyq1I",
+      "_key": "!items.effects!t3rgPVzec0kRqEWs.nA7Pp3JxHmARyq1I",
+      "name": "Прячься за меня!",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 12300,
   "ownership": {

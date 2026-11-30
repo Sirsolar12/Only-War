@@ -2,7 +2,7 @@
   "_id": "eNJJtpkR2osYGBjt",
   "_key": "!tables!eNJJtpkR2osYGBjt",
   "name": "Таблица 7-2: Варп-феномены",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Побочные проявления Имматериума при выпадении дубля или усиленном сотворении психосил (стр. 219).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "Мрачное предчувствие",
       "description": "<p>Ледяной ужас пробегает по спинам всех в радиусе 3к10 м.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "Варп-эхо",
       "description": "<p>Всякий звук многократно повторяется зловещим шёпотом несколько секунд.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         4,
@@ -66,7 +66,7 @@
       "name": "Нечестивое зловоние",
       "description": "<p>Воздух наполняется тошнотворным запахом серы, озона и гнили.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         6,
@@ -93,7 +93,7 @@
       "name": "Искажение разума",
       "description": "<p>Псайкер получает штраф -5 к тестам Силы Воли до конца следующего хода.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         9,
@@ -120,7 +120,7 @@
       "name": "Могильный иней",
       "description": "<p>Температура резко падает, все поверхности в радиусе 5к10 м покрываются изморозью.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         12,
@@ -147,7 +147,7 @@
       "name": "Аура порчи",
       "description": "<p>Животные впадают в панику, а смертные чувствуют инстинктивное отвращение к псайкеру (-10 Тов).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         15,
@@ -174,7 +174,7 @@
       "name": "Червь памяти",
       "description": "<p>Все в радиусе 1к10 м забывают мелкую деталь последних минут.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         18,
@@ -201,7 +201,7 @@
       "name": "Протухшие припасы",
       "description": "<p>Негерметичные пайки и вода в радиусе 5к10 м скисают и покрываются плесенью.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         21,
@@ -228,7 +228,7 @@
       "name": "Призрачный вихрь",
       "description": "<p>Порыв потустороннего ветра гасит открытое пламя и вздымает пыль (-10 к Восприятию на 1 раунд).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         24,
@@ -255,7 +255,7 @@
       "name": "Покров тьмы",
       "description": "<p>Свет меркнет в радиусе 3к10 м до густых сумерек на 1 раунд.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         27,
@@ -282,7 +282,7 @@
       "name": "Кривые зеркала",
       "description": "<p>Все отражения и экраны искажаются гримасами ужаса (тест СВ или 1 Очко Безумия).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         30,
@@ -309,7 +309,7 @@
       "name": "Кровоточащие стены",
       "description": "<p>По стенам, броне и оружию вокруг стекают капли тёплой крови.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         33,
@@ -336,7 +336,7 @@
       "name": "Похититель дыхания",
       "description": "<p>Все в радиусе 3к10 м проходят тест Выносливости или получают 1 уровень усталости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         36,
@@ -363,7 +363,7 @@
       "name": "Маска демона",
       "description": "<p>На 1 раунд лицо псайкера принимает ужасающий демонический облик («Страх 1»).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         39,
@@ -390,7 +390,7 @@
       "name": "Неземной вопль",
       "description": "<p>Пронзительный вой оглушает всех без шлемов в радиусе 2к10 м на 1 раунд.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         42,
@@ -417,7 +417,7 @@
       "name": "Призрачная буря",
       "description": "<p>Вихрь призрачных огней сбивает с ног при провале Силы в радиусе 1к10 м.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         46,
@@ -444,7 +444,7 @@
       "name": "Кровавые слёзы",
       "description": "<p>Из глаз статуй, портретов и самих солдат текут кровавые слёзы (+1 Очко Безумия при провале СВ).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         50,
@@ -471,7 +471,7 @@
       "name": "Дрожь земли",
       "description": "<p>Земля содрогается в радиусе 5к10 м: все проходят средний (+0) тест Ловкости или падают ничком.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         54,
@@ -498,7 +498,7 @@
       "name": "Презрение духов машин",
       "description": "<p>Технологические приборы и воксы сбоят, а ненадёжное оружие заклинивает.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         58,
@@ -525,7 +525,7 @@
       "name": "Безумие Варпа",
       "description": "<p>Все в радиусе 2к10 м проходят тест СВ или получают +1 Очко Безумия и впадают в ярость на 1 раунд.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         62,
@@ -552,7 +552,7 @@
       "name": "Дыхание склепа",
       "description": "<p>Мороз Варпа вытягивает тепло: 1к5 энергетического урона (без брони) всем вокруг и 1 усталость псайкеру.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         66,
@@ -579,7 +579,7 @@
       "name": "Выверт гравитации",
       "description": "<p>Сила тяжести исчезает на 1 раунд в радиусе 3к10 м, затем все рушатся вниз с высоты 1к5 м.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         70,
@@ -606,7 +606,7 @@
       "name": "Опасности Варпа!",
       "description": "<p>Завеса реальности прорвана! Немедленно совершите бросок по Таблице 7-3 «Опасности Варпа».</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         75,

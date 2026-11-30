@@ -3,7 +3,7 @@
   "_key": "!items!CRzczE7UghF3snBc",
   "name": "Контрснайпер",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "countersnipe",
     "description": "<p>Товарищ засекает вспышки выстрелов: до следующего хода снайпер может потратить Реакцию на ответный выстрел по стрелявшему врагу.</p>",
@@ -28,7 +28,33 @@
       "page": "64"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "dO2qm91DM5xXvOKt",
+      "_key": "!items.effects!CRzczE7UghF3snBc.dO2qm91DM5xXvOKt",
+      "name": "Контрснайпер",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 7400,
   "ownership": {

@@ -3,7 +3,7 @@
   "_key": "!items!ewfjhQXUGF54Pvgz",
   "name": "Бионические лёгкие",
   "type": "cybernetic",
-  "img": "icons/svg/eye.svg",
+  "img": "systems/only-war/assets/icons/bionics.svg",
   "system": {
     "slug": "bionic-respiratory",
     "description": "<p>Дают бонус +20 к тестам Выносливости против удушья, дыма и токсичных газов.</p>",

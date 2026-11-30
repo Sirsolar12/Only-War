@@ -3,7 +3,7 @@
   "_key": "!items!VoIi6Z31oIHT2bcM",
   "name": "Хлыстообразный хвост",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "mutation-tail",
     "description": "<p>Гибкий мускулистый хвост даёт +10 к Акробатике и может наносить дополнительный удар (1к5 + БС ударного урона).</p>",

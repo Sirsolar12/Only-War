@@ -3,7 +3,7 @@
   "_key": "!items!DIw6uDo4e0Yr6itG",
   "name": "Медицинский набор",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "medikit",
     "description": "<p>Полевая аптечка даёт бонус +20 к тестам умения «Медика».</p>",

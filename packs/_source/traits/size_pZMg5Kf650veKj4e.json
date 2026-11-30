@@ -3,7 +3,7 @@
   "_key": "!items!pZMg5Kf650veKj4e",
   "name": "Размер",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "size",
     "description": "<p>Определяет категорию размера существа от 1 (Крошечный) до 10 (Титанический); человек — Размер (4).</p>",

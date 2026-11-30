@@ -3,7 +3,7 @@
   "_key": "!items!z53659jX1pQLrUjv",
   "name": "Копатель",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "burrower",
     "description": "<p>Передвигается сквозь грунт и камень со скоростью, равной рейтингу, оставляя за собой тоннель.</p>",

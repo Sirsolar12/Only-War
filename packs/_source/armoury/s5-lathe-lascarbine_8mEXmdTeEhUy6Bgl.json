@@ -3,7 +3,7 @@
   "_key": "!items!8mEXmdTeEhUy6Bgl",
   "name": "Лазерный карабин Станков",
   "type": "weapon",
-  "img": "icons/svg/gun.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s5-lathe-lascarbine",
     "description": "<p>Укороченная интегрированная модель Станков для штурмовых когорт Багряной гвардии.</p>",

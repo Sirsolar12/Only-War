@@ -3,7 +3,7 @@
   "_key": "!items!GTCNajQ9KtC1s1tf",
   "name": "Снаряд «Сотрясателя»: Бетонобойный",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "s5-earthshaker-shell-ap",
     "description": "<p>Бронебойно-бетонобойный снаряд калибра 132 мм для вскрытия бункеров и сверхтяжёлых танков.</p>",

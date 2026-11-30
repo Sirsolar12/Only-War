@@ -3,7 +3,7 @@
   "_key": "!items!y6IA5HaQHriruNqq",
   "name": "Сверхъестественная Сила (+2)",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "unnatural-s",
     "description": "<p>Увеличивает Бонус Силы на +2 и даёт +1 ступень успеха в тестах Силы.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!UvgFtc9mPNEg7wUj",
   "name": "Психический вопль",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "psychic-shriek",
     "description": "<p>Пронзительный ментальный крик наносит 1к10 + ПР урона в голову с особенностью «Оглушающее (ПР)».</p>",

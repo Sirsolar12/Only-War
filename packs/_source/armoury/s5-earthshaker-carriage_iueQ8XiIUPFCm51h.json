@@ -3,7 +3,7 @@
   "_key": "!items!iueQ8XiIUPFCm51h",
   "name": "Осадное орудие «Сотрясатель» (лафетное)",
   "type": "weapon",
-  "img": "icons/svg/gun.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s5-earthshaker-carriage",
     "description": "<p>Легендарная 132-мм гаубица Имперской Гвардии, чей рёв сотрясает саму твердь.</p>",

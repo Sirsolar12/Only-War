@@ -3,7 +3,7 @@
   "_key": "!items!iNm2T5hFcF41KJ5x",
   "name": "Мастер-оратор",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "master-orator",
     "description": "<p>Умения Товарищества (Обаяние, Командование, Обман, Запугивание) воздействуют в 10 раз на большее число слушателей.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!bZfhcSmSXDuEHWlk",
   "name": "Полк механизированной разведки",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "mechanised-recon-regiment",
     "description": "<p>Дозорные экипажи на быстроходных разведывательных машинах «Саламандра» (одна машина на отделение), вскрывающие позиции врага для главных сил.</p>",

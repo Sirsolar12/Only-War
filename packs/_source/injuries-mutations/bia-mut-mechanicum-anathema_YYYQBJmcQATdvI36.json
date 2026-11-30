@@ -3,7 +3,7 @@
   "_key": "!items!YYYQBJmcQATdvI36",
   "name": "Механикум Анафема",
   "type": "injury",
-  "img": "icons/svg/biohazard.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "bia-mut-mechanicum-anathema",
     "description": "<p>76–80: Организм отторгает любую бионику и имплантаты за 1к10 дней, но взамен обретает талант «Сопротивляемость (Психосилы)».</p>",

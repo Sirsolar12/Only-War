@@ -3,7 +3,7 @@
   "_key": "!items!XpIEsb7tweQ44iHQ",
   "name": "Духовные путы",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "soul-bonded",
     "description": "<p>Дополнительная кость выбора при бросках по таблице Варп-прорывов.</p>",

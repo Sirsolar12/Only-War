@@ -3,7 +3,7 @@
   "_key": "!items!3H1oSRGTX0D1IMWX",
   "name": "Дробовик «Потрошитель»",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "ripper-gun",
     "description": "<p>Дробовик «Потрошитель» — стандартное вооружение Арсенала Империума.</p>",

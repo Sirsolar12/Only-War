@@ -3,7 +3,7 @@
   "_key": "!actors!fMZfSm7E9P6f7GWG",
   "name": "Ведьма культов арены",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!fMZfSm7E9P6f7GWG.m08dvpGjqeJOjoHs",
       "name": "Осколочный пистолет",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "splinter-pistol",
         "description": "<p>Осколочный пистолет</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!fMZfSm7E9P6f7GWG.whlH4apkrlpzgBDJ",
       "name": "Клинки арены",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "hydra-gauntlets",
         "description": "<p>Клинки арены</p>",
@@ -315,7 +315,7 @@
       "_key": "!actors.items!fMZfSm7E9P6f7GWG.Kw4wBftcq8S29bqV",
       "name": "Боевой костюм ведьмы",
       "type": "armour",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/only-war/assets/icons/flak-armour.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Боевой костюм ведьмы</p>",
@@ -390,7 +390,7 @@
       "_key": "!actors.items!fMZfSm7E9P6f7GWG.7Dh4D6ue6hMc9mXU",
       "name": "Акробатика",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-acrobatics-base",
         "description": "<p>Акробатика</p>",
@@ -436,7 +436,7 @@
       "_key": "!actors.items!fMZfSm7E9P6f7GWG.RW7qTTzWEQGJkAMp",
       "name": "Уклонение",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-dodge-base",
         "description": "<p>Уклонение</p>",
@@ -482,7 +482,7 @@
       "_key": "!actors.items!fMZfSm7E9P6f7GWG.zoNYcBmUR7AjsHm4",
       "name": "Парирование",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-parry-base",
         "description": "<p>Парирование</p>",
@@ -528,7 +528,7 @@
       "_key": "!actors.items!fMZfSm7E9P6f7GWG.JyfwVYmzpRsgd9nF",
       "name": "Сверхъестественная Ловкость (+2)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "unnatural-ag",
         "description": "<p>Сверхъестественная Ловкость (+2)</p>",
@@ -567,7 +567,7 @@
       "_key": "!actors.items!fMZfSm7E9P6f7GWG.kmfomenLrQl5xN4J",
       "name": "Ночное зрение",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "dark-sight",
         "description": "<p>Ночное зрение</p>",

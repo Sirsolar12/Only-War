@@ -3,7 +3,7 @@
   "_key": "!items!FyoJ7NBVBVkWZld9",
   "name": "Токсичные патроны",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "tox-rounds",
     "description": "<p>Капсулы с нейротоксином снижают базовый урон на 2, но придают особенность «Токсичное (1)».</p>",

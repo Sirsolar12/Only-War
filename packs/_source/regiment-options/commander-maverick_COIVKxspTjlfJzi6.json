@@ -3,7 +3,7 @@
   "_key": "!items!COIVKxspTjlfJzi6",
   "name": "Бунтарь",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "commander-maverick",
     "description": "<p>Непредсказуемый народный любимец, за которым солдаты идут в огонь и в воду.</p>",

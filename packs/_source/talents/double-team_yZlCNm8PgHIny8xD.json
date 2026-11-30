@@ -3,7 +3,7 @@
   "_key": "!items!yZlCNm8PgHIny8xD",
   "name": "Плечом к плечу",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "double-team",
     "description": "<p>Дополнительный бонус +10 к Ближнему бою при численном превосходстве (+20, если у напарника тоже есть этот талант).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!h3floPMFHptd1yoH",
   "name": "Железная челюсть",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "iron-jaw",
     "description": "<p>Оглушённый персонаж может пройти средний (+0) тест Выносливости за Свободное действие, чтобы сбросить оглушение.</p>",

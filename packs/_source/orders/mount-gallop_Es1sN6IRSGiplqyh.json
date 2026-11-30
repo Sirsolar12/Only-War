@@ -3,7 +3,7 @@
   "_key": "!items!Es1sN6IRSGiplqyh",
   "name": "Верховой манёвр: Галоп",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "mount-gallop",
     "description": "<p>Трудный (-10) тест «Выживания»: скакун несётся со скоростью Бега + Бонус Ловкости метров за каждую дополнительную ступень успеха.</p>",
@@ -28,7 +28,33 @@
       "page": "124"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "PQR6DyvV10xH8P4b",
+      "_key": "!items.effects!Es1sN6IRSGiplqyh.PQR6DyvV10xH8P4b",
+      "name": "Верховой манёвр: Галоп",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 10600,
   "ownership": {

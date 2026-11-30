@@ -3,7 +3,7 @@
   "_key": "!items!7S1Y29sEMxdRHVEK",
   "name": "Потустороннее",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "from-beyond",
     "description": "<p>Иммунитет к Страху, Подавлению огнём, Очкам Безумия и ментальным психосилам.</p>",

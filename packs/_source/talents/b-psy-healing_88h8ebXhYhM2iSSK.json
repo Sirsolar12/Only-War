@@ -3,7 +3,7 @@
   "_key": "!items!88h8ebXhYhM2iSSK",
   "name": "Психическое лечение",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "b-psy-healing",
     "description": "<p>При оказании Первой помощи («Медика») биомант дополнительно исцеляет +ПР ран пациенту и может сращивать свежие критические повреждения.</p>",

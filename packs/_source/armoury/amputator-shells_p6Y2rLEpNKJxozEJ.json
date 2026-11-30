@@ -3,7 +3,7 @@
   "_key": "!items!p6Y2rLEpNKJxozEJ",
   "name": "Разрывные патроны «Ампутатор»",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "amputator-shells",
     "description": "<p>Микрозаряды внутри пули увеличивают урон стаб-оружия и дробовиков на +2.</p>",

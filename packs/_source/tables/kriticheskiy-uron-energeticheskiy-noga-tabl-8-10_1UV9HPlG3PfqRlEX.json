@@ -2,7 +2,7 @@
   "_id": "1UV9HPlG3PfqRlEX",
   "_key": "!tables!1UV9HPlG3PfqRlEX",
   "name": "Критический урон: Энергетический — Нога (Табл. 8-10)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Таблица критического урона (Энергетический — Нога), Глава VIII Базовой книги правил.</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1: Судорога мышц",
       "description": "<p>Скорость передвижения снижена вдвое на 1 раунд.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "2: Ожог бедра",
       "description": "<p>Цель получает 1 усталость и падает ничком при провале теста Ловкости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         2,
@@ -66,7 +66,7 @@
       "name": "3: Оплавленный понож",
       "description": "<p>Броня на ноге снижена на 1к5; скорость ополовинена до конца боя.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         3,
@@ -93,7 +93,7 @@
       "name": "4: Подкошенное колено",
       "description": "<p>Цель падает ничком, получает 2 усталости; скорость ополовинена.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         4,
@@ -120,7 +120,7 @@
       "name": "5: Выжженные связки",
       "description": "<p>Нога не держит вес: скорость ополовинена, -20 на Уклонение, 1к5 усталости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         5,
@@ -147,7 +147,7 @@
       "name": "6: Обугленная голень",
       "description": "<p>Цель падает ничком, оглушена на 1 раунд, получает «Потерянную ступню» без хирургической помощи.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         6,
@@ -174,7 +174,7 @@
       "name": "7: Отгоревшая стопа",
       "description": "<p>Стопа уничтожена («Потерянная ступня»), цель оглушена на 1к5 раундов и получает 1к5 усталости.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         7,
@@ -201,7 +201,7 @@
       "name": "8: Ампутация лучом",
       "description": "<p>Нога отсечена у бедра («Потерянная нога»), цель падает и истекает кровью (если сосуды не прижжены).</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         8,
@@ -228,7 +228,7 @@
       "name": "9: Шоковый коллапс",
       "description": "<p>Нога обращена в пепел; цель умирает от болевого шока через 2 раунда без Медики.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         9,
@@ -255,7 +255,7 @@
       "name": "10+: Испепеление нижней половины тела",
       "description": "<p>Ноги и таз выжжены дотла. Мгновенная мучительная смерть.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         10,

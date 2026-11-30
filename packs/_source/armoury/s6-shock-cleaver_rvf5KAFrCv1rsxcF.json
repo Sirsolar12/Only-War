@@ -3,7 +3,7 @@
   "_key": "!items!rvf5KAFrCv1rsxcF",
   "name": "Шоковый тесак",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "s6-shock-cleaver",
     "description": "<p>Тяжёлый абордажный и контрразведывательный клинок Вигилантума с электрошоковой кромкой.</p>",

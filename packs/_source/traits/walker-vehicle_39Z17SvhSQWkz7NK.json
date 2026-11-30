@@ -3,7 +3,7 @@
   "_key": "!items!39Z17SvhSQWkz7NK",
   "name": "Шагоход",
   "type": "trait",
-  "img": "icons/svg/gears.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "walker-vehicle",
     "description": "<p>Передвигается на механических ногах, игнорируя лёгкую пересечённую местность и сражаясь в ближнем бою.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!MaI705QJB4Hgf8ac",
   "name": "Знаток интегрированного оружия",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-integrated-weapon-expertise",
     "description": "<p>Стреляя из интегрированного оружия, персонаж может получить +1к5 дополнительных ступеней успеха ценой 1 уровня Усталости.</p>",

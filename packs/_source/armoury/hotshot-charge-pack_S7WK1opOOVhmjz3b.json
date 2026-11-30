@@ -3,7 +3,7 @@
   "_key": "!items!S7WK1opOOVhmjz3b",
   "name": "Пробивная батарея (одноразовая)",
   "type": "ammunition",
-  "img": "icons/svg/chest.svg",
+  "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "hotshot-charge-pack",
     "description": "<p>Сверхмощный однозарядный аккумулятор: +1 к урону, ББ 4 и «Разрывное», но опустошает магазин одним выстрелом.</p>",

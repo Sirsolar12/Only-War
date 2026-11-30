@@ -3,7 +3,7 @@
   "_key": "!items!fTjfaDFVnHm6CPAy",
   "name": "Запредельная скорость",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "preternatural-speed",
     "description": "<p>Удваивает дистанцию перемещения персонажа при совершении действия «Натиск» (6 × БЛ вместо 3 × БЛ).</p>",

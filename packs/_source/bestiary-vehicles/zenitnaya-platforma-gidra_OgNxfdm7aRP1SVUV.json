@@ -3,7 +3,7 @@
   "_key": "!actors!OgNxfdm7aRP1SVUV",
   "name": "Зенитная платформа «Гидра»",
   "type": "vehicle",
-  "img": "icons/svg/tank.svg",
+  "img": "systems/only-war/assets/icons/fortification-bunker.svg",
   "system": {
     "category": "fortification",
     "locomotion": "stationary",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!OgNxfdm7aRP1SVUV.7SLtum7KSG642wDq",
       "name": "Счетверённые длинноствольные автопушки «Гидра»",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "hydra-platform-quad",
         "description": "<p>Бортовое вооружение «Счетверённые длинноствольные автопушки «Гидра»» (turret).</p>",

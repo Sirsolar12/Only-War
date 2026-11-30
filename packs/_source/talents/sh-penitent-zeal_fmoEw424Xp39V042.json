@@ -3,7 +3,7 @@
   "_key": "!items!fmoEw424Xp39V042",
   "name": "Рвение грешника",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-penitent-zeal",
     "description": "<p>При перебросе любого теста за Очко Судьбы праведный фанатизм добавляет дополнительно +10 (и +1 ступень успеха) к перебросу.</p>",

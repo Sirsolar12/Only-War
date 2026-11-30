@@ -3,7 +3,7 @@
   "_key": "!items!8qmoF7r6hbkhHFSA",
   "name": "Отчаянная сила",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-desperate-strength",
     "description": "<p>Получив тяжёлые ранения в состоянии Неистовства, персонаж обретает «Сверхъестественную Силу (+2)» и «Выносливость (+2)» до конца боя.</p>",

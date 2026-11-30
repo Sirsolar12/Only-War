@@ -3,7 +3,7 @@
   "_key": "!items!MjKoCbEj1l6gGnBP",
   "name": "Вывернутая плоть",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "mutation-inside-out",
     "description": "<p>Мышцы и жилы обнажаются наружу: даёт «Страх (2)», но снижает Выносливость на 5 и обрекает на немедленную казнь в Империуме.</p>",

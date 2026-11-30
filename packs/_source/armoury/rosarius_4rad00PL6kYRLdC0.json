@@ -3,7 +3,7 @@
   "_key": "!items!4rad00PL6kYRLdC0",
   "name": "Розарий Министорума",
   "type": "armour",
-  "img": "icons/svg/aura.svg",
+  "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "rosarius",
     "description": "<p>Священный амулет Экклезиархии с могучим силовым полем (Защита 45, перегрузка 01–10).</p>",

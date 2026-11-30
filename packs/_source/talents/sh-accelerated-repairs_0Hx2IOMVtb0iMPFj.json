@@ -3,7 +3,7 @@
   "_key": "!items!0Hx2IOMVtb0iMPFj",
   "name": "Ускоренный ремонт",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-accelerated-repairs",
     "description": "<p>Уменьшает базовое время любого ремонта техники, сервиторов и снаряжения вдвое (минимум до 1 Полного действия).</p>",

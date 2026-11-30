@@ -3,7 +3,7 @@
   "_key": "!items!RHVz2whG7EduJt8H",
   "name": "Направляющий огонь",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "guiding-fire",
     "description": "<p>Товарищ трассерами помечает цель: до конца хода Пушкарь удваивает число ступеней успеха при стрельбе очередью по этой цели.</p>",
@@ -28,7 +28,33 @@
       "page": "60"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "KWyKi0fU4ys5v3wL",
+      "_key": "!items.effects!RHVz2whG7EduJt8H.KWyKi0fU4ys5v3wL",
+      "name": "Направляющий огонь",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 7300,
   "ownership": {

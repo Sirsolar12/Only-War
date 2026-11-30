@@ -3,7 +3,7 @@
   "_key": "!actors!6Khz4istN9hpaae7",
   "name": "Боевой скакун Всадников Смерти Крига",
   "type": "npc",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!6Khz4istN9hpaae7.GiCDUXhdRp1L29J6",
       "name": "Окованные копыта-когти",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "krieg-claws",
         "description": "<p>Окованные копыта-когти</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!6Khz4istN9hpaae7.79SkyMUH3tLWRsgY",
       "name": "Подкожный панцирь и противогаз Крига",
       "type": "armour",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/only-war/assets/icons/flak-armour.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Подкожный панцирь и противогаз Крига</p>",
@@ -300,7 +300,7 @@
       "_key": "!actors.items!6Khz4istN9hpaae7.6ryI3wcZjFV3AV9q",
       "name": "Атлетика",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-athletics-base",
         "description": "<p>Атлетика</p>",
@@ -346,7 +346,7 @@
       "_key": "!actors.items!6Khz4istN9hpaae7.IUkALRP4WgYow4Dd",
       "name": "Бдительность",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-awareness-base",
         "description": "<p>Бдительность</p>",
@@ -392,7 +392,7 @@
       "_key": "!actors.items!6Khz4istN9hpaae7.MWQzBaPe6UR3HJnS",
       "name": "Четвероногое",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "quadruped",
         "description": "<p>Четвероногое</p>",
@@ -431,7 +431,7 @@
       "_key": "!actors.items!6Khz4istN9hpaae7.6fw6TK0d1EIMGVEk",
       "name": "Хладнокровный",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "mount-trait-unshakable",
         "description": "<p>Хладнокровный</p>",
@@ -470,7 +470,7 @@
       "_key": "!actors.items!6Khz4istN9hpaae7.rLBSluR232jOuVs7",
       "name": "Рождённый под седлом",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "mount-trait-born-mount",
         "description": "<p>Рождённый под седлом</p>",

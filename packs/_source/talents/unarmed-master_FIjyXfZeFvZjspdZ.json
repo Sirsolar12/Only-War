@@ -3,7 +3,7 @@
   "_key": "!items!FIjyXfZeFvZjspdZ",
   "name": "Мастер кулачного боя",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "unarmed-master",
     "description": "<p>Атаки голыми руками наносят 1к10 + БС урона и теряют особенность «Примитивное».</p>",

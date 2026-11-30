@@ -3,7 +3,7 @@
   "_key": "!items!WavCagWYWKs402zv",
   "name": "На пределе возможного",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-push-the-limit",
     "description": "<p>Даёт бонус +20 к тестам передвижения и манёвров техники с риском потери очков прочности при провале.</p>",

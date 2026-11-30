@@ -3,7 +3,7 @@
   "_key": "!actors!96fghR4OGyBhjKmp",
   "name": "Десантный глиссер «Рейдер»",
   "type": "vehicle",
-  "img": "icons/svg/tank.svg",
+  "img": "systems/only-war/assets/icons/tank-chimera.svg",
   "system": {
     "category": "skimmer",
     "locomotion": "skimmer",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!96fghR4OGyBhjKmp.ANgFBGC4Oul7AB4k",
       "name": "Тёмное копьё",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "dark-lance",
         "description": "<p>Бортовое орудие «Тёмное копьё».</p>",
@@ -200,7 +200,7 @@
       "_key": "!actors.items!96fghR4OGyBhjKmp.RTQ3K7VU9y8NA4iT",
       "name": "Глиссер",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "skimmer-vehicle",
         "description": "<p>Глиссер</p>",
@@ -239,7 +239,7 @@
       "_key": "!actors.items!96fghR4OGyBhjKmp.VYOen7kTM7ao2d3T",
       "name": "Открытый",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "open-topped",
         "description": "<p>Открытый</p>",

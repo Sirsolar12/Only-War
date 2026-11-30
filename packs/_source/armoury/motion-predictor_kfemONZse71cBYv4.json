@@ -3,7 +3,7 @@
   "_key": "!items!kfemONZse71cBYv4",
   "name": "Предиктор движения",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "motion-predictor",
     "description": "<p>Дух когитатора даёт +10 к Дальнему бою при стрельбе короткой или длинной очередью.</p>",

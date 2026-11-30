@@ -3,7 +3,7 @@
   "_key": "!items!2UhTMcowvl2pO9Kv",
   "name": "Омни-прицел",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "omni-scope",
     "description": "<p>Совмещает оптический, лазерный и тепловизионный прицелы в едином корпусе.</p>",

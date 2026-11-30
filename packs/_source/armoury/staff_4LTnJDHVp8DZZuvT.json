@@ -3,7 +3,7 @@
   "_key": "!items!4LTnJDHVp8DZZuvT",
   "name": "Посох",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "staff",
     "description": "<p>Посох — оружие ближнего боя (+ Бонус Силы к урону).</p>",

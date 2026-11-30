@@ -3,7 +3,7 @@
   "_key": "!items!0wfofySE12socMxh",
   "name": "Фильтрующие пробки",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "filtration-plugs",
     "description": "<p>Носовые фильтры дают +20 к Выносливости против газов и пыли.</p>",

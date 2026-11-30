@@ -3,7 +3,7 @@
   "_key": "!items!txpXUNYgWzKcpvXr",
   "name": "Немощность",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "enfeeble",
     "description": "<p>Состязательный тест СВ против Выносливости цели: снижает Силу и Выносливость врага на 5 × ПР и наносит 1 уровень усталости.</p>",

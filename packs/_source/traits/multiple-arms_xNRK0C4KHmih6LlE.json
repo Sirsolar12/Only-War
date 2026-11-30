@@ -3,7 +3,7 @@
   "_key": "!items!xNRK0C4KHmih6LlE",
   "name": "Многорукое",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "multiple-arms",
     "description": "<p>Даёт +10 к Атлетике и дополнительную атаку оружием за каждую дополнительную пару конечностей.</p>",

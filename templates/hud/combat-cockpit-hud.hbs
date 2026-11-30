@@ -1,0 +1,63 @@
+<div class="ow-hud-container">
+  {{#if actor}}
+    <div class="ow-kv-row">
+      <button type="button" class="ow-roll-link" data-action="openSheet"><strong>{{actor.name}}</strong></button>
+      {{#if isVehicle}}
+        <span>{{localize "ONLY_WAR.Actor.Vehicle.FIELDS.structuralIntegrity.label"}}: <strong>{{actor.system.structuralIntegrity.value}}/{{actor.system.structuralIntegrity.max}}</strong></span>
+        <span>{{localize "ONLY_WAR.Vehicle.front"}} {{actor.system.effectiveArmour.front}} • {{localize "ONLY_WAR.Vehicle.side"}} {{actor.system.effectiveArmour.side}} • {{localize "ONLY_WAR.Vehicle.rear"}} {{actor.system.effectiveArmour.rear}}</span>
+      {{else}}
+        <span>{{localize "ONLY_WAR.Actor.base.FIELDS.wounds.label"}}: <strong>{{actor.system.wounds.value}}/{{actor.system.wounds.max}}</strong></span>
+        <span>{{localize "ONLY_WAR.Actor.base.FIELDS.fatigue.label"}}: <strong>{{actor.system.fatigue.value}}/{{actor.system.fatigue.max}}</strong></span>
+        {{#if actor.system.fate}}<span>{{localize "ONLY_WAR.Actor.Character.FIELDS.fate.label"}}: <strong>{{actor.system.fate.value}}/{{actor.system.fate.max}}</strong></span>{{/if}}
+        <span>{{localize "ONLY_WAR.Sheet.reactionsLeft"}}: <strong>{{actor.system.combatState.availableReactions}}/{{actor.system.combatState.maxReactions}}</strong></span>
+        <button type="button" class="ow-mini-btn" data-action="setAim" data-aim="half">{{localize "ONLY_WAR.Aim.half"}}</button>
+        <button type="button" class="ow-mini-btn" data-action="setAim" data-aim="full">{{localize "ONLY_WAR.Aim.full"}}</button>
+        <button type="button" class="ow-mini-btn" data-action="setStance" data-stance="overwatch">{{localize "ONLY_WAR.CombatStance.overwatch"}}</button>
+      {{/if}}
+    </div>
+
+    <div class="ow-card-actions">
+      {{#each weapons}}
+        <div class="ow-stat-pill">
+          <strong>{{this.name}}</strong>
+          {{#if this.system.clip.max}}<span>({{this.system.clip.value}}/{{this.system.clip.max}})</span>{{/if}}
+          <button type="button" class="ow-mini-btn" data-action="fireWeapon" data-item-id="{{this.id}}" data-mode="standard">1×</button>
+          {{#if this.system.rof.semi}}
+            <button type="button" class="ow-mini-btn" data-action="fireWeapon" data-item-id="{{this.id}}" data-mode="semi">КО</button>
+          {{/if}}
+          {{#if this.system.rof.full}}
+            <button type="button" class="ow-mini-btn" data-action="fireWeapon" data-item-id="{{this.id}}" data-mode="full">ДО</button>
+          {{/if}}
+          {{#if this.system.clip.max}}
+            <button type="button" class="ow-icon-btn" data-action="reloadWeapon" data-item-id="{{this.id}}"><i class="fa-solid fa-rotate-right"></i></button>
+          {{/if}}
+          {{#if this.system.jammed}}
+            <button type="button" class="ow-mini-btn ow-badge--danger" data-action="clearJam" data-item-id="{{this.id}}">Клин!</button>
+          {{/if}}
+        </div>
+      {{/each}}
+    </div>
+
+    {{#if powers.length}}
+      <div class="ow-card-actions">
+        {{#each powers}}
+          <button type="button" class="ow-mini-btn" data-action="castPower" data-item-id="{{this.id}}">
+            <i class="fa-solid fa-bolt"></i> {{this.name}}
+          </button>
+        {{/each}}
+      </div>
+    {{/if}}
+
+    {{#if quickGear.length}}
+      <div class="ow-card-actions">
+        {{#each quickGear}}
+          <button type="button" class="ow-mini-btn" data-action="useQuickItem" data-item-id="{{this.id}}">
+            <i class="fa-solid fa-syringe"></i> {{this.name}} (×{{this.system.quantity}})
+          </button>
+        {{/each}}
+      </div>
+    {{/if}}
+  {{else}}
+    <p>{{localize "ONLY_WAR.HUD.selectTokenHint"}}</p>
+  {{/if}}
+</div>

@@ -3,7 +3,7 @@
   "_key": "!items!CCxEbKkD2jlXgIyI",
   "name": "Парное оружие",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "two-weapon-wielder",
     "description": "<p>Позволяет атаковать оружием в каждой руке за одно действие со штрафом -20 к обоим броскам (-10 с Амбидекстрией).</p>",

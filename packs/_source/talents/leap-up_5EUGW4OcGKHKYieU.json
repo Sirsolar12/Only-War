@@ -3,7 +3,7 @@
   "_key": "!items!5EUGW4OcGKHKYieU",
   "name": "Подскок",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "leap-up",
     "description": "<p>Подъём на ноги из положения лёжа в качестве Свободного действия.</p>",

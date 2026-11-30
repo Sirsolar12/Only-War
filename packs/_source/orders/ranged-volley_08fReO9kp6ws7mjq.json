@@ -3,7 +3,7 @@
   "_key": "!items!08fReO9kp6ws7mjq",
   "name": "Огонь!",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "ranged-volley",
     "description": "<p>Товарищ равняется с персонажем и ведёт совместный огонь. Игровой персонаж получает бонус <strong>+5</strong> ко всем тестам Дальнего боя в свой ход.</p>",
@@ -28,7 +28,33 @@
       "page": "261"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "qIkebupsj2WHMbrA",
+      "_key": "!items.effects!08fReO9kp6ws7mjq.qIkebupsj2WHMbrA",
+      "name": "Огонь!",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.bs.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 100,
   "ownership": {

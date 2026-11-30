@@ -3,7 +3,7 @@
   "_key": "!items!1h5iBSwJAHQV6Y72",
   "name": "Модификация машины: Минный трал",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s5-veh-mine-plough",
     "description": "<p>Автоматически подрывает противотанковые и противопехотные мины перед машиной на половинной скорости без вреда для корпуса.</p>",

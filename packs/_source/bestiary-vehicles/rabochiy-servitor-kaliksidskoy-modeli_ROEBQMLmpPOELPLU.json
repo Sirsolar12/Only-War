@@ -3,7 +3,7 @@
   "_key": "!actors!ROEBQMLmpPOELPLU",
   "name": "Рабочий сервитор каликсидской модели",
   "type": "npc",
-  "img": "icons/svg/gears.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!ROEBQMLmpPOELPLU.cWHaMkIZ5Sem0v9m",
       "name": "Грузовой сервозахват",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "industrial-clamp",
         "description": "<p>Грузовой сервозахват</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!ROEBQMLmpPOELPLU.GecGUd4M4D6k4xQl",
       "name": "Промышленная обшивка (Машина 3)",
       "type": "armour",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/only-war/assets/icons/flak-armour.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Промышленная обшивка (Машина 3)</p>",
@@ -300,7 +300,7 @@
       "_key": "!actors.items!ROEBQMLmpPOELPLU.gUZptKtz7NLKRKsZ",
       "name": "Машина",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "machine",
         "description": "<p>Машина</p>",

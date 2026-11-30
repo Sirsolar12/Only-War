@@ -3,7 +3,7 @@
   "_key": "!items!BAfM2D4e1mogvdEo",
   "name": "Владение оружием (Психосиловое)",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "b-weapon-training-force",
     "description": "<p>Позволяет применять психосиловое оружие без штрафа −20 и направлять через него психическую мощь в ближнем бою.</p>",

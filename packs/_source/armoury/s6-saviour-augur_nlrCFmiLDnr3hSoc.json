@@ -3,7 +3,7 @@
   "_key": "!items!nlrCFmiLDnr3hSoc",
   "name": "Авгур-спаситель",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-saviour-augur",
     "description": "<p>Аварийный радиомаяк сбитого пилота Аэронавтики: подаёт зашифрованный сигнал бедствия на 200 км и указывает направление к своим.</p>",

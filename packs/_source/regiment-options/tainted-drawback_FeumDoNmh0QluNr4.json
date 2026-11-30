@@ -3,7 +3,7 @@
   "_key": "!items!FeumDoNmh0QluNr4",
   "name": "Осквернённые",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "tainted-drawback",
     "description": "<p><strong>Прикосновение Варпа (+3 очка полка):</strong> бойцы начинают игру с 1к10 очками порчи и штрафом -10 на сопротивление скверне Губительных Сил.</p>",

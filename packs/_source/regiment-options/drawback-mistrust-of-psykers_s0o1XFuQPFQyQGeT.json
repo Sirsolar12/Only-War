@@ -3,7 +3,7 @@
   "_key": "!items!s0o1XFuQPFQyQGeT",
   "name": "Недоверие к псайкерам",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "drawback-mistrust-of-psykers",
     "description": "<p>Даёт +2 очка создания полка. Штраф -10 на все тесты взаимодействия с псайкерами; полк не включает санкционированных псайкеров без приказа штаба.</p>",

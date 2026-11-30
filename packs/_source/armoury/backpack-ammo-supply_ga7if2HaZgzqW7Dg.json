@@ -3,7 +3,7 @@
   "_key": "!items!ga7if2HaZgzqW7Dg",
   "name": "Ранцевое боепитание",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "backpack-ammo-supply",
     "description": "<p>Увеличивает боезапас оружия в 5 раз, но не допускает быстрой перезарядки в бою.</p>",

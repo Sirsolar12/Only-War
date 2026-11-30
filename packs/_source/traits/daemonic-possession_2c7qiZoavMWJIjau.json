@@ -3,7 +3,7 @@
   "_key": "!items!2c7qiZoavMWJIjau",
   "name": "Демоническая одержимость",
   "type": "trait",
-  "img": "icons/svg/gears.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "daemonic-possession",
     "description": "<p>Демоническая машина действует без экипажа, стреляет из всех орудий сразу и игнорирует урон экипажу.</p>",

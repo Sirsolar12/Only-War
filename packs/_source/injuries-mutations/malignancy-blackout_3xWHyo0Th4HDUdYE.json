@@ -3,7 +3,7 @@
   "_key": "!items!3xWHyo0Th4HDUdYE",
   "name": "Провалы в памяти",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "malignancy-blackout",
     "description": "<p>В моменты сильного стресса сознание гаснет, а персонаж приходит в себя в незнакомом месте со следами чужой крови.</p>",

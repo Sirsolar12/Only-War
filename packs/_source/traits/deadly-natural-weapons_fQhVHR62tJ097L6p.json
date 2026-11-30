@@ -3,7 +3,7 @@
   "_key": "!items!fQhVHR62tJ097L6p",
   "name": "Смертоносное природное оружие",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "deadly-natural-weapons",
     "description": "<p>Как «Природное оружие», но без ограничения особенности «Примитивное».</p>",

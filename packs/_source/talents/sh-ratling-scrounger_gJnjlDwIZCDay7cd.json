@@ -3,7 +3,7 @@
   "_key": "!items!gJnjlDwIZCDay7cd",
   "name": "Снабжение по-ратлингски",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sh-ratling-scrounger",
     "description": "<p>Потратив 1 Очко Судьбы, ратлинг автоматически «достаёт из загашника» один небольшой предмет доступности Редкий или выше.</p>",

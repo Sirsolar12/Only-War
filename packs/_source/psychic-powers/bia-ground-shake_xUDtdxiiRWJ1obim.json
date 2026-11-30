@@ -3,7 +3,7 @@
   "_key": "!items!xUDtdxiiRWJ1obim",
   "name": "Дрожь земли",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "bia-ground-shake",
     "description": "<p>Земля содрогается и трескается в радиусе 5 × ПР метров: местность становится труднопроходимой, существа проходят тест Ловкости (−5 × ПР) или падают ничком, а укрепления получают 1к10 + ПР осадного урона каждый раунд.</p>",

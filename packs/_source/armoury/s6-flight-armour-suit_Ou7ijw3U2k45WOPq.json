@@ -3,7 +3,7 @@
   "_key": "!items!Ou7ijw3U2k45WOPq",
   "name": "Лётный бронекомбинезон",
   "type": "armour",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "s6-flight-armour-suit",
     "description": "<p>Противоперегрузочный лётный комбинезон Аэронавтики Империалис: даёт +10 к тестам Стойкости против перегрузок (G-Force) и высотной гипоксии.</p>",

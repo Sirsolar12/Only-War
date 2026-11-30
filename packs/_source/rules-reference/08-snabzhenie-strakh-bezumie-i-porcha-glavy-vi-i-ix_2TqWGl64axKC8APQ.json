@@ -39,6 +39,34 @@
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
       }
+    },
+    {
+      "_id": "CBArCNeojVpZq28b",
+      "_key": "!journal.pages!2TqWGl64axKC8APQ.CBArCNeojVpZq28b",
+      "name": "Атлас Фронта Спинвард (Главы XI–XII)",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<h2>Миры и Театры Военных Действий Фронта Спинвард</h2><ul><li><strong>Культ (Kulth):</strong> вечная позиционная мясорубка и руины ульев против Северова Домината и орков.</li><li><strong>Авитохол (Avitohol):</strong> выжженные степи и мобильная война Вааагх! Гримтуфа.</li><li><strong>Энкиду (Enkidu):</strong> вулканический мир смерти с высокой температурой и пеплом.</li><li><strong>Кальф (Kalf):</strong> пустынные каньоны и рейды кабалов Друкари «Детей Шипов».</li></ul><p>Используйте <code>game.onlyWar.spinwardAtlas</code> для мгновенного применения планетарных условий любого мира Спинварда к активной сцене и листу Полка!</p>"
+      }
+    },
+    {
+      "_id": "A06LKi4Doazc1rrR",
+      "_key": "!journal.pages!2TqWGl64axKC8APQ.A06LKi4Doazc1rrR",
+      "name": "Руководство Игрока и Мастера (Only War v1.0.0)",
+      "type": "text",
+      "title": {
+        "show": true,
+        "level": 1
+      },
+      "text": {
+        "format": 1,
+        "content": "<h2>Быстрый старт Only War v1.0.0 (Foundry VTT v14)</h2><p>Система включает полную автоматизацию d100-боя, Псайканы, Бронетехники, Авиации, Орд, Укрытий, Муниторума, Штаба Операций (<code>game.onlyWar.openOperationArchitect()</code>), Вокс-терминала (<code>game.onlyWar.openHighCommandVox()</code>), Пульта Мастера (<code>game.onlyWar.openGmConsole()</code>), Ширмы <code>F10</code>, Авторской Мастерской ГМа и Картографического Штаба «Tactica Imperialis» (<code>game.onlyWar.openCartography()</code>).</p>"
+      }
     }
   ],
   "categories": [],
@@ -58,5 +86,6 @@
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"
-  }
+  },
+  "img": "systems/only-war/assets/icons/journal-tactica.svg"
 }

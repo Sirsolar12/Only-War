@@ -3,7 +3,7 @@
   "_key": "!items!0X0511nhKrm8P89x",
   "name": "Писчая рука летописца",
   "type": "cybernetic",
-  "img": "icons/svg/eye.svg",
+  "img": "systems/only-war/assets/icons/bionics.svg",
   "system": {
     "slug": "s6-scribe-tine-arm",
     "description": "<p>Изящная бионическая кисть предыстории «Эрудит» со встроенными перьями, вокс-диктофоном и автокаллиграфом (+10 к «Ремеслу (Летописец)» и «Логике»).</p>",

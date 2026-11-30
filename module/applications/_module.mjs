@@ -7,6 +7,18 @@ import OnlyWarItemSheet from "./item/item-sheet.mjs";
 import RegimentWizard from "./wizards/regiment-wizard.mjs";
 import CharacterWizard from "./wizards/character-wizard.mjs";
 import AdvancementManager from "./wizards/advancement-manager.mjs";
+import MunitorumCampApp from "./command/munitorum-camp.mjs";
+import OperationArchitectApp from "./command/operation-architect.mjs";
+import HighCommandVoxApp from "./command/high-command-vox.mjs";
+import CombatCockpitHud from "./hud/combat-cockpit-hud.mjs";
+import SquadHudApp from "./hud/squad-hud.mjs";
+import GmCommandConsoleApp from "./gm/gm-command-console.mjs";
+import GmScreenApp from "./gm/gm-screen.mjs";
+import StatblockImporterApp from "./studio/statblock-importer.mjs";
+import AdversaryWorkshopApp from "./studio/adversary-workshop.mjs";
+import ArmouryRelicForgeApp from "./studio/armoury-relic-forge.mjs";
+import EffectBuilderApp from "./studio/effect-builder.mjs";
+import CompendiumBrowserApp from "./studio/compendium-browser.mjs";
 
 export {
   BaseOnlyWarActorSheet,
@@ -17,5 +29,17 @@ export {
   OnlyWarItemSheet,
   RegimentWizard,
   CharacterWizard,
-  AdvancementManager
+  AdvancementManager,
+  MunitorumCampApp,
+  OperationArchitectApp,
+  HighCommandVoxApp,
+  CombatCockpitHud,
+  SquadHudApp,
+  GmCommandConsoleApp,
+  GmScreenApp,
+  StatblockImporterApp,
+  AdversaryWorkshopApp,
+  ArmouryRelicForgeApp,
+  EffectBuilderApp,
+  CompendiumBrowserApp
 };

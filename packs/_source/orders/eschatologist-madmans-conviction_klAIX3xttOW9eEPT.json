@@ -3,7 +3,7 @@
   "_key": "!items!klAIX3xttOW9eEPT",
   "name": "Убеждённость безумца",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "eschatologist-madmans-conviction",
     "description": "<p><strong>Пассивное улучшение (300 ОО):</strong> непоколебимая одержимость Концом времён даёт эсхатологу +10 / +20 / +30 (при малом / тяжёлом / остром расстройстве) к социальным тестам при проповедях, вербовке сторонников и требовании жертвенной помощи.</p>",
@@ -28,7 +28,33 @@
       "page": "32"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "35Fioi94BHorTPFd",
+      "_key": "!items.effects!klAIX3xttOW9eEPT.35Fioi94BHorTPFd",
+      "name": "Убеждённость безумца",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 15300,
   "ownership": {

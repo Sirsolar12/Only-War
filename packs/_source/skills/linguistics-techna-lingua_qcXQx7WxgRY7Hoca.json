@@ -3,7 +3,7 @@
   "_key": "!items!qcXQx7WxgRY7Hoca",
   "name": "Язык (Технолингва)",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "linguistics-techna-lingua",
     "description": "<p>Специализированный навык «Язык (Технолингва)».</p>",

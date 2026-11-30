@@ -3,7 +3,7 @@
   "_key": "!items!cJR85f2bgefKqplN",
   "name": "Пикт-рекордер",
   "type": "gear",
-  "img": "icons/svg/item-bag.svg",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "pict-recorder",
     "description": "<p>Аппарат для записи и воспроизведения голографических и плоских изображений и звука.</p>",

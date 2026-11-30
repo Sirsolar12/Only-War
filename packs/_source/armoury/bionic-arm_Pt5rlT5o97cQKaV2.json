@@ -3,7 +3,7 @@
   "_key": "!items!Pt5rlT5o97cQKaV2",
   "name": "Бионическая рука",
   "type": "cybernetic",
-  "img": "icons/svg/eye.svg",
+  "img": "systems/only-war/assets/icons/bionics.svg",
   "system": {
     "slug": "bionic-arm",
     "description": "<p>Заменяет утраченную руку; при Хорошем качестве даёт +10 к тонкой моторике, при Высшем — +10 к Силе руки.</p>",

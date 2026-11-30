@@ -3,7 +3,7 @@
   "_key": "!items!tikSPPaLqkd1yoeS",
   "name": "Полк разведывательных шагоходов",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "recon-walker-regiment",
     "description": "<p>Эскадроны пилотов шагоходов «Часовой» (по одному разведывательному «Часовому» на бойца), действующие на острие наступления в сложнейшем рельефе.</p>",

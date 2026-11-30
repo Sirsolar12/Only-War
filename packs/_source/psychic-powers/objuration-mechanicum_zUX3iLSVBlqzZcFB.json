@@ -3,7 +3,7 @@
   "_key": "!items!zUX3iLSVBlqzZcFB",
   "name": "Проклятие машине",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "objuration-mechanicum",
     "description": "<p>Заклинает оружие заклинивать в радиусе ПР метров (автоматическая Осечка) и наносит машинам и сервиторам 1к10 + ПР прямого урона.</p>",

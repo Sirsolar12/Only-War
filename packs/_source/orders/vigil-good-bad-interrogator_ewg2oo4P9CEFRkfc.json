@@ -3,7 +3,7 @@
   "_key": "!items!ewg2oo4P9CEFRkfc",
   "name": "Хороший дознаватель, плохой дознаватель",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "vigil-good-bad-interrogator",
     "description": "<p><strong>Пассивное улучшение (400 ОО):</strong> вигил ведёт допрос вместе с напарником (персонажем или НИП), распределяя роли доброго («Обаяние» / «Обман») и злого («Запугивание») следователя; итоговый результат «Допроса» определяется суммой их ступеней успеха за вычетом суммы ступеней провала.</p>",
@@ -28,7 +28,33 @@
       "page": "12"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "j60oLdXJyDq4vysR",
+      "_key": "!items.effects!ewg2oo4P9CEFRkfc.j60oLdXJyDq4vysR",
+      "name": "Хороший дознаватель, плохой дознаватель",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 14000,
   "ownership": {

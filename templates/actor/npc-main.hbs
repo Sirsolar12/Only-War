@@ -11,10 +11,41 @@
         </div>
         <div class="ow-char-inputs">
           <input type="number" name="system.characteristics.{{this.key}}.base" value="{{this.base}}" data-dtype="Number">
-          <input type="number" name="system.characteristics.{{this.key}}.modifier" value="{{this.modifier}}" data-dtype="Number">
+          <input type="number" name="system.characteristics.{{this.key}}.unnatural" value="{{this.unnatural}}" data-dtype="Number" title="Unnatural (X)">
         </div>
       </div>
     {{/each}}
+  </div>
+
+  <div class="ow-panel">
+    <div class="ow-form-inline">
+      <label>{{localize "ONLY_WAR.Sheet.size"}}
+        <select name="system.size">
+          {{selectOptions config.SIZES selected=system.size labelAttr="label" localize=true}}
+        </select>
+      </label>
+      <label>{{localize "ONLY_WAR.Studio.fearRating"}}
+        <input type="number" name="system.fearRating" value="{{system.fearRating}}" min="0" max="4" data-dtype="Number">
+      </label>
+      <label>{{localize "ONLY_WAR.Actor.base.FIELDS.psy.rating.label"}}
+        <input type="number" name="system.psy.rating" value="{{sourceSystem.psy.rating}}" min="0" data-dtype="Number">
+      </label>
+      <label><input type="checkbox" name="system.autoKillOnRighteousFury" {{checked system.autoKillOnRighteousFury}}> {{localize "ONLY_WAR.Studio.autoKillRF"}}</label>
+    </div>
+    <div class="ow-form-inline">
+      <label>{{localize "ONLY_WAR.Studio.armourMode"}}
+        <select name="system.customArmour.mode">
+          <option value="items" {{#if (eq system.customArmour.mode "items")}}selected{{/if}}>Из предметов</option>
+          <option value="simple" {{#if (eq system.customArmour.mode "simple")}}selected{{/if}}>Единое число</option>
+          <option value="locations" {{#if (eq system.customArmour.mode "locations")}}selected{{/if}}>По 6 зонам</option>
+        </select>
+      </label>
+      <label>{{localize "ONLY_WAR.Sheet.apAbbr"}}
+        <input type="number" name="system.customArmour.simple" value="{{system.customArmour.simple}}" min="0" data-dtype="Number">
+      </label>
+      <label><input type="checkbox" name="system.horde.enabled" {{checked system.horde.enabled}}> Орда ({{system.horde.magnitude.value}}/{{system.horde.magnitude.max}})</label>
+      <button type="button" class="ow-mini-btn" data-action="convertToHorde" data-mag="30">→ Орда 30</button>
+    </div>
   </div>
 
   <div class="ow-panel">

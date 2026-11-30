@@ -3,7 +3,7 @@
   "_key": "!items!9hn424l7W5UfJq0n",
   "name": "Своевременное отвлечение",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "convenient-distraction",
     "description": "<p>Товарищ отвлекает врагов в 10 м: при успехе состязательной «Скрытности» враги считаются беззаботными для следующей атаки Следопыта.</p>",
@@ -28,7 +28,33 @@
       "page": "68"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "N7bfm6YDZgU1P0T6",
+      "_key": "!items.effects!9hn424l7W5UfJq0n.N7bfm6YDZgU1P0T6",
+      "name": "Своевременное отвлечение",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 7600,
   "ownership": {

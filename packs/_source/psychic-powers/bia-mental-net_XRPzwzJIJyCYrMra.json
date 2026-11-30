@@ -3,7 +3,7 @@
   "_key": "!items!XRPzwzJIJyCYrMra",
   "name": "Психическая сеть",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "bia-mental-net",
     "description": "<p>Объединяет псайкера и до 2 × ПР союзников в единую безмолвную телепатическую сеть: мгновенный обмен мыслями без вокса, общий иммунитет к Внезапности (пока хотя бы один зряч) и +5 к Командованию внутри сети.</p>",

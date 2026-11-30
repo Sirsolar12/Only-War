@@ -3,7 +3,7 @@
   "_key": "!items!BONMO42B1ANWNrmw",
   "name": "Лабиринт сознания",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-bastion-of-iron-will",
     "description": "<p>За трату Очка Судьбы добавляет Бонус Интеллекта к ступеням успеха в состязательных тестах Силы Воли против телепатии и допроса.</p>",

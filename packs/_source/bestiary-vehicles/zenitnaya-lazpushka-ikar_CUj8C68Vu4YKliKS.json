@@ -3,7 +3,7 @@
   "_key": "!actors!CUj8C68Vu4YKliKS",
   "name": "Зенитная лазпушка «Икар»",
   "type": "vehicle",
-  "img": "icons/svg/tank.svg",
+  "img": "systems/only-war/assets/icons/fortification-bunker.svg",
   "system": {
     "category": "fortification",
     "locomotion": "stationary",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!CUj8C68Vu4YKliKS.t3O2yXq677SEBSk9",
       "name": "Зенитная лазпушка «Икар»",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "icarus-lascannon-gun",
         "description": "<p>Бортовое вооружение «Зенитная лазпушка «Икар»» (turret).</p>",

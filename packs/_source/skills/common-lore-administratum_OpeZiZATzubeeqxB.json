@@ -3,7 +3,7 @@
   "_key": "!items!OpeZiZATzubeeqxB",
   "name": "Обыденное знание (Администратум)",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "common-lore-administratum",
     "description": "<p>Специализированное умение «Обыденное знание (Администратум)».</p>",

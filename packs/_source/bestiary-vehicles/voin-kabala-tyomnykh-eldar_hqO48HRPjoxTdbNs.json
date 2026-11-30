@@ -3,7 +3,7 @@
   "_key": "!actors!hqO48HRPjoxTdbNs",
   "name": "Воин кабала Тёмных Эльдар",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!hqO48HRPjoxTdbNs.Xz0xrKriSywcKx3L",
       "name": "Осколочная винтовка",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "splinter-rifle",
         "description": "<p>Осколочная винтовка</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!hqO48HRPjoxTdbNs.5kGUjh4tPG2854dj",
       "name": "Зазубренный клинок",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "agoniser-knife",
         "description": "<p>Зазубренный клинок</p>",
@@ -308,7 +308,7 @@
       "_key": "!actors.items!hqO48HRPjoxTdbNs.5FawXaHZ5OZ7geJU",
       "name": "Броня кабала",
       "type": "armour",
-      "img": "icons/svg/shield.svg",
+      "img": "systems/only-war/assets/icons/flak-armour.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Броня кабала</p>",
@@ -383,7 +383,7 @@
       "_key": "!actors.items!hqO48HRPjoxTdbNs.r09Mu9H5dEoJJYmw",
       "name": "Уклонение",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-dodge-base",
         "description": "<p>Уклонение</p>",
@@ -429,7 +429,7 @@
       "_key": "!actors.items!hqO48HRPjoxTdbNs.CKVPRQI97mvVMsGv",
       "name": "Бдительность",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-awareness-base",
         "description": "<p>Бдительность</p>",
@@ -475,7 +475,7 @@
       "_key": "!actors.items!hqO48HRPjoxTdbNs.EFfsPiLnOZDA9zn1",
       "name": "Сверхъестественная Ловкость (+2)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "unnatural-ag",
         "description": "<p>Сверхъестественная Ловкость (+2)</p>",
@@ -514,7 +514,7 @@
       "_key": "!actors.items!hqO48HRPjoxTdbNs.5fR8LwkpdLo8jp1g",
       "name": "Ночное зрение",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "dark-sight",
         "description": "<p>Ночное зрение</p>",

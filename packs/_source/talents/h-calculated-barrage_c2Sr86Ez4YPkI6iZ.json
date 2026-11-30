@@ -3,7 +3,7 @@
   "_key": "!items!c2Sr86Ez4YPkI6iZ",
   "name": "Рассчитанный артобстрел",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "h-calculated-barrage",
     "description": "<p>Навесной огонь миномётов и артиллерии подавляет цели со штрафом даже без прямого нанесения урона.</p>",

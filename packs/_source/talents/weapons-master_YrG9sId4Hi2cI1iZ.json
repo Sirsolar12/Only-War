@@ -3,7 +3,7 @@
   "_key": "!items!YrG9sId4Hi2cI1iZ",
   "name": "Универсальный солдат",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "weapons-master",
     "description": "<p>Штраф за использование оружия без нужного таланта «Владение оружием» снижается с -20 до -10.</p>",

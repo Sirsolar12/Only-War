@@ -2,7 +2,7 @@
   "_id": "3zyFhDsA5d9QOMAs",
   "_key": "!tables!3zyFhDsA5d9QOMAs",
   "name": "Сбои и особенности товарища-сервитора (Табл. 3-12)",
-  "img": "icons/svg/d20-grey.svg",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
   "description": "<p>Остаточные рефлексы и сбои когитатора сервитора («Щит Человечества», Табл. 3-12).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "01–15: Бесконечный псалом",
       "description": "<p>Вокс-решётка тихо транслирует зацикленные бинарные литании Омниссии.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "16–30: Эхо прошлой жизни",
       "description": "<p>Иногда замирает на секунду, глядя в небо или на пламя костра живым человеческим взглядом.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         16,
@@ -66,7 +66,7 @@
       "name": "31–45: Подтекание священного масла",
       "description": "<p>Оставляет за собой маслянистые капли с запахом озона и ладана.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         31,
@@ -93,7 +93,7 @@
       "name": "46–60: Дёрганый сервопривод",
       "description": "<p>Левое плечо ритмично щёлкает каждые шесть секунд, как метроном.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         46,
@@ -120,7 +120,7 @@
       "name": "61–75: Буквальное исполнение",
       "description": "<p>Не останавливается перед закрытой дверью, если не приказали открыть — пытается пройти сквозь неё.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         61,
@@ -147,7 +147,7 @@
       "name": "76–90: Запах формалина и стали",
       "description": "<p>Животные и обычные гвардейцы нервно сторонятся безмолвного киборга.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         76,
@@ -174,7 +174,7 @@
       "name": "91–100: Преданный машинный дух",
       "description": "<p>Автоматически поворачивает бронещит в сторону любой угрозы своему техножрецу.</p>",
       "documentUuid": null,
-      "img": "icons/svg/d20-black.svg",
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         91,

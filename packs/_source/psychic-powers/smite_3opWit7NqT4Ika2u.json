@@ -3,7 +3,7 @@
   "_key": "!items!3opWit7NqT4Ika2u",
   "name": "Кара",
   "type": "psychicPower",
-  "img": "icons/svg/lightning.svg",
+  "img": "systems/only-war/assets/icons/psykana-eye.svg",
   "system": {
     "slug": "smite",
     "description": "<p>Смертоносный каскад биомолний поражает область с особенностью «Взрыв (ПР)», нанося 1к10 + ПР энергетического урона с ББ = ПР.</p>",

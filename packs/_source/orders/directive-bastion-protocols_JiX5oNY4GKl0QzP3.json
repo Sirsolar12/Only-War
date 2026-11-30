@@ -3,7 +3,7 @@
   "_key": "!items!JiX5oNY4GKl0QzP3",
   "name": "Директива: Протоколы «Бастион»",
   "type": "order",
-  "img": "icons/svg/gears.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "directive-bastion-protocols",
     "description": "<p>Сервитор встаёт живым бронещитом перед техножрецом, перехватывая направленные в хозяина дистанционные и рукопашные попадания.</p>",
@@ -28,7 +28,33 @@
       "page": "96"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "QtK0L58DCrek12RU",
+      "_key": "!items.effects!JiX5oNY4GKl0QzP3.QtK0L58DCrek12RU",
+      "name": "Директива: Протоколы «Бастион»",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 13400,
   "ownership": {

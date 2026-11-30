@@ -3,7 +3,7 @@
   "_key": "!items!DsXmNfm0Hpq81G8Q",
   "name": "Ударный полк",
   "type": "regimentOption",
-  "img": "icons/svg/shield.svg",
+  "img": "systems/only-war/assets/icons/regiment-banner.svg",
   "system": {
     "slug": "close-assault-regiment",
     "description": "<p>Штурмовые части ближнего боя для яростной зачистки траншей, абордажа и городских укреплений.</p>",

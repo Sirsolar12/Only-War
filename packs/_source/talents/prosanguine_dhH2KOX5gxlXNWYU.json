@@ -3,7 +3,7 @@
   "_key": "!items!dhH2KOX5gxlXNWYU",
   "name": "Просангвинация",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "prosanguine",
     "description": "<p>10 минут медитации и тест «Технологии» восстанавливают 1к5 потерянных ран.</p>",

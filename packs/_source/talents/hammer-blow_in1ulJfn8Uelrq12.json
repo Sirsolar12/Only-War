@@ -3,7 +3,7 @@
   "_key": "!items!in1ulJfn8Uelrq12",
   "name": "Громовой удар",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "hammer-blow",
     "description": "<p>При «Всесокрушающем ударе» добавляет половину БС к бронебойности и даёт оружию «Оглушающее (2)».</p>",

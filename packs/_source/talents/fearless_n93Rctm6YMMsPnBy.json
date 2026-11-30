@@ -3,7 +3,7 @@
   "_key": "!items!n93Rctm6YMMsPnBy",
   "name": "Бесстрашие",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "fearless",
     "description": "<p>Полный иммунитет к эффектам Страха и Подавления огнём; для отступления из боя требуется тест Силы Воли.</p>",

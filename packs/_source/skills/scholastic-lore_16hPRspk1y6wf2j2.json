@@ -3,7 +3,7 @@
   "_key": "!items!16hPRspk1y6wf2j2",
   "name": "Учёное знание",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "scholastic-lore",
     "description": "<p>Академические и уставные дисциплины: Тактика Империалис, Химия, Имперская вера, Криптология.</p>",

@@ -3,7 +3,7 @@
   "_key": "!actors!xQ0fQjhs0XLKHrzl",
   "name": "Цискский боевой пёс",
   "type": "npc",
-  "img": "icons/svg/mystery-man.svg",
+  "img": "systems/only-war/assets/icons/adversary.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!xQ0fQjhs0XLKHrzl.z5kqWQ8q5425s3X0",
       "name": "Разрывающие челюсти",
       "type": "weapon",
-      "img": "icons/svg/sword.svg",
+      "img": "systems/only-war/assets/icons/chainsword.svg",
       "system": {
         "slug": "jaws",
         "description": "<p>Разрывающие челюсти</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!xQ0fQjhs0XLKHrzl.TeayuRGZRykoeHhi",
       "name": "Бдительность",
       "type": "skill",
-      "img": "icons/svg/book.svg",
+      "img": "systems/only-war/assets/icons/skill-cog.svg",
       "system": {
         "slug": "skill-awareness-base",
         "description": "<p>Бдительность</p>",
@@ -271,7 +271,7 @@
       "_key": "!actors.items!xQ0fQjhs0XLKHrzl.969Sjgvowa5kzBft",
       "name": "Четвероногое",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "quadruped",
         "description": "<p>Четвероногое</p>",
@@ -310,7 +310,7 @@
       "_key": "!actors.items!xQ0fQjhs0XLKHrzl.j7v7Rh9IXA7Hk3C1",
       "name": "Зверь",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "bestial",
         "description": "<p>Зверь</p>",
@@ -349,7 +349,7 @@
       "_key": "!actors.items!xQ0fQjhs0XLKHrzl.7xn5WRkeB3i6i5PK",
       "name": "Природная броня (2)",
       "type": "trait",
-      "img": "icons/svg/pawprint.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "natural-armour",
         "description": "<p>Природная броня (2)</p>",

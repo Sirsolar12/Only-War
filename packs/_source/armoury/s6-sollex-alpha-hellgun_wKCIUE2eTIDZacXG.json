@@ -3,7 +3,7 @@
   "_key": "!items!wKCIUE2eTIDZacXG",
   "name": "Пробивной лазган «Соллекс-Альфа»",
   "type": "weapon",
-  "img": "icons/svg/gun.svg",
+  "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s6-sollex-alpha-hellgun",
     "description": "<p>Длинноствольный пробивной лазган технокульта Соллекс повышенной мощности и бронебойности.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!AhmiCo4ZP553hYbo",
   "name": "Ведьмовской нюх",
   "type": "injury",
-  "img": "icons/svg/biohazard.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "bia-mut-witch-scent",
     "description": "<p>11–15: Противоестественное чутьё дарует умение «Психическое чутьё» (без статуса псайкера) и жгучий талант «Ненависть (Псайкеры)».</p>",

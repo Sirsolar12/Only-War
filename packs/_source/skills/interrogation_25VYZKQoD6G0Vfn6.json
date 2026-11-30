@@ -3,7 +3,7 @@
   "_key": "!items!25VYZKQoD6G0Vfn6",
   "name": "Допрос",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "interrogation",
     "description": "<p>Систематическое извлечение сведений из пленных силой воли и психологическим давлением.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!88nKTTpu01jINmaw",
   "name": "Боевой молот",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "warhammer",
     "description": "<p>Боевой молот — оружие ближнего боя (+ Бонус Силы к урону).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!3xJOFn4YErCd2fXN",
   "name": "Сверхъестественные чувства",
   "type": "trait",
-  "img": "icons/svg/pawprint.svg",
+  "img": "systems/only-war/assets/icons/trait-skull.svg",
   "system": {
     "slug": "unnatural-senses",
     "description": "<p>Позволяет воспринимать окружение без зрения и слуха на дистанции рейтинга в метрах.</p>",

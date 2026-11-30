@@ -3,7 +3,7 @@
   "_key": "!items!jwfjaakQu2AtIO1A",
   "name": "Спринт",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "sprint",
     "description": "<p>За Полное действие добавляет +БЛ метров движения, или удваивает дистанцию «Бега» на 1 раунд (ценой 1 усталости при повторе).</p>",
@@ -24,7 +24,33 @@
       "page": "130-150"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "kx3wrgBAKU9Zj9bs",
+      "_key": "!items.effects!jwfjaakQu2AtIO1A.kx3wrgBAKU9Zj9bs",
+      "name": "Спринт",
+      "img": "systems/only-war/assets/icons/talent-aquila.svg",
+      "disabled": false,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.movement.bonus",
+            "type": "add",
+            "value": 2
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 10500,
   "ownership": {

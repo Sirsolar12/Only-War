@@ -3,7 +3,7 @@
   "_key": "!items!2VJ1d0U5t7vZWI1S",
   "name": "Доппельгангер",
   "type": "injury",
-  "img": "icons/svg/biohazard.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "bia-mut-doppelganger",
     "description": "<p>46–50: Необратимое искажение плоти делает мутанта как две капли воды похожим на одного из сослуживцев по выбору ведущего.</p>",

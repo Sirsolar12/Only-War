@@ -3,7 +3,7 @@
   "_key": "!items!6ghLG0YyZ8wcZFN4",
   "name": "Обожжённые лёгкие",
   "type": "injury",
-  "img": "icons/svg/skull.svg",
+  "img": "systems/only-war/assets/icons/injury-blood.svg",
   "system": {
     "slug": "injury-scarred-lungs",
     "description": "<p>Тяжёлое поражение дыхательных путей: любая интенсивная нагрузка требует теста Выносливости или приносит 1 усталость.</p>",

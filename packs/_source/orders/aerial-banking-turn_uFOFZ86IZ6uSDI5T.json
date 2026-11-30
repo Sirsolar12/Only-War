@@ -3,7 +3,7 @@
   "_key": "!items!uFOFZ86IZ6uSDI5T",
   "name": "Воздушный манёвр: Вираж",
   "type": "order",
-  "img": "icons/svg/wing.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "aerial-banking-turn",
     "description": "<p><strong>Воздушный манёвр (+0, Частичное действие):</strong> плавный координированный разворот на 90° после прохождения шага разворота без потери скорости и без штрафа для бортовых стрелков.</p>",
@@ -28,7 +28,33 @@
       "page": "130"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "AhpWy1kYYQjXqLJP",
+      "_key": "!items.effects!uFOFZ86IZ6uSDI5T.AhpWy1kYYQjXqLJP",
+      "name": "Воздушный манёвр: Вираж",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 17400,
   "ownership": {

@@ -3,7 +3,7 @@
   "_key": "!items!7ouFwvfSc113fpAM",
   "name": "Язык (Высокий готик)",
   "type": "skill",
-  "img": "icons/svg/book.svg",
+  "img": "systems/only-war/assets/icons/skill-cog.svg",
   "system": {
     "slug": "linguistics-high-gothic",
     "description": "<p>Специализированное умение «Язык (Высокий готик)».</p>",

@@ -3,7 +3,7 @@
   "_key": "!actors!7OxTpIJCsIs9HtCz",
   "name": "Глиссер Тёмных Эльдар «Веном»",
   "type": "vehicle",
-  "img": "icons/svg/tank.svg",
+  "img": "systems/only-war/assets/icons/tank-chimera.svg",
   "system": {
     "category": "skimmer",
     "locomotion": "skimmer",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!7OxTpIJCsIs9HtCz.y3XVM7M3vmOFl2BJ",
       "name": "Осколочная пушка (x2)",
       "type": "weapon",
-      "img": "icons/svg/cannon.svg",
+      "img": "systems/only-war/assets/icons/lasgun.svg",
       "system": {
         "slug": "splinter-cannon",
         "description": "<p>Бортовое орудие «Осколочная пушка (x2)».</p>",
@@ -192,7 +192,7 @@
       "_key": "!actors.items!7OxTpIJCsIs9HtCz.1qeU81sS45jd52Mw",
       "name": "Глиссер",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "skimmer-vehicle",
         "description": "<p>Глиссер</p>",
@@ -231,7 +231,7 @@
       "_key": "!actors.items!7OxTpIJCsIs9HtCz.TAe7GcNDbXi9avx0",
       "name": "Открытый",
       "type": "trait",
-      "img": "icons/svg/gears.svg",
+      "img": "systems/only-war/assets/icons/trait-skull.svg",
       "system": {
         "slug": "open-topped",
         "description": "<p>Открытый</p>",

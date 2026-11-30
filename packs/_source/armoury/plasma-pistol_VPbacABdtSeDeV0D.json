@@ -3,7 +3,7 @@
   "_key": "!items!VPbacABdtSeDeV0D",
   "name": "Плазменный пистолет",
   "type": "weapon",
-  "img": "icons/svg/sword.svg",
+  "img": "systems/only-war/assets/icons/plasma.svg",
   "system": {
     "slug": "plasma-pistol",
     "description": "<p>Плазменный пистолет — стандартное вооружение Арсенала Империума.</p>",

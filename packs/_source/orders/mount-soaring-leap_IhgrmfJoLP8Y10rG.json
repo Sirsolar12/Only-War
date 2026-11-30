@@ -3,7 +3,7 @@
   "_key": "!items!IhgrmfJoLP8Y10rG",
   "name": "Верховой манёвр: Высокий прыжок",
   "type": "order",
-  "img": "icons/svg/horn.svg",
+  "img": "systems/only-war/assets/icons/order-vox.svg",
   "system": {
     "slug": "mount-soaring-leap",
     "description": "<p>Средний (+0) тест «Выживания»: скакун перепрыгивает траншею, баррикаду или строй пехоты на дистанцию Бонуса Силы скакуна метров.</p>",
@@ -28,7 +28,33 @@
       "page": "124"
     }
   },
-  "effects": [],
+  "effects": [
+    {
+      "_id": "YcigzNCAWEMoDWL6",
+      "_key": "!items.effects!IhgrmfJoLP8Y10rG.YcigzNCAWEMoDWL6",
+      "name": "Верховой манёвр: Высокий прыжок",
+      "img": "systems/only-war/assets/icons/order-vox.svg",
+      "disabled": true,
+      "transfer": true,
+      "system": {
+        "changes": [
+          {
+            "key": "system.characteristics.wp.modifier",
+            "type": "add",
+            "value": 5
+          }
+        ]
+      },
+      "flags": {},
+      "_stats": {
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "1.0.0",
+        "createdTime": 1764500000000,
+        "modifiedTime": 1764500000000
+      }
+    }
+  ],
   "folder": null,
   "sort": 10500,
   "ownership": {

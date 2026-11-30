@@ -3,7 +3,7 @@
   "_key": "!items!leyb0dI5SwiE8uAB",
   "name": "Свинцовый дождь",
   "type": "talent",
-  "img": "icons/svg/upgrade.svg",
+  "img": "systems/only-war/assets/icons/talent-aquila.svg",
   "system": {
     "slug": "storm-of-iron",
     "description": "<p>При стрельбе короткой или длинной очередью по технике или ордам удваивает дополнительные попадания от ступеней успеха.</p>",

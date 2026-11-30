@@ -3,7 +3,7 @@
   "_key": "!items!KqoMiP1j95cEbIh7",
   "name": "Священные письмена",
   "type": "modification",
-  "img": "icons/svg/wrench.svg",
+  "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "sacred-inscriptions",
     "description": "<p>Литании веры дают бонус +10 к тестам против Страха и Подавления, пока оружие в руках.</p>",
