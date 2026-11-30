@@ -26,7 +26,7 @@ describe("Stage 4: Core Rulebook Compendiums (719 docs), Wizards & Advancement",
   });
 
   it("declares all 12 Core Rulebook packs in system.json and compiles all 12 LevelDB directories", () => {
-    assert.equal(systemJson.version, "0.4.0");
+    assert.equal(systemJson.version, "0.4.1");
     assert.equal(systemJson.packs.length, 12);
     assert.equal(systemJson.packFolders.length, 3);
 
@@ -176,13 +176,29 @@ describe("Stage 4: Core Rulebook Compendiums (719 docs), Wizards & Advancement",
     assert.equal(parsedGear.quantity, 3);
   });
 
-  it("exposes RegimentWizard, CharacterWizard, and AdvancementManager on game.onlyWar and keeps 100% i18n parity", () => {
+  it("exposes RegimentWizard, CharacterWizard, and AdvancementManager on game.onlyWar and keeps 100% i18n parity", async () => {
     assert.equal(typeof game.onlyWar.RegimentWizard, "function");
     assert.equal(typeof game.onlyWar.CharacterWizard, "function");
     assert.equal(typeof game.onlyWar.AdvancementManager, "function");
     assert.equal(typeof game.onlyWar.openRegimentWizard, "function");
     assert.equal(typeof game.onlyWar.openCharacterWizard, "function");
     assert.equal(typeof game.onlyWar.openAdvancementManager, "function");
+
+    // Verify all 3 ApplicationV2 apps instantiate and render cleanly without colliding with ApplicationV2#state getter
+    const regActor = new CONFIG.Actor.documentClass({ id: "regWizTest000001", name: "412th Cadian", type: "regiment" });
+    const charActor = new CONFIG.Actor.documentClass({ id: "chrWizTest000001", name: "Trooper Voss", type: "character" });
+
+    const regWiz = new game.onlyWar.RegimentWizard({ actor: regActor });
+    await regWiz.render({ force: true });
+    assert.equal(regWiz.rendered, true);
+
+    const charWiz = new game.onlyWar.CharacterWizard({ actor: charActor });
+    await charWiz.render({ force: true });
+    assert.equal(charWiz.rendered, true);
+
+    const advMgr = new game.onlyWar.AdvancementManager({ actor: charActor });
+    await advMgr.render({ force: true });
+    assert.equal(advMgr.rendered, true);
 
     const ru = JSON.parse(fs.readFileSync(path.join(ROOT, "lang/ru.json"), "utf8"));
     const en = JSON.parse(fs.readFileSync(path.join(ROOT, "lang/en.json"), "utf8"));

@@ -33,8 +33,13 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
     this._orders = [];
     this._armoury = [];
 
-    const firstRegiment = game?.actors?.find(a => a.type === "regiment") ?? null;
-    this.state = {
+    const linkedRegUuid = this.actor?.system?.regiment?.actorUuid ?? "";
+    const linkedReg = linkedRegUuid
+      ? game?.actors?.find(a => a.uuid === linkedRegUuid)
+      : null;
+    const firstRegiment = linkedReg ?? game?.actors?.find(a => a.type === "regiment") ?? null;
+
+    this.wizardState = {
       name: this.actor?.name ?? game.i18n.localize("ONLY_WAR.Wizard.Character.defaultName"),
       regimentActorId: firstRegiment?.id ?? "",
       specialtySlug: "weapon-specialist",
@@ -46,11 +51,11 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
       duplicateReplacements: [],
       woundsRoll: 3,
       fateRoll: 5,
-      comradeName: "",
-      comradeDemeanour: "",
-      demeanour: "",
-      rank: game.i18n.localize("ONLY_WAR.Wizard.Character.defaultRank"),
-      age: "22"
+      comradeName: this.actor?.system?.comrade?.name ?? "",
+      comradeDemeanour: this.actor?.system?.comrade?.demeanour ?? "",
+      demeanour: this.actor?.system?.details?.demeanour ?? "",
+      rank: this.actor?.system?.serviceRecord?.rank || game.i18n.localize("ONLY_WAR.Wizard.Character.defaultRank"),
+      age: this.actor?.system?.details?.age || "22"
     };
   }
 
@@ -107,25 +112,25 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
     if (!spec) return;
     const bonus = spec.system.characteristicBonus;
     if (bonus?.choices?.length) {
-      if (!bonus.choices.includes(this.state.specialtyCharKey)) {
-        this.state.specialtyCharKey = bonus.choices[0];
+      if (!bonus.choices.includes(this.wizardState.specialtyCharKey)) {
+        this.wizardState.specialtyCharKey = bonus.choices[0];
       }
     } else {
-      this.state.specialtyCharKey = bonus?.key || "";
+      this.wizardState.specialtyCharKey = bonus?.key || "";
     }
-    this.state.choiceSelections = {};
+    this.wizardState.choiceSelections = {};
     (spec.system.choiceGroups ?? []).forEach((g, idx) => {
-      if (g.options?.length) this.state.choiceSelections[idx] = g.options[0];
+      if (g.options?.length) this.wizardState.choiceSelections[idx] = g.options[0];
     });
   }
 
   _currentSpecialtyDoc() {
-    return this._specialties.find(s => s.system.slug === this.state.specialtySlug) ?? this._specialties[0] ?? null;
+    return this._specialties.find(s => s.system.slug === this.wizardState.specialtySlug) ?? this._specialties[0] ?? null;
   }
 
   _currentRegimentActor() {
-    if (!this.state.regimentActorId || !game?.actors) return null;
-    return game.actors.get(this.state.regimentActorId) ?? null;
+    if (!this.wizardState.regimentActorId || !game?.actors) return null;
+    return game.actors.get(this.wizardState.regimentActorId) ?? null;
   }
 
   _collectRegimentData(regActor) {
@@ -194,11 +199,11 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
 
   _computeCharacteristicRows(specDoc, regData) {
     const secondary = getSpecialtySecondaryModifiers(specDoc?.system?.slug ?? "");
-    const primaryKey = this.state.specialtyCharKey || specDoc?.system?.characteristicBonus?.key || "";
+    const primaryKey = this.wizardState.specialtyCharKey || specDoc?.system?.characteristicBonus?.key || "";
     const primaryAmt = Number(specDoc?.system?.characteristicBonus?.amount ?? 0);
 
     return ONLY_WAR.CHARACTERISTIC_KEYS.map(key => {
-      const base = Number(this.state.baseChars[key] ?? 25);
+      const base = Number(this.wizardState.baseChars[key] ?? 25);
       const regMod = Number(regData.charMods[key] ?? 0);
       const specMod = (key === primaryKey ? primaryAmt : 0) + Number(secondary[key] ?? 0);
       const totalMod = regMod + specMod;
@@ -213,7 +218,7 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
         totalMod,
         formattedMod: totalMod >= 0 ? `+${totalMod}` : `${totalMod}`,
         total,
-        canReroll: this.state.genMethod === "roll" && !this.state.rerolledKey
+        canReroll: this.wizardState.genMethod === "roll" && !this.wizardState.rerolledKey
       };
     });
   }
@@ -227,16 +232,16 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
     const regActor = this._currentRegimentActor();
     const regData = this._collectRegimentData(regActor);
     const charRows = this._computeCharacteristicRows(specDoc, regData);
-    const pointBuy = validatePointBuy(this.state.baseChars, 100);
+    const pointBuy = validatePointBuy(this.wizardState.baseChars, 100);
 
     const aptResolution = resolveCharacterAptitudes({
       specialtyAptitudes: specDoc?.system?.aptitudes ?? [],
       regimentAptitudes: regData.aptitudes,
-      duplicateReplacements: this.state.duplicateReplacements
+      duplicateReplacements: this.wizardState.duplicateReplacements
     });
 
     const replacementSlots = Array.from({ length: aptResolution.duplicateCount }, (_, idx) => {
-      const selected = this.state.duplicateReplacements[idx] ?? "";
+      const selected = this.wizardState.duplicateReplacements[idx] ?? "";
       return {
         index: idx,
         duplicateLabel: ONLY_WAR.APTITUDES[aptResolution.duplicates[idx]] ?? aptResolution.duplicates[idx],
@@ -250,14 +255,16 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
 
     const totalWounds = Math.max(
       1,
-      Number(specDoc?.system?.woundsBase ?? 8) + Number(regData.woundsMod ?? 0) + Number(this.state.woundsRoll ?? 1)
+      Number(specDoc?.system?.woundsBase ?? 8)
+        + Number(regData.woundsMod ?? 0)
+        + Number(this.wizardState.woundsRoll ?? 1)
     );
-    const fatePoints = resolveFateFromRoll(this.state.fateRoll);
+    const fatePoints = resolveFateFromRoll(this.wizardState.fateRoll);
 
     const worldRegiments = (game?.actors?.filter(a => a.type === "regiment") ?? []).map(r => ({
       id: r.id,
       name: `${r.system.number ? `${r.system.number} ` : ""}${r.name}`,
-      selected: r.id === this.state.regimentActorId
+      selected: r.id === this.wizardState.regimentActorId
     }));
 
     const specialtiesView = this._specialties.map(s => ({
@@ -275,7 +282,7 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
       key: k,
       abbr: ONLY_WAR.CHARACTERISTICS[k]?.abbr ?? k,
       amount: specDoc.system.characteristicBonus.amount,
-      active: this.state.specialtyCharKey === k
+      active: this.wizardState.specialtyCharKey === k
     }));
 
     const choiceGroupsView = (specDoc?.system?.choiceGroups ?? []).map((g, idx) => ({
@@ -283,11 +290,11 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
       label: g.label,
       options: g.options.map(opt => ({
         value: opt,
-        active: this.state.choiceSelections[idx] === opt
+        active: this.wizardState.choiceSelections[idx] === opt
       }))
     }));
 
-    const chosenExtras = Object.values(this.state.choiceSelections).filter(Boolean);
+    const chosenExtras = Object.values(this.wizardState.choiceSelections).filter(Boolean);
     const allGrantedNames = [
       ...(regData.skills ?? []),
       ...(specDoc?.system?.startingSkills ?? []),
@@ -313,8 +320,8 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
       isStep3: this.step === 3,
       isStep4: this.step === 4,
       isStep5: this.step === 5,
-      state: this.state,
-      isPointBuy: this.state.genMethod === "pointBuy",
+      state: this.wizardState,
+      isPointBuy: this.wizardState.genMethod === "pointBuy",
       worldRegiments,
       specialtiesView,
       specDoc,
@@ -339,7 +346,7 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
     for (const el of this.element.querySelectorAll("[data-state-field]")) {
       el.addEventListener("change", ev => {
         const field = ev.currentTarget.dataset.stateField;
-        this.state[field] = ev.currentTarget.type === "number"
+        this.wizardState[field] = ev.currentTarget.type === "number"
           ? Number(ev.currentTarget.value ?? 0)
           : ev.currentTarget.value;
         this.render();
@@ -349,7 +356,7 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
     for (const el of this.element.querySelectorAll("[data-base-char]")) {
       el.addEventListener("change", ev => {
         const key = ev.currentTarget.dataset.baseChar;
-        this.state.baseChars[key] = Math.max(15, Math.min(45, Number(ev.currentTarget.value ?? 25)));
+        this.wizardState.baseChars[key] = Math.max(15, Math.min(45, Number(ev.currentTarget.value ?? 25)));
         this.render();
       });
     }
@@ -357,7 +364,7 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
     for (const el of this.element.querySelectorAll("[data-dup-index]")) {
       el.addEventListener("change", ev => {
         const idx = Number(ev.currentTarget.dataset.dupIndex ?? 0);
-        this.state.duplicateReplacements[idx] = ev.currentTarget.value;
+        this.wizardState.duplicateReplacements[idx] = ev.currentTarget.value;
         this.render();
       });
     }
@@ -379,51 +386,51 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
   }
 
   static #onSelectSpecialty(_event, target) {
-    this.state.specialtySlug = target.dataset.slug;
+    this.wizardState.specialtySlug = target.dataset.slug;
     this._syncSpecialtyDefaults();
     this.render();
   }
 
   static #onSelectSpecChar(_event, target) {
-    this.state.specialtyCharKey = target.dataset.charKey;
+    this.wizardState.specialtyCharKey = target.dataset.charKey;
     this.render();
   }
 
   static #onSelectChoiceOption(_event, target) {
     const idx = Number(target.dataset.groupIndex ?? 0);
-    this.state.choiceSelections[idx] = target.dataset.option;
+    this.wizardState.choiceSelections[idx] = target.dataset.option;
     this.render();
   }
 
   static #onSetGenMethod(_event, target) {
-    this.state.genMethod = target.dataset.method;
+    this.wizardState.genMethod = target.dataset.method;
     this.render();
   }
 
   static async #onRollAllCharacteristics() {
-    this.state.genMethod = "roll";
-    this.state.rerolledKey = "";
+    this.wizardState.genMethod = "roll";
+    this.wizardState.rerolledKey = "";
     for (const key of ONLY_WAR.CHARACTERISTIC_KEYS) {
       const roll = await new Roll("2d10 + 20").evaluate();
-      this.state.baseChars[key] = roll.total;
+      this.wizardState.baseChars[key] = roll.total;
     }
     this.render();
   }
 
   static async #onRerollOneCharacteristic(_event, target) {
-    if (this.state.rerolledKey) return;
+    if (this.wizardState.rerolledKey) return;
     const key = target.dataset.charKey;
     const roll = await new Roll("2d10 + 20").evaluate();
-    this.state.baseChars[key] = roll.total;
-    this.state.rerolledKey = key;
+    this.wizardState.baseChars[key] = roll.total;
+    this.wizardState.rerolledKey = key;
     this.render();
   }
 
   static async #onRollWoundsAndFate() {
     const wRoll = await new Roll("1d5").evaluate();
     const fRoll = await new Roll("1d10").evaluate();
-    this.state.woundsRoll = wRoll.total;
-    this.state.fateRoll = fRoll.total;
+    this.wizardState.woundsRoll = wRoll.total;
+    this.wizardState.fateRoll = fRoll.total;
     this.render();
   }
 
@@ -439,7 +446,7 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
     };
 
     // 1. Skills (from Regiment + Specialty + Choices)
-    const chosenStrings = Object.values(this.state.choiceSelections).filter(Boolean);
+    const chosenStrings = Object.values(this.wizardState.choiceSelections).filter(Boolean);
     const skillCandidates = [...(regData.skills ?? []), ...(specDoc?.system?.startingSkills ?? []), ...chosenStrings];
 
     for (const raw of skillCandidates) {
@@ -542,14 +549,16 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
     const aptResolution = resolveCharacterAptitudes({
       specialtyAptitudes: specDoc?.system?.aptitudes ?? [],
       regimentAptitudes: regData.aptitudes,
-      duplicateReplacements: this.state.duplicateReplacements
+      duplicateReplacements: this.wizardState.duplicateReplacements
     });
 
     const totalWounds = Math.max(
       1,
-      Number(specDoc?.system?.woundsBase ?? 8) + Number(regData.woundsMod ?? 0) + Number(this.state.woundsRoll ?? 1)
+      Number(specDoc?.system?.woundsBase ?? 8)
+        + Number(regData.woundsMod ?? 0)
+        + Number(this.wizardState.woundsRoll ?? 1)
     );
-    const fatePoints = resolveFateFromRoll(this.state.fateRoll);
+    const fatePoints = resolveFateFromRoll(this.wizardState.fateRoll);
     const isPsyker = specDoc?.system?.slug === "sanctioned-psyker";
 
     const characteristics = {};
@@ -591,26 +600,26 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
       comrade: {
         hasComrade: Boolean(specDoc?.system?.hasComrade),
         type: specDoc?.system?.comradeType ?? "guardsman",
-        name: specDoc?.system?.hasComrade ? this.state.comradeName : "",
-        demeanour: specDoc?.system?.hasComrade ? this.state.comradeDemeanour : "",
+        name: specDoc?.system?.hasComrade ? this.wizardState.comradeName : "",
+        demeanour: specDoc?.system?.hasComrade ? this.wizardState.comradeDemeanour : "",
         state: "healthy",
         cohesion: true,
         actorUuid: null,
         notes: ""
       },
       serviceRecord: {
-        rank: this.state.rank
+        rank: this.wizardState.rank
       },
       details: {
-        demeanour: this.state.demeanour,
-        age: this.state.age
+        demeanour: this.wizardState.demeanour,
+        age: this.wizardState.age
       }
     };
 
     let targetActor = this.actor;
     if (!targetActor) {
       targetActor = await Actor.create({
-        name: this.state.name || game.i18n.localize("ONLY_WAR.Wizard.Character.defaultName"),
+        name: this.wizardState.name || game.i18n.localize("ONLY_WAR.Wizard.Character.defaultName"),
         type: "character",
         system: systemData
       });
@@ -618,7 +627,7 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
       const existingIds = targetActor.items.map(i => i.id);
       if (existingIds.length) await targetActor.deleteEmbeddedDocuments("Item", existingIds);
       await targetActor.update({
-        name: this.state.name || targetActor.name,
+        name: this.wizardState.name || targetActor.name,
         system: systemData
       });
     }
