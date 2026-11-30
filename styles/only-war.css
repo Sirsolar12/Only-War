@@ -1,0 +1,47 @@
+/* ==========================================================================
+   Only War (Foundry VTT v14) — Scoped Base Styles & Theme Tokens
+   All selectors are strictly scoped to `.only-war` to avoid polluting core UI.
+   ========================================================================== */
+
+.only-war {
+  --ow-accent: #8b6f2e;
+  --ow-accent-bright: #c59b38;
+  --ow-danger: #9e2a2b;
+  --ow-success: #3a7d44;
+  --ow-border: rgba(139, 111, 46, 0.45);
+  --ow-surface: rgba(20, 22, 20, 0.72);
+  --ow-surface-alt: rgba(34, 38, 34, 0.85);
+  --ow-text-muted: rgba(220, 215, 200, 0.72);
+}
+
+.theme-light .only-war {
+  --ow-accent: #6f541d;
+  --ow-accent-bright: #8d6b24;
+  --ow-danger: #8b1e1f;
+  --ow-success: #286230;
+  --ow-border: rgba(95, 76, 34, 0.4);
+  --ow-surface: rgba(242, 236, 222, 0.9);
+  --ow-surface-alt: rgba(228, 220, 202, 0.92);
+  --ow-text-muted: rgba(45, 40, 32, 0.72);
+}
+
+.only-war .ow-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.125rem 0.45rem;
+  border: 1px solid var(--ow-border);
+  border-radius: 3px;
+  font-size: var(--font-size-12, 0.75rem);
+  background: var(--ow-surface-alt);
+}
+
+.only-war .ow-badge--success {
+  border-color: var(--ow-success);
+  color: var(--ow-success);
+}
+
+.only-war .ow-badge--danger {
+  border-color: var(--ow-danger);
+  color: var(--ow-danger);
+}
