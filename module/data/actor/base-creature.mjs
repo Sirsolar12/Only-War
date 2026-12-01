@@ -5,6 +5,7 @@ import {
   computeTacticalMovement,
   forceFieldOverloadThreshold
 } from "../../helpers/rules.mjs";
+import { computeActorSheetTalentBonuses } from "../../helpers/talent-automation.mjs";
 import { characteristicsSchema, resourceField } from "../fields.mjs";
 
 const {
@@ -181,6 +182,24 @@ export default class CreatureActorData extends foundry.abstract.TypeDataModel {
       this.size = Math.min(10, this.size + powerArmourSizeBonus);
     }
 
+    const isFrenzied = Boolean(
+      this.parent?.statuses?.has?.("frenzy")
+      || [...(this.parent?.effects ?? [])].some(e => !e.disabled && e.flags?.["only-war"]?.talentSlug === "frenzy")
+    );
+    const prelimTB = Math.floor((this.characteristics.t.base + this.characteristics.t.advance * 5 + this.characteristics.t.modifier) / 10);
+    const prelimHeavilyDamaged = Math.max(0, this.wounds.max - this.wounds.value) > (2 * prelimTB);
+    const talentSheet = computeActorSheetTalentBonuses(items, {
+      isFrenzied,
+      isHeavilyDamaged: prelimHeavilyDamaged
+    });
+    this.talentSheet = talentSheet;
+
+    if (talentSheet.unnaturalStrengthBonus > 0) traitSummary.unnatural.s += talentSheet.unnaturalStrengthBonus;
+    if (talentSheet.unnaturalToughnessBonus > 0) traitSummary.unnatural.t += talentSheet.unnaturalToughnessBonus;
+    if (talentSheet.fleshIsWeakMachineAp > 0) {
+      traitSummary.machineArmour = Math.max(traitSummary.machineArmour, talentSheet.fleshIsWeakMachineAp);
+    }
+
     for (const key of ONLY_WAR.CHARACTERISTIC_KEYS) {
       const charData = this.characteristics[key];
       const computed = computeCharacteristic(charData, traitSummary.unnatural[key]);
@@ -198,7 +217,10 @@ export default class CreatureActorData extends foundry.abstract.TypeDataModel {
       Object.assign(charData, computed);
     }
 
-    // 2. Wounds & Fatigue
+    // 2. Wounds (+Sound Constitution) & Fatigue (Tireless ignores -10 while conscious)
+    if (talentSheet.soundConstitutionWounds > 0) {
+      this.wounds.max += talentSheet.soundConstitutionWounds;
+    }
     this.wounds.value = Math.max(0, Math.min(this.wounds.max, this.wounds.value));
     this.wounds.taken = Math.max(0, this.wounds.max - this.wounds.value);
     this.wounds.heavilyDamaged = this.wounds.taken > (2 * this.characteristics.t.bonus);
@@ -206,9 +228,11 @@ export default class CreatureActorData extends foundry.abstract.TypeDataModel {
     this.fatigue.max = Math.max(0, this.characteristics.t.bonus + this.fatigue.bonus);
     this.fatigue.isFatigued = this.fatigue.value >= 1;
     this.fatigue.isUnconscious = this.fatigue.value > this.fatigue.max;
-    this.fatigue.testPenalty = this.fatigue.isFatigued ? -10 : 0;
+    this.fatigue.testPenalty = (this.fatigue.isFatigued && (!talentSheet.ignoreFatiguePenalty || this.fatigue.isUnconscious))
+      ? -10
+      : 0;
 
-    // 3. Size & Initiative
+    // 3. Size & Initiative (Combat Sense / Vigilant Sentry uses PerB if higher)
     const sizeMeta = ONLY_WAR.SIZES[this.size] ?? ONLY_WAR.SIZES[4];
     this.sizeModifiers = {
       hit: sizeMeta.hitModifier,
@@ -217,12 +241,15 @@ export default class CreatureActorData extends foundry.abstract.TypeDataModel {
     };
 
     const initChar = this.characteristics[this.initiative.characteristic] ?? this.characteristics.ag;
-    this.initiative.totalBonus = initChar.bonus + this.initiative.bonus;
+    const baseInitBonus = (talentSheet.usePerceptionForInit && this.initiative.characteristic === "ag")
+      ? Math.max(initChar.bonus, this.characteristics.per.bonus)
+      : initChar.bonus;
+    this.initiative.totalBonus = baseInitBonus + this.initiative.bonus;
 
-    // 4. Psykana effective rating (Core p. 14: 1 sustained power is free; 2+ sustained reduces PR by sustainedCount)
+    // 4. Psykana effective rating (Core p. 14 + Mental Rage +1 PR in Frenzy)
     const sustainedCount = Array.isArray(this.psy.sustained) ? this.psy.sustained.length : 0;
     this.psy.effectiveRating = this.psy.rating > 0
-      ? (sustainedCount >= 2 ? Math.max(1, this.psy.rating - sustainedCount) : this.psy.rating)
+      ? (sustainedCount >= 2 ? Math.max(1, this.psy.rating - sustainedCount) : this.psy.rating) + talentSheet.mentalRagePrBonus
       : 0;
     this.psy.maxPushBonus = this.psy.class === "bound" ? 3 : (this.psy.class === "unbound" ? 5 : 4);
 
@@ -309,6 +336,8 @@ export default class CreatureActorData extends foundry.abstract.TypeDataModel {
           if (locAp <= 0) continue;
           // Best craftsmanship armour grants +1 AP to all covered locations (Table 6-14 / p. 166)
           if (item.system.craftsmanship === "best") locAp += 1;
+          // Armour-Monger grants +2 AP on all covered locations
+          if (this.talentSheet?.wornArmourBonusAp) locAp += this.talentSheet.wornArmourBonusAp;
           // Subtract Corrosive AP damage until repaired
           const corroded = Math.max(0, Number(item.system.locationDamage?.[loc] ?? 0));
           locAp = Math.max(0, locAp - corroded);
@@ -381,6 +410,13 @@ export default class CreatureActorData extends foundry.abstract.TypeDataModel {
       tactical.full = Math.max(1, Math.ceil(tactical.full / 2));
       tactical.charge = Math.max(1, Math.ceil(tactical.charge / 2));
       tactical.run = Math.max(1, Math.ceil(tactical.run / 2));
+    }
+    if (this.talentSheet?.doubleChargeMove) {
+      tactical.charge *= 2;
+    }
+    if (this.talentSheet?.hasSprint) {
+      tactical.sprintFull = tactical.full + tactical.effectiveAgB;
+      tactical.sprintRun = tactical.run * 2;
     }
     Object.assign(this.movement, tactical);
     this.movement.narrative = computeNarrativeMovement(tactical.effectiveAgB);
