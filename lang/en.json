@@ -1034,7 +1034,8 @@
       "fearRating": "Fear Rating",
       "isOpposed": "Opposed Test",
       "measuredDistance": "Measured Distance",
-      "twoWeapon": "Two-Weapon Fighting"
+      "twoWeapon": "Two-Weapon Fighting",
+      "indirectBlind": "Indirect fire at an unseen target (Full Action)"
     },
     "Roll": {
       "success": "Success",
@@ -1095,7 +1096,12 @@
       "favouredOther": "Favoured by the Warp: second roll {roll}",
       "favouredTooltip": "Favoured by the Warp: the psyker rolls Table 7-2 twice and chooses the result (the lower one was kept).",
       "ultimateSanction": "Ultimate Sanction: 1d5 damage and reroll",
-      "ultimateSanctionUsed": "Reroll: Ultimate Sanction"
+      "ultimateSanctionUsed": "Reroll: Ultimate Sanction",
+      "overheatDropPrompt": "The weapon overheats! Drop it (Free Action) to avoid the damage to your arm?",
+      "indirectBlindPenalty": "Indirect fire at an unseen target: −10, Full Action.",
+      "indirectBlindComrade": "Indirect fire at an unseen target: comrade assists — no −10, misses scatter Xd5.",
+      "indirectHitScatter": "Hit scatter (d10 − BS bonus)",
+      "armourAgilityPenalty": "Armour (Agility)"
     },
     "Notify": {
       "weaponJammed": "Weapon is jammed! Clear the jam first.",

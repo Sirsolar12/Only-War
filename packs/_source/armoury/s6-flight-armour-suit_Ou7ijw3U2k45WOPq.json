@@ -6,19 +6,20 @@
   "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "s6-flight-armour-suit",
-    "description": "<p>Противоперегрузочный лётный комбинезон Аэронавтики Империалис: даёт +10 к тестам Стойкости против перегрузок (G-Force) и высотной гипоксии.</p>",
+    "description": "<p>Плотно прилегающий комбинезон имперских лётчиков, ни за что не цепляющийся и дающий защиту, достаточную для бойца, которого прежде всего прикрывает броня самолёта. Комбинезон хорошего качества имеет все свойства костюма для выживания; высшего — также встроенный флак-жилет.</p>",
     "gmNotes": "",
     "armourType": "flak",
     "locations": {
-      "head": 0,
-      "rightArm": 3,
-      "leftArm": 3,
-      "body": 4,
-      "rightLeg": 3,
-      "leftLeg": 3
+      "head": 2,
+      "rightArm": 2,
+      "leftArm": 2,
+      "body": 2,
+      "rightLeg": 2,
+      "leftLeg": 2
     },
     "flakBlastBonus": true,
-    "maxAgility": 55,
+    "maxAgility": null,
+    "agilityTestPenalty": 0,
     "powerArmour": {
       "sbBonus": 0,
       "sizeBonus": 0,
@@ -35,8 +36,8 @@
       "overloaded": false
     },
     "quantity": 1,
-    "weight": 6,
-    "availability": "scarce",
+    "weight": 3,
+    "availability": "veryRare",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,

@@ -6,19 +6,20 @@
   "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "s6-flak-brigandine",
-    "description": "<p>Усиленный пластинами пластали флак-нагрудник осадных полков и провостов.</p>",
+    "description": "<p>Флак-жилет с нашитыми обломками панцирной брони. Сделать её из обычного флак-жилета можно средним (+0) тестом «Ремесла (Оружейник)», если удалось раздобыть обломки панциря. Так же можно «усовершенствовать» полный гвардейский флак-доспех: его очки брони на торс увеличиваются на +1, а вес — на 1,5 кг.</p>",
     "gmNotes": "",
     "armourType": "flak",
     "locations": {
       "head": 0,
-      "rightArm": 3,
-      "leftArm": 3,
+      "rightArm": 0,
+      "leftArm": 0,
       "body": 5,
       "rightLeg": 0,
       "leftLeg": 0
     },
     "flakBlastBonus": true,
-    "maxAgility": 50,
+    "maxAgility": null,
+    "agilityTestPenalty": 0,
     "powerArmour": {
       "sbBonus": 0,
       "sizeBonus": 0,
@@ -35,8 +36,8 @@
       "overloaded": false
     },
     "quantity": 1,
-    "weight": 8,
-    "availability": "scarce",
+    "weight": 6.5,
+    "availability": "rare",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,

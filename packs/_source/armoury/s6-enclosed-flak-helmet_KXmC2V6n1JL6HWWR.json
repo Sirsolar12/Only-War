@@ -6,11 +6,11 @@
   "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "s6-enclosed-flak-helmet",
-    "description": "<p>Герметичный шлем с забралом, фотолинзами и встроенным респиратором для лётчиков и бойцов химзащиты.</p>",
+    "description": "<p>Шлем с забралом и очками, защищающими лицо от осколков, непогоды и побочных эффектов собственного оружия; популярен у расчётов тяжёлых огнемётов, мельтаганщиков и плазмомётчиков. Шлем хорошего качества снабжён одним устройством, высшего — двумя (на выбор: респиратор, фотовизор, авгур-спаситель, вокс-бусина).</p>",
     "gmNotes": "",
     "armourType": "flak",
     "locations": {
-      "head": 3,
+      "head": 4,
       "rightArm": 0,
       "leftArm": 0,
       "body": 0,
@@ -19,6 +19,7 @@
     },
     "flakBlastBonus": true,
     "maxAgility": null,
+    "agilityTestPenalty": 0,
     "powerArmour": {
       "sbBonus": 0,
       "sizeBonus": 0,

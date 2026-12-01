@@ -3,28 +3,26 @@ import { lookupCriticalTable, summarizeCriticalEffects } from "./critical-effect
 import { evaluateD100, expandHitLocations } from "./rules.mjs";
 
 /**
- * Compute Blast / Thrown / Indirect Scatter vector per Only War Diagram 8-1:
- * - Standard scatter distance: `distanceRoll` (e.g. `1d5` meters);
- * - Indirect (X) scatter distance: `Math.max(0, indirectDiceTotal - perceptionBonus - (hasSpotter ? 2 : 0))` meters.
+ * Scatter on the direction diagram (Core ch. VIII «Промахи и разброс», «Навесное (Х)»).
+ * - A missed thrown / Blast attack: `distanceMeters` = 1d5.
+ * - A missed shot from an Indirect (X) weapon: `distanceMeters` = Xd10 (Xd5 when a comrade in contact helps).
+ * - A hit from an Indirect weapon fired at an unseen target (`indirectHit`): the distance equals the
+ *   same diagram roll minus the shooter's Ballistic Skill bonus (minimum 0).
  */
 export function computeScatterOffset({
   directionRoll = 1,
   distanceMeters = 3,
-  indirectRating = 0,
-  indirectDiceTotal = null,
-  perceptionBonus = 0,
-  hasSpotter = false,
+  indirectHit = false,
+  ballisticBonus = 0,
   windDriftDx = 0,
   windDriftDy = 0
 } = {}) {
   const clampedDir = Math.max(1, Math.min(10, Math.trunc(Number(directionRoll || 1))));
   const dirMeta = ONLY_WAR.SCATTER_DIRECTIONS[clampedDir] ?? ONLY_WAR.SCATTER_DIRECTIONS[2];
 
-  let finalDist = Math.max(0, Number(distanceMeters ?? 0));
-  if (indirectRating > 0 && indirectDiceTotal !== null) {
-    const spotterReduction = hasSpotter ? 3 : 0;
-    finalDist = Math.max(0, Number(indirectDiceTotal) - Number(perceptionBonus || 0) - spotterReduction);
-  }
+  const finalDist = indirectHit
+    ? Math.max(0, clampedDir - Number(ballisticBonus || 0))
+    : Math.max(0, Number(distanceMeters ?? 0));
 
   const dxMeters = Math.round((dirMeta.dx * finalDist + Number(windDriftDx || 0)) * 10) / 10;
   const dyMeters = Math.round((dirMeta.dy * finalDist + Number(windDriftDy || 0)) * 10) / 10;
@@ -107,9 +105,11 @@ export function evaluateReactionDefense({
 }
 
 /**
- * 1. Overheats (`Перегревающееся` — Plasma `91+`):
- * Deals weapon's base energy damage with Pen 0 to wielder's firing arm; WP test (+0) or drop weapon.
- * Mitigated by `Обмотки плазмомётчика` (Plasmagunner's Wrappings: halves overheat damage & +20 WP) or `Благословение пламени` (immune!).
+ * 1. Overheats (`Перегревающееся`, Core ch. VI): on an attack roll of 91+ the shooter takes the
+ * weapon's damage as Energy damage with Penetration 0 to the arm (armour and Toughness bonus apply).
+ * The shooter may drop the weapon as a Free Action to avoid it. Plasma-gunner wrappings
+ * («Дополнения») reduce this damage by 1d10 (`wrappingsReduction`). The weapon cannot fire again
+ * until the start of the second round after the overheat.
  */
 export function resolvePlasmaOverheat({
   attackRoll = 95,
@@ -117,22 +117,16 @@ export function resolvePlasmaOverheat({
   rawOverheatDamage = 10,
   armArmour = 4,
   toughnessBonus = 3,
-  hasWrappings = false,
-  hasBlessedFlame = false,
-  wpRoll = 50,
-  shooterWP = 35
+  wrappingsReduction = 0,
+  dropWeapon = false
 } = {}) {
-  if (!hasOverheats || attackRoll < 91 || hasBlessedFlame) {
+  if (!hasOverheats || attackRoll < 91) {
     return { overheated: false, netWounds: 0, droppedWeapon: false };
   }
-  const scaledRaw = hasWrappings ? Math.floor(rawOverheatDamage / 2) : rawOverheatDamage;
-  const netWounds = Math.max(0, scaledRaw - (Number(armArmour || 0) + Number(toughnessBonus || 0)));
-  const wpOutcome = evaluateD100(wpRoll, shooterWP + (hasWrappings ? 20 : 0));
-  return {
-    overheated: true,
-    netWounds,
-    droppedWeapon: !wpOutcome.success
-  };
+  if (dropWeapon) return { overheated: true, netWounds: 0, droppedWeapon: true };
+  const afterWrappings = Math.max(0, Number(rawOverheatDamage || 0) - Number(wrappingsReduction || 0));
+  const netWounds = Math.max(0, afterWrappings - (Number(armArmour || 0) + Number(toughnessBonus || 0)));
+  return { overheated: true, netWounds, droppedWeapon: false };
 }
 
 /**
@@ -144,24 +138,16 @@ export function resolveFlameHit({ agRoll = 55, targetAg = 35 } = {}) {
 }
 
 /**
- * 3. Shocking (`Шоковое`): When dealing >= 1 net damage (or on hit per Core: if causes >=1 damage),
- * Target rolls Toughness (`+10 * locationArmour`) or is Stunned for `Math.ceil(dof / 2)` / `dof` rounds and gains 1 Fatigue.
+ * 3. Shocking (`Шоковое`, Core ch. VI): a target that takes at least 1 damage passes an
+ * Ordinary (+0) Toughness test or is Stunned for as many rounds as its Degrees of Failure.
  */
-export function resolveShockingHit({ netWounds = 1, tRoll = 65, targetT = 35, locationArmour = 0 } = {}) {
+export function resolveShockingHit({ netWounds = 1, tRoll = 65, targetT = 35 } = {}) {
   if (netWounds <= 0) {
-    return { triggered: false, stunned: false, stunRounds: 0, fatigueGained: 0 };
+    return { triggered: false, stunned: false, stunRounds: 0 };
   }
-  const effectiveTarget = Math.max(1, Math.min(100, targetT + Number(locationArmour || 0) * 10));
-  const out = evaluateD100(tRoll, effectiveTarget);
-  if (out.success) {
-    return { triggered: true, stunned: false, stunRounds: 0, fatigueGained: 0 };
-  }
-  return {
-    triggered: true,
-    stunned: true,
-    stunRounds: Math.max(1, out.dof),
-    fatigueGained: 1
-  };
+  const out = evaluateD100(tRoll, Math.max(1, Math.min(100, targetT)));
+  if (out.success) return { triggered: true, stunned: false, stunRounds: 0 };
+  return { triggered: true, stunned: true, stunRounds: Math.max(1, out.dof) };
 }
 
 /**

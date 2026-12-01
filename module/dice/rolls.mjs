@@ -27,6 +27,7 @@ import {
   computeAntiAirModifier,
   computeOgrynWeaponPenalty,
   computeParryModifier,
+  computeScatterOffset,
   computeTwoWeaponPenalties,
   evaluateReactionDefense,
   resolvePlasmaOverheat,
@@ -204,7 +205,8 @@ export async function rollCharacteristicTest(actor, charKey, options = {}) {
   const assist = computeAssistanceModifiers({ hasComradeAssist, alliedAssistants });
   const diffMod = ONLY_WAR.DIFFICULTIES[difficulty]?.modifier ?? 0;
   const fatigueMod = actor.system.fatigue?.testPenalty ?? 0;
-  const rawTarget = charData.total + diffMod + fatigueMod + situationalMod + assist.targetBonus + fateBonus;
+  const armourMod = charKey === "ag" ? Number(actor.system.armourAgilityPenalty ?? 0) : 0;
+  const rawTarget = charData.total + diffMod + fatigueMod + armourMod + situationalMod + assist.targetBonus + fateBonus;
   const effectiveTarget = Math.max(1, Math.min(100, rawTarget));
 
   const roll = await new Roll("1d100").evaluate();
@@ -219,6 +221,7 @@ export async function rollCharacteristicTest(actor, charKey, options = {}) {
   ];
   if (diffMod !== 0) breakdown.push({ label: game.i18n.localize(ONLY_WAR.DIFFICULTIES[difficulty].label), value: diffMod });
   if (fatigueMod !== 0) breakdown.push({ label: game.i18n.localize("ONLY_WAR.Status.fatigued"), value: fatigueMod });
+  if (armourMod !== 0) breakdown.push({ label: game.i18n.localize("ONLY_WAR.Roll.armourAgilityPenalty"), value: armourMod });
   if (assist.targetBonus !== 0) breakdown.push({ label: game.i18n.localize("ONLY_WAR.Dialog.assistCount"), value: assist.targetBonus });
   if (fateBonus !== 0) breakdown.push({ label: game.i18n.localize("ONLY_WAR.FateUse.bonus10"), value: fateBonus });
   if (situationalMod !== 0) breakdown.push({ label: game.i18n.localize("ONLY_WAR.Dialog.situationalMod"), value: situationalMod });
@@ -308,7 +311,8 @@ export async function rollSkillTest(actor, skillKey, options = {}) {
   const assist = computeAssistanceModifiers({ hasComradeAssist, alliedAssistants });
   const toolInfo = detectBestToolBonusForSkill(actor, skillKey);
   const diffMod = ONLY_WAR.DIFFICULTIES[difficulty]?.modifier ?? 0;
-  const rawTarget = skillInfo.target + diffMod + situationalMod + assist.targetBonus + fateBonus + toolInfo.toolBonus;
+  const armourMod = skillInfo.characteristic === "ag" ? Number(actor.system.armourAgilityPenalty ?? 0) : 0;
+  const rawTarget = skillInfo.target + diffMod + armourMod + situationalMod + assist.targetBonus + fateBonus + toolInfo.toolBonus;
   const effectiveTarget = Math.max(1, Math.min(100, rawTarget));
 
   const roll = await new Roll("1d100").evaluate();
@@ -326,6 +330,7 @@ export async function rollSkillTest(actor, skillKey, options = {}) {
   ];
   if (skillInfo.fatigueModifier !== 0) breakdown.push({ label: game.i18n.localize("ONLY_WAR.Status.fatigued"), value: skillInfo.fatigueModifier });
   if (diffMod !== 0) breakdown.push({ label: game.i18n.localize(ONLY_WAR.DIFFICULTIES[difficulty].label), value: diffMod });
+  if (armourMod !== 0) breakdown.push({ label: game.i18n.localize("ONLY_WAR.Roll.armourAgilityPenalty"), value: armourMod });
   if (toolInfo.toolBonus !== 0 && toolInfo.toolName) breakdown.push({ label: toolInfo.toolName, value: toolInfo.toolBonus });
   if (assist.targetBonus !== 0) breakdown.push({ label: game.i18n.localize("ONLY_WAR.Dialog.assistCount"), value: assist.targetBonus });
   if (fateBonus !== 0) breakdown.push({ label: game.i18n.localize("ONLY_WAR.FateUse.bonus10"), value: fateBonus });
@@ -870,11 +875,21 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
     return null;
   }
 
+  // Recharge / Overheats: a weapon fired (or overheated) in round R may fire again from round R+2.
+  // Outside combat the lock lapses on its own; in combat it is checked against the current round.
   if (sys.recharging && !options.ignoreRecharge) {
-    ui?.notifications?.warn(`${weapon.name}: ${game.i18n.localize("ONLY_WAR.Notify.weaponRecharging")}`);
-    await weapon.update({ "system.recharging": false });
-    return null;
+    const round = game.combat?.started ? game.combat.round : null;
+    const ready = sys.rechargeReadyRound;
+    if (round !== null && ready !== null && round < ready) {
+      ui?.notifications?.warn(`${weapon.name}: ${game.i18n.localize("ONLY_WAR.Notify.weaponRecharging")}`);
+      return null;
+    }
+    await weapon.update({ "system.recharging": false, "system.rechargeReadyRound": null });
   }
+  const rechargeLock = () => ({
+    "system.recharging": true,
+    "system.rechargeReadyRound": game.combat?.started ? game.combat.round + 2 : null
+  });
 
   const isMelee = sys.weaponClass === "melee";
   const isThrownOrGrenade = sys.weaponClass === "thrown" || sys.weaponClass === "grenade";
@@ -900,6 +915,8 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
   let calledShotLocation = options.calledShotLocation ?? "body";
   let situationalMod = Number(options.situationalMod ?? 0);
   let isTwoWeapon = Boolean(options.isTwoWeapon);
+  const isIndirect = !isMelee && Number(effQualities.indirect?.value ?? 0) > 0;
+  let indirectBlind = isIndirect && Boolean(options.indirectBlind);
 
   if (!options.skipDialog && !isSpray) {
     const { DialogV2 } = foundry.applications.api;
@@ -951,6 +968,11 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
           <label>${game.i18n.localize("ONLY_WAR.Dialog.calledLocation")}</label>
           <div class="form-fields"><select name="calledShotLocation">${locOptions}</select></div>
         </div>
+        ${isIndirect ? `
+        <div class="form-group">
+          <label>${game.i18n.localize("ONLY_WAR.Dialog.indirectBlind")}</label>
+          <div class="form-fields"><input type="checkbox" name="indirectBlind" ${indirectBlind ? "checked" : ""}></div>
+        </div>` : ""}
         <div class="form-group">
           <label>${game.i18n.localize("ONLY_WAR.Dialog.twoWeapon")}</label>
           <div class="form-fields"><input type="checkbox" name="isTwoWeapon" ${isTwoWeapon ? "checked" : ""}></div>
@@ -976,6 +998,7 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
             rangeBracket: els.rangeBracket?.value ?? "normal",
             calledShotLocation: els.calledShotLocation.value,
             isTwoWeapon: Boolean(els.isTwoWeapon?.checked),
+            indirectBlind: Boolean(els.indirectBlind?.checked),
             situationalMod: Number(els.situationalMod.value || 0)
           };
         }
@@ -988,6 +1011,7 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
     rangeBracket = chosen.rangeBracket;
     calledShotLocation = chosen.calledShotLocation;
     isTwoWeapon = chosen.isTwoWeapon;
+    indirectBlind = isIndirect && chosen.indirectBlind;
     situationalMod = chosen.situationalMod;
   }
 
@@ -1016,11 +1040,11 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
     const remainingClip = Math.max(0, sys.clip.value - actualSpent);
     await weapon.update({
       "system.clip.value": remainingClip,
-      "system.recharging": Boolean(effQualities.recharge)
+      ...(effQualities.recharge ? rechargeLock() : { "system.recharging": false, "system.rechargeReadyRound": null })
     });
     ammoNote = `${game.i18n.localize("ONLY_WAR.Roll.ammoRemaining")}: ${remainingClip} / ${clipMax} (−${actualSpent})`;
   } else if (effQualities.recharge) {
-    await weapon.update({ "system.recharging": true });
+    await weapon.update(rechargeLock());
   }
 
   // Target size & condition modifiers
@@ -1105,6 +1129,10 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
   const charKey = isMelee ? "ws" : "bs";
   const charData = actor.system.characteristics?.[charKey] ?? { total: 35, bonus: 3, unnaturalDoS: 0 };
 
+  // Indirect (X) at an unseen target: Full Action, −10 unless a comrade in contact helps aim.
+  const comradeSteadies = Boolean(actor.system.comrade?.inCohesion);
+  const indirectBlindMod = indirectBlind && !comradeSteadies ? -10 : 0;
+
   const targetCalc = computeAttackTarget({
     characteristicTotal: charData.total,
     attackMode,
@@ -1120,7 +1148,7 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
     heavyUnbracedPenalty,
     fatiguePenalty: actor.system.fatigue?.testPenalty ?? 0,
     targetSizeMod,
-    situationalMod: situationalMod + condMods.modifier + twoWeaponCalc.mainHandMod + antiAirMod + ogrynCalc.hitPenalty + visMods.totalModifier + vehicleSpeedMod + targetVehicleEvadeMod + formBonus + altMod
+    situationalMod: situationalMod + indirectBlindMod + condMods.modifier + twoWeaponCalc.mainHandMod + antiAirMod + ogrynCalc.hitPenalty + visMods.totalModifier + vehicleSpeedMod + targetVehicleEvadeMod + formBonus + altMod
   });
 
   const roll = isSpray ? await new Roll("0").evaluate() : await new Roll("1d100").evaluate();
@@ -1146,24 +1174,29 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
     isTwinLinked: Boolean(effQualities.twinLinked)
   });
 
-  // Check Plasma Overheats (`91+` on d100)
+  // Overheats (`91+` on d100): weapon damage, Energy, Pen 0, to the arm — or drop the weapon (Free Action).
   let overheatedNote = "";
   if (!isMelee && !isSpray && effQualities.overheats && roll.total >= 91) {
+    const dropWeapon = options.skipDialog
+      ? Boolean(options.dropOnOverheat)
+      : await foundry.applications.api.DialogV2.confirm({
+        window: { title: `${weapon.name} — ${game.i18n.localize("ONLY_WAR.Quality.overheats")}` },
+        content: `<p>${game.i18n.localize("ONLY_WAR.Roll.overheatDropPrompt")}</p>`,
+        rejectClose: false
+      });
     const rawRoll = await new Roll(sys.damage.formula || "1d10+6").evaluate();
-    const wpRoll = await new Roll("1d100").evaluate();
+    const wraps = actor.items?.find?.(i => i.type === "armour" && i.system.equipped && (i.system.slug === "s6-plasma-gunner-wraps" || /обмотки плазм|plasma.*wrap/i.test(i.name)));
+    const wrapsRoll = wraps ? await new Roll("1d10").evaluate() : null;
     const armAp = actor.system.armour?.rightArm?.armorPoints ?? 0;
     const tb = actor.system.characteristics?.t?.bonus ?? 3;
-    const hasWrappings = actor.items?.some?.(i => i.type === "gear" && i.system.equipped && /обмотк|wrapping/i.test(i.name)) ?? false;
     const overheat = resolvePlasmaOverheat({
       attackRoll: roll.total,
       hasOverheats: true,
       rawOverheatDamage: rawRoll.total,
       armArmour: armAp,
       toughnessBonus: tb,
-      hasWrappings,
-      hasBlessedFlame: false,
-      wpRoll: wpRoll.total,
-      shooterWP: actor.system.characteristics?.wp?.total ?? 30
+      wrappingsReduction: wrapsRoll?.total ?? 0,
+      dropWeapon: Boolean(dropWeapon)
     });
     if (overheat.overheated) {
       attackOutcome.success = false;
@@ -1172,7 +1205,8 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
       if (overheat.netWounds > 0 && actor.system.wounds) {
         await actor.update({ "system.wounds.value": Math.max(0, actor.system.wounds.value - overheat.netWounds) });
       }
-      await weapon.update({ "system.clip.value": 0 });
+      // Cannot fire again until the start of the second round after the overheat.
+      await weapon.update({ ...rechargeLock(), ...(overheat.droppedWeapon ? { "system.equipped": false } : {}) });
       overheatedNote = game.i18n.localize("ONLY_WAR.Roll.overheatedAlert", {
         dmg: overheat.netWounds,
         dropped: overheat.droppedWeapon ? ` (${game.i18n.localize("ONLY_WAR.Roll.weaponDropped")})` : ""
@@ -1180,6 +1214,18 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
     }
   } else if (attackOutcome.jammed) {
     await weapon.update({ "system.jammed": true, "system.clip.value": 0 });
+  }
+
+  // Indirect hits at an unseen target land off-target: diagram roll, distance = same roll − BS bonus.
+  let indirectHitScatter = "";
+  if (indirectBlind && attackOutcome.success && attackOutcome.hitCount > 0) {
+    const parts = [];
+    for (let i = 0; i < attackOutcome.hitCount; i += 1) {
+      const d = await new Roll("1d10").evaluate();
+      const sc = computeScatterOffset({ directionRoll: d.total, indirectHit: true, ballisticBonus: charData.bonus ?? 3 });
+      parts.push(`${game.i18n.localize(sc.directionLabel)} — ${sc.finalDistanceMeters}m`);
+    }
+    indirectHitScatter = parts.join("; ");
   }
 
   // Determine AoE Scene Region preset if weapon has Blast (X), Smoke (X), or Spray
@@ -1203,8 +1249,17 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
       && targetActor.system.comrade?.cohesion
   );
 
-  const canScatter = !attackOutcome.success && !attackOutcome.jammed && !isSpray
-    && (Boolean(effQualities.blast) || Boolean(effQualities.indirect) || isThrownOrGrenade);
+  const shotsFired = computeAmmoSpent({
+    attackMode,
+    rofSemi: sys.rof?.semi ?? 0,
+    rofFull: sys.rof?.full ?? 0,
+    ammoPerShot: 1,
+    isStorm: Boolean(effQualities.storm),
+    isTwinLinked: false
+  });
+  const missedIndirectShots = isIndirect && attackOutcome.success && attackOutcome.hitCount < shotsFired;
+  const canScatter = !attackOutcome.jammed && !isSpray
+    && ((!attackOutcome.success && (Boolean(effQualities.blast) || isIndirect || isThrownOrGrenade)) || missedIndirectShots);
   const measuredRangeText = measuredDistance !== null
     ? `${measuredDistance}m (${game.i18n.localize(ONLY_WAR.RANGE_BRACKETS[effectiveRangeBracket]?.label ?? effectiveRangeBracket)})`
     : "";
@@ -1237,6 +1292,12 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
     isSpray,
     attackerQualities: effQualities,
     indirectRating: Number(effQualities.indirect?.value ?? 0),
+    indirectBlind,
+    indirectNote: indirectBlind
+      ? game.i18n.localize(comradeSteadies ? "ONLY_WAR.Roll.indirectBlindComrade" : "ONLY_WAR.Roll.indirectBlindPenalty")
+      : "",
+    indirectHitScatter,
+    shotsFired,
     canRollDamage: attackOutcome.success || isSpray,
     canDodge: attackOutcome.success || isSpray,
     canParry: attackOutcome.success && isMelee && !effQualities.flexible,

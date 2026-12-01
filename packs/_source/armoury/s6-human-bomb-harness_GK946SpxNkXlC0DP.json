@@ -6,19 +6,20 @@
   "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "s6-human-bomb-harness",
-    "description": "<p>Запертый жилет или ошейник штрафника со взрывчаткой и дистанционным детонатором экзекутора (3к10+8 В, ББ 6, Взрыв 5 при подрыве).</p>",
+    "description": "<p>Лёгкий флак-жилет со специальными креплениями: на нём можно разместить до пятнадцати заранее подготовленных гранат любого типа, которые носитель может взорвать одновременно свободным действием. Кустарный аналог можно смастерить из разгрузочной системы и флак-жилета тестом «Ремесла (Оружейник)» или «Подрывного дела».</p>",
     "gmNotes": "",
-    "armourType": "mundane",
+    "armourType": "flak",
     "locations": {
       "head": 0,
       "rightArm": 0,
       "leftArm": 0,
-      "body": 2,
+      "body": 3,
       "rightLeg": 0,
       "leftLeg": 0
     },
-    "flakBlastBonus": false,
+    "flakBlastBonus": true,
     "maxAgility": null,
+    "agilityTestPenalty": 0,
     "powerArmour": {
       "sbBonus": 0,
       "sizeBonus": 0,
@@ -35,8 +36,8 @@
       "overloaded": false
     },
     "quantity": 1,
-    "weight": 8,
-    "availability": "rare",
+    "weight": 5,
+    "availability": "scarce",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,

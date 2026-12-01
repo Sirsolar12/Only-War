@@ -6,19 +6,20 @@
   "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "s6-sabatorum-light-carapace",
-    "description": "<p>Матово-чёрный бесшумный панцирный доспех оперативников Оффицио Сабаторум: не накладывает штрафов к «Скрытности».</p>",
+    "description": "<p>Облегчённый костюм из флак-ткани и военного армапласса, внешне почти неотличимый от флак-доспеха с лёгким нагрудником. Изменяет зоны попадания носителя (таблица 3-12): 01-05 голова, 06-10 правая рука, 11-15 левая рука, 15-70 торс, 71-85 правая нога, 86-00 левая нога. Среднего качества — с разгрузочной системой и вокс-бусиной; хорошего — также со встроенным фотовизором.</p>",
     "gmNotes": "",
     "armourType": "carapace",
     "locations": {
-      "head": 5,
-      "rightArm": 5,
-      "leftArm": 5,
+      "head": 4,
+      "rightArm": 4,
+      "leftArm": 4,
       "body": 5,
-      "rightLeg": 5,
-      "leftLeg": 5
+      "rightLeg": 4,
+      "leftLeg": 4
     },
     "flakBlastBonus": false,
-    "maxAgility": 55,
+    "maxAgility": null,
+    "agilityTestPenalty": 0,
     "powerArmour": {
       "sbBonus": 0,
       "sizeBonus": 0,
@@ -35,7 +36,7 @@
       "overloaded": false
     },
     "quantity": 1,
-    "weight": 11,
+    "weight": 13,
     "availability": "veryRare",
     "craftsmanship": "common",
     "equipped": false,

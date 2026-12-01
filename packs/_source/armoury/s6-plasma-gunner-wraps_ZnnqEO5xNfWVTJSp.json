@@ -6,19 +6,20 @@
   "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "s6-plasma-gunner-wraps",
-    "description": "<p>Термостойкие асбесто-керамитовые рукавицы и обмотки: снижают урон на руки и корпус от «Перегрева» плазменного оружия на 4 ед.</p>",
+    "description": "<p>Намотанные на предплечья полосы лёгкой флак-ткани. Дают 1 очко брони на руки (как обычно, при другой броне на руках используется только наивысший показатель). Урон от перегрева оружия со свойством «Перегревающееся» уменьшается на 1к10. Обмотки можно сделать из любой флак-брони рутинным (+20) тестом «Ремесла (Оружейник)»; из гвардейского флак-доспеха или шинели выйдут обмотки на двух плазмомётчиков.</p>",
     "gmNotes": "",
     "armourType": "flak",
     "locations": {
       "head": 0,
-      "rightArm": 4,
-      "leftArm": 4,
+      "rightArm": 1,
+      "leftArm": 1,
       "body": 0,
       "rightLeg": 0,
       "leftLeg": 0
     },
-    "flakBlastBonus": false,
+    "flakBlastBonus": true,
     "maxAgility": null,
+    "agilityTestPenalty": 0,
     "powerArmour": {
       "sbBonus": 0,
       "sizeBonus": 0,
@@ -35,13 +36,13 @@
       "overloaded": false
     },
     "quantity": 1,
-    "weight": 2,
-    "availability": "scarce",
+    "weight": 0.5,
+    "availability": "common",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
     "standardKit": false,
-    "kitPointCost": 6,
+    "kitPointCost": 2,
     "isRelic": false,
     "isTrophy": false,
     "pattern": {

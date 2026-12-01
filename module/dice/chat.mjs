@@ -573,24 +573,30 @@ async function handleScatter(message) {
   const state = foundry.utils.deepClone(rawState);
   const attacker = state.actorUuid ? await fromUuid(state.actorUuid) : null;
 
-  const dirRoll = await new Roll("1d10").evaluate();
+  // Indirect (X): every missed shot scatters Xd10 m (Xd5 with a helping comrade in contact);
+  // other thrown / Blast misses scatter 1d5 m.
   const indirectRating = Number(state.indirectRating || 0);
-  const distRoll = await new Roll(indirectRating > 0 ? `${indirectRating}d10` : "1d5").evaluate();
+  const comradeHelps = Boolean(attacker?.system?.comrade?.inCohesion);
+  const misses = indirectRating > 0
+    ? Math.max(1, Number(state.shotsFired || 1) - (state.success ? Number(state.hitCount || 0) : 0))
+    : 1;
+  const formula = indirectRating > 0 ? `${indirectRating}d${comradeHelps ? 5 : 10}` : "1d5";
+  const parts = [];
+  let first = null;
+  for (let i = 0; i < misses; i += 1) {
+    const dirRoll = await new Roll("1d10").evaluate();
+    const distRoll = await new Roll(formula).evaluate();
+    const scatter = computeScatterOffset({ directionRoll: dirRoll.total, distanceMeters: distRoll.total });
+    first ??= scatter;
+    parts.push(`${game.i18n.localize(scatter.directionLabel)} — ${scatter.finalDistanceMeters}m`);
+  }
 
-  const scatter = computeScatterOffset({
-    directionRoll: dirRoll.total,
-    distanceMeters: distRoll.total,
-    indirectRating,
-    indirectDiceTotal: indirectRating > 0 ? distRoll.total : null,
-    perceptionBonus: attacker?.system?.characteristics?.per?.bonus ?? 3
-  });
-
-  state.scatterSummary = `${game.i18n.localize(scatter.directionLabel)} — ${scatter.finalDistanceMeters}m`;
+  state.scatterSummary = parts.join("; ");
   state.canScatter = false;
 
-  if (state.placedRegionUuid) {
+  if (state.placedRegionUuid && first) {
     const regionDoc = await fromUuid(state.placedRegionUuid);
-    if (regionDoc) await shiftRegionByMeters(regionDoc, scatter.dxMeters, scatter.dyMeters, { autoTarget: true });
+    if (regionDoc) await shiftRegionByMeters(regionDoc, first.dxMeters, first.dyMeters, { autoTarget: true });
   }
 
   const content = await foundry.applications.handlebars.renderTemplate(TPL.attack, state);
@@ -677,15 +683,11 @@ async function handleQualitySave(qualityKey, rating = 0) {
       const res = resolveShockingHit({
         netWounds: 1,
         tRoll: r.total,
-        targetT: actor.system.characteristics?.t?.total ?? 30,
-        locationArmour: actor.system.armour?.body?.armorPoints ?? 0
+        targetT: actor.system.characteristics?.t?.total ?? 30
       });
       if (res.stunned) {
         await actor.toggleStatusEffect?.("stunned", { active: true });
-        await actor.update({
-          "system.combatState.stunRounds": res.stunRounds,
-          "system.fatigue.value": (actor.system.fatigue?.value ?? 0) + res.fatigueGained
-        });
+        await actor.update({ "system.combatState.stunRounds": res.stunRounds });
       }
     } else if (qualityKey === "concussive") {
       const res = resolveConcussiveHit({

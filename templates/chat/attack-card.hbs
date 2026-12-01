@@ -36,6 +36,13 @@
     <div class="ow-meta-note"><strong>{{localize "ONLY_WAR.Roll.reaction"}}:</strong> {{reactionSummary}}</div>
   {{/if}}
 
+  {{#if indirectNote}}
+    <div class="ow-meta-note">{{indirectNote}}</div>
+  {{/if}}
+  {{#if indirectHitScatter}}
+    <div class="ow-meta-note"><strong>{{localize "ONLY_WAR.Roll.indirectHitScatter"}}:</strong> {{indirectHitScatter}}</div>
+  {{/if}}
+
   {{#if scatterSummary}}
     <div class="ow-meta-note"><strong>{{localize "ONLY_WAR.Roll.scatter"}}:</strong> {{scatterSummary}}</div>
   {{/if}}

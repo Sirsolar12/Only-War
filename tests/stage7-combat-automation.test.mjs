@@ -140,8 +140,10 @@ test("Stage 7: Scatter Diagram, Dodge/Parry Multi-Hit Defense & All Triggered We
   assert.equal(scatter.finalDistanceMeters, 5);
   assert.ok(scatter.dxMeters < 0 && scatter.dyMeters < 0);
 
-  const indirect = computeScatterOffset({ directionRoll: 4, indirectRating: 2, indirectDiceTotal: 11, perceptionBonus: 4, hasSpotter: true });
-  assert.equal(indirect.finalDistanceMeters, 4); // 11 - 4 - 3
+  // Indirect hit at an unseen target: distance = the same diagram roll − BS bonus (min 0).
+  const indirect = computeScatterOffset({ directionRoll: 7, indirectHit: true, ballisticBonus: 4 });
+  assert.equal(indirect.finalDistanceMeters, 3);
+  assert.equal(computeScatterOffset({ directionRoll: 3, indirectHit: true, ballisticBonus: 4 }).finalDistanceMeters, 0);
 
   // Parry modifier & Flexible restriction
   assert.equal(computeParryModifier({ attackerWeaponFlexible: true }).canParry, false);
@@ -153,15 +155,22 @@ test("Stage 7: Scatter Diagram, Dodge/Parry Multi-Hit Defense & All Triggered We
   assert.equal(def.remainingHits, 2);
   assert.equal(def.remainingLocations.length, 2);
 
-  // Plasma Overheat & Wrappings mitigation
-  const plasma = resolvePlasmaOverheat({ attackRoll: 96, hasOverheats: true, rawOverheatDamage: 16, armArmour: 4, toughnessBonus: 3, hasWrappings: true, wpRoll: 70, shooterWP: 35 });
+  // Overheats: weapon damage, Pen 0, to the arm; wrappings −1d10; dropping the weapon avoids it.
+  const plasma = resolvePlasmaOverheat({ attackRoll: 96, hasOverheats: true, rawOverheatDamage: 16, armArmour: 4, toughnessBonus: 3, wrappingsReduction: 5 });
   assert.equal(plasma.overheated, true);
-  assert.equal(plasma.netWounds, 1); // floor(16/2) - (4+3) = 1
-  assert.equal(plasma.droppedWeapon, true);
+  assert.equal(plasma.netWounds, 4); // 16 − 5 − (4 + 3)
+  assert.equal(plasma.droppedWeapon, false);
+  const dropped = resolvePlasmaOverheat({ attackRoll: 91, hasOverheats: true, rawOverheatDamage: 20, dropWeapon: true });
+  assert.equal(dropped.netWounds, 0);
+  assert.equal(dropped.droppedWeapon, true);
+  assert.equal(resolvePlasmaOverheat({ attackRoll: 90, hasOverheats: true }).overheated, false);
 
   // Flame, Shocking, Concussive, Toxic, Snare, Hallucinogenic, Crippling, Corrosive, Haywire, Power Field
   assert.equal(resolveFlameHit({ agRoll: 80, targetAg: 40 }).catchesFire, true);
-  assert.equal(resolveShockingHit({ netWounds: 3, tRoll: 85, targetT: 35, locationArmour: 2 }).stunned, true);
+  const shock = resolveShockingHit({ netWounds: 3, tRoll: 85, targetT: 35 });
+  assert.equal(shock.stunned, true);
+  assert.equal(shock.stunRounds, 6); // Ordinary (+0) test, rounds = DoF (8 − 3 + 1)
+  assert.equal(resolveShockingHit({ netWounds: 3, tRoll: 30, targetT: 35 }).stunned, false);
   const conc = resolveConcussiveHit({ tRoll: 75, targetT: 40, concussiveRating: 2, rawDamage: 12, targetSB: 4 });
   assert.equal(conc.stunned, true);
   assert.equal(conc.knockedProne, true);

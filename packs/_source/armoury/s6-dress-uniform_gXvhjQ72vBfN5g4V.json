@@ -2,46 +2,29 @@
   "_id": "gXvhjQ72vBfN5g4V",
   "_key": "!items!gXvhjQ72vBfN5g4V",
   "name": "Парадная форма",
-  "type": "armour",
-  "img": "systems/only-war/assets/icons/flak-armour.svg",
+  "type": "gear",
+  "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-dress-uniform",
-    "description": "<p>Расшитый золотым галуном парадный мундир полка (+10 к «Обаянию» и «Командованию» на смотрах, балах и приёмах).</p>",
+    "description": "<p>Мундир для парадов, смотров и торжеств (в некоторых диких полках и у огринов — боевая раскраска). Не является бронёй. Всегда считается одеждой хорошего (или высшего — по решению ведущего) качества и обладает одним случайным достоинством (таблица 3-22 «Достоинства разных моделей снаряжения», «Молот Императора», стр. 119). Вес и доступность в таблицах не указаны — на усмотрение ведущего.</p>",
     "gmNotes": "",
-    "armourType": "mundane",
-    "locations": {
-      "head": 0,
-      "rightArm": 1,
-      "leftArm": 1,
-      "body": 1,
-      "rightLeg": 1,
-      "leftLeg": 1
-    },
-    "flakBlastBonus": false,
-    "maxAgility": null,
-    "powerArmour": {
-      "sbBonus": 0,
-      "sizeBonus": 0,
-      "powered": false,
-      "battery": {
-        "value": 0,
-        "max": 0
-      }
-    },
-    "forceField": {
+    "gearCategory": "clothing",
+    "consumable": {
       "enabled": false,
-      "rating": 0,
-      "overloadOverride": null,
-      "overloaded": false
+      "uses": {
+        "value": 1,
+        "max": 1
+      },
+      "autoDestroy": false
     },
     "quantity": 1,
-    "weight": 2,
-    "availability": "common",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
     "standardKit": false,
-    "kitPointCost": 3,
+    "kitPointCost": 0,
     "isRelic": false,
     "isTrophy": false,
     "pattern": {
@@ -56,7 +39,7 @@
   },
   "effects": [],
   "folder": null,
-  "sort": 53100,
+  "sort": 54200,
   "ownership": {
     "default": 0
   },

@@ -52,6 +52,7 @@
           <option value="{{this.key}}">{{this.label}} ({{this.shells}}×, {{this.damageFormula}})</option>
         {{/each}}
       </select>
+      <label>ДБ <input type="number" name="barrageCrewBs" value="30" min="1" max="100" style="width:4em"></label>
       <button type="button" class="ow-btn" data-action="fireArtilleryBarrage">
         <i class="fa-solid fa-explosion"></i> {{localize "ONLY_WAR.GM.fireBarrageBtn"}}
       </button>

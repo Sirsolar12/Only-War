@@ -6,19 +6,20 @@
   "img": "systems/only-war/assets/icons/flak-armour.svg",
   "system": {
     "slug": "s6-void-saboteur-armour",
-    "description": "<p>Герметичный абордажно-диверсионный панцирь со встроенным скафандром (12 часов воздуха), магнитными подошвами и микро-бусиной.</p>",
+    "description": "<p>Сочетает свойства панцирного доспеха штурмовика и пустотного костюма. Из-за громоздкости накладывает штраф −10 на все тесты Ловкости. Среднего качества — с вокс-бусиной, магнитными ботинками и разгрузочной системой; хорошего — также со встроенным фотовизором и автодиагностором (оценивает только носителя); высшего качества — снижает бронебойность любой входящей атаки вдвое.</p>",
     "gmNotes": "",
     "armourType": "carapace",
     "locations": {
-      "head": 5,
-      "rightArm": 5,
-      "leftArm": 5,
+      "head": 6,
+      "rightArm": 6,
+      "leftArm": 6,
       "body": 6,
-      "rightLeg": 5,
-      "leftLeg": 5
+      "rightLeg": 6,
+      "leftLeg": 6
     },
     "flakBlastBonus": false,
-    "maxAgility": 50,
+    "maxAgility": null,
+    "agilityTestPenalty": -10,
     "powerArmour": {
       "sbBonus": 0,
       "sizeBonus": 0,
@@ -35,7 +36,7 @@
       "overloaded": false
     },
     "quantity": 1,
-    "weight": 15,
+    "weight": 20,
     "availability": "extremelyRare",
     "craftsmanship": "common",
     "equipped": false,

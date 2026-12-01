@@ -30,6 +30,8 @@ export default class ArmourData extends PhysicalItemData {
       sealed: new BooleanField({ required: true, initial: false }),
       flakBlastBonus: new BooleanField({ required: true, initial: true }),
       maxAgility: new NumberField({ required: false, nullable: true, integer: true, min: 0, initial: null }),
+      // Flat modifier to all Agility-based tests while worn (e.g. void saboteur carapace −10).
+      agilityTestPenalty: new NumberField({ required: true, nullable: false, integer: true, max: 0, initial: 0 }),
       powerArmour: new SchemaField({
         sbBonus: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
         sizeBonus: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),

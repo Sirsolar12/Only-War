@@ -370,6 +370,10 @@ export default class CreatureActorData extends foundry.abstract.TypeDataModel {
 
     this.armour = armour;
     this.forceField = activeField;
+    // Worn armour penalties to Agility tests do not stack: the worst one applies.
+    this.armourAgilityPenalty = Math.min(0, ...(this.parent?.items ?? [])
+      .filter(i => i.type === "armour" && i.system?.equipped)
+      .map(i => Number(i.system.agilityTestPenalty ?? 0)));
 
     // Derive available Reactions in round (All-Out Attack or Stunned -> 0; Step Aside / Defensive Stance -> +1)
     const stanceMeta = ONLY_WAR.COMBAT_STANCES[this.combatState.stance] ?? ONLY_WAR.COMBAT_STANCES.none;

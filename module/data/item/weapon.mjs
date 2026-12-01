@@ -74,6 +74,8 @@ export default class WeaponData extends PhysicalItemData {
       maximalActive: new BooleanField({ required: true, initial: false }),
       braced: new BooleanField({ required: true, initial: false }),
       recharging: new BooleanField({ required: true, initial: false }),
+      // Combat round from which a Recharge / overheated weapon may fire again (fired in R → ready in R+2).
+      rechargeReadyRound: new NumberField({ required: true, nullable: true, integer: true, min: 0, initial: null }),
       jammed: new BooleanField({ required: true, initial: false }),
       twoHanded: new BooleanField({ required: true, initial: true }),
       requiredTalent: new StringField({ required: true, blank: true, initial: "" }),
