@@ -56,9 +56,7 @@ describe("Stage 5 (v0.5.0): Hammer of the Emperor & Shield of Humanity Supplemen
 
   it("includes all 22 Advanced Specialties (9 Hammer + 13 Shield) and resolves compatibility & compound grants", () => {
     const specs = readPackDocs("specialties");
-    const advSpecs = specs.filter(
-      d => d.system.tier === "advanced" && ["hammer", "shield"].includes(d.system.source.book)
-    );
+    const advSpecs = specs.filter(d => d.system.tier === "advanced");
     assert.equal(advSpecs.length, 22);
     assert.equal(advSpecs.filter(d => d.system.source.book === "hammer").length, 9);
     assert.equal(advSpecs.filter(d => d.system.source.book === "shield").length, 13);

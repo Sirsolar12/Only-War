@@ -128,9 +128,7 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
   }
 
   _startingSpecialties() {
-    return this._specialties.filter(s =>
-      s.system.tier === "core" || s.system.tier === "support" || s.system.tier === "aeronautica"
-    );
+    return this._specialties.filter(s => s.system.tier === "core" || s.system.tier === "support");
   }
 
   _currentSpecialtyDoc() {
@@ -280,21 +278,17 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
     const tierFilter = this.wizardState.tierFilter || "all";
     const specialtiesView = this._startingSpecialties()
       .filter(s => s.system.slug === specDoc?.system?.slug || tierFilter === "all" || s.system.tier === tierFilter)
-      .map(s => {
-        const book = s.system?.source?.book || "core";
-        return {
-          slug: s.system.slug,
-          name: s.name,
-          tier: s.system.tier,
-          tierLabel: ONLY_WAR.SPECIALTY_TIERS[s.system.tier],
-          bookLabel: ONLY_WAR.SOURCE_BOOKS[book] ?? ONLY_WAR.SOURCE_BOOKS.core,
-          xpBudget: s.system.startingXpBudget,
-          woundsBase: s.system.woundsBase,
-          hasComrade: s.system.hasComrade,
-          description: s.system.description,
-          selected: s.system.slug === specDoc?.system?.slug
-        };
-      });
+      .map(s => ({
+        slug: s.system.slug,
+        name: s.name,
+        tier: s.system.tier,
+        tierLabel: ONLY_WAR.SPECIALTY_TIERS[s.system.tier],
+        xpBudget: s.system.startingXpBudget,
+        woundsBase: s.system.woundsBase,
+        hasComrade: s.system.hasComrade,
+        description: s.system.description,
+        selected: s.system.slug === specDoc?.system?.slug
+      }));
 
     const specCharChoices = (specDoc?.system?.characteristicBonus?.choices ?? []).map(k => ({
       key: k,
@@ -344,8 +338,7 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
       tierFilterButtons: [
         { value: "all", label: "ONLY_WAR.Common.all", active: tierFilter === "all" },
         { value: "core", label: "ONLY_WAR.SpecialtyTier.core", active: tierFilter === "core" },
-        { value: "support", label: "ONLY_WAR.SpecialtyTier.support", active: tierFilter === "support" },
-        { value: "aeronautica", label: "ONLY_WAR.SpecialtyTier.aeronautica", active: tierFilter === "aeronautica" }
+        { value: "support", label: "ONLY_WAR.SpecialtyTier.support", active: tierFilter === "support" }
       ],
       specialtiesView,
       specDoc,
@@ -591,13 +584,6 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
     );
     const fatePoints = resolveFateFromRoll(this.wizardState.fateRoll);
     const isPsyker = specDoc?.system?.slug === "sanctioned-psyker";
-    const isRemembrancer = specDoc?.system?.slug === "remembrancer";
-    const hasChroniclerDiscount = isRemembrancer
-      && Object.values(this.wizardState.choiceSelections).some(v => String(v).includes("Полковой хронист"));
-    const startingXpTotal = hasChroniclerDiscount
-      ? 300
-      : (specDoc?.system?.startingXpBudget ?? 600);
-    const initialThrones = isRemembrancer ? (await new Roll("100 + 2d10").evaluate()).total : 0;
 
     const characteristics = {};
     for (const row of charRows) {
@@ -631,13 +617,9 @@ export default class CharacterWizard extends HandlebarsApplicationMixin(Applicat
       aptitudes: aptResolution.aptitudes,
       fate: { value: fatePoints, max: fatePoints },
       experience: {
-        total: startingXpTotal,
+        total: specDoc?.system?.startingXpBudget ?? 600,
         manualAdjustment: 0,
         log: []
-      },
-      pay: {
-        thrones: initialThrones,
-        scrip: 0
       },
       comrade: {
         hasComrade: Boolean(specDoc?.system?.hasComrade),

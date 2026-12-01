@@ -360,18 +360,12 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
     );
     const powerRows = isPsyker
       ? this._powers
-        .filter(p => {
-          const book = p.system?.source?.book || "core";
-          if (bookFilter !== "all" && book !== bookFilter) return false;
-          return !query || p.name.toLowerCase().includes(query);
-        })
+        .filter(p => !query || p.name.toLowerCase().includes(query))
         .map(p => {
-          const book = p.system?.source?.book || "core";
           const owned = ownedPowerSlugs.has(p.system.slug) || ownedPowerSlugs.has(p.name);
           return {
             slug: p.system.slug,
             name: p.name,
-            bookLabel: ONLY_WAR.SOURCE_BOOKS[book] ?? ONLY_WAR.SOURCE_BOOKS.core,
             disciplineLabel: ONLY_WAR.PSYCHIC_DISCIPLINES[p.system.discipline],
             prerequisites: p.system.prerequisites || "—",
             cost: p.system.xpCost,
@@ -495,16 +489,13 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
         { value: "all", label: "ONLY_WAR.Common.all", active: bookFilter === "all" },
         { value: "core", label: "ONLY_WAR.SourceBook.core", active: bookFilter === "core" },
         { value: "hammer", label: "ONLY_WAR.SourceBook.hammer", active: bookFilter === "hammer" },
-        { value: "shield", label: "ONLY_WAR.SourceBook.shield", active: bookFilter === "shield" },
-        { value: "brothers", label: "ONLY_WAR.SourceBook.brothers", active: bookFilter === "brothers" }
+        { value: "shield", label: "ONLY_WAR.SourceBook.shield", active: bookFilter === "shield" }
       ],
       orderTypeButtons: [
         { value: "all", label: "ONLY_WAR.Common.all", active: orderTypeFilter === "all" },
         { value: "comrade", label: "ONLY_WAR.OrderType.comrade", active: orderTypeFilter === "comrade" },
         { value: "squad", label: "ONLY_WAR.OrderType.squad", active: orderTypeFilter === "squad" },
-        { value: "servitorDirective", label: "ONLY_WAR.OrderType.servitorDirective", active: orderTypeFilter === "servitorDirective" },
-        { value: "aerialManoeuvre", label: "ONLY_WAR.OrderType.aerialManoeuvre", active: orderTypeFilter === "aerialManoeuvre" },
-        { value: "duelStance", label: "ONLY_WAR.OrderType.duelStance", active: orderTypeFilter === "duelStance" }
+        { value: "servitorDirective", label: "ONLY_WAR.OrderType.servitorDirective", active: orderTypeFilter === "servitorDirective" }
       ],
       characteristics,
       skillRows,

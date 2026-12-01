@@ -358,28 +358,6 @@ export function isSpecialtyCompatibleWithActor(targetDoc, currentSpecialtyName, 
     return prereq.toLowerCase().includes(matchedSupportRoot.toLowerCase());
   }
 
-  // Tech-Priest Aeronautica Enginseer shares the Tech-Priest Advanced Specialty root
-  if (
-    root.toLowerCase().includes("техножрец-авиатехник") ||
-    current.toLowerCase().includes("техножрец-авиатехник")
-  ) {
-    if (tier === "aeronautica") return true;
-    if (tier === "advanced") return prereq.toLowerCase().includes("техножрец-машиновед");
-    return false;
-  }
-
-  // Aeronautica aircrew lineage: lateral Aeronautica transition OR Guardsman Advanced Specialty
-  if (
-    root.toLowerCase().includes("аэронавтики") ||
-    current.toLowerCase().includes("аэронавтики")
-  ) {
-    if (tier === "aeronautica" || tier === "core") return true;
-    if (tier === "advanced") {
-      return prereq.toLowerCase().includes("гвардейская специальность") || sys.source?.book === "hammer";
-    }
-    return false;
-  }
-
   // Guardsman lineage: Core lateral transition OR Guardsman Advanced Specialty
   if (tier === "core") return true;
   if (tier === "advanced") {

@@ -269,8 +269,7 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
         { value: "all", label: "ONLY_WAR.Common.all", active: bookFilter === "all" },
         { value: "core", label: "ONLY_WAR.SourceBook.core", active: bookFilter === "core" },
         { value: "hammer", label: "ONLY_WAR.SourceBook.hammer", active: bookFilter === "hammer" },
-        { value: "shield", label: "ONLY_WAR.SourceBook.shield", active: bookFilter === "shield" },
-        { value: "brothers", label: "ONLY_WAR.SourceBook.brothers", active: bookFilter === "brothers" }
+        { value: "shield", label: "ONLY_WAR.SourceBook.shield", active: bookFilter === "shield" }
       ],
       homeWorlds: byType("homeWorld"),
       homeWorldChoiceCount: hwChoiceGroup?.count ?? 0,

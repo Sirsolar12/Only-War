@@ -13,9 +13,7 @@ export default class VehicleSheet extends BaseOnlyWarActorSheet {
     actions: {
       addCrewSlot: VehicleSheet.#onAddCrewSlot,
       removeCrewSlot: VehicleSheet.#onRemoveCrewSlot,
-      rollCrewTest: VehicleSheet.#onRollCrewTest,
-      rollAerialManoeuvre: VehicleSheet.#onRollAerialManoeuvre,
-      rollConstructionTest: VehicleSheet.#onRollConstructionTest
+      rollCrewTest: VehicleSheet.#onRollCrewTest
     }
   };
 
@@ -126,83 +124,6 @@ export default class VehicleSheet extends BaseOnlyWarActorSheet {
       {
         title: `${this.actor.name} — ${slot.label || slot.role}`,
         subtitle: `${game.i18n.localize("ONLY_WAR.Actor.Vehicle.FIELDS.manoeuvrability.label")}: ${manMod >= 0 ? `+${manMod}` : manMod}`,
-        rollTotal: roll.total,
-        effectiveTarget,
-        ...outcome,
-        breakdown: [],
-        canFateReroll: false
-      }
-    );
-    await roll.toMessage({
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor }),
-      content
-    });
-  }
-
-  static async #onRollAerialManoeuvre(_event, target) {
-    const select = this.element?.querySelector("[data-aerial-manoeuvre]");
-    const manoeuvreKey = target?.dataset?.manoeuvre || select?.value || "accelerate";
-    const manDef = ONLY_WAR.AERIAL_MANOEUVRES[manoeuvreKey] ?? ONLY_WAR.AERIAL_MANOEUVRES.accelerate;
-    const manLabel = game.i18n.localize(manDef.label);
-    const manMod = (this.actor.system.effectiveManoeuvrability ?? 0)
-      + Number(this.actor.system.flight?.angleBonus ?? 0)
-      + Number(this.actor.system.flight?.gForcePenalty ?? 0)
-      + Number(manDef.modifier ?? 0);
-
-    const pilotSlot = this.actor.system.crew?.[0] ?? null;
-    const pilotActor = pilotSlot?.actorUuid ? await fromUuid(pilotSlot.actorUuid) : null;
-    if (pilotActor) {
-      await pilotActor.rollSkill(pilotSlot.skillKey || "operate", { situationalMod: manMod });
-      return;
-    }
-
-    const baseTarget = Number(pilotSlot?.fallbackTarget || 40);
-    const effectiveTarget = Math.max(1, Math.min(100, baseTarget + manMod));
-    const roll = await new Roll("1d100").evaluate();
-    const outcome = evaluateD100(roll.total, effectiveTarget);
-    const content = await foundry.applications.handlebars.renderTemplate(
-      "systems/only-war/templates/chat/test-card.hbs",
-      {
-        title: `${this.actor.name} — ${manLabel}`,
-        subtitle: `${game.i18n.localize("ONLY_WAR.Actor.Vehicle.FIELDS.manoeuvrability.label")}: ${manMod >= 0 ? `+${manMod}` : manMod}`,
-        rollTotal: roll.total,
-        effectiveTarget,
-        ...outcome,
-        breakdown: [],
-        canFateReroll: false
-      }
-    );
-    await roll.toMessage({
-      speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor }),
-      content
-    });
-  }
-
-  static async #onRollConstructionTest() {
-    if (!this.isEditable) return;
-    const fort = this.actor.system.fortification;
-    const diffKey = fort?.buildDifficulty || "challenging";
-    const diffDef = ONLY_WAR.DIFFICULTIES[diffKey] ?? ONLY_WAR.DIFFICULTIES.challenging;
-    const diffMod = Number(diffDef?.modifier ?? 0);
-    const baseTarget = Number(this.actor.system.crew?.[0]?.fallbackTarget || 40);
-    const effectiveTarget = Math.max(1, Math.min(100, baseTarget + diffMod));
-    const roll = await new Roll("1d100").evaluate();
-    const outcome = evaluateD100(roll.total, effectiveTarget);
-
-    if (outcome.isSuccess) {
-      const gained = 1 + Math.max(0, outcome.dos ?? 0);
-      const cur = Number(fort?.buildSuccesses?.value ?? 0);
-      const max = Math.max(1, Number(fort?.buildSuccesses?.max ?? 10));
-      await this.actor.update({
-        "system.fortification.buildSuccesses.value": Math.min(max, cur + gained)
-      });
-    }
-
-    const content = await foundry.applications.handlebars.renderTemplate(
-      "systems/only-war/templates/chat/test-card.hbs",
-      {
-        title: `${this.actor.name} — ${game.i18n.localize("ONLY_WAR.Sheet.constructionTest")}`,
-        subtitle: `${game.i18n.localize(diffDef.label)} (${diffMod >= 0 ? `+${diffMod}` : diffMod})`,
         rollTotal: roll.total,
         effectiveTarget,
         ...outcome,
