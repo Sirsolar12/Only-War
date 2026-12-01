@@ -3,7 +3,7 @@
   "_key": "!items!2PV5zp3693oPRaN2",
   "name": "Серворука сервитора",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "servo-arm-assist",
     "description": "<p>Вместе с сервитором Техножрец получает +10 ко всем тестам «Технологии» для ремонта и тратит на них вдвое меньше времени.</p>",
@@ -28,33 +28,7 @@
       "page": "94"
     }
   },
-  "effects": [
-    {
-      "_id": "aCw7EXHB0i6hne7p",
-      "_key": "!items.effects!2PV5zp3693oPRaN2.aCw7EXHB0i6hne7p",
-      "name": "Серворука сервитора",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 2600,
   "ownership": {

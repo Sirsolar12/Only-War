@@ -3,7 +3,7 @@
   "_key": "!items!KIUHhTfYu2GvxuDT",
   "name": "Стрельба по-македонски",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "gunslinger",
     "description": "<p>Снижает штраф за стрельбу из двух пистолетов одновременно на 10 (до 0 с Амбидекстрией).</p>",

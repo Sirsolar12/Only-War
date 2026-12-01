@@ -3,7 +3,7 @@
   "_key": "!items!LW8gwmGpVW5KycPc",
   "name": "Священник Министорума",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "ministorum-priest",
     "description": "<p>Полевой проповедник Адептус Министорум, несущий врагам Императора очищающее пламя и праведную ярость.</p>",

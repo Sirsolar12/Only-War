@@ -3,7 +3,7 @@
   "_key": "!items!mzcHvtSp4idDwm8Y",
   "name": "Они никогда не узнают, что убило их!",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "never-know-what-hit-em",
     "description": "<p>Товарищ маскирует вспышку и эхо выстрела: снайпер остаётся полностью незамеченным даже после результативной стрельбы.</p>",
@@ -28,33 +28,7 @@
       "page": "94"
     }
   },
-  "effects": [
-    {
-      "_id": "42zUUvXpjcduA4NE",
-      "_key": "!items.effects!mzcHvtSp4idDwm8Y.42zUUvXpjcduA4NE",
-      "name": "Они никогда не узнают, что убило их!",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 12700,
   "ownership": {

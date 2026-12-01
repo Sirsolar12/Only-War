@@ -3,7 +3,7 @@
   "_key": "!items!1c5cm27SO07neOUa",
   "name": "Искусный наездник",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-skilled-rider",
     "description": "<p>Позволяет совершать действие «Оседлать / Спешиться» за Частичное действие и даёт +20 против падения со скакуна.</p>",

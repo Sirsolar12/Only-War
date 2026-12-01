@@ -3,7 +3,7 @@
   "_key": "!items!II1w4oYmFgWN6K2z",
   "name": "Заблуждение (Острое)",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "disorder-delusion-acute",
     "description": "<p>Абсолютная оторванность от реальности в рамках бредовой идеи (-30 тест СВ).</p>",

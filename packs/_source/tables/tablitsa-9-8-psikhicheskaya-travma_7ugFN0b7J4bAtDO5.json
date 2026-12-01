@@ -2,7 +2,7 @@
   "_id": "7ugFN0b7J4bAtDO5",
   "_key": "!tables!7ugFN0b7J4bAtDO5",
   "name": "Таблица 9-8: Психическая травма",
-  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "img": "icons/svg/d20-grey.svg",
   "description": "<p>Временный срыв при провале теста Силы Воли от накопления Безумия (стр. 304).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "Отрешённость",
       "description": "<p>Персонаж смотрит в одну точку пустым взглядом и молчит 1к10 минут (-10 к Товариществу).</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "Приступ паники",
       "description": "<p>Персонаж ищет укрытие и дрожит в течение 3к10 раундов (-10 ко всем тестам).</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         16,
@@ -66,7 +66,7 @@
       "name": "Нервный смех или плач",
       "description": "<p>Неудержимый хохот или рыдания мешают сосредоточиться на 1к10 минут (-20 к социальным и скрытным тестам).</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         36,
@@ -93,7 +93,7 @@
       "name": "Вспышка ярости",
       "description": "<p>Персонаж бросается с кулаками или оружием на ближайший раздражитель на 1к5 раундов.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         56,
@@ -120,7 +120,7 @@
       "name": "Параноидальный бред",
       "description": "<p>Боец подозревает всех вокруг в измене и отказывается подпускать кого-либо на 1к5 часов.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         76,
@@ -147,7 +147,7 @@
       "name": "Кататонический ступор",
       "description": "<p>Полное оцепенение чувств и воли на 1к5 часов.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         91,

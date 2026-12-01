@@ -3,7 +3,7 @@
   "_key": "!items!BLilpHjMTCTRvy4U",
   "name": "Свали его!",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "knock-em-down",
     "description": "<p>Товарищ-огрин с разбегу сбивает противника с ног (цель проходит трудный -10 тест Силы или падает ничком).</p>",
@@ -28,33 +28,7 @@
       "page": "93"
     }
   },
-  "effects": [
-    {
-      "_id": "e6nLWvziWnMFRr4g",
-      "_key": "!items.effects!BLilpHjMTCTRvy4U.e6nLWvziWnMFRr4g",
-      "name": "Свали его!",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 12400,
   "ownership": {

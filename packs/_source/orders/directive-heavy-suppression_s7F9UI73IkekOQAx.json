@@ -3,7 +3,7 @@
   "_key": "!items!s7F9UI73IkekOQAx",
   "name": "Директива: Плотный заградительный огонь",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "directive-heavy-suppression",
     "description": "<p>Улучшенная директива: юпитерский сервитор ведёт огонь на подавление (-20 к СВ врагов) в секторе 45° из главного калибра.</p>",
@@ -28,33 +28,7 @@
       "page": "96"
     }
   },
-  "effects": [
-    {
-      "_id": "UWtD65IaIiFsZ2p0",
-      "_key": "!items.effects!s7F9UI73IkekOQAx.UWtD65IaIiFsZ2p0",
-      "name": "Директива: Плотный заградительный огонь",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 13200,
   "ownership": {

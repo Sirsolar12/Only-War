@@ -3,7 +3,7 @@
   "_key": "!items!1CoAFtVW36Upq49d",
   "name": "Крылья мутанта",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "mutation-winged",
     "description": "<p>Из лопаток прорываются кожистые или пернатые крылья, дарующие особенность «Летун (БЛ × 2)».</p>",

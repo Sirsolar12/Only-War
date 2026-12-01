@@ -3,7 +3,7 @@
   "_key": "!items!WVrjn70sBWsCJDWO",
   "name": "Проклинающий хор",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "bia-choir-of-castigation",
     "description": "<p>Хор призрачных обвинений обрушивается на врагов в области «Взрыв (ПР)», сокрушая их рассудок: наносит 1к10 + ПР прямого урона без учёта брони со свойством «Шоковое» и накладывает 1 уровень Усталости.</p>",

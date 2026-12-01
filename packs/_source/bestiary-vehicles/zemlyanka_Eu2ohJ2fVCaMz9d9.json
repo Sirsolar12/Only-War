@@ -3,7 +3,7 @@
   "_key": "!actors!Eu2ohJ2fVCaMz9d9",
   "name": "Землянка",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/fortification-bunker.svg",
+  "img": "icons/svg/castle.svg",
   "system": {
     "category": "fortification",
     "locomotion": "stationary",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!Eu2ohJ2fVCaMz9d9.1EXq0gQuJCGAQrxz",
       "name": "Укрепление",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/castle.svg",
       "system": {
         "slug": "vehicle-trait-fortification",
         "description": "<p>Укрепление</p>",

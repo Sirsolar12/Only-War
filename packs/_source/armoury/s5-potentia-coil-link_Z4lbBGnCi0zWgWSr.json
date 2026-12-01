@@ -3,7 +3,7 @@
   "_key": "!items!Z4lbBGnCi0zWgWSr",
   "name": "Шина конденсаторной катушки (Интеграция)",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "s5-potentia-coil-link",
     "description": "<p>Переводит энергетическое оружие на прямое питание от конденсаторной катушки Механикус (+1 урон, +1 ББ, не требует батарей).</p>",

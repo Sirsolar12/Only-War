@@ -3,7 +3,7 @@
   "_key": "!items!V5SsuzGy6PIDPanL",
   "name": "Помоги прицелиться!",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "stabilise",
     "description": "<p>Товарищ удерживает тяжёлое оружие: при стрельбе короткой или длинной очередью персонаж получает <strong>+10 к Дальнему бою</strong> вместо обычного модификатора очереди.</p>",
@@ -28,33 +28,7 @@
       "page": "74"
     }
   },
-  "effects": [
-    {
-      "_id": "VW7A0pRR6eZ1cHSS",
-      "_key": "!items.effects!V5SsuzGy6PIDPanL.VW7A0pRR6eZ1cHSS",
-      "name": "Помоги прицелиться!",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 900,
   "ownership": {

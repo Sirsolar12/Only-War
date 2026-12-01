@@ -3,7 +3,7 @@
   "_key": "!actors!DbJKCdjnukw4oEnN",
   "name": "Сверхтяжёлый истребитель «Гибельный меч»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "ground",
     "locomotion": "tracked",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!DbJKCdjnukw4oEnN.klYF7b84gJD13Z2m",
       "name": "Сейсмическое орудие «Землетрясение»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "quake-cannon",
         "description": "<p>Бортовое орудие «Сейсмическое орудие «Землетрясение»».</p>",
@@ -214,7 +214,7 @@
       "_key": "!actors.items!DbJKCdjnukw4oEnN.VZ2JUy8jeCGwl5TJ",
       "name": "Спонсонные лазпушки и тяж. болтеры",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "sponson-lascannons",
         "description": "<p>Бортовое орудие «Спонсонные лазпушки и тяж. болтеры».</p>",
@@ -304,7 +304,7 @@
       "_key": "!actors.items!DbJKCdjnukw4oEnN.6Z2A3h28UP4ofta1",
       "name": "Сверхтяжёлая техника",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "super-heavy",
         "description": "<p>Сверхтяжёлая техника</p>",

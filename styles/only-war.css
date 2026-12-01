@@ -728,31 +728,3 @@
 
 
 
-
-/* Stage 11: Tactical HUDs & Hololith Cogitator Mode */
-.ow-cockpit-hud .ow-hud-container,
-.ow-squad-hud .ow-squad-hud-list {
-  display: flex;
-  flex-direction: column;
-  gap: 0.4rem;
-  padding: 0.45rem;
-}
-.ow-token-hud-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 2px;
-}
-body.ow-hololith-mode #board {
-  filter: sepia(100%) hue-rotate(85deg) saturate(260%) brightness(0.88) contrast(1.2);
-}
-
-/* Stage 12 — Live Sheet Search Filter */
-.ow-sheet-search {
-  max-width: 150px;
-  font-size: 0.78rem;
-  padding: 2px 6px;
-  border: 1px solid #5c4d26;
-  border-radius: 3px;
-  background: rgba(15, 20, 18, 0.85);
-  color: #e2e8f0;
-}

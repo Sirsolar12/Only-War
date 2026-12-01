@@ -3,7 +3,7 @@
   "_key": "!items!fc1D7NFLPuWyyemg",
   "name": "Пламенный проповедник",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "adv-incinerant-priest",
     "description": "<p><strong>Продвинутая специальность Адептус Министорум («Щит Человечества»).</strong> Неистовый факелоносец Имперской веры, выжигающий скверну святым прометием и ревущим цепным клинком.</p>",

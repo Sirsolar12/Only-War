@@ -3,7 +3,7 @@
   "_key": "!items!uPyAX4Bh1RES1rvt",
   "name": "Не видящий зла, не слышащий зла, не говорящий зла",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/biohazard.svg",
   "system": {
     "slug": "bia-mut-pure-untainted",
     "description": "<p>100: Редчайшая чистота плоти: персонаж не получает мутации сейчас и навсегда становится невосприимчив к телесным мутациям Варпа.</p>",

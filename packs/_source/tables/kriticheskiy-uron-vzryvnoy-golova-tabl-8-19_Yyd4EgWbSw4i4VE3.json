@@ -2,7 +2,7 @@
   "_id": "Yyd4EgWbSw4i4VE3",
   "_key": "!tables!Yyd4EgWbSw4i4VE3",
   "name": "Критический урон: Взрывной — Голова (Табл. 8-19)",
-  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "img": "icons/svg/d20-grey.svg",
   "description": "<p>Таблица критического урона (Взрывной — Голова), Глава VIII Базовой книги правил.</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1: Оглушительный хлопок",
       "description": "<p>Цель оглушена звоном в ушах (-10 к Бдительности) и получает 1 усталость.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "2: Осколочные порезы лица",
       "description": "<p>Кровопотеря и -10 к ББ/ДБ на 1 раунд.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         2,
@@ -66,7 +66,7 @@
       "name": "3: Сорванный шлем",
       "description": "<p>Шлем сорван ударной волной (0 ОБ на голове до поднятия), оглушение на 1 раунд.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         3,
@@ -93,7 +93,7 @@
       "name": "4: Лопнувшие барабанные перепонки",
       "description": "<p>Цель полностью оглохла на 1к5 часов, сбита с ног и получает 2 усталости.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         4,
@@ -120,7 +120,7 @@
       "name": "5: Осколки в лице",
       "description": "<p>Кровопотеря, оглушение на 1к5 раундов, 1к5 усталости и уродливые шрамы.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         5,
@@ -147,7 +147,7 @@
       "name": "6: Выбитый взрывом глаз",
       "description": "<p>Травма «Потерянный глаз», Кровопотеря и оглушение на 1к5 раундов.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         6,
@@ -174,7 +174,7 @@
       "name": "7: Тяжёлая баротравма",
       "description": "<p>Цель без сознания на 1к5 часов, Кровопотеря из ушей и глаз, 1к10 усталости.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         7,
@@ -201,7 +201,7 @@
       "name": "8: Сорванная челюсть",
       "description": "<p>Нижняя часть лица разворочена осколками: двойная Кровопотеря и потеря сознания.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         8,
@@ -228,7 +228,7 @@
       "name": "9: Осколок в мозгу",
       "description": "<p>Крупный осколок пробивает лобную кость. Мгновенная смерть.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         9,
@@ -255,7 +255,7 @@
       "name": "10+: Красный туман",
       "description": "<p>Голова бесследно исчезает во вспышке взрыва, забрызгивая товарищей (+2 Очка Безумия рядом).</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         10,

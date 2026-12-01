@@ -3,7 +3,7 @@
   "_key": "!items!OC0vpZdtDHGjXMev",
   "name": "Видения и голоса (Тяжёлые)",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "disorder-visions-severe",
     "description": "<p>Яркие слуховые и зрительные галлюцинации в бою: тест СВ или штраф -20 к восприятию реальности.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!akwI7hS5DceVzX20",
   "name": "Флегматик",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "commander-phlegmatic",
     "description": "<p>Немногословный профессионал, отдающий выверенные до мелочей приказы.</p>",

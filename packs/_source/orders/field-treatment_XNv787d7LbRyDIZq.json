@@ -3,7 +3,7 @@
   "_key": "!items!XNv787d7LbRyDIZq",
   "name": "Полевое лечение",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "field-treatment",
     "description": "<p>Переговариваясь с товарищем, Военврач может проводить тесты «Медики» со штрафом -10 на любых персонажей рядом с товарищем.</p>",
@@ -28,33 +28,7 @@
       "page": "76"
     }
   },
-  "effects": [
-    {
-      "_id": "3bqHSZ8uqtQRlAeA",
-      "_key": "!items.effects!XNv787d7LbRyDIZq.3bqHSZ8uqtQRlAeA",
-      "name": "Полевое лечение",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 1300,
   "ownership": {

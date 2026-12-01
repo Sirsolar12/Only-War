@@ -3,7 +3,7 @@
   "_key": "!items!hgBFALjWVjJqHa58",
   "name": "Пирофорный наруч",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/gun.svg",
   "system": {
     "slug": "s5-pyrophoric-vambrace",
     "description": "<p>Наручный огнемёт Пламенных проповедников Министорума, оставляющий ладонь свободной для цепного меча.</p>",

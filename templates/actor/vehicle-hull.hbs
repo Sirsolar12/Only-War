@@ -39,23 +39,6 @@
         <label>{{localize "ONLY_WAR.Sheet.openTopped"}}</label>
         <div class="form-fields">
           <input type="checkbox" name="system.status.openTopped" {{checked system.status.openTopped}}>
-          <label><input type="checkbox" name="system.status.hullDown" {{checked system.status.hullDown}}> {{localize "ONLY_WAR.Vehicle.hullDown"}}</label>
-        </div>
-      </div>
-      <div class="form-group">
-        <label>{{localize "ONLY_WAR.Vehicle.speedState"}}</label>
-        <div class="form-fields">
-          <select name="system.speed.currentState">
-            {{selectOptions config.SPEED_STATES selected=system.speed.currentState localize=true}}
-          </select>
-        </div>
-      </div>
-      <div class="form-group">
-        <label>{{localize "ONLY_WAR.Vehicle.formation"}}</label>
-        <div class="form-fields">
-          <select name="system.formation.type">
-            {{selectOptions config.VEHICLE_FORMATIONS selected=system.formation.type localize=true}}
-          </select>
         </div>
       </div>
       <div class="form-group">
@@ -66,17 +49,6 @@
           </select>
         </div>
       </div>
-    </div>
-    <div class="ow-card-actions">
-      <button type="button" class="ow-mini-btn" data-action="evasiveManoeuvre">
-        <i class="fa-solid fa-car-burst"></i> {{localize "ONLY_WAR.Vehicle.evasiveManoeuvre"}}
-      </button>
-      <button type="button" class="ow-mini-btn" data-action="ramAttack">
-        <i class="fa-solid fa-angles-right"></i> {{localize "ONLY_WAR.Vehicle.ramAttack"}}
-      </button>
-      <button type="button" class="ow-mini-btn" data-action="damageControl">
-        <i class="fa-solid fa-fire-extinguisher"></i> {{localize "ONLY_WAR.Vehicle.damageControl"}}
-      </button>
     </div>
   </div>
 
@@ -126,15 +98,6 @@
         </select>
         <button type="button" class="ow-btn" data-action="rollAerialManoeuvre">
           <i class="fa-solid fa-jet-fighter"></i> {{localize "ONLY_WAR.Sheet.rollAerialManoeuvre"}}
-        </button>
-        <button type="button" class="ow-mini-btn" data-action="popCountermeasures">
-          <i class="fa-solid fa-flare"></i> {{localize "ONLY_WAR.Sheet.countermeasures"}}
-        </button>
-        <button type="button" class="ow-mini-btn" data-action="rollGForce">
-          <i class="fa-solid fa-gauge-high"></i> G-Force
-        </button>
-        <button type="button" class="ow-mini-btn" data-action="carpetBomb">
-          <i class="fa-solid fa-bomb"></i> {{localize "ONLY_WAR.Vehicle.carpetBomb"}}
         </button>
       </div>
     </div>

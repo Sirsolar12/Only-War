@@ -3,7 +3,7 @@
   "_key": "!items!hLjVCXR9zmRMYroC",
   "name": "Командование",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "command",
     "description": "<p>Руководство солдатами и товарищами в бою, вдохновение и устрашение подчинённых.</p>",

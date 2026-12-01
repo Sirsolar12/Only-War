@@ -44,8 +44,6 @@ export default class InjuryData extends BaseItemData {
       }),
       damageType: new StringField({ required: true, blank: true, initial: "" }),
       durationText: new StringField({ required: true, blank: true, initial: "" }),
-      disablesLimb: new BooleanField({ required: true, initial: false }),
-      seversLimb: new BooleanField({ required: true, initial: false }),
       healed: new BooleanField({ required: true, initial: false }),
       permanent: new BooleanField({ required: true, initial: false })
     };

@@ -3,7 +3,7 @@
   "_key": "!items!YEMjp4Dc3YgvreCc",
   "name": "Быстрое выхватывание",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "quick-draw",
     "description": "<p>Подготовка пистолета, основного или одноручного рукопашного оружия в качестве Свободного действия.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!UCnIR7W7BZoGCG2t",
   "name": "Молниеносная атака",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "lightning-attack",
     "description": "<p>Открывает действие «Молниеносная атака» (Полное действие, -10 к ББ, доп. удар за каждую доп. ступень успеха).</p>",

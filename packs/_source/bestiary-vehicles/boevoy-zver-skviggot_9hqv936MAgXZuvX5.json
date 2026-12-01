@@ -3,7 +3,7 @@
   "_key": "!actors!9hqv936MAgXZuvX5",
   "name": "Боевой зверь Сквиггот",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/mystery-man.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!9hqv936MAgXZuvX5.5yM2wiSWixdYknf5",
       "name": "Исполинские бивни и затаптывание",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/chainsword.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "tusks-and-trample",
         "description": "<p>Исполинские бивни и затаптывание</p>",
@@ -228,7 +228,7 @@
       "_key": "!actors.items!9hqv936MAgXZuvX5.4JA541AOpD9n72SH",
       "name": "Размер (8)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "size",
         "description": "<p>Размер (8)</p>",
@@ -267,7 +267,7 @@
       "_key": "!actors.items!9hqv936MAgXZuvX5.fwavcilGw5JFOu2s",
       "name": "Сверхъестественная Сила (+4)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-s",
         "description": "<p>Сверхъестественная Сила (+4)</p>",
@@ -306,7 +306,7 @@
       "_key": "!actors.items!9hqv936MAgXZuvX5.wkazIeTNAXpXHCfF",
       "name": "Сверхъестественная Выносливость (+4)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-t",
         "description": "<p>Сверхъестественная Выносливость (+4)</p>",
@@ -345,7 +345,7 @@
       "_key": "!actors.items!9hqv936MAgXZuvX5.Rf236E0dPpKK7bZs",
       "name": "Природная броня (6)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "natural-armour",
         "description": "<p>Природная броня (6)</p>",
@@ -384,7 +384,7 @@
       "_key": "!actors.items!9hqv936MAgXZuvX5.e9Mvw4F0NM04m1nw",
       "name": "Четвероногое",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "quadruped",
         "description": "<p>Четвероногое</p>",
@@ -423,7 +423,7 @@
       "_key": "!actors.items!9hqv936MAgXZuvX5.jCCFoFPVJ52KQTjF",
       "name": "Паникёр",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "stampede",
         "description": "<p>Паникёр</p>",
@@ -462,7 +462,7 @@
       "_key": "!actors.items!9hqv936MAgXZuvX5.NzFwfhw1pi7mzwjT",
       "name": "Страх (2)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "fear",
         "description": "<p>Страх (2)</p>",

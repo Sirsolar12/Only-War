@@ -3,7 +3,7 @@
   "_key": "!items!JJApszMnoofoGsQd",
   "name": "Регенерация",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "regeneration",
     "description": "<p>В начале каждого своего хода тест Выносливости излечивает число ран, равное рейтингу.</p>",

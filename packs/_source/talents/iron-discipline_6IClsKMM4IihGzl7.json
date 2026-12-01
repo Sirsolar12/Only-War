@@ -3,7 +3,7 @@
   "_key": "!items!6IClsKMM4IihGzl7",
   "name": "Железная дисциплина",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "iron-discipline",
     "description": "<p>Видимые подчинённые (до Бонуса Товарищества целей, включая всех товарищей отделения) могут перебрасывать проваленные тесты страха и подавления огнём.</p>",

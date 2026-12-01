@@ -3,7 +3,7 @@
   "_key": "!items!55ThT9aVXVQ5Dnki",
   "name": "Злобный",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "mount-trait-irascible",
     "description": "<p>Хищный скакун получает +10 к собственным атакам укусом/когтями, но пугает гражданских и вьючных животных.</p>",

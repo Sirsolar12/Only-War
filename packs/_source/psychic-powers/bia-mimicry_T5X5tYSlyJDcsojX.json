@@ -3,7 +3,7 @@
   "_key": "!items!T5X5tYSlyJDcsojX",
   "name": "Мимикрия",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "bia-mimicry",
     "description": "<p>Кожа и одежда затронутого союзника сливаются с окружением подобно хамелеолину, давая бонус +5 × ПР к «Скрытности» и накладывая штраф −20 на дистанционные атаки врагов на дистанции свыше 10 м.</p>",

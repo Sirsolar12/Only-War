@@ -3,7 +3,7 @@
   "_key": "!items!0n5oJubreS1CFwCM",
   "name": "Язык (Низкий готик)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "linguistics-low-gothic",
     "description": "<p>Специализированное умение «Язык (Низкий готик)».</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!1dMiYPKyA7bRClVt",
   "name": "Глаз мстителя",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "eye-of-vengeance",
     "description": "<p>Потратив Очко Судьбы перед одиночным выстрелом, добавляет число ступеней успеха как к урону, так и к бронебойности.</p>",

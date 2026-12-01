@@ -3,7 +3,7 @@
   "_key": "!items!6DAKy6WMt7og6nCK",
   "name": "Телепатический узел",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/biohazard.svg",
   "system": {
     "slug": "bia-mut-telepathic-node",
     "description": "<p>81–85: Живой нарост в мозгу спонтанно транслирует и ловит мысли; напряжённый (−40, +Очки Безумия) тест Интеллекта позволяет внушать мысли как чужие собственные.</p>",

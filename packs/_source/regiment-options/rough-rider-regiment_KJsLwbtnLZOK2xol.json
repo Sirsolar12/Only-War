@@ -3,7 +3,7 @@
   "_key": "!items!KJsLwbtnLZOK2xol",
   "name": "Полк лихих всадников",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "rough-rider-regiment",
     "description": "<p>Стремительная ударная кавалерия Имперской Гвардии верхом на конях, мукаали, гроксах или экзотических боевых зверях, вооружённая взрывными охотничьими копьями.</p>",

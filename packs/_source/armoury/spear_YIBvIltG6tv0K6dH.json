@@ -3,7 +3,7 @@
   "_key": "!items!YIBvIltG6tv0K6dH",
   "name": "Копьё",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/chainsword.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "spear",
     "description": "<p>Копьё — оружие ближнего боя (+ Бонус Силы к урону).</p>",

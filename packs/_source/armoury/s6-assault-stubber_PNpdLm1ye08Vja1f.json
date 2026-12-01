@@ -3,7 +3,7 @@
   "_key": "!items!PNpdLm1ye08Vja1f",
   "name": "Штурмстаббер",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/gun.svg",
   "system": {
     "slug": "s6-assault-stubber",
     "description": "<p>Укороченный ручной скорострельный пулемёт диверсантов Оффицио Сабаторум и абордажных команд.</p>",

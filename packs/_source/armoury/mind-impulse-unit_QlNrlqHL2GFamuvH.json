@@ -3,7 +3,7 @@
   "_key": "!items!QlNrlqHL2GFamuvH",
   "name": "Блок мыслеуправления (БМУ)",
   "type": "cybernetic",
-  "img": "systems/only-war/assets/icons/bionics.svg",
+  "img": "icons/svg/eye.svg",
   "system": {
     "slug": "mind-impulse-unit",
     "description": "<p>Нейроинтерфейс даёт +10 к «Технологии», «Управлению» и стрельбе из подключённой техники/оружия.</p>",

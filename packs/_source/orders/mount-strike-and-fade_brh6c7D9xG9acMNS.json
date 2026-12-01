@@ -3,7 +3,7 @@
   "_key": "!items!brh6c7D9xG9acMNS",
   "name": "Верховой манёвр: Ударь и отступай",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "mount-strike-and-fade",
     "description": "<p>Трудный (-10) тест «Выживания»: всадник проносится мимо цели на полной скорости, рубит с седла и выходит из боя без свободных атак врага.</p>",
@@ -28,33 +28,7 @@
       "page": "126"
     }
   },
-  "effects": [
-    {
-      "_id": "WHfgvss6mfL4W4pZ",
-      "_key": "!items.effects!brh6c7D9xG9acMNS.WHfgvss6mfL4W4pZ",
-      "name": "Верховой манёвр: Ударь и отступай",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 11200,
   "ownership": {

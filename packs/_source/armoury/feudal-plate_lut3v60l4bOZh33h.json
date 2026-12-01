@@ -3,7 +3,7 @@
   "_key": "!items!lut3v60l4bOZh33h",
   "name": "Феодальные латы",
   "type": "armour",
-  "img": "systems/only-war/assets/icons/flak-armour.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "feudal-plate",
     "description": "<p>Кованые стальные доспехи низкотехнологичных миров.</p>",

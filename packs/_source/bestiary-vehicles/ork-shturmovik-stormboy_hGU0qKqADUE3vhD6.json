@@ -3,7 +3,7 @@
   "_key": "!actors!hGU0qKqADUE3vhD6",
   "name": "Орк-штурмовик (Стормбой)",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/mystery-man.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!hGU0qKqADUE3vhD6.EIZVXoMQMEaIHdVt",
       "name": "Пуляла",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "slugga",
         "description": "<p>Пуляла</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!hGU0qKqADUE3vhD6.1rWHXJLTVXn0DnfC",
       "name": "Рубило",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/chainsword.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "choppa",
         "description": "<p>Рубило</p>",
@@ -308,7 +308,7 @@
       "_key": "!actors.items!hGU0qKqADUE3vhD6.AT5sIB1CHa0nQnfi",
       "name": "Бронежилет и ракетный ранец",
       "type": "armour",
-      "img": "systems/only-war/assets/icons/flak-armour.svg",
+      "img": "icons/svg/shield.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Бронежилет и ракетный ранец</p>",
@@ -383,7 +383,7 @@
       "_key": "!actors.items!hGU0qKqADUE3vhD6.bMImqv07MnscAWZm",
       "name": "Сверхъестественная Выносливость (+2)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-t",
         "description": "<p>Сверхъестественная Выносливость (+2)</p>",
@@ -422,7 +422,7 @@
       "_key": "!actors.items!hGU0qKqADUE3vhD6.ZkmA7TNHjSW6Ixll",
       "name": "Летун (12 — ракетный ранец)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "flyer",
         "description": "<p>Летун (12 — ракетный ранец)</p>",

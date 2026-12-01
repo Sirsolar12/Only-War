@@ -3,7 +3,7 @@
   "_key": "!items!Xn0KXL8DVDZ0xJlQ",
   "name": "Мастер интегрированного оружия",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-integrated-weapon-mastery",
     "description": "<p>Позволяет получить 1 уровень Усталости при выстреле из интегрированного оружия, добавляя +Бонус Выносливости к урону и Бронебойности.</p>",

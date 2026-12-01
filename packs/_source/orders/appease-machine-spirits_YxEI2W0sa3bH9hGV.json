@@ -3,7 +3,7 @@
   "_key": "!items!YxEI2W0sa3bH9hGV",
   "name": "Уважь машинных духов",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "appease-machine-spirits",
     "description": "<p>Товарищ воскуряет благовония и читает кантики, давая +10 и +1 ступень успеха к следующему тесту «Технологии» персонажа.</p>",
@@ -28,33 +28,7 @@
       "page": "91"
     }
   },
-  "effects": [
-    {
-      "_id": "PqY0T4Ot5VDLEWEb",
-      "_key": "!items.effects!YxEI2W0sa3bH9hGV.PqY0T4Ot5VDLEWEb",
-      "name": "Уважь машинных духов",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 11500,
   "ownership": {

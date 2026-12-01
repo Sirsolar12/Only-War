@@ -3,7 +3,7 @@
   "_key": "!items!3lfq4Xxyh7JYYpJ4",
   "name": "Несгибаемый гвоздь",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-hard-as-nails",
     "description": "<p>При трате Очка Судьбы на восстановление ран исцеляет 1к5 + Бонус Выносливости ран вместо обычных 1к5.</p>",

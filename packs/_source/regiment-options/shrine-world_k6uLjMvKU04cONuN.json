@@ -3,7 +3,7 @@
   "_key": "!items!k6uLjMvKU04cONuN",
   "name": "Мир-храм",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "shrine-world",
     "description": "<p><strong>Дар ненависти и пламя веры:</strong> уроженцы паломнических миров Экклезиархии черпают несгибаемую решимость в молитвах Богу-Императору.</p>",

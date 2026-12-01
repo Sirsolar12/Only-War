@@ -3,7 +3,7 @@
   "_key": "!items!5ksHEV9E7mbA4Vsr",
   "name": "Товарищ-ветеран",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-veteran-comrade",
     "description": "<p>Закалённый товарищ даёт повышенные бонусы (+10 к ББ, +5 к ДБ в связности) и открывает доступ к изучению Ветеранских приказов.</p>",

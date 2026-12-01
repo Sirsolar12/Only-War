@@ -3,7 +3,7 @@
   "_key": "!items!RXV5UhzMc3cz9lJt",
   "name": "Развалюха",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "ramshackle",
     "description": "<p>Орочья техника: праведный гнев по ней бросает 1к10, но ремонт занимает вдвое меньше времени с бонусом +20.</p>",

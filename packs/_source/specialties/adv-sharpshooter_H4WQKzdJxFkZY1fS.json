@@ -3,7 +3,7 @@
   "_key": "!items!H4WQKzdJxFkZY1fS",
   "name": "Пехотный снайпер",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "adv-sharpshooter",
     "description": "<p><strong>Продвинутая гвардейская специальность («Молот Императора»).</strong> Меткий марксман отделения, поражающий офицеров, пулемётчиков и уязвимые узлы техники одним выверенным выстрелом.</p>",

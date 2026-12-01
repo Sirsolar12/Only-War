@@ -3,7 +3,7 @@
   "_key": "!items!NATrkQBsNE1ru22y",
   "name": "Гербицидные бомбы",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/explosion.svg",
   "system": {
     "slug": "s6-herbicide-bombs",
     "description": "<p>Дефолиантные авиабомбы, выжигающие джунгли и грибницы орков в радиусе 20 метров, лишая врага маскировки.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!RnjAanM53G99dD7s",
   "name": "Варп-канал",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "warp-conduit",
     "description": "<p>При усиленном сотворении психосилы трата Очка Судьбы добавляет +1к5 к эффективному Пси-рейтингу и снижает штраф броска по таблице Варп-феноменов.</p>",

@@ -3,7 +3,7 @@
   "_key": "!actors!Cp6EjydI9owG4CgP",
   "name": "Сверхтяжёлый штурмовой БТР «Грозовой владыка»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "ground",
     "locomotion": "tracked",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!Cp6EjydI9owG4CgP.IonUxboNo1v2wqig",
       "name": "Мегаболтер «Вулкан»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "vulcan-mega-bolter",
         "description": "<p>Бортовое орудие «Мегаболтер «Вулкан»».</p>",
@@ -211,7 +211,7 @@
       "_key": "!actors.items!Cp6EjydI9owG4CgP.q169hLE6c2mesOoh",
       "name": "Спаренные тяжёлые болтеры и стабберы",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "heavy-stubbers",
         "description": "<p>Бортовое орудие «Спаренные тяжёлые болтеры и стабберы».</p>",
@@ -304,7 +304,7 @@
       "_key": "!actors.items!Cp6EjydI9owG4CgP.HPLFEVZIQpNi3eHS",
       "name": "Сверхтяжёлая техника",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "super-heavy",
         "description": "<p>Сверхтяжёлая техника</p>",
@@ -343,7 +343,7 @@
       "_key": "!actors.items!Cp6EjydI9owG4CgP.OnRnnnNyNVswcCqu",
       "name": "Открытый (Боевая палуба)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "open-topped",
         "description": "<p>Открытый (Боевая палуба)</p>",

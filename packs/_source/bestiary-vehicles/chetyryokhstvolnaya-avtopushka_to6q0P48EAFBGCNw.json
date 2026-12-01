@@ -3,7 +3,7 @@
   "_key": "!actors!to6q0P48EAFBGCNw",
   "name": "Четырёхствольная автопушка",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/fortification-bunker.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "fortification",
     "locomotion": "stationary",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!to6q0P48EAFBGCNw.Px6eextlKT5vkYgm",
       "name": "Четырёхствольная зенитная автопушка",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "quad-gun-aa",
         "description": "<p>Бортовое вооружение «Четырёхствольная зенитная автопушка» (turret).</p>",

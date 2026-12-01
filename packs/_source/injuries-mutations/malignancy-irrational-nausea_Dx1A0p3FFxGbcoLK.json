@@ -3,7 +3,7 @@
   "_key": "!items!Dx1A0p3FFxGbcoLK",
   "name": "Беспричинная тошнота",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "malignancy-irrational-nausea",
     "description": "<p>При виде чистых святынь Экклезиархии или молитв персонаж проходит тест Выносливости или страдает от приступа дурноты (-10 ко всем тестам).</p>",

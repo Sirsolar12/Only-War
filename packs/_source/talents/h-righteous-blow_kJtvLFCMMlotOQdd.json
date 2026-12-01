@@ -3,7 +3,7 @@
   "_key": "!items!kJtvLFCMMlotOQdd",
   "name": "Удар праведника",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-righteous-blow",
     "description": "<p>При каждом срабатывании Праведного гнева персонаж бросает 1к5 критического эффекта дважды и выбирает наибольший результат.</p>",

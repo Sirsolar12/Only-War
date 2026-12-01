@@ -3,7 +3,7 @@
   "_key": "!items!GPajgaiSdl352Ky9",
   "name": "Пилот Аэронавтики (Водитель)",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "aero-fighter-pilot",
     "description": "<p><strong>Лётная специальность Аэронавтики («Братья по оружию», Глава IV).</strong> Ведущий пилот перехватчиков «Молния» и «Гром» либо десантно-штурмовых «Валькирий», в паре со вторым пилотом или штурманом выполняющий фигуры высшего пилотажа.</p>",

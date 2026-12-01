@@ -3,7 +3,7 @@
   "_key": "!items!AMc0JyReZK2aP64F",
   "name": "Мультимельта",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/plasma.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "multi-melta",
     "description": "<p>Мультимельта — стандартное вооружение Арсенала Империума.</p>",

@@ -2,7 +2,7 @@
   "_id": "mWyRq80JHTzVHCrt",
   "_key": "!tables!mWyRq80JHTzVHCrt",
   "name": "Модели миров-кузниц: Достоинства оружия (Табл. 3-21)",
-  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "img": "icons/svg/d20-grey.svg",
   "description": "<p>Генератор особенностей оружия местных миров-кузниц («Молот Императора», Табл. 3-21).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1: Выверенная балансировка",
       "description": "<p>Оружие ближнего боя получает «Сбалансированное» (или +5 к Парированию); стрелковое уменьшает штраф стрельбы одной рукой на 10.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "2: Повышенная дальность",
       "description": "<p>Базовая дальность стрелкового оружия увеличивается на +10% (минимум +5 м).</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         2,
@@ -66,7 +66,7 @@
       "name": "3: Усиленный ствол / клинок",
       "description": "<p>Оружие добавляет +1 к Бронебойности.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         3,
@@ -93,7 +93,7 @@
       "name": "4: Увеличенный боезапас",
       "description": "<p>Ёмкость магазина или батареи увеличена на +20% (минимум +2 выстрела).</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         4,
@@ -120,7 +120,7 @@
       "name": "5: Безотказная автоматика",
       "description": "<p>Оружие получает особенность «Надёжное» (или игнорирует первую Осечку за бой).</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         5,
@@ -147,7 +147,7 @@
       "name": "6: Стремительная перезарядка",
       "description": "<p>Время перезарядки уменьшено на Частичное действие (минимум Свободное).</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         6,
@@ -174,7 +174,7 @@
       "name": "7: Облегчённые сплавы",
       "description": "<p>Масса оружия снижена на 25%, а выхватывание даёт +5 к Инициативе.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         7,
@@ -201,7 +201,7 @@
       "name": "8: Хищная убойность",
       "description": "<p>Оружие получает качество «Проверенное (2)» при подсчёте урона.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         8,
@@ -228,7 +228,7 @@
       "name": "9: Эргономичная ложа",
       "description": "<p>Действие «Прицеливание» с этим оружием даёт дополнительно +5 к Дальнему или Ближнему бою.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         9,
@@ -255,7 +255,7 @@
       "name": "10: Благословение Омниссии",
       "description": "<p>Бросьте дважды по этой таблице, объединяя оба достоинства модели мира-кузницы!</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         10,

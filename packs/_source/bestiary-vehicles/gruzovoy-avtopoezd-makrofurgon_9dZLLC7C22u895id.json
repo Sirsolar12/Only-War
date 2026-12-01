@@ -3,7 +3,7 @@
   "_key": "!actors!9dZLLC7C22u895id",
   "name": "Грузовой автопоезд «Макрофургон»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "ground",
     "locomotion": "wheeled",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!9dZLLC7C22u895id.fnW5C5swGIXRIZLx",
       "name": "Башенные тяжёлые стабберы охраны (×2)",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "macro-heavy-stubbers",
         "description": "<p>Бортовое вооружение «Башенные тяжёлые стабберы охраны (×2)» (turret).</p>",

@@ -3,7 +3,7 @@
   "_key": "!actors!jWsw3FRFIIM7A8jo",
   "name": "Орочья «Гротовая бомба»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/aircraft-valkyrie.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "category": "aircraft",
     "locomotion": "aircraft",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!jWsw3FRFIIM7A8jo.1vuGyQRKqZ2Nj0xf",
       "name": "Таранная боеголовка «Гротовой бомба»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/explosion.svg",
       "system": {
         "slug": "grot-bomb-warhead",
         "description": "<p>Бортовое вооружение «Таранная боеголовка «Гротовой бомба»» (nose).</p>",
@@ -187,7 +187,7 @@
       "_key": "!actors.items!jWsw3FRFIIM7A8jo.OWi06I0RlWOi0LWY",
       "name": "Самолёт",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/wing.svg",
       "system": {
         "slug": "aircraft-trait-aircraft",
         "description": "<p>Самолёт</p>",

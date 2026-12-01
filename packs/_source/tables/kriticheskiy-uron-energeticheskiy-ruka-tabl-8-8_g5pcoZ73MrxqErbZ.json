@@ -2,7 +2,7 @@
   "_id": "g5pcoZ73MrxqErbZ",
   "_key": "!tables!g5pcoZ73MrxqErbZ",
   "name": "Критический урон: Энергетический — Рука (Табл. 8-8)",
-  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "img": "icons/svg/d20-grey.svg",
   "description": "<p>Таблица критического урона (Энергетический — Рука), Глава VIII Базовой книги правил.</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1: Онемение пальцев",
       "description": "<p>Предмет в руке выронен; -10 к проверкам этой рукой на 1 раунд.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "2: Ожог кисти",
       "description": "<p>Рука обожжена: 1 уровень усталости и -10 к действиям рукой до медпомощи.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         2,
@@ -66,7 +66,7 @@
       "name": "3: Сплавленная броня",
       "description": "<p>Броня на руке снижена на 1к5; предмет выронен, 1 уровень усталости.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         3,
@@ -93,7 +93,7 @@
       "name": "4: Глубокий ожог предплечья",
       "description": "<p>Рука бесполезна на 1к5 раундов, цель получает 2 усталости.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         4,
@@ -120,7 +120,7 @@
       "name": "5: Поражение сухожилий",
       "description": "<p>Рука бесполезна до оказания медицинской помощи; 1к5 усталости.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         5,
@@ -147,7 +147,7 @@
       "name": "6: Обугленная кисть",
       "description": "<p>Кисть изувечена (-20 к Ловкости этой рукой), Кровопотеря и оглушение на 1 раунд.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         6,
@@ -174,7 +174,7 @@
       "name": "7: Отгоревшая кисть",
       "description": "<p>Кисть уничтожена («Потерянная кисть»), цель оглушена на 1к5 раундов и получает 1к5 усталости.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         7,
@@ -201,7 +201,7 @@
       "name": "8: Испепелённое плечо",
       "description": "<p>Вся рука обращена в угли («Потерянная рука»), цель падает ничком и оглушена на 1к5 раундов.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         8,
@@ -228,7 +228,7 @@
       "name": "9: Дуга по сосудам",
       "description": "<p>Рука отсечена энергетическим разрядом; шок убивает цель за 1к5 раундов без немедленной Медики.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         9,
@@ -255,7 +255,7 @@
       "name": "10+: Плазменная кремация",
       "description": "<p>Разряд проходит через плечо в сердце и лёгкие. Цель мгновенно гибнет в столбе пламени.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         10,

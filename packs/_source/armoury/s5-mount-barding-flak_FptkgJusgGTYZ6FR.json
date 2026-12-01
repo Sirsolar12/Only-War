@@ -3,7 +3,7 @@
   "_key": "!items!FptkgJusgGTYZ6FR",
   "name": "Флак-попона для боевого скакуна",
   "type": "armour",
-  "img": "systems/only-war/assets/icons/flak-armour.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "s5-mount-barding-flak",
     "description": "<p>Противоосколочная бронепопона для защиты боевого коня или зверя.</p>",

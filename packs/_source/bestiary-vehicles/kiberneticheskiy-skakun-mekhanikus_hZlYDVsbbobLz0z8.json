@@ -3,7 +3,7 @@
   "_key": "!actors!hZlYDVsbbobLz0z8",
   "name": "Кибернетический скакун Механикус",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!hZlYDVsbbobLz0z8.73w2WbPMZBvRxZ54",
       "name": "Пневматические копыта",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/chainsword.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "piston-hooves",
         "description": "<p>Пневматические копыта</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!hZlYDVsbbobLz0z8.u30VNJ2retvGoNSB",
       "name": "Пласталевое шасси (Машина 4)",
       "type": "armour",
-      "img": "systems/only-war/assets/icons/flak-armour.svg",
+      "img": "icons/svg/shield.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Пласталевое шасси (Машина 4)</p>",
@@ -300,7 +300,7 @@
       "_key": "!actors.items!hZlYDVsbbobLz0z8.GtY5Mp0QwuosC9Av",
       "name": "Четвероногое",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "quadruped",
         "description": "<p>Четвероногое</p>",
@@ -339,7 +339,7 @@
       "_key": "!actors.items!hZlYDVsbbobLz0z8.EhmbMs3lwsyUsOgp",
       "name": "Машина",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "machine",
         "description": "<p>Машина</p>",
@@ -378,7 +378,7 @@
       "_key": "!actors.items!hZlYDVsbbobLz0z8.GxvHXyJK6NBlfxc3",
       "name": "Хладнокровный",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "mount-trait-unshakable",
         "description": "<p>Хладнокровный</p>",
@@ -417,7 +417,7 @@
       "_key": "!actors.items!hZlYDVsbbobLz0z8.B6elhpiUEUDuXW7x",
       "name": "Рождённый под седлом",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "mount-trait-born-mount",
         "description": "<p>Рождённый под седлом</p>",

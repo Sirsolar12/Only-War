@@ -3,7 +3,7 @@
   "_key": "!items!DwFuElmMidx5ePOy",
   "name": "Модификация машины: Эвакуационная лебёдка и кран",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "s5-veh-recovery-rig",
     "description": "<p>Мощная гидравлическая лебёдка для вытаскивания застрявших танков и замены башен/двигателей в поле.</p>",

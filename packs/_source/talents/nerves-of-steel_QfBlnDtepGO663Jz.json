@@ -3,7 +3,7 @@
   "_key": "!items!QfBlnDtepGO663Jz",
   "name": "Стальные нервы",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "nerves-of-steel",
     "description": "<p>Позволяет перебрасывать проваленные тесты подавления огнём и даёт +10 против Запугивания.</p>",

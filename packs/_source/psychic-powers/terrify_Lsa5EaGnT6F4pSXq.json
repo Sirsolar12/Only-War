@@ -3,7 +3,7 @@
   "_key": "!items!Lsa5EaGnT6F4pSXq",
   "name": "Ужас",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "terrify",
     "description": "<p>Обрушивает кошмары в сознание врагов в конусе 30°: все живые цели проходят тест Страха с рейтингом ПР / 2 (округление вверх).</p>",

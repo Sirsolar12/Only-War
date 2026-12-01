@@ -3,7 +3,7 @@
   "_key": "!items!1DfJyh8QYCbO5qlh",
   "name": "Чти оружие своё",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "honour-thy-weapon",
     "description": "<p>Товарищ мгновенно устраняет Осечку и перезаряжает оружие в руках персонажа.</p>",
@@ -28,33 +28,7 @@
       "page": "91"
     }
   },
-  "effects": [
-    {
-      "_id": "rb36Nahx1gkYIqgt",
-      "_key": "!items.effects!1DfJyh8QYCbO5qlh.rb36Nahx1gkYIqgt",
-      "name": "Чти оружие своё",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 11600,
   "ownership": {

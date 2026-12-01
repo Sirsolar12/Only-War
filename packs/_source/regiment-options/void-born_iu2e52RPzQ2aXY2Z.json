@@ -3,7 +3,7 @@
   "_key": "!items!iu2e52RPzQ2aXY2Z",
   "name": "Пустота",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "void-born",
     "description": "<p><strong>Зачарованные пустотники:</strong> при трате Очка Судьбы бросьте 1к10 — на 9+ очко не тратится; без штрафов в невесомости, но -10 на Товарищество с уроженцами планет.</p><p><strong>Стартовые раны:</strong> -1.</p>",

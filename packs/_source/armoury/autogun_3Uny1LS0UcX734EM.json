@@ -3,7 +3,7 @@
   "_key": "!items!3Uny1LS0UcX734EM",
   "name": "Автоган",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "autogun",
     "description": "<p>Автоган — стандартное вооружение Арсенала Империума.</p>",

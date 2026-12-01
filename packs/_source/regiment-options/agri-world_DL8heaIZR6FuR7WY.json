@@ -3,7 +3,7 @@
   "_key": "!items!DL8heaIZR6FuR7WY",
   "name": "Агромир",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "agri-world",
     "description": "<p><strong>Едины с землёй:</strong> +10 к Выживанию на открытой природе; штраф -10 к Скрытности и Бдительности в ульях и плотной городской застройке.</p><p><strong>Сила многих:</strong> в контакте с товарищем получает дополнительный бонус +5 к защите при приказе «В укрытие!».</p><p><strong>Стартовые раны:</strong> +2.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!MMmkqnlsKb0kLbxW",
   "name": "Обыденное знание (Имперская вера)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "common-lore-imperial-creed",
     "description": "<p>Специализированное умение «Обыденное знание (Имперская вера)».</p>",

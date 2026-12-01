@@ -3,7 +3,7 @@
   "_key": "!items!O1mm6PBrHyb9mGNt",
   "name": "Наглый воришка",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "blatant-theft",
     "description": "<p>Подельник отвлекает цель в 3 м, позволяя Следопыту незаметно срезать гранату, магазин или кошель состязательной «Ловкостью рук» (+20).</p>",
@@ -28,33 +28,7 @@
       "page": "68"
     }
   },
-  "effects": [
-    {
-      "_id": "fbwnftf7h6ekWpEf",
-      "_key": "!items.effects!O1mm6PBrHyb9mGNt.fbwnftf7h6ekWpEf",
-      "name": "Наглый воришка",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 7700,
   "ownership": {

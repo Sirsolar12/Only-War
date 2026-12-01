@@ -3,7 +3,7 @@
   "_key": "!items!OhDWPtsUKOzLL0fE",
   "name": "Привычка к снаряжению",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "progeny-special-operations",
     "description": "<p><strong>Пассивное улучшение (300 ОО):</strong> пробивные лазганы, пробивные лазпистолеты и ручные мультилазеры в руках персонажа обретают свойство «Разрывающее», а носимые панцирные доспехи считаются на 1 ступень Качества выше.</p>",
@@ -28,33 +28,7 @@
       "page": "44"
     }
   },
-  "effects": [
-    {
-      "_id": "b0B4lFMVy7rCicf4",
-      "_key": "!items.effects!OhDWPtsUKOzLL0fE.b0B4lFMVy7rCicf4",
-      "name": "Привычка к снаряжению",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 15800,
   "ownership": {

@@ -3,7 +3,7 @@
   "_key": "!items!cso3bELhClzevRRQ",
   "name": "Светоносные батареи",
   "type": "cybernetic",
-  "img": "systems/only-war/assets/icons/bionics.svg",
+  "img": "icons/svg/eye.svg",
   "system": {
     "slug": "luminen-capacitor",
     "description": "<p>Позволяют подзаряжать механизмы касанием и изучать таланты «Светоносный удар/разряд».</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!hk8gxR1eITjqEMZc",
   "name": "Директива: Боевой мнемоанализ",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "directive-combat-mnemo-analysis",
     "description": "<p>Когитатор сервитора просчитывает траектории врага, давая хозяину +10 к Уклонению/Парированию и атакам по изученной цели.</p>",
@@ -28,33 +28,7 @@
       "page": "95"
     }
   },
-  "effects": [
-    {
-      "_id": "O4B9cBD6PLdX8lGC",
-      "_key": "!items.effects!hk8gxR1eITjqEMZc.O4B9cBD6PLdX8lGC",
-      "name": "Директива: Боевой мнемоанализ",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 13000,
   "ownership": {

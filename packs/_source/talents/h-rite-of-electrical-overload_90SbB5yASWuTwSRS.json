@@ -3,7 +3,7 @@
   "_key": "!items!90SbB5yASWuTwSRS",
   "name": "Ритуал электрической перегрузки",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-rite-of-electrical-overload",
     "description": "<p>Безоружные удары бионической конечностью или механодендритом получают особенность «Шоковое».</p>",

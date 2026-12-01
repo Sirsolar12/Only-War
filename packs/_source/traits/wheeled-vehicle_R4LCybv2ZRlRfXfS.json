@@ -3,7 +3,7 @@
   "_key": "!items!R4LCybv2ZRlRfXfS",
   "name": "Колёсная техника",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "wheeled-vehicle",
     "description": "<p>+10 к маневрированию, -20 на пересечённой местности; вдвое меньшее время ремонта ходовой части.</p>",

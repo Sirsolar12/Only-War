@@ -3,7 +3,7 @@
   "_key": "!items!1TzvJLRChEvbZewA",
   "name": "Кавалерийские шоры",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "s5-mount-blinders",
     "description": "<p>Дают скакуну +10 к Силе Воли против Страха и вспышек выстрелов ценой -10 к боковой Бдительности зверя.</p>",

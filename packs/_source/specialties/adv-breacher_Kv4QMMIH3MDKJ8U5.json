@@ -3,7 +3,7 @@
   "_key": "!items!Kv4QMMIH3MDKJ8U5",
   "name": "Бомбист",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "adv-breacher",
     "description": "<p><strong>Продвинутая гвардейская специальность («Молот Императора»).</strong> Подрывник и осадный сапёр, обрушивающий стены дотов, закладывающий минные ловушки и проламывающий оборону неприятеля.</p>",

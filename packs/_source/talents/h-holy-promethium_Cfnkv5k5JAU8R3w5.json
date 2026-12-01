@@ -3,7 +3,7 @@
   "_key": "!items!Cfnkv5k5JAU8R3w5",
   "name": "Священное пламя",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-holy-promethium",
     "description": "<p>При использовании любого огненного оружия Праведный гнев срабатывает при выпадении 9 и 10 на костях урона.</p>",

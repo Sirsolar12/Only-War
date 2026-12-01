@@ -3,7 +3,7 @@
   "_key": "!items!03Rs1IUMz6WkGiC3",
   "name": "Пекло",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "inferno",
     "description": "<p>Призывает бушующий огненный смерч «Взрыв (2 × ПР)», сжигающий всех внутри на 2к10 + ПР урона (ББ 6, Зажигательное).</p>",

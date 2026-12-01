@@ -3,7 +3,7 @@
   "_key": "!items!g2oLfOvwu7aHxhN3",
   "name": "Ракета «Мантикоры»: Зенитная грозовая («Небесный орёл»)",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "s6-manticore-sky-eagle-missile",
     "description": "<p>Дальнобойная зенитная ракета платформы «Мантикора» для перехвата тяжёлых бомбардировщиков и десантных челноков на больших высотах.</p>",

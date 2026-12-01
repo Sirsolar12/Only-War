@@ -3,7 +3,7 @@
   "_key": "!items!dzJdy9Kif8h0CiKI",
   "name": "Командно-штабная машина",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "command-and-control",
     "description": "<p>Даёт командиру машины +10 к «Командованию» и расширяет радиус управления на Бонус Товарищества отрядов.</p>",

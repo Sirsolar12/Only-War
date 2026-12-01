@@ -3,7 +3,7 @@
   "_key": "!items!yp2PXyrO9Ljt3IYW",
   "name": "Гусеничная техника",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "tracked-vehicle",
     "description": "<p>-10 к маневрированию, +10 к преодолению пересечённой местности; удвоенное время ремонта ходовой части.</p>",

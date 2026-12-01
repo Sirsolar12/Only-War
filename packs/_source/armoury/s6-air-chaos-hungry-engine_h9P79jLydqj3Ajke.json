@@ -3,7 +3,7 @@
   "_key": "!items!h9P79jLydqj3Ajke",
   "name": "Модификация самолёта Хаоса: Голодный двигатель",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "slug": "s6-air-chaos-hungry-engine",
     "description": "<p>Одержимая турбина пожирает души и кровь, увеличивая Тактическую скорость на +4 и давая бесплатный «Форсаж».</p>",

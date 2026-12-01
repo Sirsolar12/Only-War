@@ -3,7 +3,7 @@
   "_key": "!items!8qqfmPnU5an01Ugl",
   "name": "Командир звена Аэронавтики (Сержант)",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "aero-squadron-leader",
     "description": "<p><strong>Лётная специальность Аэронавтики («Братья по оружию», Глава IV).</strong> Командир воздушного звена или многоместного ракетоносца, координирующий строи истребителей и штурмовые заходы по вокс-сети.</p>",

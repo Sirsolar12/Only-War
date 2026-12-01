@@ -3,7 +3,7 @@
   "_key": "!items!5ByOokzgZSG6drBZ",
   "name": "Психосиловой меч",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/chainsword.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "force-sword",
     "description": "<p>Психосиловой меч — оружие ближнего боя (+ Бонус Силы к урону).</p>",

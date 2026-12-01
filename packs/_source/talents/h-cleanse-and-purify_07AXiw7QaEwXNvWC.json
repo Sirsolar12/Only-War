@@ -3,7 +3,7 @@
   "_key": "!items!07AXiw7QaEwXNvWC",
   "name": "Зачищай и очищай!",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-cleanse-and-purify",
     "description": "<p>Враги получают штраф -10 (-20 в замкнутом пространстве) к Ловкости, чтобы избежать уклонения и возгорания от зажигательного оружия.</p>",

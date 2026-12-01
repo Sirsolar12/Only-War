@@ -3,7 +3,7 @@
   "_key": "!items!77MCxJhU2jT11LM4",
   "name": "Метка нечестивости",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/biohazard.svg",
   "system": {
     "slug": "bia-mut-unholy-mark",
     "description": "<p>71–75: Пульсирующая руна удваивает первую полученную за встречу Усталость, но даёт +10 к социальным тестам со слугами Хаоса.</p>",

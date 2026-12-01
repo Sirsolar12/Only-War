@@ -3,7 +3,7 @@
   "_key": "!items!LMKdCX67Xgi8TdSQ",
   "name": "Малыш",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-little-un-friend",
     "description": "<p>Персонаж легко завоёвывает доверие огринов (+10 ко всем проверкам Обаяния, Командования и Обмана при общении с огринами).</p>",

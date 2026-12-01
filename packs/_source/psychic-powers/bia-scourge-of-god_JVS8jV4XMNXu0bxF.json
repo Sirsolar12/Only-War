@@ -3,7 +3,7 @@
   "_key": "!items!JVS8jV4XMNXu0bxF",
   "name": "Бич Божий",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "bia-scourge-of-god",
     "description": "<p>Эсхатолог куёт сокрушительный клинок праведного возмездия (модификаторы от тяжести обстановки по Таблице 2-4): поражает врага Человечества 2к10 + (2 × ПР) урона Варпа с ББ = 2 × ПР и свойством «Освящённое».</p>",

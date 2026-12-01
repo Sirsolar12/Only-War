@@ -3,7 +3,7 @@
   "_key": "!items!EOYlYAf8APobKCZA",
   "name": "Эсхатолог",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "adv-eschatologist",
     "description": "<p><strong>Продвинутая специальность Санкционированного псайкера («Братья по оружию»).</strong> Апокалиптический проповедник и медиум Схоластики Псайкана, открывающий доступ к тайной психической дисциплине «Эсхатология» и взывающий к духам павших братьев по оружию.</p>",

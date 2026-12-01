@@ -3,7 +3,7 @@
   "_key": "!items!gfDY85YOIsIEVBMr",
   "name": "Боевые скакуны",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "combat-mounts-doctrine",
     "description": "<p>Каждый боец полка обеспечен объезженным боевым скакуном, седлом, упряжью, двумя седельными сумками и двухнедельным фуражом.</p>",

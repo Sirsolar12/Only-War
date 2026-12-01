@@ -2,7 +2,7 @@
   "_id": "mR6a2ogVqrq3gx6a",
   "_key": "!tables!mR6a2ogVqrq3gx6a",
   "name": "Предыстория полкового летописца (Табл. 1-1)",
-  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "img": "icons/svg/d20-grey.svg",
   "description": "<p>Пять путей происхождения специалиста поддержки «Летописец» («Братья по оружию», Глава I).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "01–20: Аристократ",
       "description": "<p>+5 к Товариществу и Восприятию; «Искушённость (Высший свет, Знать)», панцирный нагрудник высокого качества и 300 + 4к10 тронов.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "41: Вольнонаёмный журналист",
       "description": "<p>+5 к Ловкости и Обману; «Связи (Пресса / Подполье)», скрытый пикт-записыватель и чутье на фронтовые скандалы.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         21,
@@ -66,7 +66,7 @@
       "name": "41–60: Полковой хронист",
       "description": "<p>+300 стартовых свободных ОО при создании персонажа и стартовый кошелёк 100 + 2к10 тронов!</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         41,
@@ -93,7 +93,7 @@
       "name": "61–80: Пропагандист",
       "description": "<p>+5 к Товариществу и Силе Воли; «Вдохновение», громкоговоритель и умение обращать любое поражение в триумф веры.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         61,
@@ -120,7 +120,7 @@
       "name": "81–100: Эрудит",
       "description": "<p>+5 к Интеллекту; бионическая «Писчая рука летописца», учёные трактаты и глубокие познания в истории сектора.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         81,

@@ -3,7 +3,7 @@
   "_key": "!items!KIpTfVhrvnVSxa4p",
   "name": "Плоть слаба",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-the-flesh-is-weak",
     "description": "<p>Наделяет персонажа чертой «Машина» с рейтингом, равным половине числа вживлённых кибернетических имплантатов.</p>",

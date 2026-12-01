@@ -3,7 +3,7 @@
   "_key": "!items!4foGBhBjozMFYJmJ",
   "name": "Модификация самолёта: Прожектор",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "slug": "s6-air-searchlight",
     "description": "<p>Мощный посадочно-поисковый прожектор (+30 к установке): освещает наземные цели с малой высоты в ночных вылетах.</p>",

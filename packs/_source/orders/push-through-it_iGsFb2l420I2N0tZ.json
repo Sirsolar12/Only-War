@@ -3,7 +3,7 @@
   "_key": "!items!iGsFb2l420I2N0tZ",
   "name": "Через «не могу»!",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "push-through-it",
     "description": "<p>Ветеранский приказ: товарищ-ветеран превозмогает ранение и боль, игнорируя ограничения скорости передвижения и бега до конца сцены.</p>",
@@ -28,33 +28,7 @@
       "page": "97"
     }
   },
-  "effects": [
-    {
-      "_id": "1WbtAU9mHegawFCV",
-      "_key": "!items.effects!iGsFb2l420I2N0tZ.1WbtAU9mHegawFCV",
-      "name": "Через «не могу»!",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 10200,
   "ownership": {

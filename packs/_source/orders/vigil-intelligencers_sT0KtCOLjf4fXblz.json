@@ -3,7 +3,7 @@
   "_key": "!items!sT0KtCOLjf4fXblz",
   "name": "Осведомители",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "vigil-intelligencers",
     "description": "<p><strong>Приказ Вигила (500 ОО):</strong> средний (+0) тест «Командования» (−5 за каждого задействованного товарища других персонажей, кроме сервиторов). Разосланные товарищи собирают слухи, давая вигилу +5 к «Сбору информации» за каждого осведомителя (+15 при подходящем характере).</p>",
@@ -28,33 +28,7 @@
       "page": "12"
     }
   },
-  "effects": [
-    {
-      "_id": "Cs1MsFFsQgrlQxHp",
-      "_key": "!items.effects!sT0KtCOLjf4fXblz.Cs1MsFFsQgrlQxHp",
-      "name": "Осведомители",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 14100,
   "ownership": {

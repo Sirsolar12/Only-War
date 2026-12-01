@@ -3,7 +3,7 @@
   "_key": "!items!xo9ny3EwxshCGDjG",
   "name": "Цепной топор",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/chainsword.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "chainaxe",
     "description": "<p>Цепной топор — оружие ближнего боя (+ Бонус Силы к урону).</p>",

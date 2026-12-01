@@ -3,7 +3,7 @@
   "_key": "!items!zlSt172755AWZLvY",
   "name": "Скафандр (Пустотный костюм)",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "void-suit",
     "description": "<p>Герметичный скафандр с запасом воздуха на 12 часов для работы в вакууме.</p>",

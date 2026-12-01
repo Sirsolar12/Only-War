@@ -3,7 +3,7 @@
   "_key": "!items!sLyKGDjuuYSn4kbh",
   "name": "Обаяние",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "charm",
     "description": "<p>Расположение собеседников к себе, воодушевление и дипломатия.</p>",

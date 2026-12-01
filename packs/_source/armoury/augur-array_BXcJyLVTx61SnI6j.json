@@ -3,7 +3,7 @@
   "_key": "!items!BXcJyLVTx61SnI6j",
   "name": "Аугурный модуль",
   "type": "cybernetic",
-  "img": "systems/only-war/assets/icons/bionics.svg",
+  "img": "icons/svg/eye.svg",
   "system": {
     "slug": "augur-array",
     "description": "<p>Вживлённый в череп ауспик, позволяющий сканировать пространство силой мысли.</p>",

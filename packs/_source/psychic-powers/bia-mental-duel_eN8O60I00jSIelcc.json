@@ -3,7 +3,7 @@
   "_key": "!items!eN8O60I00jSIelcc",
   "name": "Ментальный поединок",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "bia-mental-duel",
     "description": "<p>Схватка разумов с вражеским псайкером на дистанции до 1 км × ПР: проигравший раунд получает 1к5 + СУ разницы прямого урона по Силе Воли и 1 Усталость, а его поддерживаемые силы прерываются.</p>",

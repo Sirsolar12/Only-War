@@ -3,7 +3,7 @@
   "_key": "!items!hkkdACKeHnZsWARq",
   "name": "Полевой хирургеон",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "adv-field-chirurgeon",
     "description": "<p><strong>Продвинутая гвардейская специальность («Молот Императора»).</strong> Закалённый окопный хирург, вытаскивающий однополчан с того света прямо в грязи воронок под рёв канонады.</p>",

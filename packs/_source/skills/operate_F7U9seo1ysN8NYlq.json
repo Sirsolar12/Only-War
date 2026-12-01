@@ -3,7 +3,7 @@
   "_key": "!items!F7U9seo1ysN8NYlq",
   "name": "Управление",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "operate",
     "description": "<p>Вождение наземной бронетехники, пилотирование летательных и космических аппаратов.</p>",

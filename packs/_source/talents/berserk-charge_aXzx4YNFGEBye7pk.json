@@ -3,7 +3,7 @@
   "_key": "!items!aXzx4YNFGEBye7pk",
   "name": "Яростный натиск",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "berserk-charge",
     "description": "<p>При совершении действия «Натиск» персонаж получает дополнительно +10 к Ближнему бою (всего +30).</p>",

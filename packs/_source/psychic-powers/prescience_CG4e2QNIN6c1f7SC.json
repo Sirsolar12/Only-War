@@ -3,7 +3,7 @@
   "_key": "!items!CG4e2QNIN6c1f7SC",
   "name": "Предвидение",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "prescience",
     "description": "<p>Направляя нити грядущего, псайкер даёт союзникам в радиусе действия бонус +2 × ПР ко всем тестам Ближнего и Дальнего боя.</p>",

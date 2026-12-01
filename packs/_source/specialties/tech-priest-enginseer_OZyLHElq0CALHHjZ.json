@@ -3,7 +3,7 @@
   "_key": "!items!OZyLHElq0CALHHjZ",
   "name": "Техножрец-машиновед",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "tech-priest-enginseer",
     "description": "<p>Посвящённый жрец Адептус Механикус в сопровождении сервитора, исцеляющий гнев машинных духов.</p>",

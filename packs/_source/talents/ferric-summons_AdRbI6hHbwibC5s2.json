@@ -3,7 +3,7 @@
   "_key": "!items!AdRbI6hHbwibC5s2",
   "name": "Зов железа",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "ferric-summons",
     "description": "<p>Позволяет притягивать металлические предметы весом до 2 кг на метр Бонуса Силы Воли.</p>",

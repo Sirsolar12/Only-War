@@ -3,7 +3,7 @@
   "_key": "!items!1dp5V6JB5Dd70X5S",
   "name": "Канистра пирум-петрола",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "melta-canister",
     "description": "<p>Двухкомпонентный заряд для мельтаганов и мультимельт.</p>",

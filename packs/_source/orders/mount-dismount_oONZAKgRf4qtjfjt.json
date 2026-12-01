@@ -3,7 +3,7 @@
   "_key": "!items!oONZAKgRf4qtjfjt",
   "name": "Верховой манёвр: Оседлать / Спешиться",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "mount-dismount",
     "description": "<p>Взобраться в седло или спешиться за Полное действие (или Частичное с талантом «Искусный наездник»).</p>",
@@ -28,33 +28,7 @@
       "page": "125"
     }
   },
-  "effects": [
-    {
-      "_id": "wMbf4WOEOFo9uXqn",
-      "_key": "!items.effects!oONZAKgRf4qtjfjt.wMbf4WOEOFo9uXqn",
-      "name": "Верховой манёвр: Оседлать / Спешиться",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 10700,
   "ownership": {

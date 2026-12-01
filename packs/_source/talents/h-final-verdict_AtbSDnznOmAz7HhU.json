@@ -3,7 +3,7 @@
   "_key": "!items!AtbSDnznOmAz7HhU",
   "name": "Окончательный приговор",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-final-verdict",
     "description": "<p>Сокрушительная расправа над врагом на глазах отделения немедленно снимает Подавление с союзников и даёт им +10 к атакам.</p>",

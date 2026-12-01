@@ -86,32 +86,3 @@ export async function placeAreaRegion({
 
   return regionDoc;
 }
-
-/**
- * Shift an existing Scene Region by `(dxMeters, dyMeters)` after a Scatter roll and re-target enclosed Tokens.
- */
-export async function shiftRegionByMeters(regionDoc, dxMeters = 0, dyMeters = 0, { autoTarget = true } = {}) {
-  if (!regionDoc) return null;
-  const pxPerMeter = globalThis.canvas?.dimensions?.distancePixels
-    || ((globalThis.canvas?.dimensions?.size || 100) / (globalThis.canvas?.dimensions?.distance || 1));
-  const dxPx = Math.round(Number(dxMeters || 0) * pxPerMeter);
-  const dyPx = Math.round(Number(dyMeters || 0) * pxPerMeter);
-
-  const shapes = foundry.utils.deepClone(regionDoc.shapes ?? []).map(shape => ({
-    ...shape,
-    x: Number(shape.x || 0) + dxPx,
-    y: Number(shape.y || 0) + dyPx
-  }));
-
-  await regionDoc.update({ shapes });
-
-  if (autoTarget && globalThis.canvas?.tokens) {
-    const insideTokenIds = [...(regionDoc.tokens ?? [])].map(tDoc => tDoc.id);
-    if (insideTokenIds.length > 0) {
-      canvas.tokens.setTargets(insideTokenIds, { mode: "replace" });
-    }
-  }
-
-  return regionDoc;
-}
-

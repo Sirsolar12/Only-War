@@ -3,7 +3,7 @@
   "_key": "!actors!5RVp5zBw6zhM1DJr",
   "name": "Мельта-танк «Дьявольский пёс»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "ground",
     "locomotion": "tracked",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!5RVp5zBw6zhM1DJr.MNG60ZgchoiWVhAN",
       "name": "Мельта-пушка",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/plasma.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "melta-cannon",
         "description": "<p>Бортовое орудие «Мельта-пушка».</p>",
@@ -211,7 +211,7 @@
       "_key": "!actors.items!5RVp5zBw6zhM1DJr.XnkBeNTzJ4TXxYFq",
       "name": "Курсовая мультимельта",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/plasma.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "hull-multi-melta",
         "description": "<p>Бортовое орудие «Курсовая мультимельта».</p>",
@@ -303,7 +303,7 @@
       "_key": "!actors.items!5RVp5zBw6zhM1DJr.8abfaZnlGpR28dOI",
       "name": "Гусеничная техника",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "tracked-vehicle",
         "description": "<p>Гусеничная техника</p>",

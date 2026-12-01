@@ -2,7 +2,7 @@
   "_id": "JH6ZhzjOT1w5JxsE",
   "_key": "!tables!JH6ZhzjOT1w5JxsE",
   "name": "Побочные эффекты работы в зонах морталис (Табл. 3-7)",
-  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "img": "icons/svg/d20-grey.svg",
   "description": "<p>Опасности длительных боёв в отравленных трюмах, подульях и радиоактивных катакомбах (Глава III).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "01–20: Клаустрофобная дрожь",
       "description": "<p>Давящие своды накладывают −5 на Силу Воли до выхода под открытое небо.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "21–40: Въевшаяся химическая копоть",
       "description": "<p>Мучительный кашель накладывает 1 уровень Усталости при беге и рукопашной.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         21,
@@ -66,7 +66,7 @@
       "name": "41–60: Лучевой ожог сетчатки",
       "description": "<p>Мерцание аварийных ламп снижает Восприятие на −5 на 1к5 дней.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         41,
@@ -93,7 +93,7 @@
       "name": "61–80: Трупная лихорадка",
       "description": "<p>Требует теста Выносливости (+0) или снижает Стойкость на 1к10 на неделю.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         61,
@@ -120,7 +120,7 @@
       "name": "81–95: Касание скверны",
       "description": "<p>Шёпот из вентиляции приносит 1к5 Очков Порчи и ночные кошмары.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         81,
@@ -147,7 +147,7 @@
       "name": "96–100: Закалённый адом",
       "description": "<p>Выживший боец вырабатывает иммунитет и получает право приобрести ветеранский талант «Огонь, вода и медные трубы»!</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         96,

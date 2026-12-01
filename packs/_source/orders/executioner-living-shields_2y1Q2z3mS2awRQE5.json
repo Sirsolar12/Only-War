@@ -3,7 +3,7 @@
   "_key": "!items!2y1Q2z3mS2awRQE5",
   "name": "Живые щиты",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "executioner-living-shields",
     "description": "<p><strong>Приказ Экзекутора (400 ОО, Полное действие):</strong> назначенные штрафники прикрывают выбранных персонажей игроков, позволяя тем перебрасывать проваленные тесты «Уклонения» (при успешном перебросе удар принимает на себя товарищ-штрафник).</p>",
@@ -28,33 +28,7 @@
       "page": "20"
     }
   },
-  "effects": [
-    {
-      "_id": "AEpooMSpDX0dxLMB",
-      "_key": "!items.effects!2y1Q2z3mS2awRQE5.AEpooMSpDX0dxLMB",
-      "name": "Живые щиты",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 14700,
   "ownership": {

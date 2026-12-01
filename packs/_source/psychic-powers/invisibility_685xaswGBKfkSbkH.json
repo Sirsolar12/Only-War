@@ -3,7 +3,7 @@
   "_key": "!items!685xaswGBKfkSbkH",
   "name": "Стирание",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "invisibility",
     "description": "<p>Стирает образ псайкера из сознания живых существ в пределах 15 × ПР м: даёт +10 × ПР к Скрытности и штраф -5 × ПР врагам на попадание.</p>",

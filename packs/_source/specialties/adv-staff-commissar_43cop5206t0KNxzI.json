@@ -3,7 +3,7 @@
   "_key": "!items!43cop5206t0KNxzI",
   "name": "Штабной комиссар",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "adv-staff-commissar",
     "description": "<p><strong>Продвинутая специальность Комиссара («Братья по оружию»).</strong> Политический офицер при штабе полка или бригады, владеющий оперативными сводками театра военных действий, рычагами снабжения Муниторума и правом корректировать боевые задачи.</p>",

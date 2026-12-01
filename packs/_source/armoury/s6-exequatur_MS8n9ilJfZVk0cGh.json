@@ -3,7 +3,7 @@
   "_key": "!items!MS8n9ilJfZVk0cGh",
   "name": "Экзекватура",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "s6-exequatur",
     "description": "<p>Криптографический мандат высоких полномочий Оффицио Сабаторум или Комиссариата (+20 к официальным проверкам Власти и Запугивания).</p>",

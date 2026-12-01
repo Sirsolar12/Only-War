@@ -3,7 +3,7 @@
   "_key": "!items!3T4uELNb0IUYvyIx",
   "name": "Стрелок экипажа",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "gunner",
     "description": "<p>Потратив ход на управление многоместной машиной, Водитель может также совершить одну дистанционную атаку орудием, за которым сидит его товарищ.</p>",
@@ -28,33 +28,7 @@
       "page": "78"
     }
   },
-  "effects": [
-    {
-      "_id": "AAWYV01xcO3n2vGX",
-      "_key": "!items.effects!3T4uELNb0IUYvyIx.AAWYV01xcO3n2vGX",
-      "name": "Стрелок экипажа",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 1000,
   "ownership": {

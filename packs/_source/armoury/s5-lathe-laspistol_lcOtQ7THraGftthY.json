@@ -3,7 +3,7 @@
   "_key": "!items!lcOtQ7THraGftthY",
   "name": "Лазпистолет Станков",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/gun.svg",
   "system": {
     "slug": "s5-lathe-laspistol",
     "description": "<p>Табельный интегрированный лазпистолет техножрецов и скитариев.</p>",

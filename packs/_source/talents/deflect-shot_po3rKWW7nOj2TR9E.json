@@ -3,7 +3,7 @@
   "_key": "!items!po3rKWW7nOj2TR9E",
   "name": "Отразить стрелу",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "deflect-shot",
     "description": "<p>С оружием ближнего боя в руках добавляет Бонус Ближнего боя к Очкам Брони против стрелкового Примитивного и Метательного оружия.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!RIPJu1f2MWj42Ae5",
   "name": "Панцирный нагрудник",
   "type": "armour",
-  "img": "systems/only-war/assets/icons/flak-armour.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "carapace-chestplate",
     "description": "<p>Тяжёлая армапластовая кираса.</p>",

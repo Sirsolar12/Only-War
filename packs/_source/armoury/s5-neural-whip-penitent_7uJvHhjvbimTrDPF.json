@@ -3,7 +3,7 @@
   "_key": "!items!7uJvHhjvbimTrDPF",
   "name": "Бич покаяния (Шоковый кнут Министорума)",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/chainsword.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "s5-neural-whip-penitent",
     "description": "<p>Освящённый трёхметровый электробич проповедников и надзирателей кающихся грешников.</p>",

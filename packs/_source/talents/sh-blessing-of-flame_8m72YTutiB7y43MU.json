@@ -3,7 +3,7 @@
   "_key": "!items!8m72YTutiB7y43MU",
   "name": "Благословение пламени",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-blessing-of-flame",
     "description": "<p>Молитва наделяет огнемёты персонажа и союзников в 5 м особенностью «Освящённое» и +Бонус СВ к урону против демонов и псайкеров.</p>",

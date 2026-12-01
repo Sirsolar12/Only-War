@@ -3,7 +3,7 @@
   "_key": "!items!Rk9tiESlFGUS8d94",
   "name": "Запретное знание (Археотех)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "forbidden-lore-archeotech",
     "description": "<p>Специализированное умение «Запретное знание (Археотех)».</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!ekPdmxyIzPN8LTav",
   "name": "Дурной нрав",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "mount-trait-ill-tempered",
     "description": "<p>Строптивый зверь накладывает штраф -10 на тесты укрощения и может лягнуть чужака при провале «Выживания».</p>",

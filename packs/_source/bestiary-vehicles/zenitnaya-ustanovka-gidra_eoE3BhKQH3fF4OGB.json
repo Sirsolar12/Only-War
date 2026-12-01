@@ -3,7 +3,7 @@
   "_key": "!actors!eoE3BhKQH3fF4OGB",
   "name": "Зенитная установка «Гидра»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "artillery",
     "locomotion": "tracked",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!eoE3BhKQH3fF4OGB.XKOg1sf0P44f7dKq",
       "name": "Счетверённые зенитные автопушки «Гидра»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "hydra-quad-autocannon",
         "description": "<p>Бортовое орудие «Счетверённые зенитные автопушки «Гидра»».</p>",
@@ -206,7 +206,7 @@
       "_key": "!actors.items!eoE3BhKQH3fF4OGB.Ery7jdZKkyMJIwGL",
       "name": "Курсовой тяжёлый болтер",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "hull-heavy-bolter",
         "description": "<p>Бортовое орудие «Курсовой тяжёлый болтер».</p>",
@@ -295,7 +295,7 @@
       "_key": "!actors.items!eoE3BhKQH3fF4OGB.yYSVjNoN7RVeufP9",
       "name": "Гусеничная техника",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "tracked-vehicle",
         "description": "<p>Гусеничная техника</p>",
@@ -334,7 +334,7 @@
       "_key": "!actors.items!eoE3BhKQH3fF4OGB.MGvrMcOnHAlfY55f",
       "name": "Закрытый",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "enclosed",
         "description": "<p>Закрытый</p>",

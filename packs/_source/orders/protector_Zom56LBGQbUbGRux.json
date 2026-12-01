@@ -3,7 +3,7 @@
   "_key": "!items!Zom56LBGQbUbGRux",
   "name": "Защитник",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "protector",
     "description": "<p>Когда любой товарищ в пределах 10 метров получает смертельное попадание, Штурмовик может принять удар на себя.</p>",
@@ -28,33 +28,7 @@
       "page": "96"
     }
   },
-  "effects": [
-    {
-      "_id": "c7xsV5InIv3X2xxj",
-      "_key": "!items.effects!Zom56LBGQbUbGRux.c7xsV5InIv3X2xxj",
-      "name": "Защитник",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 2900,
   "ownership": {

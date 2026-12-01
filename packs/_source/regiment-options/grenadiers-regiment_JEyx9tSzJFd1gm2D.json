@@ -3,7 +3,7 @@
   "_key": "!items!JEyx9tSzJFd1gm2D",
   "name": "Гренадерский полк",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "grenadiers-regiment",
     "description": "<p>Тяжёлая штурмовая пехота в панцирной броне, взламывающая укрепления противника гранатами и сосредоточенным огнём.</p>",

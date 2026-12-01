@@ -3,7 +3,7 @@
   "_key": "!items!ZvT1cwljsgF6Nzdj",
   "name": "Маскировочная сеть",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "camo-netting",
     "description": "<p>Позволяет укрыть огневую точку или технику (+20 к Скрытности на позиции).</p>",

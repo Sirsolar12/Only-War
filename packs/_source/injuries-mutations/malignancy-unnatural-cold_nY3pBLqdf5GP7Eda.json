@@ -3,7 +3,7 @@
   "_key": "!items!nY3pBLqdf5GP7Eda",
   "name": "Могильный холод",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "malignancy-unnatural-cold",
     "description": "<p>От кожи веет ледяным сквозняком, гаснут свечи и покрываются инеем стёкла (-10 к маскировке рядом с ауспиками и животными).</p>",

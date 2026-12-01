@@ -3,7 +3,7 @@
   "_key": "!items!JMmj4nCXJs21duWJ",
   "name": "Директива: Плотный наступательный огонь",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "directive-heavy-offensive-fire",
     "description": "<p>Базовая директива юпитерской модели: сервитор открывает огонь на поражение из интегрированного тяжёлого орудия (ДБ 40, или 55 у Преторианца).</p>",
@@ -28,33 +28,7 @@
       "page": "96"
     }
   },
-  "effects": [
-    {
-      "_id": "OU6zPsV6XQi5kbWW",
-      "_key": "!items.effects!JMmj4nCXJs21duWJ.OU6zPsV6XQi5kbWW",
-      "name": "Директива: Плотный наступательный огонь",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 13300,
   "ownership": {

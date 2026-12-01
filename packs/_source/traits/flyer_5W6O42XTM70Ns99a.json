@@ -3,7 +3,7 @@
   "_key": "!items!5W6O42XTM70Ns99a",
   "name": "Летун",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "flyer",
     "description": "<p>Способность к полноценному полёту со скоростью, определяемой рейтингом особенности.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!Ll72xihR9ptqYWTY",
   "name": "Экспансивные пули «Дум-дум»",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "dumdum-bullets",
     "description": "<p>Увеличивают урон пистолетов и револьверов на +2, но удваивают эффективные Очки Брони цели.</p>",

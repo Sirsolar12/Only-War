@@ -3,7 +3,7 @@
   "_key": "!items!8DPEeoi2l3iQqK1o",
   "name": "Печать Судьбы",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "touched-by-fates",
     "description": "<p>Дарует NPC запас Очков Судьбы, равный рейтингу, и доступ к праведному гневу.</p>",

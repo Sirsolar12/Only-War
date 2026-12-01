@@ -3,7 +3,7 @@
   "_key": "!items!Yu6SBQem1FLGyvn0",
   "name": "Сверхъестественная характеристика",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "unnatural-characteristic",
     "description": "<p>Увеличивает бонус выбранной характеристики на рейтинг и даёт половину рейтинга доп. ступеней успеха.</p>",

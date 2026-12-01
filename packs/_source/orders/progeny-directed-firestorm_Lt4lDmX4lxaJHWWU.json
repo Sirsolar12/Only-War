@@ -3,7 +3,7 @@
   "_key": "!items!Lt4lDmX4lxaJHWWU",
   "name": "Направленный огневой шквал",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "progeny-directed-firestorm",
     "description": "<p><strong>Команда Штурмовиков (Полное действие; Частичное и +0 для штурмовиков):</strong> трудный (−10) тест «Командования» или «Тактики Империалис» (+численность): каждая СУ наносит точечное попадание главным оружием отряда по указанной цели, игнорируя частичное укрытие.</p>",
@@ -28,33 +28,7 @@
       "page": "45"
     }
   },
-  "effects": [
-    {
-      "_id": "gEKF6hX9FzvpjGhk",
-      "_key": "!items.effects!Lt4lDmX4lxaJHWWU.gEKF6hX9FzvpjGhk",
-      "name": "Направленный огневой шквал",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 16100,
   "ownership": {

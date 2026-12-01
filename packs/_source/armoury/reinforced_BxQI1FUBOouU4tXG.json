@@ -3,7 +3,7 @@
   "_key": "!items!BxQI1FUBOouU4tXG",
   "name": "Усиленная конструкция",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "reinforced",
     "description": "<p>Утяжеляет оружие на 20%, делая его устойчивым к поломке при Парировании силовых мечей.</p>",

@@ -3,7 +3,7 @@
   "_key": "!actors!M8z7hd1xekaOuMNX",
   "name": "Осадная бомбарда «Колосс»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "artillery",
     "locomotion": "tracked",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!M8z7hd1xekaOuMNX.GzF8LZJQSwWrGXGP",
       "name": "Осадная бомбарда «Колосс»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "colossus-siege-mortar",
         "description": "<p>Бортовое орудие «Осадная бомбарда «Колосс»».</p>",
@@ -214,7 +214,7 @@
       "_key": "!actors.items!M8z7hd1xekaOuMNX.xSYt0X65iyjS8STM",
       "name": "Открытый",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "open-topped",
         "description": "<p>Открытый</p>",

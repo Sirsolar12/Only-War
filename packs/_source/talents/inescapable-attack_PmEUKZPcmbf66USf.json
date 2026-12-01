@@ -3,7 +3,7 @@
   "_key": "!items!PmEUKZPcmbf66USf",
   "name": "Неотразимый удар",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "inescapable-attack",
     "description": "<p>Потратив Очко Судьбы перед рукопашной атакой, накладывает на Уклонение/Парирование цели штраф -10 за каждую ступень успеха.</p>",

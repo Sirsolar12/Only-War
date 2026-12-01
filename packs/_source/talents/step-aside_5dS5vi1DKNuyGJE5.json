@@ -3,7 +3,7 @@
   "_key": "!items!5dS5vi1DKNuyGJE5",
   "name": "Шаг в сторону",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "step-aside",
     "description": "<p>Даёт одну дополнительную Реакцию в раунд, которую можно потратить на Уклонение или Парирование.</p>",

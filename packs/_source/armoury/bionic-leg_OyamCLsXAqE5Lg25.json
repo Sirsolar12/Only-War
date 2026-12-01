@@ -3,7 +3,7 @@
   "_key": "!items!OyamCLsXAqE5Lg25",
   "name": "Бионическая нога",
   "type": "cybernetic",
-  "img": "systems/only-war/assets/icons/bionics.svg",
+  "img": "icons/svg/eye.svg",
   "system": {
     "slug": "bionic-leg",
     "description": "<p>Стальной протез ноги; при Хорошем качестве даёт +10 к прыжкам, при Высшем — талант «Спринт».</p>",

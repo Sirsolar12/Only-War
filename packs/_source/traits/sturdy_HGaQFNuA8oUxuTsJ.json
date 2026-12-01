@@ -3,7 +3,7 @@
   "_key": "!items!HGaQFNuA8oUxuTsJ",
   "name": "Коренастое",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "sturdy",
     "description": "<p>Бонус +20 к тестам сопротивления захвату, сбиванию с ног и таланту «Нокдаун».</p>",

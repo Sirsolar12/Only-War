@@ -3,7 +3,7 @@
   "_key": "!items!YZYIS5yolgefequE",
   "name": "Меланхолик",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "commander-melancholic",
     "description": "<p>Опалённый войной задумчивый командир; подчинённые привыкли брать инициативу в свои руки.</p>",

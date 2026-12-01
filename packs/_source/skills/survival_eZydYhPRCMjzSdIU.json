@@ -3,7 +3,7 @@
   "_key": "!items!eZydYhPRCMjzSdIU",
   "name": "Выживание",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "survival",
     "description": "<p>Добыча пропитания и воды, выслеживание добычи и выживание во враждебной среде.</p>",

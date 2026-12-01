@@ -3,7 +3,7 @@
   "_key": "!items!50pXWDw7IUeGH5CY",
   "name": "Штурмовик",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "storm-trooper",
     "description": "<p>Элитный выпускник Схолы Прогениум, вооружённый пробивным лазганом и панцирным доспехом. Действует без товарища.</p>",

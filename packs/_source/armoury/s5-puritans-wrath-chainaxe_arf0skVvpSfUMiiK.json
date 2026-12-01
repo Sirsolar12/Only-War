@@ -3,7 +3,7 @@
   "_key": "!items!arf0skVvpSfUMiiK",
   "name": "Цепной топор «Гнев пуританина»",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/chainsword.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "s5-puritans-wrath-chainaxe",
     "description": "<p>Ревущий двуручный цепной топор прелатов Министорума, исписанный молитвами ненависти.</p>",

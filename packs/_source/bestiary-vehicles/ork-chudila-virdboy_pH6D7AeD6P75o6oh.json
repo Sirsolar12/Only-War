@@ -3,7 +3,7 @@
   "_key": "!actors!pH6D7AeD6P75o6oh",
   "name": "Орк-чудила (Вирдбой)",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/mystery-man.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!pH6D7AeD6P75o6oh.NijZfgpkaIeUVhvj",
       "name": "Медный посох заземления",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/chainsword.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "copper-staff",
         "description": "<p>Медный посох заземления</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!pH6D7AeD6P75o6oh.PZFURHe1BCTeugRc",
       "name": "Псайкер",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "psyker",
         "description": "<p>Псайкер</p>",
@@ -264,7 +264,7 @@
       "_key": "!actors.items!pH6D7AeD6P75o6oh.cu5Q2hquFQOSACbb",
       "name": "Сверхъестественная Выносливость (+2)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-t",
         "description": "<p>Сверхъестественная Выносливость (+2)</p>",

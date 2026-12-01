@@ -3,7 +3,7 @@
   "_key": "!items!CONjZNJB87QrnVA2",
   "name": "Несбиваемый прицел",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-unwavering-aim",
     "description": "<p>Совершение реакции «Уклонение» больше не сбивает накопленное «Прицеливание» и не прерывает «Контроль сектора».</p>",

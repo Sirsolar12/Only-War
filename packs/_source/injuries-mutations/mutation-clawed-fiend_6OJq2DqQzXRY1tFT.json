@@ -3,7 +3,7 @@
   "_key": "!items!6OJq2DqQzXRY1tFT",
   "name": "Бритвенные когти",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "mutation-clawed-fiend",
     "description": "<p>Пальцы превращаются в костяные лезвия: особенность «Природное оружие» (1к10 + БС разрывного урона), штраф -10 к тонкой моторике.</p>",

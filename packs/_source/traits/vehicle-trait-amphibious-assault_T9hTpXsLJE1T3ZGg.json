@@ -3,7 +3,7 @@
   "_key": "!items!T9hTpXsLJE1T3ZGg",
   "name": "Десантная",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "vehicle-trait-amphibious-assault",
     "description": "<p>Штурмовая аппарель позволяет десанту (до X бойцов) высаживаться и вступать в бой без потери темпа наступления.</p>",

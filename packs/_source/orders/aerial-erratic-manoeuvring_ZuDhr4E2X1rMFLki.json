@@ -3,7 +3,7 @@
   "_key": "!items!ZuDhr4E2X1rMFLki",
   "name": "Воздушный манёвр: Хаотичное маневрирование",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "slug": "aerial-erratic-manoeuvring",
     "description": "<p><strong>Воздушный манёвр (−10, Полное действие):</strong> каскад бочек и нырков накладывает штраф −10 за каждую СУ (до −30) на все стрелковые атаки противников по этому самолёту, но бортстрелки самой машины также получают штраф −20.</p>",
@@ -28,33 +28,7 @@
       "page": "129"
     }
   },
-  "effects": [
-    {
-      "_id": "revhMisJieBPSPJn",
-      "_key": "!items.effects!ZuDhr4E2X1rMFLki.revhMisJieBPSPJn",
-      "name": "Воздушный манёвр: Хаотичное маневрирование",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 17200,
   "ownership": {

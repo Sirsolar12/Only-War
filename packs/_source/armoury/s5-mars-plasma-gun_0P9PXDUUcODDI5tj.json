@@ -3,7 +3,7 @@
   "_key": "!items!0P9PXDUUcODDI5tj",
   "name": "Интегрированный плазмаган Марса",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/plasma.svg",
+  "img": "icons/svg/gun.svg",
   "system": {
     "slug": "s5-mars-plasma-gun",
     "description": "<p>Благословенное плазменное ружьё Механикус, защищённое от перегрева контурами катушки.</p>",

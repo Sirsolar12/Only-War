@@ -3,7 +3,7 @@
   "_key": "!items!GVXbWEx7aYIxtqxH",
   "name": "Праведная смерть",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "bia-righteous-death",
     "description": "<p>Реакция при смертельном ранении союзника или товарища: умирающий боец не падает сразу, а совершает один последний полный ход с бонусом +20 ко всем атакам перед тем, как отойти к Золотому Трону.</p>",

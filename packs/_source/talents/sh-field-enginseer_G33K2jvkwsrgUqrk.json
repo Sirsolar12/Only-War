@@ -3,7 +3,7 @@
   "_key": "!items!G33K2jvkwsrgUqrk",
   "name": "Полевой машиновед",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-field-enginseer",
     "description": "<p>Хладнокровие техножреца отменяет внешние штрафы к проверкам «Технологии» и полевого ремонта под вражеским обстрелом.</p>",

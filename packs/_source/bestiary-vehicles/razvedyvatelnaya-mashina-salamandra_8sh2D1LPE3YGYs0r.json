@@ -3,7 +3,7 @@
   "_key": "!actors!8sh2D1LPE3YGYs0r",
   "name": "Разведывательная машина «Саламандра»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "ground",
     "locomotion": "tracked",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!8sh2D1LPE3YGYs0r.ALWWEoyU3ja4Mv2Z",
       "name": "Автопушка",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "autocannon",
         "description": "<p>Бортовое орудие «Автопушка».</p>",
@@ -208,7 +208,7 @@
       "_key": "!actors.items!8sh2D1LPE3YGYs0r.4Rkt2Fp4wuidITq5",
       "name": "Курсовой тяжёлый болтер",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "hull-heavy-bolter",
         "description": "<p>Бортовое орудие «Курсовой тяжёлый болтер».</p>",
@@ -297,7 +297,7 @@
       "_key": "!actors.items!8sh2D1LPE3YGYs0r.TMxFABGeB3KcDiuI",
       "name": "Открытый",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "open-topped",
         "description": "<p>Открытый</p>",

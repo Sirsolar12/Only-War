@@ -3,7 +3,7 @@
   "_key": "!items!hftHf38alvMo0KXh",
   "name": "Навигация",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "navigate",
     "description": "<p>Прокладка маршрутов на поверхности планет, в воздухе или в открытом космосе.</p>",

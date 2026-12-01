@@ -3,7 +3,7 @@
   "_key": "!actors!oS4gFD9nJxtuDABg",
   "name": "Сверхтяжёлый танк «Гибельный клинок»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "ground",
     "locomotion": "tracked",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!oS4gFD9nJxtuDABg.IXWk3giHNS0lnG32",
       "name": "Орудие «Гибельный клинок»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "baneblade-cannon",
         "description": "<p>Бортовое орудие «Орудие «Гибельный клинок»».</p>",
@@ -214,7 +214,7 @@
       "_key": "!actors.items!oS4gFD9nJxtuDABg.CfgTMdCL4laHlBnn",
       "name": "Штурмовая мортира «Разрушитель»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "demolisher-cannon",
         "description": "<p>Бортовое орудие «Штурмовая мортира «Разрушитель»».</p>",
@@ -306,7 +306,7 @@
       "_key": "!actors.items!oS4gFD9nJxtuDABg.rpxn1m1KtAE1Rsy3",
       "name": "Башенные лазпушки спонсонов",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "sponson-lascannons",
         "description": "<p>Бортовое орудие «Башенные лазпушки спонсонов».</p>",
@@ -397,7 +397,7 @@
       "_key": "!actors.items!oS4gFD9nJxtuDABg.gXVNpmEdLlBoYMBT",
       "name": "Спаренные тяжёлые болтеры (x3)",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "twin-heavy-bolters",
         "description": "<p>Бортовое орудие «Спаренные тяжёлые болтеры (x3)».</p>",
@@ -489,7 +489,7 @@
       "_key": "!actors.items!oS4gFD9nJxtuDABg.YbhJZGcagExRb6DC",
       "name": "Сверхтяжёлый",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "super-heavy",
         "description": "<p>Сверхтяжёлый</p>",
@@ -528,7 +528,7 @@
       "_key": "!actors.items!oS4gFD9nJxtuDABg.pWjlnsQ0MGVX6pHu",
       "name": "Тяжелобронированный",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "reinforced-armour",
         "description": "<p>Тяжелобронированный</p>",
@@ -567,7 +567,7 @@
       "_key": "!actors.items!oS4gFD9nJxtuDABg.GvJ1iT7npzF66eut",
       "name": "Закрытый",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "enclosed",
         "description": "<p>Закрытый</p>",

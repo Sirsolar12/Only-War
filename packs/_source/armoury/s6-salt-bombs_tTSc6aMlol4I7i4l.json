@@ -3,7 +3,7 @@
   "_key": "!items!tTSc6aMlol4I7i4l",
   "name": "Соляные бомбы",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/explosion.svg",
   "system": {
     "slug": "s6-salt-bombs",
     "description": "<p>Химико-солевые бомбы для отравления почвы, водоёмов и разъедания уплотнителей вражеской техники.</p>",

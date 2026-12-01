@@ -3,7 +3,7 @@
   "_key": "!items!EXMK7JthUxvi5SJe",
   "name": "Ремесло",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "trade",
     "description": "<p>Профессиональные ремёсла: оружейник, повар, химик, картограф, техномат.</p>",

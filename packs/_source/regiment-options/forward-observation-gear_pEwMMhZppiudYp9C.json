@@ -3,7 +3,7 @@
   "_key": "!items!pEwMMhZppiudYp9C",
   "name": "Снаряжение для передового наблюдения",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "forward-observation-gear",
     "description": "<p>Аппаратура корректировщиков артогня и глубинной разведки: магнокль, хамелеолиновый плащ и ручной целеуказатель каждому бойцу + два пикт-рекордера на отделение.</p>",

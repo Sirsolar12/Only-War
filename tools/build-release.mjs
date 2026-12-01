@@ -28,8 +28,8 @@ root = ${JSON.stringify(ROOT)}
 dist_manifest = ${JSON.stringify(distManifestPath)}
 zip_path = ${JSON.stringify(path.join(DIST, "system.zip"))}
 
-include_files = ["only-war.mjs", "README.md", "CHANGELOG.md", "LICENSE.txt"]
-include_dirs = ["module", "styles", "lang", "templates", "packs", "assets"]
+include_files = ["only-war.mjs", "README.md"]
+include_dirs = ["module", "styles", "lang", "templates", "packs"]
 
 with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED) as zf:
     zf.write(dist_manifest, "system.json")

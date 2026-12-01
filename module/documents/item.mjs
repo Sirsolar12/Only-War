@@ -15,27 +15,6 @@ import {
  * Custom Item Document class for Only War (Foundry VTT v14).
  */
 export default class OnlyWarItem extends Item {
-  static getDefaultArtwork(itemData = {}) {
-    const map = {
-      weapon: "systems/only-war/assets/icons/lasgun.svg",
-      armour: "systems/only-war/assets/icons/flak-armour.svg",
-      ammunition: "systems/only-war/assets/icons/ammunition.svg",
-      gear: "systems/only-war/assets/icons/medikit-chem.svg",
-      cybernetic: "systems/only-war/assets/icons/bionics.svg",
-      modification: "systems/only-war/assets/icons/weapon-mod.svg",
-      skill: "systems/only-war/assets/icons/skill-cog.svg",
-      talent: "systems/only-war/assets/icons/talent-aquila.svg",
-      trait: "systems/only-war/assets/icons/trait-skull.svg",
-      order: "systems/only-war/assets/icons/order-vox.svg",
-      psychicPower: "systems/only-war/assets/icons/psykana-eye.svg",
-      specialty: "systems/only-war/assets/icons/specialty-star.svg",
-      regimentOption: "systems/only-war/assets/icons/regiment-banner.svg",
-      injury: "systems/only-war/assets/icons/injury-blood.svg"
-    };
-    const img = map[itemData.type] || "systems/only-war/assets/icons/talent-aquila.svg";
-    return { img };
-  }
-
   /** @override */
   getRollData() {
     const rollData = { ...(this.system ?? {}) };

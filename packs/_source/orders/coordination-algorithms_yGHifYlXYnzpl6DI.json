@@ -3,7 +3,7 @@
   "_key": "!items!yGHifYlXYnzpl6DI",
   "name": "Алгоритмы координации",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "coordination-algorithms",
     "description": "<p>Каждый дополнительный сервитор в контакте даёт ещё +5 к тестам «Технологии» и ускоряет полевой ремонт.</p>",
@@ -28,33 +28,7 @@
       "page": "48"
     }
   },
-  "effects": [
-    {
-      "_id": "0oWlDBWELZiquX4d",
-      "_key": "!items.effects!yGHifYlXYnzpl6DI.0oWlDBWELZiquX4d",
-      "name": "Алгоритмы координации",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 6500,
   "ownership": {

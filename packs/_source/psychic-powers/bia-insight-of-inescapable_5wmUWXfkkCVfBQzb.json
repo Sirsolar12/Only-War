@@ -3,7 +3,7 @@
   "_key": "!items!5wmUWXfkkCVfBQzb",
   "name": "Постижение неотвратимого",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "bia-insight-of-inescapable",
     "description": "<p>Вглядевшись в течения Эмпирея перед броском, псайкер снижает следующий модификатор броска по таблице Психических феноменов на 5 × ПР в течение 1к5 раундов.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!dP0IKwo2MZKGuW7U",
   "name": "Исповедник",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-confessor",
     "description": "<p>Духовное окормление позволяет сослуживцам снимать вдвое больше Очков Безумия за те же затраты ОО в перерывах между миссиями.</p>",

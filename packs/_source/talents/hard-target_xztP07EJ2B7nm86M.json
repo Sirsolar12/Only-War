@@ -3,7 +3,7 @@
   "_key": "!items!xztP07EJ2B7nm86M",
   "name": "Трудная мишень",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "hard-target",
     "description": "<p>Когда персонаж совершает «Натиск» или «Бег», враги получают штраф -20 на стрельбу по нему до его следующего хода.</p>",

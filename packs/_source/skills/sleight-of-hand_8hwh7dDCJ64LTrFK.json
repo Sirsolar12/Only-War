@@ -3,7 +3,7 @@
   "_key": "!items!8hwh7dDCJ64LTrFK",
   "name": "Ловкость рук",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "sleight-of-hand",
     "description": "<p>Карманные кражи, незаметное сокрытие предметов и фокусы.</p>",

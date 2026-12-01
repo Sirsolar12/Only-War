@@ -3,7 +3,7 @@
   "_key": "!items!fD4YCSEhYx72x4xi",
   "name": "Управление (Космический транспорт)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "operate-voidship",
     "description": "<p>Специализированный навык «Управление (Космический транспорт)».</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!c6YULQ5gqsqNPFp4",
   "name": "Инфопланшет",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "data-slate",
     "description": "<p>Портативный считыватель карт, приказов штаба и технических схем.</p>",

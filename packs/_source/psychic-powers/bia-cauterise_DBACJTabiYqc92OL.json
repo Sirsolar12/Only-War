@@ -3,7 +3,7 @@
   "_key": "!items!DBACJTabiYqc92OL",
   "name": "Прижигание",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "bia-cauterise",
     "description": "<p>Очищающее пламя мгновенно запекает раны: останавливает Кровотечение у цели и выжигает яды/инфекции, нанося 1 ед. прямого урона и принося 1 Усталость от болевого шока.</p>",

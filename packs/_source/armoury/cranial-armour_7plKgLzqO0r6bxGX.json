@@ -3,7 +3,7 @@
   "_key": "!items!7plKgLzqO0r6bxGX",
   "name": "Черепное бронирование",
   "type": "cybernetic",
-  "img": "systems/only-war/assets/icons/bionics.svg",
+  "img": "icons/svg/eye.svg",
   "system": {
     "slug": "cranial-armour",
     "description": "<p>Подкожные бронепластины добавляют +1 Очко Брони на зону попадания «Голова».</p>",

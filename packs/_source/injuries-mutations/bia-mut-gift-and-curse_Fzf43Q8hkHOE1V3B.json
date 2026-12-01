@@ -3,7 +3,7 @@
   "_key": "!items!Fzf43Q8hkHOE1V3B",
   "name": "Дар и проклятие",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/biohazard.svg",
   "system": {
     "slug": "bia-mut-gift-and-curse",
     "description": "<p>36–40: Пробуждается несвязанный несанкционированный дар: «Псайкер» с Пси-рейтингом, равным половине бонуса Порчи.</p>",

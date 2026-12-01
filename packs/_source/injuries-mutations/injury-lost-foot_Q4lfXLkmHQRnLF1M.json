@@ -3,7 +3,7 @@
   "_key": "!items!Q4lfXLkmHQRnLF1M",
   "name": "Потерянная ступня",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "injury-lost-foot",
     "description": "<p>Все скорости передвижения ополовинены, штраф -20 на Уклонение и движение до установки бионики.</p>",

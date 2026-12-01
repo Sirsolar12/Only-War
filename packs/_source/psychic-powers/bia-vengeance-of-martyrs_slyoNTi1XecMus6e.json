@@ -3,7 +3,7 @@
   "_key": "!items!slyoNTi1XecMus6e",
   "name": "Отмщение убиенных",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "bia-vengeance-of-martyrs",
     "description": "<p>Гнев павших товарищей наполняет оружие живых: все атаки союзников в ауре получают свойство «Освящённое» и бонус к урону и Бронебойности, равный числу раненых или павших в этом бою однополчан (до +ПР).</p>",

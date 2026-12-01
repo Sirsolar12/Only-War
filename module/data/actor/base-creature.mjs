@@ -9,9 +9,7 @@ import { characteristicsSchema, resourceField } from "../fields.mjs";
 
 const {
   ArrayField,
-  BooleanField,
   DocumentIdField,
-  DocumentUUIDField,
   NumberField,
   SchemaField,
   StringField
@@ -51,52 +49,6 @@ export default class CreatureActorData extends foundry.abstract.TypeDataModel {
           initial: "ag"
         }),
         bonus: new NumberField({ required: true, nullable: false, integer: true, initial: 0 })
-      }),
-      combatState: new SchemaField({
-        aim: new StringField({
-          required: true,
-          blank: false,
-          choices: ONLY_WAR.AIM_MODES,
-          initial: "none"
-        }),
-        stance: new StringField({
-          required: true,
-          blank: false,
-          choices: ONLY_WAR.COMBAT_STANCES,
-          initial: "none"
-        }),
-        reactionsUsed: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
-        bonusReactions: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
-        grappleState: new StringField({
-          required: true,
-          blank: false,
-          choices: ONLY_WAR.GRAPPLE_STATES,
-          initial: "none"
-        }),
-        grapplePartnerUuid: new DocumentUUIDField({ type: "Actor", required: false, nullable: true, initial: null }),
-        feintTargetUuid: new DocumentUUIDField({ type: "Actor", required: false, nullable: true, initial: null }),
-        duelOpponentUuid: new DocumentUUIDField({ type: "Actor", required: false, nullable: true, initial: null }),
-        duelStance: new StringField({
-          required: true,
-          blank: false,
-          choices: ONLY_WAR.DUEL_STANCES,
-          initial: "none"
-        }),
-        crippledRating: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
-        firstAidReceived: new BooleanField({ required: true, initial: false }),
-        stunRounds: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
-        coverAp: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
-        coverPreset: new StringField({
-          required: true,
-          blank: false,
-          choices: ONLY_WAR.COVER_PRESETS,
-          initial: "none"
-        }),
-        actionsUsed: new SchemaField({
-          half: new NumberField({ required: true, nullable: false, integer: true, min: 0, max: 2, initial: 0 }),
-          full: new BooleanField({ required: true, initial: false }),
-          free: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 })
-        })
       })
     };
   }
@@ -240,10 +192,8 @@ export default class CreatureActorData extends foundry.abstract.TypeDataModel {
     const armour = {};
     const tb = this.characteristics.t.bonus;
 
-    // Collect cybernetic location Toughness & Armour bonuses (installed bionics)
+    // Collect cybernetic location Toughness bonuses (installed bionics)
     const bionicTb = Object.fromEntries(ONLY_WAR.HIT_LOCATION_KEYS.map(k => [k, 0]));
-    const bionicAp = Object.fromEntries(ONLY_WAR.HIT_LOCATION_KEYS.map(k => [k, 0]));
-    const bionicLimbs = new Set();
     let activeField = null;
 
     for (const item of this.parent?.items ?? []) {
@@ -251,13 +201,6 @@ export default class CreatureActorData extends foundry.abstract.TypeDataModel {
         const loc = item.system.location;
         if (loc in bionicTb) {
           bionicTb[loc] += Number(item.system.locationToughnessBonus ?? 0);
-          bionicAp[loc] += Number(item.system.locationArmourBonus ?? 0);
-          bionicLimbs.add(loc);
-        } else if (loc === "body" || loc === "internal") {
-          const allAp = Number(item.system.allLocationsArmourBonus ?? 0);
-          if (allAp > 0) {
-            for (const k of ONLY_WAR.HIT_LOCATION_KEYS) bionicAp[k] += allAp;
-          }
         }
       } else if (item.type === "armour" && item.system?.equipped && item.system.forceField?.enabled) {
         const ff = item.system.forceField;
@@ -274,61 +217,32 @@ export default class CreatureActorData extends foundry.abstract.TypeDataModel {
       }
     }
 
-    // Track limb injuries unless compensated by an installed bionic limb on that exact location
-    let disabledArms = 0;
-    let impairedLegs = false;
-    for (const item of this.parent?.items ?? []) {
-      if (item.type !== "injury" || item.system?.healed) continue;
-      if (!item.system?.disablesLimb && !item.system?.seversLimb) continue;
-      const loc = item.system.location;
-      if (bionicLimbs.has(loc)) continue;
-      if (loc === "rightArm" || loc === "leftArm") disabledArms += 1;
-      else if (loc === "rightLeg" || loc === "leftLeg") impairedLegs = true;
-    }
-    this.limbStatus = {
-      disabledArms,
-      usableHands: Math.max(0, 2 - disabledArms),
-      impairedLegs
-    };
-
-    const customMode = this.customArmour?.mode ?? "items";
-
     for (const loc of ONLY_WAR.HIT_LOCATION_KEYS) {
       let bestWornAp = 0;
       let isPrimitiveArmour = false;
       let flakBlastBonus = false;
 
-      if (customMode === "simple") {
-        bestWornAp = Math.max(0, Number(this.customArmour?.simple ?? 0));
-      } else if (customMode === "locations") {
-        bestWornAp = Math.max(0, Number(this.customArmour?.locations?.[loc] ?? 0));
-      } else {
-        for (const item of this.parent?.items ?? []) {
-          if (item.type !== "armour" || !item.system?.equipped || item.system.forceField?.enabled) continue;
-          let locAp = Number(item.system.locations?.[loc] ?? 0);
-          if (locAp <= 0) continue;
-          // Best craftsmanship armour grants +1 AP to all covered locations (Table 6-14 / p. 166)
-          if (item.system.craftsmanship === "best") locAp += 1;
-          // Subtract Corrosive AP damage until repaired
-          const corroded = Math.max(0, Number(item.system.locationDamage?.[loc] ?? 0));
-          locAp = Math.max(0, locAp - corroded);
-          if (locAp > bestWornAp) {
-            bestWornAp = locAp;
-            isPrimitiveArmour = item.system.armourType === "primitive";
-          }
-          if (item.system.flakBlastBonus) flakBlastBonus = true;
+      for (const item of this.parent?.items ?? []) {
+        if (item.type !== "armour" || !item.system?.equipped || item.system.forceField?.enabled) continue;
+        let locAp = Number(item.system.locations?.[loc] ?? 0);
+        if (locAp <= 0) continue;
+        // Best craftsmanship armour grants +1 AP to all covered locations (Table 6-14 / p. 166)
+        if (item.system.craftsmanship === "best") locAp += 1;
+        if (locAp > bestWornAp) {
+          bestWornAp = locAp;
+          isPrimitiveArmour = item.system.armourType === "primitive";
         }
+        if (item.system.flakBlastBonus) flakBlastBonus = true;
       }
 
       const natural = traitSummary.naturalArmour;
       const machine = traitSummary.machineArmour;
-      // Machine AP does not stack with worn armour; Natural & Bionic Armour stack
-      const armorPoints = Math.max(bestWornAp + natural, machine) + bionicAp[loc];
+      // Machine AP does not stack with worn armour; Natural Armour stacks with worn armour in Only War unless restricted
+      const armorPoints = Math.max(bestWornAp + natural, machine);
       const locationTb = tb + bionicTb[loc];
 
       armour[loc] = {
         worn: bestWornAp,
-        bionic: bionicAp[loc],
         natural,
         machine,
         armorPoints,
@@ -341,33 +255,10 @@ export default class CreatureActorData extends foundry.abstract.TypeDataModel {
 
     this.armour = armour;
     this.forceField = activeField;
-
-    // Derive available Reactions in round (All-Out Attack or Stunned -> 0; Step Aside / Defensive Stance -> +1)
-    const stanceMeta = ONLY_WAR.COMBAT_STANCES[this.combatState.stance] ?? ONLY_WAR.COMBAT_STANCES.none;
-    let talentBonusReactions = 0;
-    for (const item of this.parent?.items ?? []) {
-      if (item.type === "talent") {
-        const slug = item.system?.slug || item.system?.ruleKey || "";
-        const nm = (item.name || "").toLowerCase();
-        if (slug === "step-aside" || slug === "wall-of-steel" || nm.includes("шаг в сторону") || nm.includes("танец с саблями")) {
-          talentBonusReactions += 1;
-        }
-      } else if (item.type === "cybernetic" && item.system?.installed) {
-        const nm = (item.name || "").toLowerCase();
-        if (nm.includes("оружейный механодендрит") || item.system?.slug === "ballistic-mechadendrite") {
-          talentBonusReactions += 1;
-        }
-      }
-    }
-    const blocked = stanceMeta.blocksReactions || this.combatState.stunRounds > 0 || this.fatigue.isUnconscious;
-    this.combatState.maxReactions = blocked
-      ? 0
-      : (1 + this.combatState.bonusReactions + stanceMeta.bonusReactions + talentBonusReactions);
-    this.combatState.availableReactions = Math.max(0, this.combatState.maxReactions - this.combatState.reactionsUsed);
   }
 
   /**
-   * Compute tactical and narrative speeds (accounting for overloaded pack and uncompensated leg injuries).
+   * Compute tactical and narrative speeds.
    */
   _prepareMovement(overloaded = false) {
     const tactical = computeTacticalMovement(this.characteristics.ag.bonus, {
@@ -376,12 +267,6 @@ export default class CreatureActorData extends foundry.abstract.TypeDataModel {
       isQuadruped: this.traitsSummary?.isQuadruped ?? false,
       overloaded
     });
-    if (this.limbStatus?.impairedLegs) {
-      tactical.half = Math.max(1, Math.ceil(tactical.half / 2));
-      tactical.full = Math.max(1, Math.ceil(tactical.full / 2));
-      tactical.charge = Math.max(1, Math.ceil(tactical.charge / 2));
-      tactical.run = Math.max(1, Math.ceil(tactical.run / 2));
-    }
     Object.assign(this.movement, tactical);
     this.movement.narrative = computeNarrativeMovement(tactical.effectiveAgB);
   }

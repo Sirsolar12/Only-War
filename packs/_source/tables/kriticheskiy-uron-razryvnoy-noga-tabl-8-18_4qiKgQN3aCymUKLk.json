@@ -2,7 +2,7 @@
   "_id": "4qiKgQN3aCymUKLk",
   "_key": "!tables!4qiKgQN3aCymUKLk",
   "name": "Критический урон: Разрывной — Нога (Табл. 8-18)",
-  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "img": "icons/svg/d20-grey.svg",
   "description": "<p>Таблица критического урона (Разрывной — Нога), Глава VIII Базовой книги правил.</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1: Рваная царапина",
       "description": "<p>1 уровень усталости.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "2: Рассечённое бедро",
       "description": "<p>Кровопотеря и скорость снижена на 2 м.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         2,
@@ -66,7 +66,7 @@
       "name": "3: Подрезанное сухожилие",
       "description": "<p>Цель падает ничком, Кровопотеря и скорость ополовинена.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         3,
@@ -93,7 +93,7 @@
       "name": "4: Изорванная икра",
       "description": "<p>Броня на ноге снижена на 2; Кровопотеря, падение ничком и 2 усталости.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         4,
@@ -120,7 +120,7 @@
       "name": "5: Рассечённое колено",
       "description": "<p>Невозможно бегать и уклоняться; Кровопотеря и 1к5 усталости.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         5,
@@ -147,7 +147,7 @@
       "name": "6: Вскрытая бедренная вена",
       "description": "<p>Двойная Кровопотеря, цель падает ничком и оглушена на 1к5 раундов.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         6,
@@ -174,7 +174,7 @@
       "name": "7: Отрубленная стопа",
       "description": "<p>Травма «Потерянная ступня», Кровопотеря и падение ничком.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         7,
@@ -201,7 +201,7 @@
       "name": "8: Отсечённая ниже колена нога",
       "description": "<p>Травма «Потерянная нога», двойная Кровопотеря и оглушение на 1к5 раундов.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         8,
@@ -228,7 +228,7 @@
       "name": "9: Отрубленное бедро",
       "description": "<p>Травма «Потерянная нога»; смерть от кровопотери за 2 раунда без наложения жгута.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         9,
@@ -255,7 +255,7 @@
       "name": "10+: Рассечение паховой артерии и таза",
       "description": "<p>Ноги отсечены одним ударом. Мгновенная смерть.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         10,

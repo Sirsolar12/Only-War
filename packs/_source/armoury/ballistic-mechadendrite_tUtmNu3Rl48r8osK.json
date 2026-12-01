@@ -3,7 +3,7 @@
   "_key": "!items!tUtmNu3Rl48r8osK",
   "name": "Оружейный механодендрит",
   "type": "cybernetic",
-  "img": "systems/only-war/assets/icons/bionics.svg",
+  "img": "icons/svg/eye.svg",
   "system": {
     "slug": "ballistic-mechadendrite",
     "description": "<p>Стальное щупальце со встроенным компактным лазпистолетом (позволяет стрелять как Реакция или Свободное действие).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!c38CcxtknQdPS77C",
   "name": "Суспензоры",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "suspensors",
     "description": "<p>Гравитационные компенсаторы уменьшают вес тяжёлого оружия вдвое и дают «Автостабилизацию».</p>",

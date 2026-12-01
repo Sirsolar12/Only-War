@@ -3,7 +3,7 @@
   "_key": "!items!U20ghju40h97f2FL",
   "name": "Модификация самолёта орков: Красная краска",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "slug": "s6-air-ork-red-paint",
     "description": "<p>«Красный летаит быстрей!» — увеличивает Тактическую скорость орочьего самолёта на +3 м и Крейсерскую на +20 км/ч.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!LJCnEZyQtIMb3Gs6",
   "name": "Приговорённые",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "condemned",
     "description": "<p><strong>Штрафники без прощения (+6 очков полка):</strong> штраф -20 к Товариществу с властями и другими полками, -20 к Снабжению, ошейники со взрывчаткой и самые смертельные задания.</p>",

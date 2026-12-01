@@ -3,7 +3,7 @@
   "_key": "!items!BbpT1K2vu9JMdRnT",
   "name": "Директива: Схема атаки «Пугнис Фуриозо»",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "directive-pugnis-furioso",
     "description": "<p>Базовая директива «Пугниса»: сервитор обрушивает на противника град ударов парными сервокулаками (2к10+6 У, ББ 6).</p>",
@@ -28,33 +28,7 @@
       "page": "97"
     }
   },
-  "effects": [
-    {
-      "_id": "h0qs3yg7sqVboC8w",
-      "_key": "!items.effects!BbpT1K2vu9JMdRnT.h0qs3yg7sqVboC8w",
-      "name": "Директива: Схема атаки «Пугнис Фуриозо»",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 13900,
   "ownership": {

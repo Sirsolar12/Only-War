@@ -3,7 +3,7 @@
   "_key": "!items!1mb8KVm3jAxhzEKr",
   "name": "Трассирующие патроны",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "tracer-rounds",
     "description": "<p>При стрельбе длинной очередью дают +5 к Дальнему бою (или подсвечивают цель напарникам).</p>",

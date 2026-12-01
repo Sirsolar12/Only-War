@@ -3,7 +3,7 @@
   "_key": "!items!iRfURIJaweOF1drm",
   "name": "Призывники",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "conscripts",
     "description": "<p><strong>Недобровольцы (+3 очка полка):</strong> насильно согнанные рекруты получают штраф -10 на тесты Страха и Подавления огнём, когда поблизости нет командира или комиссара.</p>",

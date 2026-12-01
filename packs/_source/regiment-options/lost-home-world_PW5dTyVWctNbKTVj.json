@@ -3,7 +3,7 @@
   "_key": "!items!PW5dTyVWctNbKTVj",
   "name": "Потерянная родина",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "lost-home-world",
     "description": "<p><strong>Вина выживших (+5 очков полка):</strong> родной мир уничтожен; бойцы начинают с 1к10 очками безумия, а павших товарищей невозможно восполнить земляками.</p>",

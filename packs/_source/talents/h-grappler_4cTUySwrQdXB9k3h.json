@@ -3,7 +3,7 @@
   "_key": "!items!4cTUySwrQdXB9k3h",
   "name": "Борец",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-grappler",
     "description": "<p>Позволяет проходить проверки навыка «Атлетика» вместо тестов Силы при всех действиях Захвата.</p>",

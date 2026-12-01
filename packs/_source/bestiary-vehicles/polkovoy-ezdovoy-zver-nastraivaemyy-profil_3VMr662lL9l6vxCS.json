@@ -3,7 +3,7 @@
   "_key": "!actors!3VMr662lL9l6vxCS",
   "name": "Полковой ездовой зверь (Настраиваемый профиль)",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!3VMr662lL9l6vxCS.KB4EgX3F1wKgXUgc",
       "name": "Копыта / Рога / Челюсти",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/chainsword.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "natural-attack",
         "description": "<p>Копыта / Рога / Челюсти</p>",
@@ -221,7 +221,7 @@
       "_key": "!actors.items!3VMr662lL9l6vxCS.7ADPVbhIpCIqbxte",
       "name": "Естественная шкура",
       "type": "armour",
-      "img": "systems/only-war/assets/icons/flak-armour.svg",
+      "img": "icons/svg/shield.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Естественная шкура</p>",
@@ -296,7 +296,7 @@
       "_key": "!actors.items!3VMr662lL9l6vxCS.gAUtfZjX4zqFKnFx",
       "name": "Атлетика",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-athletics-base",
         "description": "<p>Атлетика</p>",
@@ -342,7 +342,7 @@
       "_key": "!actors.items!3VMr662lL9l6vxCS.mftXAVgp2UKx4B1S",
       "name": "Бдительность",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-awareness-base",
         "description": "<p>Бдительность</p>",
@@ -388,7 +388,7 @@
       "_key": "!actors.items!3VMr662lL9l6vxCS.TR9rvRkW4ICDpaPf",
       "name": "Четвероногое",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "quadruped",
         "description": "<p>Четвероногое</p>",
@@ -427,7 +427,7 @@
       "_key": "!actors.items!3VMr662lL9l6vxCS.Os0jMmSjbqppN3ns",
       "name": "Рождённый под седлом",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "mount-trait-born-mount",
         "description": "<p>Рождённый под седлом</p>",

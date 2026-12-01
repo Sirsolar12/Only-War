@@ -3,7 +3,7 @@
   "_key": "!items!JYQwu3f4G1rpI28Y",
   "name": "Стрелковое седло с турельным упором",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "s5-gunnery-saddle",
     "description": "<p>Усиленное седло с вертлюгом, снижающее на 10 штраф стрельбы на скаку.</p>",

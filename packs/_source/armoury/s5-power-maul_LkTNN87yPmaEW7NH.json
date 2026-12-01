@@ -3,7 +3,7 @@
   "_key": "!items!LkTNN87yPmaEW7NH",
   "name": "Силовая булава",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/chainsword.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "s5-power-maul",
     "description": "<p>Булава с регулируемым силовым полем (от несмертельного оглушения до дробления керамита).</p>",

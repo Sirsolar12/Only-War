@@ -3,7 +3,7 @@
   "_key": "!items!jrkfJ6WF4dbE57PQ",
   "name": "Гамбит",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "canonarch-gambit",
     "description": "<p><strong>Приказ Канонарха (200 ОО):</strong> при выпадении Опасностей Варпа во время «Общего воззвания» трудный (−10) тест «Командования» перенаправляет прорыв Варпа с канонарха на выбранного члена хора в контакте.</p>",
@@ -28,33 +28,7 @@
       "page": "24"
     }
   },
-  "effects": [
-    {
-      "_id": "2170yQ8JaBO2FjhH",
-      "_key": "!items.effects!jrkfJ6WF4dbE57PQ.2170yQ8JaBO2FjhH",
-      "name": "Гамбит",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 15000,
   "ownership": {

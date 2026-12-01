@@ -3,7 +3,7 @@
   "_key": "!items!4JAbMimlMkd4JCbD",
   "name": "Модификация самолёта орков: Железный нос",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "slug": "s6-air-ork-iron-gob",
     "description": "<p>Зубастый стальной таран на носу истребилы (+4 к Лобовой броне и +2к10 урона при воздушном таране!).</p>",

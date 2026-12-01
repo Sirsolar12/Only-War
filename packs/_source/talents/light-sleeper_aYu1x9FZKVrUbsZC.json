@@ -3,7 +3,7 @@
   "_key": "!items!aYu1x9FZKVrUbsZC",
   "name": "Чуткий сон",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "light-sleeper",
     "description": "<p>Даже во сне персонаж всегда считается бодрствующим при тестах «Бдительности» и не страдает от внезапности из-за сна.</p>",

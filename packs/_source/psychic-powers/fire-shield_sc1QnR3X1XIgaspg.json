@@ -3,7 +3,7 @@
   "_key": "!items!sc1QnR3X1XIgaspg",
   "name": "Огненный щит",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "fire-shield",
     "description": "<p>Создаёт стену ревущего огня длиной до 3 × ПР м и высотой 3 м, дающую укрытие и поджигающую каждого, кто попытается пересечь её.</p>",

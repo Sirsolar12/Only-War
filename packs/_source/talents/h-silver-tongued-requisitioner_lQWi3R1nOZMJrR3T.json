@@ -3,7 +3,7 @@
   "_key": "!items!lQWi3R1nOZMJrR3T",
   "name": "Красноречивый проситель",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-silver-tongued-requisitioner",
     "description": "<p>Позволяет пройти проверку «Обаяния» перед тестом Снабжения, добавляя +5 за каждую ступень успеха к Логистике.</p>",

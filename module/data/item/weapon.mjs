@@ -72,8 +72,6 @@ export default class WeaponData extends PhysicalItemData {
         initial: "standard"
       }),
       maximalActive: new BooleanField({ required: true, initial: false }),
-      braced: new BooleanField({ required: true, initial: false }),
-      recharging: new BooleanField({ required: true, initial: false }),
       jammed: new BooleanField({ required: true, initial: false }),
       twoHanded: new BooleanField({ required: true, initial: true }),
       requiredTalent: new StringField({ required: true, blank: true, initial: "" }),
@@ -148,92 +146,22 @@ export default class WeaponData extends PhysicalItemData {
       }
     }
 
-    // Attached Weapon Modifications (up to 4 slots per Core p. 163)
-    let modHitBonus = 0;
-    let modSingleShotBonus = 0;
-    let modBurstBonus = 0;
-    let modDamageDelta = 0;
-    let modPenDelta = 0;
-    let modRangeDelta = 0;
-    let modRangeMultiplier = 1;
-    let modClipMultiplier = 1;
-    let hasSuspensors = false;
-    let ignoresLongRangeOnFullAim = false;
-    let ignoresDarkness = false;
-
-    const upgradeIds = (this.upgrades ?? []).slice(0, 4);
-    for (const upgId of upgradeIds) {
-      const upg = this.parent?.actor?.items?.get(upgId);
-      if (!upg || upg.type !== "modification") continue;
-      const m = upg.system.modifiers ?? {};
-      modHitBonus += Number(m.hitBonus ?? 0);
-      modSingleShotBonus += Number(m.singleShotBonus ?? 0);
-      modDamageDelta += Number(m.damageDelta ?? 0);
-      modPenDelta += Number(m.penDelta ?? 0);
-      modRangeDelta += Number(m.rangeDelta ?? 0);
-      if (m.clipMultiplier && m.clipMultiplier !== 1) modClipMultiplier *= Number(m.clipMultiplier);
-
-      const nm = (upg.name || "").toLowerCase();
-      const slug = upg.system.slug || "";
-      if (slug.includes("mono") || nm.includes("монозаточ")) {
-        modPenDelta += 2;
-        delete effQualities.primitive;
-      }
-      if (slug.includes("suspensor") || nm.includes("суспензор")) {
-        hasSuspensors = true;
-        modRangeMultiplier *= 0.5;
-      }
-      if (slug.includes("motion-predictor") || nm.includes("предиктор")) {
-        modBurstBonus += 10;
-      }
-      if (slug.includes("red-dot") || nm.includes("коллиматор")) {
-        if (!m.singleShotBonus) modSingleShotBonus += 10;
-      }
-      if (slug.includes("custom-grip") || nm.includes("анатомическ")) {
-        if (!m.hitBonus) modHitBonus += 5;
-      }
-      if (slug.includes("backpack") || nm.includes("ранцев")) {
-        if (!m.clipMultiplier || m.clipMultiplier === 1) modClipMultiplier *= 4;
-      }
-      if (slug.includes("telescopic") || slug.includes("omni-scope") || nm.includes("оптическ") || nm.includes("омни-прицел")) {
-        ignoresLongRangeOnFullAim = true;
-      }
-      if (slug.includes("photo-sight") || slug.includes("preysense") || nm.includes("фотоприцел") || nm.includes("тепловиз")) {
-        ignoresDarkness = true;
-      }
-    }
-
     // Maximal mode (+10m range, +1d10 dmg, +2 Pen, Blast +2, Recharge, 3x ammo)
     const isMaximal = Boolean(effQualities.maximal) && this.maximalActive;
-    if (isMaximal) {
-      const prevBlast = Number(effQualities.blast?.value ?? 0);
-      effQualities.blast = { value: prevBlast + 2 };
-      effQualities.recharge = { value: null };
-    }
-
     const ammoPerShot = isLas
       ? lasMeta.ammoMultiplier
       : (isMaximal ? 3 : 1);
 
     this.effectiveQualities = effQualities;
     this.ammoPerShot = ammoPerShot;
-    this.effectiveRange = Math.max(
-      0,
-      Math.round((this.range + modRangeDelta + (isMaximal ? 10 : 0)) * ammoRangeMultiplier * modRangeMultiplier)
-    );
-    this.effectiveClipMax = Math.max(0, Math.round(this.clip.max * modClipMultiplier));
+    this.effectiveRange = Math.round((this.range + (isMaximal ? 10 : 0)) * ammoRangeMultiplier);
     this.effectivePenetration = Math.max(
       0,
-      this.penetration + lasMeta.penBonus + ammoPenDelta + modPenDelta + (isMaximal ? 2 : 0)
+      this.penetration + lasMeta.penBonus + ammoPenDelta + (isMaximal ? 2 : 0)
     );
-    this.effectiveDamageBonus = lasMeta.damageBonus + ammoDamageDelta + modDamageDelta + craftsmanshipDamageBonus;
+    this.effectiveDamageBonus = lasMeta.damageBonus + ammoDamageDelta + craftsmanshipDamageBonus;
     this.effectiveDamageType = effectiveDamageType;
-    this.craftsmanshipHitBonus = craftsmanshipHitBonus + modHitBonus;
-    this.modSingleShotBonus = modSingleShotBonus;
-    this.modBurstBonus = modBurstBonus;
-    this.isEffectivelyBraced = Boolean(this.braced || hasSuspensors || this.parent?.actor?.system?.traitsSummary?.isAutoStabilized);
-    this.ignoresLongRangeOnFullAim = ignoresLongRangeOnFullAim;
-    this.ignoresDarkness = ignoresDarkness;
+    this.craftsmanshipHitBonus = craftsmanshipHitBonus;
 
     this.jamThreshold = isMelee || this.weaponClass === "thrown" || this.weaponClass === "grenade"
       ? null

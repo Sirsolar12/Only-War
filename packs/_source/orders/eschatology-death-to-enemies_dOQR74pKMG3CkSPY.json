@@ -3,7 +3,7 @@
   "_key": "!items!dOQR74pKMG3CkSPY",
   "name": "Смерть врагам!",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "eschatology-death-to-enemies",
     "description": "<p><strong>Особый приказ духу «Брата по оружию» (Частичное действие):</strong> призванный эсхатологом призрачный гвардеец яростно обрушивается на указанного врага в ближнем или дальнем бою, нанося призрачный урон с ББ, равной ПР псайкера.</p>",
@@ -28,33 +28,7 @@
       "page": "58"
     }
   },
-  "effects": [
-    {
-      "_id": "l1hM7i0UVS6CckjX",
-      "_key": "!items.effects!dOQR74pKMG3CkSPY.l1hM7i0UVS6CckjX",
-      "name": "Смерть врагам!",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 16500,
   "ownership": {

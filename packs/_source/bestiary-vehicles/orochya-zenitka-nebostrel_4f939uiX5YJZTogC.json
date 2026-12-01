@@ -3,7 +3,7 @@
   "_key": "!actors!4f939uiX5YJZTogC",
   "name": "Орочья зенитка «Небострел»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/fortification-bunker.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "fortification",
     "locomotion": "stationary",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!4f939uiX5YJZTogC.YZi4v1iW1y4uU5hO",
       "name": "Спаренные зенитные дакка-пушки «Небострел»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "ork-flakk-kannon",
         "description": "<p>Бортовое вооружение «Спаренные зенитные дакка-пушки «Небострел»» (turret).</p>",

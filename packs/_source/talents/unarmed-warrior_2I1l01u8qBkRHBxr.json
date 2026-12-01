@@ -3,7 +3,7 @@
   "_key": "!items!2I1l01u8qBkRHBxr",
   "name": "Кулачный боец",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "unarmed-warrior",
     "description": "<p>Атаки без оружия наносят 1к10 - 3 + БС ударного урона (Примитивное 7) и считаются вооружёнными при парировании.</p>",

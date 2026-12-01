@@ -3,7 +3,7 @@
   "_key": "!items!LG6P55RuZrP6stnp",
   "name": "Мастер-хирургеон",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "master-chirurgeon",
     "description": "<p>Даёт +10 ко всем тестам «Медики», спасает тяжелораненых (+20 против потери конечностей) и останавливает кровопотерю.</p>",

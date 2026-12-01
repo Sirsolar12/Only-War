@@ -3,7 +3,7 @@
   "_key": "!items!4bNlMxgM03XEnF8k",
   "name": "Педант",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "commander-pedant",
     "description": "<p><strong>Буква устава:</strong> каждый патрон, пуговица и рапорт в полку учтены в трёх экземплярах. Бойцы получают «Логику» и «Обыденное знание (Администратум)», а также бонус +5 к плановым проверкам Снабжения при строгом соблюдении процедур.</p>",

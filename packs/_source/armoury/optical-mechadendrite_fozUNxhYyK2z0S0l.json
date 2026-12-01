@@ -3,7 +3,7 @@
   "_key": "!items!fozUNxhYyK2z0S0l",
   "name": "Оптический механодендрит",
   "type": "cybernetic",
-  "img": "systems/only-war/assets/icons/bionics.svg",
+  "img": "icons/svg/eye.svg",
   "system": {
     "slug": "optical-mechadendrite",
     "description": "<p>Гибкий перископ с ИК-датчиками и фонарём (+10 к зрительному Восприятию и микроскопии).</p>",

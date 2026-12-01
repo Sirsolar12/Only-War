@@ -3,7 +3,7 @@
   "_key": "!items!hANbUkyrb56KZ5oA",
   "name": "Учёное знание (Криптология)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "scholastic-lore-cryptology",
     "description": "<p>Специализированное умение «Учёное знание (Криптология)».</p>",

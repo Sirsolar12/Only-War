@@ -3,7 +3,7 @@
   "_key": "!items!CfMVc2JJpHCs1v3M",
   "name": "Владение оружием (Шоковое)",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "weapon-training-shock",
     "description": "<p>Использование шокового оружия без штрафа -20.</p>",

@@ -2,7 +2,7 @@
   "_id": "dmEkWmZ4pCjJeA6m",
   "_key": "!tables!dmEkWmZ4pCjJeA6m",
   "name": "Мутации Варпа (Табл. 3-8, 1к100)",
-  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "img": "icons/svg/d20-grey.svg",
   "description": "<p>Полная таблица 3-8 мутаций («Братья по оружию», стр. 82–83): 21 результат от 01 до 100.</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "01–05: Аквила Хаоса",
       "description": "<p>Кричащая вторая голова на шее накладывает −10 на атаки и уклонение врагов вблизи.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "06–10: Булькающее горло",
       "description": "<p>Хрипящее горло действует как встроенный фильтр против газов и токсинов.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         6,
@@ -66,7 +66,7 @@
       "name": "11–15: Ведьмовской нюх",
       "description": "<p>Даёт «Психическое чутьё» и талант «Ненависть (Псайкеры)».</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         11,
@@ -93,7 +93,7 @@
       "name": "16–20: Водяной",
       "description": "<p>Жабры и перепонки дают особенность «Амфибия» и отвращение к сухой одежде.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         16,
@@ -120,7 +120,7 @@
       "name": "21–25: Гвардеец навсегда",
       "description": "<p>Плоть намертво срастается с бронёй и униформой; иммунитет к Кровотечению.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         21,
@@ -147,7 +147,7 @@
       "name": "26–30: Голодная пасть",
       "description": "<p>Клыкастая пасть с «Разрывающим» и жажда сырого мяса.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         26,
@@ -174,7 +174,7 @@
       "name": "31–35: Гротеск",
       "description": "<p>Чудовищное лоскутное лицо (+20 к Запугиванию, штраф к общению).</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         31,
@@ -201,7 +201,7 @@
       "name": "36–40: Дар и проклятие",
       "description": "<p>Пробуждается несанкционированный Псайкер с ПР = половина Бонуса Порчи.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         36,
@@ -228,7 +228,7 @@
       "name": "41–45: Дитя ночи",
       "description": "<p>«Ночное зрение» и +1 к Инициативе во тьме, но Усталость под солнцем.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         41,
@@ -255,7 +255,7 @@
       "name": "46–50: Доппельгангер",
       "description": "<p>Плоть перестраивается, делая мутанта двойником одного из сослуживцев.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         46,
@@ -282,7 +282,7 @@
       "name": "51–55: Зрячие бельма",
       "description": "<p>Глаза слепнут, но открывается сверхъестественная «Эхолокация».</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         51,
@@ -309,7 +309,7 @@
       "name": "56–60: Крысокожий",
       "description": "<p>Звериная шерсть даёт +10 к Выживанию и Скрытности против животных.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         56,
@@ -336,7 +336,7 @@
       "name": "61–65: Лишние пальцы",
       "description": "<p>1к5−1 лишних пальцев на руках или ногах.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         61,
@@ -363,7 +363,7 @@
       "name": "66–70: Метастазы скверны",
       "description": "<p>«Природная броня (2)» и способность зажимать раной вражеский клинок.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         66,
@@ -390,7 +390,7 @@
       "name": "71–75: Метка нечестивости",
       "description": "<p>Удваивает первую Усталость за бой, но даёт +10 в общении с еретиками.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         71,
@@ -417,7 +417,7 @@
       "name": "76–80: Механикум Анафема",
       "description": "<p>Отторгает любую бионику, даруя взамен «Сопротивляемость (Психосилы)».</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         76,
@@ -444,7 +444,7 @@
       "name": "81–85: Телепатический узел",
       "description": "<p>Нарост в мозгу спонтанно улавливает и транслирует мысли окружающим.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         81,
@@ -471,7 +471,7 @@
       "name": "86–90: Третья рука",
       "description": "<p>«Многорукое (3)» и «Автостабилизация» при удержании оружия тремя руками.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         86,
@@ -498,7 +498,7 @@
       "name": "91–95: Человек-гора",
       "description": "<p>«Сверхъестественная Сила (+1)» и «Размер (+1)» ценой −20 к ментальной защите.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         91,
@@ -525,7 +525,7 @@
       "name": "96–99: Чёрная кровь",
       "description": "<p>Едкий ихор («Токсичное (0)»), смазка для клинков и −20 к лечению «Медикой».</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         96,
@@ -552,7 +552,7 @@
       "name": "100: Не видящий зла, не слышащий зла, не говорящий зла",
       "description": "<p>Персонаж не получает мутации и навсегда обретает иммунитет к телесным мутациям!</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         100,

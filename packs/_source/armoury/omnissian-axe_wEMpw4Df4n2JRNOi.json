@@ -3,7 +3,7 @@
   "_key": "!items!wEMpw4Df4n2JRNOi",
   "name": "Топор Омниссии",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/chainsword.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "omnissian-axe",
     "description": "<p>Топор Омниссии — оружие ближнего боя (+ Бонус Силы к урону).</p>",

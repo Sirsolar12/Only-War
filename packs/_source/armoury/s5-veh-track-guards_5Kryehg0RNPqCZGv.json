@@ -3,7 +3,7 @@
   "_key": "!items!5Kryehg0RNPqCZGv",
   "name": "Модификация машины: Бронещитки гусениц",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "s5-veh-track-guards",
     "description": "<p>Снижают на 3 результаты критического урона по Ходовой части и защищают траки от разрыва.</p>",

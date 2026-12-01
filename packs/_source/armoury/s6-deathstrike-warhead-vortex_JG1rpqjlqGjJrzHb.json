@@ -3,7 +3,7 @@
   "_key": "!items!JG1rpqjlqGjJrzHb",
   "name": "Боеголовка «Смертельного удара»: Вихревая",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "s6-deathstrike-warhead-vortex",
     "description": "<p>Реликтовая вихревая боеголовка, разрывающая ткань реальности и затягивающая всё в радиусе воронки прямо в Имматериум!</p>",

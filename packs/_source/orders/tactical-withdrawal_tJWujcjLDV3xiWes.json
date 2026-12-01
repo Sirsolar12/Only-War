@@ -3,7 +3,7 @@
   "_key": "!items!tJWujcjLDV3xiWes",
   "name": "Тактическое отступление",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "tactical-withdrawal",
     "description": "<p>Общий приказ: средний (+0) тест «Командования» позволяет всему отделению организованно выйти из ближнего боя без свободных ударов врага.</p>",
@@ -28,33 +28,7 @@
       "page": "97"
     }
   },
-  "effects": [
-    {
-      "_id": "GERqxwVdRCgQxifg",
-      "_key": "!items.effects!tJWujcjLDV3xiWes.GERqxwVdRCgQxifg",
-      "name": "Тактическое отступление",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 10000,
   "ownership": {

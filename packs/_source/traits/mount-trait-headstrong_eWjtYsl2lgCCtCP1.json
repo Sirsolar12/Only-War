@@ -3,7 +3,7 @@
   "_key": "!items!eWjtYsl2lgCCtCP1",
   "name": "Своевольный",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "mount-trait-headstrong",
     "description": "<p>Упрямый зверь требует успешного теста «Выживания» при резкой смене приказа, но получает +10 к Силе Воли против Страха.</p>",

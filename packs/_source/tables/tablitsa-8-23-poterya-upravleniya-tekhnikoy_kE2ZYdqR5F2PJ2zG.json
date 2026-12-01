@@ -2,7 +2,7 @@
   "_id": "kE2ZYdqR5F2PJ2zG",
   "_key": "!tables!kE2ZYdqR5F2PJ2zG",
   "name": "Таблица 8-23: Потеря управления техникой",
-  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "img": "icons/svg/d20-grey.svg",
   "description": "<p>Бросок при провале маневрирования или критическом попадании в ходовую часть (стр. 279).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "Занос",
       "description": "<p>Машина отклоняется на 45° влево или вправо и проезжает половину текущей скорости; стрельба в следующий ход со штрафом -20.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "Разворот поперёк хода",
       "description": "<p>Машину разворачивает на 90–180°, она резко останавливается; все внутри проходят тест Силы или падают ничком.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         5,
@@ -66,7 +66,7 @@
       "name": "Столкновение / Кювет",
       "description": "<p>Машина врезается в ближайшее препятствие на полной текущей скорости (таран) и останавливается.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         8,
@@ -93,7 +93,7 @@
       "name": "Опрокидывание!",
       "description": "<p>Машина переворачивается через борт: Обездвижена, корпус получает 2к10 урона без брони, а экипаж — 1к10+2 ударного урона.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         10,

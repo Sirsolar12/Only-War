@@ -3,7 +3,7 @@
   "_key": "!items!2qwTwbKSbktjSpRy",
   "name": "Модификация самолёта: Прицельная система хищника",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "slug": "s6-air-predator-targeting",
     "description": "<p>Изначально встроенный баллистический когитатор перехватчика: даёт +10 к тестам Дальнего боя курсовым вооружением по воздушным целям.</p>",

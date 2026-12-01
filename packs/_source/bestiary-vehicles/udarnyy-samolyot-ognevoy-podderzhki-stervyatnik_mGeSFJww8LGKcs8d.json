@@ -3,7 +3,7 @@
   "_key": "!actors!mGeSFJww8LGKcs8d",
   "name": "Ударный самолёт огневой поддержки «Стервятник»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/aircraft-valkyrie.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "category": "aircraft",
     "locomotion": "aircraft",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!mGeSFJww8LGKcs8d.VVgOpo1Lo0T8HaXf",
       "name": "Спаренная роторная пушка «Каратель»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "vulture-punisher-gatling",
         "description": "<p>Бортовое вооружение «Спаренная роторная пушка «Каратель»» (nose).</p>",
@@ -184,7 +184,7 @@
       "_key": "!actors.items!mGeSFJww8LGKcs8d.mODbOXffsMWipeJI",
       "name": "Ракеты «Адский удар»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "vulture-hellstrike",
         "description": "<p>Бортовое вооружение «Ракеты «Адский удар»» (wingRight).</p>",
@@ -254,7 +254,7 @@
       "_key": "!actors.items!mGeSFJww8LGKcs8d.BVkF8xcfrhDhGH9G",
       "name": "Самолёт",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/wing.svg",
       "system": {
         "slug": "aircraft-trait-aircraft",
         "description": "<p>Самолёт</p>",
@@ -293,7 +293,7 @@
       "_key": "!actors.items!mGeSFJww8LGKcs8d.AGHuPv8V05jCT0x5",
       "name": "Режим глиссера",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/wing.svg",
       "system": {
         "slug": "aircraft-trait-skimmer-mode",
         "description": "<p>Режим глиссера</p>",

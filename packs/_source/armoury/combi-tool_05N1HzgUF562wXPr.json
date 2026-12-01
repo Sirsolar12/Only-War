@@ -3,7 +3,7 @@
   "_key": "!items!05N1HzgUF562wXPr",
   "name": "Комби-инструмент",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "combi-tool",
     "description": "<p>Универсальный священный инструмент, дающий бонус +10 ко всем тестам «Технологии».</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!rfHhrAY9vIiunUw1",
   "name": "Модификация машины: Освящённый корпус",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "s5-veh-blessed-hull",
     "description": "<p>Печати чистоты и молитвы Экклезиархии защищают экипаж (+10 против Страха) и дают броню против варп-атак.</p>",

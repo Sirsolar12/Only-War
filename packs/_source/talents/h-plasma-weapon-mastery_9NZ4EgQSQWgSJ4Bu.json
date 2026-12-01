@@ -3,7 +3,7 @@
   "_key": "!items!9NZ4EgQSQWgSJ4Bu",
   "name": "Мастер плазменного оружия",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-plasma-weapon-mastery",
     "description": "<p>При стрельбе из плазменного оружия в режиме «Максимальный» дополнительно даёт +2 к урону и +2 к Бронебойности.</p>",

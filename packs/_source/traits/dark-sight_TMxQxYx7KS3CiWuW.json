@@ -3,7 +3,7 @@
   "_key": "!items!TMxQxYx7KS3CiWuW",
   "name": "Ночное зрение",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "dark-sight",
     "description": "<p>Видит в кромешной тьме без каких-либо штрафов за слабое освещение.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!1Mq1ApFaHsWvLnrZ",
   "name": "Аугментика",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "cyber-enhanced",
     "description": "<p>Давние связи с Адептус Механикус: бонус +10 на все тесты снабжения для получения бионики и имплантатов.</p>",

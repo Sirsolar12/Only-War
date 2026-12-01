@@ -3,7 +3,7 @@
   "_key": "!actors!cLMO7oMc8ukLYK8D",
   "name": "Разведывательный шагоход «Страж»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "walker",
     "locomotion": "walker",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!cLMO7oMc8ukLYK8D.hj74mYfLGkM3gomL",
       "name": "Мультилазер",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "multilaser",
         "description": "<p>Бортовое орудие «Мультилазер».</p>",
@@ -192,7 +192,7 @@
       "_key": "!actors.items!cLMO7oMc8ukLYK8D.tv38Tab4094h5Z9M",
       "name": "Шагоход",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "walker-vehicle",
         "description": "<p>Шагоход</p>",
@@ -231,7 +231,7 @@
       "_key": "!actors.items!cLMO7oMc8ukLYK8D.wCXPu3oqmdJEOeBQ",
       "name": "Открытый",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "open-topped",
         "description": "<p>Открытый</p>",

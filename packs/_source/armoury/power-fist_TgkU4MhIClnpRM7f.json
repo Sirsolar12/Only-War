@@ -3,7 +3,7 @@
   "_key": "!items!TgkU4MhIClnpRM7f",
   "name": "Силовой кулак",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/chainsword.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "power-fist",
     "description": "<p>Силовой кулак — оружие ближнего боя (+ Бонус Силы к урону).</p>",

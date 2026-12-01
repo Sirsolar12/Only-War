@@ -3,7 +3,7 @@
   "_key": "!items!KFubf6aYZFoPF33T",
   "name": "Панцирный шлем",
   "type": "armour",
-  "img": "systems/only-war/assets/icons/flak-armour.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "carapace-helm",
     "description": "<p>Керамито-армапластовый шлем ветеранов.</p>",

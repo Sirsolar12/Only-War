@@ -3,7 +3,7 @@
   "_key": "!items!fNi21CXwIWDfQSaw",
   "name": "Двуручный меч / секира",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/chainsword.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "great-weapon",
     "description": "<p>Двуручный меч / секира — оружие ближнего боя (+ Бонус Силы к урону).</p>",

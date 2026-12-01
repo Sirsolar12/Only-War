@@ -3,7 +3,7 @@
   "_key": "!items!X3rg6q7X4FxGGk3G",
   "name": "Лазерный резак",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "lascutter",
     "description": "<p>Прорезает 10 см переборок в раунд (в ближнем бою: 2к10+3 Е, ББ 10, Громоздкое).</p>",

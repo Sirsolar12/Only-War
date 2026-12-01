@@ -3,7 +3,7 @@
   "_key": "!items!YdJiZSj6GCjdA5uV",
   "name": "Разгрузочная система",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "s6-load-bearing-webbing",
     "description": "<p>Удобный тактический жилет с подсумками: увеличивает переносимый вес боекомплекта на +5 кг и ускоряет доставание магазинов/гранат.</p>",

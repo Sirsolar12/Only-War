@@ -3,7 +3,7 @@
   "_key": "!items!kD4J2RpTbYPmd6gO",
   "name": "Хандра",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "s6-drug-spleen",
     "description": "<p>Седативный препарат, притупляющий панику и эмоции: даёт +20 против Страха и Пыток на 1 час ценой −10 к Инициативе и Ловкости.</p>",

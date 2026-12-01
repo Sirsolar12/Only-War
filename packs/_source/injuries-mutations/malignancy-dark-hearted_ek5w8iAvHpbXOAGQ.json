@@ -3,7 +3,7 @@
   "_key": "!items!ek5w8iAvHpbXOAGQ",
   "name": "Чёрное сердце",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "malignancy-dark-hearted",
     "description": "<p>Душа ожесточается: персонаж становится жестоким и бессердечным (-10 к Обаянию, +10 к Запугиванию; тест СВ чтобы пощадить).</p>",

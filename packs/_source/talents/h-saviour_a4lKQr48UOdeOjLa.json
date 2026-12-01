@@ -3,7 +3,7 @@
   "_key": "!items!a4lKQr48UOdeOjLa",
   "name": "Спаситель",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-saviour",
     "description": "<p>За трату 1 Очка Судьбы позволяет мгновенно поменяться местами с соседним союзником, принимая направленную в него атаку на себя.</p>",

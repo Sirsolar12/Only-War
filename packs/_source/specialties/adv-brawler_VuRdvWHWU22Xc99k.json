@@ -3,7 +3,7 @@
   "_key": "!items!VuRdvWHWU22Xc99k",
   "name": "Боец",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "adv-brawler",
     "description": "<p><strong>Продвинутая гвардейская специальность («Молот Императора»).</strong> Ожесточённый штурмовик и кулачный забияка отделения, берущий на себя самых свирепых и крупных врагов в рукопашной схватке.</p>",

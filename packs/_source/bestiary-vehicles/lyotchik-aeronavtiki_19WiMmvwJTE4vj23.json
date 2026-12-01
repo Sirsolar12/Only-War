@@ -3,7 +3,7 @@
   "_key": "!actors!19WiMmvwJTE4vj23",
   "name": "Лётчик Аэронавтики",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/mystery-man.svg",
   "system": {
     "classification": "troop",
     "characteristics": {
@@ -145,7 +145,7 @@
       "_key": "!actors.items!19WiMmvwJTE4vj23.VXADS4t4zRMy1iLS",
       "name": "Лазпистолет пилота",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/gun.svg",
       "system": {
         "slug": "pilot-laspistol",
         "description": "<p>Лазпистолет пилота</p>",
@@ -213,7 +213,7 @@
       "_key": "!actors.items!19WiMmvwJTE4vj23.CVRGjC0OmL43tUw7",
       "name": "Лётный бронекомбинезон и закрытый флак-шлем",
       "type": "armour",
-      "img": "systems/only-war/assets/icons/flak-armour.svg",
+      "img": "icons/svg/shield.svg",
       "system": {
         "slug": "npc-armour",
         "description": "<p>Лётный бронекомбинезон и закрытый флак-шлем</p>",
@@ -259,7 +259,7 @@
       "_key": "!actors.items!19WiMmvwJTE4vj23.iYcybGagKaSkZUUJ",
       "name": "Управление (Воздушная техника)",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-operate-Воздушная техника",
         "description": "<p>Управление (Воздушная техника)</p>",
@@ -299,7 +299,7 @@
       "_key": "!actors.items!19WiMmvwJTE4vj23.z7n5SHS6kfiP7MyH",
       "name": "Навигация (Воздушная)",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-navigate-Воздушная",
         "description": "<p>Навигация (Воздушная)</p>",
@@ -339,7 +339,7 @@
       "_key": "!actors.items!19WiMmvwJTE4vj23.MwdNY4TpqYgIWdNP",
       "name": "Бдительность",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-awareness-base",
         "description": "<p>Бдительность</p>",

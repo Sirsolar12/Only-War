@@ -3,7 +3,7 @@
   "_key": "!items!Wau9QbQ2k5g77b0B",
   "name": "Злой рок",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "misfortune",
     "description": "<p>Проклинает цель: все атаки по ней вызывают Праведный гнев при 9–10 на кости урона, а её доспех теряет ПР очков брони.</p>",

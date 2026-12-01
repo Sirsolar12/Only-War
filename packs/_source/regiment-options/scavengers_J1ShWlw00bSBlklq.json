@@ -3,7 +3,7 @@
   "_key": "!items!J1ShWlw00bSBlklq",
   "name": "Трофеи",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "scavengers",
     "description": "<p>По желанию +10 к любому тесту снабжения, но при выпадении дубля мародёрство привлекает внимание начальства или Муниторума.</p>",

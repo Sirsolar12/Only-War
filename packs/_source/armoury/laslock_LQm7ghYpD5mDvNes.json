@@ -3,7 +3,7 @@
   "_key": "!items!LQm7ghYpD5mDvNes",
   "name": "Лазлок",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "laslock",
     "description": "<p>Лазлок — стандартное вооружение Арсенала Империума.</p>",

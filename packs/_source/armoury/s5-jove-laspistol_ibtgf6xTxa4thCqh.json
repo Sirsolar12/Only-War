@@ -3,7 +3,7 @@
   "_key": "!items!ibtgf6xTxa4thCqh",
   "name": "Лазерный пистолет «Джове»",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/gun.svg",
   "system": {
     "slug": "s5-jove-laspistol",
     "description": "<p>Высокоточный офицерский и разведывательный лазпистолет мира-кузницы.</p>",

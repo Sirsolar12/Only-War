@@ -3,7 +3,7 @@
   "_key": "!items!Ya1N5IiiCcsuRsCM",
   "name": "Обыденное знание (Простор Коронус)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "common-lore-koronus-expanse",
     "description": "<p>Специализированный навык «Обыденное знание (Простор Коронус)».</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!wfS4oJjJrWmKqJsR",
   "name": "Переборчивый",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "commander-choosy",
     "description": "<p><strong>Строгий отбор:</strong> командир лично отсеивает слабых новобранцев, оставляя в строю только отборных солдат (+2 к одной выбранной характеристике и повышенные требования к выучке).</p>",

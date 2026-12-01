@@ -3,7 +3,7 @@
   "_key": "!items!2YFvJlPoHq82DRox",
   "name": "Сигнальный датчик «Крикун»",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "screamer",
     "description": "<p>Периметральная сирена, срабатывающая на движение или звук (тест Бдительности 75).</p>",

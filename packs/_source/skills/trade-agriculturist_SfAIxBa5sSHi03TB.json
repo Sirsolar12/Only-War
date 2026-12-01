@@ -3,7 +3,7 @@
   "_key": "!items!SfAIxBa5sSHi03TB",
   "name": "Ремесло (Агроном)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "trade-agriculturist",
     "description": "<p>Специализированный навык «Ремесло (Агроном)».</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!HXhzNWR4s61QWu1r",
   "name": "Истощение",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "malignancy-wasted-frame",
     "description": "<p>Мышцы усыхают до кожи и костей: Сила снижается на 1к10.</p>",

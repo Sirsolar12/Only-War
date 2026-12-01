@@ -3,7 +3,7 @@
   "_key": "!items!GCgKnLKlRgja3dKk",
   "name": "Левитация",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "levitation",
     "description": "<p>Псайкер отрывается от земли и получает особенность «Летун (2 × ПР)», а также «Мягкое падение» при завершении действия.</p>",

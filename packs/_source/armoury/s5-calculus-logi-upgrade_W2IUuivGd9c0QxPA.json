@@ -3,7 +3,7 @@
   "_key": "!items!W2IUuivGd9c0QxPA",
   "name": "Улучшение калькулуса логи",
   "type": "cybernetic",
-  "img": "systems/only-war/assets/icons/bionics.svg",
+  "img": "icons/svg/eye.svg",
   "system": {
     "slug": "s5-calculus-logi-upgrade",
     "description": "<p>Встроенный аналитический субкогитатор даёт +10 к «Логике», «Учёному знанию» и «Торговле».</p>",

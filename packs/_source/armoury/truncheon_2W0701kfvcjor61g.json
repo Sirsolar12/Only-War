@@ -3,7 +3,7 @@
   "_key": "!items!2W0701kfvcjor61g",
   "name": "Дубинка",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/chainsword.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "truncheon",
     "description": "<p>Дубинка — оружие ближнего боя (+ Бонус Силы к урону).</p>",

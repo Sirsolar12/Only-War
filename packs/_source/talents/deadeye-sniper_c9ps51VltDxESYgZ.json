@@ -3,7 +3,7 @@
   "_key": "!items!c9ps51VltDxESYgZ",
   "name": "Снайпер",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "deadeye-sniper",
     "description": "<p>Объявленный выстрел в дистанционном бою больше не несёт никакого штрафа (+0 вместо -10).</p>",

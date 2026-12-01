@@ -3,7 +3,7 @@
   "_key": "!actors!j5yMyVrGa35U609o",
   "name": "Камнебетонный бункер",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/fortification-bunker.svg",
+  "img": "icons/svg/castle.svg",
   "system": {
     "category": "fortification",
     "locomotion": "stationary",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!j5yMyVrGa35U609o.wJRhrX2OVe9PNGIG",
       "name": "Укрепление",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/castle.svg",
       "system": {
         "slug": "vehicle-trait-fortification",
         "description": "<p>Укрепление</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!reLS26ih7g5LSZyA",
   "name": "Следопыт",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "adv-trailblazer",
     "description": "<p><strong>Продвинутая специальность Ратлинга («Щит Человечества»).</strong> Пронырливый первопроходец, лазутчик и карманник, способный провести отделение любой тропой и «одолжить» всё необходимое.</p>",

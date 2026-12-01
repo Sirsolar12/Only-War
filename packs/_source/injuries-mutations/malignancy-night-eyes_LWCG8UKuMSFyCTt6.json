@@ -3,7 +3,7 @@
   "_key": "!items!LWCG8UKuMSFyCTt6",
   "name": "Ночные глаза",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "malignancy-night-eyes",
     "description": "<p>Яркий дневной свет слепит глаза: штраф -10 ко всем зрительным тестам при нормальном освещении без защитных очков.</p>",

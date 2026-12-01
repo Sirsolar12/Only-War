@@ -8,7 +8,7 @@
     </div>
     <ul class="ow-item-list">
       {{#each crewRows}}
-        <li class="ow-item-row" data-crew-index="{{this.index}}">
+        <li class="ow-item-row">
           <div class="ow-form-inline">
             <input type="text" name="system.crew.{{this.index}}.role" value="{{this.role}}" placeholder="{{localize 'ONLY_WAR.Sheet.roleLabel'}}">
             <input type="text" name="system.crew.{{this.index}}.label" value="{{this.label}}" placeholder="{{localize 'ONLY_WAR.Sheet.name'}}">
@@ -24,25 +24,6 @@
             </button>
           </div>
         </li>
-      {{/each}}
-    </ul>
-  </div>
-
-  <div class="ow-panel">
-    <div class="ow-panel-header">
-      <h4>{{localize "ONLY_WAR.Vehicle.passengers"}} ({{passengerRows.length}} / {{system.carryingCapacity.passengers}})</h4>
-      <div>
-        <button type="button" class="ow-mini-btn" data-action="embarkSelected">
-          <i class="fa-solid fa-right-to-bracket"></i> {{localize "ONLY_WAR.Vehicle.embark"}}
-        </button>
-        <button type="button" class="ow-mini-btn" data-action="disembarkAll">
-          <i class="fa-solid fa-right-from-bracket"></i> {{localize "ONLY_WAR.Vehicle.disembark"}}
-        </button>
-      </div>
-    </div>
-    <ul class="ow-item-list">
-      {{#each passengerRows}}
-        <li class="ow-item-row"><span>{{this.name}}</span></li>
       {{/each}}
     </ul>
   </div>

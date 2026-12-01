@@ -3,7 +3,7 @@
   "_key": "!actors!FujgkhnszNWVTrSW",
   "name": "Мутант-отщепенец",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/mystery-man.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!FujgkhnszNWVTrSW.mY9m0MAdTMWEbVoy",
       "name": "Стаб-револьвер",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "stub-revolver",
         "description": "<p>Стаб-револьвер</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!FujgkhnszNWVTrSW.a6EfQQ6SI7lTqerM",
       "name": "Мутировавшие когти и тесак",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/chainsword.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "claws",
         "description": "<p>Мутировавшие когти и тесак</p>",
@@ -308,7 +308,7 @@
       "_key": "!actors.items!FujgkhnszNWVTrSW.n5rgMCbWs6Cii90t",
       "name": "Рваные лохмотья и шкуры",
       "type": "armour",
-      "img": "systems/only-war/assets/icons/flak-armour.svg",
+      "img": "icons/svg/shield.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Рваные лохмотья и шкуры</p>",
@@ -383,7 +383,7 @@
       "_key": "!actors.items!FujgkhnszNWVTrSW.hZ647e5f9xaplcBP",
       "name": "Природная броня",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "natural-armour",
         "description": "<p>Природная броня</p>",

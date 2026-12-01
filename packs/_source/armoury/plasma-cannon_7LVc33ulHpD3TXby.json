@@ -3,7 +3,7 @@
   "_key": "!items!7LVc33ulHpD3TXby",
   "name": "Плазменная пушка",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/plasma.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "plasma-cannon",
     "description": "<p>Плазменная пушка — стандартное вооружение Арсенала Империума.</p>",

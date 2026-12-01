@@ -3,7 +3,7 @@
   "_key": "!items!0IcWypvasT66COCM",
   "name": "Сержант",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "sergeant",
     "description": "<p>Уважаемые унтер-офицеры и командиры отделений, ведущие бойцов личным примером и общими приказами.</p>",

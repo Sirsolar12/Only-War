@@ -2,7 +2,7 @@
   "_id": "fUr6nESg5l3M4vT6",
   "_key": "!tables!fUr6nESg5l3M4vT6",
   "name": "Трофеи: Наёмники-крууты (Табл. 3-22)",
-  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "img": "icons/svg/d20-grey.svg",
   "description": "<p>Трофеи со следопытов и охотников круутов (Глава III).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "01–40: Охотничий амулет из костей и перьев",
       "description": "<p>Примитивный фетиш ксеносов (подлежит сожжению по уставу Министорума).</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "41–75: Вяленое мясо неизвестного зверя",
       "description": "<p>Съедобно лишь при успешном тесте Выносливости (+0).</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         41,
@@ -66,7 +66,7 @@
       "name": "76–100: Длинноствольное ружьё круутов с клинками",
       "description": "<p>Диковинный ксено-трофей (хранение без дозволения карается трибуналом!).</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         76,

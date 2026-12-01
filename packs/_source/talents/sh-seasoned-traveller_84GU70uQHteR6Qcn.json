@@ -3,7 +3,7 @@
   "_key": "!items!84GU70uQHteR6Qcn",
   "name": "Бывалый путешественник",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-seasoned-traveller",
     "description": "<p>Персонаж не несёт штрафов при движении по пересечённой местности и получает +10 к выслеживанию врагов по следам.</p>",

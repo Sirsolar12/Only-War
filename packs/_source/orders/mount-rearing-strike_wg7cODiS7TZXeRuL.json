@@ -3,7 +3,7 @@
   "_key": "!items!wg7cODiS7TZXeRuL",
   "name": "Верховой манёвр: Отработанный удар",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "mount-rearing-strike",
     "description": "<p>Средний (+0) тест «Выживания»: всадник поднимает зверя на дыбы, заставляя скакуна нанести удар копытами, клыками или рогами.</p>",
@@ -28,33 +28,7 @@
       "page": "125"
     }
   },
-  "effects": [
-    {
-      "_id": "DXXpAR9YhmvHcIA6",
-      "_key": "!items.effects!wg7cODiS7TZXeRuL.DXXpAR9YhmvHcIA6",
-      "name": "Верховой манёвр: Отработанный удар",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 10800,
   "ownership": {

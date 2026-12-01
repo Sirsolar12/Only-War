@@ -3,7 +3,7 @@
   "_key": "!items!tq4QnZN9g6hjsLy2",
   "name": "Зенитчики",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "anti-aircraft",
     "description": "<p>Дополнительный бонус +10 к Дальнему бою при стрельбе по самолётам, глиссерам и летающим существам.</p>",

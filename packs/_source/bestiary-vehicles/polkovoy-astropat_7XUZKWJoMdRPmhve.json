@@ -3,7 +3,7 @@
   "_key": "!actors!7XUZKWJoMdRPmhve",
   "name": "Полковой астропат",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/mystery-man.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!7XUZKWJoMdRPmhve.ZmmzZwmQ9G3D6cJ8",
       "name": "Лазпистолет",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "laspistol",
         "description": "<p>Лазпистолет</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!7XUZKWJoMdRPmhve.nyhMlH7qIuqp1XhT",
       "name": "Психосиловой посох",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/chainsword.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "force-staff",
         "description": "<p>Психосиловой посох</p>",
@@ -315,7 +315,7 @@
       "_key": "!actors.items!7XUZKWJoMdRPmhve.0rqMPQihzSOX4x9H",
       "name": "Бронированная мантия Астра Телепатика",
       "type": "armour",
-      "img": "systems/only-war/assets/icons/flak-armour.svg",
+      "img": "icons/svg/shield.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Бронированная мантия Астра Телепатика</p>",
@@ -390,7 +390,7 @@
       "_key": "!actors.items!7XUZKWJoMdRPmhve.CDHKLP7VJITi9YpA",
       "name": "Психическое чутьё",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-psyniscience-base",
         "description": "<p>Психическое чутьё</p>",
@@ -436,7 +436,7 @@
       "_key": "!actors.items!7XUZKWJoMdRPmhve.2dVU05UFfblNrNBG",
       "name": "Псайкер",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "psyker",
         "description": "<p>Псайкер</p>",
@@ -475,7 +475,7 @@
       "_key": "!actors.items!7XUZKWJoMdRPmhve.7R8Pyoluvh68lwqA",
       "name": "Духовные путы",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "soul-bonded",
         "description": "<p>Духовные путы</p>",
@@ -514,7 +514,7 @@
       "_key": "!actors.items!7XUZKWJoMdRPmhve.BYUQoVcNFbcEtA7Q",
       "name": "Сверхъестественные чувства (45)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-senses",
         "description": "<p>Сверхъестественные чувства (45)</p>",

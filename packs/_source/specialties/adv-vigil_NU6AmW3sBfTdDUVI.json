@@ -3,7 +3,7 @@
   "_key": "!items!NU6AmW3sBfTdDUVI",
   "name": "Вигил",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "adv-vigil",
     "description": "<p><strong>Продвинутая специальность Комиссара («Братья по оружию»).</strong> Полевой контрразведчик и дознаватель Вигилантума, выкорчёвывающий шпионов Северова домината, культистов Хаоса и зачинщиков мятежа в рядах Гвардии и СПО.</p>",

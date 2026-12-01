@@ -62,22 +62,6 @@ export default class VehicleData extends foundry.abstract.TypeDataModel {
         text: new StringField({ required: true, blank: true, initial: "" })
       }),
 
-      passengers: new ArrayField(new DocumentUUIDField({ type: "Actor", required: true, nullable: false })),
-
-      formation: new SchemaField({
-        name: new StringField({ required: true, blank: true, initial: "" }),
-        type: new StringField({
-          required: true,
-          blank: false,
-          choices: ONLY_WAR.VEHICLE_FORMATIONS,
-          initial: "none"
-        }),
-        leaderUuid: new DocumentUUIDField({ type: "Actor", required: false, nullable: true, initial: null })
-      }),
-
-      tailingTargetUuid: new DocumentUUIDField({ type: "Actor", required: false, nullable: true, initial: null }),
-      sinkingProgress: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
-
       crew: new ArrayField(
         new SchemaField({
           id: new StringField({ required: true, blank: false, initial: "driver" }),

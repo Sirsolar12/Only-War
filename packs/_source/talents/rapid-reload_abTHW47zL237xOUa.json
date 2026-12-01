@@ -3,7 +3,7 @@
   "_key": "!items!abTHW47zL237xOUa",
   "name": "Быстрая перезарядка",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "rapid-reload",
     "description": "<p>Сокращает время перезарядки любого оружия вдвое (ЧД превращается в Свободное действие).</p>",

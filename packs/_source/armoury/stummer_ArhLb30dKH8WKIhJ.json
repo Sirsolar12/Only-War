@@ -3,7 +3,7 @@
   "_key": "!items!ArhLb30dKH8WKIhJ",
   "name": "Поглотитель звука «Молчун»",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "stummer",
     "description": "<p>Генерирует купол тишины: +30 к тестам бесшумного передвижения («Скрытность») на 20 минут.</p>",

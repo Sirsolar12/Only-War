@@ -3,7 +3,7 @@
   "_key": "!items!RvUspCYxdoHfKWSc",
   "name": "Варп-скорость",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "warp-speed",
     "description": "<p>Время замедляется вокруг псайкера: он получает «Сверхъестественная Ловкость (ПР)», а также бонус +2 × ПР к ББ и ДБ.</p>",

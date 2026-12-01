@@ -3,7 +3,7 @@
   "_key": "!items!ohPLFAqRDH1o4NDC",
   "name": "Аморфное",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "amorphous",
     "description": "<p>Бесформенное тело может протискиваться в узкие щели; скорость передвижения ополовинена.</p>",

@@ -3,7 +3,7 @@
   "_key": "!actors!SZ4hhKRtkfbIxK3m",
   "name": "САУ «Василиск»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "artillery",
     "locomotion": "tracked",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!SZ4hhKRtkfbIxK3m.YogjOxplNrjWXLra",
       "name": "Орудие «Сотрясатель»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "earthshaker-cannon",
         "description": "<p>Бортовое орудие «Орудие «Сотрясатель»».</p>",
@@ -206,7 +206,7 @@
       "_key": "!actors.items!SZ4hhKRtkfbIxK3m.whUz3TGkweadwG4L",
       "name": "Курсовой тяжёлый болтер",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "hull-heavy-bolter",
         "description": "<p>Бортовое орудие «Курсовой тяжёлый болтер».</p>",
@@ -295,7 +295,7 @@
       "_key": "!actors.items!SZ4hhKRtkfbIxK3m.uHb8yX7de3JRck9T",
       "name": "Гусеничная техника",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "tracked-vehicle",
         "description": "<p>Гусеничная техника</p>",
@@ -334,7 +334,7 @@
       "_key": "!actors.items!SZ4hhKRtkfbIxK3m.g3K80xYWUY6UmYYy",
       "name": "Открытый",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "open-topped",
         "description": "<p>Открытый</p>",

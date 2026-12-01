@@ -3,7 +3,7 @@
   "_key": "!items!qRO7zfZiS6JKbVzP",
   "name": "Водяной",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/biohazard.svg",
   "system": {
     "slug": "bia-mut-merman",
     "description": "<p>16–20: Жабры на шее и перепонки между пальцами дают особенность «Амфибия», ежедневную потребность погружаться в воду и отвращение к одежде.</p>",

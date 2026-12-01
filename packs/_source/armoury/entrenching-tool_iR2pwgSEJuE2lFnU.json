@@ -3,7 +3,7 @@
   "_key": "!items!iR2pwgSEJuE2lFnU",
   "name": "Пехотная лопатка",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "entrenching-tool",
     "description": "<p>Уставной шанцевый инструмент (в рукопашной может служить дубинкой или топориком).</p>",

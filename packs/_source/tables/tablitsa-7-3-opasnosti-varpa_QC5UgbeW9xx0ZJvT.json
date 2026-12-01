@@ -2,7 +2,7 @@
   "_id": "QC5UgbeW9xx0ZJvT",
   "_key": "!tables!QC5UgbeW9xx0ZJvT",
   "name": "Таблица 7-3: Опасности Варпа",
-  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "img": "icons/svg/d20-grey.svg",
   "description": "<p>Катастрофические прорывы Имматериума (стр. 220).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "Бессвязный лепет",
       "description": "<p>Псайкер бьётся в истерике: оглушён на 1к5 раундов и получает 1к5 Очков Безумия.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "Ожог Варпа",
       "description": "<p>Вспышка энергии по нервам: псайкер оглушён на 1 раунд и получает 1к5 уровней усталости.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         6,
@@ -66,7 +66,7 @@
       "name": "Психическая контузия",
       "description": "<p>Псайкер падает без сознания на 1к5 раундов, а все в радиусе 3к10 м проходят СВ или оглушаются.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         10,
@@ -93,7 +93,7 @@
       "name": "Пси-взрыв",
       "description": "<p>Волна силы отбрасывает всех в радиусе 1к10 м на 1к5 м, нанося 1к10+2 ударного урона.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         14,
@@ -120,7 +120,7 @@
       "name": "Опалённая душа",
       "description": "<p>Псайкер не может использовать психосилы в течение 1 часа и получает 2к5 усталости.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         19,
@@ -147,7 +147,7 @@
       "name": "Запертый в собственном разуме",
       "description": "<p>Разум псайкера замирает в лабиринте Варпа: тест СВ каждый раунд, чтобы очнуться.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         25,
@@ -174,7 +174,7 @@
       "name": "Хронологическое выпадение",
       "description": "<p>Псайкер исчезает из потока времени на 1к10 раундов и возвращается с 1к5 Очками Безумия и Порчи.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         31,
@@ -201,7 +201,7 @@
       "name": "Психическое зеркало",
       "description": "<p>Сотворяемая психосила отражается в самого псайкера!</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         39,
@@ -228,7 +228,7 @@
       "name": "Шёпот демонов",
       "description": "<p>Голоса Темных Богов сулят мощь: все в радиусе 2к10 м проходят трудный (-10) тест СВ или получают 1к5 Очков Порчи.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         47,
@@ -255,7 +255,7 @@
       "name": "Обмен разумами",
       "description": "<p>Псайкер и случайное существо в пределах 50 м меняются телами на 1к5 раундов!</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         56,
@@ -282,7 +282,7 @@
       "name": "Тёмный призыв",
       "description": "<p>Тварь Варпа замечает псайкера и наносит ему 2к10 прямого урона когтями сквозь завесу.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         59,
@@ -309,7 +309,7 @@
       "name": "Разрыв Завесы",
       "description": "<p>Воздух кровоточит: на 1к10 раундов в радиусе 50 м все броски психосил автоматически вызывают Варп-феномены.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         68,
@@ -336,7 +336,7 @@
       "name": "Кровавый ливень",
       "description": "<p>Буря кипящей крови обрушивается в радиусе 5к10 м: все проходят тест Страха (2), а психосилы срываются.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         73,
@@ -363,7 +363,7 @@
       "name": "Катаклизмический выброс",
       "description": "<p>Взрыв сырого Варпа вокруг псайкера (радиус 2к10 м): 2к10+5 энергетического урона всем, а одежда псайкера сгорает.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         79,
@@ -390,7 +390,7 @@
       "name": "Массовая одержимость",
       "description": "<p>Младшие варп-сущности пытаются овладеть телами смертных в радиусе 3к10 м на 1к10 раундов.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         83,
@@ -417,7 +417,7 @@
       "name": "Дрожь реальности",
       "description": "<p>Гравитация и материя рвутся в радиусе 3к10 м: 3к10 разрывного урона всем не нашедшим укрытия.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         87,
@@ -444,7 +444,7 @@
       "name": "Одержимость Демоном!",
       "description": "<p>Демон Варпа вгрызается в душу псайкера: очень сложный (-30) состязательный тест СВ или превращение в одержимого!</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         91,
@@ -471,7 +471,7 @@
       "name": "Аннигиляция!",
       "description": "<p>Псайкера затягивает живьём в Имматериум во вспышке ослепительного варп-пламени. Только сжигание Судьбы спасёт жизнь (без дара псайкера).</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         100,

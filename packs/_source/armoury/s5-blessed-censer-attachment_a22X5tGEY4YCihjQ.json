@@ -3,7 +3,7 @@
   "_key": "!items!a22X5tGEY4YCihjQ",
   "name": "Наствольная кадильница",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "s5-blessed-censer-attachment",
     "description": "<p>Благовонный дым освящает удары и даёт союзникам в 3 м +5 против Страха.</p>",

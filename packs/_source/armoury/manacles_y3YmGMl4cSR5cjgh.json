@@ -3,7 +3,7 @@
   "_key": "!items!y3YmGMl4cSR5cjgh",
   "name": "Кандалы / Наручники",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "manacles",
     "description": "<p>Прочные пласталевые оковы для конвоирования пленных.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!V8Xb0BxE3nAJqntX",
   "name": "Контрольный выстрел",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-confirm-kill",
     "description": "<p>Позволяет пройти проверку Восприятия перед выстрелом и добавить её ступени успеха к ступеням успеха теста Дальнего боя.</p>",

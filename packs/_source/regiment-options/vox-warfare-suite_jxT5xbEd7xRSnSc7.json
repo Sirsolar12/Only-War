@@ -3,7 +3,7 @@
   "_key": "!items!jxT5xbEd7xRSnSc7",
   "name": "Средства вокс-электронной борьбы",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "vox-warfare-suite",
     "description": "<p>Комплекс радиоперехвата и постановки помех: инфопланшет, микро-бусина и электроинструменты каждому бойцу; вокс-станция, 2 ауспика и подавитель вокс-сигнала на отделение.</p>",

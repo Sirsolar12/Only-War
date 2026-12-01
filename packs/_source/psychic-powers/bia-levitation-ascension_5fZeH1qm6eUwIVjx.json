@@ -3,7 +3,7 @@
   "_key": "!items!5fZeH1qm6eUwIVjx",
   "name": "Левитация (Вознесение)",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "bia-levitation-ascension",
     "description": "<p>Телекинетический кокон возносит псайкера над полем боя, наделяя особенностью «Парящее (ПР + СУ)» или «Летун (ПР × 2)» и защищая от падения при завершении поддержания («Братья по оружию», Глава II).</p>",

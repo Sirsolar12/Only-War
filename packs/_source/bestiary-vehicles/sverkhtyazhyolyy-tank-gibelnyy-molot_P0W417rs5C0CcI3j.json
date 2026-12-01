@@ -3,7 +3,7 @@
   "_key": "!actors!P0W417rs5C0CcI3j",
   "name": "Сверхтяжёлый танк «Гибельный молот»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "ground",
     "locomotion": "tracked",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!P0W417rs5C0CcI3j.Ahbg5rr3THiyvyaq",
       "name": "Орудие «Сотрясение» (Тремор-пушка)",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "tremor-cannon",
         "description": "<p>Бортовое орудие «Орудие «Сотрясение» (Тремор-пушка)».</p>",
@@ -211,7 +211,7 @@
       "_key": "!actors.items!P0W417rs5C0CcI3j.cnVMpJ5GVb3c2OLu",
       "name": "Спонсонные лазпушки и тяж. болтеры",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "sponson-lascannons",
         "description": "<p>Бортовое орудие «Спонсонные лазпушки и тяж. болтеры».</p>",
@@ -301,7 +301,7 @@
       "_key": "!actors.items!P0W417rs5C0CcI3j.FwElY6JDaWXCvVqc",
       "name": "Сверхтяжёлая техника",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "super-heavy",
         "description": "<p>Сверхтяжёлая техника</p>",
@@ -340,7 +340,7 @@
       "_key": "!actors.items!P0W417rs5C0CcI3j.9JMHRLQiUoVHUlIl",
       "name": "Десантная",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "vehicle-trait-amphibious-assault",
         "description": "<p>Десантная</p>",

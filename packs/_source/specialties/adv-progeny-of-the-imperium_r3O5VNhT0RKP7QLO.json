@@ -3,7 +3,7 @@
   "_key": "!items!r3O5VNhT0RKP7QLO",
   "name": "Сын Империума",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "adv-progeny-of-the-imperium",
     "description": "<p><strong>Продвинутая специальность Штурмовика («Братья по оружию»).</strong> Идеологически перекованный образец безупречного солдата Схолы Прогениум (сбрасывает 2к10+5 Безумия при переходе), ведущий в бой целые отделения тактическими командами штурмовиков.</p>",

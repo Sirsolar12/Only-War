@@ -3,7 +3,7 @@
   "_key": "!items!K9zsDiGLq1dwZfgB",
   "name": "Выручай!",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "bail-me-out",
     "description": "<p>Ветеранский приказ: товарищ-ветеран выдёргивает персонажа из-под удара, позволяя перебросить проваленный тест Уклонения или Парирования.</p>",
@@ -28,33 +28,7 @@
       "page": "95"
     }
   },
-  "effects": [
-    {
-      "_id": "pFuQKCB0wHOor9FC",
-      "_key": "!items.effects!K9zsDiGLq1dwZfgB.pFuQKCB0wHOor9FC",
-      "name": "Выручай!",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 9200,
   "ownership": {

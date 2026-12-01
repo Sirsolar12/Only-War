@@ -3,7 +3,7 @@
   "_key": "!items!jkzIVhqPzmR5Bt7h",
   "name": "Ручная пушка",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "hand-cannon",
     "description": "<p>Ручная пушка — стандартное вооружение Арсенала Империума.</p>",

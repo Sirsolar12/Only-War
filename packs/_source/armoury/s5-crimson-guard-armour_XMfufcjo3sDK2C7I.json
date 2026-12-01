@@ -3,7 +3,7 @@
   "_key": "!items!XMfufcjo3sDK2C7I",
   "name": "Багряный доспех",
   "type": "armour",
-  "img": "systems/only-war/assets/icons/flak-armour.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "s5-crimson-guard-armour",
     "description": "<p>Герметичный алый панцирь венаториев Станков с респиратором, воксом и разъёмами конденсаторной катушки.</p>",

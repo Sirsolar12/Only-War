@@ -3,7 +3,7 @@
   "_key": "!items!rrfRBxVsVw7dIuQH",
   "name": "Огрин",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "ogryn",
     "description": "<p>Могучий нелюдь-здоровяк (+10 Сил, +10 Вын, -15 Инт, -10 Лов), сокрушающий врагов в первых рядах атаки.</p>",

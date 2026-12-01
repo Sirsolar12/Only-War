@@ -3,7 +3,7 @@
   "_key": "!items!YYb2WQUybJM1vWSU",
   "name": "Ремесло (Повар)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "trade-cook",
     "description": "<p>Специализированное умение «Ремесло (Повар)».</p>",

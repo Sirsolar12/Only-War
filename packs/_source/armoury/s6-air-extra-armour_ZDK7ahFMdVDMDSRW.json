@@ -3,7 +3,7 @@
   "_key": "!items!ZDK7ahFMdVDMDSRW",
   "name": "Модификация самолёта: Дополнительное бронирование",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "slug": "s6-air-extra-armour",
     "description": "<p>Накладные бронеплиты (+2 ОБ на все проекции ценой −2 к тактической скорости и −5 к Маневренности; сбивается при Праведном гневе).</p>",

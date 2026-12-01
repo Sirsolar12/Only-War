@@ -3,7 +3,7 @@
   "_key": "!items!hao9drhVKfNwSROb",
   "name": "Запретное знание (Адептус Механикус)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "forbidden-lore-adeptus-mechanicus",
     "description": "<p>Специализированное умение «Запретное знание (Адептус Механикус)».</p>",

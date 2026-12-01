@@ -3,7 +3,7 @@
   "_key": "!items!vpeqsw9XNJ02oIXt",
   "name": "Дурной глаз (Лазерный имплантат)",
   "type": "cybernetic",
-  "img": "systems/only-war/assets/icons/bionics.svg",
+  "img": "icons/svg/eye.svg",
   "system": {
     "slug": "baleful-eye",
     "description": "<p>Встроенный в глазницу пробивной лазпистолет (дальность 10 м, 1к10+4 Е, ББ 7).</p>",

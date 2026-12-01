@@ -3,7 +3,7 @@
   "_key": "!items!0t7LDzae6OalpgRr",
   "name": "Сбор информации",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "inquiry",
     "description": "<p>Расспросы, поиск слухов, разведка настроений среди солдат и местных жителей.</p>",

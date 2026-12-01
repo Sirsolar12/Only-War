@@ -3,7 +3,7 @@
   "_key": "!items!HsMUDLxC8UHifIwT",
   "name": "Медбрат",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "medicae-auxilia",
     "description": "<p>При длительном уходе товарищ оказывает помощь как владеющий «Медикой», а Военврач не получает штрафов за избыток пациентов.</p>",
@@ -28,33 +28,7 @@
       "page": "76"
     }
   },
-  "effects": [
-    {
-      "_id": "JgK6XFPuHf1ud6oI",
-      "_key": "!items.effects!HsMUDLxC8UHifIwT.JgK6XFPuHf1ud6oI",
-      "name": "Медбрат",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 1200,
   "ownership": {

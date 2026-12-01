@@ -3,7 +3,7 @@
   "_key": "!items!tESujbIPLm4rGSjf",
   "name": "Повышенный интеллект",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "enhanced-intellect",
     "description": "<p>Бонус +10 ко всем тестам «Командования» и «Запугивания» при руководстве как огринами, так и обычными гвардейцами.</p>",
@@ -28,33 +28,7 @@
       "page": "52"
     }
   },
-  "effects": [
-    {
-      "_id": "4tHB3mlAJKemX7gS",
-      "_key": "!items.effects!tESujbIPLm4rGSjf.4tHB3mlAJKemX7gS",
-      "name": "Повышенный интеллект",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 6800,
   "ownership": {

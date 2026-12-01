@@ -3,7 +3,7 @@
   "_key": "!items!SqzhWwnugLP1hYwf",
   "name": "Нет огня без дыма",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "bia-no-fire-without-smoke",
     "description": "<p>Крохотный огонёк исторгает клубы едкого чёрного дыма со свойством «Дымовое (ПР × 2)», скрывая отделение от обзора и вызывая кашель (тест Стойкости или −10 к действиям внутри облака без респиратора).</p>",

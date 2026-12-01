@@ -3,7 +3,7 @@
   "_key": "!actors!w9Dn4Jyi8l2HENSY",
   "name": "Истребитель титанов «Теневой меч»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "ground",
     "locomotion": "tracked",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!w9Dn4Jyi8l2HENSY.SpxIS5vl8ZrEYloB",
       "name": "Вулканическая пушка",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "volcano-cannon",
         "description": "<p>Бортовое орудие «Вулканическая пушка».</p>",
@@ -214,7 +214,7 @@
       "_key": "!actors.items!w9Dn4Jyi8l2HENSY.VlQpV0UHEzLoSh4a",
       "name": "Спонсонные лазпушки и тяж. болтеры",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "sponson-lascannons",
         "description": "<p>Бортовое орудие «Спонсонные лазпушки и тяж. болтеры».</p>",
@@ -304,7 +304,7 @@
       "_key": "!actors.items!w9Dn4Jyi8l2HENSY.8n4CkvMLm1CUFnlG",
       "name": "Сверхтяжёлая техника",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "super-heavy",
         "description": "<p>Сверхтяжёлая техника</p>",

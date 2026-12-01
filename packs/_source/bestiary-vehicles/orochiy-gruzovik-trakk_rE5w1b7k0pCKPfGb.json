@@ -3,7 +3,7 @@
   "_key": "!actors!rE5w1b7k0pCKPfGb",
   "name": "Орочий грузовик «Тракк»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "ground",
     "locomotion": "wheeled",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!rE5w1b7k0pCKPfGb.Sr91OhfS5InPDeQH",
       "name": "Большая пуляла",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "big-shoota",
         "description": "<p>Бортовое орудие «Большая пуляла».</p>",
@@ -194,7 +194,7 @@
       "_key": "!actors.items!rE5w1b7k0pCKPfGb.dphaO2h1YCJlA3Mp",
       "name": "Колёсная техника",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "wheeled-vehicle",
         "description": "<p>Колёсная техника</p>",
@@ -233,7 +233,7 @@
       "_key": "!actors.items!rE5w1b7k0pCKPfGb.TPt0HxOYiG0F0RZr",
       "name": "Открытый",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "open-topped",
         "description": "<p>Открытый</p>",
@@ -272,7 +272,7 @@
       "_key": "!actors.items!rE5w1b7k0pCKPfGb.MjpBeS9UxWG4uVtx",
       "name": "Развалюха",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "ramshackle",
         "description": "<p>Развалюха</p>",

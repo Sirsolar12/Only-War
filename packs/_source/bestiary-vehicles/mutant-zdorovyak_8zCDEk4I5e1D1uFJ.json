@@ -3,7 +3,7 @@
   "_key": "!actors!8zCDEk4I5e1D1uFJ",
   "name": "Мутант-здоровяк",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/mystery-man.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!8zCDEk4I5e1D1uFJ.tJio6CzgRG7UxQVI",
       "name": "Двуручная балка / секира",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/chainsword.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "great-club",
         "description": "<p>Двуручная балка / секира</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!8zCDEk4I5e1D1uFJ.oIztSXXFjgzceMjv",
       "name": "Размер (5)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "size",
         "description": "<p>Размер (5)</p>",
@@ -264,7 +264,7 @@
       "_key": "!actors.items!8zCDEk4I5e1D1uFJ.Rzh9uNIFILoPjC3r",
       "name": "Сверхъестественная Сила (+2)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-s",
         "description": "<p>Сверхъестественная Сила (+2)</p>",
@@ -303,7 +303,7 @@
       "_key": "!actors.items!8zCDEk4I5e1D1uFJ.o4pvuE9b27iE9MtI",
       "name": "Сверхъестественная Выносливость (+2)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-t",
         "description": "<p>Сверхъестественная Выносливость (+2)</p>",
@@ -342,7 +342,7 @@
       "_key": "!actors.items!8zCDEk4I5e1D1uFJ.03DXcrhVtHrv3O5X",
       "name": "Природная броня (2)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "natural-armour",
         "description": "<p>Природная броня (2)</p>",
@@ -381,7 +381,7 @@
       "_key": "!actors.items!8zCDEk4I5e1D1uFJ.AjcWu99WY3hYYHqQ",
       "name": "Жестокий натиск (3)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "brutal-charge",
         "description": "<p>Жестокий натиск (3)</p>",

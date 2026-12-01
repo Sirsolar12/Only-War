@@ -3,7 +3,7 @@
   "_key": "!items!M0E4ck6C3pNxc11L",
   "name": "Паникёр",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "stampede",
     "description": "<p>Провалив тест Силы Воли, существо несётся напролом, сбивая всё на пути.</p>",

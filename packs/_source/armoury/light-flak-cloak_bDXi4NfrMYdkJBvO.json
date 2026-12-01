@@ -3,7 +3,7 @@
   "_key": "!items!bDXi4NfrMYdkJBvO",
   "name": "Лёгкий флак-плащ",
   "type": "armour",
-  "img": "systems/only-war/assets/icons/flak-armour.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "light-flak-cloak",
     "description": "<p>Длинный противоосколочный плащ офицеров и комиссаров (+1 ОБ против Взрывов).</p>",

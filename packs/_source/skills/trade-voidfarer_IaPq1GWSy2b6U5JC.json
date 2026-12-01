@@ -3,7 +3,7 @@
   "_key": "!items!IaPq1GWSy2b6U5JC",
   "name": "Ремесло (Пустотник)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "trade-voidfarer",
     "description": "<p>Специализированный навык «Ремесло (Пустотник)».</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!SvRpUIbw3ewiV40y",
   "name": "Навязчивая идея или привычка (Острая)",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "disorder-compulsion-acute",
     "description": "<p>Острая мания полностью управляет поведением бойца (очень сложный -30 тест СВ).</p>",

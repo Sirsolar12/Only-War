@@ -3,7 +3,7 @@
   "_key": "!items!LbO4VtM5ZCs7p4Td",
   "name": "Парирование",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "parry",
     "description": "<p>Реакция отражения рукопашных ударов оружием ближнего боя.</p>",

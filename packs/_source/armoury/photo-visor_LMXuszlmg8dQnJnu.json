@@ -3,7 +3,7 @@
   "_key": "!items!LMXuszlmg8dQnJnu",
   "name": "Фотовизор / Защитные очки",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "photo-visor",
     "description": "<p>Даёт «Ночное зрение» и защищает глаза от светошумовых и фотонных вспышек.</p>",

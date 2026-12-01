@@ -3,7 +3,7 @@
   "_key": "!items!RWGnrt5HmkwKR7e7",
   "name": "Чем больше шкаф…",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-bigger-they-are",
     "description": "<p>При успешной стрельбе по крупным врагам (Размер 5+) с 2+ ступенями успеха позволяет свободно выбрать любую зону попадания без штрафа -20.</p>",

@@ -3,7 +3,7 @@
   "_key": "!actors!cJf9xZuMqZG5thh6",
   "name": "Архонт Тёмных Эльдар",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/mystery-man.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!cJf9xZuMqZG5thh6.7g71POyv9qiG1X01",
       "name": "Бласт-пистолет",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "blast-pistol",
         "description": "<p>Бласт-пистолет</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!cJf9xZuMqZG5thh6.4YEMt2Ux7iJzlQM5",
       "name": "Пылевой клинок / Агонизатор",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/chainsword.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "huskblade",
         "description": "<p>Пылевой клинок / Агонизатор</p>",
@@ -318,7 +318,7 @@
       "_key": "!actors.items!cJf9xZuMqZG5thh6.Etj9CyV4YFmtsirR",
       "name": "Кабалитские доспехи и Поле теней",
       "type": "armour",
-      "img": "systems/only-war/assets/icons/flak-armour.svg",
+      "img": "icons/svg/shield.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Кабалитские доспехи и Поле теней</p>",
@@ -393,7 +393,7 @@
       "_key": "!actors.items!cJf9xZuMqZG5thh6.OvJPQfzWeMf1aCQK",
       "name": "Уклонение",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-dodge-base",
         "description": "<p>Уклонение</p>",
@@ -439,7 +439,7 @@
       "_key": "!actors.items!cJf9xZuMqZG5thh6.9ORn2EY1g4EMe5aC",
       "name": "Парирование",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-parry-base",
         "description": "<p>Парирование</p>",
@@ -485,7 +485,7 @@
       "_key": "!actors.items!cJf9xZuMqZG5thh6.M9GsUWcfkNuHSpRU",
       "name": "Командование",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-command-base",
         "description": "<p>Командование</p>",
@@ -531,7 +531,7 @@
       "_key": "!actors.items!cJf9xZuMqZG5thh6.mcz4yJmoRYrYtlRG",
       "name": "Сверхъестественная Ловкость (+3)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-ag",
         "description": "<p>Сверхъестественная Ловкость (+3)</p>",
@@ -570,7 +570,7 @@
       "_key": "!actors.items!cJf9xZuMqZG5thh6.3x0W29p5Um64bF9N",
       "name": "Печать Судьбы (3)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "touched-by-fates",
         "description": "<p>Печать Судьбы (3)</p>",
@@ -609,7 +609,7 @@
       "_key": "!actors.items!cJf9xZuMqZG5thh6.LqswpP7pCpvuGW08",
       "name": "Ночное зрение",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "dark-sight",
         "description": "<p>Ночное зрение</p>",

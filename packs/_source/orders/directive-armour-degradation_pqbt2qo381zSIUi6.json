@@ -3,7 +3,7 @@
   "_key": "!items!pqbt2qo381zSIUi6",
   "name": "Директива: Протоколы снижения брони",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "directive-armour-degradation",
     "description": "<p>Улучшенная директива: алмазные буры сервитора вгрызаются в панцирь врага, увеличивая Бронебойность атак хозяина на +4 и скалывая 1к5 брони.</p>",
@@ -28,33 +28,7 @@
       "page": "96"
     }
   },
-  "effects": [
-    {
-      "_id": "T5u6IGXTbO7YubcH",
-      "_key": "!items.effects!pqbt2qo381zSIUi6.T5u6IGXTbO7YubcH",
-      "name": "Директива: Протоколы снижения брони",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 13500,
   "ownership": {

@@ -3,7 +3,7 @@
   "_key": "!items!I2BwcDndURC80sfh",
   "name": "Зверь",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "commander-beast",
     "description": "<p><strong>Страшнее врага:</strong> свирепый командир держит полк в железном кулаке жестоких расправ. Солдаты боятся гнева собственного полковника сильнее любого ксеноса: получают «Запугивание» и «Сопротивляемость (Страх)», но страдают от −10 при общении с военными властями вне полка.</p>",

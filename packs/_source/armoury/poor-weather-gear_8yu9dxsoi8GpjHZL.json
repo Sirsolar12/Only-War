@@ -3,7 +3,7 @@
   "_key": "!items!8yu9dxsoi8GpjHZL",
   "name": "Всепогодная экипировка",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "poor-weather-gear",
     "description": "<p>Непромокаемый плащ-палатка и утеплённая подстёжка (+20 против непогоды).</p>",

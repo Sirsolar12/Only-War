@@ -3,7 +3,7 @@
   "_key": "!items!K27qV80vZE5x9bDm",
   "name": "Обыденное знание (Империум)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "common-lore-imperium",
     "description": "<p>Специализированное умение «Обыденное знание (Империум)».</p>",

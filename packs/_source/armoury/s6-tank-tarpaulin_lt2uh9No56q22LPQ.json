@@ -3,7 +3,7 @@
   "_key": "!items!lt2uh9No56q22LPQ",
   "name": "Танковый полог",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "s6-tank-tarpaulin",
     "description": "<p>Плотный прорезиненный брезент с борта «Химеры» или «Леман Русса» для укрытия отделения от кислотных дождей, пепла и стужи.</p>",

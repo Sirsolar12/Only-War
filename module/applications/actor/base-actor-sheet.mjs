@@ -1,9 +1,5 @@
 import { ONLY_WAR } from "../../config.mjs";
 import { placeAreaRegion } from "../../canvas/regions.mjs";
-import {
-  getActorContextualTalents,
-  getActorTriggeredTalents
-} from "../../helpers/talent-automation.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 const { ActorSheetV2 } = foundry.applications.sheets;
@@ -34,20 +30,7 @@ export default class BaseOnlyWarActorSheet extends HandlebarsApplicationMixin(Ac
       reloadWeapon: BaseOnlyWarActorSheet.#onReloadWeapon,
       clearWeaponJam: BaseOnlyWarActorSheet.#onClearWeaponJam,
       cycleLasMode: BaseOnlyWarActorSheet.#onCycleLasMode,
-      toggleWeaponBraced: BaseOnlyWarActorSheet.#onToggleWeaponBraced,
-      toggleWeaponMaximal: BaseOnlyWarActorSheet.#onToggleWeaponMaximal,
       placeWeaponRegion: BaseOnlyWarActorSheet.#onPlaceWeaponRegion,
-      performFirstAid: BaseOnlyWarActorSheet.#onPerformFirstAid,
-      rollFear: BaseOnlyWarActorSheet.#onRollFear,
-      spendFateHeal: BaseOnlyWarActorSheet.#onSpendFateHeal,
-      spendFateInit: BaseOnlyWarActorSheet.#onSpendFateInit,
-      resetRoundState: BaseOnlyWarActorSheet.#onResetRoundState,
-      toggleSustainedPower: BaseOnlyWarActorSheet.#onToggleSustainedPower,
-      useConsumable: BaseOnlyWarActorSheet.#onUseConsumable,
-      dropRucksack: BaseOnlyWarActorSheet.#onDropRucksack,
-      triggerTalent: BaseOnlyWarActorSheet.#onTriggerTalent,
-      activateSpecialty: BaseOnlyWarActorSheet.#onActivateSpecialty,
-      spawnCompanion: BaseOnlyWarActorSheet.#onSpawnCompanion,
       createEffect: BaseOnlyWarActorSheet.#onCreateEffect,
       editEffect: BaseOnlyWarActorSheet.#onEditEffect,
       toggleEffect: BaseOnlyWarActorSheet.#onToggleEffect,
@@ -63,22 +46,6 @@ export default class BaseOnlyWarActorSheet extends HandlebarsApplicationMixin(Ac
       options.classes.push(`type-${options.document.type}`);
     }
     return options;
-  }
-
-  /** @override — Bind live instant sheet search/filter input (`[data-ow-sheet-search]`)! */
-  async _onRender(context, options) {
-    await super._onRender?.(context, options);
-    const searchInput = this.element?.querySelector?.("[data-ow-sheet-search]");
-    if (searchInput && !searchInput._owBound) {
-      searchInput._owBound = true;
-      searchInput.addEventListener("input", () => {
-        const q = searchInput.value.trim().toLowerCase();
-        for (const row of this.element.querySelectorAll(".ow-item-row, .ow-skill-row")) {
-          const text = (row.textContent || "").toLowerCase();
-          row.style.display = (!q || text.includes(q)) ? "" : "none";
-        }
-      });
-    }
   }
 
   /** @override */
@@ -191,11 +158,8 @@ export default class BaseOnlyWarActorSheet extends HandlebarsApplicationMixin(Ac
       }));
     }
 
-    // Active Effects V2 list & Stage 8 automation views
+    // Active Effects V2 list
     context.effects = [...(this.actor.effects ?? [])];
-    context.triggeredTalents = getActorTriggeredTalents(this.actor);
-    context.contextualTalents = getActorContextualTalents(this.actor);
-    context.sustainedSet = new Set(this.actor.system?.psy?.sustained ?? []);
 
     return context;
   }
@@ -280,42 +244,8 @@ export default class BaseOnlyWarActorSheet extends HandlebarsApplicationMixin(Ac
     if (!this.isEditable) return;
     const item = this._getEmbeddedItem(target);
     if (item && item.type === "order") {
-      if (this.actor.toggleOrderEffect) await this.actor.toggleOrderEffect(item);
-      else await item.update({ "system.active": !item.system.active });
+      await item.update({ "system.active": !item.system.active });
     }
-  }
-
-  static async #onToggleSustainedPower(_event, target) {
-    if (!this.isEditable) return;
-    const item = this._getEmbeddedItem(target);
-    if (item && item.type === "psychicPower") {
-      await this.actor.toggleSustainedPower?.(item.id);
-    }
-  }
-
-  static async #onUseConsumable(_event, target) {
-    if (!this.isEditable) return;
-    const item = this._getEmbeddedItem(target);
-    if (item) await this.actor.useConsumableOrGadget?.(item.id);
-  }
-
-  static async #onDropRucksack() {
-    if (!this.isEditable) return;
-    await this.actor.dropRucksack?.();
-  }
-
-  static async #onTriggerTalent(_event, target) {
-    const slug = target.dataset.slug;
-    if (slug) await this.actor.triggerTalentAction?.(slug);
-  }
-
-  static async #onActivateSpecialty() {
-    await this.actor.activateSpecialtyAbility?.();
-  }
-
-  static async #onSpawnCompanion() {
-    if (!this.isEditable) return;
-    await this.actor.spawnCompanion?.();
   }
 
   static async #onToggleInjuryHealed(_event, target) {
@@ -351,43 +281,6 @@ export default class BaseOnlyWarActorSheet extends HandlebarsApplicationMixin(Ac
     const idx = order.indexOf(weapon.system.lasMode);
     const next = order[(idx + 1) % order.length];
     await weapon.update({ "system.lasMode": next });
-  }
-
-  static async #onToggleWeaponBraced(_event, target) {
-    if (!this.isEditable) return;
-    const weapon = this._getEmbeddedItem(target);
-    if (!weapon || weapon.type !== "weapon") return;
-    await weapon.update({ "system.braced": !weapon.system.braced });
-  }
-
-  static async #onToggleWeaponMaximal(_event, target) {
-    if (!this.isEditable) return;
-    const weapon = this._getEmbeddedItem(target);
-    if (!weapon || weapon.type !== "weapon") return;
-    await weapon.update({ "system.maximalActive": !weapon.system.maximalActive });
-  }
-
-  static async #onPerformFirstAid() {
-    await this.actor.performFirstAid?.();
-  }
-
-  static async #onRollFear() {
-    await this.actor.rollFear?.(1);
-  }
-
-  static async #onSpendFateHeal() {
-    if (!this.isEditable) return;
-    await this.actor.spendFate?.("healWounds");
-  }
-
-  static async #onSpendFateInit() {
-    if (!this.isEditable) return;
-    await this.actor.spendFate?.("initiative10");
-  }
-
-  static async #onResetRoundState() {
-    if (!this.isEditable) return;
-    await this.actor.onCombatTurnStart?.();
   }
 
   static async #onPlaceWeaponRegion(_event, target) {

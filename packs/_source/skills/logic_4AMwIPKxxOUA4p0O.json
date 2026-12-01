@@ -3,7 +3,7 @@
   "_key": "!items!4AMwIPKxxOUA4p0O",
   "name": "Логика",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "logic",
     "description": "<p>Дедукция, решение головоломок, анализ данных и азартные игры.</p>",

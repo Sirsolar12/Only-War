@@ -3,7 +3,7 @@
   "_key": "!items!6r0YQPAVxUR3wkE7",
   "name": "Оруженосец",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "armsman",
     "description": "<p>В контакте с товарищем Стрелок переключается на любое своё оружие в качестве свободного действия.</p>",
@@ -28,33 +28,7 @@
       "page": "82"
     }
   },
-  "effects": [
-    {
-      "_id": "fOEbjDSY83XFKyWf",
-      "_key": "!items.effects!6r0YQPAVxUR3wkE7.fOEbjDSY83XFKyWf",
-      "name": "Оруженосец",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 1400,
   "ownership": {

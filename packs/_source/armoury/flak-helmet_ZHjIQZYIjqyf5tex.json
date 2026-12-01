@@ -3,7 +3,7 @@
   "_key": "!items!ZHjIQZYIjqyf5tex",
   "name": "Флак-шлем",
   "type": "armour",
-  "img": "systems/only-war/assets/icons/flak-armour.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "flak-helmet",
     "description": "<p>Стандартный противоосколочный шлем Гвардии (+1 ОБ против Взрывов).</p>",

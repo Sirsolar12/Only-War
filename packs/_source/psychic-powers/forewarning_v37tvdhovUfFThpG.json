@@ -3,7 +3,7 @@
   "_key": "!items!v37tvdhovUfFThpG",
   "name": "Предостережение",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "forewarning",
     "description": "<p>Союзники в радиусе действия не могут быть застигнуты врасплох и получают дополнительную Реакцию на Уклонение/Парирование.</p>",

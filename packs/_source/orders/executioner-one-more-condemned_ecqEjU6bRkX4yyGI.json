@@ -3,7 +3,7 @@
   "_key": "!items!ecqEjU6bRkX4yyGI",
   "name": "Ещё один смертник",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "executioner-one-more-condemned",
     "description": "<p><strong>Пассивное улучшение (400 ОО):</strong> экзекутор получает дополнительного товарища-штрафника (приобретается до 5 раз по правилам «Многочисленных товарищей»).</p>",
@@ -28,33 +28,7 @@
       "page": "20"
     }
   },
-  "effects": [
-    {
-      "_id": "PT7D3ZqNYJ16z3In",
-      "_key": "!items.effects!ecqEjU6bRkX4yyGI.PT7D3ZqNYJ16z3In",
-      "name": "Ещё один смертник",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 14400,
   "ownership": {

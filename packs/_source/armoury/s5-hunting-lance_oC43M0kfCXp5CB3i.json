@@ -3,7 +3,7 @@
   "_key": "!items!oC43M0kfCXp5CB3i",
   "name": "Охотничье копьё (Кавалерийская пика)",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/chainsword.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "s5-hunting-lance",
     "description": "<p>Одноразовая взрывная кавалерийская пика Всадников Аттилы и Крига (может оснащаться сменными боеголовками).</p>",

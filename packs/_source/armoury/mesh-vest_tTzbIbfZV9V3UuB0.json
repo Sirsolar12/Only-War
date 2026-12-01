@@ -3,7 +3,7 @@
   "_key": "!items!tTzbIbfZV9V3UuB0",
   "name": "Ячеистый жилет",
   "type": "armour",
-  "img": "systems/only-war/assets/icons/flak-armour.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "mesh-vest",
     "description": "<p>Термопластиковая ячеистая броня скрытого ношения.</p>",

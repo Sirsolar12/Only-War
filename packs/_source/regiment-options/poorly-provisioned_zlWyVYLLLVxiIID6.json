@@ -3,7 +3,7 @@
   "_key": "!items!zlWyVYLLLVxiIID6",
   "name": "Плохое снабжение",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "poorly-provisioned",
     "description": "<p><strong>Недовооружённые и голодные (+4 очка полка):</strong> вдвое меньше стандартного боекомплекта и пайков, штраф -10 к тестам Снабжения и -10 очков стандартного полкового набора.</p>",

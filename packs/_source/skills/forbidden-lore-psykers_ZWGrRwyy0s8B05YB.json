@@ -3,7 +3,7 @@
   "_key": "!items!ZWGrRwyy0s8B05YB",
   "name": "Запретное знание (Псайкеры)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "forbidden-lore-psykers",
     "description": "<p>Специализированное умение «Запретное знание (Псайкеры)».</p>",

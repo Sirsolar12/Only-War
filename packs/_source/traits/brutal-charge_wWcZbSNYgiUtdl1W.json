@@ -3,7 +3,7 @@
   "_key": "!items!wWcZbSNYgiUtdl1W",
   "name": "Жестокий натиск",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "brutal-charge",
     "description": "<p>Наносит дополнительный урон в размере рейтинга при каждой атаке в раунд «Натиска».</p>",

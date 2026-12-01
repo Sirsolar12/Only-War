@@ -3,7 +3,7 @@
   "_key": "!items!gfZ8Cf78Fv0GvHmH",
   "name": "Нокдаун",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "takedown",
     "description": "<p>Специальная оглушающая рукопашная атака: при нанесении хотя бы 1 урона враг проходит тест Выносливости или оглушается на 1 раунд и падает ничком.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!g4IcqMvOC0eWfrO0",
   "name": "Слепое",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "blind",
     "description": "<p>Автоматически проваливает зрительные и стрелковые тесты; штраф -30 на Ближний бой (-15 с Боем вслепую).</p>",

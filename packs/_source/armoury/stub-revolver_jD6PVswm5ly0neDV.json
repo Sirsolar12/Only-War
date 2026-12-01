@@ -3,7 +3,7 @@
   "_key": "!items!jD6PVswm5ly0neDV",
   "name": "Стаб-револьвер",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "stub-revolver",
     "description": "<p>Стаб-револьвер — стандартное вооружение Арсенала Империума.</p>",

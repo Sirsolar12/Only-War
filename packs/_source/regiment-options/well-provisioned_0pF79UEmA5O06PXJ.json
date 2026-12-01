@@ -3,7 +3,7 @@
   "_key": "!items!0pF79UEmA5O06PXJ",
   "name": "Хорошее снабжение",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "well-provisioned",
     "description": "<p>Увеличенный боекомплект, рационы и +10 к тестам снабжения на топливо и запчасти для полковой техники.</p>",

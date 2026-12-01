@@ -3,7 +3,7 @@
   "_key": "!items!w6RQHpDnNcdjP81e",
   "name": "Ортопраксия",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "orthoproxy",
     "description": "<p>Бонус +20 к Силе Воли при сопротивлении Допросу и воздействующим на разум психосилам.</p>",

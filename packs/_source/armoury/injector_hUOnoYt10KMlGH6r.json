@@ -3,7 +3,7 @@
   "_key": "!items!hUOnoYt10KMlGH6r",
   "name": "Инъектор",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "injector",
     "description": "<p>Пневмошприц для мгновенного введения боевых стимуляторов сквозь одежду.</p>",

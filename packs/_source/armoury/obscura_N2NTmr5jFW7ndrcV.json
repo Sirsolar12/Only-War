@@ -3,7 +3,7 @@
   "_key": "!items!N2NTmr5jFW7ndrcV",
   "name": "Обскура",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "obscura",
     "description": "<p>Запрещённый наркотик забвения (снимает стресс, но вызывает -20 к ББ/ДБ и привыкание).</p>",

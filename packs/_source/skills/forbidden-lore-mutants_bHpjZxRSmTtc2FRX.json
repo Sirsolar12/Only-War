@@ -3,7 +3,7 @@
   "_key": "!items!bHpjZxRSmTtc2FRX",
   "name": "Запретное знание (Мутанты)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "forbidden-lore-mutants",
     "description": "<p>Специализированное умение «Запретное знание (Мутанты)».</p>",

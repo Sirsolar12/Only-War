@@ -3,7 +3,7 @@
   "_key": "!actors!vDPQMqRIdS3b4hjA",
   "name": "Перехватчик «Молния»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/aircraft-valkyrie.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "category": "aircraft",
     "locomotion": "aircraft",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!vDPQMqRIdS3b4hjA.7Xchcc7KTuMKwmSS",
       "name": "Длинноствольная автопушка",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "lightning-autocannon",
         "description": "<p>Бортовое вооружение «Длинноствольная автопушка» (nose).</p>",
@@ -184,7 +184,7 @@
       "_key": "!actors.items!vDPQMqRIdS3b4hjA.CgDGUauUOZJttYX2",
       "name": "Крыльевые спаренные лазпушки",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "lightning-lascannons",
         "description": "<p>Бортовое вооружение «Крыльевые спаренные лазпушки» (wingLeft).</p>",
@@ -257,7 +257,7 @@
       "_key": "!actors.items!vDPQMqRIdS3b4hjA.tZAOX339fzxkSiUi",
       "name": "Самолёт",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/wing.svg",
       "system": {
         "slug": "aircraft-trait-aircraft",
         "description": "<p>Самолёт</p>",
@@ -296,7 +296,7 @@
       "_key": "!actors.items!vDPQMqRIdS3b4hjA.HjZ3rN4xvobzxT4T",
       "name": "Выход на орбиту",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/wing.svg",
       "system": {
         "slug": "aircraft-trait-orbital-capable",
         "description": "<p>Выход на орбиту</p>",

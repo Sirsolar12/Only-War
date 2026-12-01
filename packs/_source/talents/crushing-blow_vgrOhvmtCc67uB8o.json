@@ -3,7 +3,7 @@
   "_key": "!items!vgrOhvmtCc67uB8o",
   "name": "Сокрушительный удар",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "crushing-blow",
     "description": "<p>Добавляет половину Бонуса Ближнего боя (округление вверх) к урону всех рукопашных атак.</p>",

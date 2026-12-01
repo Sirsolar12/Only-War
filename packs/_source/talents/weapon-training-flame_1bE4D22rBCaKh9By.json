@@ -3,7 +3,7 @@
   "_key": "!items!1bE4D22rBCaKh9By",
   "name": "Владение оружием (Зажигательное)",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "weapon-training-flame",
     "description": "<p>Использование огнемётного и зажигательного оружия без штрафа -20.</p>",

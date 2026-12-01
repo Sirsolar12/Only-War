@@ -3,7 +3,7 @@
   "_key": "!items!7BnztAh26t91WLah",
   "name": "Фотоприцел (ПНВ)",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "photo-sight",
     "description": "<p>Устраняет штрафы за стрельбу в темноте и сумерках.</p>",

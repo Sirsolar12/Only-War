@@ -3,7 +3,7 @@
   "_key": "!items!4Ef68LXHD2GXDPc7",
   "name": "Респиратор (Изолирующий противогаз)",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "rebreather",
     "description": "<p>Полный иммунитет к газам, дыму и воде в течение 1 часа работы картриджа.</p>",

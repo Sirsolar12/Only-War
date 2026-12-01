@@ -3,7 +3,7 @@
   "_key": "!items!TcKBgvwO26A4uK23",
   "name": "Полковая вражда",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "regimental-rivalry",
     "description": "<p><strong>Кровная вражда (+2 очка полка):</strong> таланты «Враг» и «Ненависть» к выбранному полку Имперской Гвардии; тест Силы Воли при встрече, чтобы не затеять драку.</p>",

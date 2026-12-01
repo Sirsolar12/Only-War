@@ -3,7 +3,7 @@
   "_key": "!items!EwSZKvQI5Fj1uIyN",
   "name": "Баллистический плащ-накидка",
   "type": "armour",
-  "img": "systems/only-war/assets/icons/flak-armour.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "s5-ballistic-cloak",
     "description": "<p>Тяжёлый баллистический плащ полков Вальгаллы и Востроянских Первенцев.</p>",

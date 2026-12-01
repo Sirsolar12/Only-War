@@ -3,7 +3,7 @@
   "_key": "!items!uoZfHi20kdO0gxTO",
   "name": "Авторитетный огрин",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-loyal-demeanour",
     "description": "<p>Персонаж не получает штрафов к Товариществу из-за того, что он огрин, и раз за сессию может перебросить проваленный тест «Обаяния».</p>",

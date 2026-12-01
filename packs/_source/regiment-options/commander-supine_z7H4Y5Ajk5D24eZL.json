@@ -3,7 +3,7 @@
   "_key": "!items!z7H4Y5Ajk5D24eZL",
   "name": "Бездеятельный",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "commander-supine",
     "description": "<p>Безынициативный, но верный командир. Солдатам остаётся уповать на Имперскую веру.</p>",

@@ -2,7 +2,7 @@
   "_id": "nUuuFQS6QYFpBhH9",
   "_key": "!tables!nUuuFQS6QYFpBhH9",
   "name": "Модели миров-кузниц: Броневые традиции (Табл. 3-25)",
-  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "img": "icons/svg/d20-grey.svg",
   "description": "<p>Традиции изготовления доспехов («Молот Императора», Табл. 3-25).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1–2: Парадный чекан",
       "description": "<p>+5 к Обаянию и Командованию среди имперских подданных.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "3–4: Герметичные швы",
       "description": "<p>+10 к Выносливости против газов, пыли и радиации.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         3,
@@ -66,7 +66,7 @@
       "name": "5–6: Камуфлированное покрытие",
       "description": "<p>+5 к «Скрытности» в родном типе местности.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         5,
@@ -93,7 +93,7 @@
       "name": "7–8: Разгрузочные крепления",
       "description": "<p>Позволяет нести на 5 кг больше боекомплекта без учёта в нагрузке.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         7,
@@ -120,7 +120,7 @@
       "name": "9–10: Амортизирующая подстёжка",
       "description": "<p>Снижает урон от падения и сбивания с ног на 2.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         9,

@@ -3,7 +3,7 @@
   "_key": "!items!WAnwX6rauppWExig",
   "name": "Крепкое телосложение",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sound-constitution",
     "description": "<p>Увеличивает максимальное количество ран персонажа на +1 (можно брать до 2 × Бонус Выносливости раз).</p>",

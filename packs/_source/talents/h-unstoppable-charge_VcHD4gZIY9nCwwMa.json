@@ -3,7 +3,7 @@
   "_key": "!items!VcHD4gZIY9nCwwMa",
   "name": "Неостановимый натиск",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-unstoppable-charge",
     "description": "<p>Усиливает действие «Натиск» и верховой «Сокрушительный натиск» (+2 к Бронебойности и игнорирование мелких преград).</p>",

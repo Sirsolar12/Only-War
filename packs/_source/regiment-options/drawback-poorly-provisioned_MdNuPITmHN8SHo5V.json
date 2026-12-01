@@ -3,7 +3,7 @@
   "_key": "!items!MdNuPITmHN8SHo5V",
   "name": "Скудное снабжение",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "drawback-poorly-provisioned",
     "description": "<p>Даёт +3 очка создания полка, но снижает стартовый бюджет стандартного набора на 10 очков.</p>",

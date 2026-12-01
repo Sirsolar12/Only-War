@@ -3,7 +3,7 @@
   "_key": "!items!tWS02UNB4RdSrkMD",
   "name": "Чёрный берет",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "s6-black-beret-hat",
     "description": "<p>Знаковый головной убор бесшабашных ветеранов Схолы Прогениум (+5 к Товариществу с гвардейцами и +5 против Подавления огнём).</p>",

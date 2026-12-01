@@ -3,7 +3,7 @@
   "_key": "!items!e2oMa5Ur2h6AAs43",
   "name": "Разоружение",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "disarm",
     "description": "<p>Полное действие и состязательный тест Ближнего боя, чтобы выбить оружие из рук противника.</p>",

@@ -3,7 +3,7 @@
   "_key": "!actors!U4q4PHvRZPe7hA4g",
   "name": "Орк-ас эскадрильи «Истребил»",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/mystery-man.svg",
   "system": {
     "classification": "elite",
     "characteristics": {
@@ -145,7 +145,7 @@
       "_key": "!actors.items!U4q4PHvRZPe7hA4g.C8vgiRXNwnQH3YDl",
       "name": "Кастомная пуляла",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/gun.svg",
       "system": {
         "slug": "ace-slugga",
         "description": "<p>Кастомная пуляла</p>",
@@ -213,7 +213,7 @@
       "_key": "!actors.items!U4q4PHvRZPe7hA4g.BUVhsgte4OWzweBG",
       "name": "Лётное рубило",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/chainsword.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "ace-choppa",
         "description": "<p>Лётное рубило</p>",
@@ -281,7 +281,7 @@
       "_key": "!actors.items!U4q4PHvRZPe7hA4g.7f8BgbEgl9F71an0",
       "name": "Кожаный шлем с очками и бронежилет",
       "type": "armour",
-      "img": "systems/only-war/assets/icons/flak-armour.svg",
+      "img": "icons/svg/shield.svg",
       "system": {
         "slug": "npc-armour",
         "description": "<p>Кожаный шлем с очками и бронежилет</p>",
@@ -327,7 +327,7 @@
       "_key": "!actors.items!U4q4PHvRZPe7hA4g.N24V0NMknayzl3M1",
       "name": "Управление (Воздушная техника)",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-operate-Воздушная техника",
         "description": "<p>Управление (Воздушная техника)</p>",

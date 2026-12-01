@@ -3,7 +3,7 @@
   "_key": "!actors!K3HcWjV280Wpj7gh",
   "name": "Подземный ход или сапа",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/fortification-bunker.svg",
+  "img": "icons/svg/castle.svg",
   "system": {
     "category": "fortification",
     "locomotion": "stationary",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!K3HcWjV280Wpj7gh.7Uxz4UbdpDL7hwgR",
       "name": "Укрепление",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/castle.svg",
       "system": {
         "slug": "vehicle-trait-fortification",
         "description": "<p>Укрепление</p>",

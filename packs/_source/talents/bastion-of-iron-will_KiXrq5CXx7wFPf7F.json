@@ -3,7 +3,7 @@
   "_key": "!items!KiXrq5CXx7wFPf7F",
   "name": "Бастион железной воли",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "bastion-of-iron-will",
     "description": "<p>Добавляет 5 × Пси-рейтинг ко всем состязательным тестам сопротивления вражеским психосилам.</p>",

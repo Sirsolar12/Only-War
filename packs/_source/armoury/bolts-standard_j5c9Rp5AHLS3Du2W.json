@@ -3,7 +3,7 @@
   "_key": "!items!j5c9Rp5AHLS3Du2W",
   "name": "Стандартные болты (магазин)",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "bolts-standard",
     "description": "<p>Реактивные масс-реактивные снаряды калибра .75 для болтерного оружия.</p>",

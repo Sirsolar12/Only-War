@@ -3,7 +3,7 @@
   "_key": "!actors!etO3vCp3LXWYciWG",
   "name": "Многозадачный сервитор модели Станков",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!etO3vCp3LXWYciWG.MJzKttxKXw2DmB84",
       "name": "Инженерная клешня и резак",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/chainsword.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "servo-claw",
         "description": "<p>Инженерная клешня и резак</p>",
@@ -221,7 +221,7 @@
       "_key": "!actors.items!etO3vCp3LXWYciWG.Ciloo0nt8c0Agvsy",
       "name": "Шасси Станков (Машина 3)",
       "type": "armour",
-      "img": "systems/only-war/assets/icons/flak-armour.svg",
+      "img": "icons/svg/shield.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Шасси Станков (Машина 3)</p>",
@@ -296,7 +296,7 @@
       "_key": "!actors.items!etO3vCp3LXWYciWG.2eHt6QG2FeI6Svf5",
       "name": "Технология",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-techUse-base",
         "description": "<p>Технология</p>",
@@ -342,7 +342,7 @@
       "_key": "!actors.items!etO3vCp3LXWYciWG.S3ckTa4JkQ6v5yIh",
       "name": "Машина",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "machine",
         "description": "<p>Машина</p>",

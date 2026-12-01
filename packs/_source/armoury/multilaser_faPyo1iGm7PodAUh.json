@@ -3,7 +3,7 @@
   "_key": "!items!faPyo1iGm7PodAUh",
   "name": "Мультилазер",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "multilaser",
     "description": "<p>Мультилазер — стандартное вооружение Арсенала Империума.</p>",

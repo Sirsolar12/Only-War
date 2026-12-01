@@ -3,7 +3,7 @@
   "_key": "!items!q57N6X6Y7A0m1FOB",
   "name": "Самовозгорание",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "spontaneous-combustion",
     "description": "<p>Вспышка психического пламени поражает цель на 1к10 + ПР энергетического урона (ББ = ПР); при 2+ ступенях успеха получает «Зажигательное».</p>",

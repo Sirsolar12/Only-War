@@ -3,7 +3,7 @@
   "_key": "!items!JWzeptzeMxdMeURX",
   "name": "Кастет",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/chainsword.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "brass-knuckles",
     "description": "<p>Кастет — оружие ближнего боя (+ Бонус Силы к урону).</p>",

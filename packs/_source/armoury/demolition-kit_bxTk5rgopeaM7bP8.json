@@ -3,7 +3,7 @@
   "_key": "!items!bxTk5rgopeaM7bP8",
   "name": "Набор подрывника",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "demolition-kit",
     "description": "<p>Детонаторы, катушка кабеля, пластит и таймеры (+10 к закладке и обезвреживанию взрывчатки).</p>",

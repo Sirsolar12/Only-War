@@ -3,7 +3,7 @@
   "_key": "!actors!is10KVyLB3Hc4KoU",
   "name": "Стрелковая ячейка",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/fortification-bunker.svg",
+  "img": "icons/svg/castle.svg",
   "system": {
     "category": "fortification",
     "locomotion": "stationary",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!is10KVyLB3Hc4KoU.8075rYJjVboBGX85",
       "name": "Укрепление",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/castle.svg",
       "system": {
         "slug": "vehicle-trait-fortification",
         "description": "<p>Укрепление</p>",

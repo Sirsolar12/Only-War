@@ -3,7 +3,7 @@
   "_key": "!items!2TjXQwH0Y4vHcRcJ",
   "name": "Пугающий голос",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "disturbing-voice",
     "description": "<p>Даёт +10 к тестам «Запугивания» и «Устрашения», но накладывает -10 на тесты «Обаяния».</p>",

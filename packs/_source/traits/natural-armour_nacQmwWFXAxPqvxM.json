@@ -3,7 +3,7 @@
   "_key": "!items!nacQmwWFXAxPqvxM",
   "name": "Природная броня",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "natural-armour",
     "description": "<p>Даёт Очки Брони равные рейтингу на все зоны попадания (складывается с носимой бронёй).</p>",

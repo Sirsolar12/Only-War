@@ -3,7 +3,7 @@
   "_key": "!items!wwoPmB9MUbf1eDj5",
   "name": "Саморемонт",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "damage-control",
     "description": "<p>Позволяет перебрасывать 1к5 критического урона от праведного гнева и тушить пожар за Свободное действие.</p>",

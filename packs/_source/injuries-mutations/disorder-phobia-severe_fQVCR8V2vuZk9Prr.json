@@ -3,7 +3,7 @@
   "_key": "!items!fQVCR8V2vuZk9Prr",
   "name": "Фобия (Тяжёлая)",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "disorder-phobia-severe",
     "description": "<p>Сильный иррациональный ужас перед объектом фобии: тест Страха (2) при столкновении.</p>",

@@ -3,7 +3,7 @@
   "_key": "!actors!QpXnoEoSywnvnh4D",
   "name": "Гретчин (Грот)",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/mystery-man.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!QpXnoEoSywnvnh4D.IqXiI1T5Dfbv4Df0",
       "name": "Самопал грота",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "grot-blasta",
         "description": "<p>Самопал грота</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!QpXnoEoSywnvnh4D.f6LAS8MIgw8ymKt2",
       "name": "Заточка",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/chainsword.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "shiv",
         "description": "<p>Заточка</p>",
@@ -312,7 +312,7 @@
       "_key": "!actors.items!QpXnoEoSywnvnh4D.YrV5hvgM2ucJ4Yh6",
       "name": "Скрытность",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-stealth-base",
         "description": "<p>Скрытность</p>",
@@ -358,7 +358,7 @@
       "_key": "!actors.items!QpXnoEoSywnvnh4D.E447FdB7IIoGSs6i",
       "name": "Уклонение",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-dodge-base",
         "description": "<p>Уклонение</p>",
@@ -404,7 +404,7 @@
       "_key": "!actors.items!QpXnoEoSywnvnh4D.fBMzj0as8MmggLEN",
       "name": "Размер (3)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "size",
         "description": "<p>Размер (3)</p>",

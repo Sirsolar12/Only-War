@@ -3,7 +3,7 @@
   "_key": "!actors!85j5V6Tp2qvKzHne",
   "name": "Рядовой Имперской Гвардии (Товарищ)",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/mystery-man.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!85j5V6Tp2qvKzHne.9WvaLn4sG8Gx1gKc",
       "name": "Лазган М36",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "lasgun",
         "description": "<p>Лазган М36</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!85j5V6Tp2qvKzHne.Lf2p3EdNvzjYC956",
       "name": "Штык-нож",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/chainsword.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "knife",
         "description": "<p>Штык-нож</p>",
@@ -308,7 +308,7 @@
       "_key": "!actors.items!85j5V6Tp2qvKzHne.Zh3kgJrHYHl5AJjL",
       "name": "Гвардейский флак-доспех",
       "type": "armour",
-      "img": "systems/only-war/assets/icons/flak-armour.svg",
+      "img": "icons/svg/shield.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Гвардейский флак-доспех</p>",
@@ -383,7 +383,7 @@
       "_key": "!actors.items!85j5V6Tp2qvKzHne.Q9OW9wZlOkOjXboc",
       "name": "Атлетика",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-athletics-base",
         "description": "<p>Атлетика</p>",
@@ -429,7 +429,7 @@
       "_key": "!actors.items!85j5V6Tp2qvKzHne.X3Mb5YDKeMPDhOWV",
       "name": "Бдительность",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-awareness-base",
         "description": "<p>Бдительность</p>",
@@ -475,7 +475,7 @@
       "_key": "!actors.items!85j5V6Tp2qvKzHne.B5Jp9M3jWRhrPwuR",
       "name": "Уклонение",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-dodge-base",
         "description": "<p>Уклонение</p>",

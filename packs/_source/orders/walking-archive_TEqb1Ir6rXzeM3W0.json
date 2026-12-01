@@ -3,7 +3,7 @@
   "_key": "!items!TEqb1Ir6rXzeM3W0",
   "name": "Ходячая библиотека",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "walking-archive",
     "description": "<p>С помощью товарища-служки Пастырь-эрудит получает +20 ко всем тестам «Языка», «Обыденного», «Учёного» и «Запретного знания».</p>",
@@ -28,33 +28,7 @@
       "page": "76"
     }
   },
-  "effects": [
-    {
-      "_id": "WVZX1bWzzTE4mkLd",
-      "_key": "!items.effects!TEqb1Ir6rXzeM3W0.WVZX1bWzzTE4mkLd",
-      "name": "Ходячая библиотека",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 8200,
   "ownership": {

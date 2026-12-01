@@ -3,7 +3,7 @@
   "_key": "!items!oSlRDOIq0AWJX3BY",
   "name": "Выверенный миг",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "perfect-timing",
     "description": "<p>Атаки псайкера и выбранных союзников в радиусе действия получают особенность «Игнорирует укрытие» и штраф -5 × ПР к Уклонению врагов.</p>",

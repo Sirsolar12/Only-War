@@ -3,7 +3,7 @@
   "_key": "!items!h5Fg2LquIJInNDld",
   "name": "Обыденное знание (Адептус Механикус)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "common-lore-adeptus-mechanicus",
     "description": "<p>Специализированное умение «Обыденное знание (Адептус Механикус)».</p>",

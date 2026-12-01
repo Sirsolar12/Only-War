@@ -3,7 +3,7 @@
   "_key": "!items!vzopfrBLX0bvzbnO",
   "name": "Ручной целеуказатель",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "s5-hand-held-targeter",
     "description": "<p>Лазерный дальномер-целеуказатель уменьшает снос артиллерийских и миномётных залпов на 1к5 метров и даёт +10 наводчику.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!BE5KlNDXLXuaTQgv",
   "name": "Сокрушительный выстрел",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "mighty-shot",
     "description": "<p>Добавляет половину Бонуса Дальнего боя (округление вверх) к урону всех дистанционных атак.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!ukjkGpxdxU1C42EA",
   "name": "Улучшенный медицинский чемодан",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "advanced-medikit",
     "description": "<p>Полевой хирургический комплекс, позволяющий применять «Медику» даже без изучения (+20 обученному врачу).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!3WPYJILI16Ovwam9",
   "name": "Медицинский механодендрит",
   "type": "cybernetic",
-  "img": "systems/only-war/assets/icons/bionics.svg",
+  "img": "icons/svg/eye.svg",
   "system": {
     "slug": "medicae-mechadendrite",
     "description": "<p>Хирургическое щупальце даёт +10 к «Медике», содержит 6 доз препаратов и останавливает кровопотерю (+10) и ампутации.</p>",

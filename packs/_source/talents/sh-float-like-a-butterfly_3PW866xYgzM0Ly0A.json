@@ -3,7 +3,7 @@
   "_key": "!items!3PW866xYgzM0Ly0A",
   "name": "Порхай как бабочка, жаль как пчела",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-float-like-a-butterfly",
     "description": "<p>Персонаж использует Бонус Ловкости вместо Бонуса Силы при подсчёте урона безоружных ударов и кастетов.</p>",

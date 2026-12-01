@@ -3,7 +3,7 @@
   "_key": "!items!6PqEZjg6wAjP0gjT",
   "name": "Строевая подготовка",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "close-order-drill",
     "description": "<p>Солдаты обучены действовать плотным строем плечом к плечу со своими товарищами.</p>",

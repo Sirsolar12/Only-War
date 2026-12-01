@@ -3,7 +3,7 @@
   "_key": "!items!Vz8K0wKdIsQPArU8",
   "name": "Командирский инфопланшет",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "s6-command-dataslate",
     "description": "<p>Тактический планшет с шифрованной вокс-связью со штабом: даёт +5 к «Командованию» и проверкам «Тактики Империалис».</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!IqCDTTV7FR7Xai1m",
   "name": "Искупите вину кровью!",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "executioner-redeem-by-blood",
     "description": "<p><strong>Приказ Экзекутора (300 ОО, Полное действие):</strong> тест «Командования» или «Запугивания» (+0, −5 за каждого смертника). Товарищи бросаются в отчаянную атаку: враги получают +5 за смертника к атакам по ним и −5 за смертника при атаках по остальным целям (при провале показательная казнь даёт автоуспех с 1к5 СУ).</p>",
@@ -28,33 +28,7 @@
       "page": "20"
     }
   },
-  "effects": [
-    {
-      "_id": "fxWLSVuk1FV34LOO",
-      "_key": "!items.effects!IqCDTTV7FR7Xai1m.fxWLSVuk1FV34LOO",
-      "name": "Искупите вину кровью!",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 14600,
   "ownership": {

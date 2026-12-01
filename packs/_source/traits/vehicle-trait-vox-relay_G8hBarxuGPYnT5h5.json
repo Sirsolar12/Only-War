@@ -3,7 +3,7 @@
   "_key": "!items!G8hBarxuGPYnT5h5",
   "name": "Развёрнутая система вокс-связи",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "vehicle-trait-vox-relay",
     "description": "<p>Мощный командный вокс-ретранслятор пробивает помехи в радиусе десятков километров и даёт +10 к Командованию и вызову артподдержки.</p>",

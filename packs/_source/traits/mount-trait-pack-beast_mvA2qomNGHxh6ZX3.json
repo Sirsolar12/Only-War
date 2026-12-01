@@ -3,7 +3,7 @@
   "_key": "!items!mvA2qomNGHxh6ZX3",
   "name": "Тягловый",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "mount-trait-pack-beast",
     "description": "<p>Удваивает максимальную грузоподъёмность скакуна для перевозки тяжёлого вооружения, боекомплекта и припасов.</p>",

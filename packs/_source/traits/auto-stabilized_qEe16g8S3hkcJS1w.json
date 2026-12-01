@@ -3,7 +3,7 @@
   "_key": "!items!qEe16g8S3hkcJS1w",
   "name": "Автостабилизация",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "auto-stabilized",
     "description": "<p>Тяжёлое оружие существа всегда считается установленным на опору.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!W2b6ypx0t4whijWL",
   "name": "Но там темно!",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "but-it-dark-in-dere",
     "description": "<p>Клаустрофобия огринов: средний (+0) тест Силы Воли, чтобы войти в тесное помещение или бронетранспортёр.</p>",

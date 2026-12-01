@@ -3,7 +3,7 @@
   "_key": "!items!ZnnqEO5xNfWVTJSp",
   "name": "Обмотки плазмомётчика",
   "type": "armour",
-  "img": "systems/only-war/assets/icons/flak-armour.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "s6-plasma-gunner-wraps",
     "description": "<p>Термостойкие асбесто-керамитовые рукавицы и обмотки: снижают урон на руки и корпус от «Перегрева» плазменного оружия на 4 ед.</p>",

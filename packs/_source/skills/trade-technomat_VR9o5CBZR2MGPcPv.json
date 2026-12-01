@@ -3,7 +3,7 @@
   "_key": "!items!VR9o5CBZR2MGPcPv",
   "name": "Ремесло (Техномат)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "trade-technomat",
     "description": "<p>Специализированный навык «Ремесло (Техномат)».</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!SC2LKVhx7lMLqb2f",
   "name": "Голодная пасть",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/biohazard.svg",
   "system": {
     "slug": "bia-mut-hungry-maw",
     "description": "<p>26–30: Челюсти с клыками дают «Природное оружие (Пасть)» со свойством «Разрывающее» и неутолимую тягу к свежему сырому мясу.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!lg6lkyCAp8Nv9bqz",
   "name": "Огнемёт",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "flamer",
     "description": "<p>Огнемёт — стандартное вооружение Арсенала Империума.</p>",

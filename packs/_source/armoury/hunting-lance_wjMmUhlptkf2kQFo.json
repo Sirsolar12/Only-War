@@ -3,7 +3,7 @@
   "_key": "!items!wjMmUhlptkf2kQFo",
   "name": "Охотничье копьё (взрывной наконечник)",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/chainsword.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "hunting-lance",
     "description": "<p>Охотничье копьё (взрывной наконечник) — оружие ближнего боя (+ Бонус Силы к урону).</p>",

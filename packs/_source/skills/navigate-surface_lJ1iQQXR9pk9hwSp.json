@@ -3,7 +3,7 @@
   "_key": "!items!lJ1iQQXR9pk9hwSp",
   "name": "Навигация (Наземная)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "navigate-surface",
     "description": "<p>Специализированное умение «Навигация (Наземная)».</p>",

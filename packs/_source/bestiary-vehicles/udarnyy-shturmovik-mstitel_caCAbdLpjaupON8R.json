@@ -3,7 +3,7 @@
   "_key": "!actors!caCAbdLpjaupON8R",
   "name": "Ударный штурмовик «Мститель»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/aircraft-valkyrie.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "category": "aircraft",
     "locomotion": "aircraft",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!caCAbdLpjaupON8R.R4crRkRTNE0KwQVo",
       "name": "Штурмовая болтерная пушка «Мститель»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "avenger-bolt-cannon",
         "description": "<p>Бортовое вооружение «Штурмовая болтерная пушка «Мститель»» (nose).</p>",
@@ -184,7 +184,7 @@
       "_key": "!actors.items!caCAbdLpjaupON8R.A67CKmIvV1uBydyJ",
       "name": "Крыльевые лазпушки (×2)",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "avenger-lascannons",
         "description": "<p>Бортовое вооружение «Крыльевые лазпушки (×2)» (wingLeft).</p>",
@@ -254,7 +254,7 @@
       "_key": "!actors.items!caCAbdLpjaupON8R.Ff4VJC36OO5DyV4l",
       "name": "Кормовой оборонительный тяжёлый стаббер",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "avenger-tail-stubber",
         "description": "<p>Бортовое вооружение «Кормовой оборонительный тяжёлый стаббер» (tail).</p>",
@@ -320,7 +320,7 @@
       "_key": "!actors.items!caCAbdLpjaupON8R.rjPod5Z6m4hGIXdv",
       "name": "Самолёт",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/wing.svg",
       "system": {
         "slug": "aircraft-trait-aircraft",
         "description": "<p>Самолёт</p>",

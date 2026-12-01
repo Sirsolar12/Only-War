@@ -3,7 +3,7 @@
   "_key": "!items!6deIDPMFc6Q4WHLj",
   "name": "Ряса Экклезиархии / Мантия",
   "type": "armour",
-  "img": "systems/only-war/assets/icons/flak-armour.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "imperial-robes",
     "description": "<p>Бронированная ткань духовных одеяний Министорума.</p>",

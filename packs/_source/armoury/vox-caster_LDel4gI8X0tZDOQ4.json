@@ -3,7 +3,7 @@
   "_key": "!items!LDel4gI8X0tZDOQ4",
   "name": "Ранцевая вокс-станция",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "vox-caster",
     "description": "<p>Дальняя полковая радиостанция с радиусом связи до 100 км и выходом на орбиту.</p>",

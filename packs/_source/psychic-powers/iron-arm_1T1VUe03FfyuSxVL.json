@@ -3,7 +3,7 @@
   "_key": "!items!1T1VUe03FfyuSxVL",
   "name": "Железная рука",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "iron-arm",
     "description": "<p>Рука псайкера обращается в живую сталь: рукопашные атаки наносят 1к10 + (2 × ПР) ударного урона (ББ = 2 × ПР) без Примитивного, позволяет парировать любое оружие (+10 к Парированию).</p>",

@@ -26,8 +26,6 @@ export default class ArmourData extends PhysicalItemData {
         initial: "flak"
       }),
       locations: hitLocationsSchema(4),
-      locationDamage: hitLocationsSchema(0),
-      sealed: new BooleanField({ required: true, initial: false }),
       flakBlastBonus: new BooleanField({ required: true, initial: true }),
       maxAgility: new NumberField({ required: false, nullable: true, integer: true, min: 0, initial: null }),
       powerArmour: new SchemaField({

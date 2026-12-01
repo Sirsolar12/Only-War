@@ -2,7 +2,7 @@
   "_id": "EhnU4p3zPY3FUD5f",
   "_key": "!tables!EhnU4p3zPY3FUD5f",
   "name": "Модификаторы психосилы «Бич Божий» (Табл. 2-4)",
-  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "img": "icons/svg/d20-grey.svg",
   "description": "<p>Модификаторы праведного возмездия Эсхатолога в зависимости от тяжести обстановки (Глава II).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1–2: Спокойная перестрелка (−20)",
       "description": "<p>Отделение в безопасности и ведёт плановый обстрел — гнев Конца времён спит.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "3–5: Ожесточённый бой (+0)",
       "description": "<p>Обычная фронтовая схватка с ранеными по обе стороны.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         3,
@@ -66,7 +66,7 @@
       "name": "6–8: Отчаянная оборона (+10)",
       "description": "<p>Отделение окружено превосходящими силами, товарищ тяжело ранен или пал.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         6,
@@ -93,7 +93,7 @@
       "name": "9–10: Последний рубеж (+20, +2 ПР)",
       "description": "<p>Позиция сокрушена, враг торжествует среди тел павших братьев — «Бич Божий» бьёт в полную мощь!</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         9,

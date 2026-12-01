@@ -3,7 +3,7 @@
   "_key": "!items!B0KuS5MYpQXsDUKF",
   "name": "Сервочереп Сабаторума",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "s6-sabatorum-servo-skull",
     "description": "<p>Специальный бесшумный сервочереп диверсантов с отмычками, глушилкой вокса и микро-зарядом самоликвидации (+10 к Безопасности и Скрытности).</p>",

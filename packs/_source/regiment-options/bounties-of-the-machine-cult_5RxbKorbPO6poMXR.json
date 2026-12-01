@@ -3,7 +3,7 @@
   "_key": "!items!5RxbKorbPO6poMXR",
   "name": "Дары культа Машины",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "bounties-of-the-machine-cult",
     "description": "<p>Древние пакты с Адептус Механикус дают полку бонус +10 ко всем тестам Снабжения на получение силового, плазменного и мельта-оружия.</p>",

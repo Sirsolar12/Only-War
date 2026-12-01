@@ -3,7 +3,7 @@
   "_key": "!actors!732UqMkxdZnONxk5",
   "name": "Ракетная платформа «Мантикора»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/fortification-bunker.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "fortification",
     "locomotion": "stationary",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!732UqMkxdZnONxk5.9QD7RAi1S3j6onlN",
       "name": "Зенитные ракеты «Небесный орёл» (×4)",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "manticore-aa-missiles",
         "description": "<p>Бортовое вооружение «Зенитные ракеты «Небесный орёл» (×4)» (turret).</p>",

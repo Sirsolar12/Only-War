@@ -3,7 +3,7 @@
   "_key": "!items!EKxNBiGcFdQM96Cn",
   "name": "Неутомимый",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-tireless",
     "description": "<p>Позволяет игнорировать штрафы -10 от Усталости, пока число уровней Усталости не превышает порог потери сознания.</p>",

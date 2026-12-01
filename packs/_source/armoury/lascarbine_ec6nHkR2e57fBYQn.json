@@ -3,7 +3,7 @@
   "_key": "!items!ec6nHkR2e57fBYQn",
   "name": "Лазкарабин",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "lascarbine",
     "description": "<p>Лазкарабин — стандартное вооружение Арсенала Империума.</p>",

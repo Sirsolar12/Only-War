@@ -3,7 +3,7 @@
   "_key": "!items!5Jkxiq5UFX8pcrYA",
   "name": "Обесчещенные",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "dishonoured",
     "description": "<p><strong>В поисках искупления (+3 очка полка):</strong> в бою трудный (-10) тест Силы Воли, чтобы отступить или сдать позицию (преодоление приказа приносит 1к5-2 очков безумия, мин. 1).</p>",

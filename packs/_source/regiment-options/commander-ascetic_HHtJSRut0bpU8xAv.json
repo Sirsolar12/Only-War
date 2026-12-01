@@ -3,7 +3,7 @@
   "_key": "!items!HHtJSRut0bpU8xAv",
   "name": "Аскет",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "commander-ascetic",
     "description": "<p><strong>Суровый быт:</strong> командующий презирает излишества и делит лишения с рядовыми бойцами. Личный состав закалён голодом и стужей: полк получает умение «Выживание», бонус +10 к тестам Стойкости против лишений, но штраф −10 на запросы предметов роскоши и комфорта.</p>",

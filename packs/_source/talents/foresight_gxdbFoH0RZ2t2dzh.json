@@ -3,7 +3,7 @@
   "_key": "!items!gxdbFoH0RZ2t2dzh",
   "name": "Дальновидность",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "foresight",
     "description": "<p>10 минут размышлений над проблемой дают бонус +10 к следующему тесту Интеллекта.</p>",

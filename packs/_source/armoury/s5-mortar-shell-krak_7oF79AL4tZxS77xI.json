@@ -3,7 +3,7 @@
   "_key": "!items!7oF79AL4tZxS77xI",
   "name": "Миномётная мина: Бронебойная (Крак)",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "s5-mortar-shell-krak",
     "description": "<p>Кумулятивная мина для поражения крыши БМП и ДОТов сверху (без Взрыва, повышенный пробой).</p>",

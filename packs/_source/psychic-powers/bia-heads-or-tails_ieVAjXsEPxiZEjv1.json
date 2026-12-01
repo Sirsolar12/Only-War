@@ -3,7 +3,7 @@
   "_key": "!items!ieVAjXsEPxiZEjv1",
   "name": "Орёл или решка",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "bia-heads-or-tails",
     "description": "<p>Вмешательство в нити вероятности (Реакция или Частичное действие): псайкер заставляет цель в радиусе действия поменять местами десятки и единицы только что выброшенного к100!</p>",

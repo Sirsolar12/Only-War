@@ -3,7 +3,7 @@
   "_key": "!items!hfUPx6c1PR6x0Ce2",
   "name": "Меткие стрелки",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "sharpshooters",
     "description": "<p>Склонность: Дальний бой и стартовый талант «Меткий выстрел».</p>",

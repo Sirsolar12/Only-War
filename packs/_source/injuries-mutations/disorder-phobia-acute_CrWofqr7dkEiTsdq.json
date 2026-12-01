@@ -3,7 +3,7 @@
   "_key": "!items!CrWofqr7dkEiTsdq",
   "name": "Фобия (Острая)",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "disorder-phobia-acute",
     "description": "<p>Всепоглощающий панический ужас перед объектом фобии: тест Страха (3) при малейшем контакте.</p>",

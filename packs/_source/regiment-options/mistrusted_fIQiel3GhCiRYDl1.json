@@ -3,7 +3,7 @@
   "_key": "!items!fIQiel3GhCiRYDl1",
   "name": "Недостойные доверия",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "mistrusted",
     "description": "<p><strong>Дурная репутация (+3 очка полка):</strong> штраф -10 ко всем тестам Товарищества с другими полками Гвардии, чинами Муниторума и местными властями.</p>",

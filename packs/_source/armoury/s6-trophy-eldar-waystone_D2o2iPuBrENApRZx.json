@@ -3,7 +3,7 @@
   "_key": "!items!D2o2iPuBrENApRZx",
   "name": "Трофей: Осколок камня душ Детей Шипов",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/bones.svg",
   "system": {
     "slug": "s6-trophy-eldar-waystone",
     "description": "<p>Мерцающий ксеносамоцвет корсаров-эльдар или кабалитов (табл. 3-23) — бесценная, но смертельно опасная находка.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!IOlVUoPxhhft2AeS",
   "name": "Безопасность",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "security",
     "description": "<p>Взлом замков и когитаторов, установка и обезвреживание сигнализаций и ловушек.</p>",

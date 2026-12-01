@@ -3,7 +3,7 @@
   "_key": "!items!IGfuTQo47gM7z53G",
   "name": "Патроны «Кровопускатель»",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "bleeder-rounds",
     "description": "<p>Антикоагулянтный состав внутри пули вызывает неминуемую Кровопотерю при ранении живой цели.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!WyqFXRLD2tQ12FQj",
   "name": "Иллюзия",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "bia-illusion",
     "description": "<p>Внушает до ПР целям правдоподобный зрительный, звуковой и осязаемый фантом (модификатор сложности по Таблице 2-3 от +20 за неясный силуэт до −30 за знакомого командира или приказ).</p>",

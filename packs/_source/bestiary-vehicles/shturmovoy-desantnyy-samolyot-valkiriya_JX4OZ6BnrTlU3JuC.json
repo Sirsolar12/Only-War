@@ -3,7 +3,7 @@
   "_key": "!actors!JX4OZ6BnrTlU3JuC",
   "name": "Штурмовой десантный самолёт «Валькирия»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/aircraft-valkyrie.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "category": "aircraft",
     "locomotion": "aircraft",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!JX4OZ6BnrTlU3JuC.ybRsHDJ5jXR5YkuW",
       "name": "Курсовой мультилазер",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "valk-multilaser",
         "description": "<p>Бортовое вооружение «Курсовой мультилазер» (nose).</p>",
@@ -177,7 +177,7 @@
       "_key": "!actors.items!JX4OZ6BnrTlU3JuC.CGjaAptqwNDzmi6x",
       "name": "Блоки неуправляемых ракет (×2)",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "valk-rocket-pods",
         "description": "<p>Бортовое вооружение «Блоки неуправляемых ракет (×2)» (wingLeft).</p>",
@@ -247,7 +247,7 @@
       "_key": "!actors.items!JX4OZ6BnrTlU3JuC.Es7hArGwWJJ4YAm4",
       "name": "Бортовые тяжёлые болтеры (×2)",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "valk-door-bolters",
         "description": "<p>Бортовое вооружение «Бортовые тяжёлые болтеры (×2)» (sponsonLeft).</p>",
@@ -318,7 +318,7 @@
       "_key": "!actors.items!JX4OZ6BnrTlU3JuC.ZJQuDei79dG3BUMy",
       "name": "Самолёт",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/wing.svg",
       "system": {
         "slug": "aircraft-trait-aircraft",
         "description": "<p>Самолёт</p>",
@@ -357,7 +357,7 @@
       "_key": "!actors.items!JX4OZ6BnrTlU3JuC.1XinMaaJwESd8xfY",
       "name": "Режим глиссера",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/wing.svg",
       "system": {
         "slug": "aircraft-trait-skimmer-mode",
         "description": "<p>Режим глиссера</p>",

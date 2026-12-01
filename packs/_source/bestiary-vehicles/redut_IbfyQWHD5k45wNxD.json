@@ -3,7 +3,7 @@
   "_key": "!actors!IbfyQWHD5k45wNxD",
   "name": "Редут",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/fortification-bunker.svg",
+  "img": "icons/svg/castle.svg",
   "system": {
     "category": "fortification",
     "locomotion": "stationary",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!IbfyQWHD5k45wNxD.ZZQYfkqKuQ1shLfD",
       "name": "Укрепление",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/castle.svg",
       "system": {
         "slug": "vehicle-trait-fortification",
         "description": "<p>Укрепление</p>",
@@ -142,7 +142,7 @@
       "_key": "!actors.items!IbfyQWHD5k45wNxD.rrfBsKazuYpC3KhY",
       "name": "Спаренный турболазер или боевые пушки",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "redoubt-turbo-laser",
         "description": "<p>Бортовое вооружение «Спаренный турболазер или боевые пушки» (turret).</p>",

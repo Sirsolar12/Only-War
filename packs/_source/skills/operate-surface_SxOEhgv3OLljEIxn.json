@@ -3,7 +3,7 @@
   "_key": "!items!SxOEhgv3OLljEIxn",
   "name": "Управление (Наземный транспорт)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "operate-surface",
     "description": "<p>Специализированное умение «Управление (Наземный транспорт)».</p>",

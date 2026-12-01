@@ -3,7 +3,7 @@
   "_key": "!actors!OwzjNi9xHJRjxGf3",
   "name": "Химический танк «Гибельный волк»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "ground",
     "locomotion": "tracked",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!OwzjNi9xHJRjxGf3.e7cN5L5wvEkCv55k",
       "name": "Хим-пушка",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "chem-cannon",
         "description": "<p>Бортовое орудие «Хим-пушка».</p>",
@@ -214,7 +214,7 @@
       "_key": "!actors.items!OwzjNi9xHJRjxGf3.RE4ijB8WXyjl1Tub",
       "name": "Курсовой тяжёлый огнемёт",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "hull-heavy-flamer",
         "description": "<p>Бортовое орудие «Курсовой тяжёлый огнемёт».</p>",
@@ -306,7 +306,7 @@
       "_key": "!actors.items!OwzjNi9xHJRjxGf3.lde1DH21Rl8GZoAb",
       "name": "Гусеничная техника",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "tracked-vehicle",
         "description": "<p>Гусеничная техника</p>",

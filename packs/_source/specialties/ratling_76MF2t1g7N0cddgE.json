@@ -3,7 +3,7 @@
   "_key": "!items!76MF2t1g7N0cddgE",
   "name": "Ратлинг",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "ratling",
     "description": "<p>Низкорослый нелюдь-снайпер (+10 Вос, +10 Тов, -10 Вын), непревзойдённый стрелок и полковой добытчик.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!7zK3MV2TVopIlX1x",
   "name": "Лазган булл-пап",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "bullpup-lasgun",
     "description": "<p>Лазган булл-пап — стандартное вооружение Арсенала Империума.</p>",

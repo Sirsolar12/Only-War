@@ -3,7 +3,7 @@
   "_key": "!items!LAUm6LMf4Zat2xDE",
   "name": "Лихач",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-daredevil",
     "description": "<p>Уменьшает число ступеней провала на проваленных проверках «Управления» техникой на величину Бонуса Ловкости.</p>",

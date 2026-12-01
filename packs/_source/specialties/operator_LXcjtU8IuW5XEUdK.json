@@ -3,7 +3,7 @@
   "_key": "!items!LXcjtU8IuW5XEUdK",
   "name": "Водитель",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "operator",
     "description": "<p>Механики-водители и пилоты боевой техники Имперской Гвардии.</p>",

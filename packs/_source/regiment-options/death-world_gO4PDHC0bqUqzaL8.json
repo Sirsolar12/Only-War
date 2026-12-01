@@ -3,7 +3,7 @@
   "_key": "!items!gO4PDHC0bqUqzaL8",
   "name": "Мир смерти",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "death-world",
     "description": "<p><strong>Неграмотные:</strong> говорят на Низком готике, но не умеют читать и писать без изучения умения.</p><p><strong>Недоверие к чужакам:</strong> штраф -10 на социальные тесты в официальной обстановке и с чужаками.</p><p><strong>Стартовые раны:</strong> +2.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!hw2pCKjUJXl2nMQr",
   "name": "Краплёные карты",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "s6-marked-cards",
     "description": "<p>Колода Имперского Таро или солдатских карт с тайным крапом (+10 к «Ловкости рук» и «Обману» в азартных играх на жалованье).</p>",

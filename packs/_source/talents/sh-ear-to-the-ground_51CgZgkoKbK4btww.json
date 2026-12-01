@@ -3,7 +3,7 @@
   "_key": "!items!51CgZgkoKbK4btww",
   "name": "Ухо востро",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-ear-to-the-ground",
     "description": "<p>Даёт +10 к проверкам «Торговли» и «Сбора информации» в полку и помогает скрывать неофициальные сделки от комиссариата.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!mUs8aCmbT09lKzt1",
   "name": "Миномётная мина: Дымовая",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "s5-mortar-shell-smoke",
     "description": "<p>Ставит плотную дымовую завесу радиусом 6 метров на 2к10 раундов.</p>",

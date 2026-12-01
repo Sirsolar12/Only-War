@@ -169,13 +169,8 @@ export default class CharacterData extends CreatureActorData {
     this.comrade.canAct = this.comrade.hasComrade && this.comrade.state !== "dead";
     this.comrade.inCohesion = this.comrade.canAct && this.comrade.cohesion;
 
-    // Encumbrance (Table 1-7: SB + TB, plus Pack Mule +TB bonus if owned)
-    const hasPackMule = [...(this.parent?.items ?? [])].some(
-      i => i.type === "talent" && i.system?.slug === "sh-pack-mule"
-    );
-    const sbPlusTb = this.characteristics.s.bonus
-      + this.characteristics.t.bonus
-      + (hasPackMule ? this.characteristics.t.bonus : 0);
+    // Encumbrance (Table 1-7: SB + TB)
+    const sbPlusTb = this.characteristics.s.bonus + this.characteristics.t.bonus;
     const limits = computeCarryingCapacity(sbPlusTb);
     let carriedWeight = 0;
     let totalWeight = 0;

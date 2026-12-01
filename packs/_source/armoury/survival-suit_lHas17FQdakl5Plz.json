@@ -3,7 +3,7 @@
   "_key": "!items!lHas17FQdakl5Plz",
   "name": "Костюм выживания",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "survival-suit",
     "description": "<p>Защищает от экстремальной жары и лютых морозов (+20 к Выносливости).</p>",

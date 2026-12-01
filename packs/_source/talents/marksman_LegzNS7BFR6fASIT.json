@@ -3,7 +3,7 @@
   "_key": "!items!LegzNS7BFR6fASIT",
   "name": "Меткий стрелок",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "marksman",
     "description": "<p>Персонаж не получает штрафов за стрельбу на дальней и предельной дистанции.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!keWG6xSfpZcJ3XP3",
   "name": "Тяжёлый стаббер",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "heavy-stubber",
     "description": "<p>Тяжёлый стаббер — стандартное вооружение Арсенала Империума.</p>",

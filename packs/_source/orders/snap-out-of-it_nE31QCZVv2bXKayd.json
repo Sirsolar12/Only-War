@@ -3,7 +3,7 @@
   "_key": "!items!nE31QCZVv2bXKayd",
   "name": "Встать, трусы!",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "snap-out-of-it",
     "description": "<p>Общий приказ (средний +0 тест Командования или Запугивания): все слышащие Сержанта товарищи сбрасывают эффекты страха и подавления огнём.</p>",
@@ -28,33 +28,7 @@
       "page": "80"
     }
   },
-  "effects": [
-    {
-      "_id": "BkmEEnFrqQe6XIuB",
-      "_key": "!items.effects!nE31QCZVv2bXKayd.BkmEEnFrqQe6XIuB",
-      "name": "Встать, трусы!",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 700,
   "ownership": {

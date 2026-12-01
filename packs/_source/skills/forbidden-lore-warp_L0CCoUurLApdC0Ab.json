@@ -3,7 +3,7 @@
   "_key": "!items!L0CCoUurLApdC0Ab",
   "name": "Запретное знание (Варп)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "forbidden-lore-warp",
     "description": "<p>Специализированное умение «Запретное знание (Варп)».</p>",

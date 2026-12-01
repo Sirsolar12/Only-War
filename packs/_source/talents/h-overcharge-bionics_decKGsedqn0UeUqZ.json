@@ -3,7 +3,7 @@
   "_key": "!items!decKGsedqn0UeUqZ",
   "name": "Разгон аугментики",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-overcharge-bionics",
     "description": "<p>Перегрузка бионических конечностей или механодендритов временно даёт «Сверхъестественную Силу» или «Ловкость» (+2).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!X6fUKxZFGIjxQ4qd",
   "name": "Кавалерийское копьё",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/chainsword.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "s5-cavalry-spear",
     "description": "<p>Длинное стальное копьё для конного натиска (получает бонус ББ при атаке с разбегу).</p>",

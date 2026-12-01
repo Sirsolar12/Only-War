@@ -3,7 +3,7 @@
   "_key": "!items!bE0CVXwvZrGjBse3",
   "name": "Микро-бусина (Личный вокс)",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "micro-bead",
     "description": "<p>Внутриушной переговорный приёмопередатчик с дальностью связи до 1 километра.</p>",

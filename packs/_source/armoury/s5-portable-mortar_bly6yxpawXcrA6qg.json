@@ -3,7 +3,7 @@
   "_key": "!items!bly6yxpawXcrA6qg",
   "name": "Миномёт (переносной пехотный)",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/bolter.svg",
+  "img": "icons/svg/gun.svg",
   "system": {
     "slug": "s5-portable-mortar",
     "description": "<p>Лёгкий ротный миномёт для навесного поражения целей за укрытиями и в окопах.</p>",

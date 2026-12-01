@@ -3,7 +3,7 @@
   "_key": "!items!jMr2CkYY7PRvxq3Z",
   "name": "Амбидекстрия",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "ambidextrous",
     "description": "<p>Одинаково хорошее владение обеими руками; в сочетании с «Парным оружием» снижает штраф до -10.</p>",

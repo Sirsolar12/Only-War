@@ -3,7 +3,7 @@
   "_key": "!items!vOfiWHozvn20qPoJ",
   "name": "Десантный полк",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "drop-troops",
     "description": "<p>Узкоспециализированные воздушно-десантные части, высаживающиеся на гравишютах глубоко в тыл врага.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!Ue1zVi1SJf3Sz9US",
   "name": "Модификация самолёта: Пикт-писец",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "slug": "s6-air-pict-recorder",
     "description": "<p>Фотокинопулемёт и разведывательный регистратор для подтверждения воздушных побед и аэрофотосъёмки позиций врага (+10 к разведке).</p>",

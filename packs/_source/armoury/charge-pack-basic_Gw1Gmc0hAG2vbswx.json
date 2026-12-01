@@ -3,7 +3,7 @@
   "_key": "!items!Gw1Gmc0hAG2vbswx",
   "name": "Батарея (основная лазгана)",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "charge-pack-basic",
     "description": "<p>Стандартная энергетическая батарея на 60 выстрелов лазгана М36 или лазкарабина.</p>",

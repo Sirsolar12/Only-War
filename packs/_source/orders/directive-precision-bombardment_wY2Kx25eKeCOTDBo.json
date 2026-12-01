@@ -3,7 +3,7 @@
   "_key": "!items!wY2Kx25eKeCOTDBo",
   "name": "Директива: Совершение высокоточного обстрела",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "directive-precision-bombardment",
     "description": "<p>Улучшенная директива: когитаторная наводка даёт юпитерскому сервитору +10 к ДБ и отменяет штраф стрельбы по целям в укрытии или ближнем бою.</p>",
@@ -28,33 +28,7 @@
       "page": "97"
     }
   },
-  "effects": [
-    {
-      "_id": "3pmWS1nI5ogtsRdR",
-      "_key": "!items.effects!wY2Kx25eKeCOTDBo.3pmWS1nI5ogtsRdR",
-      "name": "Директива: Совершение высокоточного обстрела",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 13700,
   "ownership": {

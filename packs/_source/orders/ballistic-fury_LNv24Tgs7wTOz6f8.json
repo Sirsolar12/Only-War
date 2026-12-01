@@ -3,7 +3,7 @@
   "_key": "!items!LNv24Tgs7wTOz6f8",
   "name": "Бешеный стрелок",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "ballistic-fury",
     "description": "<p>Пушкарь может стрелять из любого тяжёлого оружия без «Огриноустойчивого» (игнорируя «Неуклюжий»), но при осечке рискует повредить оружие в кулаках.</p>",
@@ -28,33 +28,7 @@
       "page": "60"
     }
   },
-  "effects": [
-    {
-      "_id": "SazXDS3C5G7WaCp9",
-      "_key": "!items.effects!LNv24Tgs7wTOz6f8.SazXDS3C5G7WaCp9",
-      "name": "Бешеный стрелок",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 7200,
   "ownership": {

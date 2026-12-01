@@ -3,7 +3,7 @@
   "_key": "!items!Ab49BEDlcgjQ6Kdq",
   "name": "Дитя ночи",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/biohazard.svg",
   "system": {
     "slug": "bia-mut-child-of-night",
     "description": "<p>41–45: Бледная кожа и мерцающие глаза дают «Ночное зрение» и +1 к Инициативе во тьме, но пребывание под солнцем вызывает Усталость каждый час.</p>",

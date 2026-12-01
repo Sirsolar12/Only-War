@@ -3,7 +3,7 @@
   "_key": "!items!euqWLBLoaepl2m00",
   "name": "Нервный",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "mount-trait-skittish",
     "description": "<p>Боится громких взрывов и пламени: накладывает штраф -10 на тесты против Подавления и Страха без шор.</p>",

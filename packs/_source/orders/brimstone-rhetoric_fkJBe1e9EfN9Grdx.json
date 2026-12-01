@@ -3,7 +3,7 @@
   "_key": "!items!fkJBe1e9EfN9Grdx",
   "name": "Пламенная риторика",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "brimstone-rhetoric",
     "description": "<p>Союзники в контакте с товарищем проповедника добавляют +2 к критическому урону огненным, цепным и освящённым оружием.</p>",
@@ -28,33 +28,7 @@
       "page": "84"
     }
   },
-  "effects": [
-    {
-      "_id": "qPM5V4eMQpksNiy4",
-      "_key": "!items.effects!fkJBe1e9EfN9Grdx.qPM5V4eMQpksNiy4",
-      "name": "Пламенная риторика",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 8700,
   "ownership": {

@@ -3,7 +3,7 @@
   "_key": "!actors!6yn223vgMuBrYs5G",
   "name": "Мирный житель",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/mystery-man.svg",
   "system": {
     "classification": "troop",
     "characteristics": {
@@ -145,7 +145,7 @@
       "_key": "!actors.items!6yn223vgMuBrYs5G.Jmf6jZtcC3V6LCka",
       "name": "Дубинка или рабочий инструмент",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/chainsword.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "improvised-club",
         "description": "<p>Дубинка или рабочий инструмент</p>",
@@ -213,7 +213,7 @@
       "_key": "!actors.items!6yn223vgMuBrYs5G.O3NRvRJqFR3K9htZ",
       "name": "Ремесло (Колонист)",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-trade-Колонист",
         "description": "<p>Ремесло (Колонист)</p>",

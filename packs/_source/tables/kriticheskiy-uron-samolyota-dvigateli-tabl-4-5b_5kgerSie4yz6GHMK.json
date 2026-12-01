@@ -2,7 +2,7 @@
   "_id": "5kgerSie4yz6GHMK",
   "_key": "!tables!5kgerSie4yz6GHMK",
   "name": "Критический урон самолёта: Двигатели (Табл. 4-5б)",
-  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "img": "icons/svg/d20-grey.svg",
   "description": "<p>Критические попадания в турбины и топливные магистрали самолёта («Аэронавтика Империалис», Табл. 4-5).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1–2: Чёрный дымный шлейф",
       "description": "<p>Заметность машины возрастает (+10 зениткам и перехватчикам врага).</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "3–4: Падение тяги",
       "description": "<p>Тактическая и крейсерская скорость снижены на четверть; «Форсаж» невозможен.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         3,
@@ -66,7 +66,7 @@
       "name": "5–6: Пожар в мотогондоле!",
       "description": "<p>Самолёт объят пламенем («Пожар»): получает 1к10 урона Прочности каждый раунд без экстренного пикирования или системы пожаротушения.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         5,
@@ -93,7 +93,7 @@
       "name": "7–8: Заглохшая турбина",
       "description": "<p>Скорость ополовинена, самолёт принудительно теряет по 1 эшелону высоты каждый раунд!</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         7,
@@ -120,7 +120,7 @@
       "name": "9+: Взрыв двигателя и топливных баков!",
       "description": "<p>Огненный шар в небесах! Машина разваливается в воздухе — у экипажа есть одно Свободное действие на катапультирование (−20)!</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         9,

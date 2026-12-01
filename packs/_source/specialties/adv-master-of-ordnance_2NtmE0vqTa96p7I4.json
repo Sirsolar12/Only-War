@@ -3,7 +3,7 @@
   "_key": "!items!2NtmE0vqTa96p7I4",
   "name": "Мастер-артиллерист",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "adv-master-of-ordnance",
     "description": "<p><strong>Продвинутая гвардейская специальность («Молот Императора»).</strong> Передовой корректировщик и мастер навесного огня, наводящий на врага миномётные залпы, гаубичные батареи и орбитальные удары.</p>",

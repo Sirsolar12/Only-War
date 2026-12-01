@@ -3,7 +3,7 @@
   "_key": "!items!jni4io5hhxGu0tft",
   "name": "Миномётная мина: Фугасно-осколочная (Фраг)",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "s5-mortar-shell-frag",
     "description": "<p>Стандартная осколочно-фугасная мина для пехотных миномётов и «Тадд-ганов».</p>",

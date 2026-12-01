@@ -3,7 +3,7 @@
   "_key": "!items!VZ0p7Oc0H748ztgs",
   "name": "Внутренний энергорезервуар",
   "type": "cybernetic",
-  "img": "systems/only-war/assets/icons/bionics.svg",
+  "img": "icons/svg/eye.svg",
   "system": {
     "slug": "internal-reservoir",
     "description": "<p>Позволяет накапливать заряд катушки потенции без получения усталости раз в сутки.</p>",

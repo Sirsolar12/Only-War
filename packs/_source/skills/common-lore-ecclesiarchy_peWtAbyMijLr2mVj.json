@@ -3,7 +3,7 @@
   "_key": "!items!peWtAbyMijLr2mVj",
   "name": "Обыденное знание (Экклезиархия)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "common-lore-ecclesiarchy",
     "description": "<p>Специализированное умение «Обыденное знание (Экклезиархия)».</p>",

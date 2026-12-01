@@ -3,7 +3,7 @@
   "_key": "!items!WQ1eD63lX9Xp5AD2",
   "name": "Игольчатая снайперская винтовка",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "needle-rifle",
     "description": "<p>Игольчатая снайперская винтовка — стандартное вооружение Арсенала Империума.</p>",

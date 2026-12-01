@@ -3,7 +3,7 @@
   "_key": "!items!98w7ZP31cFfFDfg7",
   "name": "Пламя узнает своих",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "bia-flame-knows-its-own",
     "description": "<p>Псайкер подчиняет пламя вокруг себя: союзники в радиусе действия могут проходить сквозь бушующий огонь и попадать под струи дружественных огнемётов, не получая урона и не загораясь.</p>",

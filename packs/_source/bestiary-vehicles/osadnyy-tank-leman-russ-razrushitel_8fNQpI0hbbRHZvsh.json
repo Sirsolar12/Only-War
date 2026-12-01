@@ -3,7 +3,7 @@
   "_key": "!actors!8fNQpI0hbbRHZvsh",
   "name": "Осадный танк «Леман Русс Разрушитель»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "ground",
     "locomotion": "tracked",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!8fNQpI0hbbRHZvsh.RM7NKYH6K6xva7P9",
       "name": "Осадное орудие «Разрушитель»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "demolisher-cannon",
         "description": "<p>Бортовое орудие «Осадное орудие «Разрушитель»».</p>",
@@ -211,7 +211,7 @@
       "_key": "!actors.items!8fNQpI0hbbRHZvsh.qMMXWAikz8fYz964",
       "name": "Бортовые спонсонные мультимельты",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/plasma.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "sponson-multi-meltas",
         "description": "<p>Бортовое орудие «Бортовые спонсонные мультимельты».</p>",
@@ -304,7 +304,7 @@
       "_key": "!actors.items!8fNQpI0hbbRHZvsh.dWeRjo8KbB7t3Ygh",
       "name": "Гусеничная техника",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "tracked-vehicle",
         "description": "<p>Гусеничная техника</p>",
@@ -343,7 +343,7 @@
       "_key": "!actors.items!8fNQpI0hbbRHZvsh.FKIfNHuPmyIvNVnS",
       "name": "Усиленная броня",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "reinforced-armour",
         "description": "<p>Усиленная броня</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!ZcQ8aW7L9dMLcRXC",
   "name": "Проклятая судьба",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "malignancy-ill-fortuned",
     "description": "<p>Когда персонаж тратит Очко Судьбы, при броске 7–10 на 1к10 оно сгорает без какого-либо эффекта.</p>",

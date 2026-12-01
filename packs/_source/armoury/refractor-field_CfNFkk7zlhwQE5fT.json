@@ -3,7 +3,7 @@
   "_key": "!items!CfNFkk7zlhwQE5fT",
   "name": "Преломляющее поле (Рефрактор)",
   "type": "armour",
-  "img": "systems/only-war/assets/icons/flak-armour.svg",
+  "img": "icons/svg/aura.svg",
   "system": {
     "slug": "refractor-field",
     "description": "<p>Генератор энергетического ореола с Защитным рейтингом 30 (перегрузка на 01–10).</p>",

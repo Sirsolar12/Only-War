@@ -3,7 +3,7 @@
   "_key": "!items!IGaIEBqpoT76Oc43",
   "name": "Механизм перезарядки защитных полей",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "s6-force-field-recharger",
     "description": "<p>Конденсаторный блок Механикус, позволяющий перезарядить перегрузившееся защитное поле за 1 минуту (тест «Технологии» +0) вместо часов отдыха.</p>",

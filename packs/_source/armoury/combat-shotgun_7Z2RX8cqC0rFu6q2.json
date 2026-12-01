@@ -3,7 +3,7 @@
   "_key": "!items!7Z2RX8cqC0rFu6q2",
   "name": "Боевой дробовик",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "combat-shotgun",
     "description": "<p>Боевой дробовик — стандартное вооружение Арсенала Империума.</p>",

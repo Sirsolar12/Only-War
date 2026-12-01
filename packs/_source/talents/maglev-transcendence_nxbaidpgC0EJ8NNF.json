@@ -3,7 +3,7 @@
   "_key": "!items!nxbaidpgC0EJ8NNF",
   "name": "Левитационная трансценденция",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "maglev-transcendence",
     "description": "<p>Позволяет парить в воздухе 2к10 + БВ минут дважды между перезарядками и получать «Парящее (6)».</p>",

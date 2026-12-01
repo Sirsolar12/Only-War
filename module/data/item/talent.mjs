@@ -19,7 +19,6 @@ export default class TalentData extends BaseItemData {
     return {
       ...baseItemSchema(),
       tier: new NumberField({ required: true, nullable: false, integer: true, min: 1, max: 3, initial: 1 }),
-      ruleKey: new StringField({ required: true, blank: true, initial: "" }),
       aptitude1: new StringField({
         required: true,
         blank: false,

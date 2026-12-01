@@ -3,7 +3,7 @@
   "_key": "!actors!D3iGM6NwRmLGpNwE",
   "name": "БРЭМ «Атлас»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "ground",
     "locomotion": "tracked",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!D3iGM6NwRmLGpNwE.vAnO1IOfbH1VFKqv",
       "name": "Курсовой тяжёлый болтер",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "hull-heavy-bolter",
         "description": "<p>Бортовое орудие «Курсовой тяжёлый болтер».</p>",
@@ -208,7 +208,7 @@
       "_key": "!actors.items!D3iGM6NwRmLGpNwE.LhV0PBB5ihwH2qg1",
       "name": "Гусеничная техника",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "tracked-vehicle",
         "description": "<p>Гусеничная техника</p>",
@@ -247,7 +247,7 @@
       "_key": "!actors.items!D3iGM6NwRmLGpNwE.rvNgAubUHMSATDWo",
       "name": "Машина поддержки",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "vehicle-trait-support-vehicle",
         "description": "<p>Машина поддержки</p>",

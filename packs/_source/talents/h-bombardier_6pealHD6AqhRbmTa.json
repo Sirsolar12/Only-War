@@ -3,7 +3,7 @@
   "_key": "!items!6pealHD6AqhRbmTa",
   "name": "Бомбардир",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-bombardier",
     "description": "<p>Даёт +10 к стрельбе из пусковых установок и метанию взрывчатки и уменьшает дистанцию сноса на Бонус Интеллекта метров.</p>",

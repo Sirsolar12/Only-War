@@ -3,7 +3,7 @@
   "_key": "!items!g6O8OoCpG51ZXJ0t",
   "name": "Воздушный манёвр: Иммельман",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "slug": "aerial-immelmann",
     "description": "<p><strong>Воздушный манёвр (−20, Полное действие):</strong> полупетля с переворотом через крыло! При успехе самолёт набирает 1 эшелон высоты и разворачивается на 180° на месте, сбрасывая преследователя с хвоста.</p>",
@@ -28,33 +28,7 @@
       "page": "128"
     }
   },
-  "effects": [
-    {
-      "_id": "YP5KZeavgXr5qSCf",
-      "_key": "!items.effects!g6O8OoCpG51ZXJ0t.YP5KZeavgXr5qSCf",
-      "name": "Воздушный манёвр: Иммельман",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 16900,
   "ownership": {

@@ -3,7 +3,7 @@
   "_key": "!items!NbUEPyuE4d9IAgOy",
   "name": "Факел",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/chainsword.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "s6-torch",
     "description": "<p>Пропитанный смолой или прометием факел: освещает 10 м и поджигает цели в рукопашной.</p>",

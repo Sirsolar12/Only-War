@@ -3,7 +3,7 @@
   "_key": "!items!PE0hXoy6CXcUazbn",
   "name": "Гранатомёт",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/bolter.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "grenade-launcher",
     "description": "<p>Гранатомёт — стандартное вооружение Арсенала Империума.</p>",

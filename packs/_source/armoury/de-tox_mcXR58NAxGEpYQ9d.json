@@ -3,7 +3,7 @@
   "_key": "!items!mcXR58NAxGEpYQ9d",
   "name": "Детокс",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "de-tox",
     "description": "<p>Немедленно снимает действие всех наркотиков, ядов и токсинов (оглушает на 1к10 - БВ раундов).</p>",

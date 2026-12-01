@@ -3,7 +3,7 @@
   "_key": "!items!4COSKYzpE3SiawGQ",
   "name": "Модификация машины: Камуфляжная сеть",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "s5-veh-camo-netting",
     "description": "<p>Неподвижная замаскированная машина накладывает на врагов штраф -30 к Бдительности и -20 к стрельбе с дальней дистанции.</p>",

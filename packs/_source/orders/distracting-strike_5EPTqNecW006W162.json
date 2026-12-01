@@ -3,7 +3,7 @@
   "_key": "!items!5EPTqNecW006W162",
   "name": "Отвлекающий удар",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "distracting-strike",
     "description": "<p>Ложный выпад товарища позволяет персонажу совершить действие «Финт» в качестве Свободного действия в этом ходу.</p>",
@@ -28,33 +28,7 @@
       "page": "96"
     }
   },
-  "effects": [
-    {
-      "_id": "CyfHDcjXVmR942cp",
-      "_key": "!items.effects!5EPTqNecW006W162.CyfHDcjXVmR942cp",
-      "name": "Отвлекающий удар",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 9400,
   "ownership": {

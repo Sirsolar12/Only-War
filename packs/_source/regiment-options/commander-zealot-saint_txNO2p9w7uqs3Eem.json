@@ -3,7 +3,7 @@
   "_key": "!items!txNO2p9w7uqs3Eem",
   "name": "Святоша",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "commander-zealot-saint",
     "description": "<p><strong>Благочестивое рвение:</strong> день полка начинается и заканчивается совместными молитвами Богу-Императору. Бойцы получают знания Имперской веры и Экклезиархии, а также талант «Ненависть (Еретики)».</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!uLrzLNr1iQuzOIyN",
   "name": "Феодальный мир",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "feudal-world",
     "description": "<p><strong>Рыцарская выучка и сословность:</strong> неграмотны на старте, с подозрением относятся к сложной технике (-10 к Технологии), но закалены клинковой войной.</p><p><strong>Стартовые раны:</strong> +1.</p>",

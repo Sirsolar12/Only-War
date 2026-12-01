@@ -3,7 +3,7 @@
   "_key": "!items!Sj7mPwU9RXRCEh9x",
   "name": "Долг превыше рассудка",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "bia-duty-over-sanity",
     "description": "<p>Слово эсхатолога заглушает боль и ужас: до ПР союзников в радиусе действия полностью игнорируют эффекты Оглушения, Подавления огнём, Усталости и потери конечностей, продолжая сражаться любой ценой (получая 1 Безумие по окончании).</p>",

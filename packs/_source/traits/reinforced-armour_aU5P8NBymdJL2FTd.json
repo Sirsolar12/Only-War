@@ -3,7 +3,7 @@
   "_key": "!items!aU5P8NBymdJL2FTd",
   "name": "Тяжелобронированный",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "reinforced-armour",
     "description": "<p>Ополовинивает величину получаемого критического урона (округление вверх, кроме праведного гнева).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!hwUTiokRz47Vj7wZ",
   "name": "Памятка имперского гвардейца",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "uplifting-primer",
     "description": "<p>Священный устав Департаменто Муниторум (утеря карается расстрелом!).</p>",

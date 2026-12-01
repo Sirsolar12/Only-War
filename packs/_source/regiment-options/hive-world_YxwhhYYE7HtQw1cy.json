@@ -3,7 +3,7 @@
   "_key": "!items!YxwhhYYE7HtQw1cy",
   "name": "Мир-улей",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "hive-world",
     "description": "<p><strong>Привычка к толпе:</strong> толпа не считается пересечённой местностью.</p><p><strong>Привязанный к улью:</strong> -10 на тесты Выживания вне искусственных сооружений.</p><p><strong>Стартовые раны:</strong> -1.</p>",

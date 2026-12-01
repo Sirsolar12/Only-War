@@ -7,10 +7,7 @@ import BaseOnlyWarActorSheet from "./base-actor-sheet.mjs";
 export default class NpcSheet extends BaseOnlyWarActorSheet {
   static DEFAULT_OPTIONS = {
     classes: ["npc"],
-    position: { width: 740, height: 740 },
-    actions: {
-      convertToHorde: NpcSheet.#onConvertToHorde
-    }
+    position: { width: 720, height: 700 }
   };
 
   static PARTS = {
@@ -68,15 +65,5 @@ export default class NpcSheet extends BaseOnlyWarActorSheet {
       }
     }
     return context;
-  }
-
-  static async #onConvertToHorde(_event, target) {
-    if (!this.isEditable) return;
-    const mag = Math.max(10, Number(target.dataset.mag || 30));
-    await this.actor.update({
-      "system.horde.enabled": true,
-      "system.horde.magnitude.value": mag,
-      "system.horde.magnitude.max": mag
-    });
   }
 }

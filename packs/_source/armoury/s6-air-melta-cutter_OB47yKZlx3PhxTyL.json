@@ -3,7 +3,7 @@
   "_key": "!items!OB47yKZlx3PhxTyL",
   "name": "Модификация самолёта: Мельта-заряд",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "slug": "s6-air-melta-cutter",
     "description": "<p>Аварийный пиро-мельта-заряд для мгновенного уничтожения секретных когитаторов сбитой машины или прожигания фонаря кабины.</p>",

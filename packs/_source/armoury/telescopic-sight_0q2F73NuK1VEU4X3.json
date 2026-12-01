@@ -3,7 +3,7 @@
   "_key": "!items!0q2F73NuK1VEU4X3",
   "name": "Оптический прицел",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "telescopic-sight",
     "description": "<p>При полном действии «Прицеливания» отменяет штрафы за дальнюю и предельную дистанцию.</p>",

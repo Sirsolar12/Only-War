@@ -3,7 +3,7 @@
   "_key": "!items!C0TXUExAv8jao2l2",
   "name": "Безумный натиск",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-wild-charge",
     "description": "<p>Сокрушительная инерция: враги получают штраф -20 на попытки Уклонения или Парирования атаки персонажа с «Натиска».</p>",

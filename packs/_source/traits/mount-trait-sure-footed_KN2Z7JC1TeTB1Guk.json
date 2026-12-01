@@ -3,7 +3,7 @@
   "_key": "!items!KN2Z7JC1TeTB1Guk",
   "name": "Приспособленный",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "mount-trait-sure-footed",
     "description": "<p>Скакун игнорирует штрафы пересечённой местности в родном ландшафте (горы, джунгли, пустыни или снега).</p>",

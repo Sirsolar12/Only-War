@@ -3,7 +3,7 @@
   "_key": "!actors!N0p9SaqiJunI3ZHp",
   "name": "Моторная лодка",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/anchor.svg",
   "system": {
     "category": "ground",
     "locomotion": "watercraft",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!N0p9SaqiJunI3ZHp.pm4nxsmdiYKxLw5n",
       "name": "Носовой вертлюжный тяжёлый стаббер",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "boat-pintle-stubber",
         "description": "<p>Бортовое вооружение «Носовой вертлюжный тяжёлый стаббер» (nose).</p>",
@@ -169,7 +169,7 @@
       "_key": "!actors.items!N0p9SaqiJunI3ZHp.PEGFUCJF6XhGoBEu",
       "name": "Корабль",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/castle.svg",
       "system": {
         "slug": "vehicle-trait-watercraft",
         "description": "<p>Корабль</p>",

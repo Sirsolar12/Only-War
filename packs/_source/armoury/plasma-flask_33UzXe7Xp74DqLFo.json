@@ -3,7 +3,7 @@
   "_key": "!items!33UzXe7Xp74DqLFo",
   "name": "Плазменная колба",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "plasma-flask",
     "description": "<p>Магнитная колба водородного топлива для плазменного оружия.</p>",

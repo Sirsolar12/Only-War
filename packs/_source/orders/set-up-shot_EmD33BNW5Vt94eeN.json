@@ -3,7 +3,7 @@
   "_key": "!items!EmD33BNW5Vt94eeN",
   "name": "Отвлекающий выстрел",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "set-up-shot",
     "description": "<p>Товарищ отвлекает цель выстрелом: от следующей дистанционной атаки Ратлинга нельзя уклониться.</p>",
@@ -28,33 +28,7 @@
       "page": "90"
     }
   },
-  "effects": [
-    {
-      "_id": "jMxcfe5VeubnwIGl",
-      "_key": "!items.effects!EmD33BNW5Vt94eeN.jMxcfe5VeubnwIGl",
-      "name": "Отвлекающий выстрел",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 2100,
   "ownership": {

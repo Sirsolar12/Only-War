@@ -3,7 +3,7 @@
   "_key": "!items!CVPjTrtPow07e156",
   "name": "Прыжковый ранец",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "jump-pack",
     "description": "<p>Реактивный ранец даёт «Летун (12)» короткими прыжками при умении Управления (Воздушный).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!Co0Jwd88AMaJhVbu",
   "name": "Первоклассный стрелок",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-crack-shot-ace",
     "description": "<p>Раз за бой позволяет совершить Частичное «Прицеливание» как Свободное действие при стрельбе оружием выбранной группы.</p>",

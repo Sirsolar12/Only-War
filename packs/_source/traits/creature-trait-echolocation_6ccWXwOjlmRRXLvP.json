@@ -3,7 +3,7 @@
   "_key": "!items!6ccWXwOjlmRRXLvP",
   "name": "Эхолокация",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/aura.svg",
   "system": {
     "slug": "creature-trait-echolocation",
     "description": "<p>Ориентация по отражённому звуку и шелесту Варпа позволяет действовать в полной темноте и при слепоте в радиусе 30 метров.</p>",

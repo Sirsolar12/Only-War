@@ -3,7 +3,7 @@
   "_key": "!items!KfAOin7yPUEBizMJ",
   "name": "Усиленная конденсаторная катушка",
   "type": "cybernetic",
-  "img": "systems/only-war/assets/icons/bionics.svg",
+  "img": "icons/svg/eye.svg",
   "system": {
     "slug": "s5-potentia-coil",
     "description": "<p>Мощный электромагнитный реактор Механикус для питания интегрированного оружия Станков и левитационных систем.</p>",

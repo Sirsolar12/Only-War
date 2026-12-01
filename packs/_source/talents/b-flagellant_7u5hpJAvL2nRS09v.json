@@ -3,7 +3,7 @@
   "_key": "!items!7u5hpJAvL2nRS09v",
   "name": "Флагеллант",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "b-flagellant",
     "description": "<p>Ежедневное самобичевание (1к5 урона без брони) даёт бонус +10 к тестам Силы Воли против Страха, Соблазнов и Порчи на сутки.</p>",

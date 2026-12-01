@@ -3,7 +3,7 @@
   "_key": "!items!bckhAm5Q04MPjIVW",
   "name": "Автопушка",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "autocannon",
     "description": "<p>Автопушка — стандартное вооружение Арсенала Империума.</p>",

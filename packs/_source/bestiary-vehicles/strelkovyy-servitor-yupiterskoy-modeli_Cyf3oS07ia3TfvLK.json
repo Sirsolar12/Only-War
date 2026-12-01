@@ -3,7 +3,7 @@
   "_key": "!actors!Cyf3oS07ia3TfvLK",
   "name": "Стрелковый сервитор юпитерской модели",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!Cyf3oS07ia3TfvLK.vTFYRLIkClIDaoWq",
       "name": "Встроенный тяжёлый болтер",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "integrated-heavy-bolter",
         "description": "<p>Встроенный тяжёлый болтер</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!Cyf3oS07ia3TfvLK.ScVB6cV6M8gGOp90",
       "name": "Бронепластины Юпитера (Машина 4)",
       "type": "armour",
-      "img": "systems/only-war/assets/icons/flak-armour.svg",
+      "img": "icons/svg/shield.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Бронепластины Юпитера (Машина 4)</p>",
@@ -300,7 +300,7 @@
       "_key": "!actors.items!Cyf3oS07ia3TfvLK.JQhahNZr4v9LJtUK",
       "name": "Машина",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "machine",
         "description": "<p>Машина</p>",
@@ -339,7 +339,7 @@
       "_key": "!actors.items!Cyf3oS07ia3TfvLK.d1s2WE27DZGjHxcr",
       "name": "Автостабилизация",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "auto-stabilised",
         "description": "<p>Автостабилизация</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!nvhX90NI7Bmw4IjB",
   "name": "Светосфера / Фонарь",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "glow-globe",
     "description": "<p>Освещает радиус 12 метров ярким ровным светом в течение 5 часов.</p>",

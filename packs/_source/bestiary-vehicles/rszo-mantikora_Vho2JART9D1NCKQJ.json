@@ -3,7 +3,7 @@
   "_key": "!actors!Vho2JART9D1NCKQJ",
   "name": "РСЗО «Мантикора»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "artillery",
     "locomotion": "tracked",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!Vho2JART9D1NCKQJ.LyCMeIfITdBQVrnm",
       "name": "Ракеты «Грозовой орёл» (4 пуска)",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "storm-eagle-rockets",
         "description": "<p>Бортовое орудие «Ракеты «Грозовой орёл» (4 пуска)».</p>",
@@ -206,7 +206,7 @@
       "_key": "!actors.items!Vho2JART9D1NCKQJ.ANAX7M2vbt4o7EcO",
       "name": "Курсовой тяжёлый болтер",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "hull-heavy-bolter",
         "description": "<p>Бортовое орудие «Курсовой тяжёлый болтер».</p>",
@@ -295,7 +295,7 @@
       "_key": "!actors.items!Vho2JART9D1NCKQJ.v8uqiDLaTk6pnDay",
       "name": "Гусеничная техника",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "tracked-vehicle",
         "description": "<p>Гусеничная техника</p>",
@@ -334,7 +334,7 @@
       "_key": "!actors.items!Vho2JART9D1NCKQJ.Bm2WigM5GVnTT7CZ",
       "name": "Закрытый",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "enclosed",
         "description": "<p>Закрытый</p>",

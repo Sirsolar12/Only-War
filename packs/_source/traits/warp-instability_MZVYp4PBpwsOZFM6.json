@@ -3,7 +3,7 @@
   "_key": "!items!MZVYp4PBpwsOZFM6",
   "name": "Варп-нестабильность",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "warp-instability",
     "description": "<p>Получив урон и не нанеся урона или безумия до конца следующего хода, существо проходит тест Силы Воли или теряет раны.</p>",

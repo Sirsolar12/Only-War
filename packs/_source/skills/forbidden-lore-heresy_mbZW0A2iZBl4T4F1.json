@@ -3,7 +3,7 @@
   "_key": "!items!mbZW0A2iZBl4T4F1",
   "name": "Запретное знание (Ересь)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "forbidden-lore-heresy",
     "description": "<p>Специализированное умение «Запретное знание (Ересь)».</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!479G9jO4sM4WbQ7y",
   "name": "Жми на спуск!",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "keep-shootin",
     "description": "<p>Товарищ-огрин обрушивает на врага оглушительный шквал стрельбы, добавляя +10 к Дальнему бою и накладывая штраф -10 на Подавление у целей.</p>",
@@ -28,33 +28,7 @@
       "page": "93"
     }
   },
-  "effects": [
-    {
-      "_id": "bCeWcEQp7vNYF7jv",
-      "_key": "!items.effects!479G9jO4sM4WbQ7y.bCeWcEQp7vNYF7jv",
-      "name": "Жми на спуск!",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 12100,
   "ownership": {

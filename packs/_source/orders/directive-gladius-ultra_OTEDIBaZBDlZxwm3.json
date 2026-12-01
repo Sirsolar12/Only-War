@@ -3,7 +3,7 @@
   "_key": "!items!OTEDIBaZBDlZxwm3",
   "name": "Директива: Схема атаки «Гладиус Ультра»",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "directive-gladius-ultra",
     "description": "<p>Базовая директива «Клипея»: сервитор разит врага встроенным силовым электрогладием (ББ 45, 1к10+10 Э, ББ 5, Силовое поле, Шоковое).</p>",
@@ -28,33 +28,7 @@
       "page": "97"
     }
   },
-  "effects": [
-    {
-      "_id": "XqkVhNvGFjfA4MHo",
-      "_key": "!items.effects!OTEDIBaZBDlZxwm3.XqkVhNvGFjfA4MHo",
-      "name": "Директива: Схема атаки «Гладиус Ультра»",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 13800,
   "ownership": {

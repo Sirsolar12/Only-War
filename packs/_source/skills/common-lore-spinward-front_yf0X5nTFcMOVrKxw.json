@@ -3,7 +3,7 @@
   "_key": "!items!yf0X5nTFcMOVrKxw",
   "name": "Обыденное знание (Внешний фронт)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "common-lore-spinward-front",
     "description": "<p>Специализированный навык «Обыденное знание (Внешний фронт)» («Братья по оружию»).</p>",

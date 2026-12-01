@@ -3,7 +3,7 @@
   "_key": "!items!P6LHm7nrPozalR6b",
   "name": "Модификация машины: Вездеходная подвеска",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "s5-veh-rough-terrain-mod",
     "description": "<p>Усиленные торсионы и широкие траки дают +10 к Управлению на пересечённой местности и в грязи.</p>",

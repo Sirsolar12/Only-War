@@ -114,7 +114,7 @@ describe("Manifest (system.json) & Localization Parity (ru.json <-> en.json)", (
     }
 
     const hbsFiles = walkDir(path.join(ROOT, "templates"));
-    assert.ok(hbsFiles.length >= 36);
+    assert.equal(hbsFiles.length, 36);
 
     for (const file of hbsFiles) {
       const rel = path.relative(ROOT, file);

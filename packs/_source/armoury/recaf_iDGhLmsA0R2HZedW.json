@@ -3,7 +3,7 @@
   "_key": "!items!iDGhLmsA0R2HZedW",
   "name": "Рекаф (термофляга)",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "recaf",
     "description": "<p>Горячий тонизирующий напиток: снимает 1 уровень усталости от недосыпа на 1 час.</p>",

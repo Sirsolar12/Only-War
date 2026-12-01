@@ -3,7 +3,7 @@
   "_key": "!items!vICksywplRLJTVGp",
   "name": "Священные писания Министорума",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "s5-holy-scriptures",
     "description": "<p>Молитвослов и жития Имперских Святых (+10 к «Обаянию», «Вдохновению» и знаниям Имперской веры).</p>",

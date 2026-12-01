@@ -3,7 +3,7 @@
   "_key": "!items!UuMPEAQJvnG0h4XF",
   "name": "Глушитель",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "silencer",
     "description": "<p>Приглушает звук выстрела авто- и стаб-оружия (-20 к Бдительности для обнаружения звука).</p>",

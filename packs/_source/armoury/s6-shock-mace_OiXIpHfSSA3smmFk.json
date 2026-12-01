@@ -3,7 +3,7 @@
   "_key": "!items!OiXIpHfSSA3smmFk",
   "name": "Шоковая булава",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/chainsword.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "s6-shock-mace",
     "description": "<p>Утяжелённый жезл провостов и экзекуторов с высоковольтным разрядником в навершии.</p>",

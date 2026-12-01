@@ -3,7 +3,7 @@
   "_key": "!items!WOCfRBn47gIuyEWk",
   "name": "Огонь, вода и медные трубы",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "b-through-fire-and-water",
     "description": "<p>Ветеранский талант зон морталис: персонаж перебрасывает проваленные тесты Выносливости против холода, жары, радиации и токсинов и игнорирует первый уровень Усталости от среды.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!EIhSGnpcH7nWbgIp",
   "name": "Наводчик",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "spotter",
     "description": "<p>В контакте с товарищем Ратлинг получает бонусы от прицеливания, совершённого товарищем, при стрельбе из «Точного» оружия.</p>",
@@ -28,33 +28,7 @@
       "page": "90"
     }
   },
-  "effects": [
-    {
-      "_id": "jZjT376iXqetM5tv",
-      "_key": "!items.effects!EIhSGnpcH7nWbgIp.jZjT376iXqetM5tv",
-      "name": "Наводчик",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 2000,
   "ownership": {

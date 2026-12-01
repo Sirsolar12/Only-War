@@ -3,7 +3,7 @@
   "_key": "!items!4tYGGe8Wt1BFGApb",
   "name": "Посвящённый техник",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-tech-initiate",
     "description": "<p>Личное благословение оружия снижает шанс Осечки и Перегрева (игнорирует перегрев/клин на чётных единицах при проверке Интеллекта).</p>",

@@ -3,7 +3,7 @@
   "_key": "!actors!oRg1NIPAEM4ekX9H",
   "name": "Демоническая машина «Осквернитель»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "walker",
     "locomotion": "walker",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!oRg1NIPAEM4ekX9H.sQ7gm3dMRiAiwxWh",
       "name": "Боевая пушка «Осквернителя»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "defiler-battle-cannon",
         "description": "<p>Бортовое орудие «Боевая пушка «Осквернителя»».</p>",
@@ -195,7 +195,7 @@
       "_key": "!actors.items!oRg1NIPAEM4ekX9H.V37QmCUKhaPy7np6",
       "name": "Спаренная автопушка «Жнец»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "reaper-autocannon",
         "description": "<p>Бортовое орудие «Спаренная автопушка «Жнец»».</p>",
@@ -285,7 +285,7 @@
       "_key": "!actors.items!oRg1NIPAEM4ekX9H.171J6PiLqfieQ9k2",
       "name": "Спаренный тяжёлый огнемёт",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "twin-heavy-flamer",
         "description": "<p>Бортовое орудие «Спаренный тяжёлый огнемёт».</p>",
@@ -381,7 +381,7 @@
       "_key": "!actors.items!oRg1NIPAEM4ekX9H.ZwD8VbvWvy0y1DFG",
       "name": "Шагоход",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "walker-vehicle",
         "description": "<p>Шагоход</p>",
@@ -420,7 +420,7 @@
       "_key": "!actors.items!oRg1NIPAEM4ekX9H.KV1DPpr8LMgjGwct",
       "name": "Демоническая одержимость",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "daemonic-possession",
         "description": "<p>Демоническая одержимость</p>",

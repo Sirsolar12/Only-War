@@ -3,7 +3,7 @@
   "_key": "!items!EaLlc1VAg6jxYkf4",
   "name": "Честь прежде всего",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "honour-bound",
     "description": "<p><strong>Гордость превыше разума (+4 очка полка):</strong> трудный (-10) тест Силы Воли, чтобы отвергнуть вызов на поединок или стерпеть оскорбление чести полка.</p>",

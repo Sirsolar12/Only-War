@@ -3,7 +3,7 @@
   "_key": "!items!uhPJj6Pg812u31zl",
   "name": "Хранитель реликвии",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-relic-bearer",
     "description": "<p>Персонажу вверена священная полковая реликвия Высшего качества с «Освящённым», дающая союзникам вокруг +10 против Страха и Порчи.</p>",

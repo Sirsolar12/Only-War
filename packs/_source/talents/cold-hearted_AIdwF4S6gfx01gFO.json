@@ -3,7 +3,7 @@
   "_key": "!items!AIdwF4S6gfx01gFO",
   "name": "Ледяное сердце",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "cold-hearted",
     "description": "<p>Соблазнение автоматически проваливается против персонажа; +20 к Силе Воли против тестов Обаяния.</p>",

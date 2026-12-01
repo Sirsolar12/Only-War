@@ -3,7 +3,7 @@
   "_key": "!items!gXvhjQ72vBfN5g4V",
   "name": "Парадная форма",
   "type": "armour",
-  "img": "systems/only-war/assets/icons/flak-armour.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "s6-dress-uniform",
     "description": "<p>Расшитый золотым галуном парадный мундир полка (+10 к «Обаянию» и «Командованию» на смотрах, балах и приёмах).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!u7MJTmHOgMZAjEus",
   "name": "Военная косточка",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "commander-old-army",
     "description": "<p><strong>Потомственный офицер:</strong> командир вырос в армейских традициях и безукоризненно чтит устав. Гвардейцы получают талант «Боевое построение» и умения «Обыденное знание (Имперская Гвардия)» и «Обыденное знание (Война)».</p>",

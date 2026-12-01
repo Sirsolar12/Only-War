@@ -3,7 +3,7 @@
   "_key": "!items!ZZa7qe0zv4pnxHLo",
   "name": "Ползучее",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "crawler",
     "description": "<p>Базовая скорость ополовинена (округление вверх), но отсутствуют штрафы за пересечённую местность.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!JjF5BznbsG5OPOSG",
   "name": "Залп лазганов",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-lasgun-barrage",
     "description": "<p>При выполнении приказа «Огонь!» с лазерным оружием наносит дополнительный урон (+1 за ступени успеха, до +3).</p>",

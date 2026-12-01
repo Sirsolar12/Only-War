@@ -3,7 +3,7 @@
   "_key": "!items!J6yw1YoN1lHN4kBk",
   "name": "Да звучит молитва!",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "let-the-creed-resound",
     "description": "<p>Товарищ вторит проповеди священника, удваивая радиус всех его способностей «Командования», «Вдохновления» и общих приказов.</p>",
@@ -28,33 +28,7 @@
       "page": "92"
     }
   },
-  "effects": [
-    {
-      "_id": "ktErRAJIFpjzIhxz",
-      "_key": "!items.effects!J6yw1YoN1lHN4kBk.ktErRAJIFpjzIhxz",
-      "name": "Да звучит молитва!",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 11700,
   "ownership": {

@@ -3,7 +3,7 @@
   "_key": "!items!4FApLwIje6nVHLPq",
   "name": "Вышибала",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "adv-bully",
     "description": "<p><strong>Продвинутая специальность Огрина («Щит Человечества»).</strong> Живой таран в неостановимом неистовстве, проламывающий ряды нобов и хаоситов ради защиты своих «малышей»-сослуживцев.</p>",

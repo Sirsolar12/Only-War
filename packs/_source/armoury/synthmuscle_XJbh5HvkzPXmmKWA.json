@@ -3,7 +3,7 @@
   "_key": "!items!XJbh5HvkzPXmmKWA",
   "name": "Синтемышцы",
   "type": "cybernetic",
-  "img": "systems/only-war/assets/icons/bionics.svg",
+  "img": "icons/svg/eye.svg",
   "system": {
     "slug": "synthmuscle",
     "description": "<p>Усиливают мускулатуру, даруя особенность «Сверхъестественная Сила (+1)».</p>",

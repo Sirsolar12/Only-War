@@ -3,7 +3,7 @@
   "_key": "!items!e8sY0MvtHhA1ON2f",
   "name": "Лук",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "bow",
     "description": "<p>Лук — стандартное вооружение Арсенала Империума.</p>",

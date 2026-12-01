@@ -2,7 +2,7 @@
   "_id": "1fX6g23dH9TmMfzw",
   "_key": "!tables!1fX6g23dH9TmMfzw",
   "name": "Трофеи: Пропащие и проклятые (Табл. 3-20)",
-  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "img": "icons/svg/d20-grey.svg",
   "description": "<p>Опасные трофеи с убитых еретиков и культистов Хаоса (Глава III).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "01–30: Оплавленная восьмиконечная звезда",
       "description": "<p>Внушает отвращение праведникам; комиссар потребует немедленно переплавить.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "31–60: Кровавая маска ренегата",
       "description": "<p>Даёт +5 к Запугиванию врагов, но вызывает косые взгляды проповедника.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         31,
@@ -66,7 +66,7 @@
       "name": "61–85: Осквернённое оружие с рунами",
       "description": "<p>Стреляет исправно, но при заклинивании шепчет проклятия (тест СВ против 1 Порчи).</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         61,
@@ -93,7 +93,7 @@
       "name": "86–100: Нечестивый гримуар понтификара",
       "description": "<p>Чтение грозит Порчей, но передача Инквизиции или экзекутору приносит высокое поощрение!</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         86,

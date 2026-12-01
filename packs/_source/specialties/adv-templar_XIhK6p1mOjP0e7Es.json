@@ -3,7 +3,7 @@
   "_key": "!items!XIhK6p1mOjP0e7Es",
   "name": "Храмовник",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "adv-templar",
     "description": "<p><strong>Продвинутая специальность Санкционированного псайкера («Братья по оружию»).</strong> Смертоносный воин-фехтовальщик Храма Псайкана, соединяющий клинковое искусство с психической мощью своего психосилового меча.</p>",

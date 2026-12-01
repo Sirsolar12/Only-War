@@ -3,7 +3,7 @@
   "_key": "!items!R3tkfaeqYoxenwzc",
   "name": "Модификация самолёта: Искусно сконструированный корпус",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "slug": "s6-air-master-crafted-airframe",
     "description": "<p>Изначально встроенный шедевр авиастроения Механикус: +10 к Маневренности и +5 к Прочности корпуса.</p>",

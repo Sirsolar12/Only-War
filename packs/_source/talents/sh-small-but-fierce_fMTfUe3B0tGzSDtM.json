@@ -3,7 +3,7 @@
   "_key": "!items!fMTfUe3B0tGzSDtM",
   "name": "Мал да удал",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-small-but-fierce",
     "description": "<p>В ближнем бою против более крупных врагов персонаж получает +10 к ББ и Уклонению за каждую ступень разницы в Размере.</p>",

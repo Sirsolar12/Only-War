@@ -3,7 +3,7 @@
   "_key": "!items!3DNxc1dALktquKZC",
   "name": "Доспех пустотного диверсанта",
   "type": "armour",
-  "img": "systems/only-war/assets/icons/flak-armour.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "s6-void-saboteur-armour",
     "description": "<p>Герметичный абордажно-диверсионный панцирь со встроенным скафандром (12 часов воздуха), магнитными подошвами и микро-бусиной.</p>",

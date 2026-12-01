@@ -3,7 +3,7 @@
   "_key": "!items!qrmUWVz11stkCLr9",
   "name": "Манипуляторный механодендрит",
   "type": "cybernetic",
-  "img": "systems/only-war/assets/icons/bionics.svg",
+  "img": "icons/svg/eye.svg",
   "system": {
     "slug": "manipulator-mechadendrite",
     "description": "<p>Мощный промышленный захват даёт +20 к силовым проверкам и наносит 1к10+2 ударного урона.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!0XemWUfsgzti5lbW",
   "name": "Лазган «Триплекс»",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "triplex-lasgun",
     "description": "<p>Лазган «Триплекс» — стандартное вооружение Арсенала Империума.</p>",

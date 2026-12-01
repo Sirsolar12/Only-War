@@ -3,7 +3,7 @@
   "_key": "!items!Z0cn27i20aVaeRzk",
   "name": "Наручное крепление",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "forearm-weapon-mount",
     "description": "<p>Закрепляет пистолет на предплечье (-10 к ДБ, снижает дистанцию на треть), освобождая ладонь.</p>",

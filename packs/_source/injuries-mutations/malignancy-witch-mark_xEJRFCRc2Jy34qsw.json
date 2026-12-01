@@ -3,7 +3,7 @@
   "_key": "!items!xEJRFCRc2Jy34qsw",
   "name": "Ведьмина метка",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "malignancy-witch-mark",
     "description": "<p>Зловещее родимое пятно или шрам в форме руны Хаоса; грозит трибуналом или костром при обнаружении.</p>",

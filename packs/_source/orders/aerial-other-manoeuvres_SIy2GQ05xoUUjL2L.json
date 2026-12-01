@@ -3,7 +3,7 @@
   "_key": "!items!SIy2GQ05xoUUjL2L",
   "name": "Воздушный манёвр: Прочие манёвры",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "slug": "aerial-other-manoeuvres",
     "description": "<p><strong>Воздушный манёвр (+0..−30, Полное действие):</strong> бреющий проход над верхушками деревьев, посадка под огнём, выход из штопора или заход на бомбометание с пикирования (+10 к точности сброса бомб при успехе).</p>",
@@ -28,33 +28,7 @@
       "page": "130"
     }
   },
-  "effects": [
-    {
-      "_id": "QoFuZXavUkiqK228",
-      "_key": "!items.effects!SIy2GQ05xoUUjL2L.QoFuZXavUkiqK228",
-      "name": "Воздушный манёвр: Прочие манёвры",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 17500,
   "ownership": {

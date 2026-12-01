@@ -3,7 +3,7 @@
   "_key": "!items!gwSQnY914gaIeEEE",
   "name": "Снайпер-невидимка",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-unseen-sniper",
     "description": "<p>Позволяет оставаться незамеченным в укрытии после совершения одиночной дистанционной атаки (встречный тест Скрытности).</p>",

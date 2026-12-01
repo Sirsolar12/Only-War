@@ -3,7 +3,7 @@
   "_key": "!items!5m52EJA7XsXJfojm",
   "name": "Освящённые боеприпасы",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "s5-sanctified-ammo",
     "description": "<p>Благословенные Министорумом пули, болты или прометий со святым серебром против демонов и нечисти.</p>",

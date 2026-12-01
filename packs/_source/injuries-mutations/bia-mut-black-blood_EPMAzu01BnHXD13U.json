@@ -3,7 +3,7 @@
   "_key": "!items!EPMAzu01BnHXD13U",
   "name": "Чёрная кровь",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/biohazard.svg",
   "system": {
     "slug": "bia-mut-black-blood",
     "description": "<p>96–99: Едкий чёрный ихор даёт «Токсичное (0)», позволяет смазывать клинки собственной кровью на 1к5 ходов, но накладывает −20 на лечение «Медикой».</p>",

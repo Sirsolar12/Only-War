@@ -3,7 +3,7 @@
   "_key": "!items!74uVWOovzNO6z2Qf",
   "name": "Приманка",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "decoy-order",
     "description": "<p>Товарищ отвлекает огонь врага на себя из укрытия, накладывая на противников штраф -10 на атаки по самому персонажу до следующего хода.</p>",
@@ -28,33 +28,7 @@
       "page": "96"
     }
   },
-  "effects": [
-    {
-      "_id": "zj8utzfRO2syuWHZ",
-      "_key": "!items.effects!74uVWOovzNO6z2Qf.zj8utzfRO2syuWHZ",
-      "name": "Приманка",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 9800,
   "ownership": {

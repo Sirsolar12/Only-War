@@ -3,7 +3,7 @@
   "_key": "!items!niFSzF17wXwkwO2E",
   "name": "Ментальная ярость",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "b-mental-rage",
     "description": "<p>Позволяет творить атакующие психосилы даже в состоянии «Неистовства» с бонусом +1 к эффективному ПР, но каждый бросок вызывает Психические феномены.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!ZCmQDccRoOPONHap",
   "name": "Поисково-ударная флакк-ракета",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "s6-hunter-seeker-flakk-missile",
     "description": "<p>Самонаводящаяся зенитная ракета с тепловым авгуром (+20 к попаданию по самолётам, «Зенитное», «Точное»).</p>",

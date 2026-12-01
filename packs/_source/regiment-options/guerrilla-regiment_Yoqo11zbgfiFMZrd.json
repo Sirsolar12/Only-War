@@ -3,7 +3,7 @@
   "_key": "!items!Yoqo11zbgfiFMZrd",
   "name": "Партизанский полк",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "guerrilla-regiment",
     "description": "<p>Мастера рейдов по тылам, диверсий, засад и нетрадиционной войны малыми автономными группами.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!PR87gO8gq7Kx3vIi",
   "name": "Подпитка конденсаторов",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-luminen-charge-tap",
     "description": "<p>Позволяет снимать уровни Усталости тестом Выносливости, выкачивая электроэнергию из генераторов, батарей и машин.</p>",

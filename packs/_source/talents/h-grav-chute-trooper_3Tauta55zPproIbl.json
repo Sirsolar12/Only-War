@@ -3,7 +3,7 @@
   "_key": "!items!3Tauta55zPproIbl",
   "name": "Десантник",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-grav-chute-trooper",
     "description": "<p>Даёт бонус +20 к тестам «Управления» при десантировании на гравишюте и снижает урон от жёсткой посадки.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!yei3IdeyQNJTMhhl",
   "name": "Полевой ремонт",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "field-repairs",
     "description": "<p>Поддерживая связь с сервитором, Техножрец проводит тесты «Технологии» со штрафом -10 на любые объекты рядом с сервитором.</p>",
@@ -28,33 +28,7 @@
       "page": "94"
     }
   },
-  "effects": [
-    {
-      "_id": "GD6eDQOPEMDvn7nZ",
-      "_key": "!items.effects!yei3IdeyQNJTMhhl.GD6eDQOPEMDvn7nZ",
-      "name": "Полевой ремонт",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 2700,
   "ownership": {

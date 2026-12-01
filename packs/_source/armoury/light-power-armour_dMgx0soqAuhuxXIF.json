@@ -3,7 +3,7 @@
   "_key": "!items!dMgx0soqAuhuxXIF",
   "name": "Лёгкий силовой доспех",
   "type": "armour",
-  "img": "systems/only-war/assets/icons/flak-armour.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "light-power-armour",
     "description": "<p>Силовой доспех Инквизиции и высших офицеров (+1 к БС, Размер +1, автономное питание).</p>",

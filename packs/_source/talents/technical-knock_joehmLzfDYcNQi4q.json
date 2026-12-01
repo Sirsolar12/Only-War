@@ -3,7 +3,7 @@
   "_key": "!items!joehmLzfDYcNQi4q",
   "name": "Ритуал освобождения",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "technical-knock",
     "description": "<p>Устранение осечки оружия в качестве Частичного действия (раз за раунд).</p>",

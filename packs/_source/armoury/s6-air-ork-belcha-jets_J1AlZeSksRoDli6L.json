@@ -3,7 +3,7 @@
   "_key": "!items!J1AlZeSksRoDli6L",
   "name": "Модификация самолёта орков: Оборонительные огнемёты",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "slug": "s6-air-ork-belcha-jets",
     "description": "<p>Кормовые сопла выбрасывают сноп пламени в любого перехватчика, осмелившегося «Сесть на хвост» орочьей машине!</p>",

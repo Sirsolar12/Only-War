@@ -3,7 +3,7 @@
   "_key": "!items!32qzCBcU1d5LlZph",
   "name": "Искусный телекинез",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "bia-finesse-telekinesis",
     "description": "<p>Ювелирное манипулирование мелкими механизмами на расстоянии: позволяет выдернуть чеку гранаты на поясе врага, отпереть засов, перерезать провод или нажать спусковой крючок силой мысли.</p>",

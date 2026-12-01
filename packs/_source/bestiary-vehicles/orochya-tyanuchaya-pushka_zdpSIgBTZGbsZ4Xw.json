@@ -3,7 +3,7 @@
   "_key": "!actors!zdpSIgBTZGbsZ4Xw",
   "name": "Орочья «Тянучая пушка»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/fortification-bunker.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "fortification",
     "locomotion": "stationary",
@@ -103,7 +103,7 @@
       "_key": "!actors.items!zdpSIgBTZGbsZ4Xw.4liexgyapOGQsuHx",
       "name": "Гравитационный луч «Тянучей пушки»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "traktor-beam",
         "description": "<p>Бортовое вооружение «Гравитационный луч «Тянучей пушки»» (turret).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!GH0DVgPaI3gtsVrZ",
   "name": "Снайперы",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "snipers-doctrine",
     "description": "<p>Полковая школа меткой стрельбы на сверхдальние дистанции из длиннолазов и снайперских винтовок.</p>",

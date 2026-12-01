@@ -3,7 +3,7 @@
   "_key": "!items!JbyliyOLIWyBwrli",
   "name": "Болты «Буря»",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "tempest-bolts",
     "description": "<p>Плазменно-электромагнитная боеголовка меняет тип урона на Энергетический, даёт «Шоковое» и наносит +3 урона машинам.</p>",

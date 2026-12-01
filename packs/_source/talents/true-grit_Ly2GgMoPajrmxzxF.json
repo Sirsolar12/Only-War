@@ -3,7 +3,7 @@
   "_key": "!items!Ly2GgMoPajrmxzxF",
   "name": "Это просто царапина",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "true-grit",
     "description": "<p>Получая критический урон, персонаж уменьшает его величину на свой Бонус Выносливости (до минимума 1).</p>",

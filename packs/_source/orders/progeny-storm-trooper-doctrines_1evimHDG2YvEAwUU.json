@@ -3,7 +3,7 @@
   "_key": "!items!1evimHDG2YvEAwUU",
   "name": "Доктрины штурмовиков",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "progeny-storm-trooper-doctrines",
     "description": "<p><strong>Пассивное / Команды (700 ОО):</strong> персонаж получает статус тактического командира и открывает особые штурмовые команды отделения: «Остриё копья», «Направленный огневой шквал» и «Сторож братьям своим».</p>",
@@ -28,33 +28,7 @@
       "page": "44"
     }
   },
-  "effects": [
-    {
-      "_id": "wAR7YNIiMzmBIRVD",
-      "_key": "!items.effects!1evimHDG2YvEAwUU.wAR7YNIiMzmBIRVD",
-      "name": "Доктрины штурмовиков",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 15900,
   "ownership": {

@@ -3,7 +3,7 @@
   "_key": "!items!y4ZHoei73XgMULp3",
   "name": "Учёное знание (Имперская вера)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "scholastic-lore-imperial-creed",
     "description": "<p>Специализированное умение «Учёное знание (Имперская вера)».</p>",

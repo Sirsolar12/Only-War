@@ -3,7 +3,7 @@
   "_key": "!items!QT5M2hTZQfC69yfE",
   "name": "Ремесло (Зодчий)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "trade-mason",
     "description": "<p>Специализированный навык «Ремесло (Зодчий)» («Братья по оружию»).</p>",

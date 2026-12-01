@@ -3,7 +3,7 @@
   "_key": "!items!uDS6WbxkRyksSyDV",
   "name": "Простая конструкция",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "rugged",
     "description": "<p>Неприхотливая конструкция даёт бонус +20 ко всем тестам ремонта машины.</p>",

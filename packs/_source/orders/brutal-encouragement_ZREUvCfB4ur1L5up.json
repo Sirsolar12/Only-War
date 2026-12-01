@@ -3,7 +3,7 @@
   "_key": "!items!ZREUvCfB4ur1L5up",
   "name": "Захватывающая жестокость",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "brutal-encouragement",
     "description": "<p>Радостный рёв товарища после сокрушительного удара Башковитого даёт союзникам +10 против Страха и Подавления до конца следующего хода.</p>",
@@ -28,33 +28,7 @@
       "page": "52"
     }
   },
-  "effects": [
-    {
-      "_id": "WqFtwemzWwvBMefb",
-      "_key": "!items.effects!ZREUvCfB4ur1L5up.WqFtwemzWwvBMefb",
-      "name": "Захватывающая жестокость",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 6900,
   "ownership": {

@@ -3,7 +3,7 @@
   "_key": "!items!UDE2SX3ozggo8Gxq",
   "name": "Модификация машины: Турельный стаббер / штурмовой болтер",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "s5-veh-pintle-weapon",
     "description": "<p>Зенитно-пехотная турель на люке командира с круговым сектором обстрела 360°.</p>",

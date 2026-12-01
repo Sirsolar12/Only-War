@@ -3,7 +3,7 @@
   "_key": "!items!RJGG04JmQZLh65aG",
   "name": "Защити колесницу полыхающую",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "shield-burning-chariot",
     "description": "<p>Товарищ или сервитор бросается сбивать пламя внутри боевой машины, туша пожар без траты действий самим Машиноведом.</p>",
@@ -28,33 +28,7 @@
       "page": "91"
     }
   },
-  "effects": [
-    {
-      "_id": "hFmxXAYHSfMIHj5K",
-      "_key": "!items.effects!RJGG04JmQZLh65aG.hFmxXAYHSfMIHj5K",
-      "name": "Защити колесницу полыхающую",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 11300,
   "ownership": {

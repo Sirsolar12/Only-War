@@ -3,7 +3,7 @@
   "_key": "!items!cRrD3cYEMC20adCA",
   "name": "Задержанные Варпом",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "drawback-warp-delayed",
     "description": "<p>Даёт +2 очка создания полка. Полк провёл десятилетия или века в перелёте Варпа; его снаряжение и уставы устарели (-5 к снабжению).</p>",

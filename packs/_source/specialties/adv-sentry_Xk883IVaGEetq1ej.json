@@ -3,7 +3,7 @@
   "_key": "!items!Xk883IVaGEetq1ej",
   "name": "Страж",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "adv-sentry",
     "description": "<p><strong>Продвинутая гвардейская специальность («Молот Императора»).</strong> Несокрушимый мастер заградительного огня и контроля сектора, превращающий любую позицию в неприступный бастион.</p>",

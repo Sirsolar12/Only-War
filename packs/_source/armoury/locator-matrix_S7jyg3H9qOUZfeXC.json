@@ -3,7 +3,7 @@
   "_key": "!items!S7jyg3H9qOUZfeXC",
   "name": "Матрица позиционирования",
   "type": "cybernetic",
-  "img": "systems/only-war/assets/icons/bionics.svg",
+  "img": "icons/svg/eye.svg",
   "system": {
     "slug": "locator-matrix",
     "description": "<p>Безошибочно определяет координаты владельца и направление на север (+20 к Навигации).</p>",

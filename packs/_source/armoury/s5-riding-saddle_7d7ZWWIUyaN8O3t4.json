@@ -3,7 +3,7 @@
   "_key": "!items!7d7ZWWIUyaN8O3t4",
   "name": "Кавалерийское седло и сбруя",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "s5-riding-saddle",
     "description": "<p>Стандартное строевое седло с высокими луками (без седла верховая езда несёт штраф -20).</p>",

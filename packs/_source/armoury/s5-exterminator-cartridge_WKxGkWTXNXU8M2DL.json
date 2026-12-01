@@ -3,7 +3,7 @@
   "_key": "!items!WKxGkWTXNXU8M2DL",
   "name": "Экстерминатор (Наствольный одноразовый огнемёт)",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/gun.svg",
   "system": {
     "slug": "s5-exterminator-cartridge",
     "description": "<p>Одноразовый освящённый патрон-огнемёт Министорума, крепящийся под ствол любого основного или цепного оружия.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!AX0Kw37yg0LsJ6yr",
   "name": "Имплантаты Механикус",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "mechanicus-implants",
     "description": "<p>Священные кибернетические узлы Техножречества (электрографт, электу-индукторы, респираторный модуль, кибермантия, катушка потенции).</p>",

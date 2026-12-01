@@ -3,7 +3,7 @@
   "_key": "!items!wSED139XjWTVWZ4q",
   "name": "Методичный уход",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-methodical-care",
     "description": "<p>При длительном медицинском уходе снижает возможный урон пациентам на Бонус Интеллекта и ускоряет выздоровление.</p>",

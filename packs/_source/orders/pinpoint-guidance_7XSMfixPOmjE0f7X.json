@@ -3,7 +3,7 @@
   "_key": "!items!7XSMfixPOmjE0f7X",
   "name": "Точное наведение",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "pinpoint-guidance",
     "description": "<p>До конца хода любое стрелковое оружие Пехотного снайпера получает особенность «Точное» (или «Разящее (2)», если уже было Точным).</p>",
@@ -28,33 +28,7 @@
       "page": "60"
     }
   },
-  "effects": [
-    {
-      "_id": "hl0N5PV5h81fCc37",
-      "_key": "!items.effects!7XSMfixPOmjE0f7X.hl0N5PV5h81fCc37",
-      "name": "Точное наведение",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 5100,
   "ownership": {

@@ -3,7 +3,7 @@
   "_key": "!items!0nBnMlIaA7lCOsJb",
   "name": "Великий зодчий",
   "type": "specialty",
-  "img": "systems/only-war/assets/icons/specialty-star.svg",
+  "img": "icons/svg/combat.svg",
   "system": {
     "slug": "adv-architectus-magna",
     "description": "<p><strong>Продвинутая специальность Адептус Механикус («Щит Человечества»).</strong> Посвящённый хранитель боевых машин и сверхтяжёлых танков, напрямую соединяющий свой разум с духом бронетехники через БМУ.</p>",

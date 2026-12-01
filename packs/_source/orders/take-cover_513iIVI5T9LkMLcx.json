@@ -3,7 +3,7 @@
   "_key": "!items!513iIVI5T9LkMLcx",
   "name": "В укрытие!",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "take-cover",
     "description": "<p>Товарищ занимает укрытие. Со следующего раунда попавшая в товарища атака не ранит его, если урон не превышает 3 + Очки брони укрытия.</p>",
@@ -28,33 +28,7 @@
       "page": "261"
     }
   },
-  "effects": [
-    {
-      "_id": "mEl6ErzV0mXhVoug",
-      "_key": "!items.effects!513iIVI5T9LkMLcx.mEl6ErzV0mXhVoug",
-      "name": "В укрытие!",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.combatState.coverAp",
-            "type": "add",
-            "value": 4
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 300,
   "ownership": {

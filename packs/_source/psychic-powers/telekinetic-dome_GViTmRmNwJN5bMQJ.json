@@ -3,7 +3,7 @@
   "_key": "!items!GViTmRmNwJN5bMQJ",
   "name": "Телекинетический купол",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "telekinetic-dome",
     "description": "<p>Окружает псайкера и союзников рядом полусферой невидимой силы, добавляющей +ПР Очков Брони на все зоны попадания.</p>",

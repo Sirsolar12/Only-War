@@ -3,7 +3,7 @@
   "_key": "!items!QdsqVvIKB0uy5cnj",
   "name": "Инженерно-штурмовое снаряжение",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "breacher-equipment",
     "description": "<p>Полный комплект осадных штурмовиков: шанцевый инструмент 9-70, комби-инструмент, инфопланшет, лазерный резак, осадный ауспик и 6 подрывных зарядов («Аид» на отделение по решению ведущего).</p>",

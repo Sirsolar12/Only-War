@@ -3,7 +3,7 @@
   "_key": "!items!Ip6gHwxprfjlEuM4",
   "name": "К демону в пасть",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "into-the-jaws-of-hell",
     "description": "<p>Пока командир виден и дееспособен, все подчинённые отделения иммунны к Страху и Подавлению огнём.</p>",

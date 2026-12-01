@@ -3,7 +3,7 @@
   "_key": "!items!FD7TYHKsSYZGfoiT",
   "name": "Глиссер",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "skimmer-vehicle",
     "description": "<p>Антигравитационная машина, парящая над поверхностью и игнорирующая ландшафтные преграды.</p>",

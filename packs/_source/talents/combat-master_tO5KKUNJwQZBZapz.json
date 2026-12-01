@@ -3,7 +3,7 @@
   "_key": "!items!tO5KKUNJwQZBZapz",
   "name": "Мастер рукопашной",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "combat-master",
     "description": "<p>Противники в ближнем бою никогда не получают бонусов за численное превосходство против персонажа.</p>",

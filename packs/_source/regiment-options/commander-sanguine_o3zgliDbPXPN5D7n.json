@@ -3,7 +3,7 @@
   "_key": "!items!o3zgliDbPXPN5D7n",
   "name": "Оптимист",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "commander-sanguine",
     "description": "<p>Амбициозный полковник, вдохновляющий солдат выкладываться на пределе возможностей.</p>",

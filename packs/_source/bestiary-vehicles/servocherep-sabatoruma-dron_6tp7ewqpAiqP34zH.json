@@ -3,7 +3,7 @@
   "_key": "!actors!6tp7ewqpAiqP34zH",
   "name": "Сервочереп Сабаторума (Дрон)",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/mystery-man.svg",
   "system": {
     "classification": "troop",
     "characteristics": {
@@ -145,7 +145,7 @@
       "_key": "!actors.items!6tp7ewqpAiqP34zH.fpX9bCflRfUm1PPz",
       "name": "Заряд самоликвидации",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/gun.svg",
       "system": {
         "slug": "self-destruct-charge",
         "description": "<p>Заряд самоликвидации</p>",
@@ -213,7 +213,7 @@
       "_key": "!actors.items!6tp7ewqpAiqP34zH.e9PusgdkpIKllKdv",
       "name": "Скрытность",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-stealth-base",
         "description": "<p>Скрытность</p>",
@@ -253,7 +253,7 @@
       "_key": "!actors.items!6tp7ewqpAiqP34zH.AvdFSqFqolzTxnzH",
       "name": "Безопасность",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-security-base",
         "description": "<p>Безопасность</p>",
@@ -293,7 +293,7 @@
       "_key": "!actors.items!6tp7ewqpAiqP34zH.F54VOkXvZyFzAOOc",
       "name": "Бдительность",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-awareness-base",
         "description": "<p>Бдительность</p>",
@@ -333,7 +333,7 @@
       "_key": "!actors.items!6tp7ewqpAiqP34zH.QNDr3TOFG4AEfn5f",
       "name": "Летун",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/aura.svg",
       "system": {
         "slug": "flier",
         "description": "<p>Летун</p>",
@@ -372,7 +372,7 @@
       "_key": "!actors.items!6tp7ewqpAiqP34zH.Szrn2SfEFRgGCHkH",
       "name": "Машина",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/aura.svg",
       "system": {
         "slug": "machine",
         "description": "<p>Машина</p>",

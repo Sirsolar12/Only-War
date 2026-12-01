@@ -3,7 +3,7 @@
   "_key": "!items!KVTSI21ba3coKy6E",
   "name": "Осуждающая литания",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-denunciatory-litany",
     "description": "<p>Громогласное обличение даёт союзникам в пределах слышимости +20 к тестам против Страха, вызванного демонами, псайкерами и варпом.</p>",

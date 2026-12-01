@@ -3,7 +3,7 @@
   "_key": "!items!FZ4WE0wobB3weAOf",
   "name": "Миры-Станки",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "lathe-worlds",
     "description": "<p><strong>Истинная плоть Станков:</strong> багряные гвардейцы и скитарии каликсидских Станков обладают «Имплантатами Механикус» с усиленной конденсаторной катушкой для питания интегрированного оружия.</p>",

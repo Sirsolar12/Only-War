@@ -3,7 +3,7 @@
   "_key": "!actors!Mkfp9wwThQeLi1QY",
   "name": "БМП «Химера»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "ground",
     "locomotion": "tracked",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!Mkfp9wwThQeLi1QY.Q14zt35TmUNtbE3G",
       "name": "Башенный мультилазер",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "turret-multilaser",
         "description": "<p>Бортовое орудие «Башенный мультилазер».</p>",
@@ -208,7 +208,7 @@
       "_key": "!actors.items!Mkfp9wwThQeLi1QY.5tZpH6ARI2DyzVBV",
       "name": "Курсовой тяжёлый болтер",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "hull-heavy-bolter",
         "description": "<p>Бортовое орудие «Курсовой тяжёлый болтер».</p>",
@@ -297,7 +297,7 @@
       "_key": "!actors.items!Mkfp9wwThQeLi1QY.WOKe5ErHBNCg6MAh",
       "name": "Бортовые лазганные установки (x6)",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "lasgun-arrays",
         "description": "<p>Бортовое орудие «Бортовые лазганные установки (x6)».</p>",
@@ -387,7 +387,7 @@
       "_key": "!actors.items!Mkfp9wwThQeLi1QY.Z7w5ZL16thxpUbxS",
       "name": "Гусеничная техника",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "tracked-vehicle",
         "description": "<p>Гусеничная техника</p>",
@@ -426,7 +426,7 @@
       "_key": "!actors.items!Mkfp9wwThQeLi1QY.zLgNP63WCutXiVUA",
       "name": "Закрытый",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "enclosed",
         "description": "<p>Закрытый</p>",
@@ -465,7 +465,7 @@
       "_key": "!actors.items!Mkfp9wwThQeLi1QY.ZwzVN7E28z6VDp5R",
       "name": "Амфибия",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "amphibious",
         "description": "<p>Амфибия</p>",

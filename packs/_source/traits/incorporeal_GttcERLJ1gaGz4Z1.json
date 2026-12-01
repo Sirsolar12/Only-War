@@ -3,7 +3,7 @@
   "_key": "!items!GttcERLJ1gaGz4Z1",
   "name": "Бестелесное",
   "type": "trait",
-  "img": "systems/only-war/assets/icons/trait-skull.svg",
+  "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "incorporeal",
     "description": "<p>Невесомая сущность: +30 к Скрытности, неуязвима для обычного оружия (кроме психосил, психосилового, святого и варп-оружия).</p>",

@@ -2,7 +2,7 @@
   "_id": "iYfS3RxPbO8j2doG",
   "_key": "!tables!iYfS3RxPbO8j2doG",
   "name": "Критический урон самолёта: Авионика и кабина (Табл. 4-5а)",
-  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "img": "icons/svg/d20-grey.svg",
   "description": "<p>Критические попадания в носовую часть, фонарь кабины и приборы самолёта («Аэронавтика Империалис», Табл. 4-5).</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1–2: Искры на приборной доске",
       "description": "<p>Штраф −10 к тестам «Управления» и «Навигации» до конца хода.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "3–4: Сбитый прицел",
       "description": "<p>Бортовой когитатор ослеплён: −20 ко всем выстрелам курсового оружия до ремонта.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         3,
@@ -66,7 +66,7 @@
       "name": "5–6: Разгерметизация фонаря!",
       "description": "<p>Осколки плексигласа секут кабину: пилот получает 1к10 Р урона в голову и страдает от ледяного урагана.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         5,
@@ -93,7 +93,7 @@
       "name": "7–8: Перебитые тяги рулей",
       "description": "<p>Самолёт уходит в «Потерю управления»; Маневренность снижена на −20.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         7,
@@ -120,7 +120,7 @@
       "name": "9+: Прямое попадание в кабину!",
       "description": "<p>Пилот и штурман получают 3к10+5 взрывного урона без учёта брони борта; при гибели пилота неуправляемая машина падает в штопор!</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         9,

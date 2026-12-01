@@ -3,7 +3,7 @@
   "_key": "!items!jU0wL7stnaYWbRWl",
   "name": "Автоматический стаббер",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "stub-automatic",
     "description": "<p>Автоматический стаббер — стандартное вооружение Арсенала Империума.</p>",

@@ -3,7 +3,7 @@
   "_key": "!actors!W0q5WwGV5b1EPptV",
   "name": "Истребитель Хаоса «Клинок Ада»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/aircraft-valkyrie.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "category": "aircraft",
     "locomotion": "aircraft",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!W0q5WwGV5b1EPptV.ZjeCkBpxY8k7XHpw",
       "name": "Спаренные проклятые автопушки «Адский шторм»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "hellblade-helstorm-autocannons",
         "description": "<p>Бортовое вооружение «Спаренные проклятые автопушки «Адский шторм»» (nose).</p>",
@@ -187,7 +187,7 @@
       "_key": "!actors.items!W0q5WwGV5b1EPptV.hSCN4vWhRKb558qr",
       "name": "Самолёт",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/wing.svg",
       "system": {
         "slug": "aircraft-trait-aircraft",
         "description": "<p>Самолёт</p>",
@@ -226,7 +226,7 @@
       "_key": "!actors.items!W0q5WwGV5b1EPptV.dwMyl1diTf4lrIl0",
       "name": "Выход на орбиту",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/wing.svg",
       "system": {
         "slug": "aircraft-trait-orbital-capable",
         "description": "<p>Выход на орбиту</p>",

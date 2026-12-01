@@ -3,7 +3,7 @@
   "_key": "!items!iQwZgvEdBIWbafKj",
   "name": "Директива: Аварийная перегрузка",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "directive-emergency-overdrive",
     "description": "<p>Сервитор перегружает контуры жизнеобеспечения, временно игнорируя штрафы от ранений и удваивая силовые показатели до конца сцены.</p>",
@@ -28,33 +28,7 @@
       "page": "95"
     }
   },
-  "effects": [
-    {
-      "_id": "GhhmBEw4TEvEl8AE",
-      "_key": "!items.effects!iQwZgvEdBIWbafKj.GhhmBEw4TEvEl8AE",
-      "name": "Директива: Аварийная перегрузка",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 12900,
   "ownership": {

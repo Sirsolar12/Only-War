@@ -3,7 +3,7 @@
   "_key": "!items!iIGs7XBMiw2yb5Ze",
   "name": "Лазкарабин модели «Локка»",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/lasgun.svg",
+  "img": "icons/svg/gun.svg",
   "system": {
     "slug": "s5-locke-lascarbine",
     "description": "<p>Штурмовой лазкарабин с режимом автоматического огня для боя в траншеях и бункерах.</p>",

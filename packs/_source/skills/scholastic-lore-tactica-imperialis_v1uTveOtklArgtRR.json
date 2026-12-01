@@ -3,7 +3,7 @@
   "_key": "!items!v1uTveOtklArgtRR",
   "name": "Учёное знание (Тактика Империалис)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "scholastic-lore-tactica-imperialis",
     "description": "<p>Специализированное умение «Учёное знание (Тактика Империалис)».</p>",

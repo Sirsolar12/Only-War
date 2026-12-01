@@ -3,7 +3,7 @@
   "_key": "!items!4wXNdyQJjM3S7yay",
   "name": "Кожные язвы",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "malignancy-skin-afflictions",
     "description": "<p>Тело покрывается незаживающими струпьями и гнойниками (-10 ко всем тестам Обаяния).</p>",

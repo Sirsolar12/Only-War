@@ -3,7 +3,7 @@
   "_key": "!actors!88GsLrKF95k80VwS",
   "name": "Офицерский челнок «Аквила»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/aircraft-valkyrie.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "category": "aircraft",
     "locomotion": "aircraft",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!88GsLrKF95k80VwS.Tnp5VO6EjdMUIjlw",
       "name": "Носовая турельная автопушка или тяж. болтер",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "aquila-autocannon",
         "description": "<p>Бортовое вооружение «Носовая турельная автопушка или тяж. болтер» (nose).</p>",
@@ -177,7 +177,7 @@
       "_key": "!actors.items!88GsLrKF95k80VwS.OHH5G0qSnuOLjWLx",
       "name": "Самолёт",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/wing.svg",
       "system": {
         "slug": "aircraft-trait-aircraft",
         "description": "<p>Самолёт</p>",
@@ -216,7 +216,7 @@
       "_key": "!actors.items!88GsLrKF95k80VwS.wGMTBpC8SW4ET7DU",
       "name": "Режим глиссера",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/wing.svg",
       "system": {
         "slug": "aircraft-trait-skimmer-mode",
         "description": "<p>Режим глиссера</p>",
@@ -255,7 +255,7 @@
       "_key": "!actors.items!88GsLrKF95k80VwS.5JmSHretSrFluI13",
       "name": "Выход на орбиту",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/wing.svg",
       "system": {
         "slug": "aircraft-trait-orbital-capable",
         "description": "<p>Выход на орбиту</p>",

@@ -2,7 +2,7 @@
   "_id": "jHXvSOJSEzqNFVNC",
   "_key": "!tables!jHXvSOJSEzqNFVNC",
   "name": "Критический урон: Ударный — Корпус (Табл. 8-13)",
-  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "img": "icons/svg/d20-grey.svg",
   "description": "<p>Таблица критического урона (Ударный — Корпус), Глава VIII Базовой книги правил.</p>",
   "results": [
     {
@@ -12,7 +12,7 @@
       "name": "1: Выбитый дух",
       "description": "<p>Цель получает 1 уровень усталости и тратит Реакцию.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         1,
@@ -39,7 +39,7 @@
       "name": "2: Удар под дых",
       "description": "<p>Цель получает 1 усталость и падает ничком при провале Выносливости.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         2,
@@ -66,7 +66,7 @@
       "name": "3: Треснувшее ребро",
       "description": "<p>Штраф -10 к Силе и Ловкости до конца боя и 2 усталости.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         3,
@@ -93,7 +93,7 @@
       "name": "4: Смятый нагрудник",
       "description": "<p>Броня на корпусе уменьшена на 2; цель сбита с ног и оглушена на 1 раунд.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         4,
@@ -120,7 +120,7 @@
       "name": "5: Сломанные рёбра",
       "description": "<p>Цель падает ничком, оглушена на 1к5 раундов и получает 1к5 усталости.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         5,
@@ -147,7 +147,7 @@
       "name": "6: Внутреннее кровотечение",
       "description": "<p>Кровопотеря, падение ничком и 1к5 уровней усталости.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         6,
@@ -174,7 +174,7 @@
       "name": "7: Разрыв селезёнки",
       "description": "<p>Сильная Кровопотеря (дважды за раунд), оглушение на 1к5 раундов и -1к10 Выносливости.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         7,
@@ -201,7 +201,7 @@
       "name": "8: Повреждение позвоночника",
       "description": "<p>Ноги отнимаются: цель парализована ниже пояса до хирургической операции и истекает кровью.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         8,
@@ -228,7 +228,7 @@
       "name": "9: Проломленная грудина",
       "description": "<p>Осколки рёбер пронзают сердце. Смерть в конце следующего раунда без чуда Медики.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         9,
@@ -255,7 +255,7 @@
       "name": "10+: Расплющенный торс",
       "description": "<p>Грудная клетка смята всмятку одним ударом. Мгновенная смерть.</p>",
       "documentUuid": null,
-      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "img": "icons/svg/d20-black.svg",
       "weight": 1,
       "range": [
         10,

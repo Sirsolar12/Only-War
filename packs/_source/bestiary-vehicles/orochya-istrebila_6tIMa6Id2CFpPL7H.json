@@ -3,7 +3,7 @@
   "_key": "!actors!6tIMa6Id2CFpPL7H",
   "name": "Орочья «Истребила»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/aircraft-valkyrie.svg",
+  "img": "icons/svg/wing.svg",
   "system": {
     "category": "aircraft",
     "locomotion": "aircraft",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!6tIMa6Id2CFpPL7H.xJT0TA7EBXvH4VBn",
       "name": "Три спаренные супа-пулялы",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "dakkajet-supa-shootas",
         "description": "<p>Бортовое вооружение «Три спаренные супа-пулялы» (wingLeft).</p>",
@@ -187,7 +187,7 @@
       "_key": "!actors.items!6tIMa6Id2CFpPL7H.UbqXkxPJ6JbcNWvY",
       "name": "Самолёт",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/wing.svg",
       "system": {
         "slug": "aircraft-trait-aircraft",
         "description": "<p>Самолёт</p>",

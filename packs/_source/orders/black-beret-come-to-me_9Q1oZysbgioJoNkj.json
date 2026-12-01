@@ -3,7 +3,7 @@
   "_key": "!items!9Q1oZysbgioJoNkj",
   "name": "Со мной не пропадёшь!",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "black-beret-come-to-me",
     "description": "<p><strong>Общий приказ (300 ОО, Частичное действие):</strong> когда сослуживец выходит из строя (Страх, Подавление, Оглушение, Потеря сознания или Крит. урон), чёрный берет берёт его товарища (включая огринов, ратлингов и ветеранов, до БТ одновременно) под своё начало до конца сцены.</p>",
@@ -28,33 +28,7 @@
       "page": "40"
     }
   },
-  "effects": [
-    {
-      "_id": "wVQwwHyHvwN0mk3h",
-      "_key": "!items.effects!9Q1oZysbgioJoNkj.wVQwwHyHvwN0mk3h",
-      "name": "Со мной не пропадёшь!",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 15700,
   "ownership": {

@@ -3,7 +3,7 @@
   "_key": "!items!dvK46RcN26cje3Ta",
   "name": "Телекинетический удар",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "b-telekinetic-blow",
     "description": "<p>При Безоглядной атаке или в Захвате средний (+0) встречный тест Силы Воли против Силы цели отбрасывает врага на ПР метров и сбивает с ног.</p>",

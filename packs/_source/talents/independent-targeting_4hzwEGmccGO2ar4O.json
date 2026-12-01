@@ -3,7 +3,7 @@
   "_key": "!items!4hzwEGmccGO2ar4O",
   "name": "Независимое прицеливание",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "independent-targeting",
     "description": "<p>При стрельбе из двух единиц оружия в руках цели могут находиться дальше 10 метров друг от друга.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!8N3RyjePQrXaYDkD",
   "name": "Вытягивание жизни",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "life-leech",
     "description": "<p>Высасывает жизненную силу жертвы (1к10 + ПР разрывного урона в корпус без учёта брони) и исцеляет псайкеру половину нанесённого урона.</p>",

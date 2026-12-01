@@ -3,7 +3,7 @@
   "_key": "!items!Dm2SJc6Oxv4nNUGj",
   "name": "Постижение дисциплины",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "b-psy-focus-discipline",
     "description": "<p>Мастерство в выбранной дисциплине (Биомантия, Пиромантия, Прорицание, Телекинез, Телепатия или Эсхатология) даёт +10 к сотворению её сил и +1 к их эффективному ПР.</p>",

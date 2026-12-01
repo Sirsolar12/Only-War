@@ -3,7 +3,7 @@
   "_key": "!items!KX1q4PxwVAnAqkly",
   "name": "Крепкие орешки",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "die-hards",
     "description": "<p>Склонность: Выносливость. Бойцы смело встречают любые ужасы войны лицом к лицу.</p>",

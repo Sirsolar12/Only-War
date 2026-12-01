@@ -3,7 +3,7 @@
   "_key": "!items!ylhdaR174v49z9UF",
   "name": "Ударная волна",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "shockwave",
     "description": "<p>Круговая кинетическая волна вокруг псайкера разбрасывает всех существ на ПР метров и наносит 1к10 + ПР взрывного урона.</p>",

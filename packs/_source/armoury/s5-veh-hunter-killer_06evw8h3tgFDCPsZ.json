@@ -3,7 +3,7 @@
   "_key": "!items!06evw8h3tgFDCPsZ",
   "name": "Модификация машины: Ракета «Охотник-убийца»",
   "type": "modification",
-  "img": "systems/only-war/assets/icons/weapon-mod.svg",
+  "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "s5-veh-hunter-killer",
     "description": "<p>Одноразовая управляемая противотанковая ракета на башне (350 м, 3к10+10 В, ББ 8, Точное).</p>",

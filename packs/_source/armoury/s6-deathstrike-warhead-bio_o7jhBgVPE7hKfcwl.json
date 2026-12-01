@@ -3,7 +3,7 @@
   "_key": "!items!o7jhBgVPE7hKfcwl",
   "name": "Боеголовка «Смертельного удара»: Бактериологическая",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "s6-deathstrike-warhead-bio",
     "description": "<p>Запрещённая вирусная боеголовка, накрывающая целый квадрат смертоносным штаммом («Токсичное (6)»).</p>",

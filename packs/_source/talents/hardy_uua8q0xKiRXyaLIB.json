@@ -3,7 +3,7 @@
   "_key": "!items!uua8q0xKiRXyaLIB",
   "name": "Неубиваемый",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "hardy",
     "description": "<p>При восстановлении ран персонаж всегда считается легкораненым; трата Очка Судьбы позволяет игнорировать критические эффекты на 1 раунд.</p>",
@@ -24,33 +24,7 @@
       "page": "130-150"
     }
   },
-  "effects": [
-    {
-      "_id": "7ocuqslNIqCinJPr",
-      "_key": "!items.effects!uua8q0xKiRXyaLIB.7ocuqslNIqCinJPr",
-      "name": "Неубиваемый",
-      "img": "systems/only-war/assets/icons/talent-aquila.svg",
-      "disabled": false,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.fatigue.bonus",
-            "type": "add",
-            "value": 1
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 10000,
   "ownership": {

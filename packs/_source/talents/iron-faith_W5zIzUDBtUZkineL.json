@@ -3,7 +3,7 @@
   "_key": "!items!W5zIzUDBtUZkineL",
   "name": "Каменная стена",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "iron-faith",
     "description": "<p>Дополнительно снижает получаемый критический урон и повышает устойчивость к контузии.</p>",

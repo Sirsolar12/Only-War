@@ -3,7 +3,7 @@
   "_key": "!actors!nL0lrRpNWUPhGAIC",
   "name": "Псайкер-отступник",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/mystery-man.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!nL0lrRpNWUPhGAIC.eedao63Zu5ptsjAt",
       "name": "Лазпистолет",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "laspistol",
         "description": "<p>Лазпистолет</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!nL0lrRpNWUPhGAIC.Q8hHPq03Tj7Zdxls",
       "name": "Осквернённый посох",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/chainsword.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "staff",
         "description": "<p>Осквернённый посох</p>",
@@ -315,7 +315,7 @@
       "_key": "!actors.items!nL0lrRpNWUPhGAIC.HX3v5VB56q2MTBI9",
       "name": "Флак-мантия",
       "type": "armour",
-      "img": "systems/only-war/assets/icons/flak-armour.svg",
+      "img": "icons/svg/shield.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Флак-мантия</p>",
@@ -390,7 +390,7 @@
       "_key": "!actors.items!nL0lrRpNWUPhGAIC.hUkW4UbARQYEiu1u",
       "name": "Психическое чутьё",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-psyniscience-base",
         "description": "<p>Психическое чутьё</p>",
@@ -436,7 +436,7 @@
       "_key": "!actors.items!nL0lrRpNWUPhGAIC.We0sIfK6nU89yabt",
       "name": "Уклонение",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-dodge-base",
         "description": "<p>Уклонение</p>",
@@ -482,7 +482,7 @@
       "_key": "!actors.items!nL0lrRpNWUPhGAIC.g1L7FBCN2OOD5Ic0",
       "name": "Псайкер",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "psyker",
         "description": "<p>Псайкер</p>",

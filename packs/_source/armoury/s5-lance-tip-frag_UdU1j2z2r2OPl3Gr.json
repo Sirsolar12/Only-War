@@ -3,7 +3,7 @@
   "_key": "!items!UdU1j2z2r2OPl3Gr",
   "name": "Наконечник охотничьего копья: Фраг",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "s5-lance-tip-frag",
     "description": "<p>Противопехотный осколочный заряд для охотничьего копья (накрывает строй пехоты Взрывом 3).</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!9809bz04haab4LEu",
   "name": "Знаток психосилового оружия",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "b-force-weapon-expertise",
     "description": "<p>Даёт +5 к Ближнему бою и Парированию с психосиловым оружием, а при активации его пси-удара добавляет +1 дополнительную Ступень Успеха.</p>",

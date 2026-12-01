@@ -3,7 +3,7 @@
   "type": "system",
   "title": "Only War (Warhammer 40,000 Roleplay)",
   "description": "Игровая система Warhammer 40,000 Roleplay: Only War для Foundry VTT v14 (Базовая книга правил + Молот Императора, Щит Человечества, Братья по оружию).",
-  "version": "1.0.0",
+  "version": "0.6.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.369",
@@ -17,7 +17,7 @@
   ],
   "url": "https://github.com/Sirsolar12/Only-War",
   "manifest": "https://github.com/Sirsolar12/Only-War/releases/latest/download/system.json",
-  "download": "https://github.com/Sirsolar12/Only-War/releases/download/v1.0.0/system.zip",
+  "download": "https://github.com/Sirsolar12/Only-War/releases/download/v0.6.0/system.zip",
   "license": "LICENSE.txt",
   "readme": "README.md",
   "esmodules": [
@@ -211,12 +211,6 @@
           "gmNotes"
         ]
       }
-    },
-    "RegionBehavior": {
-      "minefield": {},
-      "promethiumFire": {},
-      "toxicGas": {},
-      "destructibleCover": {}
     }
   },
   "packs": [
@@ -398,16 +392,8 @@
   "socket": true,
   "flags": {
     "hotReload": {
-      "extensions": [
-        "css",
-        "hbs",
-        "json"
-      ],
-      "paths": [
-        "styles",
-        "templates",
-        "lang"
-      ]
+      "extensions": ["css", "hbs", "json"],
+      "paths": ["styles", "templates", "lang"]
     }
   }
 }

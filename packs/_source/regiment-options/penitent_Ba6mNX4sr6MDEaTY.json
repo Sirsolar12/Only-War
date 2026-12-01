@@ -3,7 +3,7 @@
   "_key": "!items!Ba6mNX4sr6MDEaTY",
   "name": "Кающиеся грешники",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "penitent",
     "description": "<p><strong>Лишь одной жизнью можно пожертвовать:</strong> простой (+10) тест Силы Воли, чтобы отступить из боя или сберечь собственную жизнь.</p><p><strong>Неуёмное рвение:</strong> переброс проваленных тестов Обаяния для разжигания религиозного рвения или ненависти.</p><p><strong>Стартовые раны:</strong> +2.</p>",

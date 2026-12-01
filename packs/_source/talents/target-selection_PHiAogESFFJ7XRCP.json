@@ -3,7 +3,7 @@
   "_key": "!items!PHiAogESFFJ7XRCP",
   "name": "Выбор цели",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "target-selection",
     "description": "<p>Позволяет стрелять по целям, вовлечённым в ближний бой, без штрафа -20; при прицеливании исключает попадание по союзникам.</p>",

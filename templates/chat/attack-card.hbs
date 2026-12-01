@@ -1,7 +1,7 @@
 <div class="only-war ow-chat-card ow-attack-card">
   <header class="ow-card-header">
     <h3>{{weaponName}}</h3>
-    <div class="ow-card-subtitle">{{attackModeLabel}} {{#if measuredRangeText}}• {{measuredRangeText}}{{/if}}</div>
+    <div class="ow-card-subtitle">{{attackModeLabel}}</div>
   </header>
 
   {{#if autoHit}}
@@ -26,20 +26,6 @@
     </div>
   {{/if}}
 
-  {{#if overheatedNote}}
-    <div class="ow-alert ow-alert--danger">
-      <i class="fa-solid fa-fire-flame-curved"></i> {{overheatedNote}}
-    </div>
-  {{/if}}
-
-  {{#if reactionSummary}}
-    <div class="ow-meta-note"><strong>{{localize "ONLY_WAR.Roll.reaction"}}:</strong> {{reactionSummary}}</div>
-  {{/if}}
-
-  {{#if scatterSummary}}
-    <div class="ow-meta-note"><strong>{{localize "ONLY_WAR.Roll.scatter"}}:</strong> {{scatterSummary}}</div>
-  {{/if}}
-
   {{#if hitLocationLabels.length}}
     <div class="ow-hit-locations">
       <strong>{{localize "ONLY_WAR.Roll.hitLocations"}}:</strong> {{hitLocationsJoined}}
@@ -62,21 +48,6 @@
         <i class="fa-solid fa-burst"></i> {{localize "ONLY_WAR.Roll.rollDamage"}}
       </button>
     {{/if}}
-    {{#if canDodge}}
-      <button type="button" data-ow-action="reactDodge">
-        <i class="fa-solid fa-person-running"></i> {{localize "ONLY_WAR.Skill.dodge"}}
-      </button>
-    {{/if}}
-    {{#if canParry}}
-      <button type="button" data-ow-action="reactParry">
-        <i class="fa-solid fa-shield"></i> {{localize "ONLY_WAR.Skill.parry"}}
-      </button>
-    {{/if}}
-    {{#if canScatter}}
-      <button type="button" data-ow-action="rollScatter">
-        <i class="fa-solid fa-compass"></i> {{localize "ONLY_WAR.Roll.scatter"}}
-      </button>
-    {{/if}}
     {{#if areaTemplate}}
       <button type="button" data-ow-action="placeRegion"
               data-shape="{{areaTemplate.shapeType}}"
@@ -88,11 +59,6 @@
     {{#if jammed}}
       <button type="button" data-ow-action="clearJam">
         <i class="fa-solid fa-screwdriver-wrench"></i> {{localize "ONLY_WAR.Roll.clearJam"}}
-      </button>
-    {{/if}}
-    {{#if canFateExtraDoS}}
-      <button type="button" data-ow-action="fateExtraDoS">
-        <i class="fa-solid fa-plus"></i> {{localize "ONLY_WAR.Roll.fateExtraDoS"}}
       </button>
     {{/if}}
     {{#if canFateReroll}}

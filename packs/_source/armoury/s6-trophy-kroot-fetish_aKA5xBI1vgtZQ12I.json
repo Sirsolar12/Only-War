@@ -3,7 +3,7 @@
   "_key": "!items!aKA5xBI1vgtZQ12I",
   "name": "Трофей: Охотничий амулет круутов",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/bones.svg",
   "system": {
     "slug": "s6-trophy-kroot-fetish",
     "description": "<p>Связка резных костей и перьев наёмника-круута (табл. 3-22).</p>",

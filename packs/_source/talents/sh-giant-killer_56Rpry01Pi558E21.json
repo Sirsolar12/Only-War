@@ -3,7 +3,7 @@
   "_key": "!items!56Rpry01Pi558E21",
   "name": "Убийца великанов",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-giant-killer",
     "description": "<p>Атаки по врагам крупнее персонажа добавляют +2 к урону и +2 к Бронебойности за каждую ступень разницы в Размере.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!ULSTlZOFunbjYeAo",
   "name": "Мастер стаб-оружия",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "h-solid-projectile-mastery",
     "description": "<p>Любое стаб-оружие в руках персонажа получает качество «Проверенное» с рейтингом, равным половине Бонуса Дальнего боя.</p>",

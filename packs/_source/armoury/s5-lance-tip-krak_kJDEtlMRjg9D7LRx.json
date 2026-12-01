@@ -3,7 +3,7 @@
   "_key": "!items!kJDEtlMRjg9D7LRx",
   "name": "Наконечник охотничьего копья: Крак",
   "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "img": "icons/svg/chest.svg",
   "system": {
     "slug": "s5-lance-tip-krak",
     "description": "<p>Кумулятивная противотанковая боеголовка для охотничьего копья (+4 урона, +3 ББ).</p>",

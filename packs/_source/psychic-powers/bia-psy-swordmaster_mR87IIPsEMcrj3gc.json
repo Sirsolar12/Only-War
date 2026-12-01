@@ -3,7 +3,7 @@
   "_key": "!items!mR87IIPsEMcrj3gc",
   "name": "Пси-меченосец",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "bia-psy-swordmaster",
     "description": "<p>Уникальная психосила Храмовника (900 ОО): трудный (−10) тест Силы Воли наделяет псайкера на 1 раунд выбранным боевым талантом («Мастер клинков», «Вихрь смерти», «Шаг в сторону» и др.; дополнительные СУ дают ещё таланты до БСВ или продлевают длительность).</p>",

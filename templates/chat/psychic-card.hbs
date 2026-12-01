@@ -20,10 +20,6 @@
     </div>
   </div>
 
-  {{#if opposedOutcomeText}}
-    <div class="ow-alert ow-alert--warning">{{opposedOutcomeText}}</div>
-  {{/if}}
-
   {{#if triggersPhenomena}}
     <div class="ow-alert ow-alert--danger">
       <i class="fa-solid fa-skull"></i> {{localize "ONLY_WAR.Roll.warpPhenomenaTriggered"}} (+{{phenomenaModifier}})
@@ -42,19 +38,9 @@
         <i class="fa-solid fa-bolt"></i> {{localize "ONLY_WAR.Roll.rollDamage"}}
       </button>
     {{/if}}
-    {{#if isOpposed}}
-      <button type="button" data-ow-action="replyOpposed">
-        <i class="fa-solid fa-scale-balanced"></i> {{localize "ONLY_WAR.Roll.replyOpposed"}}
-      </button>
-    {{/if}}
     {{#if triggersPhenomena}}
       <button type="button" data-ow-action="rollPhenomena" data-mod="{{phenomenaModifier}}">
         <i class="fa-solid fa-hurricane"></i> {{localize "ONLY_WAR.Roll.rollPhenomena"}}
-      </button>
-    {{/if}}
-    {{#if canFateExtraDoS}}
-      <button type="button" data-ow-action="fateExtraDoS">
-        <i class="fa-solid fa-plus"></i> {{localize "ONLY_WAR.Roll.fateExtraDoS"}}
       </button>
     {{/if}}
     {{#if canFateReroll}}

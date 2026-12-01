@@ -3,7 +3,7 @@
   "_key": "!items!SfrzyqMp5O5R3Vzd",
   "name": "Видения и голоса (Острые)",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "disorder-visions-acute",
     "description": "<p>Постоянный хор голосов и видения наяву: сложный (-20) тест СВ в кризисных ситуациях.</p>",

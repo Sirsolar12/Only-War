@@ -3,7 +3,7 @@
   "_key": "!items!aIWLZR4g4aWXSAib",
   "name": "Мир-фронтир",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "frontier-world",
     "description": "<p><strong>Жизнь на краю света:</strong> полагаются лишь на себя (+10 к Выживанию и полевому ремонту без снабжения, но штраф -10 на взаимодействие с военными властями и комиссарами).</p>",

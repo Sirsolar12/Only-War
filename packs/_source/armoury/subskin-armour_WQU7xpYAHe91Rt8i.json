@@ -3,7 +3,7 @@
   "_key": "!items!WQU7xpYAHe91Rt8i",
   "name": "Подкожная броня",
   "type": "cybernetic",
-  "img": "systems/only-war/assets/icons/bionics.svg",
+  "img": "icons/svg/eye.svg",
   "system": {
     "slug": "subskin-armour",
     "description": "<p>Керамитовые пластины под кожей дают +2 Очка Брони на Корпус, Руки и Ноги.</p>",

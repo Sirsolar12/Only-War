@@ -3,7 +3,7 @@
   "_key": "!items!uFhMjFc2j2q2ifx2",
   "name": "Автосангвинаторы",
   "type": "cybernetic",
-  "img": "systems/only-war/assets/icons/bionics.svg",
+  "img": "icons/svg/eye.svg",
   "system": {
     "slug": "autosanguine",
     "description": "<p>Микромашины в крови: персонаж всегда считается легкораненым и восстанавливает 2 раны в сутки.</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!uzL3TbwWtFNeSSNW",
   "name": "Миномёт",
   "type": "weapon",
-  "img": "systems/only-war/assets/icons/bolter.svg",
+  "img": "icons/svg/sword.svg",
   "system": {
     "slug": "mortar",
     "description": "<p>Миномёт — стандартное вооружение Арсенала Империума.</p>",

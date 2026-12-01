@@ -3,7 +3,7 @@
   "_key": "!items!xqiUJl7TEvrcD5m0",
   "name": "Взрывчатка",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "demolitions",
     "description": "<p>Бонус +10 на все тесты снабжения для получения гранат, ракет, взрывчатки и специальных танковых снарядов.</p>",

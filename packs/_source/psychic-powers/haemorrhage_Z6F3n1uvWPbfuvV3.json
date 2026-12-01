@@ -3,7 +3,7 @@
   "_key": "!items!Z6F3n1uvWPbfuvV3",
   "name": "Кровоизлияние",
   "type": "psychicPower",
-  "img": "systems/only-war/assets/icons/psykana-eye.svg",
+  "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "haemorrhage",
     "description": "<p>Вскипает кровь в жилах цели: состязательный (-20) тест СВ против Выносливости наносит 1к10 + 2 × ПР прямого урона и вызывает Кровопотерю.</p>",

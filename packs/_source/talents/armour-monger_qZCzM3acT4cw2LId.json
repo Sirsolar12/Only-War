@@ -3,7 +3,7 @@
   "_key": "!items!qZCzM3acT4cw2LId",
   "name": "Бронник",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "armour-monger",
     "description": "<p>Уход за собственным доспехом даёт +2 Очка Брони на все защищаемые им зоны попадания (требует 1 часа обслуживания в день).</p>",

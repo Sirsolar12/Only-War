@@ -3,7 +3,7 @@
   "_key": "!items!O2Ujte8y9Hi0tq3f",
   "name": "Ночные кошмары (Тяжёлые)",
   "type": "injury",
-  "img": "systems/only-war/assets/icons/injury-blood.svg",
+  "img": "icons/svg/skull.svg",
   "system": {
     "slug": "disorder-nightmares-severe",
     "description": "<p>Мучительные кошмары каждую ночь: трудный (-10) тест СВ или 1к5 часов бессонницы и усталость.</p>",

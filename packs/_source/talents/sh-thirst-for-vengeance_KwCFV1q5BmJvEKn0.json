@@ -3,7 +3,7 @@
   "_key": "!items!KwCFV1q5BmJvEKn0",
   "name": "Жажда отмщения",
   "type": "talent",
-  "img": "systems/only-war/assets/icons/talent-aquila.svg",
+  "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "sh-thirst-for-vengeance",
     "description": "<p>Когда товарищ или союзник выбывает из строя на глазах персонажа, он получает +10 к атакам и +2 к урону до конца боя.</p>",

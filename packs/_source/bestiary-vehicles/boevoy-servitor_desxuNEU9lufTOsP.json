@@ -3,7 +3,7 @@
   "_key": "!actors!desxuNEU9lufTOsP",
   "name": "Боевой сервитор",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/mystery-man.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!desxuNEU9lufTOsP.9Y0wyQ7KZ2r2zHCZ",
       "name": "Встроенный тяжёлый болтер",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/bolter.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "heavy-bolter",
         "description": "<p>Встроенный тяжёлый болтер</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!desxuNEU9lufTOsP.XClU1Ij8QV4tL1Di",
       "name": "Сервокулак",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/chainsword.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "servo-fist",
         "description": "<p>Сервокулак</p>",
@@ -308,7 +308,7 @@
       "_key": "!actors.items!desxuNEU9lufTOsP.ClFOi7yeXSSsqalr",
       "name": "Машина (4)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "machine",
         "description": "<p>Машина (4)</p>",
@@ -347,7 +347,7 @@
       "_key": "!actors.items!desxuNEU9lufTOsP.TwLVGIyxYgZSMUBc",
       "name": "Автостабилизация",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "auto-stabilized",
         "description": "<p>Автостабилизация</p>",
@@ -386,7 +386,7 @@
       "_key": "!actors.items!desxuNEU9lufTOsP.e73TR5WC17qNSZLG",
       "name": "Потустороннее (Лоботомия)",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "from-beyond",
         "description": "<p>Потустороннее (Лоботомия)</p>",

@@ -3,7 +3,7 @@
   "_key": "!items!AqTjSkhxqiRilUak",
   "name": "Священное масло",
   "type": "gear",
-  "img": "systems/only-war/assets/icons/medikit-chem.svg",
+  "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "sacred-unguent",
     "description": "<p>Благословенный елей Механикус: мгновенно снимает Осечку оружия или защищает его от заклинивания на целый бой.</p>",

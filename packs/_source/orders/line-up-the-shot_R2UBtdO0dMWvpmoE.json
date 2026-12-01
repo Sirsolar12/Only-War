@@ -3,7 +3,7 @@
   "_key": "!items!R2UBtdO0dMWvpmoE",
   "name": "Готовься к залпу!",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "line-up-the-shot",
     "description": "<p>Наводка по целеуказанию товарища даёт всем бортовым стрелкам машины +10 к попаданию и +2 к бронебойности по выбранной цели до конца раунда.</p>",
@@ -28,33 +28,7 @@
       "page": "76"
     }
   },
-  "effects": [
-    {
-      "_id": "rj3cBRfZdnRPWajk",
-      "_key": "!items.effects!R2UBtdO0dMWvpmoE.rj3cBRfZdnRPWajk",
-      "name": "Готовься к залпу!",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.bs.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 5900,
   "ownership": {

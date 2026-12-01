@@ -3,7 +3,7 @@
   "_key": "!actors!IRUIkBeogRykUB3e",
   "name": "Легионер Северова Домината",
   "type": "npc",
-  "img": "systems/only-war/assets/icons/adversary.svg",
+  "img": "icons/svg/mystery-man.svg",
   "system": {
     "characteristics": {
       "ws": {
@@ -138,7 +138,7 @@
       "_key": "!actors.items!IRUIkBeogRykUB3e.nRtd01QKLTD48A9z",
       "name": "Лазган М36",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "lasgun",
         "description": "<p>Лазган М36</p>",
@@ -225,7 +225,7 @@
       "_key": "!actors.items!IRUIkBeogRykUB3e.6LYCsGsk0P9WZm6X",
       "name": "Боевой нож",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/chainsword.svg",
+      "img": "icons/svg/sword.svg",
       "system": {
         "slug": "knife",
         "description": "<p>Боевой нож</p>",
@@ -308,7 +308,7 @@
       "_key": "!actors.items!IRUIkBeogRykUB3e.QsXRoHFqaHGAC14C",
       "name": "Багровый флак-доспех Домината",
       "type": "armour",
-      "img": "systems/only-war/assets/icons/flak-armour.svg",
+      "img": "icons/svg/shield.svg",
       "system": {
         "slug": "armour",
         "description": "<p>Багровый флак-доспех Домината</p>",
@@ -383,7 +383,7 @@
       "_key": "!actors.items!IRUIkBeogRykUB3e.OfwBFSGElYnYcOVM",
       "name": "Бдительность",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-awareness-base",
         "description": "<p>Бдительность</p>",
@@ -429,7 +429,7 @@
       "_key": "!actors.items!IRUIkBeogRykUB3e.7V2waIUyDMZ39Yu0",
       "name": "Уклонение",
       "type": "skill",
-      "img": "systems/only-war/assets/icons/skill-cog.svg",
+      "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-dodge-base",
         "description": "<p>Уклонение</p>",

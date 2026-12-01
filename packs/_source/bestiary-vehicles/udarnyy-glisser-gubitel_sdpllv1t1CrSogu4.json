@@ -3,7 +3,7 @@
   "_key": "!actors!sdpllv1t1CrSogu4",
   "name": "Ударный глиссер «Губитель»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "skimmer",
     "locomotion": "skimmer",
@@ -111,7 +111,7 @@
       "_key": "!actors.items!sdpllv1t1CrSogu4.vxPpmCfrJFZhiGjz",
       "name": "Три Тёмных копья",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "triple-dark-lances",
         "description": "<p>Бортовое орудие «Три Тёмных копья».</p>",
@@ -202,7 +202,7 @@
       "_key": "!actors.items!sdpllv1t1CrSogu4.ivh7pIiciUjU37IX",
       "name": "Глиссер",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "skimmer-vehicle",
         "description": "<p>Глиссер</p>",
@@ -241,7 +241,7 @@
       "_key": "!actors.items!sdpllv1t1CrSogu4.g7vX3W2bfVPvHGqa",
       "name": "Открытый",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "open-topped",
         "description": "<p>Открытый</p>",

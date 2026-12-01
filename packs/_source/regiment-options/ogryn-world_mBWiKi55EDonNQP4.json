@@ -3,7 +3,7 @@
   "_key": "!items!mBWiKi55EDonNQP4",
   "name": "Огринский мир",
   "type": "regimentOption",
-  "img": "systems/only-war/assets/icons/regiment-banner.svg",
+  "img": "icons/svg/shield.svg",
   "system": {
     "slug": "ogryn-world",
     "description": "<p><strong>Полк нелюдей-огринов:</strong> могучие великаны с суровых планет высокой гравитации («Размер (5)», Сверхъестественные Сила и Выносливость +2, Автостабилизация).</p><p><strong>Стартовые раны:</strong> +15.</p>",

@@ -3,7 +3,7 @@
   "_key": "!actors!bkfQJpVkKL1hiXTZ",
   "name": "Сверхтяжёлый осадный танк «Меч бури»",
   "type": "vehicle",
-  "img": "systems/only-war/assets/icons/tank-chimera.svg",
+  "img": "icons/svg/tank.svg",
   "system": {
     "category": "ground",
     "locomotion": "tracked",
@@ -119,7 +119,7 @@
       "_key": "!actors.items!bkfQJpVkKL1hiXTZ.kouhHsgj0x760Yfs",
       "name": "Осадная пушка «Меч бури»",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "stormsword-siege-cannon",
         "description": "<p>Бортовое орудие «Осадная пушка «Меч бури»».</p>",
@@ -214,7 +214,7 @@
       "_key": "!actors.items!bkfQJpVkKL1hiXTZ.zpmqlRmVk3v4yVsl",
       "name": "Спонсонные тяжёлые огнемёты и болтеры",
       "type": "weapon",
-      "img": "systems/only-war/assets/icons/lasgun.svg",
+      "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "sponson-heavy-flamers",
         "description": "<p>Бортовое орудие «Спонсонные тяжёлые огнемёты и болтеры».</p>",
@@ -307,7 +307,7 @@
       "_key": "!actors.items!bkfQJpVkKL1hiXTZ.j8f47gNXOLpc598z",
       "name": "Сверхтяжёлая техника",
       "type": "trait",
-      "img": "systems/only-war/assets/icons/trait-skull.svg",
+      "img": "icons/svg/gears.svg",
       "system": {
         "slug": "super-heavy",
         "description": "<p>Сверхтяжёлая техника</p>",

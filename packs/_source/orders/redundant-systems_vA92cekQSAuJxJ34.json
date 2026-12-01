@@ -3,7 +3,7 @@
   "_key": "!items!vA92cekQSAuJxJ34",
   "name": "Резервные системы",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/gears.svg",
   "system": {
     "slug": "redundant-systems",
     "description": "<p>Машиновед-примас получает дополнительного товарища-сервитора (можно приобретать число раз до Бонуса Интеллекта).</p>",
@@ -28,33 +28,7 @@
       "page": "48"
     }
   },
-  "effects": [
-    {
-      "_id": "dB8f8gtdwwk7hkoh",
-      "_key": "!items.effects!vA92cekQSAuJxJ34.dB8f8gtdwwk7hkoh",
-      "name": "Резервные системы",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 6400,
   "ownership": {

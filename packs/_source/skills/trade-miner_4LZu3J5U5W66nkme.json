@@ -3,7 +3,7 @@
   "_key": "!items!4LZu3J5U5W66nkme",
   "name": "Ремесло (Шахтёр)",
   "type": "skill",
-  "img": "systems/only-war/assets/icons/skill-cog.svg",
+  "img": "icons/svg/book.svg",
   "system": {
     "slug": "trade-miner",
     "description": "<p>Специализированный навык «Ремесло (Шахтёр)».</p>",

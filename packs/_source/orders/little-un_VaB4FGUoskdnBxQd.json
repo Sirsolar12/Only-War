@@ -3,7 +3,7 @@
   "_key": "!items!VaB4FGUoskdnBxQd",
   "name": "Малыш",
   "type": "order",
-  "img": "systems/only-war/assets/icons/order-vox.svg",
+  "img": "icons/svg/horn.svg",
   "system": {
     "slug": "little-un",
     "description": "<p>Товарищ Огрина получает дополнительный порог живучести (здоров -> легко ранен -> тяжело ранен -> мёртв).</p>",
@@ -28,33 +28,7 @@
       "page": "88"
     }
   },
-  "effects": [
-    {
-      "_id": "s0X5lm0v6RTghcJX",
-      "_key": "!items.effects!VaB4FGUoskdnBxQd.s0X5lm0v6RTghcJX",
-      "name": "Малыш",
-      "img": "systems/only-war/assets/icons/order-vox.svg",
-      "disabled": true,
-      "transfer": true,
-      "system": {
-        "changes": [
-          {
-            "key": "system.characteristics.wp.modifier",
-            "type": "add",
-            "value": 5
-          }
-        ]
-      },
-      "flags": {},
-      "_stats": {
-        "coreVersion": "14.369",
-        "systemId": "only-war",
-        "systemVersion": "1.0.0",
-        "createdTime": 1764500000000,
-        "modifiedTime": 1764500000000
-      }
-    }
-  ],
+  "effects": [],
   "folder": null,
   "sort": 1800,
   "ownership": {
