@@ -96,10 +96,11 @@ export function talentXpCost(tier, matchingAptitudes) {
 }
 
 /**
- * Cost in XP for an Order of `tier` (1..3) given `matchingAptitudes` (0..2) (Supplements Table 3-4).
+ * Cost in XP for an Order of `tier` (1 простой, 2 ветеранский) given `matchingAptitudes` (0..2)
+ * (Supplements Table 3-4).
  */
 export function orderXpCost(tier, matchingAptitudes) {
-  const t = Math.max(1, Math.min(3, Math.trunc(Number(tier ?? 1))));
+  const t = Math.max(1, Math.min(2, Math.trunc(Number(tier ?? 1))));
   const matches = Math.max(0, Math.min(2, Math.trunc(matchingAptitudes)));
   return ONLY_WAR.ORDER_XP_COSTS[t][matches];
 }

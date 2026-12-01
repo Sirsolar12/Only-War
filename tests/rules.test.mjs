@@ -52,8 +52,15 @@ describe("Only War Core Rules Math (module/helpers/rules.mjs)", () => {
     assert.equal(skillRankModifier(4), 30);
     assert.equal(cumulativeSkillXp(3, 2, 1), 200 + 300);
 
+    // Table 3-18: rows = matching aptitudes (2/1/0), columns = tier 1/2/3
     assert.equal(talentXpCost(1, 2), 200);
+    assert.equal(talentXpCost(1, 1), 300);
+    assert.equal(talentXpCost(1, 0), 600);
+    assert.equal(talentXpCost(2, 2), 300);
     assert.equal(talentXpCost(2, 1), 450);
+    assert.equal(talentXpCost(2, 0), 900);
+    assert.equal(talentXpCost(3, 2), 400);
+    assert.equal(talentXpCost(3, 1), 600);
     assert.equal(talentXpCost(3, 0), 1200);
 
     assert.equal(orderXpCost(1, 2), 300);
@@ -62,9 +69,9 @@ describe("Only War Core Rules Math (module/helpers/rules.mjs)", () => {
     assert.equal(orderXpCost(2, 2), 400);
     assert.equal(orderXpCost(2, 1), 600);
     assert.equal(orderXpCost(2, 0), 1200);
-    assert.equal(orderXpCost(3, 2), 600);
-    assert.equal(orderXpCost(3, 1), 900);
-    assert.equal(orderXpCost(3, 0), 1800);
+    // Supplements Table 3-4 has only простой / ветеранский columns
+    assert.equal(orderXpCost(3, 2), 400);
+    assert.equal(orderXpCost(3, 0), 1200);
   });
 
   it("computes tactical & narrative movement (Tables 1-4, 1-5, 5-6) and Carrying Capacity (Table 1-7)", () => {
@@ -79,7 +86,13 @@ describe("Only War Core Rules Math (module/helpers/rules.mjs)", () => {
     assert.equal(mountMove.run, 60);
 
     assert.deepEqual(computeNarrativeMovement(3), { minute: 72, hour: 4, day: 40 });
+    assert.deepEqual(computeNarrativeMovement(10), { minute: 240, hour: 14, day: 140 });
     assert.deepEqual(computeCarryingCapacity(6), { carry: 36, lift: 72, push: 144 });
+    assert.deepEqual(computeCarryingCapacity(8), { carry: 56, lift: 112, push: 224 });
+    assert.deepEqual(computeCarryingCapacity(9), { carry: 67, lift: 134, push: 268 });
+    assert.deepEqual(computeCarryingCapacity(10), { carry: 78, lift: 156, push: 312 });
+    assert.deepEqual(computeCarryingCapacity(12), { carry: 112, lift: 224, push: 448 });
+    assert.deepEqual(computeCarryingCapacity(14), { carry: 337, lift: 674, push: 1348 });
   });
 
   it("evaluates d100 DoS/DoF (Core p. 2 example: BS 55, roll 12 -> 5 DoS)", () => {

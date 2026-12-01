@@ -68,8 +68,9 @@ export default class OnlyWarItem extends Item {
       return talentXpCost(this.system.tier ?? 1, matches);
     }
     if (this.type === "order") {
+      if (this.system.xpCost > 0) return this.system.xpCost;
       if (this.system.tier > 0) return orderXpCost(this.system.tier, matches);
-      return this.system.xpCost ?? 0;
+      return 0;
     }
     if (this.type === "psychicPower") {
       return this.system.xpCost ?? 0;

@@ -89,16 +89,18 @@ ONLY_WAR.SKILL_XP_COSTS = {
 
 /** Table 3-18: Talent XP costs by tier (1..3) and matching aptitudes (2, 1, 0) */
 ONLY_WAR.TALENT_XP_COSTS = {
-  1: { 2: 200, 1: 300, 0: 400 },
-  2: { 2: 300, 1: 450, 0: 600 },
-  3: { 2: 600, 1: 900, 0: 1200 }
+  1: { 2: 200, 1: 300, 0: 600 },
+  2: { 2: 300, 1: 450, 0: 900 },
+  3: { 2: 400, 1: 600, 0: 1200 }
 };
 
-/** Supplements Table 3-4: Comrade / Squad / Specialist Order & Directive XP costs by tier (1..3) and matching aptitudes */
+/**
+ * Supplements Table 3-4 «Стоимость приказов»: tier 1 = простой, tier 2 = ветеранский
+ * (veteran orders need the «Товарищ-ветеран» talent). There is no third tier.
+ */
 ONLY_WAR.ORDER_XP_COSTS = {
   1: { 2: 300, 1: 450, 0: 900 },
-  2: { 2: 400, 1: 600, 0: 1200 },
-  3: { 2: 600, 1: 900, 0: 1800 }
+  2: { 2: 400, 1: 600, 0: 1200 }
 };
 
 /** Skill Descriptors (Chapter IV) */
@@ -186,7 +188,7 @@ ONLY_WAR.NARRATIVE_MOVEMENT = {
   7:  { minute: 168, hour: 10,   day: 100 },
   8:  { minute: 192, hour: 12,   day: 120 },
   9:  { minute: 216, hour: 13,   day: 130 },
-  10: { minute: 240, hour: 15,   day: 150 }
+  10: { minute: 240, hour: 14,   day: 140 }
 };
 
 /** Table 1-7: Carrying, Lifting, and Pushing Weights (kg) by SB + TB (0..20) */
@@ -199,13 +201,13 @@ ONLY_WAR.CARRYING_WEIGHTS = {
   5:  { carry: 27,   lift: 54,   push: 108 },
   6:  { carry: 36,   lift: 72,   push: 144 },
   7:  { carry: 45,   lift: 90,   push: 180 },
-  8:  { carry: 56,   lift: 112,  push: 225 },
-  9:  { carry: 67,   lift: 135,  push: 270 },
-  10: { carry: 78,   lift: 157,  push: 315 },
+  8:  { carry: 56,   lift: 112,  push: 224 },
+  9:  { carry: 67,   lift: 134,  push: 268 },
+  10: { carry: 78,   lift: 156,  push: 312 },
   11: { carry: 90,   lift: 180,  push: 360 },
-  12: { carry: 112,  lift: 225,  push: 450 },
+  12: { carry: 112,  lift: 224,  push: 448 },
   13: { carry: 225,  lift: 450,  push: 900 },
-  14: { carry: 337,  lift: 675,  push: 1350 },
+  14: { carry: 337,  lift: 674,  push: 1348 },
   15: { carry: 450,  lift: 900,  push: 1800 },
   16: { carry: 675,  lift: 1350, push: 2700 },
   17: { carry: 900,  lift: 1800, push: 3600 },

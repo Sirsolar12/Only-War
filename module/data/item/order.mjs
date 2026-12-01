@@ -14,6 +14,12 @@ const {
 export default class OrderData extends BaseItemData {
   static LOCALIZATION_PREFIXES = ["ONLY_WAR.Item.base", "ONLY_WAR.Item.Order"];
 
+  /** Earlier versions allowed a non-existent order tier 3. */
+  static migrateData(source) {
+    if (Number(source?.tier) > 2) source.tier = 2;
+    return super.migrateData(source);
+  }
+
   static defineSchema() {
     return {
       ...baseItemSchema(),
@@ -29,7 +35,8 @@ export default class OrderData extends BaseItemData {
         choices: ONLY_WAR.ACTION_TYPES,
         initial: "half"
       }),
-      tier: new NumberField({ required: true, nullable: false, integer: true, min: 0, max: 3, initial: 0 }),
+      // 0 = flat-cost advance (xpCost); 1 = простой, 2 = ветеранский (Supplements Table 3-4).
+      tier: new NumberField({ required: true, nullable: false, integer: true, min: 0, max: 2, initial: 0 }),
       aptitude1: new StringField({
         required: true,
         blank: false,
