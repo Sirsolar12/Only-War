@@ -4,14 +4,6 @@
     <div class="ow-header-title-row">
       <input class="ow-doc-name" type="text" name="name" value="{{source.name}}" placeholder="{{localize 'TYPES.Actor.character'}}">
       <span class="ow-badge">{{localize (lookup config.SPECIALTY_TIERS system.specialty.tier)}}</span>
-      {{#if editable}}
-        <button type="button" class="ow-mini-btn" data-action="openCharacterWizard" data-tooltip="ONLY_WAR.Wizard.Character.title">
-          <i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "ONLY_WAR.Wizard.Character.openBtn"}}
-        </button>
-        <button type="button" class="ow-mini-btn" data-action="openAdvancementManager" data-tooltip="ONLY_WAR.Wizard.Advancement.title">
-          <i class="fa-solid fa-medal"></i> {{localize "ONLY_WAR.Wizard.Advancement.openBtn"}}
-        </button>
-      {{/if}}
     </div>
     <div class="ow-header-meta-grid">
       <div class="ow-meta-field">

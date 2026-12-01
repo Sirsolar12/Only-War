@@ -1,20 +1,13 @@
 {
   "name": "only-war",
-  "version": "0.4.0",
+  "version": "0.3.0",
   "description": "Warhammer 40,000 Roleplay: Only War game system for Foundry Virtual Tabletop v14",
   "type": "module",
   "private": true,
   "scripts": {
-    "generate:packs": "node tools/generate-core-packs.mjs",
-    "build:packs": "node tools/build-packs.mjs",
-    "extract:packs": "node tools/build-packs.mjs --extract",
-    "build:release": "npm run build:packs && node tools/build-release.mjs",
     "test": "node --test tests/*.test.mjs",
     "lint:fvtt": "node .agents/skills/foundry-vtt-dev/scripts/fvtt-lint.mjs .",
     "lint:check": "python3 .agents/skills/foundry-v14-system/scripts/check_system.py .",
     "lint": "npm run lint:fvtt && npm run lint:check"
-  },
-  "devDependencies": {
-    "@foundryvtt/foundryvtt-cli": "^3.0.5"
   }
 }

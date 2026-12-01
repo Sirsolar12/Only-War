@@ -1,7 +1,5 @@
 import { ONLY_WAR } from "../../config.mjs";
 import { countMatchingAptitudes, skillRankXpCost } from "../../helpers/rules.mjs";
-import AdvancementManager from "../wizards/advancement-manager.mjs";
-import CharacterWizard from "../wizards/character-wizard.mjs";
 import BaseOnlyWarActorSheet from "./base-actor-sheet.mjs";
 
 /**
@@ -12,8 +10,6 @@ export default class CharacterSheet extends BaseOnlyWarActorSheet {
     classes: ["character"],
     position: { width: 840, height: 800 },
     actions: {
-      openCharacterWizard: CharacterSheet.#onOpenCharacterWizard,
-      openAdvancementManager: CharacterSheet.#onOpenAdvancementManager,
       advanceCharacteristic: CharacterSheet.#onAdvanceCharacteristic,
       advanceCoreSkill: CharacterSheet.#onAdvanceCoreSkill,
       toggleAptitude: CharacterSheet.#onToggleAptitude,
@@ -105,16 +101,6 @@ export default class CharacterSheet extends BaseOnlyWarActorSheet {
       }
     }
     return context;
-  }
-
-  static #onOpenCharacterWizard() {
-    if (!this.isEditable) return;
-    new CharacterWizard({ actor: this.actor }).render({ force: true });
-  }
-
-  static #onOpenAdvancementManager() {
-    if (!this.isEditable) return;
-    new AdvancementManager({ actor: this.actor }).render({ force: true });
   }
 
   static async #onAdvanceCharacteristic(_event, target) {

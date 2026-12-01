@@ -3,7 +3,7 @@
   "type": "system",
   "title": "Only War (Warhammer 40,000 Roleplay)",
   "description": "Игровая система Warhammer 40,000 Roleplay: Only War для Foundry VTT v14 (Базовая книга правил + Молот Императора, Щит Человечества, Братья по оружию).",
-  "version": "0.4.0",
+  "version": "0.3.0",
   "compatibility": {
     "minimum": "14",
     "verified": "14.369",
@@ -16,8 +16,7 @@
     }
   ],
   "url": "https://github.com/Sirsolar12/Only-War",
-  "manifest": "https://github.com/Sirsolar12/Only-War/releases/latest/download/system.json",
-  "download": "https://github.com/Sirsolar12/Only-War/releases/download/v0.4.0/system.zip",
+  "manifest": "https://raw.githubusercontent.com/Sirsolar12/Only-War/main/system.json",
   "license": "LICENSE.txt",
   "readme": "README.md",
   "esmodules": [
@@ -213,173 +212,7 @@
       }
     }
   },
-  "packs": [
-    {
-      "name": "regiment-options",
-      "label": "Опции полка (Regiment Options)",
-      "path": "packs/regiment-options",
-      "type": "Item",
-      "system": "only-war",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "specialties",
-      "label": "Специальности (Specialties)",
-      "path": "packs/specialties",
-      "type": "Item",
-      "system": "only-war",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "skills",
-      "label": "Умения (Skills)",
-      "path": "packs/skills",
-      "type": "Item",
-      "system": "only-war",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "talents",
-      "label": "Таланты (Talents)",
-      "path": "packs/talents",
-      "type": "Item",
-      "system": "only-war",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "traits",
-      "label": "Особенности (Traits)",
-      "path": "packs/traits",
-      "type": "Item",
-      "system": "only-war",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "orders",
-      "label": "Приказы и улучшения товарищей (Orders)",
-      "path": "packs/orders",
-      "type": "Item",
-      "system": "only-war",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "psychic-powers",
-      "label": "Психосилы (Psychic Powers)",
-      "path": "packs/psychic-powers",
-      "type": "Item",
-      "system": "only-war",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "armoury",
-      "label": "Арсенал Империума (Armoury)",
-      "path": "packs/armoury",
-      "type": "Item",
-      "system": "only-war",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "injuries-mutations",
-      "label": "Травмы, безумие и мутации (Injuries & Mutations)",
-      "path": "packs/injuries-mutations",
-      "type": "Item",
-      "system": "only-war",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "bestiary-vehicles",
-      "label": "Бестиарий и боевая техника (Bestiary & Vehicles)",
-      "path": "packs/bestiary-vehicles",
-      "type": "Actor",
-      "system": "only-war",
-      "ownership": {
-        "PLAYER": "LIMITED",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "tables",
-      "label": "Таблицы критического урона и Варпа (Tables)",
-      "path": "packs/tables",
-      "type": "RollTable",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    },
-    {
-      "name": "rules-reference",
-      "label": "Справочник правил (Rules Reference)",
-      "path": "packs/rules-reference",
-      "type": "JournalEntry",
-      "ownership": {
-        "PLAYER": "OBSERVER",
-        "ASSISTANT": "OWNER"
-      }
-    }
-  ],
-  "packFolders": [
-    {
-      "name": "Персонаж и Полк",
-      "sorting": "m",
-      "color": "#4f5d2f",
-      "packs": [
-        "regiment-options",
-        "specialties",
-        "skills",
-        "talents",
-        "traits",
-        "orders",
-        "psychic-powers"
-      ]
-    },
-    {
-      "name": "Арсенал и Травмы",
-      "sorting": "m",
-      "color": "#7a5220",
-      "packs": [
-        "armoury",
-        "injuries-mutations"
-      ]
-    },
-    {
-      "name": "Мастер и Справочники",
-      "sorting": "m",
-      "color": "#5c1f1f",
-      "packs": [
-        "bestiary-vehicles",
-        "tables",
-        "rules-reference"
-      ]
-    }
-  ],
+  "packs": [],
   "initiative": "1d10 + @initiative.totalBonus",
   "grid": {
     "type": 1,

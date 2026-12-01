@@ -28,10 +28,7 @@
       "none": "None",
       "no": "No",
       "yes": "Yes",
-      "unchanged": "Unchanged",
-      "name": "Name",
-      "type": "Type",
-      "all": "All"
+      "unchanged": "Unchanged"
     },
     "SourceBook": {
       "core": "Only War Core Rulebook",
@@ -1303,76 +1300,6 @@
       "annihilation": {
         "title": "100+: Annihilation!",
         "text": "The psyker is consumed utterly by the Immaterium in a catastrophic Warp implosion!"
-      }
-    },
-    "Wizard": {
-      "prev": "Back",
-      "next": "Next",
-      "remaining": "left",
-      "cost": "Cost",
-      "ptsAbbr": "pts",
-      "xpAbbr": "XP",
-      "searchPlaceholder": "Search by name...",
-      "Regiment": {
-        "title": "Regiment Creation Wizard",
-        "openBtn": "Regiment Wizard",
-        "defaultName": "Imperial Guard Regiment",
-        "step1": "Origin & Commander",
-        "step2": "Type & Doctrines",
-        "step3": "Standard Kit",
-        "step4": "Regiment Summary",
-        "creationPoints": "Regiment Points",
-        "kitPoints": "Kit Points",
-        "identityHeading": "Regimental Identity & Designation",
-        "pickHomeWorldChars": "Choose Home World Characteristic Bonuses",
-        "maxTwoDoctrines": "max 2",
-        "convertUnspent": "Convert unspent Regiment points (×2) into Kit points",
-        "selectedKit": "Selected Standard Kit Additions",
-        "finish": "Found Regiment",
-        "createdNotify": "Regiment \"{name}\" has been founded!"
-      },
-      "Character": {
-        "title": "Guardsman Creation Wizard",
-        "openBtn": "Creation Wizard",
-        "defaultName": "Imperial Recruit",
-        "defaultRank": "Trooper",
-        "step1": "Regiment & Specialty",
-        "step2": "Characteristics",
-        "step3": "Aptitudes & Fate",
-        "step4": "Comrade & Persona",
-        "step5": "Oath & Kit",
-        "noRegiment": "No Linked Regiment",
-        "pickSpecChar": "Choose Specialty Characteristic Bonus",
-        "pointBuy": "Point-Buy (100 pts)",
-        "roll2d10": "Roll 2d10 + 20",
-        "pointsAllocated": "Points Allocated",
-        "rollAllBtn": "Roll All 2d10",
-        "characteristic": "Characteristic",
-        "baseScore": "Base",
-        "modifiers": "Regiment + Spec.",
-        "finalScore": "Total",
-        "rerollOne": "Re-roll (once)",
-        "duplicateAptitudes": "Replace Duplicate Aptitudes (pick a Characteristic)",
-        "rollWoundsFateBtn": "Roll Wounds (1d5) & Fate (1d10)",
-        "grantedAbilities": "Starting Skills, Talents & Orders",
-        "finish": "Swear the Oath",
-        "createdNotify": "Trooper \"{name}\" has joined the ranks!"
-      },
-      "Advancement": {
-        "title": "XP Advancement Manager",
-        "openBtn": "XP / Advances",
-        "availableXp": "Available XP",
-        "awardXp": "Award XP",
-        "specPlaceholder": "Specialization (when buying)...",
-        "tabChars": "Characteristics",
-        "tabOrdersPowers": "Orders & Powers",
-        "tabLog": "XP Log",
-        "aptitudes": "Aptitudes",
-        "matches": "Matches",
-        "buy": "Purchase",
-        "owned": "Owned",
-        "upgradePsyRating": "Upgrade Psy Rating to",
-        "date": "Date"
       }
     }
   }

@@ -4,11 +4,6 @@
     <div class="ow-header-title-row">
       <input class="ow-doc-name" type="text" name="name" value="{{source.name}}" placeholder="{{localize 'TYPES.Actor.regiment'}}">
       {{#if system.number}}<span class="ow-badge">{{system.number}}</span>{{/if}}
-      {{#if editable}}
-        <button type="button" class="ow-mini-btn" data-action="openRegimentWizard">
-          <i class="fa-solid fa-wand-magic-sparkles"></i> {{localize "ONLY_WAR.Wizard.Regiment.openBtn"}}
-        </button>
-      {{/if}}
     </div>
     <div class="ow-header-meta-grid">
       <div class="ow-meta-field">

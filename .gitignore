@@ -1,11 +1,9 @@
 node_modules/
-dist/
 .env
 .env.*
 .DS_Store
 Thumbs.db
 *.log
 packs/*/*
-!packs/*/.gitkeep
 !packs/_source/
 !packs/_source/**

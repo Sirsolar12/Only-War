@@ -103,7 +103,7 @@ describe("Manifest (system.json) & Localization Parity (ru.json <-> en.json)", (
     }
   });
 
-  it("verifies all 36 Handlebars templates have single root elements, button[type=button], and balanced blocks", () => {
+  it("verifies all 33 Handlebars templates have single root elements, button[type=button], and balanced blocks", () => {
     function walkDir(dir, acc = []) {
       for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
         const full = path.join(dir, entry.name);
@@ -114,7 +114,7 @@ describe("Manifest (system.json) & Localization Parity (ru.json <-> en.json)", (
     }
 
     const hbsFiles = walkDir(path.join(ROOT, "templates"));
-    assert.equal(hbsFiles.length, 36);
+    assert.equal(hbsFiles.length, 33);
 
     for (const file of hbsFiles) {
       const rel = path.relative(ROOT, file);

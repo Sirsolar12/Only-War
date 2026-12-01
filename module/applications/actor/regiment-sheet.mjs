@@ -1,5 +1,4 @@
 import { ONLY_WAR } from "../../config.mjs";
-import RegimentWizard from "../wizards/regiment-wizard.mjs";
 import BaseOnlyWarActorSheet from "./base-actor-sheet.mjs";
 
 /**
@@ -12,7 +11,6 @@ export default class RegimentSheet extends BaseOnlyWarActorSheet {
     classes: ["regiment"],
     position: { width: 820, height: 780 },
     actions: {
-      openRegimentWizard: RegimentSheet.#onOpenRegimentWizard,
       openActorUuid: RegimentSheet.#onOpenActorUuid,
       removeSquadMember: RegimentSheet.#onRemoveSquadMember,
       removeSquadVehicle: RegimentSheet.#onRemoveSquadVehicle,
@@ -145,11 +143,6 @@ export default class RegimentSheet extends BaseOnlyWarActorSheet {
       return actor;
     }
     return super._onDropActor(event, actor);
-  }
-
-  static #onOpenRegimentWizard() {
-    if (!this.isEditable) return;
-    new RegimentWizard({ actor: this.actor }).render({ force: true });
   }
 
   static async #onOpenActorUuid(_event, target) {
