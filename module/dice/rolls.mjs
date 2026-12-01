@@ -36,7 +36,10 @@ import {
 } from "../helpers/psykana-automation.mjs";
 import {
   computePassiveTalentAttackModifiers,
-  computePassiveTalentDamageModifiers
+  computePassiveTalentDamageModifiers,
+  computeTalentPsychicModifiers,
+  evaluatePsychologyAndDowntimeTalents,
+  getActorCombatTalentCapabilities
 } from "../helpers/talent-automation.mjs";
 import { evaluateCreatureTraitProfile } from "../helpers/trait-order-automation.mjs";
 import {
@@ -248,7 +251,8 @@ export async function rollSkillTest(actor, skillKey, options = {}) {
   if (!actor) return null;
   const skillInfo = actor.getSkillTarget(skillKey, {
     specialization: options.specialization ?? "",
-    characteristicOverride: options.characteristicOverride ?? ""
+    characteristicOverride: options.characteristicOverride ?? "",
+    situationalMod: Number(options.situationalMod ?? 0)
   });
 
   const skillMeta = ONLY_WAR.SKILLS[skillKey];
@@ -293,7 +297,8 @@ export async function rollSkillTest(actor, skillKey, options = {}) {
   const baseOutcome = evaluateD100(roll.total, effectiveTarget, { unnaturalDoS: skillInfo.unnaturalDoS });
   const outcome = {
     ...baseOutcome,
-    dos: baseOutcome.success ? baseOutcome.dos + assist.extraDoS : 0
+    dos: baseOutcome.success ? baseOutcome.dos + assist.extraDoS + (skillInfo.talentExtraDoS ?? 0) : 0,
+    dof: !baseOutcome.success ? Math.max(1, baseOutcome.dof - (skillInfo.maxDofReduction ?? 0)) : 0
   };
 
   const charAbbr = game.i18n.localize(ONLY_WAR.CHARACTERISTICS[skillInfo.characteristic]?.abbr ?? "ONLY_WAR.Characteristic.int.abbr");
@@ -439,8 +444,12 @@ export async function rollFearTest(actor, fearRating = 1, options = {}) {
     rating = chosen;
   }
 
-  const wpTotal = actor.system.characteristics?.wp?.total ?? 30;
-  const wpRoll = await new Roll("1d100").evaluate();
+  const psychTalents = evaluatePsychologyAndDowntimeTalents(actor);
+  const wpTotal = (actor.system.characteristics?.wp?.total ?? 30) + psychTalents.fearWpBonus;
+  let wpRoll = await new Roll("1d100").evaluate();
+  if (psychTalents.rerollFear && wpRoll.total > wpTotal) {
+    wpRoll = await new Roll("1d100").evaluate();
+  }
   const shockRoll = await new Roll("1d100").evaluate();
 
   const fearEval = evaluateFearTest({
@@ -733,7 +742,7 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
         hasTwoWeaponMelee: actor.hasTalent?.("two-weapon-wielder", "melee") || actor.hasTalent?.("two-weapon-wielder"),
         hasTwoWeaponBallistic: actor.hasTalent?.("two-weapon-wielder", "ballistic") || actor.hasTalent?.("two-weapon-wielder"),
         hasAmbidextrous: actor.hasTalent?.("ambidextrous") ?? false,
-        hasSidearmMastery: actor.hasTalent?.("gunslinger") || actor.hasTalent?.("blademaster")
+        hasSidearmMastery: actor.hasTalent?.("gunslinger") || actor.hasTalent?.("blade-dancer") || actor.hasTalent?.("sidearm") || actor.hasTalent?.("blademaster")
       })
     : { mainHandMod: 0 };
 
@@ -775,7 +784,7 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
   const attackOutcome = resolveAttackRoll({
     roll: roll.total,
     effectiveTarget: targetCalc.effectiveTarget,
-    unnaturalDoS: charData.unnaturalDoS ?? 0,
+    unnaturalDoS: (charData.unnaturalDoS ?? 0) + (talentAtk.bonusDoS ?? 0),
     attackMode,
     calledShotLocation,
     isVehicleTarget,
@@ -789,7 +798,8 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
     reliable: Boolean(effQualities.reliable),
     unreliable: Boolean(effQualities.unreliable),
     lasMode: sys.weaponGroup === "las" ? sys.lasMode : "standard",
-    isStorm: Boolean(effQualities.storm),
+    isStorm: Boolean(effQualities.storm)
+      || Boolean((isVehicleTarget || targetActor?.system?.horde?.isHorde) && (attackMode === "semi" || attackMode === "full") && actor.hasTalent?.("storm-of-iron")),
     isTwinLinked: Boolean(effQualities.twinLinked)
   });
 
@@ -1023,6 +1033,11 @@ export async function rollDamageFromState(state, options = {}) {
   let hitLocations = state.hitLocations?.length ? state.hitLocations : ["body"];
   const hitDoS = Number(state.dos ?? 1);
 
+  let extraTearingDice = 0;
+  let talentProvenBonus = 0;
+  let talentVengefulOverride = null;
+  let rollRfTwice = false;
+
   if (state.kind === "attack") {
     const weapon = actor.items.get(state.weaponId);
     if (!weapon) return null;
@@ -1058,9 +1073,13 @@ export async function rollDamageFromState(state, options = {}) {
     const brutalBonus = (isMelee && state.attackMode === "charge") ? traitProf.brutalChargeBonus : 0;
 
     extraBonus += talentDmg.flatDamageBonus + forceBonus.damageBonus + brutalBonus;
+    extraTearingDice = talentDmg.extraTearingDice ?? 0;
+    talentProvenBonus = talentDmg.provenBonus ?? 0;
+    talentVengefulOverride = talentDmg.vengefulOverride;
+    rollRfTwice = Boolean(talentDmg.rollRighteousFuryTwice);
 
     let accurateBonusDice = 0;
-    if (effQualities.accurate && state.aim !== "none" && state.attackMode === "standard" && hitDoS >= 3) {
+    if ((effQualities.accurate || talentDmg.accurateAppliesToAllRanged) && state.aim !== "none" && state.attackMode === "standard" && hitDoS >= 3) {
       accurateBonusDice = Math.min(2, Math.floor((hitDoS - 1) / 2));
     }
     const extraDice = hordeDice + accurateBonusDice + (effQualities.maximal && sys.maximalActive ? 1 : 0);
@@ -1086,8 +1105,10 @@ export async function rollDamageFromState(state, options = {}) {
   const parsed = parseDamageFormula(formula, extraBonus);
   const tearing = Boolean(effQualities.tearing);
   const primitiveRating = effQualities.primitive?.value ?? null;
-  const provenRating = effQualities.proven?.value ?? null;
-  const vengefulThreshold = effQualities.vengeful?.value ?? 10;
+  const provenRating = Math.max(effQualities.proven?.value ?? 0, talentProvenBonus) || null;
+  const vengefulThreshold = talentVengefulOverride !== null
+    ? Math.min(effQualities.vengeful?.value ?? 10, talentVengefulOverride)
+    : (effQualities.vengeful?.value ?? 10);
   const replaceWithDoS = Boolean(
     !state.isSpray
       && (game.settings?.get(SYSTEM_ID, "autoReplaceDamageWithDoS") ?? true)
@@ -1097,7 +1118,7 @@ export async function rollDamageFromState(state, options = {}) {
   const rolls = [];
 
   for (const loc of hitLocations) {
-    const diceToRoll = parsed.diceCount + (tearing ? 1 : 0);
+    const diceToRoll = parsed.diceCount + (tearing ? 1 + extraTearingDice : 0);
     const dmgRoll = await new Roll(`${diceToRoll}d${parsed.dieFaces}`).evaluate();
     rolls.push(dmgRoll);
     const faces = dmgRoll.dice[0]?.results?.map(r => r.result) ?? [dmgRoll.total];
@@ -1116,7 +1137,7 @@ export async function rollDamageFromState(state, options = {}) {
 
     let critRoll = null;
     if (evalRes.righteousFury) {
-      const rfRoll = await new Roll("1d5").evaluate();
+      const rfRoll = await new Roll(rollRfTwice ? "2d5kh1" : "1d5").evaluate();
       rolls.push(rfRoll);
       critRoll = rfRoll.total;
     }
@@ -1346,15 +1367,16 @@ export async function rollPsychicPower(actor, power, options = {}) {
   const diffMod = ONLY_WAR.DIFFICULTIES[sys.focusPower.difficulty]?.modifier ?? 0;
   const sustainedCount = actor.system.psy?.sustained?.length ?? 0;
 
+  const psyTalents = computeTalentPsychicModifiers(actor, power, { isPushed: mode === "push" });
   const roll = await new Roll("1d100").evaluate();
   const focusOutcome = resolvePsychicFocus({
     roll: roll.total,
     characteristicTotal: charData.total,
     difficultyMod: diffMod,
-    situationalMod,
+    situationalMod: situationalMod + psyTalents.focusBonus,
     fatiguePenalty: actor.system.fatigue?.testPenalty ?? 0,
     unnaturalDoS: charData.unnaturalDoS ?? 0,
-    basePsyRating: basePR,
+    basePsyRating: basePR + psyTalents.prBonus,
     sustainedCount,
     psykerClass: psyClass,
     mode,

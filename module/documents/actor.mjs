@@ -16,7 +16,7 @@ import {
   resolveGadgetEffect
 } from "../helpers/inventory-automation.mjs";
 import { buildSustainedPowerEffect } from "../helpers/psykana-automation.mjs";
-import { TALENT_TRIGGERS } from "../helpers/talent-automation.mjs";
+import { TALENT_TRIGGERS, computeSkillTalentModifiers } from "../helpers/talent-automation.mjs";
 import {
   SPECIALTY_ABILITIES,
   buildCompanionActorData,
@@ -114,23 +114,33 @@ export default class OnlyWarActor extends Actor {
   /**
    * Compute effective target number for any Skill (falling back to Untrained `-20` when not owned).
    */
-  getSkillTarget(skillKey, { specialization = "", characteristicOverride = "" } = {}) {
+  getSkillTarget(skillKey, { specialization = "", characteristicOverride = "", situationalMod = 0 } = {}) {
     const item = this.getSkillItem(skillKey, specialization);
     const skillMeta = ONLY_WAR.SKILLS[skillKey];
     const charKey = characteristicOverride || item?.system.characteristic || skillMeta?.characteristic || "int";
     const charData = this.system.characteristics?.[charKey];
     const baseTotal = charData?.total ?? 0;
-    const rankMod = item ? item.system.totalModifier : -20;
+    const talentSkill = computeSkillTalentModifiers(this, skillKey, {
+      hasTrainedItem: Boolean(item),
+      situationalMod
+    });
+    const rankMod = item
+      ? item.system.totalModifier
+      : (talentSkill.rankOverrideMod !== null ? talentSkill.rankOverrideMod : -20);
     const fatigueMod = this.system.fatigue?.testPenalty ?? 0;
 
     return {
       characteristic: charKey,
       characteristicTotal: baseTotal,
       unnaturalDoS: charData?.unnaturalDoS ?? 0,
-      rank: item?.system.rank ?? 0,
+      rank: item?.system.rank ?? (talentSkill.rankOverrideMod === 0 ? 1 : 0),
       rankModifier: rankMod,
+      talentBonus: talentSkill.flatBonus,
+      talentExtraDoS: talentSkill.extraDoS,
+      maxDofReduction: talentSkill.maxDofReduction,
+      commandTargetsFormula: talentSkill.commandTargetsFormula,
       fatigueModifier: fatigueMod,
-      target: Math.max(0, baseTotal + rankMod + fatigueMod),
+      target: Math.max(0, baseTotal + rankMod + talentSkill.flatBonus + fatigueMod),
       item
     };
   }
@@ -180,7 +190,9 @@ export default class OnlyWarActor extends Actor {
 
     if (useKey === "healWounds" && this.system.wounds) {
       const roll = await new Roll("1d5").evaluate();
-      const nextWounds = Math.min(this.system.wounds.max, this.system.wounds.value + roll.total);
+      const hardAsNailsBonus = this.hasTalent("h-hard-as-nails") ? (this.system.characteristics?.t?.bonus ?? 0) : 0;
+      const healedTotal = roll.total + hardAsNailsBonus;
+      const nextWounds = Math.min(this.system.wounds.max, this.system.wounds.value + healedTotal);
       const updates = { "system.wounds.value": nextWounds };
       if ((this.statuses?.has?.("stunned") || (this.system.combatState?.stunRounds ?? 0) > 0) && this.system.combatState) {
         updates["system.combatState.stunRounds"] = 0;
@@ -189,7 +201,7 @@ export default class OnlyWarActor extends Actor {
       await this.update(updates);
       await roll.toMessage({
         speaker: ChatMessage.implementation.getSpeaker({ actor: this }),
-        flavor: `${this.name} — ${game.i18n.localize("ONLY_WAR.FateUse.healWounds")} (+${roll.total})`
+        flavor: `${this.name} — ${game.i18n.localize("ONLY_WAR.FateUse.healWounds")} (+${healedTotal})`
       });
     } else if (useKey === "initiative10") {
       const combat = game.combat;
@@ -267,10 +279,12 @@ export default class OnlyWarActor extends Actor {
     }
 
     const hasMasterChirurgeon = this.hasTalent("master-chirurgeon");
+    const patientHardy = Boolean(patient.hasTalent?.("hardy"));
+    const effectiveCrit = patientHardy ? 0 : (patient.system.wounds.critical ?? 0);
     const preCalc = computeMedicaeFirstAid({
-      woundsValue: patient.system.wounds.value,
+      woundsValue: patientHardy ? Math.max(patient.system.wounds.value, patient.system.wounds.max - 1) : patient.system.wounds.value,
       woundsMax: patient.system.wounds.max,
-      criticalDamage: patient.system.wounds.critical ?? 0,
+      criticalDamage: effectiveCrit,
       targetTB: patient.system.characteristics?.t?.bonus ?? 3,
       healerIntB: this.system.characteristics?.int?.bonus ?? 3,
       hasMasterChirurgeon,
@@ -291,7 +305,7 @@ export default class OnlyWarActor extends Actor {
       const healRes = computeMedicaeFirstAid({
         woundsValue: patient.system.wounds.value,
         woundsMax: patient.system.wounds.max,
-        criticalDamage: patient.system.wounds.critical ?? 0,
+        criticalDamage: effectiveCrit,
         targetTB: patient.system.characteristics?.t?.bonus ?? 3,
         healerIntB: this.system.characteristics?.int?.bonus ?? 3,
         success: true,
@@ -299,12 +313,18 @@ export default class OnlyWarActor extends Actor {
         hasMasterChirurgeon,
         alreadyTreated: false
       });
-      if (healRes.woundsHealed > 0) {
+      const psyHealBonus = this.hasTalent("b-psy-healing") ? (this.system.psy?.effectiveRating ?? this.system.psy?.rating ?? 0) : 0;
+      const totalHealed = healRes.woundsHealed + psyHealBonus;
+      const finalWounds = Math.min(patient.system.wounds.max, patient.system.wounds.value + totalHealed);
+      if (totalHealed > 0) {
         await patient.update({
-          "system.wounds.value": healRes.newWounds,
+          "system.wounds.value": finalWounds,
           "system.combatState.firstAidReceived": true
         });
-        ui?.notifications?.info(`${patient.name}: +${healRes.woundsHealed} ${game.i18n.localize("ONLY_WAR.Actor.base.FIELDS.wounds.label")}`);
+        ui?.notifications?.info(`${patient.name}: +${totalHealed} ${game.i18n.localize("ONLY_WAR.Actor.base.FIELDS.wounds.label")}`);
+      }
+      if (hasMasterChirurgeon || this.hasTalent("h-field-dressing")) {
+        await patient.toggleStatusEffect?.("bleeding", { active: false });
       }
     }
     return msg;
@@ -608,57 +628,144 @@ export default class OnlyWarActor extends Actor {
     const meta = TALENT_TRIGGERS[slug];
     if (!meta) return null;
 
-    if (slug === "frenzy") {
-      const existing = [...(this.effects ?? [])].find(e => e.flags?.["only-war"]?.talentSlug === "frenzy");
+    const icon = "systems/only-war/assets/icons/talent-aquila.svg";
+    const toggleTalentBuff = async (effectSlug, changes) => {
+      const existing = [...(this.effects ?? [])].find(e => e.flags?.["only-war"]?.talentSlug === effectSlug);
       if (existing) {
         await existing.delete();
         return null;
       }
       return ActiveEffect.implementation.create(
-        {
-          name: meta.label,
-          img: "icons/svg/fire.svg",
-          system: {
-            changes: [
-              { key: "system.characteristics.ws.modifier", type: "add", value: 10 },
-              { key: "system.characteristics.s.modifier", type: "add", value: 10 },
-              { key: "system.characteristics.t.modifier", type: "add", value: 10 },
-              { key: "system.characteristics.wp.modifier", type: "add", value: 10 },
-              { key: "system.characteristics.bs.modifier", type: "add", value: -20 },
-              { key: "system.characteristics.int.modifier", type: "add", value: -20 }
-            ]
-          },
-          flags: { "only-war": { talentSlug: "frenzy" } }
-        },
+        { name: meta.label, img: icon, system: { changes }, flags: { "only-war": { talentSlug: effectSlug } } },
         { parent: this }
       );
-    }
+    };
 
+    if (slug === "frenzy") {
+      return toggleTalentBuff("frenzy", [
+        { key: "system.characteristics.ws.modifier", type: "add", value: 10 },
+        { key: "system.characteristics.s.modifier", type: "add", value: 10 },
+        { key: "system.characteristics.t.modifier", type: "add", value: 10 },
+        { key: "system.characteristics.wp.modifier", type: "add", value: 10 },
+        { key: "system.characteristics.bs.modifier", type: "add", value: -20 },
+        { key: "system.characteristics.int.modifier", type: "add", value: -20 }
+      ]);
+    }
+    if (slug === "h-overcharge-bionics") {
+      return toggleTalentBuff("h-overcharge-bionics", [
+        { key: "system.characteristics.s.modifier", type: "add", value: 20 },
+        { key: "system.characteristics.ag.modifier", type: "add", value: 20 }
+      ]);
+    }
+    if (slug === "h-mighty-thew") {
+      if (this.system.fatigue) await this.update({ "system.fatigue.value": (this.system.fatigue.value ?? 0) + 1 });
+      return toggleTalentBuff("h-mighty-thew", [{ key: "system.characteristics.s.modifier", type: "add", value: 20 }]);
+    }
+    if (slug === "sh-strong-in-faith") {
+      const wpb = this.system.characteristics?.wp?.bonus ?? 3;
+      const bonus = Math.ceil(wpb / 2) * 5;
+      return toggleTalentBuff("sh-strong-in-faith", [
+        { key: "system.characteristics.ws.modifier", type: "add", value: bonus },
+        { key: "system.characteristics.bs.modifier", type: "add", value: bonus },
+        { key: "system.characteristics.wp.modifier", type: "add", value: bonus }
+      ]);
+    }
+    if (slug === "weapon-tech") {
+      const intB = this.system.characteristics?.int?.bonus ?? 3;
+      return toggleTalentBuff("weapon-tech", [{ key: "system.characteristics.bs.modifier", type: "add", value: intB * 2 }]);
+    }
+    if (slug === "h-rousing-oration" || slug === "h-inspiring-words" || slug === "h-final-verdict" || slug === "sh-denunciatory-litany" || slug === "h-divine-cook") {
+      await this.toggleStatusEffect?.("pinned", { active: false });
+      return toggleTalentBuff(slug, [{ key: "system.characteristics.wp.modifier", type: "add", value: slug === "sh-denunciatory-litany" ? 20 : 10 }]);
+    }
+    if (slug === "b-flagellant") {
+      const selfDmg = await new Roll("1d5").evaluate();
+      if (this.system.wounds) {
+        await this.update({ "system.wounds.value": Math.max(1, this.system.wounds.value - selfDmg.total) });
+      }
+      return toggleTalentBuff("b-flagellant", [{ key: "system.characteristics.wp.modifier", type: "add", value: 10 }]);
+    }
+    if (slug === "warp-lock") {
+      const warpDmg = await new Roll("1d5").evaluate();
+      if (this.system.wounds) {
+        await this.update({ "system.wounds.value": Math.max(0, this.system.wounds.value - warpDmg.total) });
+      }
+      return warpDmg.toMessage({ speaker: ChatMessage.implementation.getSpeaker({ actor: this }), flavor: meta.label });
+    }
     if (slug === "iron-jaw") {
       const msg = await this.rollCharacteristic("t", { skipDialog: true });
-      const st = msg?.getFlag("only-war", "state");
-      if (st?.success) {
+      if (msg?.getFlag("only-war", "state")?.success) {
         await this.toggleStatusEffect?.("stunned", { active: false });
         if (this.system.combatState) await this.update({ "system.combatState.stunRounds": 0 });
       }
       return msg;
     }
-
     if (slug === "prosanguine") {
       const msg = await this.rollSkill("techUse", { skipDialog: true });
-      const st = msg?.getFlag("only-war", "state");
-      if (st?.success && this.system.wounds) {
+      if (msg?.getFlag("only-war", "state")?.success && this.system.wounds) {
         const heal = await new Roll("1d5").evaluate();
         await this.update({ "system.wounds.value": Math.min(this.system.wounds.max, this.system.wounds.value + heal.total) });
       }
       return msg;
     }
-
+    if (slug === "sh-restorative-coil") {
+      if (this.system.wounds) {
+        const tb = this.system.characteristics?.t?.bonus ?? 3;
+        const heal = await new Roll("1d5").evaluate();
+        await this.update({ "system.wounds.value": Math.min(this.system.wounds.max, this.system.wounds.value + heal.total + tb) });
+        return heal;
+      }
+    }
+    if (slug === "sh-luminen-charge-tap" || slug === "meditation") {
+      const msg = await this.rollCharacteristic(slug === "meditation" ? "wp" : "t", { skipDialog: true });
+      const st = msg?.getFlag("only-war", "state");
+      if (st?.success && this.system.fatigue) {
+        const cleared = 1 + Math.max(0, (st.dos ?? 1) - 1);
+        await this.update({ "system.fatigue.value": Math.max(0, (this.system.fatigue.value ?? 0) - cleared) });
+      }
+      return msg;
+    }
+    if (slug === "technical-knock") {
+      const jammed = [...(this.items ?? [])].find(i => i.type === "weapon" && i.system?.jammed);
+      if (jammed) await jammed.update({ "system.jammed": false });
+    }
+    if (slug === "sh-impeccable-upkeep") {
+      const targetItem = [...(this.items ?? [])].find(i => (i.type === "weapon" || i.type === "armour") && i.system?.equipped);
+      const ladder = ["poor", "common", "good", "best"];
+      if (targetItem) {
+        const idx = ladder.indexOf(targetItem.system.craftsmanship || "common");
+        if (idx >= 0 && idx < 3) await targetItem.update({ "system.craftsmanship": ladder[idx + 1] });
+      }
+    }
+    if (slug === "leap-up") {
+      await this.toggleStatusEffect?.("prone", { active: false });
+    }
+    if (slug === "h-crack-shot-ace") {
+      await this.setAimMode("half");
+    }
+    if (slug === "h-field-dressing" || slug === "h-dont-you-die-on-me") {
+      return this.performFirstAid();
+    }
+    if (slug === "assassin-strike") {
+      return this.rollSkill("acrobatics", { skipDialog: true, title: `${this.name} — ${meta.label}` });
+    }
+    if (slug === "h-confirm-kill") {
+      return this.rollCharacteristic("per", { skipDialog: true, title: `${this.name} — ${meta.label}` });
+    }
+    if (slug === "disarm" || slug === "takedown" || slug === "counter-attack" || slug === "whirlwind-of-death" || slug === "blademaster") {
+      return this.rollCharacteristic("ws", { skipDialog: true, situationalMod: slug === "counter-attack" ? -20 : 0, title: `${this.name} — ${meta.label}` });
+    }
+    if (slug === "b-telekinetic-blow" || slug === "ferric-summons" || slug === "sh-thunderous-denunciation" || slug === "sh-blessing-of-flame") {
+      return this.rollCharacteristic("wp", { skipDialog: true, title: `${this.name} — ${meta.label}` });
+    }
     if (slug === "luminen-shock" || slug === "luminen-blast") {
       if (this.system.fatigue) {
         await this.update({ "system.fatigue.value": (this.system.fatigue.value ?? 0) + 1 });
       }
-      return this.rollCharacteristic(slug === "luminen-shock" ? "ws" : "bs", { title: `${this.name} — ${meta.label}` });
+      return this.rollCharacteristic(slug === "luminen-shock" ? "ws" : "bs", { skipDialog: true, title: `${this.name} — ${meta.label}` });
+    }
+    if (slug === "b-omniscience" || slug === "eye-of-vengeance" || slug === "h-saviour" || slug === "sh-ratling-scrounger") {
+      await this.spendFate("bonus10");
     }
 
     return ChatMessage.implementation.create({
