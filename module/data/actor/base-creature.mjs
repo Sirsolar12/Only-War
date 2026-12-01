@@ -171,12 +171,12 @@ export default class CreatureActorData extends foundry.abstract.TypeDataModel {
     const initChar = this.characteristics[this.initiative.characteristic] ?? this.characteristics.ag;
     this.initiative.totalBonus = initChar.bonus + this.initiative.bonus;
 
-    // 4. Psykana effective rating (Core p. 14: 1 sustained power is free; 2+ sustained reduces PR by sustainedCount)
+    // 4. Psykana effective rating (reduced by 1 per sustained power, minimum 1 when base > 0)
     const sustainedCount = Array.isArray(this.psy.sustained) ? this.psy.sustained.length : 0;
     this.psy.effectiveRating = this.psy.rating > 0
-      ? (sustainedCount >= 2 ? Math.max(1, this.psy.rating - sustainedCount) : this.psy.rating)
+      ? Math.max(1, this.psy.rating - sustainedCount)
       : 0;
-    this.psy.maxPushBonus = this.psy.class === "bound" ? 3 : (this.psy.class === "unbound" ? 5 : 4);
+    this.psy.maxPushBonus = this.psy.class === "bound" ? 3 : 4;
 
     // 5. Location Armour & Force Field aggregation
     this._prepareArmourAndFields(traitSummary);

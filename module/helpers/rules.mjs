@@ -144,38 +144,21 @@ export function computeCarryingCapacity(sbPlusTb) {
 }
 
 /**
- * Evaluate a d100 roll against an effective target (Core Rulebook pp. 2, 10, 14).
+ * Evaluate a d100 roll against an effective target (Core Rulebook pp. 2, 10).
  */
-export function evaluateD100(roll, effectiveTarget, { unnaturalDoS = 0, jamThreshold = null, autoFailThreshold = null } = {}) {
+export function evaluateD100(roll, effectiveTarget, { unnaturalDoS = 0, jamThreshold = null } = {}) {
   const clampedTarget = Math.max(1, Math.min(100, Math.trunc(Number(effectiveTarget ?? 1))));
   const r = Math.max(1, Math.min(100, Math.trunc(Number(roll ?? 100))));
   const isDouble = r < 100 && Math.floor(r / 10) === (r % 10);
   const jammed = jamThreshold !== null && r >= jamThreshold;
-  const autoFailed = autoFailThreshold !== null && r >= autoFailThreshold;
 
-  if (jammed || autoFailed || r > clampedTarget) {
+  if (jammed || r > clampedTarget) {
     const dof = 1 + Math.max(0, Math.floor((r - clampedTarget) / 10));
-    return {
-      success: false,
-      dos: 0,
-      dof,
-      isDouble,
-      jammed,
-      autoFailed,
-      effectiveTarget: clampedTarget
-    };
+    return { success: false, dos: 0, dof, isDouble, jammed, effectiveTarget: clampedTarget };
   }
 
   const dos = 1 + Math.floor((clampedTarget - r) / 10) + Math.max(0, Math.trunc(unnaturalDoS));
-  return {
-    success: true,
-    dos,
-    dof: 0,
-    isDouble,
-    jammed: false,
-    autoFailed: false,
-    effectiveTarget: clampedTarget
-  };
+  return { success: true, dos, dof: 0, isDouble, jammed: false, effectiveTarget: clampedTarget };
 }
 
 /**
@@ -236,7 +219,6 @@ export function resolveVehicleHitLocation(reversedRoll) {
 
 /**
  * Determine ranged weapon Jam threshold (`null` if weapon never jams).
- * Per Core Rulebook p. 15, Semi-Auto Burst, Full-Auto Burst, and Suppressing Fire jam on 94–00.
  */
 export function resolveJamThreshold({
   spray = false,
@@ -244,7 +226,6 @@ export function resolveJamThreshold({
   reliable = false,
   unreliable = false,
   lasMode = "standard",
-  fireMode = "standard",
   suppressingFire = false
 } = {}) {
   if (spray || bestCraftsmanship) return null;
@@ -255,7 +236,7 @@ export function resolveJamThreshold({
 
   if (effectiveUnreliable) return 91;
   if (effectiveReliable) return 100;
-  if (suppressingFire || fireMode === "semi" || fireMode === "full" || fireMode === "suppressing") return 94;
+  if (suppressingFire) return 94;
   return 96;
 }
 

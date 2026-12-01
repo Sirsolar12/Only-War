@@ -1,11 +1,4 @@
 import { ONLY_WAR } from "../config.mjs";
-import {
-  rollCharacteristicTest,
-  rollLogisticsTest,
-  rollPsychicPower,
-  rollSkillTest,
-  rollWeaponAttack
-} from "../dice/rolls.mjs";
 
 /**
  * Custom Actor Document class for Only War (Foundry VTT v14).
@@ -119,42 +112,5 @@ export default class OnlyWarActor extends Actor {
       }
     }
     return false;
-  }
-
-  /**
-   * Roll a Characteristic d100 test.
-   */
-  async rollCharacteristic(charKey, options = {}) {
-    return rollCharacteristicTest(this, charKey, options);
-  }
-
-  /**
-   * Roll a Skill d100 test.
-   */
-  async rollSkill(skillKey, options = {}) {
-    return rollSkillTest(this, skillKey, options);
-  }
-
-  /**
-   * Roll a Weapon attack by Item or Item ID.
-   */
-  async rollWeapon(weaponOrId, options = {}) {
-    const weapon = typeof weaponOrId === "string" ? this.items.get(weaponOrId) : weaponOrId;
-    return rollWeaponAttack(this, weapon, options);
-  }
-
-  /**
-   * Roll a Focus Power test for an embedded Psychic Power.
-   */
-  async rollPower(powerOrId, options = {}) {
-    const power = typeof powerOrId === "string" ? this.items.get(powerOrId) : powerOrId;
-    return rollPsychicPower(this, power, options);
-  }
-
-  /**
-   * Roll a Logistics acquisition test.
-   */
-  async rollLogistics(options = {}) {
-    return rollLogisticsTest(this, options);
   }
 }

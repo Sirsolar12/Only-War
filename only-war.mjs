@@ -1,11 +1,3 @@
-import {
-  CharacterSheet,
-  NpcSheet,
-  OnlyWarItemSheet,
-  RegimentSheet,
-  VehicleSheet
-} from "./module/applications/_module.mjs";
-import { placeAreaRegion } from "./module/canvas/regions.mjs";
 import { ONLY_WAR, STATUS_EFFECTS, SYSTEM_ID } from "./module/config.mjs";
 import {
   AmmunitionData,
@@ -27,61 +19,19 @@ import {
   VehicleData,
   WeaponData
 } from "./module/data/_module.mjs";
-import { registerChatHooks } from "./module/dice/chat.mjs";
-import * as rolls from "./module/dice/rolls.mjs";
 import {
   OnlyWarActiveEffect,
   OnlyWarActor,
   OnlyWarCombatant,
   OnlyWarItem
 } from "./module/documents/_module.mjs";
-import * as combatRules from "./module/helpers/combat-rules.mjs";
 import * as rules from "./module/helpers/rules.mjs";
-
-const PRELOAD_TEMPLATES = [
-  "systems/only-war/templates/actor/character-header.hbs",
-  "systems/only-war/templates/actor/character-stats.hbs",
-  "systems/only-war/templates/actor/character-combat.hbs",
-  "systems/only-war/templates/actor/character-skills.hbs",
-  "systems/only-war/templates/actor/character-talents.hbs",
-  "systems/only-war/templates/actor/character-gear.hbs",
-  "systems/only-war/templates/actor/character-psykana.hbs",
-  "systems/only-war/templates/actor/character-comrade.hbs",
-  "systems/only-war/templates/actor/character-bio.hbs",
-  "systems/only-war/templates/actor/npc-header.hbs",
-  "systems/only-war/templates/actor/npc-main.hbs",
-  "systems/only-war/templates/actor/npc-gear.hbs",
-  "systems/only-war/templates/actor/npc-notes.hbs",
-  "systems/only-war/templates/actor/vehicle-header.hbs",
-  "systems/only-war/templates/actor/vehicle-hull.hbs",
-  "systems/only-war/templates/actor/vehicle-weapons.hbs",
-  "systems/only-war/templates/actor/vehicle-crew.hbs",
-  "systems/only-war/templates/actor/vehicle-notes.hbs",
-  "systems/only-war/templates/actor/regiment-header.hbs",
-  "systems/only-war/templates/actor/regiment-doctrine.hbs",
-  "systems/only-war/templates/actor/regiment-squad.hbs",
-  "systems/only-war/templates/actor/regiment-kit.hbs",
-  "systems/only-war/templates/actor/regiment-history.hbs",
-  "systems/only-war/templates/item/item-header.hbs",
-  "systems/only-war/templates/item/item-details.hbs",
-  "systems/only-war/templates/item/item-description.hbs",
-  "systems/only-war/templates/item/item-effects.hbs",
-  "systems/only-war/templates/chat/test-card.hbs",
-  "systems/only-war/templates/chat/attack-card.hbs",
-  "systems/only-war/templates/chat/damage-card.hbs",
-  "systems/only-war/templates/chat/psychic-card.hbs",
-  "systems/only-war/templates/chat/phenomena-card.hbs",
-  "systems/only-war/templates/chat/item-card.hbs"
-];
 
 Hooks.once("init", () => {
   CONFIG.ONLY_WAR = ONLY_WAR;
   game.onlyWar = {
     config: ONLY_WAR,
-    rules,
-    combatRules,
-    rolls,
-    placeAreaRegion
+    rules
   };
 
   // Custom Document classes
@@ -116,33 +66,6 @@ Hooks.once("init", () => {
     injury: InjuryData
   });
 
-  // Register ApplicationV2 Document Sheets (Foundry VTT v14)
-  const { DocumentSheetConfig } = foundry.applications.apps;
-  DocumentSheetConfig.registerSheet(Actor, SYSTEM_ID, CharacterSheet, {
-    types: ["character"],
-    makeDefault: true,
-    label: "ONLY_WAR.Sheet.Label.character"
-  });
-  DocumentSheetConfig.registerSheet(Actor, SYSTEM_ID, NpcSheet, {
-    types: ["npc"],
-    makeDefault: true,
-    label: "ONLY_WAR.Sheet.Label.npc"
-  });
-  DocumentSheetConfig.registerSheet(Actor, SYSTEM_ID, VehicleSheet, {
-    types: ["vehicle"],
-    makeDefault: true,
-    label: "ONLY_WAR.Sheet.Label.vehicle"
-  });
-  DocumentSheetConfig.registerSheet(Actor, SYSTEM_ID, RegimentSheet, {
-    types: ["regiment"],
-    makeDefault: true,
-    label: "ONLY_WAR.Sheet.Label.regiment"
-  });
-  DocumentSheetConfig.registerSheet(Item, SYSTEM_ID, OnlyWarItemSheet, {
-    makeDefault: true,
-    label: "ONLY_WAR.Sheet.Label.item"
-  });
-
   // Foundry VTT v14 Status Effects (keyed object with ActiveEffect V2 system.changes)
   CONFIG.statusEffects = foundry.utils.deepClone(STATUS_EFFECTS);
   CONFIG.specialStatusEffects.DEFEATED = "dead";
@@ -156,7 +79,7 @@ Hooks.once("init", () => {
     scope: "world",
     config: false,
     type: String,
-    default: "0.3.0"
+    default: "0.2.0"
   });
 
   game.settings.register(SYSTEM_ID, "activeRegimentUuid", {
@@ -176,10 +99,4 @@ Hooks.once("init", () => {
     type: Boolean,
     default: true
   });
-
-  // Register interactive Chat Card & Socket hooks
-  registerChatHooks();
-
-  // Preload ApplicationV2 & Chat Handlebars templates
-  foundry.applications.handlebars.loadTemplates(PRELOAD_TEMPLATES);
 });

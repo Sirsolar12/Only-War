@@ -4,12 +4,6 @@ import {
   skillRankXpCost,
   talentXpCost
 } from "../helpers/rules.mjs";
-import {
-  postItemToChat,
-  rollPsychicPower,
-  rollSkillTest,
-  rollWeaponAttack
-} from "../dice/rolls.mjs";
 
 /**
  * Custom Item Document class for Only War (Foundry VTT v14).
@@ -65,40 +59,5 @@ export default class OnlyWarItem extends Item {
     if (!ch) return null;
     const fatiguePenalty = this.actor.system.fatigue?.testPenalty ?? 0;
     return Math.max(0, ch.total + this.system.totalModifier + fatiguePenalty);
-  }
-
-  /**
-   * Post this Item's enriched card to Chat.
-   */
-  async postToChat(options = {}) {
-    return postItemToChat(this, options);
-  }
-
-  /**
-   * Trigger the primary roll/action for this Item (`weapon` attack, `psychicPower` focus, `skill` test, `order` toggle + chat, etc.).
-   */
-  async roll(options = {}) {
-    if (!this.actor) return this.postToChat(options);
-
-    if (this.type === "weapon") {
-      return rollWeaponAttack(this.actor, this, options);
-    }
-    if (this.type === "psychicPower") {
-      return rollPsychicPower(this.actor, this, options);
-    }
-    if (this.type === "skill") {
-      return rollSkillTest(this.actor, this.system.key, {
-        ...options,
-        specialization: this.system.specialization
-      });
-    }
-    if (this.type === "order" && this.system.requiresTest) {
-      await this.postToChat(options);
-      return rollSkillTest(this.actor, this.system.skillKey || "command", {
-        ...options,
-        difficulty: this.system.difficulty || "challenging"
-      });
-    }
-    return this.postToChat(options);
   }
 }
