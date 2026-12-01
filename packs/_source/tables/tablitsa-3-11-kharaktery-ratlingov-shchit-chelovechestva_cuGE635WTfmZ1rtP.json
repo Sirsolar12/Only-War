@@ -1,0 +1,305 @@
+{
+  "_id": "cuGE635WTfmZ1rtP",
+  "_key": "!tables!cuGE635WTfmZ1rtP",
+  "name": "Таблица 3-11 «Характеры ратлингов» (Щит Человечества)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-11 «Характеры ратлингов»</strong> — Щит Человечества.</p>",
+  "results": [
+    {
+      "_id": "bta250B0SdyL4RMZ",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.bta250B0SdyL4RMZ",
+      "type": "text",
+      "name": "1: Авантюрист",
+      "description": "<p>Персонаж отличается качеством, что менее всего одобряется в Имперской Гвардии – любопытством. К счастью, как для себя самого, так и для Имперской Гвардии, он готов направлять свой интерес к тайнам на разведку и сбор информации до тех пор, пока это позволяет ему побывать там, где он ещё не бывал, и увидеть то, что никогда раньше не видел.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "R34nrOk5trqrQ9j6",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.R34nrOk5trqrQ9j6",
+      "type": "text",
+      "name": "2: Бродяга",
+      "description": "<p>Где бы персонаж ни оказался, ему не сидится на месте. Не то тяга к путешествиям, не то безудержная энергия вечно толкают его вперед. Сделай такого снайпером – и прежде чем залечь и ждать врага, он будет часами, если не днями, кружить по местности, выбирая наилучшую позицию. Пошли такого на разведку – и он проболтается там дольше, чем нужно или заберётся дальше, чем приказано.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "fvdB1QTGePWhUZHn",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.fvdB1QTGePWhUZHn",
+      "type": "text",
+      "name": "3: Задира",
+      "description": "<p>Быть может, ему надоели шуточки про рост, а может в половинчатом теле скрыта полноценная доза агрессивности, но так или иначе, этот персонаж всегда готов к драке. Его легко вывести из себя, и он вечно ищет неприятностей, даже когда мнимые обидчики ведут себя осмотрительно.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "qK4qdCMMY5Cgl2Nr",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.qK4qdCMMY5Cgl2Nr",
+      "type": "text",
+      "name": "4: Мошенник",
+      "description": "<p>Для этого персонажа нет больше радости, чем облапошить очередную доверчивую жертву и обобрать её до нитки. Играя шулерскими костями или подделывая подписи офицеров на документах, этот ратлинг весело балансирует на грани серьёзного наказания. Обычно хитроумие спасает его от неприятностей, но иногда сослуживцам приходится выручать товарища или обеспечивать ему алиби.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "XgoQ9xJ4R9lknOre",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.XgoQ9xJ4R9lknOre",
+      "type": "text",
+      "name": "5: Обжора и выпивоха",
+      "description": "<p>Даже наслышанные об аппетитах ратлингов, будут поражены безграничной любовью этого персонажа к еде и выпивке. Он может подолгу смаковать каждый кусочек своего пайка, а может проглатывать порцию во мгновение ока и тут же отравляться на поиски следующей. Если полк имеет разрешение на выдачу солдатам алкоголя, этого типа вообще редко можно будет увидеть трезвым, не говоря уже о том, что он сам может быть самогонщиком.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "YZbaKevZMdCMtrd9",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.YZbaKevZMdCMtrd9",
+      "type": "text",
+      "name": "6: Острый глаз",
+      "description": "<p>Немногое может укрыться от этого персонажа. Благодаря острым глазам и стремительному разуму, он способен подмечать много незаметного. Такие таланты не сделали его лентяем – напротив, перед каждым выходом на задание он стремится разузнать все, что возможно. Ум этого персонажа делает для него хороший инструктаж таким же ценным оружием, как верный лазган.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Z1d0eMtoMJ6IFFRA",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.Z1d0eMtoMJ6IFFRA",
+      "type": "text",
+      "name": "7: Сачок",
+      "description": "<p>Очень немногие могут заставить этого персонажа работать. Любые выпавшие ему обязанности он пытается перевалить на товарищей по отделению, иногда обещая отплатить за это в будущем, но и в мыслях не имея это делать. Когда труда всё же не избежать, этот парень стремится сделать всё как можно быстрей. Впрочем, он достаточно разумен, чтобы выполнять ненавистную работу так, чтобы не пришлось переделывать.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Dz0CGkSSrjpOcnf2",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.Dz0CGkSSrjpOcnf2",
+      "type": "text",
+      "name": "8: Смельчак",
+      "description": "<p>Никакой бой и никакой враг не устрашат этого персонажа. Он свысока смотрит на несущихся на него ксеночудовищ, а его бесстрашие не уступает пьяной воинственности огринов. Если он как-то и реагирует на опасность, то лишь вызываясь добровольцем на задания, что дадут его возможность плюнуть врагу в глаз или обрушить шквал лазерных разрядов на любого смертоносного противника, с которым ему доведётся столкнуться.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "rfhw2E1qDcMlqMjS",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.rfhw2E1qDcMlqMjS",
+      "type": "text",
+      "name": "9: Шутник",
+      "description": "<p>Этот ратлинг все время улыбается, будто бы какой-то одной ему ведомой шутке, и потому, каждый, кто имеет с ним дело, не может избавиться от ощущения, что смеются над ним. Иногда дело доходит и до настоящих розыгрышей, но никогда не выливается в то, что может повлечь дисциплинарные меры. Несмотря на всё это, сослуживцам по душе ратлинг, чьё остроумие может подбодрить в тяжелой ситуации.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "1RJxEyU7QBrsC6C7",
+      "_key": "!tables.results!cuGE635WTfmZ1rtP.1RJxEyU7QBrsC6C7",
+      "type": "text",
+      "name": "10: Просто один из нас",
+      "description": "<p>Сделайте бросок по таблице 3-21 «Характеры», стр. 103 «Базовой книги правил Only War»</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 4500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "ratling-personality",
+      "tableNumber": "3-11",
+      "book": "shield"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

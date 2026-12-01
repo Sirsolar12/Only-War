@@ -1,0 +1,305 @@
+{
+  "_id": "Yyd4EgWbSw4i4VE3",
+  "_key": "!tables!Yyd4EgWbSw4i4VE3",
+  "name": "Таблица 8-13 «Эффекты взрывного критического урона в голову»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-13 «Эффекты взрывного критического урона в голову»</strong> — Базовая книга правил Only War, стр. 254.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p>",
+  "results": [
+    {
+      "_id": "meBBdTrXS2uZhmP3",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.meBBdTrXS2uZhmP3",
+      "type": "text",
+      "name": "КУ 1: Взрыв немного дезориентирует цель. В своем следующем ходу она может…",
+      "description": "<p>Взрыв немного дезориентирует цель. В своем следующем ходу она может предпринять лишь одно частичное действие.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "diQUz7fMc0ok3fHV",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.diQUz7fMc0ok3fHV",
+      "type": "text",
+      "name": "КУ 2: От вспышки и звука взрыва персонаж слепнет и лишается слуха на один раунд.",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "WTk6bn1KT8l5xafy",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.WTk6bn1KT8l5xafy",
+      "type": "text",
+      "name": "КУ 3: Взрыв покрывает лицо персонажа сетью маленьких порезов – наверняка…",
+      "description": "<p>Взрыв покрывает лицо персонажа сетью маленьких порезов – наверняка, останутся шрамы. Персонаж получает два уровня усталости и должен пройти средний (+0) тест Выносливости или получить 1к10 единиц урона Восприятию и Товариществу.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "kKCOQtN07gEL9Vz1",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.kKCOQtN07gEL9Vz1",
+      "type": "text",
+      "name": "КУ 4: Сила взрыва бросает персонажа наземь и лишает его чувств. Он сбит с ног…",
+      "description": "<p>Сила взрыва бросает персонажа наземь и лишает его чувств. Он сбит с ног и получает 1к10 единиц урона Интеллекту. Также он должен пройти средний (+0) тест Выносливости или навсегда потерять одно очко Интеллекта и получить оглушение на два раунда.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "bSSe7V7LTOQ5V9g5",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.bSSe7V7LTOQ5V9g5",
+      "type": "text",
+      "name": "КУ 5: Взрыв сдирает кожу с лица персонажа и рвёт его барабанные перепонки…",
+      "description": "<p>Взрыв сдирает кожу с лица персонажа и рвёт его барабанные перепонки. Несчастный оглушен на 1к10 раундов, навсегда лишается слуха и получает несколько чудовищных шрамов – его Товарищество навсегда снижается на 1к5.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "p1irakte5PpqTYnD",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.p1irakte5PpqTYnD",
+      "type": "text",
+      "name": "КУ 6: Голова персонажа взрывается, оставляя безголовый труп изливать из шеи…",
+      "description": "<p>Голова персонажа взрывается, оставляя безголовый труп изливать из шеи фонтан крови ещё пару минут. Стоит ли говорить, что это смертельно?</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "hfqA0axBgJdxpDuR",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.hfqA0axBgJdxpDuR",
+      "type": "text",
+      "name": "КУ 7: Взрыв превращает голову и тело персонажа в однородное месиво, мгновенно…",
+      "description": "<p>Взрыв превращает голову и тело персонажа в однородное месиво, мгновенно убивая его. Если персонаж нёс с собой боеприпасы, они детонируют, нанося 1к10+5 единиц ударного урона всем, находящимся в радиусе 1к5 метров. Если у погибшего были при себе гранаты или ракеты, они взрываются немедленно.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "eDD1c9R0qzB23ot1",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.eDD1c9R0qzB23ot1",
+      "type": "text",
+      "name": "КУ 8: Несколько неприятных взрывов отделяют голову персонажа от тела…",
+      "description": "<p>Несколько неприятных взрывов отделяют голову персонажа от тела, оставляя на земле кровавую мешанину. До конца боя, любой, кто наступит в это, должен будет пройти средний (+0) тест Ловкости или быть сбитым с ног.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "F4N18CbMYR3VdgbF",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.F4N18CbMYR3VdgbF",
+      "type": "text",
+      "name": "КУ 9: Персонаж во всех смыслах прекращает существовать, оставляя после себя…",
+      "description": "<p>Персонаж во всех смыслах прекращает существовать, оставляя после себя лишь багровое облачко. Более мёртвым быть уже невозможно, разве что…</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "QgYERetDsEh4KpFC",
+      "_key": "!tables.results!Yyd4EgWbSw4i4VE3.QgYERetDsEh4KpFC",
+      "type": "text",
+      "name": "КУ 10+: Происходит описанное выше, но невыразимо чудовищная кончина персонажа…",
+      "description": "<p>Происходит описанное выше, но невыразимо чудовищная кончина персонажа приводит к тому, что все его союзники, стоящие в пределах двух метров от погибшего должны немедленно пройти средний (+0) тест Силы Воли или потратить свой следующий ход на бегство от атакующего.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 1500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "crit-explosive-head",
+      "tableNumber": "8-13",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

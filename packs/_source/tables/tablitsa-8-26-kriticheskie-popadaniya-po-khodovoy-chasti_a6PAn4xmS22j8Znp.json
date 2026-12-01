@@ -1,0 +1,305 @@
+{
+  "_id": "a6PAn4xmS22j8Znp",
+  "_key": "!tables!a6PAn4xmS22j8Znp",
+  "name": "Таблица 8-26 «Критические попадания по ходовой части»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-26 «Критические попадания по ходовой части»</strong> — Базовая книга правил Only War, стр. 273.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p>",
+  "results": [
+    {
+      "_id": "7R7mG9WCyfLcX4cn",
+      "_key": "!tables.results!a6PAn4xmS22j8Znp.7R7mG9WCyfLcX4cn",
+      "type": "text",
+      "name": "КУ 1: Мощный удар по двигателю или ходовой заставляет водителя бороться с…",
+      "description": "<p>Мощный удар по двигателю или ходовой заставляет водителя бороться с управлением, чтобы удержать правильное направление движения. Водитель должен немедленно пройти средний (+0) тест «Управления». При провале, используйте схему направлений, чтобы определить, куда теперь «смотрит» машина. Прилагаемые усилия причиняют водителю один уровень усталости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "zV5rPBlw297kA38F",
+      "_key": "!tables.results!a6PAn4xmS22j8Znp.zV5rPBlw297kA38F",
+      "type": "text",
+      "name": "КУ 2: Машину сильно встряхивает, но никакого серьезного урона не наносит. В…",
+      "description": "<p>Машину сильно встряхивает, но никакого серьезного урона не наносит. В своем следующем ходу она не может двигаться быстрее чем на тактической скорости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "fpnhRbSYFfxW34oZ",
+      "_key": "!tables.results!a6PAn4xmS22j8Znp.fpnhRbSYFfxW34oZ",
+      "type": "text",
+      "name": "КУ 3: Один из траков, задняя ось, голеностопный сустав или, быть может…",
+      "description": "<p>Один из траков, задняя ось, голеностопный сустав или, быть может, система подачи топлива получает мощное попадание, и теперь ходовая часть с одной стороны техники работает медленнее чем с другой. Техника получает поломку «Ходовая часть повреждена».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "KG2ZI2pyMlat1WQ6",
+      "_key": "!tables.results!a6PAn4xmS22j8Znp.KG2ZI2pyMlat1WQ6",
+      "type": "text",
+      "name": "КУ 4: Скользящее попадание приходиться в двигатель или топливный бак. Риска…",
+      "description": "<p>Скользящее попадание приходиться в двигатель или топливный бак. Риска взорваться нет, но выжать из машины всю возможную скорость теперь немного труднее. Водитель должен будет проходить трудный (-10) тест «Управления», всякий раз, когда захочет в свой ход двигаться быстрее, чем на тактической скорости. Если тест будет провален на три или более ступеней, двигатель заглохнет, и машина не сможет двигаться в этот ход. Глиссеры, получившие такой урон, терпят крушение.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "hUj3oLXuS74magij",
+      "_key": "!tables.results!a6PAn4xmS22j8Znp.hUj3oLXuS74magij",
+      "type": "text",
+      "name": "КУ 5: Водитель обнаруживает, что машина больше не слушается руля… но…",
+      "description": "<p>Водитель обнаруживает, что машина больше не слушается руля… но продолжает ехать! Техника теряет управляемость (если она гусеничная или колесная), терпит крушение (если это глиссер) или прёт вперед на ополовиненной тактической скорости, после чего опрокидывается (если шагоход). Если техника не двигалась в свой прошлый ход, никакого эффекта нет. Исключение – глиссеры, которые все равно терпят крушение.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "JXomlkpvJEKr7hGU",
+      "_key": "!tables.results!a6PAn4xmS22j8Znp.JXomlkpvJEKr7hGU",
+      "type": "text",
+      "name": "КУ 6: Попадание вырывает колесо, ломает колено шагохода или серьезно…",
+      "description": "<p>Попадание вырывает колесо, ломает колено шагохода или серьезно повреждает антигравитационный двигатель. Техника получает поломку «Ходовая часть сломана». Если тактическая скорость при этом падает до нуля, техника тут же получает поломку «Ходовая часть уничтожена». Гусеничный и колесный транспорт при этом просто останавливаются, проехав немного по инерции, шагоходы встают на месте, где стояли, а глиссеры терпят крушение.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "3oSn0UY3U2J4PHQB",
+      "_key": "!tables.results!a6PAn4xmS22j8Znp.3oSn0UY3U2J4PHQB",
+      "type": "text",
+      "name": "КУ 7: Внутренний взрыв заставляет один незатянутый болт вылететь из гнезда и…",
+      "description": "<p>Внутренний взрыв заставляет один незатянутый болт вылететь из гнезда и удариться водителю в голову или, быть может, панель управления взрывается прямо перед лицом водителя. Он получает 1к10 единиц ударного урона в голову, один уровень усталости, и должен пройти трудный (-10) тест «Управления» для того, чтобы быть в состоянии вести машину в своем ходу. Если техника уже двигалась, а водитель не пробросил тест, она теряет управляемость (если гусеничная или колесная), терпит крушение (если глиссер) или прёт вперед на ополовиненной тактической скорости, после чего опрокидывается (если шагоход).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "AXnDDw6P7oC74c4Z",
+      "_key": "!tables.results!a6PAn4xmS22j8Znp.AXnDDw6P7oC74c4Z",
+      "type": "text",
+      "name": "КУ 8: Взрыв уничтожает ходовую часть машины и немедленно останавливает её…",
+      "description": "<p>Взрыв уничтожает ходовую часть машины и немедленно останавливает её. Техника получает поломку «Ходовая часть уничтожена». Глиссеры, получившие такой урон, терпят крушение.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "9sjx60q16H54ch8d",
+      "_key": "!tables.results!a6PAn4xmS22j8Znp.9sjx60q16H54ch8d",
+      "type": "text",
+      "name": "КУ 9: Силовая установка или топливные баки машины пробиты. Она со скрежетом…",
+      "description": "<p>Силовая установка или топливные баки машины пробиты. Она со скрежетом останавливается, немедленно загорается и получает поломку «Ходовая часть уничтожена». Глиссеры, получившие такой урон, терпят крушение.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "txw6VNlgkLeuH9MA",
+      "_key": "!tables.results!a6PAn4xmS22j8Znp.txw6VNlgkLeuH9MA",
+      "type": "text",
+      "name": "КУ 10+: Попадание сокрушает ходовую часть, сообщая ей мощный импульс, отчего…",
+      "description": "<p>Попадание сокрушает ходовую часть, сообщая ей мощный импульс, отчего машина кренится вперед и переворачивается. Машина движется вперед на ополовиненной тактической скорости, после чего переворачивается (если она гусеничная, колесная или глиссер). Это считается крушением. Если машина – шагоход, она движется вперед на ополовиненной тактической скорости и опрокидывается. Все, установленное в верхней части машины – башня, турельные орудия, специальное оборудование – уничтожается. Незащищенный экипаж и пассажиры могут быть выброшены или раздавлены. Орудия, установленные на корпусе ещё можно использовать, если осталось кому. Техника совершенно обездвижена (и лежит кверху брюхом), не может передвигаться сама, пока не будет отремонтирована (считайте, что она получила поломку «Ходовая часть уничтожена», которая не может быть устранена, пока машину не перевернут на правильную сторону).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 2700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "vehicle-crit-motiveSystems",
+      "tableNumber": "8-26",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

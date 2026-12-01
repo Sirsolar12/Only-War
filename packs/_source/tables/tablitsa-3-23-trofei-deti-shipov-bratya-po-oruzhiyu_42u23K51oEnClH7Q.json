@@ -1,0 +1,2735 @@
+{
+  "_id": "42u23K51oEnClH7Q",
+  "_key": "!tables!42u23K51oEnClH7Q",
+  "name": "Таблица 3-23 «Трофеи: Дети Шипов» (Братья по оружию)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-23 «Трофеи: Дети Шипов»</strong> — Братья по оружию.</p>",
+  "results": [
+    {
+      "_id": "rXClcVukI7ql86g9",
+      "_key": "!tables.results!42u23K51oEnClH7Q.rXClcVukI7ql86g9",
+      "type": "text",
+      "name": "1: Аромат агонии в герметичном флаконе",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "w50JvXpgro4FDSU8",
+      "_key": "!tables.results!42u23K51oEnClH7Q.w50JvXpgro4FDSU8",
+      "type": "text",
+      "name": "2: Браслет-допуск для «Рейдера» или «Яда»",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "lg28R3YvEkZWj2XP",
+      "_key": "!tables.results!42u23K51oEnClH7Q.lg28R3YvEkZWj2XP",
+      "type": "text",
+      "name": "3: Бритвенной остроты веер, расписанный сценами погонь геллионов и их жертв",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "InFUGtE4qd4v6SMf",
+      "_key": "!tables.results!42u23K51oEnClH7Q.InFUGtE4qd4v6SMf",
+      "type": "text",
+      "name": "4: Бутылочка окаменяющего раствора",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "TUly9pJ66K6OFqM7",
+      "_key": "!tables.results!42u23K51oEnClH7Q.TUly9pJ66K6OFqM7",
+      "type": "text",
+      "name": "5: Ведьминский нож с несколькими вычеканенными названиями",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "H891t8hWHbtEjAMT",
+      "_key": "!tables.results!42u23K51oEnClH7Q.H891t8hWHbtEjAMT",
+      "type": "text",
+      "name": "6: Венец с багрово-красными каменьями и шипами",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "M2U9ZTr27I4qFRMX",
+      "_key": "!tables.results!42u23K51oEnClH7Q.M2U9ZTr27I4qFRMX",
+      "type": "text",
+      "name": "7: Врезанный в лицо шип, на которым видны крохотные эльдарские буквы…",
+      "description": "<p>Врезанный в лицо шип, на которым видны крохотные эльдарские буквы, складывающиеся в имя «Бейликс Ирешор»</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "rYoJeOShumM1m0O2",
+      "_key": "!tables.results!42u23K51oEnClH7Q.rYoJeOShumM1m0O2",
+      "type": "text",
+      "name": "8: Гемункульский стимулятор-костерост",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "rxVLdpuc1502zvjm",
+      "_key": "!tables.results!42u23K51oEnClH7Q.rxVLdpuc1502zvjm",
+      "type": "text",
+      "name": "9: Глазной зажим",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "YRpixGWqo67tJ8Cd",
+      "_key": "!tables.results!42u23K51oEnClH7Q.YRpixGWqo67tJ8Cd",
+      "type": "text",
+      "name": "10: Граната-череп, вопящая в полёте",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "KnE3uDhsnRg7V16V",
+      "_key": "!tables.results!42u23K51oEnClH7Q.KnE3uDhsnRg7V16V",
+      "type": "text",
+      "name": "11: Драгоценное кольцо Вороньих духов",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        11,
+        11
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "M6L7lSs31fgJ67io",
+      "_key": "!tables.results!42u23K51oEnClH7Q.M6L7lSs31fgJ67io",
+      "type": "text",
+      "name": "12: Живая удавка, управляемая фразами на эльдарском языке",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        12,
+        12
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "qH06QfFGssN3bcvT",
+      "_key": "!tables.results!42u23K51oEnClH7Q.qH06QfFGssN3bcvT",
+      "type": "text",
+      "name": "13: Запас кислот для разжижителя",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        13,
+        13
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "QzmifTUd7YDlE3i4",
+      "_key": "!tables.results!42u23K51oEnClH7Q.QzmifTUd7YDlE3i4",
+      "type": "text",
+      "name": "14: Запястное устройство управления медузой",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        14,
+        14
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ZNkEJflPgUk2nNP3",
+      "_key": "!tables.results!42u23K51oEnClH7Q.ZNkEJflPgUk2nNP3",
+      "type": "text",
+      "name": "15: Засушенная рука, пальцы на которой принадлежат человеку, орку, крууту, эльдару и тау",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        15,
+        15
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "YK2g65x23nLkmi6q",
+      "_key": "!tables.results!42u23K51oEnClH7Q.YK2g65x23nLkmi6q",
+      "type": "text",
+      "name": "16: Засушенное человеческое сердце",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        16,
+        16
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "wTR8mZTmESXSgBEp",
+      "_key": "!tables.results!42u23K51oEnClH7Q.wTR8mZTmESXSgBEp",
+      "type": "text",
+      "name": "17: Игла, укол которой способен вытянуть одну рану из живой жертвы и передать владельцу",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        17,
+        17
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "PxoC5t5BlzxCKQAK",
+      "_key": "!tables.results!42u23K51oEnClH7Q.PxoC5t5BlzxCKQAK",
+      "type": "text",
+      "name": "18: Изящный фонарь, что непредсказуемым образом меняет цвет",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        18,
+        18
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "I1HxjYflcNAQF26h",
+      "_key": "!tables.results!42u23K51oEnClH7Q.I1HxjYflcNAQF26h",
+      "type": "text",
+      "name": "19: Имитатор голосов",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        19,
+        19
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "iIJ2AQ2QQZBy55Wk",
+      "_key": "!tables.results!42u23K51oEnClH7Q.iIJ2AQ2QQZBy55Wk",
+      "type": "text",
+      "name": "20: Инструменты ученика гемункула",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        20,
+        20
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "7fDEAyGb0u2lW1ew",
+      "_key": "!tables.results!42u23K51oEnClH7Q.7fDEAyGb0u2lW1ew",
+      "type": "text",
+      "name": "21: Инфразвуковой свисток",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        21,
+        21
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "D9pxuyR1oJZE7z0Q",
+      "_key": "!tables.results!42u23K51oEnClH7Q.D9pxuyR1oJZE7z0Q",
+      "type": "text",
+      "name": "22: Иссиня-чёрная маска",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        22,
+        22
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "UFNEmfq7cvMVae7N",
+      "_key": "!tables.results!42u23K51oEnClH7Q.UFNEmfq7cvMVae7N",
+      "type": "text",
+      "name": "23: Капсула с веществом, что при приёме внутрь вызывает жуткие судороги",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        23,
+        23
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Q3gzjzTBsDM5Mf9j",
+      "_key": "!tables.results!42u23K51oEnClH7Q.Q3gzjzTBsDM5Mf9j",
+      "type": "text",
+      "name": "24: Кинжал, сделанный из перьев острокрыла (холодное, 1к5+3, ББ 2, Бритвенной остроты)",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        24,
+        24
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "poqoCs8PvI9aFqj0",
+      "_key": "!tables.results!42u23K51oEnClH7Q.poqoCs8PvI9aFqj0",
+      "type": "text",
+      "name": "25: Ключ для шкатулки, покрытой непонятными рунами",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        25,
+        25
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "FwjbbOt6g1ccxvQA",
+      "_key": "!tables.results!42u23K51oEnClH7Q.FwjbbOt6g1ccxvQA",
+      "type": "text",
+      "name": "26: Колба с ядом ламеянок",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        26,
+        26
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Pq8ldYkOA88pO6Fe",
+      "_key": "!tables.results!42u23K51oEnClH7Q.Pq8ldYkOA88pO6Fe",
+      "type": "text",
+      "name": "27: Кольцо на пальце, усеянное шипами по внутренней стороне",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        27,
+        27
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "xIQi7M3Uptz3nGVJ",
+      "_key": "!tables.results!42u23K51oEnClH7Q.xIQi7M3Uptz3nGVJ",
+      "type": "text",
+      "name": "28: Кольцо, позволяющее чувствовать местоположение и настроение связанных с…",
+      "description": "<p>Кольцо, позволяющее чувствовать местоположение и настроение связанных с ним через шипы рабов</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        28,
+        28
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "tmlSp4HlKXSt9lmD",
+      "_key": "!tables.results!42u23K51oEnClH7Q.tmlSp4HlKXSt9lmD",
+      "type": "text",
+      "name": "29: Короткий шип, что при прикосновении намертво впивается в человеческую…",
+      "description": "<p>Короткий шип, что при прикосновении намертво впивается в человеческую плоть и никак не достаётся оттуда</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        29,
+        29
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "7m3OoE4YelNyNGT5",
+      "_key": "!tables.results!42u23K51oEnClH7Q.7m3OoE4YelNyNGT5",
+      "type": "text",
+      "name": "30: Крюк, воткнутый в плоть владельца",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        30,
+        30
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "EGgqVxZurdiUTYLg",
+      "_key": "!tables.results!42u23K51oEnClH7Q.EGgqVxZurdiUTYLg",
+      "type": "text",
+      "name": "31: Кукла, похожая на владельца и сделанная из его кожи, мяса и костей",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        31,
+        31
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "w98DpM1E3Tp1Bh3N",
+      "_key": "!tables.results!42u23K51oEnClH7Q.w98DpM1E3Tp1Bh3N",
+      "type": "text",
+      "name": "32: Курильница с эльдарскими благовониями",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        32,
+        32
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "EQvlx6XvDFKgzbPO",
+      "_key": "!tables.results!42u23K51oEnClH7Q.EQvlx6XvDFKgzbPO",
+      "type": "text",
+      "name": "33: Лёгкая кольчуга из комморрского металла",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        33,
+        33
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "54dOEGAImmygEHTe",
+      "_key": "!tables.results!42u23K51oEnClH7Q.54dOEGAImmygEHTe",
+      "type": "text",
+      "name": "34: Личина из шкуры сслита",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        34,
+        34
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "X6W80KIhu7xM789q",
+      "_key": "!tables.results!42u23K51oEnClH7Q.X6W80KIhu7xM789q",
+      "type": "text",
+      "name": "35: Маленькая статуэтка, обеспечивающая носителю «Ночные кошмары» (см. стр…",
+      "description": "<p>Маленькая статуэтка, обеспечивающая носителю «Ночные кошмары» (см. стр. 299 «Базовой книги правил»)</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        35,
+        35
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "j6P5gf9HOVtwe2Gv",
+      "_key": "!tables.results!42u23K51oEnClH7Q.j6P5gf9HOVtwe2Gv",
+      "type": "text",
+      "name": "36: Маленькая, но очень детальная картина, изображающая укротителя с дрессированными людьми",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        36,
+        36
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ZJH0EyD0WlXG3cJf",
+      "_key": "!tables.results!42u23K51oEnClH7Q.ZJH0EyD0WlXG3cJf",
+      "type": "text",
+      "name": "37: Манок для ездового зверя (зверь создаётся ведущим по правилам из…",
+      "description": "<p>Манок для ездового зверя (зверь создаётся ведущим по правилам из дополнения «Молот Императора»)</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        37,
+        37
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "4ECWW1QLlOURn4f4",
+      "_key": "!tables.results!42u23K51oEnClH7Q.4ECWW1QLlOURn4f4",
+      "type": "text",
+      "name": "38: Манок для местных хищников",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        38,
+        38
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "KRIJOmRwudsDlIXn",
+      "_key": "!tables.results!42u23K51oEnClH7Q.KRIJOmRwudsDlIXn",
+      "type": "text",
+      "name": "39: Маска бичевателя",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        39,
+        39
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "kymKCwMlZYpudUur",
+      "_key": "!tables.results!42u23K51oEnClH7Q.kymKCwMlZYpudUur",
+      "type": "text",
+      "name": "40: Медальон с кусочками плоти нескольких убитых комморских воинов и командиров",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        40,
+        40
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "L76DqfsE3YPXbSF8",
+      "_key": "!tables.results!42u23K51oEnClH7Q.L76DqfsE3YPXbSF8",
+      "type": "text",
+      "name": "41: Метательная звезда, на которой написано одно имя; она начинает дрожать…",
+      "description": "<p>Метательная звезда, на которой написано одно имя; она начинает дрожать, когда это имя произносят вслух</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        41,
+        41
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "M4balw4JpU1nR0Yd",
+      "_key": "!tables.results!42u23K51oEnClH7Q.M4balw4JpU1nR0Yd",
+      "type": "text",
+      "name": "42: Мнемолит, покрытый письменами на эльдарском",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        42,
+        42
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "lNlI0qAW0dRGf3s4",
+      "_key": "!tables.results!42u23K51oEnClH7Q.lNlI0qAW0dRGf3s4",
+      "type": "text",
+      "name": "43: Набор флаконов с кровью представителей разных видов",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        43,
+        43
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "j50cT1DYkxhR7gPX",
+      "_key": "!tables.results!42u23K51oEnClH7Q.j50cT1DYkxhR7gPX",
+      "type": "text",
+      "name": "44: Наплечник с шипами, сделанными из костей побеждённых врагов",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        44,
+        44
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "T4Fq36m8Uq8l4l9V",
+      "_key": "!tables.results!42u23K51oEnClH7Q.T4Fq36m8Uq8l4l9V",
+      "type": "text",
+      "name": "45: Наручи из очень дорогой и редкой ксеношкуры",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        45,
+        45
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "64LlpLUyhXLYKjwg",
+      "_key": "!tables.results!42u23K51oEnClH7Q.64LlpLUyhXLYKjwg",
+      "type": "text",
+      "name": "46: Небольшая книга на древнеэльдарском языке с недавними пометками",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        46,
+        46
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "k431r7eEF90532mW",
+      "_key": "!tables.results!42u23K51oEnClH7Q.k431r7eEF90532mW",
+      "type": "text",
+      "name": "47: Небольшие изящные кусачки",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        47,
+        47
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "5a1HRoJ26z47PXJZ",
+      "_key": "!tables.results!42u23K51oEnClH7Q.5a1HRoJ26z47PXJZ",
+      "type": "text",
+      "name": "48: Неизвестный серый порошок",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        48,
+        48
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "3UdNhHgOTUM73R9k",
+      "_key": "!tables.results!42u23K51oEnClH7Q.3UdNhHgOTUM73R9k",
+      "type": "text",
+      "name": "49: Непонятный эльдарский ксенотех",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        49,
+        49
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "lssWvdX3LwARSA2T",
+      "_key": "!tables.results!42u23K51oEnClH7Q.lssWvdX3LwARSA2T",
+      "type": "text",
+      "name": "50: Нечто столь ужасное, что персонаж получает случайную психическую травму",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        50,
+        50
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "gMbeiInMHHc6SkQI",
+      "_key": "!tables.results!42u23K51oEnClH7Q.gMbeiInMHHc6SkQI",
+      "type": "text",
+      "name": "51: Ожерелье из сердечных жил ур-гуля",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        51,
+        51
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "KWvnbRyzC6eLgXKv",
+      "_key": "!tables.results!42u23K51oEnClH7Q.KWvnbRyzC6eLgXKv",
+      "type": "text",
+      "name": "52: Осквернённый камень души эльдара с рукотворного мира",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        52,
+        52
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "nv6LgJ6dWBYgImGR",
+      "_key": "!tables.results!42u23K51oEnClH7Q.nv6LgJ6dWBYgImGR",
+      "type": "text",
+      "name": "53: Отравленные метательные иглы, заплетённые в волосы",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        53,
+        53
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "KvjGE6qXB574uj12",
+      "_key": "!tables.results!42u23K51oEnClH7Q.KvjGE6qXB574uj12",
+      "type": "text",
+      "name": "54: Очень хрупкий фиал жгучей кислоты",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        54,
+        54
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "FiXb3vN3apG2nX0M",
+      "_key": "!tables.results!42u23K51oEnClH7Q.FiXb3vN3apG2nX0M",
+      "type": "text",
+      "name": "55: Перстень с живым, дёргающимся глазом вместо камня",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        55,
+        55
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "R4LIxHl5ucFjKFoB",
+      "_key": "!tables.results!42u23K51oEnClH7Q.R4LIxHl5ucFjKFoB",
+      "type": "text",
+      "name": "56: Перчатка, прикосновение которой выжигает символ кабала, ковена или культа",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        56,
+        56
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "oGRjR6oCDYotWIkt",
+      "_key": "!tables.results!42u23K51oEnClH7Q.oGRjR6oCDYotWIkt",
+      "type": "text",
+      "name": "57: Перчатки из кожи сородича",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        57,
+        57
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "C5FjRtEb524IDqWa",
+      "_key": "!tables.results!42u23K51oEnClH7Q.C5FjRtEb524IDqWa",
+      "type": "text",
+      "name": "58: Печать герцогского легата из Северова домината, подвешенная на поясе",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        58,
+        58
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "l0Pwf8m6sQHXLUiQ",
+      "_key": "!tables.results!42u23K51oEnClH7Q.l0Pwf8m6sQHXLUiQ",
+      "type": "text",
+      "name": "59: Плащ из комморрского шёлка",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        59,
+        59
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "nUCk6WQv7E3thvB4",
+      "_key": "!tables.results!42u23K51oEnClH7Q.nUCk6WQv7E3thvB4",
+      "type": "text",
+      "name": "60: Пригоршня напоминающих монеты пластинок из психокости, каждая со своим знаком",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        60,
+        60
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "RNneYHyGmo5S0bBf",
+      "_key": "!tables.results!42u23K51oEnClH7Q.RNneYHyGmo5S0bBf",
+      "type": "text",
+      "name": "61: Продолговатый кристалл, постоянно поворачивающийся остриём в одну и ту же сторону",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        61,
+        61
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "kGnFAFkNV6SrizNJ",
+      "_key": "!tables.results!42u23K51oEnClH7Q.kGnFAFkNV6SrizNJ",
+      "type": "text",
+      "name": "62: Пустой камень души",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        62,
+        62
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "8ZrRpWUpw483XLLC",
+      "_key": "!tables.results!42u23K51oEnClH7Q.8ZrRpWUpw483XLLC",
+      "type": "text",
+      "name": "63: Пыточный нож-круциата (холодное, 1к5+2, ББ 2, Калечащее)",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        63,
+        63
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "vxZNZgCwed1KPNS0",
+      "_key": "!tables.results!42u23K51oEnClH7Q.vxZNZgCwed1KPNS0",
+      "type": "text",
+      "name": "64: Пять серег-колец в одном из ушей",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        64,
+        64
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "HOMAG6DPempluAoz",
+      "_key": "!tables.results!42u23K51oEnClH7Q.HOMAG6DPempluAoz",
+      "type": "text",
+      "name": "65: Рабские ошейники с именем владельца",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        65,
+        65
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "QpQ7ZZQeE7tK3fnJ",
+      "_key": "!tables.results!42u23K51oEnClH7Q.QpQ7ZZQeE7tK3fnJ",
+      "type": "text",
+      "name": "66: Роскошный алый плюмаж",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        66,
+        66
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "59nliUOxyXPyJMX5",
+      "_key": "!tables.results!42u23K51oEnClH7Q.59nliUOxyXPyJMX5",
+      "type": "text",
+      "name": "67: Рудиментарные крылья бичевателя, что легко отрезать",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        67,
+        67
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "6bLohYiXhKsrWqpV",
+      "_key": "!tables.results!42u23K51oEnClH7Q.6bLohYiXhKsrWqpV",
+      "type": "text",
+      "name": "68: Ручной острокрыл, повинующийся только голосу хозяина",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        68,
+        68
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "TGTg1b4Z5CsoEoKD",
+      "_key": "!tables.results!42u23K51oEnClH7Q.TGTg1b4Z5CsoEoKD",
+      "type": "text",
+      "name": "69: Свёрнутая осколковая сеть",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        69,
+        69
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "rUiinjtkh8tZp4pn",
+      "_key": "!tables.results!42u23K51oEnClH7Q.rUiinjtkh8tZp4pn",
+      "type": "text",
+      "name": "70: Свиток с перечислением побед убитого; может встретиться знакомое имя",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        70,
+        70
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "X6mt1Jh1iwFL0q1g",
+      "_key": "!tables.results!42u23K51oEnClH7Q.X6mt1Jh1iwFL0q1g",
+      "type": "text",
+      "name": "71: Свиток с текстом на эльдарском; несколько раз упоминается имя «Вилет»",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        71,
+        71
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "7A9hn3CXppqs9B72",
+      "_key": "!tables.results!42u23K51oEnClH7Q.7A9hn3CXppqs9B72",
+      "type": "text",
+      "name": "72: Символ принадлежности к кабалу",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        72,
+        72
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "uoKteUKvVgNFe5RH",
+      "_key": "!tables.results!42u23K51oEnClH7Q.uoKteUKvVgNFe5RH",
+      "type": "text",
+      "name": "73: Склянка с двухкомпонентным ядом",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        73,
+        73
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "4w2Dj4m5UOZ9Tewx",
+      "_key": "!tables.results!42u23K51oEnClH7Q.4w2Dj4m5UOZ9Tewx",
+      "type": "text",
+      "name": "74: Сложенное личное знамя",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        74,
+        74
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "BgX7Fm8wI4Z19FDX",
+      "_key": "!tables.results!42u23K51oEnClH7Q.BgX7Fm8wI4Z19FDX",
+      "type": "text",
+      "name": "75: Совершенно чёрная роза, будто бы высеченная из камня",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        75,
+        75
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "RzUYHbNWK62m0PoP",
+      "_key": "!tables.results!42u23K51oEnClH7Q.RzUYHbNWK62m0PoP",
+      "type": "text",
+      "name": "76: Срезанное эльдарское лицо",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        76,
+        76
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ax50b5LPmZ4Rg83q",
+      "_key": "!tables.results!42u23K51oEnClH7Q.ax50b5LPmZ4Rg83q",
+      "type": "text",
+      "name": "77: Треснувший мнемолит, хранящий воспоминания о путешествии в Проходе Коронус",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        77,
+        77
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "I3ftkFi2FYjRiSnZ",
+      "_key": "!tables.results!42u23K51oEnClH7Q.I3ftkFi2FYjRiSnZ",
+      "type": "text",
+      "name": "78: Три дозы темноэльдарских наркотиков (см. стр. 92 «Врагов Империума»)",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        78,
+        78
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "u1UNPTkml4e8aiL0",
+      "_key": "!tables.results!42u23K51oEnClH7Q.u1UNPTkml4e8aiL0",
+      "type": "text",
+      "name": "79: Трофейный родовой знак истиннорожденного",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        79,
+        79
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "9BRp7ikbubzx02uP",
+      "_key": "!tables.results!42u23K51oEnClH7Q.9BRp7ikbubzx02uP",
+      "type": "text",
+      "name": "80: Трофейный эльдарский череп со знаками кабала Алой скорби",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        80,
+        80
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ZPqjqbA6ap2XSa2M",
+      "_key": "!tables.results!42u23K51oEnClH7Q.ZPqjqbA6ap2XSa2M",
+      "type": "text",
+      "name": "81: Тяжёлая каменная сфера, покрытая письменами",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        81,
+        81
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "YRIbqEMAwik8B7eQ",
+      "_key": "!tables.results!42u23K51oEnClH7Q.YRIbqEMAwik8B7eQ",
+      "type": "text",
+      "name": "82: Узорчатые ядовитые ногти, из-под которых валит дым",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        82,
+        82
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ZZHGpOlVkDAeGstW",
+      "_key": "!tables.results!42u23K51oEnClH7Q.ZZHGpOlVkDAeGstW",
+      "type": "text",
+      "name": "83: Устройство-переводчик с эльдарского",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        83,
+        83
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ItMHYUNNNYzks2SG",
+      "_key": "!tables.results!42u23K51oEnClH7Q.ItMHYUNNNYzks2SG",
+      "type": "text",
+      "name": "84: Феромонный фильтр для управления зверьми",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        84,
+        84
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "6XDhdbCkLO1ptRBC",
+      "_key": "!tables.results!42u23K51oEnClH7Q.6XDhdbCkLO1ptRBC",
+      "type": "text",
+      "name": "85: Флакон масла, которым умащаются гладиатрицы Тёмного города",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        85,
+        85
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "YImszVQh1ATkcV95",
+      "_key": "!tables.results!42u23K51oEnClH7Q.YImszVQh1ATkcV95",
+      "type": "text",
+      "name": "86: Флейта, игра на которой заставляет слушателей и играющего сделать…",
+      "description": "<p>Флейта, игра на которой заставляет слушателей и играющего сделать бросок по таблице 9-5 «Шок».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        86,
+        86
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "2CSMQYu3Rib2fuP1",
+      "_key": "!tables.results!42u23K51oEnClH7Q.2CSMQYu3Rib2fuP1",
+      "type": "text",
+      "name": "87: Хирургический зонд",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        87,
+        87
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "tjMtq9dBah5cz6GU",
+      "_key": "!tables.results!42u23K51oEnClH7Q.tjMtq9dBah5cz6GU",
+      "type": "text",
+      "name": "88: Хрустальная ёмкость тонкой работы с отвратительными плотоядными пиявками и пинцет",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        88,
+        88
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "QT4gNkIWgu25z0x9",
+      "_key": "!tables.results!42u23K51oEnClH7Q.QT4gNkIWgu25z0x9",
+      "type": "text",
+      "name": "89: Хрустальный кубик, внутри которого видна корчащаяся в муках крохотная человеческая фигура",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        89,
+        89
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "S0DKH5AwpDt0G7bS",
+      "_key": "!tables.results!42u23K51oEnClH7Q.S0DKH5AwpDt0G7bS",
+      "type": "text",
+      "name": "90: Цепь из драгоценного ксенометалла, носимая на шее",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        90,
+        90
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "FLj4zf38L02fp7Vo",
+      "_key": "!tables.results!42u23K51oEnClH7Q.FLj4zf38L02fp7Vo",
+      "type": "text",
+      "name": "91: Чаша со множеством знаков и рунических надписей на внутренней поверхности",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        91,
+        91
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "LF6A92QsCdt2R9u2",
+      "_key": "!tables.results!42u23K51oEnClH7Q.LF6A92QsCdt2R9u2",
+      "type": "text",
+      "name": "92: Челюсть кхимеры, покрытая письменами на древнеэльдарском",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        92,
+        92
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "PZubG5Ur9Gpw2MlR",
+      "_key": "!tables.results!42u23K51oEnClH7Q.PZubG5Ur9Gpw2MlR",
+      "type": "text",
+      "name": "93: Чёрный камень, при взгляде на который смотрящего скручивает приступ…",
+      "description": "<p>Чёрный камень, при взгляде на который смотрящего скручивает приступ безотчётного ужаса («Страх (1)»)</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        93,
+        93
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Vqqe6rHYYjxLTgyt",
+      "_key": "!tables.results!42u23K51oEnClH7Q.Vqqe6rHYYjxLTgyt",
+      "type": "text",
+      "name": "94: Чётки боли",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        94,
+        94
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "7hl5vQ7a530PDjgP",
+      "_key": "!tables.results!42u23K51oEnClH7Q.7hl5vQ7a530PDjgP",
+      "type": "text",
+      "name": "95: Шкатулка, покрытая непонятными рунами и запертая на замок",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        95,
+        95
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "umXMhs8IWxt6nFJu",
+      "_key": "!tables.results!42u23K51oEnClH7Q.umXMhs8IWxt6nFJu",
+      "type": "text",
+      "name": "96: Шлем с плюмажем из волос гекатрицы",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        96,
+        96
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Ub7LYA5WzhhjmwgE",
+      "_key": "!tables.results!42u23K51oEnClH7Q.Ub7LYA5WzhhjmwgE",
+      "type": "text",
+      "name": "97: Шпоры",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        97,
+        97
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "kSp3rottsj7R2prW",
+      "_key": "!tables.results!42u23K51oEnClH7Q.kSp3rottsj7R2prW",
+      "type": "text",
+      "name": "98: Эльдарская многоцветная головоломка",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        98,
+        98
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "NqjUGyqoTgZ3phd6",
+      "_key": "!tables.results!42u23K51oEnClH7Q.NqjUGyqoTgZ3phd6",
+      "type": "text",
+      "name": "99: Эссенция страданий",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        99,
+        99
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "yCzWogXX8pB5moBf",
+      "_key": "!tables.results!42u23K51oEnClH7Q.yCzWogXX8pB5moBf",
+      "type": "text",
+      "name": "100: Сделайте ещё один бросок по этой таблице; выпавший трофей вызывает у…",
+      "description": "<p>Сделайте ещё один бросок по этой таблице; выпавший трофей вызывает у всех видевших его желание обладать им</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        100,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d100",
+  "folder": null,
+  "sort": 6000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "trophies-dark-eldar",
+      "tableNumber": "3-23",
+      "book": "brothers"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

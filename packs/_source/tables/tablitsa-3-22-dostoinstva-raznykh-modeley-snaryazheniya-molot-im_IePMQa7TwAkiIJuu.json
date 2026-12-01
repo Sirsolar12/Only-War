@@ -1,0 +1,305 @@
+{
+  "_id": "IePMQa7TwAkiIJuu",
+  "_key": "!tables!IePMQa7TwAkiIJuu",
+  "name": "Таблица 3-22 «Достоинства разных моделей снаряжения» (Молот Императора)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-22 «Достоинства разных моделей снаряжения»</strong> — Молот Императора, стр. 76.</p>",
+  "results": [
+    {
+      "_id": "MoeTresFkLORiYOs",
+      "_key": "!tables.results!IePMQa7TwAkiIJuu.MoeTresFkLORiYOs",
+      "type": "text",
+      "name": "1: Широкая распространённость",
+      "description": "<p>тесты снабжения, предпринятые для того, чтобы добыть этот предмет получают бонус +10 в дополнение к любым другим модификаторам.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "47U6fysTq02fFmzv",
+      "_key": "!tables.results!IePMQa7TwAkiIJuu.47U6fysTq02fFmzv",
+      "type": "text",
+      "name": "2: Лёгкая конструкция",
+      "description": "<p>вес предмета уменьшается на 1 кг (до минимума в 0,5 кг).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "7KIOghiIctDU02TL",
+      "_key": "!tables.results!IePMQa7TwAkiIJuu.7KIOghiIctDU02TL",
+      "type": "text",
+      "name": "3: Неубиваемость",
+      "description": "<p>всякий раз, когда эта вещь будет серьезно повреждена или уничтожена, бросьте к10. На 6+ она остаётся почти невредимой, благодаря своей простой и надёжной конструкции.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "5ER7cZ1ROMhe7SuD",
+      "_key": "!tables.results!IePMQa7TwAkiIJuu.5ER7cZ1ROMhe7SuD",
+      "type": "text",
+      "name": "4: Изысканный облик",
+      "description": "<p>если этот предмет – хорошего качества, он считается предметом высшего качества.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0cBGIXVUw43WIIH8",
+      "_key": "!tables.results!IePMQa7TwAkiIJuu.0cBGIXVUw43WIIH8",
+      "type": "text",
+      "name": "5: Ценность",
+      "description": "<p>по какой-то причине, завладеть этим мечтают все в лагере. Если владелец продаст или выменяет на что-то эту вещь, он получит бонус +20 к следующему тесту «Торговли» с новым владельцем этого предмета.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "NUZ5xtJ1fqsOt304",
+      "_key": "!tables.results!IePMQa7TwAkiIJuu.NUZ5xtJ1fqsOt304",
+      "type": "text",
+      "name": "6: Превосходная модель",
+      "description": "<p>тесты снабжения, предпринятые для того, чтобы добыть этот предмет хорошего или высшего качества получают бонус +20 в дополнение к любым другим модификаторам.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "5OKJboHc5c85v6i6",
+      "_key": "!tables.results!IePMQa7TwAkiIJuu.5OKJboHc5c85v6i6",
+      "type": "text",
+      "name": "7: Священные гравировки",
+      "description": "<p>один раз за игровую сессию, владелец этого предмета может перебросить проваленный тест Силы Воли для того, чтобы сопротивляться эффектам страха или подавления огнём.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0CcMfOa1XdUPX4V4",
+      "_key": "!tables.results!IePMQa7TwAkiIJuu.0CcMfOa1XdUPX4V4",
+      "type": "text",
+      "name": "8: Знак статуса",
+      "description": "<p>благодаря облику этой вещи или ассоциациям, которые она вызывает, её владелец получает бонус +5 к тестам «Обаяния» и «Командования», если держит предмет на виду.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "XM80vaRTXV3ZvWvF",
+      "_key": "!tables.results!IePMQa7TwAkiIJuu.XM80vaRTXV3ZvWvF",
+      "type": "text",
+      "name": "9: Устрашающий вид",
+      "description": "<p>благодаря облику этой вещи или ассоциациям, которые она вызывает, её владелец получает бонус +5 к тестам «Запугивания» если держит предмет на виду.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "79KVhkx7hxFJEiOs",
+      "_key": "!tables.results!IePMQa7TwAkiIJuu.79KVhkx7hxFJEiOs",
+      "type": "text",
+      "name": "10: Опасная игрушка",
+      "description": "<p>один раз за сессию, владелец может получить бонус +10 к тесту, который он будет предпринимать с использованием этой вещи. Если такая особенность не подходит этой вещи, перебрасывайте этот результат.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 3700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "model-gear-merits",
+      "tableNumber": "3-22",
+      "book": "hammer"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

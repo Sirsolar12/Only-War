@@ -1,0 +1,89 @@
+{
+  "_id": "Svekc3YrodlhT6fY",
+  "_key": "!tables!Svekc3YrodlhT6fY",
+  "name": "Таблица 8-32 «Пожар»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-32 «Пожар»</strong> — Базовая книга правил Only War, стр. 277.</p><p>Шанс взрыва растёт с каждым раундом. Если пожар не потушен, то за каждый раунд после первого Мастер прибавляет к броску +1.</p>",
+  "results": [
+    {
+      "_id": "Ux5TYbtG71TNFjhJ",
+      "_key": "!tables.results!Svekc3YrodlhT6fY.Ux5TYbtG71TNFjhJ",
+      "type": "text",
+      "name": "1-9: Сделайте новый бросок в конце следующего раунда",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ZrX0vgXbLvuR2ZoY",
+      "_key": "!tables.results!Svekc3YrodlhT6fY.ZrX0vgXbLvuR2ZoY",
+      "type": "text",
+      "name": "10: Что-то взрывоопасное детонирует, и машина получает 8 очков критического…",
+      "description": "<p>Что-то взрывоопасное детонирует, и машина получает 8 очков критического урона (очки брони не спасают)</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 3100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "vehicle-fire",
+      "tableNumber": "8-32",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -24,7 +24,6 @@ import {
   computeTwoWeaponPenalties,
   evaluateFearTest,
   evaluateReactionDefense,
-  resolveCriticalTableLookup,
   resolvePlasmaOverheat,
   resolvePowerFieldWeaponBreak
 } from "../helpers/weapon-qualities.mjs";
@@ -52,6 +51,9 @@ import {
   computeVehicleSpeedModifiers
 } from "../helpers/vehicle-combat.mjs";
 import { lookupPerilsOfTheWarp, lookupWarpPhenomena } from "./warp-tables.mjs";
+import { rollCriticalInjury } from "./critical-application.mjs";
+
+export { rollCriticalInjury };
 
 const TPL = {
   test: "systems/only-war/templates/chat/test-card.hbs",
@@ -748,7 +750,7 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
 
   const antiAirMod = computeAntiAirModifier({
     attackerIsAircraft: false,
-    targetIsAircraft: isVehicleTarget && targetActor?.system?.vehicleCategory === "aircraft",
+    targetIsAircraft: isVehicleTarget && targetActor?.system?.category === "aircraft",
     hasAntiAirQuality: Boolean(effQualities.antiAir || effQualities.skyfire)
   });
 
@@ -1211,6 +1213,7 @@ export async function rollDamageFromState(state, options = {}) {
     hasRazorSharp: Boolean(effQualities.razorSharp),
     isMeltaShortRange: Boolean(effQualities.melta) && (state.rangeBracket === "pointBlank" || state.rangeBracket === "short"),
     isLance: Boolean(effQualities.lance),
+    vehicleLocation: state.vehicleLocation ?? null,
     hits
   };
 
@@ -1226,77 +1229,6 @@ export async function rollDamageFromState(state, options = {}) {
         flags: { [SYSTEM_ID]: { state: damageState } }
       },
       currentMessageMode(options.messageMode)
-    )
-  );
-}
-
-/**
- * Look up Critical Damage in `only-war.tables` (or deterministic fallback) and post a Critical Injury Card!
- */
-export async function rollCriticalInjury(targetActor, {
-  damageType = "impact",
-  hitLocation = "body",
-  vehicleLocation = "hull",
-  criticalTotal = 1,
-  messageMode
-} = {}) {
-  const lookup = resolveCriticalTableLookup({
-    targetType: targetActor?.type || "character",
-    vehicleCategory: targetActor?.system?.vehicleCategory || "ground",
-    damageType,
-    hitLocation,
-    vehicleLocation,
-    criticalTotal
-  });
-
-  let tableDescription = "";
-  const pack = game.packs?.get?.("only-war.tables");
-  if (pack) {
-    const index = await pack.getIndex();
-    const match = index.find(e => e.name?.includes(lookup.tableNameMatch));
-    if (match) {
-      const tableDoc = await pack.getDocument(match._id);
-      const res = tableDoc?.results?.find(r => lookup.clampedCrit >= (r.range?.[0] ?? 1) && lookup.clampedCrit <= (r.range?.[1] ?? 10));
-      if (res?.description) tableDescription = res.description;
-    }
-  }
-
-  const summaryText = tableDescription || `${lookup.tableNameMatch} — ${lookup.clampedCrit}`;
-  const critState = {
-    kind: "critical",
-    targetUuid: targetActor?.uuid ?? "",
-    lookup,
-    summaryText,
-    applied: false
-  };
-
-  const applyBtnHtml = targetActor && targetActor.type !== "vehicle"
-    ? `<footer class="ow-card-actions">
-        <button type="button" data-ow-action="applyCriticalInjury">
-          <i class="fa-solid fa-crutch"></i> ${game.i18n.localize("ONLY_WAR.Roll.applyCriticalInjury")}
-        </button>
-      </footer>`
-    : "";
-
-  const content = `
-    <div class="only-war ow-chat-card ow-damage-card">
-      <header class="ow-card-header">
-        <h3>${targetActor?.name ?? ""} — ${lookup.tableNameMatch} (${lookup.clampedCrit})</h3>
-      </header>
-      <div class="ow-alert ow-alert--danger">${summaryText}</div>
-      ${applyBtnHtml}
-    </div>
-  `;
-
-  return ChatMessage.implementation.create(
-    ChatMessage.applyMode(
-      {
-        author: game.user.id,
-        speaker: targetActor ? ChatMessage.implementation.getSpeaker({ actor: targetActor }) : undefined,
-        content,
-        flags: { [SYSTEM_ID]: { state: critState } }
-      },
-      currentMessageMode(messageMode)
     )
   );
 }

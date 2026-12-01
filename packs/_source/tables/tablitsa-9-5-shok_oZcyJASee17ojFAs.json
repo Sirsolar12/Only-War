@@ -1,0 +1,332 @@
+{
+  "_id": "oZcyJASee17ojFAs",
+  "_key": "!tables!oZcyJASee17ojFAs",
+  "name": "Таблица 9-5 «Шок»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 9-5 «Шок»</strong> — Базовая книга правил Only War, стр. 297.</p><p>Сделайте бросок к100 и прибавьте к результату +10 за каждую ступень провала в тесте страха.</p>",
+  "results": [
+    {
+      "_id": "BE446w5pAclfR3yK",
+      "_key": "!tables.results!oZcyJASee17ojFAs.BE446w5pAclfR3yK",
+      "type": "text",
+      "name": "1-20: Персонаж сильно вздрагивает. Он может предпринять лишь одно частичное…",
+      "description": "<p>Персонаж сильно вздрагивает. Он может предпринять лишь одно частичное действие в своем следующем ходу, но после этого может действовать нормально.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        20
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "4NH0vp8JqaBPixyl",
+      "_key": "!tables.results!oZcyJASee17ojFAs.4NH0vp8JqaBPixyl",
+      "type": "text",
+      "name": "21-40: Персонаж трепещет в страхе. Он получает штраф -10 на все тесты до конца…",
+      "description": "<p>Персонаж трепещет в страхе. Он получает штраф -10 на все тесты до конца сцены, если не оправится от шока.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        21,
+        40
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ngZ4h1ZQFRf7qJR7",
+      "_key": "!tables.results!oZcyJASee17ojFAs.ngZ4h1ZQFRf7qJR7",
+      "type": "text",
+      "name": "41-60: Содрогаясь в ужасе, персонаж бросается прочь от того, что его напугало…",
+      "description": "<p>Содрогаясь в ужасе, персонаж бросается прочь от того, что его напугало. Он не может добровольно приблизиться к источнику страха, но в остальном может действовать нормально, получая штраф -10 на все тесты до конца сцены.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        41,
+        60
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "2qw64jHBRSx3dRf3",
+      "_key": "!tables.results!oZcyJASee17ojFAs.2qw64jHBRSx3dRf3",
+      "type": "text",
+      "name": "61-80: Ужас парализует персонажа. Он не может предпринимать никаких действий…",
+      "description": "<p>Ужас парализует персонажа. Он не может предпринимать никаких действий, пока не оправится от шока. Оправившись от шока, персонаж получает штраф -10 на все тесты до конца сцены.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        61,
+        80
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "nsasHuObKVAAOlI7",
+      "_key": "!tables.results!oZcyJASee17ojFAs.nsasHuObKVAAOlI7",
+      "type": "text",
+      "name": "81-100: Персонаж впадает в панику и бежит прочь от источника страха, если…",
+      "description": "<p>Персонаж впадает в панику и бежит прочь от источника страха, если может. Если бежать некуда, он может предпринимать только частичные действия и получает штраф -20 на все тесты. Убежав от опасности, персонаж должен успешно оправиться от шока, чтобы взять себя в руки.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        81,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "O27gmQtniSVg09Wm",
+      "_key": "!tables.results!oZcyJASee17ojFAs.O27gmQtniSVg09Wm",
+      "type": "text",
+      "name": "101-120: От ужаса персонаж теряет сознание на 1к5 раундов. Очнувшись, он все ещё…",
+      "description": "<p>От ужаса персонаж теряет сознание на 1к5 раундов. Очнувшись, он все ещё содрогается от ужаса и получает штраф -10 на все тесты до конца сцены.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        101,
+        120
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "gFP1RQ5LiRZ7yDQ6",
+      "_key": "!tables.results!oZcyJASee17ojFAs.gFP1RQ5LiRZ7yDQ6",
+      "type": "text",
+      "name": "121-130: Совершенно потеряв голову от ужаса, персонаж вопит и неудержимо блюет…",
+      "description": "<p>Совершенно потеряв голову от ужаса, персонаж вопит и неудержимо блюет на протяжении 1к5 раундов. Во время этого припадка он не может предпринимать никаких действий и роняет всё, что держит в руках. Более того, после припадка, персонаж может предпринимать лишь одно частичное действие в ход до тех пор, пока не отдохнет и не успокоится.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        121,
+        130
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "9CVDpZG9VzHYBQcp",
+      "_key": "!tables.results!oZcyJASee17ojFAs.9CVDpZG9VzHYBQcp",
+      "type": "text",
+      "name": "131-140: Персонаж истерически хохочет и в маниакальном безумии палит вокруг…",
+      "description": "<p>Персонаж истерически хохочет и в маниакальном безумии палит вокруг почем зря или бросается на кого попало с тем, что держит в руках. Это продолжается до тех пор, пока он не оправится от шока, или пока не потеряет сознание.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        131,
+        140
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ASo1DSpqehbdafEN",
+      "_key": "!tables.results!oZcyJASee17ojFAs.ASo1DSpqehbdafEN",
+      "type": "text",
+      "name": "141-160: Персонаж валится наземь и в течение 1к5+1 раундов рыдает, бормочет…",
+      "description": "<p>Персонаж валится наземь и в течение 1к5+1 раундов рыдает, бормочет, истязает сам себя и больше не может делать ничего. Придя в себя, он представляет собой жалкое зрелище и получает штраф -20 на все тесты до конца сцены.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        141,
+        160
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "mWBoJWp4Qr5th9Ma",
+      "_key": "!tables.results!oZcyJASee17ojFAs.mWBoJWp4Qr5th9Ma",
+      "type": "text",
+      "name": "161-170: Разум отказывает персонажу. Он впадает в ступор на 1к5 часов и не может…",
+      "description": "<p>Разум отказывает персонажу. Он впадает в ступор на 1к5 часов и не может выйти из него раньше.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        161,
+        170
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "H7iETFUj7treUMPN",
+      "_key": "!tables.results!oZcyJASee17ojFAs.H7iETFUj7treUMPN",
+      "type": "text",
+      "name": "171+: От всепоглощающего ужаса у персонажа останавливается сердце. Он должен…",
+      "description": "<p>От всепоглощающего ужаса у персонажа останавливается сердце. Он должен пройти средний (+0) тест Выносливости или умрёт. Если тест будет пройден, персонаж впадет в ступор, как описано выше.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        171,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d100",
+  "folder": null,
+  "sort": 3200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "shock",
+      "tableNumber": "9-5",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

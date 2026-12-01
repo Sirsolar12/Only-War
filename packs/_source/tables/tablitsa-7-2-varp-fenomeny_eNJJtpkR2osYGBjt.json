@@ -1,16 +1,16 @@
 {
   "_id": "eNJJtpkR2osYGBjt",
   "_key": "!tables!eNJJtpkR2osYGBjt",
-  "name": "Таблица 7-2: Варп-феномены",
+  "name": "Таблица 7-2 «Варп-феномены»",
   "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
-  "description": "<p>Побочные проявления Имматериума при выпадении дубля или усиленном сотворении психосил (стр. 219).</p>",
+  "description": "<p><strong>Таблица 7-2 «Варп-феномены»</strong> — Базовая книга правил Only War, стр. 219.</p>",
   "results": [
     {
       "_id": "PgHWf1nIwLIwju7Y",
       "_key": "!tables.results!eNJJtpkR2osYGBjt.PgHWf1nIwLIwju7Y",
       "type": "text",
-      "name": "Мрачное предчувствие",
-      "description": "<p>Ледяной ужас пробегает по спинам всех в радиусе 3к10 м.</p>",
+      "name": "01-03: Тёмное предвестие",
+      "description": "<p>легкий порыв ветра овевает псайкера и стоящих рядом с ним; каждый ощущает, что только что где-то в галактике произошло несчастие.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
@@ -36,8 +36,8 @@
       "_id": "ZzFvdhtPi9i8Y3Jo",
       "_key": "!tables.results!eNJJtpkR2osYGBjt.ZzFvdhtPi9i8Y3Jo",
       "type": "text",
-      "name": "Варп-эхо",
-      "description": "<p>Всякий звук многократно повторяется зловещим шёпотом несколько секунд.</p>",
+      "name": "04-05: Варпово эхо",
+      "description": "<p>несколько секунд все звуки порождают эхо, независимо от обстановки вокруг.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
@@ -63,8 +63,8 @@
       "_id": "yMuJYXc5OcZLNRIw",
       "_key": "!tables.results!eNJJtpkR2osYGBjt.yMuJYXc5OcZLNRIw",
       "type": "text",
-      "name": "Нечестивое зловоние",
-      "description": "<p>Воздух наполняется тошнотворным запахом серы, озона и гнили.</p>",
+      "name": "06-08: Нечестивая вонь",
+      "description": "<p>воздух вокруг псайкера наполняет странный и неприятный запах.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
@@ -90,8 +90,8 @@
       "_id": "l2TRNcxnWTqIwTjl",
       "_key": "!tables.results!eNJJtpkR2osYGBjt.l2TRNcxnWTqIwTjl",
       "type": "text",
-      "name": "Искажение разума",
-      "description": "<p>Псайкер получает штраф -5 к тестам Силы Воли до конца следующего хода.</p>",
+      "name": "09-11: Искажение разума",
+      "description": "<p>до конца следующего хода псайкер получает штраф -5 на тесты Силы Воли, ибо его разум необузданной волной охватывают не сдерживаемые больше страхи, подозрения и агрессия.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
@@ -117,8 +117,8 @@
       "_id": "9342WBe7rBgdpC5B",
       "_key": "!tables.results!eNJJtpkR2osYGBjt.9342WBe7rBgdpC5B",
       "type": "text",
-      "name": "Могильный иней",
-      "description": "<p>Температура резко падает, все поверхности в радиусе 5к10 м покрываются изморозью.</p>",
+      "name": "12-14: Изморозь",
+      "description": "<p>на мгновение температура вокруг падает, и все в радиусе 3к10 метров покрывается тонким слоем инея.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
@@ -144,8 +144,8 @@
       "_id": "jpXLdhmg2WUVk95t",
       "_key": "!tables.results!eNJJtpkR2osYGBjt.jpXLdhmg2WUVk95t",
       "type": "text",
-      "name": "Аура порчи",
-      "description": "<p>Животные впадают в панику, а смертные чувствуют инстинктивное отвращение к псайкеру (-10 Тов).</p>",
+      "name": "15-17: Нечестивая аура",
+      "description": "<p>все животные в 1к100 метрах впадают в страх и возбуждение. Персонажи, обладающие умением «Психическое чутьё» могут понять, что виной тому псайкер.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
@@ -171,8 +171,8 @@
       "_id": "CCNC60EHwLeUIZBf",
       "_key": "!tables.results!eNJJtpkR2osYGBjt.CCNC60EHwLeUIZBf",
       "type": "text",
-      "name": "Червь памяти",
-      "description": "<p>Все в радиусе 1к10 м забывают мелкую деталь последних минут.</p>",
+      "name": "18-20: Червь памяти",
+      "description": "<p>все люди на линии прямой видимости псайкера забывают что-то малозначимое.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
@@ -198,8 +198,8 @@
       "_id": "Fm6HBjL1adp3cB2P",
       "_key": "!tables.results!eNJJtpkR2osYGBjt.Fm6HBjL1adp3cB2P",
       "type": "text",
-      "name": "Протухшие припасы",
-      "description": "<p>Негерметичные пайки и вода в радиусе 5к10 м скисают и покрываются плесенью.</p>",
+      "name": "21-23: Гниение",
+      "description": "<p>еда и напитки в радиусе 5к10 метров протухают.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
@@ -225,8 +225,8 @@
       "_id": "zLyc6WlPRwL132Ko",
       "_key": "!tables.results!eNJJtpkR2osYGBjt.zLyc6WlPRwL132Ko",
       "type": "text",
-      "name": "Призрачный вихрь",
-      "description": "<p>Порыв потустороннего ветра гасит открытое пламя и вздымает пыль (-10 к Восприятию на 1 раунд).</p>",
+      "name": "24-26: Призрачный ветер",
+      "description": "<p>несколько мгновений вокруг псайкера кружит порыв ветра, поднимающий в воздух легкие предметы и задувающий огонь в радиусе 3к10 метров.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
@@ -252,8 +252,8 @@
       "_id": "J6twynz607bJCftI",
       "_key": "!tables.results!eNJJtpkR2osYGBjt.J6twynz607bJCftI",
       "type": "text",
-      "name": "Покров тьмы",
-      "description": "<p>Свет меркнет в радиусе 3к10 м до густых сумерек на 1 раунд.</p>",
+      "name": "27-29: Покров тьмы",
+      "description": "<p>на краткий миг (до конца раунда) в радиусе 3к10 метров наступает кромешная тьма.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
@@ -279,8 +279,8 @@
       "_id": "1FDYW8wfoh0VVkgf",
       "_key": "!tables.results!eNJJtpkR2osYGBjt.1FDYW8wfoh0VVkgf",
       "type": "text",
-      "name": "Кривые зеркала",
-      "description": "<p>Все отражения и экраны искажаются гримасами ужаса (тест СВ или 1 Очко Безумия).</p>",
+      "name": "30-32: Искажённые отражения",
+      "description": "<p>зеркала и другие отражающие поверхности в радиусе 5к10 метров искажают отражения или разбиваются.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
@@ -306,8 +306,8 @@
       "_id": "5gwcng0l1quX11Du",
       "_key": "!tables.results!eNJJtpkR2osYGBjt.5gwcng0l1quX11Du",
       "type": "text",
-      "name": "Кровоточащие стены",
-      "description": "<p>По стенам, броне и оружию вокруг стекают капли тёплой крови.</p>",
+      "name": "33-35: Удушье",
+      "description": "<p>у всех в радиусе 3к10 метров от псайкера (а также у самого псайкера) сбивается дыхание на один раунд. Они не могут бежать или совершать натиск.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
@@ -333,8 +333,8 @@
       "_id": "fkaRNZ0iEUTcrQh7",
       "_key": "!tables.results!eNJJtpkR2osYGBjt.fkaRNZ0iEUTcrQh7",
       "type": "text",
-      "name": "Похититель дыхания",
-      "description": "<p>Все в радиусе 3к10 м проходят тест Выносливости или получают 1 уровень усталости.</p>",
+      "name": "36-38: Лик демона",
+      "description": "<p>на краткое мгновение псайкер принимает обличие демона, получая особенность «Страх (1)» до конца следующего хода. Также он получает одно очко порчи.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
@@ -360,8 +360,8 @@
       "_id": "YZVncaid6sZsIkgN",
       "_key": "!tables.results!eNJJtpkR2osYGBjt.YZVncaid6sZsIkgN",
       "type": "text",
-      "name": "Маска демона",
-      "description": "<p>На 1 раунд лицо псайкера принимает ужасающий демонический облик («Страх 1»).</p>",
+      "name": "39-41: Сверхъестественное увядание",
+      "description": "<p>все растения в 3к10 метрах от псайкера высыхают и умирают.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
@@ -384,17 +384,17 @@
       }
     },
     {
-      "_id": "qDGGh28iaffqtXF4",
-      "_key": "!tables.results!eNJJtpkR2osYGBjt.qDGGh28iaffqtXF4",
+      "_id": "xlG7ebUoao6Mx4Q6",
+      "_key": "!tables.results!eNJJtpkR2osYGBjt.xlG7ebUoao6Mx4Q6",
       "type": "text",
-      "name": "Неземной вопль",
-      "description": "<p>Пронзительный вой оглушает всех без шлемов в радиусе 2к10 м на 1 раунд.</p>",
+      "name": "42-44: Незримая буря",
+      "description": "<p>вокруг псайкера завывают ветра, заставляя его и всех в радиусе 4к10 метров пройти легкий (+30) тест Ловкости или Силы, чтобы не быть сбитыми с ног.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         42,
-        45
+        44
       ],
       "drawn": false,
       "flags": {},
@@ -411,17 +411,17 @@
       }
     },
     {
-      "_id": "kOdakirqJbIzu3t4",
-      "_key": "!tables.results!eNJJtpkR2osYGBjt.kOdakirqJbIzu3t4",
+      "_id": "ctuaCJ0KbaDFQlEu",
+      "_key": "!tables.results!eNJJtpkR2osYGBjt.ctuaCJ0KbaDFQlEu",
       "type": "text",
-      "name": "Призрачная буря",
-      "description": "<p>Вихрь призрачных огней сбивает с ног при провале Силы в радиусе 1к10 м.</p>",
+      "name": "45-47: Кровавые слезы",
+      "description": "<p>в радиусе 3к10 метров от псайкера из камня и дерева сочится кровь. Если в этой области есть статуи или портреты, кровь идёт у них из глаз.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
-        46,
-        49
+        45,
+        47
       ],
       "drawn": false,
       "flags": {},
@@ -438,16 +438,43 @@
       }
     },
     {
-      "_id": "Voz5zAQhbnQcbTKR",
-      "_key": "!tables.results!eNJJtpkR2osYGBjt.Voz5zAQhbnQcbTKR",
+      "_id": "1RFiCZSPx9MaXi1N",
+      "_key": "!tables.results!eNJJtpkR2osYGBjt.1RFiCZSPx9MaXi1N",
       "type": "text",
-      "name": "Кровавые слёзы",
-      "description": "<p>Из глаз статуй, портретов и самих солдат текут кровавые слёзы (+1 Очко Безумия при провале СВ).</p>",
+      "name": "48-50: Дрожь земли",
+      "description": "<p>земля неожиданно вздрагивает, и все в радиусе 5к10 метров (включая псайкера) должны преуспеть в простом (+10) тесте Ловкости, чтобы не быть сбитыми с ног.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
-        50,
+        48,
+        50
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "X0xvKgJ1agXkuoyK",
+      "_key": "!tables.results!eNJJtpkR2osYGBjt.X0xvKgJ1agXkuoyK",
+      "type": "text",
+      "name": "51-53: Разряд",
+      "description": "<p>псайкера окутывают сверхъестественные молнии, а воздух в радиусе 5к10 метров насыщается статическим электричеством, заставляя волосы вставать дыбом и вызывая короткое замыкание у незащищенных электроприборов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        51,
         53
       ],
       "drawn": false,
@@ -465,17 +492,17 @@
       }
     },
     {
-      "_id": "DJrJI6rj31eR86sM",
-      "_key": "!tables.results!eNJJtpkR2osYGBjt.DJrJI6rj31eR86sM",
+      "_id": "kH6jPUHVnnKjr2R7",
+      "_key": "!tables.results!eNJJtpkR2osYGBjt.kH6jPUHVnnKjr2R7",
       "type": "text",
-      "name": "Дрожь земли",
-      "description": "<p>Земля содрогается в радиусе 5к10 м: все проходят средний (+0) тест Ловкости или падают ничком.</p>",
+      "name": "54-56: Призраки Варпа",
+      "description": "<p>воздух в пределах 3к10 метрах от псайкера на несколько мгновений наполняют стенающие призраки. Все, находящиеся в этой области (включая псайкера) должны предпринять тест страха (1).</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         54,
-        57
+        56
       ],
       "drawn": false,
       "flags": {},
@@ -492,17 +519,17 @@
       }
     },
     {
-      "_id": "QEoJsaATvAzSGmms",
-      "_key": "!tables.results!eNJJtpkR2osYGBjt.QEoJsaATvAzSGmms",
+      "_id": "CjpGGRf0sx1k2Zeh",
+      "_key": "!tables.results!eNJJtpkR2osYGBjt.CjpGGRf0sx1k2Zeh",
       "type": "text",
-      "name": "Презрение духов машин",
-      "description": "<p>Технологические приборы и воксы сбоят, а ненадёжное оружие заклинивает.</p>",
+      "name": "57-59: Падение вверх",
+      "description": "<p>все в радиусе 2к10 метров от псайкера (включая самого псайкера) поднимается на 1к10 метров в воздух, будто бы на секунду исчезло земное притяжение. Почти мгновенно всё падает обратно, получая соответствующий дистанции падения урон.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
-        58,
-        61
+        57,
+        59
       ],
       "drawn": false,
       "flags": {},
@@ -519,16 +546,43 @@
       }
     },
     {
-      "_id": "hU60Xi6dvC2JYfFo",
-      "_key": "!tables.results!eNJJtpkR2osYGBjt.hU60Xi6dvC2JYfFo",
+      "_id": "pqpZxlq3QrRzf4PY",
+      "_key": "!tables.results!eNJJtpkR2osYGBjt.pqpZxlq3QrRzf4PY",
       "type": "text",
-      "name": "Безумие Варпа",
-      "description": "<p>Все в радиусе 2к10 м проходят тест СВ или получают +1 Очко Безумия и впадают в ярость на 1 раунд.</p>",
+      "name": "60-62: Вой баньши",
+      "description": "<p>пронзительный вой разбивает стекло вокруг и заставляет всех смертных, способных слышать его (включая псайкера) пройти средний (+0) тест Выносливости или лишиться слуха на 1к10 раундов.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
-        62,
+        60,
+        62
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "42lejEHpThBEvmnP",
+      "_key": "!tables.results!eNJJtpkR2osYGBjt.42lejEHpThBEvmnP",
+      "type": "text",
+      "name": "63-65: Фурии",
+      "description": "<p>псайкера терзают неведомые ужасы. Он валится на землю, получив 1к5 единиц урона (от которого не спасают очки брони, но спасает бонус Выносливости) и должен пройти тест страха (2).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        63,
         65
       ],
       "drawn": false,
@@ -546,17 +600,17 @@
       }
     },
     {
-      "_id": "fxS7652Yv0e9uiny",
-      "_key": "!tables.results!eNJJtpkR2osYGBjt.fxS7652Yv0e9uiny",
+      "_id": "q1Bg7RZ0zG2rKhaK",
+      "_key": "!tables.results!eNJJtpkR2osYGBjt.q1Bg7RZ0zG2rKhaK",
       "type": "text",
-      "name": "Дыхание склепа",
-      "description": "<p>Мороз Варпа вытягивает тепло: 1к5 энергетического урона (без брони) всем вокруг и 1 усталость псайкеру.</p>",
+      "name": "66-68: Тень Варпа",
+      "description": "<p>на долю секунды мир меняется, и все в радиусе 1к100 метров на краткий, но кошмарный миг заглядывают в Варп. Все, находящиеся в этой области (включая псайкера) должны пройти трудный (-10) тест Силы Воли или получить 1к5 очков порчи.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         66,
-        69
+        68
       ],
       "drawn": false,
       "flags": {},
@@ -573,16 +627,43 @@
       }
     },
     {
-      "_id": "qqNkmQ9PNSAdlD48",
-      "_key": "!tables.results!eNJJtpkR2osYGBjt.qqNkmQ9PNSAdlD48",
+      "_id": "mbdToxOk7cNQ79FP",
+      "_key": "!tables.results!eNJJtpkR2osYGBjt.mbdToxOk7cNQ79FP",
       "type": "text",
-      "name": "Выверт гравитации",
-      "description": "<p>Сила тяжести исчезает на 1 раунд в радиусе 3к10 м, затем все рушатся вниз с высоты 1к5 м.</p>",
+      "name": "69-71: Презрение машин",
+      "description": "<p>машинные духи возмущены действиями псайкера. Вся неэкранированные технологические устройства в радиусе 5к10 метров мгновенно перестают работать, а всё дистанционное оружие дает осечку. Персонажи, имеющие кибернетические имплантаты, должны пройти простой (+10) тест Выносливости или получить 1к5 единиц урона, от которого не спасают ни очки брони, ни бонус Выносливости.</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
-        70,
+        69,
+        71
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "XPovyUrOSG00IylW",
+      "_key": "!tables.results!eNJJtpkR2osYGBjt.XPovyUrOSG00IylW",
+      "type": "text",
+      "name": "72-74: Безумие Варпа",
+      "description": "<p>приступ ненависти и безумия охватывает всех в радиусе 2к10 метров (исключая псайкера), заставляя их впасть в «Неистовство» на один раунд и принося по 1к5 очков порчи всем, кто не пройдет трудный (-10) тест Силы Воли.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        72,
         74
       ],
       "drawn": false,
@@ -600,17 +681,17 @@
       }
     },
     {
-      "_id": "EpwQIyTXQzcd8s12",
-      "_key": "!tables.results!eNJJtpkR2osYGBjt.EpwQIyTXQzcd8s12",
+      "_id": "JgREh7U5hpAUMa33",
+      "_key": "!tables.results!eNJJtpkR2osYGBjt.JgREh7U5hpAUMa33",
       "type": "text",
-      "name": "Опасности Варпа!",
-      "description": "<p>Завеса реальности прорвана! Немедленно совершите бросок по Таблице 7-3 «Опасности Варпа».</p>",
+      "name": "75+: Варп-прорыв",
+      "description": "<p>в вихре энергий Варп прорывается в реальный мир. Сделайте бросок по таблице 7-3 «Варп-прорывы».</p>",
       "documentUuid": null,
       "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
       "weight": 1,
       "range": [
         75,
-        100
+        999
       ],
       "drawn": false,
       "flags": {},
@@ -631,11 +712,17 @@
   "displayRoll": true,
   "formula": "1d100",
   "folder": null,
-  "sort": 2200,
+  "sort": 600,
   "ownership": {
     "default": 0
   },
-  "flags": {},
+  "flags": {
+    "only-war": {
+      "rulebookTable": "warp-phenomena",
+      "tableNumber": "7-2",
+      "book": "core"
+    }
+  },
   "_stats": {
     "compendiumSource": null,
     "duplicateSource": null,

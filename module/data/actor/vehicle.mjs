@@ -95,11 +95,27 @@ export default class VehicleData extends foundry.abstract.TypeDataModel {
 
       status: new SchemaField({
         onFire: new BooleanField({ required: true, initial: false }),
+        /** Rounds the vehicle has been burning (Table 8-32: +1 to the d10 per round after the first). */
+        fireRounds: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
         outOfControl: new BooleanField({ required: true, initial: false }),
         immobilised: new BooleanField({ required: true, initial: false }),
         hullDown: new BooleanField({ required: true, initial: false }),
         openTopped: new BooleanField({ required: true, initial: false }),
         enclosed: new BooleanField({ required: true, initial: true })
+      }),
+
+      /** Persistent results of Critical Hits — «поломки» (Core pp. 274-276). */
+      damage: new SchemaField({
+        armourLoss: new SchemaField({
+          front: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
+          side: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
+          rear: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 })
+        }),
+        tacticalSpeedLoss: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 0 }),
+        turretBreached: new BooleanField({ required: true, initial: false }),
+        faults: new SchemaField(Object.fromEntries(
+          Object.keys(ONLY_WAR.VEHICLE_FAULTS).map(k => [k, new BooleanField({ required: true, initial: false })])
+        ))
       }),
 
       flight: new SchemaField({
@@ -174,15 +190,34 @@ export default class VehicleData extends foundry.abstract.TypeDataModel {
       tacticalSpeedBonus += Number(mods.tacticalSpeed ?? 0);
     }
 
+    const loss = this.damage?.armourLoss ?? {};
+    const faults = this.damage?.faults ?? {};
     this.effectiveArmour = {
-      front: Math.max(0, this.armour.front + frontBonus),
-      side: Math.max(0, this.armour.side + sideBonus),
-      rear: Math.max(0, this.armour.rear + rearBonus)
+      front: Math.max(0, this.armour.front + frontBonus - (loss.front ?? 0)),
+      side: Math.max(0, this.armour.side + sideBonus - (loss.side ?? 0)),
+      rear: Math.max(0, this.armour.rear + rearBonus - (loss.rear ?? 0))
     };
     this.effectiveManoeuvrability = this.manoeuvrability + manoeuvrabilityBonus;
-    this.speed.effectiveTactical = this.status.immobilised || this.locomotion === "stationary"
+    const cannotMove = this.status.immobilised || this.locomotion === "stationary"
+      || faults.motiveDestroyed || faults.vehicleDestroyed;
+    this.speed.effectiveTactical = cannotMove
       ? 0
-      : Math.max(0, this.speed.tactical + tacticalSpeedBonus);
+      : Math.max(0, this.speed.tactical + tacticalSpeedBonus - (this.damage?.tacticalSpeedLoss ?? 0));
+    // «Ходовая часть сломана» halves cruising speed (Core p. 276).
+    this.speed.effectiveCruising = cannotMove
+      ? 0
+      : (faults.motiveCrippled ? Math.floor(this.speed.cruising / 2) : this.speed.cruising);
+
+    // Damage state (Core p. 275): light ≤ half SI lost; heavy > half lost (no Critical Damage) → −10 Operate;
+    // critical (any Critical Damage) → −20 Operate. «Последствия пожара» adds a further −10.
+    const siLost = this.structuralIntegrity.max - this.structuralIntegrity.value;
+    let damageState = "undamaged";
+    if ((this.structuralIntegrity.critical ?? 0) > 0) damageState = "critical";
+    else if (siLost > Math.ceil(this.structuralIntegrity.max / 2)) damageState = "heavy";
+    else if (siLost > 0) damageState = "light";
+    this.damageState = damageState;
+    this.damageOperatePenalty = ({ heavy: -10, critical: -20 }[damageState] ?? 0) + (faults.fireDamaged ? -10 : 0);
+    this.operateModifier = this.effectiveManoeuvrability + this.damageOperatePenalty;
 
     const sizeMeta = ONLY_WAR.SIZES[this.size] ?? ONLY_WAR.SIZES[7];
     this.sizeHitModifier = sizeMeta.hitModifier;

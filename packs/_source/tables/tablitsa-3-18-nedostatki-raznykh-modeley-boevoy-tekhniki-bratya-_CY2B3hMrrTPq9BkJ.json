@@ -1,0 +1,305 @@
+{
+  "_id": "CY2B3hMrrTPq9BkJ",
+  "_key": "!tables!CY2B3hMrrTPq9BkJ",
+  "name": "Таблица 3-18 «Недостатки разных моделей боевой техники» (Братья по оружию)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-18 «Недостатки разных моделей боевой техники»</strong> — Братья по оружию, стр. 99.</p>",
+  "results": [
+    {
+      "_id": "9LE8hwUM693Wyw0M",
+      "_key": "!tables.results!CY2B3hMrrTPq9BkJ.9LE8hwUM693Wyw0M",
+      "type": "text",
+      "name": "1: Горючая",
+      "description": "<p>пожар на борту машины развивается вдвое быстрее (см. раздел «Горящая техника», стр. 273 «Базовой книги правил»)</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "9qVGO611krIZuT7S",
+      "_key": "!tables.results!CY2B3hMrrTPq9BkJ.9qVGO611krIZuT7S",
+      "type": "text",
+      "name": "2: Капризный двигатель",
+      "description": "<p>если эта машина получает прометий среднего или низкого качества, её манёвренность снижается на -10.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "yJLz5pr5OI4T3roK",
+      "_key": "!tables.results!CY2B3hMrrTPq9BkJ.yJLz5pr5OI4T3roK",
+      "type": "text",
+      "name": "3: Ладно скроена, да некрепко сшита",
+      "description": "<p>весь критический урон, наносимый машине, увеличивается на +1.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "pjPhs6uA4ItA1nfH",
+      "_key": "!tables.results!CY2B3hMrrTPq9BkJ.pjPhs6uA4ItA1nfH",
+      "type": "text",
+      "name": "4: Недовооружённая",
+      "description": "<p>у машины не хватает одного орудия (не главного).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "5Ek20MwPsabtfnvL",
+      "_key": "!tables.results!CY2B3hMrrTPq9BkJ.5Ek20MwPsabtfnvL",
+      "type": "text",
+      "name": "5: Несанкционированные модификации",
+      "description": "<p>все тесты ремонта для этой машины усложняются на одну ступень.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "5aqW4483Z4Ie8muI",
+      "_key": "!tables.results!CY2B3hMrrTPq9BkJ.5aqW4483Z4Ie8muI",
+      "type": "text",
+      "name": "6: Тесная",
+      "description": "<p>в этой машине очень тесные отсеки. Члены экипажа получают штраф -10 на все действия внутри машины, если носят свою броню.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "mb8BiU1WHkcROiE7",
+      "_key": "!tables.results!CY2B3hMrrTPq9BkJ.mb8BiU1WHkcROiE7",
+      "type": "text",
+      "name": "7: Побитая",
+      "description": "<p>машина получает одну поломку (выбирается ведущим).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "vxjgNwX0l9N0fI3v",
+      "_key": "!tables.results!CY2B3hMrrTPq9BkJ.vxjgNwX0l9N0fI3v",
+      "type": "text",
+      "name": "8: Слабый машинный дух",
+      "description": "<p>если машина имела особенность «Саморемонт», она её лишается. Если такой особенности она не имела, её манёвренность падает на -5.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "AL2v9uV3hS4oAtFh",
+      "_key": "!tables.results!CY2B3hMrrTPq9BkJ.AL2v9uV3hS4oAtFh",
+      "type": "text",
+      "name": "9: Шумный двигатель",
+      "description": "<p>разговоры внутри этой машины с работающим двигателем требуют простого (+10) теста «Бдительности» для того, чтобы понять, о чём речь.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "TM1bW2YxXzPyIWM3",
+      "_key": "!tables.results!CY2B3hMrrTPq9BkJ.TM1bW2YxXzPyIWM3",
+      "type": "text",
+      "name": "10: Иная модель на том же шасси",
+      "description": "<p>эта машина не той модели, что требовалась (например, вместо «Лемана Русса Покорителя» персонажам может достаться «Леман Русс Каратель», а вместо командирской «Химеры» – «Дьявольский пёс»).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 5500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "model-vehicle-flaws",
+      "tableNumber": "3-18",
+      "book": "brothers"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

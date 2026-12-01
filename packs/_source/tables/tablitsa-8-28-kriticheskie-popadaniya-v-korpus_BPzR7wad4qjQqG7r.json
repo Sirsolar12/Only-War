@@ -1,0 +1,305 @@
+{
+  "_id": "BPzR7wad4qjQqG7r",
+  "_key": "!tables!BPzR7wad4qjQqG7r",
+  "name": "Таблица 8-28 «Критические попадания в корпус»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-28 «Критические попадания в корпус»</strong> — Базовая книга правил Only War, стр. 273.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p><p>Очень странно, что наносимый сыплющимися искрами урон – ударный. Возможно, опечатка и имелся в виду энергетический?</p>",
+  "results": [
+    {
+      "_id": "RW5R8DWdrZTo4KTR",
+      "_key": "!tables.results!BPzR7wad4qjQqG7r.RW5R8DWdrZTo4KTR",
+      "type": "text",
+      "name": "КУ 1: Мощное попадание встряхивает машину, вынуждая всех, сидящих внутри…",
+      "description": "<p>Мощное попадание встряхивает машину, вынуждая всех, сидящих внутри, схватиться за что-нибудь, чтобы не упасть. Все не пристёгнутые (или не обеспечившие себе неподвижность как-либо ещё) члены экипажа будут оглушены на один раунд, если не пройдут простой (+10) тест Выносливости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "wJvb8vqwjJwOcafo",
+      "_key": "!tables.results!BPzR7wad4qjQqG7r.wJvb8vqwjJwOcafo",
+      "type": "text",
+      "name": "КУ 2: Одна из труб даёт трещину, выпуская темное, но неопасное для жизни…",
+      "description": "<p>Одна из труб даёт трещину, выпуская темное, но неопасное для жизни облако испарений. Один из членов экипажа (или пассажир) должен потратить свой следующий ход на устранение прорехи (теста не требуется, нужно просто потратить полное действие). До тех пор пока с поломкой не справятся, все действия машины, предпринимаемые её экипажем, получают штраф -20.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "k3QHjHpHfHjcljSW",
+      "_key": "!tables.results!BPzR7wad4qjQqG7r.k3QHjHpHfHjcljSW",
+      "type": "text",
+      "name": "КУ 3: Резкий удар подбрасывает машину вверх, разбрасывая вокруг…",
+      "description": "<p>Резкий удар подбрасывает машину вверх, разбрасывая вокруг незакрепленные вещи. Все не пристёгнутые (или не обеспечившие себе неподвижность как-либо ещё) члены экипажа и пассажиры будут оглушены на 1к5 раундов, если не пройдут простой (+10) тест Выносливости. В следующем раунде все попытки вести огонь из техники получает штраф -10, поскольку прицел сбит, и выстрелы летят как попало.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "4tVyd0uk7cmatUdQ",
+      "_key": "!tables.results!BPzR7wad4qjQqG7r.4tVyd0uk7cmatUdQ",
+      "type": "text",
+      "name": "КУ 4: Удар повреждает электрическую проводку или силовые кабели, и они…",
+      "description": "<p>Удар повреждает электрическую проводку или силовые кабели, и они извергают на членов экипажа целый дождь искр. Случайно выбранный Мастером член экипажа получает 1к10+6 единиц ударного урона в торс и один уровень усталости*.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "nqLoUaVUbwYsrWOv",
+      "_key": "!tables.results!BPzR7wad4qjQqG7r.nqLoUaVUbwYsrWOv",
+      "type": "text",
+      "name": "КУ 5: Несколько бронепластин сгибаются и отрываются, делая машину более…",
+      "description": "<p>Несколько бронепластин сгибаются и отрываются, делая машину более уязвимой. Количество очков брони на стороне, в которую пришлась атака, снижается на 1к10 (то есть, если атака пришлась в корму машины, очки брони на корме снижаются на 1к10, и все последующие атаки в корму должны будут пробиваться уже через этот уменьшенный показатель).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Tra3nocB8jpV3bCt",
+      "_key": "!tables.results!BPzR7wad4qjQqG7r.Tra3nocB8jpV3bCt",
+      "type": "text",
+      "name": "КУ 6: В отсеке для экипажа гремит небольшой взрыв, ранящий людей и…",
+      "description": "<p>В отсеке для экипажа гремит небольшой взрыв, ранящий людей и повреждающий внутренние системы. Если экипаж и пассажиры находятся в разных отсеках, Мастер случайно выбирает, кто из них получит урон. В любом случае, жертвы взрыва получают 1к10+6 единиц взрывного урона в торс, а также один уровень усталости. Кроме того, они загорятся, если не пройдут средний (+0) тест Ловкости. Если кто-то загорится, см. врезку «Пожар!» Любой загоревшийся может попробовать справиться с этой проблемой, как описано в разделе «Состояния персонажей и особый урон».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "o9myC8IIcECaL0AF",
+      "_key": "!tables.results!BPzR7wad4qjQqG7r.o9myC8IIcECaL0AF",
+      "type": "text",
+      "name": "КУ 7: Попадание пробивает в броне огромную дыру. Количество очков брони на…",
+      "description": "<p>Попадание пробивает в броне огромную дыру. Количество очков брони на стороне, в которую пришлась атака, снижается вдвое (то есть, если атака пришлась в корму машины, очки брони на корме снижаются вдвое, и все последующие атаки в корму должны будут пробиваться уже через этот уменьшенный показатель). Если этот урон был нанесен дистанционной атакой, то попадание также повреждает машину изнутри. Каждый из членов экипажа с вероятностью 20% может получить четверть урона, что нанесло этим попаданием (округлять вверх). Кроме того, машина отныне получает особенность «Открытый», что может оказаться очень некстати, если бой вокруг неё токсичная атмосфера, вода или даже вакуум.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "gkQD3sLhPuSycTT5",
+      "_key": "!tables.results!BPzR7wad4qjQqG7r.gkQD3sLhPuSycTT5",
+      "type": "text",
+      "name": "КУ 8: Происходит описанное выше, но кроме того, машина загорается (см. врезку «Пожар!»)",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "idP3uxffYjJrtYY4",
+      "_key": "!tables.results!BPzR7wad4qjQqG7r.idP3uxffYjJrtYY4",
+      "type": "text",
+      "name": "КУ 9: Внутри машины происходит короткий, но мощный взрыв, что выбивает…",
+      "description": "<p>Внутри машины происходит короткий, но мощный взрыв, что выбивает бронепластины, отрывает орудия, и выводит из строя двигатели. От машины остается лишь покореженный остов, имеющий поломку «Техника уничтожена». Если у машины еще оставались орудия, с вероятностью 50% она также получит поломку «Орудие уничтожено». Все, находящиеся внутри, получают 1к10+6 единиц взрывного урона и будут оглушены на 1к10 раундов, если не пройдут трудный (-10) тест Выносливости. Если пострадавшая техника – глиссер, он немедленно терпит крушение.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "4lh7hH7Xy5JXJL55",
+      "_key": "!tables.results!BPzR7wad4qjQqG7r.4lh7hH7Xy5JXJL55",
+      "type": "text",
+      "name": "КУ 10+: Прямое попадание в боеукладку, реактор или топливные баки заставляет…",
+      "description": "<p>Прямое попадание в боеукладку, реактор или топливные баки заставляет машину взорваться изнутри, разбрасывая вокруг куски плавящегося металла и оставляя после себя лишь дымящийся кратер. Машина уничтожена и уже не может быть восстановлена. Никакое снаряжение из неё извлечь уже не удастся. Все, находящиеся внутри, получают 2к10+18 единиц взрывного урона, а все, находящиеся в пределах 2к10 метров от машины – 1к10+6 единиц взрывного урона. Если техника имела особенность «Открытый» или «Мотоцикл», члены экипажа и пассажиры могут попытаться предпринять «Избегание атаки», в последний миг выпрыгнув из машины прочь при помощи теста «Уклонения». Преуспевшие в нём, получают лишь 1к10+6 единиц взрывного урона. Помните: в зависимости от того, что было на борту в момент взрыва, Мастер может увеличить наносимый урон или радиус взрыва, если сочтет нужным.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 2900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "vehicle-crit-hull",
+      "tableNumber": "8-28",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

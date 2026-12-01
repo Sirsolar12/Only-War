@@ -4,7 +4,7 @@ const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 
 /**
  * Stage 11 — Interactive GM Screen (`Ширма Мастера`, keybinding `F10`):
- * Compact reference for all d100 Combat, Range, Cover, Lighting & Barrier rules + 1-Click launcher for all 59 Compendium RollTables!
+ * Compact reference for all d100 Combat, Range, Cover, Lighting & Barrier rules + 1-Click launcher for every RollTable in the `tables` compendium (verbatim rulebook tables).
  */
 export default class GmScreenApp extends HandlebarsApplicationMixin(ApplicationV2) {
   static DEFAULT_OPTIONS = {

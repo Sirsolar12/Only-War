@@ -1,0 +1,305 @@
+{
+  "_id": "Kho1S2zm4dSHugX3",
+  "_key": "!tables!Kho1S2zm4dSHugX3",
+  "name": "Таблица 8-25 «Критические попадания по орудию»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-25 «Критические попадания по орудию»</strong> — Базовая книга правил Only War, стр. 273.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p>",
+  "results": [
+    {
+      "_id": "zo7NAbalZ4ynZeY9",
+      "_key": "!tables.results!Kho1S2zm4dSHugX3.zo7NAbalZ4ynZeY9",
+      "type": "text",
+      "name": "КУ 1: Попадание оставляет орудие невредимым, но сшибает стрелка с его места и…",
+      "description": "<p>Попадание оставляет орудие невредимым, но сшибает стрелка с его места и оглушает его на один раунд.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "SxFWfW5jsWe6r4MZ",
+      "_key": "!tables.results!Kho1S2zm4dSHugX3.SxFWfW5jsWe6r4MZ",
+      "type": "text",
+      "name": "КУ 2: Скользящее попадание сотрясает орудие, повреждает систему подачи…",
+      "description": "<p>Скользящее попадание сотрясает орудие, повреждает систему подачи боеприпасов, выбивает заслонку или вызывает короткое замыкание. Поломка несерьезная, но требует времени на устранение. Орудие дает осечку, которая может быть устранена по общим правилам.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "8Qi5xnEhbzCIk7hg",
+      "_key": "!tables.results!Kho1S2zm4dSHugX3.8Qi5xnEhbzCIk7hg",
+      "type": "text",
+      "name": "КУ 3: Попадание выводит из строя прицельные системы, повреждает смотровые…",
+      "description": "<p>Попадание выводит из строя прицельные системы, повреждает смотровые щели, а на голову стрелку сыплется град осколков. Орудие получает штраф -10 на 1к5 раундов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ySkYPJbAZ7S7bthb",
+      "_key": "!tables.results!Kho1S2zm4dSHugX3.ySkYPJbAZ7S7bthb",
+      "type": "text",
+      "name": "КУ 4: Издавая звук корежащегося металла, орудие застревает в своём креплении…",
+      "description": "<p>Издавая звук корежащегося металла, орудие застревает в своём креплении. Машина получает поломку «Башню/Орудие заклинило». Теперь орудие может стрелять лишь по прямой в ту сторону, в которую оно было повернуто при последнем выстреле (или туда, куда было повернуто до получения этого урона). Если орудие было закреплено неподвижно, см. следующий пункт.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "W2clx4bIth14lYI1",
+      "_key": "!tables.results!Kho1S2zm4dSHugX3.W2clx4bIth14lYI1",
+      "type": "text",
+      "name": "КУ 5: Попадание разрушает механизм заряжания орудия или его силовую…",
+      "description": "<p>Попадание разрушает механизм заряжания орудия или его силовую установку, лишая экипаж возможности заряжать орудие. Само орудие при этом остается неповрежденным, но получает поломку «Орудие выведено из строя» до тех пор, пока сломанный механизм заряжания или силовая установка не будут отремонтированы.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "2nUO0PVhss4QGZqE",
+      "_key": "!tables.results!Kho1S2zm4dSHugX3.2nUO0PVhss4QGZqE",
+      "type": "text",
+      "name": "КУ 6: Взрыв уничтожает прицельные приспособления башни. Орудие получает…",
+      "description": "<p>Взрыв уничтожает прицельные приспособления башни. Орудие получает поломку «Прицельные системы уничтожены».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "vtOTCOxwsHHazvKB",
+      "_key": "!tables.results!Kho1S2zm4dSHugX3.vtOTCOxwsHHazvKB",
+      "type": "text",
+      "name": "КУ 7: Попадание серьезно повреждает механизм заряжания орудия или его силовую…",
+      "description": "<p>Попадание серьезно повреждает механизм заряжания орудия или его силовую установку, или даже разрывает ствол. Орудие все ещё может стрелять, рискуя взорваться. При каждом выстреле существует 30%-й шанс детонации заряженного боеприпаса. Если это произойдет, сама машина и каждый из обслуживающих орудие стрелков получает количество урона, равное половине урона от выстрела из этого орудия. Кроме того, орудие при таком взрыве получает поломку «Орудие уничтожено». Также уничтожается весь заряженный в него боезапас.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ugcfJJxzBcVX3MY2",
+      "_key": "!tables.results!Kho1S2zm4dSHugX3.ugcfJJxzBcVX3MY2",
+      "type": "text",
+      "name": "КУ 8: Орудие взрывается, вырываясь из своего крепления. Взрывная волна…",
+      "description": "<p>Орудие взрывается, вырываясь из своего крепления. Взрывная волна ударяет по корпусу машины, вероятно, зацепляя и стрелка. Все стрелки, обслуживающие это орудие с вероятностью 20% получает урон, равный половине урона от выстрела этого орудия (округлять вверх).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "LySTfFtL2VpDS1QY",
+      "_key": "!tables.results!Kho1S2zm4dSHugX3.LySTfFtL2VpDS1QY",
+      "type": "text",
+      "name": "КУ 9: Происходит описанное выше, но взрывная волна ударяет и по отсеку для…",
+      "description": "<p>Происходит описанное выше, но взрывная волна ударяет и по отсеку для экипажа. Каждый член экипажа получает 1к10+6 единиц взрывного урона, один уровень усталости и загорится, если не пройдёт средний (+0) тест Ловкости. Если кто-то загорится, см. врезку «Пожар!» Любой загоревшийся может попробовать справиться с этой проблемой, как описано в разделе «Состояния персонажей и особый урон».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "qWfPKRfTj0v5KwUN",
+      "_key": "!tables.results!Kho1S2zm4dSHugX3.qWfPKRfTj0v5KwUN",
+      "type": "text",
+      "name": "КУ 10+: Сила удара не только уничтожает само орудие, но и бьёт по корпусу…",
+      "description": "<p>Сила удара не только уничтожает само орудие, но и бьёт по корпусу, взрывая боекомплект или источник питания. Машина мгновенно взрывается. Машина уничтожена и уже не может быть восстановлена. Никакое снаряжение из неё извлечь уже не удастся. Все, находящиеся внутри, получают 2к10+18 единиц взрывного урона, а все, находящиеся в пределах 2к10 метров от машины – 1к10+6 единиц взрывного урона. Если техника имела особенность «Открытый» или «Мотоцикл», члены экипажа и пассажиры могут попытаться предпринять «Избегание атаки», в последний миг выпрыгнув из машины прочь при помощи теста «Уклонения». Преуспевшие в нём, получают лишь 1к10+6 единиц взрывного урона. Помните: в зависимости от того, что было на борту в момент взрыва, Мастер может увеличить наносимый урон или радиус взрыва, если сочтет нужным.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 2600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "vehicle-crit-weapon",
+      "tableNumber": "8-25",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

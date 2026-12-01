@@ -224,7 +224,8 @@ export function makeRollTableDoc({
   description = "",
   formula = "1d100",
   results = [],
-  sort = 0
+  sort = 0,
+  flags = {}
 }) {
   const _id = deterministicId(`${pack}:${slug}`);
   const _key = `!tables!${_id}`;
@@ -260,7 +261,7 @@ export function makeRollTableDoc({
     folder: null,
     sort,
     ownership: { default: 0 },
-    flags: {},
+    flags,
     _stats: defaultStats()
   };
 }

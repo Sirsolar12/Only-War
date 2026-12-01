@@ -1,0 +1,305 @@
+{
+  "_id": "oU5wJ4B7cq6Gv08s",
+  "_key": "!tables!oU5wJ4B7cq6Gv08s",
+  "name": "Таблица 3-27 «Недостатки разных моделей оружия ближнего боя» (Молот Императора)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-27 «Недостатки разных моделей оружия ближнего боя»</strong> — Молот Императора, стр. 76.</p>",
+  "results": [
+    {
+      "_id": "2SohjUBmzBjnTMbM",
+      "_key": "!tables.results!oU5wJ4B7cq6Gv08s.2SohjUBmzBjnTMbM",
+      "type": "text",
+      "name": "1: Неудобная рукоять",
+      "description": "<p>если при атаке этим оружием владелец проваливает тест Ближнего боя на количество ступеней, превышающее его бонус Ближнего боя, он роняет оружие. Оно отлетает на 1к5 метров в случайно определённом направлении.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Nfi6G9p7eH30nPkz",
+      "_key": "!tables.results!oU5wJ4B7cq6Gv08s.Nfi6G9p7eH30nPkz",
+      "type": "text",
+      "name": "2: Тупое",
+      "description": "<p>урон оружия уменьшается на -2.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Fr1qlIocelGQmmfc",
+      "_key": "!tables.results!oU5wJ4B7cq6Gv08s.Fr1qlIocelGQmmfc",
+      "type": "text",
+      "name": "3: Примитивное",
+      "description": "<p>если оружие имеет особенность «Примитивное (Х)», уменьшите его рейтинг на 1. Если изначально оружие не имело такой особенности, оно получает особенность «Примитивное (9)».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "eAZ8TutCp4rU9tpc",
+      "_key": "!tables.results!oU5wJ4B7cq6Gv08s.eAZ8TutCp4rU9tpc",
+      "type": "text",
+      "name": "4: Тяжеленое",
+      "description": "<p>вес оружия увеличивается на 2 кг. Если при атаке этим оружием владелец проваливает тест Ближнего боя на количество ступеней, превышающее его бонус Ближнего боя, оружие втыкается в землю или иную поверхность и застревает. Чтобы вытащить его потребуется частичное действие и успех в среднем (+0) тесте Силы.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "6YhKqCMlxBMBTXTi",
+      "_key": "!tables.results!oU5wJ4B7cq6Gv08s.6YhKqCMlxBMBTXTi",
+      "type": "text",
+      "name": "5: Редкая модель",
+      "description": "<p>тесты снабжения, предпринятые для того, чтобы получить такое оружие вне мест его производства, получают штраф -20 в дополнение ко всем остальным модификаторам.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "dehRpWNrfW9kLofM",
+      "_key": "!tables.results!oU5wJ4B7cq6Gv08s.dehRpWNrfW9kLofM",
+      "type": "text",
+      "name": "6: Неглубокие порезы",
+      "description": "<p>наносимый этим оружием критический урон уменьшается на 1 (критический урон, наносимый в праведном гневе, также уменьшается).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "fbGufEIAskbI46gs",
+      "_key": "!tables.results!oU5wJ4B7cq6Gv08s.fbGufEIAskbI46gs",
+      "type": "text",
+      "name": "7: Извращенная модель",
+      "description": "<p>если это оружие – среднего качества, оно считается оружием низшего качества.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "i0ZYYdmouQTb2cUX",
+      "_key": "!tables.results!oU5wJ4B7cq6Gv08s.i0ZYYdmouQTb2cUX",
+      "type": "text",
+      "name": "8: Неухватистое",
+      "description": "<p>оружие получает особенность «Неточное». Если оно уже имело эту особенность, оно также получает особенность «Громоздкое».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "TWSNWjnKs37dKaz4",
+      "_key": "!tables.results!oU5wJ4B7cq6Gv08s.TWSNWjnKs37dKaz4",
+      "type": "text",
+      "name": "9: Отвратительный баланс",
+      "description": "<p>если оружие обладало особенностью «Сбалансированное», оно теряет её. Если оно не имело этой особенности, оно получает особенность «Несбалансированное». Если оно изначально было несбалансированным, оно получает особенность «Громоздкое».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "8IZfgSiCYZNSyWZY",
+      "_key": "!tables.results!oU5wJ4B7cq6Gv08s.8IZfgSiCYZNSyWZY",
+      "type": "text",
+      "name": "10: Хрупкое",
+      "description": "<p>если при атаке этим оружием владелец проваливает тест Ближнего боя на количество ступеней, превышающее его бонус Ближнего боя, бросьте к10. Если выпадет единичка, оружие ломается.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 4200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "model-melee-flaws",
+      "tableNumber": "3-27",
+      "book": "hammer"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

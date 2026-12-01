@@ -22,14 +22,14 @@ import {
   computeMountedCombatModifiers,
   computeVehicleSpeedModifiers,
   evaluateMassBattleTurn,
-  lookupOutOfControlTable823,
+  lookupOutOfControlTable829,
   resolveGForceTest,
   resolveRamOrTankShock,
   resolveVehicleCriticalHit,
   resolveWatercraftHullBreach
 } from "../module/helpers/vehicle-combat.mjs";
 
-test("Stage 9: Vehicle Facing Armour Geometry, Firing Arcs, Speed States, Ramming, Table 8-23 & APC Disembark", () => {
+test("Stage 9: Vehicle Facing Armour Geometry, Firing Arcs, Speed States, Ramming, Table 8-29 & APC Disembark", () => {
   // Vehicle at (500, 500) facing South (rotation = 0, +Y)
   assert.equal(computeAttackFacing({ x: 500, y: 800 }, { x: 500, y: 500 }, 0), "front");
   assert.equal(computeAttackFacing({ x: 800, y: 500 }, { x: 500, y: 500 }, 0), "side");
@@ -47,8 +47,11 @@ test("Stage 9: Vehicle Facing Armour Geometry, Firing Arcs, Speed States, Rammin
   assert.equal(ram.damageFormula, "3d10+12");
   assert.equal(ram.penetration, 5);
 
-  assert.equal(lookupOutOfControlTable823(10).key, "rollOver");
-  assert.equal(lookupOutOfControlTable823(10).immobilised, true);
+  // Table 8-29 (d5): 1-2 veer 45° left, 3 straight ahead, 4-5 veer 45° right
+  assert.equal(lookupOutOfControlTable829(1).rotationDelta, -45);
+  assert.equal(lookupOutOfControlTable829(3).rotationDelta, 0);
+  assert.equal(lookupOutOfControlTable829(5).rotationDelta, 45);
+  assert.equal(lookupOutOfControlTable829(5).tableNumber, "8-29");
 
   const rampCoords = computeDisembarkPositions({ x: 500, y: 500 }, 0, 3, 100);
   assert.equal(rampCoords.length, 3);
@@ -56,7 +59,15 @@ test("Stage 9: Vehicle Facing Armour Geometry, Firing Arcs, Speed States, Rammin
 });
 
 test("Stage 9: Vehicle Criticals, Watercraft Sinking, Horde Magnitude & Rout, Cavalry, Dogfights, Formations & Mass Battles", () => {
-  assert.equal(resolveVehicleCriticalHit({ hitLocation: "motive", critTotal: 6 }).immobilised, true);
+  // Table 8-26 row 6: «Ходовая часть сломана»; row 8: «Ходовая часть уничтожена» (immobilised)
+  const motive6 = resolveVehicleCriticalHit({ hitLocation: "motive", critTotal: 6 });
+  assert.equal(motive6.tableNumber, "8-26");
+  assert.deepEqual(motive6.faults, ["motiveCrippled"]);
+  assert.equal(motive6.immobilised, false);
+  assert.equal(resolveVehicleCriticalHit({ hitLocation: "motiveSystems", critTotal: 8 }).immobilised, true);
+  assert.equal(resolveVehicleCriticalHit({ hitLocation: "hull", critTotal: 12 }).exploded, true);
+  // Aircraft: turret criticals count as hull (Дополнения, Аэронавтика)
+  assert.equal(resolveVehicleCriticalHit({ hitLocation: "turret", critTotal: 4, vehicleCategory: "aircraft" }).tableNumber, "8-28");
 
   const sink1 = resolveWatercraftHullBreach({ currentSinkingProgress: 2, hullBreached: true });
   assert.equal(sink1.sinkingProgress, 3);

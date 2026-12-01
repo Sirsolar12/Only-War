@@ -1,0 +1,305 @@
+{
+  "_id": "RLByhlC9ql2mlOlW",
+  "_key": "!tables!RLByhlC9ql2mlOlW",
+  "name": "Таблица 8-11 «Эффекты взрывного критического урона в руку»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-11 «Эффекты взрывного критического урона в руку»</strong> — Базовая книга правил Only War, стр. 254.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p>",
+  "results": [
+    {
+      "_id": "zDbOGlzqLUNC8roN",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.zDbOGlzqLUNC8roN",
+      "type": "text",
+      "name": "КУ 1: От взрыва рука болезненно дергается назад, принося персонажу один уровень усталости.",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "uSKS6q2tqa5b1WGL",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.uSKS6q2tqa5b1WGL",
+      "type": "text",
+      "name": "КУ 2: Сила взрыва едва не ломает кости в руке. Персонаж роняет то, что держит…",
+      "description": "<p>Сила взрыва едва не ломает кости в руке. Персонаж роняет то, что держит в этой руке. Он должен пройти средний (+0) тест Выносливости или получить оглушение на один раунд.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "mNMoP7OcvKlUh5Ff",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.mNMoP7OcvKlUh5Ff",
+      "type": "text",
+      "name": "КУ 3: Взрыв отрывает один палец и кончики ещё 1к5 пальцев. Персонаж получает…",
+      "description": "<p>Взрыв отрывает один палец и кончики ещё 1к5 пальцев. Персонаж получает 1к10 единиц урона Ближнему и Дальнему бою. Вещь, которую он держат в руках, уничтожается. Если это было что-то вроде ручной гранаты она весьма неаккуратно взрывается (см. результат «9»)</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "6z6lZoboQZXwqab3",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.6z6lZoboQZXwqab3",
+      "type": "text",
+      "name": "КУ 4: Взрыв рвет сухожилия в руке. Персонаж оглушен на один раунд, а…",
+      "description": "<p>Взрыв рвет сухожилия в руке. Персонаж оглушен на один раунд, а конечность становится бесполезной, пока не будет оказана медицинская помощь. Также персонаж должен пройти средний (+0) тест Выносливости или у него откроется кровотечение.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "wNQ7LwSUz6Nx2sLF",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.wNQ7LwSUz6Nx2sLF",
+      "type": "text",
+      "name": "КУ 5: Порожденные взрывом осколки глубоко вонзаются в руку персонажа…",
+      "description": "<p>Порожденные взрывом осколки глубоко вонзаются в руку персонажа, разрывая кожу и мышцы. Он должен немедленно пройти простой (+10) тест Выносливости или навсегда попрощаться с кистью. В случае успеха он навсегда уменьшает на одно очко свой Ближний и Дальний бой из-за повреждения нервов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "zujLH1huwhqopSLC",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.zujLH1huwhqopSLC",
+      "type": "text",
+      "name": "КУ 6: Сила взрыва дробит кости и рвет плоть, превращая руку персонажа в…",
+      "description": "<p>Сила взрыва дробит кости и рвет плоть, превращая руку персонажа в кровавое месиво. Он получает 1к5 уровней усталости. Рука сломана. Персонаж считается одноруким до тех пор, пока рука не будет исцелена. Кроме того, из-за страшного увечья у него начинается кровотечение.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "KFEXJH1kzF38rV0R",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.KFEXJH1kzF38rV0R",
+      "type": "text",
+      "name": "КУ 7: Рука персонажа отрывается в фонтане кровавых брызг. Он должен…",
+      "description": "<p>Рука персонажа отрывается в фонтане кровавых брызг. Он должен немедленно пройти средний (+0) тест Выносливости или умереть от шока. В случае успеха он просто получает оглушение на 1к10 раундов, 1к10 уровней усталости, и кровотечение. Отныне у персонажа только одна рука.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "vDqddwj001o43epM",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.vDqddwj001o43epM",
+      "type": "text",
+      "name": "КУ 8: Взрывная волна и осколки разрывают руку в клочья, попутно выдирая…",
+      "description": "<p>Взрывная волна и осколки разрывают руку в клочья, попутно выдирая немалую часть из плеча и груди. Вопя от боли, персонаж валится на землю и умирает в луже собственной крови и внутренностей.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "fLlBQzdrDNMEz0Uj",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.fLlBQzdrDNMEz0Uj",
+      "type": "text",
+      "name": "КУ 9: Мощный взрыв отрывает руку персонажа, разбрасывая вокруг кровавые…",
+      "description": "<p>Мощный взрыв отрывает руку персонажа, разбрасывая вокруг кровавые ошмётки и мгновенного убивая несчастного. Кроме того, если в руке персонаж держал оружие, имеющее источник питания (например, цепной или силовой меч), оно взрывается, нанося 1к10+5 единиц ударного урона каждому в радиусе двух метров.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "850piiexbfBLtLfP",
+      "_key": "!tables.results!RLByhlC9ql2mlOlW.850piiexbfBLtLfP",
+      "type": "text",
+      "name": "КУ 10+: Происходит описанное выше, но если персонаж нёс с собой боеприпасы, они…",
+      "description": "<p>Происходит описанное выше, но если персонаж нёс с собой боеприпасы, они детонируют, нанося 1к10+5 единиц ударного урона всем, находящимся в радиусе 1к10 метров (этот урон прибавляется к тому, что нанесло взорвавшееся оружие, как описано выше). Если у погибшего были при себе гранаты или ракеты, они взрываются немедленно.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 1300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "crit-explosive-arm",
+      "tableNumber": "8-11",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

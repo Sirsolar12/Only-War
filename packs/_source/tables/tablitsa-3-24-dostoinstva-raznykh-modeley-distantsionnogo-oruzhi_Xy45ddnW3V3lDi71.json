@@ -1,0 +1,305 @@
+{
+  "_id": "Xy45ddnW3V3lDi71",
+  "_key": "!tables!Xy45ddnW3V3lDi71",
+  "name": "Таблица 3-24 «Достоинства разных моделей дистанционного оружия» (Молот Императора)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-24 «Достоинства разных моделей дистанционного оружия»</strong> — Молот Императора, стр. 76.</p>",
+  "results": [
+    {
+      "_id": "gQOo9q58bDgbSMG2",
+      "_key": "!tables.results!Xy45ddnW3V3lDi71.gQOo9q58bDgbSMG2",
+      "type": "text",
+      "name": "1: Длинноствольное",
+      "description": "<p>дистанция стрельбы оружия увеличивается на 10 м.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "iaV19zwhKsg4zuSG",
+      "_key": "!tables.results!Xy45ddnW3V3lDi71.iaV19zwhKsg4zuSG",
+      "type": "text",
+      "name": "2: Высокомощное",
+      "description": "<p>когда владелец стреляет из этого оружия, получая преимущества от прицеливания, увеличьте его показатель урона на +2.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "kYn01ncDpJkyIE7i",
+      "_key": "!tables.results!Xy45ddnW3V3lDi71.kYn01ncDpJkyIE7i",
+      "type": "text",
+      "name": "3: Древняя конструкция",
+      "description": "<p>оружие получает особенность «Проверенное (2)». Если у него уже есть особенность «Проверенное (Х)», увеличьте её рейтинг на 1.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "y5EXPTM54wLBFjye",
+      "_key": "!tables.results!Xy45ddnW3V3lDi71.y5EXPTM54wLBFjye",
+      "type": "text",
+      "name": "4: Лёгкие материалы",
+      "description": "<p>вес оружия уменьшается на 2 кг (до минимума в 0,5 кг). Если это оружие относится к классу основного, владелец также уменьшает штраф за стрельбу одной рукой до -10. Если это пистолет, владелец может выхватить его из кобуры или вложить туда за свободное действие.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "8BFV6mLdQUmTEYId",
+      "_key": "!tables.results!Xy45ddnW3V3lDi71.8BFV6mLdQUmTEYId",
+      "type": "text",
+      "name": "5: Выдающаяся модель",
+      "description": "<p>тесты снабжения, предпринятые для того, чтобы добыть это оружие хорошего или высшего качества получают бонус +20 в дополнение к любым другим модификаторам.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ESz0e3zVoqJNo289",
+      "_key": "!tables.results!Xy45ddnW3V3lDi71.ESz0e3zVoqJNo289",
+      "type": "text",
+      "name": "6: Быстрое извлечение магазина",
+      "description": "<p>уменьшите время перезарядки оружия на одно полное действие (до минимума в одно частичное действие)</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "DOlCe9upPZEi6BQ2",
+      "_key": "!tables.results!Xy45ddnW3V3lDi71.DOlCe9upPZEi6BQ2",
+      "type": "text",
+      "name": "7: Безжалостное",
+      "description": "<p>оружие получает особенность «Разящее (2)» при стрельбе на короткую дистанцию. Если у него уже есть особенность «Разящее (Х)», увеличивайте её рейтинг на 2 при стрельбе на короткой дистанции.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Xu2kkdSqd2TRyhn7",
+      "_key": "!tables.results!Xy45ddnW3V3lDi71.Xu2kkdSqd2TRyhn7",
+      "type": "text",
+      "name": "8: Калечащие боеприпасы",
+      "description": "<p>оружие получает особенность «Калечащее (2)». Если у него уже есть особенность «Калечащее (Х)», увеличьте её рейтинг на 1.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ypKkuvq3s4ScUYqa",
+      "_key": "!tables.results!Xy45ddnW3V3lDi71.ypKkuvq3s4ScUYqa",
+      "type": "text",
+      "name": "9: Грубая конструкция",
+      "description": "<p>оружие получает особенность «Огриноустойчивое». Если это оружие применяют как импровизированное, оно использует следующий профиль: оружие ближнего боя, 1к10 У, Огриноустойчивое, Примитивное (8).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "7DOTRI5aRLMDBWAm",
+      "_key": "!tables.results!Xy45ddnW3V3lDi71.7DOTRI5aRLMDBWAm",
+      "type": "text",
+      "name": "10: Восхитительно смертоносное",
+      "description": "<p>оружие получает особенность «Точное». Если оно имело особенность «Неточное», оно теряет её, но не получает особенность «Точное». Если оно уже имело особенность «Точное», оно получает особенность «Проверенное (2)».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 3900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "model-ranged-merits",
+      "tableNumber": "3-24",
+      "book": "hammer"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

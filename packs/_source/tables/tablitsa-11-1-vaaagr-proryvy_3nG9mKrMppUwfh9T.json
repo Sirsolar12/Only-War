@@ -1,0 +1,170 @@
+{
+  "_id": "3nG9mKrMppUwfh9T",
+  "_key": "!tables!3nG9mKrMppUwfh9T",
+  "name": "Таблица 11-1 «Вааагр-прорывы»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 11-1 «Вааагр-прорывы»</strong> — Базовая книга правил Only War, стр. 352.</p>",
+  "results": [
+    {
+      "_id": "80kZrgMT35B8p7vu",
+      "_key": "!tables.results!3nG9mKrMppUwfh9T.80kZrgMT35B8p7vu",
+      "type": "text",
+      "name": "01-30: Вместилище Вааагра!",
+      "description": "<p>одолеваемый накопившейся внутри него энергией вааагра!, чудодей дёргается в конвульсиях, когда разряды зеленых молний пробегают по его телу. Чудодей должен предпринять средний (+0) тест Выносливости или получить 2к5 единиц энергетического урона, от которого не спасают ни очки брони, ни бонус Выносливости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        30
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "22CfXkf7zGVFjnlI",
+      "_key": "!tables.results!3nG9mKrMppUwfh9T.22CfXkf7zGVFjnlI",
+      "type": "text",
+      "name": "31-55: Хрясь!",
+      "description": "<p>Раздаётся резкий хруст костей, и чудодей валиться наземь без сознания на 1к5 раундов – даже его толстый череп не может удержать столько энергии вааагра! Все орки в радиусе 3к10 метров должны предпринять простой (+10) тест Силы Воли или получить оглушение на один раунд.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        31,
+        55
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "i1crJCPefaAzhGyS",
+      "_key": "!tables.results!3nG9mKrMppUwfh9T.i1crJCPefaAzhGyS",
+      "type": "text",
+      "name": "56-75: Куда это я полетел?",
+      "description": "<p>с раскатом грома чудодея подбрасывает вверх на 3к10 метров на грибовидном облаке зелёного дыма. Он падает наземь миг спустя (про урон от падения, см. главу VIII, стр. 258).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        56,
+        75
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "zhU83TLZUPmpBpty",
+      "_key": "!tables.results!3nG9mKrMppUwfh9T.zhU83TLZUPmpBpty",
+      "type": "text",
+      "name": "76-90: Ваагр-извержение!",
+      "description": "<p>энергии вааагра! перегружают мозг чудодея, и всполохи зелёных молний бьют во всех вокруг. Каждый в радиусе 1к10 метров (включая чудодея) получает 1к10+5 единиц энергетического урона с бронебойностью 5. Чудодей не может уклоняться от этого урона. Кроме того, вся одежда и пожитки чудодея сгорают, оставляя его валяться на земле голым с зелёным дымом, валящим изо рта и ушей.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        76,
+        90
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "nrDpbUumYeOG70xr",
+      "_key": "!tables.results!3nG9mKrMppUwfh9T.nrDpbUumYeOG70xr",
+      "type": "text",
+      "name": "91-100: Отвал башки",
+      "description": "<p>голова чудодея исчезает в яркой вспышке изумрудного пламени, убивая орка на месте – хотя остальное тело осознает это только через секунду или две.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        91,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d100",
+  "folder": null,
+  "sort": 3500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "waaagh-perils",
+      "tableNumber": "11-1",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

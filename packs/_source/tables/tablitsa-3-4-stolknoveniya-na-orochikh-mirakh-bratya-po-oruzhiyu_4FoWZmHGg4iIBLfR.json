@@ -1,0 +1,440 @@
+{
+  "_id": "4FoWZmHGg4iIBLfR",
+  "_key": "!tables!4FoWZmHGg4iIBLfR",
+  "name": "Таблица 3-4 «Столкновения на орочьих мирах» (Братья по оружию)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-4 «Столкновения на орочьих мирах»</strong> — Братья по оружию, стр. 81.</p>",
+  "results": [
+    {
+      "_id": "pJsagcv66SROa58U",
+      "_key": "!tables.results!4FoWZmHGg4iIBLfR.pJsagcv66SROa58U",
+      "type": "text",
+      "name": "1: Тихий омут",
+      "description": "<p>в этот раз обошлось. Ничего не происходит, но всем понятно, что больше так продолжаться не может – следующий бросок по этой таблице получает +2.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "chfhidwEIzYCTfio",
+      "_key": "!tables.results!4FoWZmHGg4iIBLfR.chfhidwEIzYCTfio",
+      "type": "text",
+      "name": "2: Ловушка-развлекушка",
+      "description": "<p>один из персонажей наступает в заботливо оставленный зеленокожими капкан (1к10 единиц резаного урона в одну из ног), проваливается в «людскую яму» (1к10+1 единиц ударного урона от падения) или зацепляет растяжку, состряпанную из бомбы-колотушки (2к10 единиц взрывного урона). Персонаж может предпринять тест «Выживания» или «Бдительности», успех в котором позволит избежать неприятностей.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "84mND5KaCj1Tn9Rf",
+      "_key": "!tables.results!4FoWZmHGg4iIBLfR.84mND5KaCj1Tn9Rf",
+      "type": "text",
+      "name": "3: Пустой форт",
+      "description": "<p>слегка заблудившись, гвардейцы натыкаются на покинутый зеленокожими форт или брошенный походный лагерь. Здесь можно поживиться трофеями (см. таблицу 3-21, стр. 106) или наподдать пинка случайному сморчку, но больше тут делать нечего – чтобы вернутся назад, потребуется тест «Навигации (Планетарная)».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "OiIBS5gkqeFZ6Tue",
+      "_key": "!tables.results!4FoWZmHGg4iIBLfR.OiIBS5gkqeFZ6Tue",
+      "type": "text",
+      "name": "4: Удушливые споры",
+      "description": "<p>гвардейцы случайно забредают в место повышенной концентрации спор. Каждый персонаж должен предпринимать тест Выносливости каждые четверть часа нахождения в этом месте. В случае провала персонаж получает столько единиц урона Выносливости, на сколько ступеней провалил тест. Персонажи, всё время пребывания в этом месте задерживавшие дыхание (см. стр. 260 «Базовой книги правил»), не должны предпринимать этот тест.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "U4cYfK0QYw11eY2M",
+      "_key": "!tables.results!4FoWZmHGg4iIBLfR.U4cYfK0QYw11eY2M",
+      "type": "text",
+      "name": "5: Вечнозелёные грибы",
+      "description": "<p>окружающие грибы или плесень испускают галлюциногенные споры, что помутняют рассудок персонажей. Все персонажи должны предпринять тест Выносливости, в случае провала которого им грозит бросок по таблице 6-7 «Эффекты галлюциногенов». Не исключено, что эти грибы растут здесь для местного чудилы.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "hoCG5jC0Ft27GMoi",
+      "_key": "!tables.results!4FoWZmHGg4iIBLfR.hoCG5jC0Ft27GMoi",
+      "type": "text",
+      "name": "6: Гон",
+      "description": "<p>текущее местоположение отделения лежит прямо на пути мигрирующего стада сквигов. Если персонажи не уберутся с дороги, ими заинтересуется группа из десятка сквигов (см. стр. 352 «Базовой книги правил»), а каждый раунд это количество будет пополняться ещё одним зверем, привлечённым стрельбой и криками.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "D1Vys7AAxa7p3j0g",
+      "_key": "!tables.results!4FoWZmHGg4iIBLfR.D1Vys7AAxa7p3j0g",
+      "type": "text",
+      "name": "7: Пакостники",
+      "description": "<p>гвардейцев обнаруживает шайка гретчинов и следует за ними по пятам (см. стр. 352 «Базовой книги правил»). В следующий раз, когда персонажи будут спать, мелюзга попытается украсть их добро или перерезать спящих.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "MqqKzA6McZITvFmb",
+      "_key": "!tables.results!4FoWZmHGg4iIBLfR.MqqKzA6McZITvFmb",
+      "type": "text",
+      "name": "8: Аборигены",
+      "description": "<p>случай сводит гвардейцев с группой выживших людей, крайне нуждающихся в пище, оружии и медикаментах. Как беженцы будут себя вести – решать ведущему. Они используют профили аборигенов со стр. 379 «Базовой книги правил» или мирных жителей со стр. 127 этой книги.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "3e6Qhm13xiN8ATvz",
+      "_key": "!tables.results!4FoWZmHGg4iIBLfR.3e6Qhm13xiN8ATvz",
+      "type": "text",
+      "name": "9: Буйное веселье",
+      "description": "<p>до гвардейцев доносится шум потасовки и грозное рычание. Они наткнулись на походный лагерь ватаги из 2к5 орков-бойцов (см. стр. 349 «Базовой книги правил»). Сейчас зеленокожие слишком заняты дракой друг с другом, чтобы обращать внимание на людей, но рано или поздно почуют их.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "4EJ4WW4dG3mEAbfN",
+      "_key": "!tables.results!4FoWZmHGg4iIBLfR.4EJ4WW4dG3mEAbfN",
+      "type": "text",
+      "name": "10: Коварный, но жестокий",
+      "description": "<p>на след отделения выходит орк-коммандо и начинает охоту на двуногую дичь, намереваясь по-тихому перерезать всех до единого. Профиль коммандо см. на стр. 69 «Врагов Империума».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "KDk3d1IqNDxJ4p9C",
+      "_key": "!tables.results!4FoWZmHGg4iIBLfR.KDk3d1IqNDxJ4p9C",
+      "type": "text",
+      "name": "11: Огненный вал",
+      "description": "<p>не то из желания испытать новую пушку, не то их чистой жажды разрушений, орки обстреливают именно этот район планеты из своих орудий. У персонажей есть одна попытка бросить трудный (-10) тест «Навигации (Планетарная)», чтобы убраться от приближающегося огненного вала. Если тест будет провален, гвардейцы попадут под обстрел – он будет продолжаться 2к5 раундов. Каждый раунд все персонажи обязаны делать бросок к100 – если выпадет дубль, значит персонаж получит попадание с профилем 3к10+6 В, ББ 6, Взрыв (4), Оглушающее (2).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        11,
+        11
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "h012pbxEdZoVuAWm",
+      "_key": "!tables.results!4FoWZmHGg4iIBLfR.h012pbxEdZoVuAWm",
+      "type": "text",
+      "name": "12: Летуны",
+      "description": "<p>над головами персонажей проносится смертолёт или летающий сквиг с экипажем из лихачей и гротовмехаников. Персонажи должны пройти состязательный тест «Скрытности» против «Бдительности» летуна или гретчинов – в случае провала, орки заметят гвардейцев и нападут.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        12,
+        12
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "m82kggBPRhWbLer2",
+      "_key": "!tables.results!4FoWZmHGg4iIBLfR.m82kggBPRhWbLer2",
+      "type": "text",
+      "name": "13: Жестокий, но коварный",
+      "description": "<p>гвардейцы имели несчастье привлечь внимание ватаги праздношатающихся орков и их свирепого ноба. Это считается подразделением орков-бойцов во главе с нобом (см. стр. 349-350 «Базовой книги правил»).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        13,
+        13
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "LRNuRcXkCj5qgQUS",
+      "_key": "!tables.results!4FoWZmHGg4iIBLfR.LRNuRcXkCj5qgQUS",
+      "type": "text",
+      "name": "14: Военный лагерь",
+      "description": "<p>прямо по курсу лежит целый лагерь зеленокожих, преграждающий отделению прямой путь. Гвардейцам предстоит либо искать обходную дорогу (что потребует, как минимум сложного (-20) теста «Навигации (Планетарная)») или пытаться как-то преодолеть полный бойцов и гретчинов лагерь.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        14,
+        14
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "2n4CSUEX8YP1r5R6",
+      "_key": "!tables.results!4FoWZmHGg4iIBLfR.2n4CSUEX8YP1r5R6",
+      "type": "text",
+      "name": "15+: Фантастическое невезение",
+      "description": "<p>случается почти невозможное – персонажи, буквально попав пальцем в небо, сталкиваются с орочьим воеводой или мехом-боссом, что командует местными зеленокожими. Обстоятельства встречи остаются на усмотрение ведущего. Профиль воеводы и меха см. стр. 64-65 «Врагов Империума». Его гибель, если таковая случится, должна оказать серьёзное влияние на идущие боевые действия.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        15,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 4800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "ork-world-encounters",
+      "tableNumber": "3-4",
+      "book": "brothers"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

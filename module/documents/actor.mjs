@@ -1,4 +1,4 @@
-import { ONLY_WAR } from "../config.mjs";
+import { ONLY_WAR, SYSTEM_ID } from "../config.mjs";
 import {
   rollCharacteristicTest,
   rollExtendedTest,
@@ -10,6 +10,8 @@ import {
 } from "../dice/rolls.mjs";
 import { computeMedicaeFirstAid } from "../helpers/test-resolution.mjs";
 import { computeCombatTurnStartTick } from "../helpers/weapon-qualities.mjs";
+import { applyCriticalState, rollCriticalInjury } from "../dice/critical-application.mjs";
+import { resolveVehicleFireTick } from "../helpers/critical-effects.mjs";
 import {
   computeDropRucksackRelief,
   resolveChemDose,
@@ -335,6 +337,7 @@ export default class OnlyWarActor extends Actor {
    */
   async onCombatTurnStart() {
     if (!this.system.combatState || !this.system.wounds) return null;
+    await this.tickCriticalEffectDurations();
 
     const isOnFire = this.statuses?.has?.("onFire") ?? false;
     const isBleeding = this.statuses?.has?.("bleeding") ?? false;
@@ -775,43 +778,57 @@ export default class OnlyWarActor extends Actor {
   }
 
   /**
-   * Create an embedded Critical `injury` Item and apply statuses (`bleeding`, `stunned`, `crippled`, `dead`).
+   * Apply a Critical Effect card (creature Tables 8-7 … 8-22, mounts 3-23, vehicles 8-25 … 8-28,
+   * fortifications 3-3): rolls the row's dice and tests, updates the Actor, statuses, Active Effects and
+   * creates an `injury` Item for creatures.
+   * @param {object} critState  `flags.only-war.state` of a critical chat card.
    */
-  async applyCriticalInjury(lookupResult, descriptionText = "") {
-    if (!lookupResult) return null;
-    const locLabel = game.i18n.localize(ONLY_WAR.HIT_LOCATIONS[lookupResult.location]?.label ?? "ONLY_WAR.HitLocation.body");
-    const name = `${lookupResult.tableNameMatch} (${lookupResult.clampedCrit}) — ${locLabel}`;
+  async applyCriticalInjury(critState) {
+    if (!critState?.options) return null;
+    return applyCriticalState(this, critState);
+  }
 
-    const created = await Item.implementation.create(
-      {
-        name,
-        type: "injury",
-        system: {
-          location: lookupResult.location || "body",
-          severity: lookupResult.clampedCrit || 1,
-          disablesLimb: Boolean(lookupResult.disablesLimb),
-          seversLimb: Boolean(lookupResult.seversLimb),
-          description: descriptionText ? `<p>${descriptionText}</p>` : ""
-        }
-      },
-      { parent: this }
-    );
+  /**
+   * Tick temporary Critical Effect Active Effects that last a number of rounds.
+   */
+  async tickCriticalEffectDurations() {
+    const toDelete = [];
+    const toUpdate = [];
+    for (const ef of this.effects ?? []) {
+      const rounds = ef.flags?.[SYSTEM_ID]?.roundsRemaining;
+      if (!ef.flags?.[SYSTEM_ID]?.criticalEffect || !Number.isFinite(rounds)) continue;
+      if (rounds <= 1) toDelete.push(ef.id);
+      else toUpdate.push({ _id: ef.id, [`flags.${SYSTEM_ID}.roundsRemaining`]: rounds - 1 });
+    }
+    if (toDelete.length) await this.deleteEmbeddedDocuments("ActiveEffect", toDelete);
+    if (toUpdate.length) await this.updateEmbeddedDocuments("ActiveEffect", toUpdate);
+  }
 
-    if (lookupResult.inflictsBleeding) await this.toggleStatusEffect?.("bleeding", { active: true });
-    if (lookupResult.inflictsStun > 0) {
-      await this.toggleStatusEffect?.("stunned", { active: true });
-      if (this.system.combatState) {
-        await this.update({ "system.combatState.stunRounds": Math.max(this.system.combatState.stunRounds ?? 0, lookupResult.inflictsStun) });
-      }
+  /**
+   * End-of-round fire check for a burning vehicle (Table 8-32): 1d10 + 1 per round after the first;
+   * 10+ → 8 Critical Damage ignoring armour, rolled on the Hull table.
+   */
+  async rollVehicleFireCheck() {
+    if (this.type !== "vehicle" || !this.system.status?.onFire) return null;
+    const d10 = await new Roll("1d10").evaluate();
+    const fireRounds = this.system.status.fireRounds ?? 0;
+    const tick = resolveVehicleFireTick(d10.total, fireRounds);
+    const updates = { "system.status.fireRounds": fireRounds + 1 };
+    const prevCrit = this.system.structuralIntegrity.critical ?? 0;
+    if (tick.detonates) {
+      updates["system.structuralIntegrity.value"] = 0;
+      updates["system.structuralIntegrity.critical"] = prevCrit + tick.criticalDamage;
     }
-    if (lookupResult.disablesLimb || lookupResult.seversLimb) {
-      await this.toggleStatusEffect?.("crippled", { active: true });
+    await this.update(updates);
+    await d10.toMessage({
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this }),
+      flavor: `${this.name} — ${game.i18n.localize("ONLY_WAR.Critical.Vehicle.fireCheck")} (8-32): ${tick.roll}${tick.bonus ? ` + ${tick.bonus}` : ""} = ${tick.total}`
+        + (tick.detonates ? ` — ${game.i18n.localize("ONLY_WAR.Critical.Vehicle.fireDetonation")}` : "")
+    });
+    if (tick.detonates) {
+      await rollCriticalInjury(this, { vehicleLocation: "hull", criticalTotal: prevCrit + tick.criticalDamage });
     }
-    if (lookupResult.instantDeath) {
-      await this.toggleStatusEffect?.("dead", { active: true });
-    }
-
-    return created;
+    return tick;
   }
 
   /**

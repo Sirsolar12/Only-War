@@ -1,0 +1,602 @@
+{
+  "_id": "dmEkWmZ4pCjJeA6m",
+  "_key": "!tables!dmEkWmZ4pCjJeA6m",
+  "name": "Таблица 3-8 «Мутации» (Братья по оружию)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-8 «Мутации»</strong> — Братья по оружию, стр. 89.</p>",
+  "results": [
+    {
+      "_id": "fjP7jsXvCKjBWcci",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.fjP7jsXvCKjBWcci",
+      "type": "text",
+      "name": "01-05: Аквила Хаоса",
+      "description": "<p>из шеи персонажа медленно вылупляется и вырастает вторая голова – уменьшенное и жуткое подобие настоящей. Эта голова не способна осмысленно говорить, но может кричать и мимикой выражать постоянно обуревающие её эмоции – страх, гнев, агрессию. В бою вопящая и плюющаяся харя немало отвлекает врага, накладывая штраф -10 на все тесты, предпринятые противником для того, чтобы попасть по персонажу или уклониться от его атак.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0zPs3iWFVaopbZNY",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.0zPs3iWFVaopbZNY",
+      "type": "text",
+      "name": "06-10: Булькающее горло",
+      "description": "<p>горло персонажа неестественно раздувается и обрастает слоями дикого мяса. Отныне он постоянно шумно и хрипло дышит, а во рту вечно скапливается вязкая слюна, которую приходится беспрестанно сплёвывать. Вместе с тем, выросшие в горле плёнки делают персонажа более устойчивым к воздействию ядов и токсинов. Считается, что такой персонаж обладает лёгочным фильтром.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "jjroV2hYBMAXoqOk",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.jjroV2hYBMAXoqOk",
+      "type": "text",
+      "name": "11-15: Ведьмовской нюх",
+      "description": "<p>прикосновение Эмпирея развило у персонажа противоестественное чутьё на ведьм и колдунов. Персонаж получает умение «Психическое чутьё», которое может применять так же, как и любой псайкер. При этом персонаж не считается псайкером и не может творить психосилы, из-за чего в нём разгорается чёрная, подсердечная ненависть к настоящим обладателям психического дара – он получает талант «Ненависть (Псайкеры)». Если персонаж уже был псайкером, перебросьте этот результат.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        11,
+        15
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "BaDAj3fy66kWesVN",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.BaDAj3fy66kWesVN",
+      "type": "text",
+      "name": "16-20: Водяной",
+      "description": "<p>в шее персонажа прорезаются жабры, между пальцев вырастают перепонки, а лицо начинает неуловимо напоминать раздутую морду илистой душегубки. Впрочем, если застёгивать куртку или мундир на все пуговицы и носить перчатки, то гвардеец сможет сойти на обычного человека. Он получает особенность «Амфибия» и очень дурно себя чувствует, если хотя бы раз в день не окунётся с головой в воду. Кроме того, у персонажа начинает развиваться стойкое отвращение к ношению какой бы то ни было одежды (считается психическим расстройством).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        16,
+        20
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "fyXt1zwJV2OQOr14",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.fyXt1zwJV2OQOr14",
+      "type": "text",
+      "name": "21-25: Гвардеец навсегда",
+      "description": "<p>энергии Варпа сыграли с персонажем скверную шутку – его изменившаяся клейкая плоть прочно срослась с одеждой и броней и пронизала её сетью нервных окончаний. Отныне персонаж не может снять одежду и броню – она в полном смысла стала частью его тела. Попытки срезать бронежилет или рубаху (а также каску, штаны и т. д.) вызывают у героя страшную боль, как если бы резали его живое мясо. Если в миг получения мутации персонаж не носил брони и/или одежды, скверна может затаиться и явить себя лишь, когда солдат оденется – Варп достаточно хитёр для этого. Персонаж больше никогда не будет страдать от кровотечения.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        21,
+        25
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "w2s5ydUNUiKJLnmB",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.w2s5ydUNUiKJLnmB",
+      "type": "text",
+      "name": "26-30: Голодная пасть",
+      "description": "<p>челюсти персонажа раздаются вширь, а зубы удлиняются и заостряются. Такой жуткой клацающей пастью можно откусить человеку руку – персонаж получает особенность «Природное оружие (Пасть)», которое также имеет свойство «Разрывающее». Кроме того, персонажа начинает терзать постоянный голод, который может удовлетворить лишь свежее мясо, вплоть до того, что такой еретик способен в порыве людоедского безумия накинуться даже на союзников, а в пылу битвы может бросить всё, чтобы насытиться плотью поверженных врагов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        26,
+        30
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "CfP85EkncvdAN9aX",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.CfP85EkncvdAN9aX",
+      "type": "text",
+      "name": "31-35: Гротеск",
+      "description": "<p>персонажа отличает чудовищное, но исключительно внешнее уродство – у него может быть лоскутное лицо, жуткие шрамы, гроздья глаз, несколько горбов, руки и ноги разной длины, сгибающиеся под неправильными углами. Солдат обращается в настолько отвратительного уродца, что в нём уже не признать человека. Он получает бонус +20 к тестам «Запугивания». Что же касается других социальных тестов, то ведущему стоит хорошо подумать, сможет ли он вообще применять их к кому-либо, или одного его внешнего вида хватит, чтобы каждый встречный с криком убежал прочь, начал читать молитвы или схватился за оружие.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        31,
+        35
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "AdyD3dt2sSIjtFlr",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.AdyD3dt2sSIjtFlr",
+      "type": "text",
+      "name": "36-40: Дар и проклятие",
+      "description": "<p>воздействие Варпа пробудило в персонаже психические способности. Он получает особенность «Псайкер» и пси-рейтинг, равный половине своего бонуса порчи (например, обладатель 43 очков порчи получит «Псирейтинг (2)»). Этот пси-рейтинг нельзя повысить за очки опыта, но он будет повышаться с накоплением очков порчи. Персонаж может выбрать одну дисциплину и получает Х малых проявлений из неё. Х равен пси-рейтингу. Он может приобретать психосилы как любой другой талант. Персонаж считается несвязанным и – это важно – несанкционированным псайкером.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        36,
+        40
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "fCmTK7H8iz3Wrj9S",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.fCmTK7H8iz3Wrj9S",
+      "type": "text",
+      "name": "41-45: Дитя ночи",
+      "description": "<p>воздействие Варпа иссушило кожу персонажа, сделав её бледной и чувствительной к свету, и одарило белёсыми, слабо мерцающими глазами. Персонаж получает особенность «Ночное зрение» и +1 к инициативе при сражении во тьме. Отныне персонаж очень болезненно реагирует на яркий свет – даже в освещённом промышленными люминаторами помещении он вынужден кутаться в плащ или балахон, прятать лицо под шарфом или широкополой шляпой и закрывать глаза фотолинзами. Также персонаж обязан предпринимать тест Выносливости за каждый час непрерывного пребывания под солнечными лучами. Провал приносит ему один уровень усталости, который нельзя снять, оставаясь на свету.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        41,
+        45
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "We1OY07jzA1xGfvA",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.We1OY07jzA1xGfvA",
+      "type": "text",
+      "name": "46-50: Доппельгангер",
+      "description": "<p>издевательская прихоть Варпа до неузнаваемости изменила облик персонажа, сделав его как две капли воды похожим на одного из сослуживцев. У этой мутации есть свои пределы – она не сделает щуплого ратлинга мускулистым катачанцем, и не превратит огрина в техножреца, «вырастив» ему нужные имплантаты. Это не колдовская иллюзия, а необратимое искажение плоти, что навсегда меняет внешний вид персонажа. Чьим двойником он станет – решать ведущему.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        46,
+        50
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "lB7ZyYT3cbFbz4a3",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.lB7ZyYT3cbFbz4a3",
+      "type": "text",
+      "name": "51-55: Зрячие бельма",
+      "description": "<p>зрение персонажа угасает, его глаза превращаются в мерзкие бельма, тупо глядящие на мир вокруг, а однотонный тихий шелест и шум, отныне не умолкающий в его голове, помогает несчастному слепцу ориентироваться в новом для него мире сплошной серости и неясных теней. Внешне эта мутация выдаёт себя лишь тем, что солдат слишком уж уверенно для слепого ходит и действует. Персонаж получает особенности «Слепое» и «Эхолокация».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        51,
+        55
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "5m6B9zhOhX0pG0RO",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.5m6B9zhOhX0pG0RO",
+      "type": "text",
+      "name": "56-60: Крысокожий",
+      "description": "<p>тело персонажа порастает шерстью, похожей на ту, которой покрыты зверолюди и мутанты из глубоких подульев, отчего еретик становится зримой насмешкой над священным обликом Человека. Обычные звери, обманутые внешним видом и запахом персонажа, больше не видят в нём человека, а значит, пугаются гораздо меньше, благодаря чему мутант получает бонус +10 к тестам «Выживания» и «Скрытности», когда речь идёт о взаимодействии с животными.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        56,
+        60
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "CzpYqSUoRTEUY613",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.CzpYqSUoRTEUY613",
+      "type": "text",
+      "name": "61-65: Лишние пальцы",
+      "description": "<p>у персонажа вырастает 1к5-1 лишних пальцев (до минимума в 1). Это могут быть пальцы на руках или ногах. В некоторых, самых диких или прагматичных сообществах (например, среди уроженцев постапокалиптических миров – да и то не всех) такую мутацию ещё могут упорно не замечать, но в большинстве случаев гвардейца, демонстрирующего явный перебор пальцев, ждёт лишь огненное отсечение оных. Стоит отметить, что в некоторых диких племенах отрубленные пальцы высоко ценятся как талисманы или материал для охранных амулетов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        61,
+        65
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "qZznDpE2Bj2x8csK",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.qZznDpE2Bj2x8csK",
+      "type": "text",
+      "name": "66-70: Метастазы скверны",
+      "description": "<p>тело персонажа порастает отвратительно податливыми гнойными мешками и жёсткими опухолями. Порой такой слой «брони» может остановить пулю или даже заставить вражеский клинок увязнуть. Персонаж получает особенность «Природная броня (2)». Кроме того, если враг наносит персонажу резаный урон в ближнем бою, персонаж может предпринять тест Выносливости в качестве свободного действия. В случае успеха оружие врага застревает в ране, и противник должен будет либо бросить его, либо потратить частичное действие на то, чтобы выдернуть своё оружие.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        66,
+        70
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "wKqyp4D5wLjuMVXH",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.wKqyp4D5wLjuMVXH",
+      "type": "text",
+      "name": "71-75: Метка нечестивости",
+      "description": "<p>тьма, скопившаяся в душе персонажа, проявилась на его теле в виде зловещего знака, образованного проступившими на коже пульсирующими полосами. Любой, кто увидит этот символ, быстро поймёт, что это нечто куда худшее, чем просто необычная татуировка. Метка будто бы вытягивает из персонажа жизненные силы – когда он в первый раз за игровую встречу получает усталость, количество этой усталости удваивается. Тем не менее, среди слуг Хаоса такая метка служит знаком «своего». Персонаж получает +10 к социальным тестам, предпринятым в отношении слуг Хаоса, если показывает метку.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        71,
+        75
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "zi2yISpeefYWikXP",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.zi2yISpeefYWikXP",
+      "type": "text",
+      "name": "76-80: Механикум Анафема",
+      "description": "<p>воздействие Варпа необратимо изуродовало сам генетический код несчастного. Отныне его тело без разбору отторгает любую бионику и кибернетические имплантаты. Если персонаж уже обладал аугметикой (и/или особенностью «Имплантаты Механикус»), она откажет спустя 1к10 дней. Любая вновь установленная аугметика также будет отторгнута спустя 1к10 дней. Однако неприятие нервной системой чужеродных вмешательств имеет и положительную сторону – персонаж получает талант «Сопротивляемость (Психосилы)».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        76,
+        80
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "CcY9vaMoFNNYDBsI",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.CcY9vaMoFNNYDBsI",
+      "type": "text",
+      "name": "81-85: Телепатический узел",
+      "description": "<p>в мозгу персонажа вырастает отвратительный и будто живой орган – гвардеец может почувствовать его шевеление в глубинах черепа. Этот орган непредсказуемо считывает мысли окружающих и спонтанно делится с ними помыслами своего носителя. Напряжённый (-40) тест Интеллекта позволяет персонажу отчасти взять орган под контроль (на время одной сцены), отчего окружающим будет казаться, что заброшенные в их головы мысли – их собственные. Поскольку персонаж, чей разум и без того повреждён, уже привычен к проблемам с головой, этот тест Интеллекта всегда получает бонус, равный количеству очков безумия персонажа.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        81,
+        85
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "SO273Www05H0jnKX",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.SO273Www05H0jnKX",
+      "type": "text",
+      "name": "86-90: Третья рука",
+      "description": "<p>персонаж навсегда отдаляется от священного образа Человека, обретая третью руку. Это приносит ему особенность «Многорукое (3)». Кроме того, благодаря трём рукам, персонаж не боится отдачи – если он держит тяжёлое оружие всеми руками, то считается обладающим особенностью «Автостабилизация». К сожалению, любую одежду или броню для такого мутанта придётся грубо и наскоро переделывать – персонаж вообще не может носить обычную одежду и броню, не подогнав их под себя. Считайте это ещё одним видом подгонки снаряжения (см. стр. 188 «Базовой книги правил»), что навсегда снижает количество очков брони на 1, но позволяет персонажу носить такую одежду или броню. При этом переделанный под трёхрукого костюм или доспех будет очень неудобен для любого нормального человека – для всех, кроме владельца, он считается имеющим на одну ступень качества ниже.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        86,
+        90
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "5LUSsFkdt71cAKvC",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.5LUSsFkdt71cAKvC",
+      "type": "text",
+      "name": "91-95: Человек-гора",
+      "description": "<p>мускулы персонажа раздуваются в несколько раз, превращаясь в уродливые нагромождения плоти, и обращая его в жутковатое подобие огрина. Персонаж получает особенности «Сверхъестественная Сила (+1)» и «Размер (+1)». Вместе с тем его разум становится мягким и податливым – персонаж получает штраф -20 ко всем тестам «Проницательности» и сопротивлению психосилам, воздействующим на разум.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        91,
+        95
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "LVzgSJnr0uACtTm6",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.LVzgSJnr0uACtTm6",
+      "type": "text",
+      "name": "96-99: Чёрная кровь",
+      "description": "<p>по жилам персонажа отныне струится отвратительная, иссиня-чёрная, едкая субстанция, что заменяет кровь и обжигает любого, кто нанесёт ему рану. Персонаж получает особенность «Ядовитое (0)» и может использовать свою свежую кровь как стрельный или клинковый яд – нанеся одно очко урона сам себе (от которого не спасают ни броня, ни бонус Выносливости), он может на 1к5 ходов дать своему оружию свойство «Отравленное (0)». Это применимо только к холодному и метательному, а также стрелковому оружию, вроде луков и арбалетов. Такие странные изменения в физиологии приводят к тому, что персонажа становится очень сложно лечить – все тесты «Медики», предпринятые в его отношении, получают штраф -20.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        96,
+        99
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "otY6uFSbawF8ivJ1",
+      "_key": "!tables.results!dmEkWmZ4pCjJeA6m.otY6uFSbawF8ivJ1",
+      "type": "text",
+      "name": "100: Не видящий зла, не слышащий зла, не говорящий зла",
+      "description": "<p>благодаря генетическому наследию, жизни, проведённой среди святых, или просто рождению под счастливой звездой, этот персонаж оказался одним из тех редких людей, что наделены врождённой сопротивляемостью к скверне Хаоса. Его тело неподвластно изменяющему прикосновению энергий Эмпиреев. Этот персонаж не получает мутации сейчас и больше никогда не сможет получить телесных мутаций. Если у героя уже есть одна или несколько мутаций, перебросьте этот результат.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        100,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d100",
+  "folder": null,
+  "sort": 5100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "mutations",
+      "tableNumber": "3-8",
+      "book": "brothers"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

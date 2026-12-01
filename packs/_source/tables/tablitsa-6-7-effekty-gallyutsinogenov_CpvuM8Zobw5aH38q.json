@@ -1,0 +1,305 @@
+{
+  "_id": "CpvuM8Zobw5aH38q",
+  "_key": "!tables!CpvuM8Zobw5aH38q",
+  "name": "Таблица 6-7 «Эффекты галлюциногенов»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 6-7 «Эффекты галлюциногенов»</strong> — Базовая книга правил Only War, стр. 170.</p>",
+  "results": [
+    {
+      "_id": "HwSnDyQ6MMkDyMBv",
+      "_key": "!tables.results!CpvuM8Zobw5aH38q.HwSnDyQ6MMkDyMBv",
+      "type": "text",
+      "name": "1: Жуки-жуки-жуки-жуки! Персонаж падает на пол, извиваясь и крича в…",
+      "description": "<p>Жуки-жуки-жуки-жуки! Персонаж падает на пол, извиваясь и крича в попытках сбросить с себя воображаемых насекомых, терзающих его кожу и плоть. С точки зрения игровой механики персонаж считается оглушённым.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0eN1YsDfS4IvuVaj",
+      "_key": "!tables.results!CpvuM8Zobw5aH38q.0eN1YsDfS4IvuVaj",
+      "type": "text",
+      "name": "2: Мои руки! Персонажу кажется, что его руки превратились в склизкие…",
+      "description": "<p>Мои руки! Персонажу кажется, что его руки превратились в склизкие щупальца или что плоть начала кровавыми кусками отваливаться от костей. Персонаж роняет то, что держит и, до тех пор, пока эффект не пройдет, смотрит на свои руки и истошно вопит. С точки зрения игровой механики персонаж считается оглушённым.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "W0911vrNMcC6i5U8",
+      "_key": "!tables.results!CpvuM8Zobw5aH38q.W0911vrNMcC6i5U8",
+      "type": "text",
+      "name": "3: Они выходят из стен! Персонаж видит жутких пришельцев, вылезающих прямо…",
+      "description": "<p>Они выходят из стен! Персонаж видит жутких пришельцев, вылезающих прямо из стен, пола или потолка, и открывает по ним огонь. Персонаж обязан каждый ход тратить полное действие, обстреливая случайный элемент окружения в зоне своей видимости. Любое существо, попавшее на линию огня, подвергается этой атаке по общим правилам. Каждый раунд персонаж переключается на новую цель (определяется случайно, броском по схеме направлений, при этом результат «7» означает, что персонаж палит себе под ноги, а «0» - стреляет в воздух).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "MP42Gup7dsxqpsjP",
+      "_key": "!tables.results!CpvuM8Zobw5aH38q.MP42Gup7dsxqpsjP",
+      "type": "text",
+      "name": "4: Я – невидимка! Веря, что он незрим для окружающих персонаж бродит…",
+      "description": "<p>Я – невидимка! Веря, что он незрим для окружающих персонаж бродит вокруг них, строя всем рожи. Каждый раунд он передвигается в случайном направлении (определяется броском по схеме направлений), тратя на это полное действие. При этом персонаж всё ещё может использовать свои реакции.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "dnOjtQ45x8cx2sDV",
+      "_key": "!tables.results!CpvuM8Zobw5aH38q.dnOjtQ45x8cx2sDV",
+      "type": "text",
+      "name": "5: Я могу летать! Небо выглядит таким большим и влекущим, что персонаж…",
+      "description": "<p>Я могу летать! Небо выглядит таким большим и влекущим, что персонаж пытается взлететь, размахивая руками словно белка-летяга. Он не может предпринимать никаких действий, кроме прыжков на месте. Находясь на возвышении, персонаж может броситься в случайном направлении. Последствия падения – страшные раны или даже смерть – наступают в обычном порядке.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "it96dzvaBaJv36Ob",
+      "_key": "!tables.results!CpvuM8Zobw5aH38q.it96dzvaBaJv36Ob",
+      "type": "text",
+      "name": "6: Вы все следите за мной! Одолеваемый паранойей, персонаж считает, что…",
+      "description": "<p>Вы все следите за мной! Одолеваемый паранойей, персонаж считает, что даже его собственные товарищи предали его. Во время своего хода он обязан двигаться к ближайшему укрытию, находящемуся вне зоны видимости остальных персонажей. Он должен оставаться там, пока действие галлюциногена не пройдет.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ERb9SdxrRVhEzrDw",
+      "_key": "!tables.results!CpvuM8Zobw5aH38q.ERb9SdxrRVhEzrDw",
+      "type": "text",
+      "name": "7: Они добрались до меня, мама… Считая, что газ, который он вдохнул…",
+      "description": "<p>Они добрались до меня, мама… Считая, что газ, который он вдохнул, ядовит, персонаж валится замертво, оставаясь совершенно беспомощным. Любой другой персонаж, видевший «смерть» жертвы галлюциногена, должен пройти тест Интеллекта, чтобы понять, что «жертва» на самом деле жива.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "as3f8247Oc4M0WWI",
+      "_key": "!tables.results!CpvuM8Zobw5aH38q.as3f8247Oc4M0WWI",
+      "type": "text",
+      "name": "8: Сейчас ты огребёшь! В персонаже закипает гнев и жажда насилия. Он…",
+      "description": "<p>Сейчас ты огребёшь! В персонаже закипает гнев и жажда насилия. Он впадает в «Неистовство» (см. главу V «Таланты и особенности», стр. 144) и атакует ближайшего противника.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "IzXG1g5eeTnOFIeI",
+      "_key": "!tables.results!CpvuM8Zobw5aH38q.IzXG1g5eeTnOFIeI",
+      "type": "text",
+      "name": "9: Я такой крохотный! Персонаж верит, что он уменьшился вдвое, а всё…",
+      "description": "<p>Я такой крохотный! Персонаж верит, что он уменьшился вдвое, а всё вокруг стало большим и пугающим. Все остальные персонажи считаются имеющими «Страх (3)» в отношении жертвы галлюциногена.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Es5wwXH3NlY1Lxqm",
+      "_key": "!tables.results!CpvuM8Zobw5aH38q.Es5wwXH3NlY1Lxqm",
+      "type": "text",
+      "name": "0: Червь! Персонаж отчаянно пытается избавиться от огромного зубастого…",
+      "description": "<p>Червь! Персонаж отчаянно пытается избавиться от огромного зубастого червя, который, как ему кажется, медленно ползет вверх по ноге. Если персонаж держит в руках дистанционное оружие, он стреляет в воображаемого червя или бьет его попавшимся под руку оружием ближнего боя. Если персонаж не держал в руках оружие, он выхватывает его и также атакует червя. Случайно определите ногу, по которой ползет червь. Все атаки по ней попадают автоматически и наносят свой обычный урон.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "hallucinogens",
+      "tableNumber": "6-7",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

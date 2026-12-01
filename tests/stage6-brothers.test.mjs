@@ -108,7 +108,7 @@ describe("Stage 6 (v0.6.0): Brothers in Arms & Aeronautica Imperialis", () => {
     assert.equal(orders.filter(d => d.system.orderType === "aerialManoeuvre").length, 8);
   });
 
-  it("includes all 75 Armoury items (7 Bombs, 19 Aircraft Upgrades), 48 Actors (15 Fortifications, 19 Aircraft, 6 AA, Watercraft), and 22 RollTables", () => {
+  it("includes all 75 Armoury items (7 Bombs, 19 Aircraft Upgrades), 48 Actors (15 Fortifications, 19 Aircraft, 6 AA, Watercraft), and 16 rulebook RollTables", () => {
     const armoury = readPackDocs("armoury").filter(d => d.system.source.book === "brothers");
     assert.equal(armoury.length, 75);
     const bombs = armoury.filter(d => d.type === "weapon" && d.system.weaponClass === "bomb");
@@ -138,10 +138,16 @@ describe("Stage 6 (v0.6.0): Brothers in Arms & Aeronautica Imperialis", () => {
     assert.ok(s6Vehicles.some(v => v.name === "Грузовой автопоезд «Макрофургон»"));
 
     const tables = readPackDocs("tables");
-    assert.equal(tables.length, 59);
-    assert.ok(tables.some(t => t.name.includes("Мутации Варпа (Табл. 3-8") && t.results.length === 21));
-    assert.ok(tables.some(t => t.name.includes("Особенности пилота (Табл. 4-7)") && t.results.length === 10));
-    assert.ok(tables.some(t => t.name.includes("Самолёты асов (Табл. 4-8)") && t.results.length === 10));
+    assert.equal(tables.filter(t => t.flags?.["only-war"]?.book === "brothers").length, 16);
+    const byId = id => tables.find(t => t.flags?.["only-war"]?.rulebookTable === id);
+    assert.equal(byId("mutations").name, "Таблица 3-8 «Мутации» (Братья по оружию)");
+    assert.equal(byId("mutations").results.length, 21);
+    assert.equal(byId("enemy-aces").results.length, 10);
+    assert.equal(byId("enemy-ace-aircraft").results.length, 10);
+    assert.equal(byId("crit-fortification").results.length, 15);
+    for (const id of ["trophies-severan", "trophies-lost-and-damned", "trophies-orks", "trophies-kroot", "trophies-dark-eldar"]) {
+      assert.equal(byId(id).results.length, 100, id);
+    }
   });
 
   it("prepares VehicleSheet (Aircraft & Fortification panels) and CharacterSheet (Pay & Service Record) contexts cleanly", async () => {

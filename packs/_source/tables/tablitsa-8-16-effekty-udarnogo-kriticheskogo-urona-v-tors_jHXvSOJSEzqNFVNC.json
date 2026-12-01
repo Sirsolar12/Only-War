@@ -1,0 +1,305 @@
+{
+  "_id": "jHXvSOJSEzqNFVNC",
+  "_key": "!tables!jHXvSOJSEzqNFVNC",
+  "name": "Таблица 8-16 «Эффекты ударного критического урона в торс»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-16 «Эффекты ударного критического урона в торс»</strong> — Базовая книга правил Only War, стр. 254.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p>",
+  "results": [
+    {
+      "_id": "1fSi7pSAfoBhvMzG",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.1fSi7pSAfoBhvMzG",
+      "type": "text",
+      "name": "КУ 1: Удар под дых сбивает персонажу дыхание. В следующем ходу персонаж…",
+      "description": "<p>Удар под дых сбивает персонажу дыхание. В следующем ходу персонаж сможет предпринять лишь одно частичное действие.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "s3Lu0acLgzIogrrO",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.s3Lu0acLgzIogrrO",
+      "type": "text",
+      "name": "КУ 2: Сильный толчок вышибает воздух персонажу из легких. Персонаж сбит с ног…",
+      "description": "<p>Сильный толчок вышибает воздух персонажу из легких. Персонаж сбит с ног и получает один уровень усталости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "lkoVDwK7vJhWGppU",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.lkoVDwK7vJhWGppU",
+      "type": "text",
+      "name": "КУ 3: Удар ломает персонажу ребро и сбивает с ног. Персонаж получает оглушение на один раунд.",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "u2snyfdXEXxFxHkq",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.u2snyfdXEXxFxHkq",
+      "type": "text",
+      "name": "КУ 4: Сокрушительный удар раскалывает персонажу ребро. Он получает 1к10…",
+      "description": "<p>Сокрушительный удар раскалывает персонажу ребро. Он получает 1к10 единиц урона Выносливости и будет сбит с ног, если не пройдет средний (+0) тест Ловкости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "hJjp2D7lIrZwypyh",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.hJjp2D7lIrZwypyh",
+      "type": "text",
+      "name": "КУ 5: Приняв могучий удар, сплющивший внутренности, персонаж хватается за…",
+      "description": "<p>Приняв могучий удар, сплющивший внутренности, персонаж хватается за живот и вопит от мучительной боли. Он оглушен на два раунда, и получит 1к5 уровней усталости, если не пройдет средний (+0) тест Выносливости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "SkWqz72BFjZXvHIk",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.SkWqz72BFjZXvHIk",
+      "type": "text",
+      "name": "КУ 6: Получив удар, персонаж отлетает на 1к5 метров от атакующего и считается…",
+      "description": "<p>Получив удар, персонаж отлетает на 1к5 метров от атакующего и считается сбитым с ног (конечно, если он врежется в стену или другую твердую преграду, его полет может завершиться досрочно). Он получает оглушение на два раунда и 1к5 уровней усталости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "3uAu7ap6BmiIXP9w",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.3uAu7ap6BmiIXP9w",
+      "type": "text",
+      "name": "КУ 7: Отчетливый хруст возвещает о переломе 1к5 ребер. Персонаж может…",
+      "description": "<p>Отчетливый хруст возвещает о переломе 1к5 ребер. Персонаж может остаться лежать в ожидании медицинской помощи (успешный тест умения «Медика» вернет ребра на место) и ничего не делать или продолжить бой, рискуя тем, что в каждом раунде зазубренный осколок ребра может с 20%-й вероятностью проткнуть жизненно важный орган, что приведет к немедленной смерти. Кроме того, персонаж навсегда теряет 1к5 очков Выносливости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ZdP9wYHweLz773xY",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.ZdP9wYHweLz773xY",
+      "type": "text",
+      "name": "КУ 8: Удар разрывает несколько внутренних органов персонажа и принуждает его…",
+      "description": "<p>Удар разрывает несколько внутренних органов персонажа и принуждает его повалиться на землю, задыхаясь от адской боли. Персонаж навсегда теряет 1к10 очков Выносливости. Кроме того, у него открывается кровотечение.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "OyqEh72gwqvmldWz",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.OyqEh72gwqvmldWz",
+      "type": "text",
+      "name": "КУ 9: Персонаж слегка дергается назад от силы удара, сносящего ему голову, и…",
+      "description": "<p>Персонаж слегка дергается назад от силы удара, сносящего ему голову, и извергает фонтан крови из шеи перед тем как упасть на землю и упокоиться.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "GY0Epwt6YLHlSkRh",
+      "_key": "!tables.results!jHXvSOJSEzqNFVNC.GY0Epwt6YLHlSkRh",
+      "type": "text",
+      "name": "КУ 10+: Происходит описанное выше, но персонажа отбрасывает на 1к10 метров…",
+      "description": "<p>Происходит описанное выше, но персонажа отбрасывает на 1к10 метров. Любой на пути летящего безголового трупа, будет сбит с ног, если не пройдет средний (+0) тест Ловкости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 1800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "crit-impact-body",
+      "tableNumber": "8-16",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

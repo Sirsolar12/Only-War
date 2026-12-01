@@ -1,0 +1,305 @@
+{
+  "_id": "JH6ZhzjOT1w5JxsE",
+  "_key": "!tables!JH6ZhzjOT1w5JxsE",
+  "name": "Таблица 3-7 «Эффекты критического урона от холода» (Братья по оружию)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-7 «Эффекты критического урона от холода»</strong> — Братья по оружию, стр. 87.</p>",
+  "results": [
+    {
+      "_id": "S12NkmHE03HNcm57",
+      "_key": "!tables.results!JH6ZhzjOT1w5JxsE.S12NkmHE03HNcm57",
+      "type": "text",
+      "name": "1: Резкий холод вызывает лёгкое обморожение у неготового к морозам…",
+      "description": "<p>Резкий холод вызывает лёгкое обморожение у неготового к морозам персонажа. Он получает 1к5 единиц урона Выносливости, если не носит тёплой одежды. Если ведущий сочтёт, что персонаж достаточно утеплён, эффект снимается.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "WCHaLUxoqe1S3eFT",
+      "_key": "!tables.results!JH6ZhzjOT1w5JxsE.WCHaLUxoqe1S3eFT",
+      "type": "text",
+      "name": "2: Из-за кусачего мороза у персонажа немеют пальцы. Он должен пройти тест…",
+      "description": "<p>Из-за кусачего мороза у персонажа немеют пальцы. Он должен пройти тест Выносливости (со штрафом в зависимости от силы морозов). В случае провала он получает штраф -5 на тесты Ближнего и Дальнего боя до тех пор, пока не отогреется. Вне зависимости от того, был тест успешен или нет, персонаж получает 1к5 единиц урона Выносливости, который не начнёт восстанавливаться, пока персонаж не окажется в тепле.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "HaiMX3ulDf9ohP6t",
+      "_key": "!tables.results!JH6ZhzjOT1w5JxsE.HaiMX3ulDf9ohP6t",
+      "type": "text",
+      "name": "3: Персонажа бьёт дрожь, а кожа становится бледной и теряет…",
+      "description": "<p>Персонажа бьёт дрожь, а кожа становится бледной и теряет чувствительность. Из-за сильно промороженных ног скорость передвижения персонажа падает вдвое, а все тесты Ловкости, связанные с передвижением, получают штраф -10.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "K1oJooodfD6p0Z7J",
+      "_key": "!tables.results!JH6ZhzjOT1w5JxsE.K1oJooodfD6p0Z7J",
+      "type": "text",
+      "name": "4: Жестокие порывы ледяного ветра или обессиливающий холод страшно…",
+      "description": "<p>Жестокие порывы ледяного ветра или обессиливающий холод страшно выматывают персонажа – его колотит в ознобе, а мысли начинают путаться. Он должен пройти тест Выносливости (со штрафом в зависимости от силы морозов). В случае провала персонаж получает уровень усталости. Вне зависимости от того, был тест успешен или нет, персонаж получает 1к10 единиц урона Выносливости, который не начнёт восстанавливаться, пока персонаж не окажется в тепле.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "h4GSHHM8GKfZUpbL",
+      "_key": "!tables.results!JH6ZhzjOT1w5JxsE.h4GSHHM8GKfZUpbL",
+      "type": "text",
+      "name": "5: Стужа добирается до самых незащищённых частей тела персонажа – лица или…",
+      "description": "<p>Стужа добирается до самых незащищённых частей тела персонажа – лица или пальцев рук, а сужение кровеносных сосудов мешает кислороду поступать в мозг. Персонаж должен пройти тест Выносливости (со штрафом в зависимости от силы морозов). В случае провала персонаж либо навсегда теряет по два очка Ближнего и Дальнего боя (намертво отморозив палец или навсегда лишившись ногтей), либо 1к5 очков Товарищества (из-за того, что обморожение оставит на лице жуткие рубцы от волдырей). Вне зависимости от того, был тест успешен или нет, персонаж получает 1к10 единиц урона Выносливости и 1к5 единиц урона Интеллекту, который не начнёт восстанавливаться, пока персонаж не окажется в тепле.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "57aa5ITYygqNtDXe",
+      "_key": "!tables.results!JH6ZhzjOT1w5JxsE.57aa5ITYygqNtDXe",
+      "type": "text",
+      "name": "6: Тело персонажа сильно охлаждается, кровообращение замедляется, а…",
+      "description": "<p>Тело персонажа сильно охлаждается, кровообращение замедляется, а сознание понемногу гаснет. Персонаж должен пройти тест Выносливости (со штрафом в зависимости от силы морозов) или получить столько уровней усталости, на сколько ступеней провалил этот тест. Вне зависимости от того, был тест успешен или нет, персонаж получает 2к10 единиц урона Выносливости и 1к10 единиц урона Интеллекту, который не начнёт восстанавливаться, пока персонаж не окажется в тепле.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "IXFOaDN6phghRwVV",
+      "_key": "!tables.results!JH6ZhzjOT1w5JxsE.IXFOaDN6phghRwVV",
+      "type": "text",
+      "name": "7: Под воздействием мороза живые ткани персонажа необратимо мертвеют, а…",
+      "description": "<p>Под воздействием мороза живые ткани персонажа необратимо мертвеют, а оставаться в сознании становится всё тяжелее. Персонаж должен пройти тест Выносливости (со штрафом в зависимости от силы морозов). В случае провала персонаж теряет руку либо ногу (по решению ведущего – см. правила на ампутацию конечностей в «Базовой книге правил»). Вне зависимости от того, был тест успешен или нет, персонаж получает 2к10 очков урона Выносливости и 2к10 единиц урона Интеллекту, который не начнёт восстанавливаться, пока персонаж не окажется в тепле.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "y5uysAhulZr1Vlmv",
+      "_key": "!tables.results!JH6ZhzjOT1w5JxsE.y5uysAhulZr1Vlmv",
+      "type": "text",
+      "name": "8: Мороз пробирает персонажа до самых костей, и готовится погасить в нём…",
+      "description": "<p>Мороз пробирает персонажа до самых костей, и готовится погасить в нём последние искры тепла. Персонаж должен немедленно пройти тест Выносливости (со штрафом в зависимости от силы морозов). В случае провала стужа берёт своё – персонаж замерзает насмерть. В случае успеха персонаж получает 3к10 единиц урона Выносливости и 2к10 единиц урона Интеллекту, который не начнёт восстанавливаться, пока персонаж не окажется в тепле.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "6q0C8iMDxNmq45zu",
+      "_key": "!tables.results!JH6ZhzjOT1w5JxsE.6q0C8iMDxNmq45zu",
+      "type": "text",
+      "name": "9: Одолеваемый адской стужей персонаж больше не в силах бороться. Если он…",
+      "description": "<p>Одолеваемый адской стужей персонаж больше не в силах бороться. Если он ещё оставался в сознании, то теперь спокойно закрывает глаза и навсегда засыпает в ледяных объятиях.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "rkGQClN9Nl34P6ti",
+      "_key": "!tables.results!JH6ZhzjOT1w5JxsE.rkGQClN9Nl34P6ti",
+      "type": "text",
+      "name": "10: Потерпев поражение в схватке с чудовищным морозом, персонаж…",
+      "description": "<p>Потерпев поражение в схватке с чудовищным морозом, персонаж окончательно утрачивает ясность мысли и принимается судорожно копать себе нору или испытывает ложное ощущение жара, отчего начинает срывать с себя одежду. Это не сознательные действия, а последние импульсы необратимо повреждённого мозга и умирающего тела – персонаж не слышит обращённых к нему слов, никак не реагирует на других людей, и неминуемо погибнет через пару минут.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 5000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "cold-critical-effects",
+      "tableNumber": "3-7",
+      "book": "brothers"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

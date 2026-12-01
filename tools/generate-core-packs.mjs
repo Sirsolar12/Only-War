@@ -7,15 +7,15 @@ import { buildSkillDocs, buildTalentDocs, buildTraitDocs } from "./data/skills-t
 import { buildInjuryMutationDocs, buildPsychicPowerDocs } from "./data/psychic-and-injuries.mjs";
 import { buildArmouryDocs } from "./data/armoury.mjs";
 import { buildBestiaryAndVehicleDocs } from "./data/bestiary-and-vehicles.mjs";
-import { buildJournalDocs, buildRollTableDocs } from "./data/tables-and-journals.mjs";
+import { buildJournalDocs } from "./data/tables-and-journals.mjs";
+import { buildRulebookRollTableDocs } from "./data/rulebook-rolltables.mjs";
 import { buildStage5RegimentOptionDocs } from "./data/stage5-regiment-options.mjs";
 import { buildStage5OrderDocs, buildStage5SpecialtyDocs } from "./data/stage5-specialties-orders.mjs";
 import { buildStage5SkillDocs, buildStage5TalentDocs, buildStage5TraitDocs } from "./data/stage5-talents-traits.mjs";
 import {
   buildStage5ArmouryDocs,
   buildStage5BestiaryAndVehicleDocs,
-  buildStage5JournalDocs,
-  buildStage5TableDocs
+  buildStage5JournalDocs
 } from "./data/stage5-armoury-vehicles-tables.mjs";
 import {
   buildStage6OrderDocs,
@@ -32,8 +32,7 @@ import {
 import { buildStage6ArmouryDocs } from "./data/stage6-armoury.mjs";
 import {
   buildStage6BestiaryAndVehicleDocs,
-  buildStage6JournalDocs,
-  buildStage6TableDocs
+  buildStage6JournalDocs
 } from "./data/stage6-vehicles-npcs-tables.mjs";
 
 const ROOT_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
@@ -50,7 +49,7 @@ function main() {
     ["injuries-mutations", [...buildInjuryMutationDocs(), ...buildStage6InjuryMutationDocs()]],
     ["armoury", [...buildArmouryDocs(), ...buildStage5ArmouryDocs(), ...buildStage6ArmouryDocs()]],
     ["bestiary-vehicles", [...buildBestiaryAndVehicleDocs(), ...buildStage5BestiaryAndVehicleDocs(), ...buildStage6BestiaryAndVehicleDocs()]],
-    ["tables", [...buildRollTableDocs(), ...buildStage5TableDocs(), ...buildStage6TableDocs()]],
+    ["tables", buildRulebookRollTableDocs()],
     ["rules-reference", [...buildJournalDocs(), ...buildStage5JournalDocs(), ...buildStage6JournalDocs()]]
   ];
 

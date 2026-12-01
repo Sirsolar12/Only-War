@@ -1,0 +1,305 @@
+{
+  "_id": "FgMl4t9tzn4SJOSt",
+  "_key": "!tables!FgMl4t9tzn4SJOSt",
+  "name": "Таблица 8-17 «Эффекты ударного критического урона в голову»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-17 «Эффекты ударного критического урона в голову»</strong> — Базовая книга правил Only War, стр. 254.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p>",
+  "results": [
+    {
+      "_id": "oeMZC4I1mtAXUnur",
+      "_key": "!tables.results!FgMl4t9tzn4SJOSt.oeMZC4I1mtAXUnur",
+      "type": "text",
+      "name": "КУ 1: От удара у персонажа звенит в ушах. Он получит один уровень усталости…",
+      "description": "<p>От удара у персонажа звенит в ушах. Он получит один уровень усталости, если не пройдет средний (+0) тест Выносливости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "hgACZjO4GcVzHZHG",
+      "_key": "!tables.results!FgMl4t9tzn4SJOSt.hgACZjO4GcVzHZHG",
+      "type": "text",
+      "name": "КУ 2: От удара у персонажа искры сыплются из глаз. Он получает штраф -10 на…",
+      "description": "<p>От удара у персонажа искры сыплются из глаз. Он получает штраф -10 на тесты Восприятия и Интеллекта на 1к5 раундов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "gPezg7VYxeZ2IAkf",
+      "_key": "!tables.results!FgMl4t9tzn4SJOSt.gPezg7VYxeZ2IAkf",
+      "type": "text",
+      "name": "КУ 3: Удар ломает нос, кровь расплескивается по лицу, ослепляя персонажа на…",
+      "description": "<p>Удар ломает нос, кровь расплескивается по лицу, ослепляя персонажа на один раунд. Персонаж будет оглушен на один раунд, если не пройдет средний (+0) тест Выносливости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "OBqdW6eHGxPczCop",
+      "_key": "!tables.results!FgMl4t9tzn4SJOSt.OBqdW6eHGxPczCop",
+      "type": "text",
+      "name": "КУ 4: Богатырский удар почти сбивает персонажа с ног. Он будет оглушен на…",
+      "description": "<p>Богатырский удар почти сбивает персонажа с ног. Он будет оглушен на один раунд и сбит с ног, если не пройдет средний (+0) тест Выносливости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "7JGM63xDNwJEOG6C",
+      "_key": "!tables.results!FgMl4t9tzn4SJOSt.7JGM63xDNwJEOG6C",
+      "type": "text",
+      "name": "КУ 5: Сила удара заставляет персонажа пошатнуться от боли. Он получает один…",
+      "description": "<p>Сила удара заставляет персонажа пошатнуться от боли. Он получает один уровень усталости, оглушение на один раунд, отшатывается назад на 1к5 метров и навсегда теряет одно очко Интеллекта.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "B3Jr5KYRf1nbqdPe",
+      "_key": "!tables.results!FgMl4t9tzn4SJOSt.B3Jr5KYRf1nbqdPe",
+      "type": "text",
+      "name": "КУ 6: Голова персонажа трещит от удара, заставляющего его пошатываться в…",
+      "description": "<p>Голова персонажа трещит от удара, заставляющего его пошатываться в попытках справиться с отупляющей болью. Персонаж оглушен на 1к5 раундов, отшатывается назад на 1к5 метров и будет сбит с ног, если не пройдет средний (+0) тест Ловкости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "LLjhk0y9E5f3nHsj",
+      "_key": "!tables.results!FgMl4t9tzn4SJOSt.LLjhk0y9E5f3nHsj",
+      "type": "text",
+      "name": "КУ 7: Удар обрушивается на голову персонажа, проламывая ему череп. Персонаж…",
+      "description": "<p>Удар обрушивается на голову персонажа, проламывая ему череп. Персонаж оглушен на 1к10 раундов и ополовинивает свою скорость передвижения на 1к10 часов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "VwwcjPjPleTHIItk",
+      "_key": "!tables.results!FgMl4t9tzn4SJOSt.VwwcjPjPleTHIItk",
+      "type": "text",
+      "name": "КУ 8: С тошнотворным хрустом голова персонажа поворачивается так, как…",
+      "description": "<p>С тошнотворным хрустом голова персонажа поворачивается так, как поворачиваться не должна. Шейные позвонки ломаются, обеспечивая быструю смерть.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "zwqL1JKedTIViL6r",
+      "_key": "!tables.results!FgMl4t9tzn4SJOSt.zwqL1JKedTIViL6r",
+      "type": "text",
+      "name": "КУ 9: Голова персонажа лопается как перезрелый фрукт, разбрызгивая вокруг…",
+      "description": "<p>Голова персонажа лопается как перезрелый фрукт, разбрызгивая вокруг кровь, кости и мозги. Каждый, находящийся в радиусе четырех метров от персонажа, получит штраф -10 на свои тесты Ближнего и Дальнего боя, если не пройдет тест Ловкости из-за крови, заливающей ему глаза.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ekdoDeqm8OePXznH",
+      "_key": "!tables.results!FgMl4t9tzn4SJOSt.ekdoDeqm8OePXznH",
+      "type": "text",
+      "name": "КУ 10+: Происходит описанное выше, но удар оказывается настолько могучим, что…",
+      "description": "<p>Происходит описанное выше, но удар оказывается настолько могучим, что проходит тело персонажа насквозь. Если этот удар был нанесен оружием ближнего боя, атакующий может немедленно совершить ещё одну атаку (тем же оружием) против другой цели, которую он может поразить, не сходя с места. Если этот удар был нанесен дистанционным оружием, атакующий может немедленно совершить ещё одну атаку (тем же оружием) против другой цели, стоящей прямо за первоначальной и находящейся при этом в пределах дистанции стрельбы используемого оружия.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 1900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "crit-impact-head",
+      "tableNumber": "8-17",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

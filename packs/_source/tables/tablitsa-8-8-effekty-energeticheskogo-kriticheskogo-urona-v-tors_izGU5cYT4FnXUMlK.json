@@ -1,0 +1,305 @@
+{
+  "_id": "izGU5cYT4FnXUMlK",
+  "_key": "!tables!izGU5cYT4FnXUMlK",
+  "name": "Таблица 8-8 «Эффекты энергетического критического урона в торс»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-8 «Эффекты энергетического критического урона в торс»</strong> — Базовая книга правил Only War, стр. 254.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p>",
+  "results": [
+    {
+      "_id": "4fqCgERLkt5QiBZv",
+      "_key": "!tables.results!izGU5cYT4FnXUMlK.4fqCgERLkt5QiBZv",
+      "type": "text",
+      "name": "КУ 1: Попадание выбивает воздух у персонажа из легких. В следующем ходу он…",
+      "description": "<p>Попадание выбивает воздух у персонажа из легких. В следующем ходу он может предпринять только одно частичное действие.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "mc7M3tomAryx7fN5",
+      "_key": "!tables.results!izGU5cYT4FnXUMlK.mc7M3tomAryx7fN5",
+      "type": "text",
+      "name": "КУ 2: Персонажа окатывает ударная волна. Он должен предпринять средний (+0)…",
+      "description": "<p>Персонажа окатывает ударная волна. Он должен предпринять средний (+0) тест Выносливости или быть сбитым с ног.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "4qsFp8DNl5BGT6zO",
+      "_key": "!tables.results!izGU5cYT4FnXUMlK.4qsFp8DNl5BGT6zO",
+      "type": "text",
+      "name": "КУ 3: Попадание поджаривает мясо на груди и брюхе персонажа, нанося два…",
+      "description": "<p>Попадание поджаривает мясо на груди и брюхе персонажа, нанося два уровня усталости и 1к5 единиц урона Выносливости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "RjttKNqPMnwm1XQC",
+      "_key": "!tables.results!izGU5cYT4FnXUMlK.RjttKNqPMnwm1XQC",
+      "type": "text",
+      "name": "КУ 4: Попадание причиняет персонажу страшные ожоги третьей степени и наносит…",
+      "description": "<p>Попадание причиняет персонажу страшные ожоги третьей степени и наносит 1к10 уровней усталости. В следующем раунде персонаж может предпринять только одно частичное действие.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "sTZQ973s8SSLkjNB",
+      "_key": "!tables.results!izGU5cYT4FnXUMlK.sTZQ973s8SSLkjNB",
+      "type": "text",
+      "name": "КУ 5: Персонаж валится наземь беспомощно закрывая лицо и вопя от боли…",
+      "description": "<p>Персонаж валится наземь беспомощно закрывая лицо и вопя от боли. Персонаж сбит с ног и должен преуспеть в среднем (+0) тесте Ловкости или загореться (см. раздел «Особый урон»). Также персонаж должен преуспеть в среднем (+0) тесте Выносливости или быть оглушённым на один раунд.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "q1gXfbEGGITyQd8Q",
+      "_key": "!tables.results!izGU5cYT4FnXUMlK.q1gXfbEGGITyQd8Q",
+      "type": "text",
+      "name": "КУ 6: Персонажа отбрасывает наземь; из него открытых ран струится дым. Он…",
+      "description": "<p>Персонажа отбрасывает наземь; из него открытых ран струится дым. Он сбит с ног, оглушён на 1к10 раундов, получает 1к5 уровней усталости и должен преуспеть в среднем (+0) тесте Ловкости или загореться (см. раздел «Особый урон»).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "voUPXQDt1zGm95b2",
+      "_key": "!tables.results!izGU5cYT4FnXUMlK.voUPXQDt1zGm95b2",
+      "type": "text",
+      "name": "КУ 7: Жар пропекает внутренние органы персонажа, обжигая его легкие и сердце…",
+      "description": "<p>Жар пропекает внутренние органы персонажа, обжигая его легкие и сердце. Персонаж получает оглушение на 2к10 раундов и 1к10 единиц постоянного урона Выносливости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "BLof5y8IC3HVFqUW",
+      "_key": "!tables.results!izGU5cYT4FnXUMlK.BLof5y8IC3HVFqUW",
+      "type": "text",
+      "name": "КУ 8: Волна огня окатывает персонажа, его кожа обугливается и отслаивается…",
+      "description": "<p>Волна огня окатывает персонажа, его кожа обугливается и отслаивается кусками, а подкожный жир вскипает и сочится наружу из-под брони и одежды. Персонаж получает оглушение на 2к10 раундов, а его Сила, Выносливость и Ловкость ополовиниваются до тех пор, пока он не получит медицинскую помощь. Обширные ожоги навсегда снижают Товарищество на 2к5.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Iu5yx7R8Hn9IwPTN",
+      "_key": "!tables.results!izGU5cYT4FnXUMlK.Iu5yx7R8Hn9IwPTN",
+      "type": "text",
+      "name": "КУ 9: Персонажа охватывает пламя, плавящее его кожу и заставляющее глаза…",
+      "description": "<p>Персонажа охватывает пламя, плавящее его кожу и заставляющее глаза лопаться подобно переваренным яйцам. На землю падает уже обугленный труп.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "CO55LVJXS9VZfxOm",
+      "_key": "!tables.results!izGU5cYT4FnXUMlK.CO55LVJXS9VZfxOm",
+      "type": "text",
+      "name": "КУ 10+: Происходит описанное выше, но если персонаж нёс с собой боеприпасы, они…",
+      "description": "<p>Происходит описанное выше, но если персонаж нёс с собой боеприпасы, они детонируют с вероятностью 50%. Все, находящиеся в радиусе 1к5 метров, и не преуспевшие в избегании атаки, получат 1к10+5 единиц взрывного урона. Если у погибшего были при себе гранаты или ракеты, они взрываются через один раунд после нанесения урона, когда тело уже подверглось всем остальным эффектам.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 1000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "crit-energy-body",
+      "tableNumber": "8-8",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

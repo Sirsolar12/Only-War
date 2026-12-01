@@ -1,0 +1,305 @@
+{
+  "_id": "ZUs3t3PNOarv5kDl",
+  "_key": "!tables!ZUs3t3PNOarv5kDl",
+  "name": "Таблица 8-14 «Эффекты взрывного критического урона в ногу»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-14 «Эффекты взрывного критического урона в ногу»</strong> — Базовая книга правил Only War, стр. 254.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p>",
+  "results": [
+    {
+      "_id": "YyfQTiISjVEoTpWk",
+      "_key": "!tables.results!ZUs3t3PNOarv5kDl.YyfQTiISjVEoTpWk",
+      "type": "text",
+      "name": "КУ 1: Взрыв отталкивает персонажа на метр. Он должен пройти средний (+0) тест…",
+      "description": "<p>Взрыв отталкивает персонажа на метр. Он должен пройти средний (+0) тест Выносливости или быть сбитым с ног.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "wZKruWXn2C7noOZy",
+      "_key": "!tables.results!ZUs3t3PNOarv5kDl.wZKruWXn2C7noOZy",
+      "type": "text",
+      "name": "КУ 2: Земля уходит из-под ног персонажа. Он сбит с ног и следующие 1к5…",
+      "description": "<p>Земля уходит из-под ног персонажа. Он сбит с ног и следующие 1к5 раундов может передвигаться лишь с половинной скоростью.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "GW9P4jj5PdbNG2x1",
+      "_key": "!tables.results!ZUs3t3PNOarv5kDl.GW9P4jj5PdbNG2x1",
+      "type": "text",
+      "name": "КУ 3: Взрывная волна ломает ногу персонажу, нанося 2к10 единиц урона Ловкости.",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "v1LWQe5Na1J5SZyb",
+      "_key": "!tables.results!ZUs3t3PNOarv5kDl.v1LWQe5Na1J5SZyb",
+      "type": "text",
+      "name": "КУ 4: Взрыв отправляет персонажа в полёт на 1к5 метров. Подъем на ноги после…",
+      "description": "<p>Взрыв отправляет персонажа в полёт на 1к5 метров. Подъем на ноги после этого займет полное действие, а скорость передвижения персонажа падает вдвое на 1к10 раундов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "A9CEL8ZsOPkrQ648",
+      "_key": "!tables.results!ZUs3t3PNOarv5kDl.A9CEL8ZsOPkrQ648",
+      "type": "text",
+      "name": "КУ 5: Сила взрыва отрывает персонажу ступню, щедро разбрасывая вокруг…",
+      "description": "<p>Сила взрыва отрывает персонажу ступню, щедро разбрасывая вокруг ошмётки. Ловкость персонажа навсегда снижается на 1к5. Кроме того, он должен пройти средний (+0) тест Выносливости или получить 1к5 уровней усталости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "BtKXU7Zh2Djez6HK",
+      "_key": "!tables.results!ZUs3t3PNOarv5kDl.BtKXU7Zh2Djez6HK",
+      "type": "text",
+      "name": "КУ 6: Оглушительная сила взрыва ломает кости в ноге персонажа и вырывает…",
+      "description": "<p>Оглушительная сила взрыва ломает кости в ноге персонажа и вырывает целые куски мяса, нанося 1к10 уровней усталости. Нога сломана. Персонаж считается одноногим до тех пор, пока нога не будет исцелена. Кроме того, он должен пройти средний (+0) тест Выносливости или навсегда потерять ступню.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "am6dMUvBYQEA4xZ4",
+      "_key": "!tables.results!ZUs3t3PNOarv5kDl.am6dMUvBYQEA4xZ4",
+      "type": "text",
+      "name": "КУ 7: Взрыв превращает ногу персонажа в сморщенный комок дымящегося мяса…",
+      "description": "<p>Взрыв превращает ногу персонажа в сморщенный комок дымящегося мяса. Персонаж должен немедленно пройти средний (+0) тест Выносливости или умереть от шока. В случае успеха он просто получает оглушение на 1к10 раундов, 1к10 уровней усталости, кровотечение и навсегда теряет ногу.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "eRoNJifiKYCrwzEE",
+      "_key": "!tables.results!ZUs3t3PNOarv5kDl.eRoNJifiKYCrwzEE",
+      "type": "text",
+      "name": "КУ 8: Нога отрывается от тела, извергая фонтан крови. Персонаж валиться…",
+      "description": "<p>Нога отрывается от тела, извергая фонтан крови. Персонаж валиться наземь, истекая кровью из новообразовавшегося обрубка. Мгновенная смерть.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "qthZd4EIpiUCSrv7",
+      "_key": "!tables.results!ZUs3t3PNOarv5kDl.qthZd4EIpiUCSrv7",
+      "type": "text",
+      "name": "КУ 9: Нога взрывается, разбрызгивая вокруг кровь и разбрасывая повсюду…",
+      "description": "<p>Нога взрывается, разбрызгивая вокруг кровь и разбрасывая повсюду кусочки костей, одежды и брони. Все, находящиеся в радиусе двух метров, получают 1к10+2 единиц ударного урона.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Zcn8B3wFnQkUNpQ6",
+      "_key": "!tables.results!ZUs3t3PNOarv5kDl.Zcn8B3wFnQkUNpQ6",
+      "type": "text",
+      "name": "КУ 10+: Происходит описанное выше, но кроме того, если персонаж нес с собой…",
+      "description": "<p>Происходит описанное выше, но кроме того, если персонаж нес с собой боеприпасы, они детонируют, нанося всем, находящимся в радиусе 1к10 метров, 1к10+5 единиц ударного урона. Если у погибшего были при себе гранаты или ракеты, они взрываются немедленно.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 1600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "crit-explosive-leg",
+      "tableNumber": "8-14",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

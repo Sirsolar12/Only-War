@@ -1,0 +1,305 @@
+{
+  "_id": "yxTHvdQ1CeGzPprs",
+  "_key": "!tables!yxTHvdQ1CeGzPprs",
+  "name": "Таблица 3-23 «Эффекты критического урона для скакунов» (Молот Императора)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-23 «Эффекты критического урона для скакунов»</strong> — Молот Императора, стр. 89.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p>",
+  "results": [
+    {
+      "_id": "mA122ozNuAHARoAt",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.mA122ozNuAHARoAt",
+      "type": "text",
+      "name": "КУ 1: Удар заставляет скакуна пошатнуться, а всадника – чуть крепче держаться…",
+      "description": "<p>Удар заставляет скакуна пошатнуться, а всадника – чуть крепче держаться и чуть сильнее натянуть поводья, чтобы зверь продолжил его слушаться. Всадник должен предпринять средний (+0) тест «Выживания». В случае провала, всадник не сможет предпринимать действий, имеющих подтип «Атака» или «Концентрация» до конца своего следующего хода.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "rrVJHagTpsHC0m5N",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.rrVJHagTpsHC0m5N",
+      "type": "text",
+      "name": "КУ 2: Попадание пугает скакуна и тот встаёт на дыбы (или даже подпрыгивает…",
+      "description": "<p>Попадание пугает скакуна и тот встаёт на дыбы (или даже подпрыгивает, если у него всего две ноги). Больше со скакуном ничего не происходит, но всадник обязан пройти трудный (-10) тест «Выживания» или вылететь из седла (см. врезку).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "jM8ADrNOCKKRmrvI",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.jM8ADrNOCKKRmrvI",
+      "type": "text",
+      "name": "КУ 3: От силы удара скакун валится наземь. Он сбит с ног и получает один…",
+      "description": "<p>От силы удара скакун валится наземь. Он сбит с ног и получает один уровень усталости. Если в свой последний ход скакун передвигался быстрее, чем с полной скоростью, он обязан пройти рутинный (+20) тест Выносливости или получить увечье, а всадник должен преуспеть в трудном (-10) тесте «Выживания» или вылететь из седла (см. врезку).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ysvC2BI7Qbq3EnpC",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.ysvC2BI7Qbq3EnpC",
+      "type": "text",
+      "name": "КУ 4: Удар оставляет глубокую рану на теле скакуна. Он должен пройти средний…",
+      "description": "<p>Удар оставляет глубокую рану на теле скакуна. Он должен пройти средний (+0) тест Выносливости или получить 1к5 уровней усталости. Также скакун оглушен на один раунд.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0AFE5ixGGZsxt7BB",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.0AFE5ixGGZsxt7BB",
+      "type": "text",
+      "name": "КУ 5: Страшный удар приходится прямо в грудь скакуна, заставляя его выть от…",
+      "description": "<p>Страшный удар приходится прямо в грудь скакуна, заставляя его выть от боли. Он должен пройти трудный (-10) тест Выносливости или навсегда потерять 1к10 очков Выносливости. Также скакун получает 1к5 уровней усталости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0wv7fSfZRxSdfxD2",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.0wv7fSfZRxSdfxD2",
+      "type": "text",
+      "name": "КУ 6: Скользящее попадание приходится скакуну в голову. Пока он воет от боли…",
+      "description": "<p>Скользящее попадание приходится скакуну в голову. Пока он воет от боли и топчется на месте, всадник пытается понять, не ослеп ли его зверь. Скакун должен пройти трудный (-10) тест Выносливости или ослепнуть до конца сцены. Всадник должен пройти сложный (-20) тест «Выживания», чтобы не вылететь из седла (см. врезку).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "x0zA16W2V3KqWatJ",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.x0zA16W2V3KqWatJ",
+      "type": "text",
+      "name": "КУ 7: С отвратительным звуком одна из конечностей скакуна отделяется от тела…",
+      "description": "<p>С отвратительным звуком одна из конечностей скакуна отделяется от тела, и зверь валиться наземь, заходясь в страдальческом животном крике. Скакун сбит с ног и должен преуспеть в трудном (-10) тесте Выносливости или получит увечье. Его всадник вылетает из седла (см. врезку).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Jz0fyURb6lzSOdXi",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.Jz0fyURb6lzSOdXi",
+      "type": "text",
+      "name": "КУ 8: Атака наносит зверю такую страшную открытую рану или столь обширные…",
+      "description": "<p>Атака наносит зверю такую страшную открытую рану или столь обширные ожоги, что скакун едва-едва может стоять на ногах. Скакун должен преуспеть в сложном (-20) тесте Выносливости или получит увечье. Если урон от этой атаки был ударным, скакун будет оглушён на один раунд. Если урон был резаным, у скакуна открывается кровотечение. Если урон был энергетическим или взрывным, скакун загорается. Если скакун получит увечье в результате получения такого критического урона, его всадник вылетит из седла (см. врезку).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ismDxUaiiqoHczZF",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.ismDxUaiiqoHczZF",
+      "type": "text",
+      "name": "КУ 9: Удар мгновенно убивает скакуна, и он валиться наземь. Всадник вылетает…",
+      "description": "<p>Удар мгновенно убивает скакуна, и он валиться наземь. Всадник вылетает из седла (см. врезку).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "VeR00WMKj5jz8z4p",
+      "_key": "!tables.results!yxTHvdQ1CeGzPprs.VeR00WMKj5jz8z4p",
+      "type": "text",
+      "name": "КУ 10+: Попадание убивает скакуна особенно жестоким образом: рвёт на части в…",
+      "description": "<p>Попадание убивает скакуна особенно жестоким образом: рвёт на части в фонтанах крови, сжигает дотла или разрывает в клочья. Скакун мгновенно погибает, а его всадник вылетает из седла (см. врезку). Если атака, которой был нанесён смертельный удар, наносила взрывной либо энергетический урон, бросьте к10. При выпадении 7 или выше, любое взрывоопасное снаряжение, гранаты или боеприпасы на скакуне загораются и детонируют, причиняя 1к10+5 единиц взрывного урона всаднику и всем в радиусе 1к5 метров. Если атака, которой был нанесён смертельный удар, наносила резаный либо ударный урон, все вокруг покрывает кровь и внутренние органы. Любой, кто до конца сцены попытается двигаться в пределах четырех метрах от распотрошённого трупа скакуна, должен будет преуспеть в среднем (+0) тесте Ловкости или быть сбитым с ног.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 4300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "crit-mount",
+      "tableNumber": "3-23",
+      "book": "hammer"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

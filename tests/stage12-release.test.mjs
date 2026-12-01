@@ -9,7 +9,7 @@ installFoundryMock();
 const { buildHotbarMacroScript } = await import("../module/helpers/hotbar-macros.mjs");
 const { SPINWARD_WORLDS, applySpinwardWorldPreset } = await import("../module/helpers/spinward-atlas.mjs");
 
-test("Stage 12 (v1.0.0): Bespoke Grimdark SVG Icons across all 1,438 compendium docs & ActiveEffect V2 presets", () => {
+test("Stage 12 (v1.0.0): Bespoke Grimdark SVG Icons across all 1,441 compendium docs & ActiveEffect V2 presets", () => {
   const sys = JSON.parse(fs.readFileSync("system.json", "utf8"));
   const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
   assert.match(sys.version, /^1\.0\.\d+$/);
@@ -19,7 +19,7 @@ test("Stage 12 (v1.0.0): Bespoke Grimdark SVG Icons across all 1,438 compendium 
   const svgFiles = fs.readdirSync("assets/icons").filter(f => f.endsWith(".svg"));
   assert.equal(svgFiles.length, 24);
 
-  // Every single one of the 1,438 compendium documents points to an existing bespoke SVG icon, and Orders carry ActiveEffect V2 presets!
+  // Every single one of the 1,441 compendium documents points to an existing bespoke SVG icon, and Orders carry ActiveEffect V2 presets!
   let docCount = 0;
   let orderEffectsCount = 0;
   for (const pack of sys.packs) {
@@ -41,7 +41,7 @@ test("Stage 12 (v1.0.0): Bespoke Grimdark SVG Icons across all 1,438 compendium 
       }
     }
   }
-  assert.equal(docCount, 1438);
+  assert.equal(docCount, 1441);
   assert.equal(orderEffectsCount, 166);
 });
 

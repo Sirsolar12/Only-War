@@ -1,0 +1,1385 @@
+{
+  "_id": "nJseo01JE90IOO5d",
+  "_key": "!tables!nJseo01JE90IOO5d",
+  "name": "Таблица 3-21 «Характеры»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-21 «Характеры»</strong> — Базовая книга правил Only War, стр. 103.</p><p>В книге шестая строка ошибочно обозначена «10-11»; по порядку таблицы это результат 11-12.</p>",
+  "results": [
+    {
+      "_id": "5FO1UGnMjs54rOso",
+      "_key": "!tables.results!nJseo01JE90IOO5d.5FO1UGnMjs54rOso",
+      "type": "text",
+      "name": "1-2: Балабол",
+      "description": "<p>Персонаж болтлив до такой степени, что молчать для него – настоящая пытка. Он готов поделиться своим мнением и взглядами с любым, готовым слушать.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "wYi6Z4uW6nHb45wC",
+      "_key": "!tables.results!nJseo01JE90IOO5d.wYi6Z4uW6nHb45wC",
+      "type": "text",
+      "name": "3-4: Бедовая голова",
+      "description": "<p>Для этого персонажа не существует слишком большого риска. Ведомый любовью к Императору, жаждой славы или желанием ещё разок пустить адреналин в кровь, он зачастую идёт на ненужный риск.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "8o0c254JXvzVot1q",
+      "_key": "!tables.results!nJseo01JE90IOO5d.8o0c254JXvzVot1q",
+      "type": "text",
+      "name": "5-6: Болтун",
+      "description": "<p>Энергичный и громогласный, этот персонаж без перебоя болтает и шутит со своими сослуживцами, не желая заткнуться, даже когда это необходимо.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "cBFCJ7TbCAbxkqri",
+      "_key": "!tables.results!nJseo01JE90IOO5d.cBFCJ7TbCAbxkqri",
+      "type": "text",
+      "name": "7-8: Верный друг",
+      "description": "<p>Преданный своим друзьям, иногда даже чрезмерно, этот персонаж глубоко доверяет одному или нескольким своим сослуживцам и с радостью рискнёт своей жизнью ради их дела или благополучия.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "aGdon0ADiFV382MO",
+      "_key": "!tables.results!nJseo01JE90IOO5d.aGdon0ADiFV382MO",
+      "type": "text",
+      "name": "9-10: Вор",
+      "description": "<p>Как говорит сам персонаж, он «принимает участие в активном перераспределении собственности», но большинство других людей назвали бы его вором, а также подобрали бы много других, неуместных в приличном обществе, эпитетов. Любая вещь, оставленная без присмотра, каким-то загадочным образом находит способ попасть в его заплечный мешок.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "9Vn7hwSYgkN6OxBW",
+      "_key": "!tables.results!nJseo01JE90IOO5d.9Vn7hwSYgkN6OxBW",
+      "type": "text",
+      "name": "11-12: Ворчун",
+      "description": "<p>Этот строптивый упрямец вечно не согласен с решениями командира. Он не настолько храбр, чтобы высказываться прямо, но товарищи прекрасно осведомлены о мнении своего сослуживца, благодаря его беспрестанному ворчанию.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        11,
+        12
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "OsIH8Uyg28lnRsyZ",
+      "_key": "!tables.results!nJseo01JE90IOO5d.OsIH8Uyg28lnRsyZ",
+      "type": "text",
+      "name": "13-14: Выдумщик",
+      "description": "<p>Этот персонаж способен удивительно быстро соображать и выдавать необычные решения проблем, особенно в критических ситуациях. Конечно же, некоторые из его неортодоксальных идей лучше, чем другие.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        13,
+        14
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "zY2Euc75EpErswPj",
+      "_key": "!tables.results!nJseo01JE90IOO5d.zY2Euc75EpErswPj",
+      "type": "text",
+      "name": "15-16: Герой",
+      "description": "<p>На счету этого персонажа немало героических подвигов. Рассказы о них ходят по всему полку и за его пределами, а репутация этого гвардейца шагает впереди него.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        15,
+        16
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ANw0DaintlgkCOoQ",
+      "_key": "!tables.results!nJseo01JE90IOO5d.ANw0DaintlgkCOoQ",
+      "type": "text",
+      "name": "17-18: Грозный глаз",
+      "description": "<p>Этот гвардеец – обладатель пронзительного взгляда, который говорит за него. Сослуживцы очень осторожно разговаривают с этим человеком, страшась его свирепого взора.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        17,
+        18
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "h0nLCLOPFS743y04",
+      "_key": "!tables.results!nJseo01JE90IOO5d.h0nLCLOPFS743y04",
+      "type": "text",
+      "name": "19-20: Грязнуля",
+      "description": "<p>Стандарты чистоты могут разниться в разных полках, но вид и запах этого человека неизменно выбивается из любых регламентов Имперской Гвардии.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        19,
+        20
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "3gTPdUn9eSe6mrVn",
+      "_key": "!tables.results!nJseo01JE90IOO5d.3gTPdUn9eSe6mrVn",
+      "type": "text",
+      "name": "21-22: Деревенщина",
+      "description": "<p>Этот гвардеец из отделенных краев той планеты, с которой был набран весь полк. Он не в полной мере «свой» для остальных и часто не понимает словечек, которыми перебрасываются сослуживцы.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        21,
+        22
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "aN656uSdMJgOwih6",
+      "_key": "!tables.results!nJseo01JE90IOO5d.aN656uSdMJgOwih6",
+      "type": "text",
+      "name": "23-24: Добряк",
+      "description": "<p>Этот персонаж старается понять каждого из товарищей и всегда готов протянуть руку помощи даже последнему засранцу из своего отряда.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        23,
+        24
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "9a3jJ74kxHnXRcRV",
+      "_key": "!tables.results!nJseo01JE90IOO5d.9a3jJ74kxHnXRcRV",
+      "type": "text",
+      "name": "25-26: Игрок",
+      "description": "<p>Если вам нужно найти этого парня посреди большого лагеря, смело шагайте к ближайшей кучке картежников. Этот персонаж – настоящий игровой наркоман и очень редко пропускает шанс перекинуться в таро, неважно везуч он или нет.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        25,
+        26
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "X5qOvuuAnc5R6voa",
+      "_key": "!tables.results!nJseo01JE90IOO5d.X5qOvuuAnc5R6voa",
+      "type": "text",
+      "name": "27-28: Комок нервов",
+      "description": "<p>По каким-либо причинам, персонажу сложно оставаться спокойным долгие промежутки времени. Как и короткие. Положа руку на сердце – ему сложно оставаться спокойным любые промежутки времени.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        27,
+        28
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "pvCjeJT2HKqSPJVp",
+      "_key": "!tables.results!nJseo01JE90IOO5d.pvCjeJT2HKqSPJVp",
+      "type": "text",
+      "name": "29-30: Лентяй",
+      "description": "<p>Тяжелый труд – проклятие для этого персонажа. Несмотря на то, что вечно бездельничать солдату непросто, он попытается. Когда этот гвардеец не может открыто пренебречь своими обязанностями под страхом наказания, он пытается спихнуть тяжелую или неприятную работу на любого сослуживца, который готов за неё взяться.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        29,
+        30
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "dFtlS65SYz5Rx24e",
+      "_key": "!tables.results!nJseo01JE90IOO5d.dFtlS65SYz5Rx24e",
+      "type": "text",
+      "name": "31-32: Маньяк",
+      "description": "<p>Этот персонаж страшно зациклен на вещах, которые все остальные считают ничего не значащими мелочами. Он может постоянно держать свои вещи в идеальном порядке, чистить каждую деталь лазгана лишних три раза на дню или вечно проверять, не крадется ли по потолку генокрад. Товарищи знают за своим сослуживцем одну или несколько таких навязчивых идей.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        31,
+        32
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "kFSJvFkvNL7x7wb8",
+      "_key": "!tables.results!nJseo01JE90IOO5d.kFSJvFkvNL7x7wb8",
+      "type": "text",
+      "name": "33-34: Мечтатель",
+      "description": "<p>Персонаж часто уходит в мир грёз, отрываясь от реальности. Он – идеалист, и это помогает ему немного отрешаться от окружающих ужасов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        33,
+        34
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "m0XgptGwWAFRKyEc",
+      "_key": "!tables.results!nJseo01JE90IOO5d.m0XgptGwWAFRKyEc",
+      "type": "text",
+      "name": "35-36: Молокосос",
+      "description": "<p>Этот персонаж молод, оптимистичен и совершенно не готов к ужасам, что ждут его на поля боя. Он блаженно наивен и часто спрашивает о вещах, очевидных для его более опытных товарищей.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        35,
+        36
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Pd5bdU1f5YqW8xrO",
+      "_key": "!tables.results!nJseo01JE90IOO5d.Pd5bdU1f5YqW8xrO",
+      "type": "text",
+      "name": "37-38: Молчун",
+      "description": "<p>Этот персонаж говорит очень редко. Точно не скажешь, вызвано то застенчивостью или стоицизмом – ведь об этом он тоже молчит.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        37,
+        38
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "3Rr8Fp7gDsTxxPj7",
+      "_key": "!tables.results!nJseo01JE90IOO5d.3Rr8Fp7gDsTxxPj7",
+      "type": "text",
+      "name": "39-40: Наркоман",
+      "description": "<p>Персонаж – наркоман, пристрастившийся к стимулятору, поставляемому Департаменто Муниторум, либо к смертоносному и запрещенному веществу. Во время ломки он становится раздражительным и опрометчивым и ради дозы может выкинуть что угодно.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        39,
+        40
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "SyZ87W8Wag4K1kP4",
+      "_key": "!tables.results!nJseo01JE90IOO5d.SyZ87W8Wag4K1kP4",
+      "type": "text",
+      "name": "41-42: Насмешник",
+      "description": "<p>Известный ехидством и язвительностью этот солдат встречает большинство событий едкой остротой и мало у кого вызывает симпатию. Немногие отваживаются злить этого парня, а сам он редко с кем завязывает дружбу.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        41,
+        42
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "AVrmdfcQ1qFz8otN",
+      "_key": "!tables.results!nJseo01JE90IOO5d.AVrmdfcQ1qFz8otN",
+      "type": "text",
+      "name": "43-44: Наставник",
+      "description": "<p>Этот персонаж присматривает за одним или несколькими товарищами по отряду, и заботиться о не столь опытных сослуживцах как родной отец или благожелательный учитель.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        43,
+        44
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "N64jPyfpxxihhuY1",
+      "_key": "!tables.results!nJseo01JE90IOO5d.N64jPyfpxxihhuY1",
+      "type": "text",
+      "name": "45-46: Неудачник",
+      "description": "<p>Жизнь персонажа – долгая череда неудач, не оставшихся незамеченными для его товарищей. Неважно, принимает ли он такую долю с покорностью, жалуется ли во всеуслышание на злодейку-судьбу или весело отрицает свою вечную невезуху – никто не верит, что это что-то изменит.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        45,
+        46
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "xZ4f33zXsxqDO1ET",
+      "_key": "!tables.results!nJseo01JE90IOO5d.xZ4f33zXsxqDO1ET",
+      "type": "text",
+      "name": "47-48: Неумеха",
+      "description": "<p>Этот гвардеец выделяется своими растущими из задницы руками, благодаря которым он способен завалить любое порученное дело.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        47,
+        48
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "JW40Gxr6pl1lggIq",
+      "_key": "!tables.results!nJseo01JE90IOO5d.JW40Gxr6pl1lggIq",
+      "type": "text",
+      "name": "49-50: Нигилист",
+      "description": "<p>Персонаж раскрылся той пустоте, что носит в душе Имперская Гвардия. Ему плевать, останется он со своими товарищами в живых или погибнет, ведь в этой равнодушной вселенной их жизни ничего не значат.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        49,
+        50
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "xO5Mz7RltZol2eNA",
+      "_key": "!tables.results!nJseo01JE90IOO5d.xO5Mz7RltZol2eNA",
+      "type": "text",
+      "name": "51-52: Одиночка",
+      "description": "<p>Тихий и замкнутый, этот персонаж предпочитает быть наедине с собой, а не в компании товарищей.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        51,
+        52
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "TUe8wcbWuBsdyDNW",
+      "_key": "!tables.results!nJseo01JE90IOO5d.TUe8wcbWuBsdyDNW",
+      "type": "text",
+      "name": "53-54: Оптимист",
+      "description": "<p>Персонаж обладает непоколебимо позитивным взглядом на мир. Он всегда готов уверить своих товарищей, что испытания, что им встретились, далеко не так ужасны и непреодолимы (даже если они на самом деле таковы).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        53,
+        54
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "56ixvU2KlvAUNPKf",
+      "_key": "!tables.results!nJseo01JE90IOO5d.56ixvU2KlvAUNPKf",
+      "type": "text",
+      "name": "55-56: Пальцы веером",
+      "description": "<p>Этот персонаж чересчур самоуверен. Он мгновенно делает шаг вперед, когда требуются добровольцы на опасное дело и страшно оскорбляется, когда другие люди высказывают сомнения в его способностях.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        55,
+        56
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "72KJXWxFQRatszGq",
+      "_key": "!tables.results!nJseo01JE90IOO5d.72KJXWxFQRatszGq",
+      "type": "text",
+      "name": "57-58: Паразит",
+      "description": "<p>Он вечно стреляет сигареты у товарищей, а сам и умирающему закурить не даст. Этот персонаж – настоящая пиявка, присосавшаяся к отряду и вытягивающая из него всё ценное.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        57,
+        58
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "o5LRdw37UrNSimp2",
+      "_key": "!tables.results!nJseo01JE90IOO5d.o5LRdw37UrNSimp2",
+      "type": "text",
+      "name": "59-60: Педант",
+      "description": "<p>Персонаж обожает правила – их дух, букву и все, что между ними. Он дотошно изучил все уставы и готов карать своих товарищей за любую упущенную мелочь.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        59,
+        60
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "kaVxzPBmcZMnmivc",
+      "_key": "!tables.results!nJseo01JE90IOO5d.kaVxzPBmcZMnmivc",
+      "type": "text",
+      "name": "61-62: Пессимист",
+      "description": "<p>Для этого солдата фляжка амасека всегда наполовину пуста; горький опыт научил его тому, что у Императора редко находится приятная работа для тех, кто трудиться во имя его на полях битв.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        61,
+        62
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "3jtOGjVEJ4pBCH11",
+      "_key": "!tables.results!nJseo01JE90IOO5d.3jtOGjVEJ4pBCH11",
+      "type": "text",
+      "name": "63-64: Повар",
+      "description": "<p>Обожаемый сослуживцами за свои таланты, повар всегда старается порадовать товарищей чем-то новым и вкусным, и даже пайки Департаменто Муниторум в качестве основного ингредиента ему не помеха.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        63,
+        64
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "dpYyMWUTF2nSk1KS",
+      "_key": "!tables.results!nJseo01JE90IOO5d.dpYyMWUTF2nSk1KS",
+      "type": "text",
+      "name": "65-66: Посттравма-тическое расстройство",
+      "description": "<p>Война собирает свою дань со всех, но некоторые страдают больше остальных. Пережитое оставило персонажа эмоционально разбитым и, хотя он пытается выглядеть нормальным, определенные обстоятельства или воспоминания могут заставить его психозы проявиться.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        65,
+        66
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "CkkRkaod7WFfWwnD",
+      "_key": "!tables.results!nJseo01JE90IOO5d.CkkRkaod7WFfWwnD",
+      "type": "text",
+      "name": "67-68: Психопат",
+      "description": "<p>Перед вами, если без околичностей, жестокий психопат. Он может проводить часы отдыха, любовно разговаривая со своими ножами, или прославиться на весь полк тем, что однажды до смерти забил орка оторванной у него же рукой. Сослуживцы этого типа справедливо опасаются дня, когда тот разучится различать друзей и врагов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        67,
+        68
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0JCC2DA5frp0Gasv",
+      "_key": "!tables.results!nJseo01JE90IOO5d.0JCC2DA5frp0Gasv",
+      "type": "text",
+      "name": "69-70: Разиня",
+      "description": "<p>Чем более очевидна для всех какая-либо вещь – от самых простых социальных сигналов до атаки целой толпы бешеных орков – тем менее вероятно, что персонаж обратит на неё внимание. У него настоящий дар не замечать происходящего под самым носом.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        69,
+        70
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "7fhnijs8k9mgVJiP",
+      "_key": "!tables.results!nJseo01JE90IOO5d.7fhnijs8k9mgVJiP",
+      "type": "text",
+      "name": "71-72: Святоша",
+      "description": "<p>Гвардеец воспринимает Императора не как далекое божество, но как направляющую длань, чье присутствие видно повсюду. Этот персонаж не видит разницы между религиозным и военным долгом и не склонен терпеть грехи и колебания своих сослуживцев.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        71,
+        72
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "XYnY7gAhiQW5MxRg",
+      "_key": "!tables.results!nJseo01JE90IOO5d.XYnY7gAhiQW5MxRg",
+      "type": "text",
+      "name": "73-74: Смертник",
+      "description": "<p>Чувство вины, травма или постоянное напряжение, присущее жизни гвардейца, заставили этого солдата искать смерти. Он отнюдь не самоубийца и, быть может, даже не осознает в себе наклонностей, что управляют его действиями.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        73,
+        74
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "v1JAO8lUWdCLiVzw",
+      "_key": "!tables.results!nJseo01JE90IOO5d.v1JAO8lUWdCLiVzw",
+      "type": "text",
+      "name": "75-76: Советчик",
+      "description": "<p>У персонажа всегда есть быстрое и разумное решение любой задачи, обычно идущее на благо и ему и всему отряду. Сослуживцы часто ищут совета этого человека в личных делах и бытовых проблемах.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        75,
+        76
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Br6FNQiwDTNmcg4N",
+      "_key": "!tables.results!nJseo01JE90IOO5d.Br6FNQiwDTNmcg4N",
+      "type": "text",
+      "name": "77-78: Сорвиголова",
+      "description": "<p>Таких как он часто называют безбашенными и непредсказуемыми. На пути к цели, этот солдат готов на любое безумие и часто плюет на правила в погоне за успехом.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        77,
+        78
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "k0ICWB2aA9sZAmfz",
+      "_key": "!tables.results!nJseo01JE90IOO5d.k0ICWB2aA9sZAmfz",
+      "type": "text",
+      "name": "79-80: Старик",
+      "description": "<p>Этот персонаж – уже не раз стреляный воробей. Он может быть ветераном полка или вступить в ряды гвардейцев уже немолодым, но так или иначе, у него есть жизненный опыт (обычно идущий в комплекте со старческим брюзжанием), которого не достает его более молодым товарищам.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        79,
+        80
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "FUezqJlhDmTMgUNx",
+      "_key": "!tables.results!nJseo01JE90IOO5d.FUezqJlhDmTMgUNx",
+      "type": "text",
+      "name": "81-82: Суевер",
+      "description": "<p>У персонажа есть несколько собственных странных убеждений о природе вселенной, отличных от тех, что придерживаются его товарищи. Он всегда готов найти закономерность в череде неудач или дать объяснения любом явлениям, которые его сослуживцы сочтут нелепыми.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        81,
+        82
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "684vjepoXDdQ57eJ",
+      "_key": "!tables.results!nJseo01JE90IOO5d.684vjepoXDdQ57eJ",
+      "type": "text",
+      "name": "83-84: Сухарь",
+      "description": "<p>Пережив страдания, персонаж не может или не хочет больше испытывать сильные эмоции, вместо этого занятый поисками внутреннего покоя через покорное принятие своей участи.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        83,
+        84
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "nT519FPpPdKRw3VJ",
+      "_key": "!tables.results!nJseo01JE90IOO5d.nT519FPpPdKRw3VJ",
+      "type": "text",
+      "name": "85-86: Счастливчик",
+      "description": "<p>Этот тип раздражающе везуч, как минимум, в чем-то одном. Быть может, он успешно избавляет своих товарищей от лхо-папирос после каждой партии в таро или пули чудесным образом минуют его – так или иначе, ему неизменно везет. По крайней мере, пока.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        85,
+        86
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "nXsTa2Pjhc6t3sjl",
+      "_key": "!tables.results!nJseo01JE90IOO5d.nXsTa2Pjhc6t3sjl",
+      "type": "text",
+      "name": "87-88: Трус",
+      "description": "<p>Этот человек рожден не для боёв и не способен справляться с психологическим давлением войны. Он нервничает, дрожит и прячется при первом же намеке на опасность.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        87,
+        88
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "4PwnoK8nwKrmu63w",
+      "_key": "!tables.results!nJseo01JE90IOO5d.4PwnoK8nwKrmu63w",
+      "type": "text",
+      "name": "89-90: Тугодум",
+      "description": "<p>Этот персонаж не умеет принимать решения быстро и всегда тратит много времени на то, чтобы как следует обдумать проблему, перед тем как что-то предпринимать. Итоговое решение может быть мудрым, а может оказаться глупым, но неспешное его принятие заставляет товарищей желать своему сослуживцу более стремительного ума.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        89,
+        90
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "5Si3643nQM9rmUtD",
+      "_key": "!tables.results!nJseo01JE90IOO5d.5Si3643nQM9rmUtD",
+      "type": "text",
+      "name": "91-92: Франт",
+      "description": "<p>Персонаж более утончен, чем большинство сослуживцев. Большинство либо обожает его за это либо насмехается.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        91,
+        92
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "IdWawJSUmys2czGX",
+      "_key": "!tables.results!nJseo01JE90IOO5d.IdWawJSUmys2czGX",
+      "type": "text",
+      "name": "93-94: Хвастун",
+      "description": "<p>Надменный и самовлюбленный, этот гвардеец не упустит случая похвалиться перед товарищами своими бесчисленными славными подвигами. Никто не может сказать, что в его историях – правда, а что – пустая брехня.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        93,
+        94
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "mexYZaFW07PD2qlw",
+      "_key": "!tables.results!nJseo01JE90IOO5d.mexYZaFW07PD2qlw",
+      "type": "text",
+      "name": "95-96: Циник",
+      "description": "<p>Ужасы войны, что видел этот гвардеец, изменили его. Он считает своих сослуживцев не более чем циферками в бумагах Департаменто Муниторум, ожидающих смерти в следующем бою.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        95,
+        96
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ExgsJ9N2tKEu6h1G",
+      "_key": "!tables.results!nJseo01JE90IOO5d.ExgsJ9N2tKEu6h1G",
+      "type": "text",
+      "name": "97-98: Шутник",
+      "description": "<p>Никогда не лезущий за словом в карман, этот солдат сыплет остротами даже будучи на волосок от смерти. Сослуживцы уже взвыть готовы от его вечных шуток и каламбуров.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        97,
+        98
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "vXsajdaFq0Ma2cDQ",
+      "_key": "!tables.results!nJseo01JE90IOO5d.vXsajdaFq0Ma2cDQ",
+      "type": "text",
+      "name": "99-00: Язва",
+      "description": "<p>У этого персонажа очень острый язык, который он, к добру или к худу, не желает держать за зубами. Он редко прямо отвечает на вопросы, предпочитая отделываться колкими замечаниями.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        99,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d100",
+  "folder": null,
+  "sort": 100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "comrade-personality",
+      "tableNumber": "3-21",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

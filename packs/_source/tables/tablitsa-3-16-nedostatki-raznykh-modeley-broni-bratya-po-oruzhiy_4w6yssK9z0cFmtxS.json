@@ -1,0 +1,305 @@
+{
+  "_id": "4w6yssK9z0cFmtxS",
+  "_key": "!tables!4w6yssK9z0cFmtxS",
+  "name": "Таблица 3-16 «Недостатки разных моделей брони» (Братья по оружию)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-16 «Недостатки разных моделей брони»</strong> — Братья по оружию, стр. 99.</p>",
+  "results": [
+    {
+      "_id": "YVLQZm95G2TejCda",
+      "_key": "!tables.results!4w6yssK9z0cFmtxS.YVLQZm95G2TejCda",
+      "type": "text",
+      "name": "1: Всегда велика",
+      "description": "<p>скорость передвижения персонажа, носящего броню, снижается на 1.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "yJU84v4hVWOthR6j",
+      "_key": "!tables.results!4w6yssK9z0cFmtxS.yJU84v4hVWOthR6j",
+      "type": "text",
+      "name": "2: Всегда мала",
+      "description": "<p>персонаж, носящий броню, получает штраф -5 на все тесты Ловкости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "tLPCdG27R2Vp46r0",
+      "_key": "!tables.results!4w6yssK9z0cFmtxS.tLPCdG27R2Vp46r0",
+      "type": "text",
+      "name": "3: Горючая",
+      "description": "<p>персонаж, носящий эту броню, получает штраф -20 на тесты, определяющие то, загорелся он или нет (например, при атаках оружием со свойством «Огненное»). В случае провала теста на четыре или более ступеней, вспыхнувшая броня приходит в негодность.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "u1Uzrnpcu5CzfBaD",
+      "_key": "!tables.results!4w6yssK9z0cFmtxS.u1Uzrnpcu5CzfBaD",
+      "type": "text",
+      "name": "4: Знаковая",
+      "description": "<p>выберите один полк Имперской Гвардии или иную военную организацию (наёмную роту, милитаризованный религиозный орден, определённый имперский культ, etc). Персонаж, носящий эту броню, получает талант «Враг (1)» по отношению к членам этой организации.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "pL9t5713l5kfpVWE",
+      "_key": "!tables.results!4w6yssK9z0cFmtxS.pL9t5713l5kfpVWE",
+      "type": "text",
+      "name": "5: Образ врага",
+      "description": "<p>внешний вид этой брони делает носителя опасно похожим на кого-то из врагов Империума – северовца, бойца одной из наёмных рот или солдата вольного торговца, пользующихся дурной репутацией среди гвардейцев. Игромеханических эффектов это не несёт, а ведущему остаётся лишь позаботиться о драматичных событиях и роковых случайностях, к которым может привести такое сходство.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Lyxh8FQABlQU1nzp",
+      "_key": "!tables.results!4w6yssK9z0cFmtxS.Lyxh8FQABlQU1nzp",
+      "type": "text",
+      "name": "6: Редкая",
+      "description": "<p>все тесты снабжения для получения брони получают штраф -20.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "LLCax7EY3KZMsG7h",
+      "_key": "!tables.results!4w6yssK9z0cFmtxS.LLCax7EY3KZMsG7h",
+      "type": "text",
+      "name": "7: Самоубийственная",
+      "description": "<p>если персонаж, носящий броню, получает количество урона, вдвое превышающее показатель брони (уже после вычета очков брони и бонуса Выносливости), этот урон получает свойство «Калечащее (1)». Этот урон должен приходиться в зону попадания, закрытую броней.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "CJ1rBoGOc78hEpc5",
+      "_key": "!tables.results!4w6yssK9z0cFmtxS.CJ1rBoGOc78hEpc5",
+      "type": "text",
+      "name": "8: Тяжеленая",
+      "description": "<p>вес брони увеличивается на 20%.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "GCX6WnU8dn6peZSj",
+      "_key": "!tables.results!4w6yssK9z0cFmtxS.GCX6WnU8dn6peZSj",
+      "type": "text",
+      "name": "9: Хлипкая",
+      "description": "<p>если на зону попадания, прикрытую броней, приходится критический урон, броня на этой зоне попадания мгновенно приходит в негодность.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "DKyOe7WLnmBIp4sU",
+      "_key": "!tables.results!4w6yssK9z0cFmtxS.DKyOe7WLnmBIp4sU",
+      "type": "text",
+      "name": "10: Шумная",
+      "description": "<p>персонаж, носящий эту броню, получает штраф -10 на тесты «Скрытности».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 5300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "model-armour-flaws",
+      "tableNumber": "3-16",
+      "book": "brothers"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

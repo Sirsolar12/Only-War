@@ -1,0 +1,305 @@
+{
+  "_id": "rc6037DjrMbo7z5q",
+  "_key": "!tables!rc6037DjrMbo7z5q",
+  "name": "Таблица 3-25 «Недостатки разных моделей дистанционного оружия» (Молот Императора)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-25 «Недостатки разных моделей дистанционного оружия»</strong> — Молот Императора, стр. 76.</p>",
+  "results": [
+    {
+      "_id": "lM67mv0x0aQ41uYi",
+      "_key": "!tables.results!rc6037DjrMbo7z5q.lM67mv0x0aQ41uYi",
+      "type": "text",
+      "name": "1: Бесполезный ствол",
+      "description": "<p>когда владелец стреляет из этого оружия на дистанцию, превышающую короткую, уменьшите его показатель урона на -2.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "CmhXiWU4SGvKMitI",
+      "_key": "!tables.results!rc6037DjrMbo7z5q.CmhXiWU4SGvKMitI",
+      "type": "text",
+      "name": "2: Проблемы с перегревом",
+      "description": "<p>оружие получает особенность «Перегревающееся». Если у него уже есть такая особенность, оно теряет особенность «Надёжное», если обладало такой.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "4yPGWXVdMNIhnBes",
+      "_key": "!tables.results!rc6037DjrMbo7z5q.4yPGWXVdMNIhnBes",
+      "type": "text",
+      "name": "3: Непостоянное",
+      "description": "<p>оружие получает особенность «Ненадёжное» и теряет особенность «Надёжное», если имело её.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "CGwIlLXheo37ti7W",
+      "_key": "!tables.results!rc6037DjrMbo7z5q.CGwIlLXheo37ti7W",
+      "type": "text",
+      "name": "4: Здоровенное",
+      "description": "<p>вес оружия увеличивается на 2 кг. Если исходное оружие было пистолетом, оно переходит в класс основное.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "mYX4S8uG0qVdcIJa",
+      "_key": "!tables.results!rc6037DjrMbo7z5q.mYX4S8uG0qVdcIJa",
+      "type": "text",
+      "name": "5: Редкая модель",
+      "description": "<p>тесты снабжения, предпринятые для того, чтобы получить такое оружие вне мест его производства, получают штраф -20 в дополнение ко всем остальным модификаторам.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "UdWxLj8jvXGBKnC2",
+      "_key": "!tables.results!rc6037DjrMbo7z5q.UdWxLj8jvXGBKnC2",
+      "type": "text",
+      "name": "6: Маленький магазин",
+      "description": "<p>объём магазина оружия уменьшается на 5 (до минимума в 1).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "QJ6o96g5zG5b5cUP",
+      "_key": "!tables.results!rc6037DjrMbo7z5q.QJ6o96g5zG5b5cUP",
+      "type": "text",
+      "name": "7: Извращенная модель",
+      "description": "<p>если это оружие – среднего качества, оно считается оружием низшего качества.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "jthCCb8ONpGCLVs4",
+      "_key": "!tables.results!rc6037DjrMbo7z5q.jthCCb8ONpGCLVs4",
+      "type": "text",
+      "name": "8: Сильный разброс",
+      "description": "<p>когда владелец стреляет из этого оружия на дистанцию, превышающую короткую, уменьшите его показатель бронебойности на -4.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "N0Pt62R5rKBKLvu2",
+      "_key": "!tables.results!rc6037DjrMbo7z5q.N0Pt62R5rKBKLvu2",
+      "type": "text",
+      "name": "9: Цикл перезарядки",
+      "description": "<p>оружие получает особенность «Перезарядка». Если у него уже есть такая особенность, оно теряет особенность «Надёжное», если обладало такой.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "xOJ8I6GgOuOIhnIN",
+      "_key": "!tables.results!rc6037DjrMbo7z5q.xOJ8I6GgOuOIhnIN",
+      "type": "text",
+      "name": "10: Чувствительное",
+      "description": "<p>если это оружие даёт осечку, бросьте к10. Если выпадет единичка, механизмы оружия заклинивают или защелкиваются. Чтобы оружие снова смогло стрелять, придётся потратить, по меньшей мере, несколько минут и преуспеть в сложном (-20) тесте «Технологии».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 4000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "model-ranged-flaws",
+      "tableNumber": "3-25",
+      "book": "hammer"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

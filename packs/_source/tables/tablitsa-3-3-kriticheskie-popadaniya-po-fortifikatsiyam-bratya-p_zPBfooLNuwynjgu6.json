@@ -1,0 +1,440 @@
+{
+  "_id": "zPBfooLNuwynjgu6",
+  "_key": "!tables!zPBfooLNuwynjgu6",
+  "name": "Таблица 3-3 «Критические попадания по фортификациям» (Братья по оружию)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-3 «Критические попадания по фортификациям»</strong> — Братья по оружию, стр. 68.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p>",
+  "results": [
+    {
+      "_id": "uXb1DNoQGaIiUL3g",
+      "_key": "!tables.results!zPBfooLNuwynjgu6.uXb1DNoQGaIiUL3g",
+      "type": "text",
+      "name": "КУ 1: Дрожь",
+      "description": "<p>укрывшиеся внутри чувствуют, как их укрепление подрагивает под обстрелом, но держится.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "cur76MhRp3U3tBt3",
+      "_key": "!tables.results!zPBfooLNuwynjgu6.cur76MhRp3U3tBt3",
+      "type": "text",
+      "name": "КУ 2: Земля и мусор",
+      "description": "<p>из-за обстрела или от близких взрывов с потолка или бруствера на солдат сыплется земля, щепки или каменная крошка. Находящиеся внутри укрепления в следующем раунде получают штраф -10 на все тесты. Если персонаж носил головной убор, он не получает этого штрафа.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Brt3L2YzOPQcmz6W",
+      "_key": "!tables.results!zPBfooLNuwynjgu6.Brt3L2YzOPQcmz6W",
+      "type": "text",
+      "name": "КУ 3: Шальная пуля",
+      "description": "<p>один из множества болтов, снарядов, лазразрядов или осколков, оказывается прискорбно метким. Случайно выбранный персонаж получает попадание, что наносит 1к10 единиц урона с бронебойностью 2 и вызывает кровотечение, а все остальные должны немедленно пройти тест подавления огнём. Если укрепление было герметичным, оно теряет эту особенность.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "4oAgENINL6J5pJZ5",
+      "_key": "!tables.results!zPBfooLNuwynjgu6.4oAgENINL6J5pJZ5",
+      "type": "text",
+      "name": "КУ 4: Повреждение орудия",
+      "description": "<p>попадание приходится точно в одно из орудий (выбирается случайным образом). Бросьте кости по таблице 8-25 «Критические попадания по орудию» (стр. 268 «Базовой книги правил»), но результат «10+» считается как «9».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "3dxnt1y74ri8QHyU",
+      "_key": "!tables.results!zPBfooLNuwynjgu6.3dxnt1y74ri8QHyU",
+      "type": "text",
+      "name": "КУ 5: Запас прочности исчерпывается",
+      "description": "<p>если правила укрепления предписывают ему гибель после получения пяти очков критического урона, оно приходит в полную негодность. В противном случае показатель очков брони укрепления падает на 1к5.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "tM5pWRCJ2tLm8Ydg",
+      "_key": "!tables.results!zPBfooLNuwynjgu6.tM5pWRCJ2tLm8Ydg",
+      "type": "text",
+      "name": "КУ 6: Брешь",
+      "description": "<p>удачное попадание или направленный взрыв пробивают в стенах укрепления небольшую брешь. Если укрепление было герметичным, оно больше не считается таковым. Если при любом последующем броске на попадание при атаке этого укрепления выпадет дубль, значит снаряд, граната или бомба угодили точно в пробитую брешь – при расчёте урона от такого попадания очки брони укрепления ополовиниваются (округлять вниз).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "NfEYr7Gtw3rPsPvm",
+      "_key": "!tables.results!zPBfooLNuwynjgu6.NfEYr7Gtw3rPsPvm",
+      "type": "text",
+      "name": "КУ 7: Пожар!",
+      "description": "<p>взрывы снарядов или сыплющиеся повсюду искры вызывают пожар. Пожар в укрепления работает по тем же правилам, что пожар на борту боевой техники (см. стр. 273 «Базовой книги правил») с той разницей, что вместо взрыва укрепление получает результат «15» по этой таблице. Если пожар продлиться более трёх ходов, гарнизон начнёт страдать от удушья.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Nqz4ygqT6xCLpL4v",
+      "_key": "!tables.results!zPBfooLNuwynjgu6.Nqz4ygqT6xCLpL4v",
+      "type": "text",
+      "name": "КУ 8: Повреждение орудия",
+      "description": "<p>попадание приходится точно в одно из орудий (выбирается случайным образом). Бросьте кости по таблице 8-25 «Критические попадания по орудию» (стр. 268 «Базовой книги правил»), но результат «10+» считается как «9».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "h5TaQ2fF1S5f32x5",
+      "_key": "!tables.results!zPBfooLNuwynjgu6.h5TaQ2fF1S5f32x5",
+      "type": "text",
+      "name": "КУ 9: Падение опоры",
+      "description": "<p>укрепление содрогается и идёт трещинами, а одна из балок, колонн или стропил рушится. Все персонажи внутри укрепления должны пройти тест «Уклонения» – в случае провала солдат будет сбит с ног, получит 1к10+3 очков ударного урона с бронебойностью 0 и должен будет пройти средний (+0) тест Выносливости или получить оглушение на один раунд. Кроме того, показатель очков брони укрепления падает на 1к5.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ySbwV7refH7sV2bD",
+      "_key": "!tables.results!zPBfooLNuwynjgu6.ySbwV7refH7sV2bD",
+      "type": "text",
+      "name": "КУ 10: Массированное обрушение",
+      "description": "<p>беспощадный обстрел, удачный подрыв или свирепый пожар делают своё дело – фортификация теряет прочность начинает складываться как карточный домик. Если правила укрепления предписывают ему гибель после получения десяти очков критического урона, фортификация разрушается до основания, всё укрытое внутри имущество и снаряжение погибает в пламени взрывов и обвалов, а все находящиеся внутри люди гибнут. В противном случае в укреплении начинается пожар, а все находящиеся внутри должны пройти средний (+0) тест Выносливости или получить оглушение на 1к5 раундов. Сама фортификация в любом случае теряет 1к10 очков брони.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "2FJZiUU2O7ZqXAkq",
+      "_key": "!tables.results!zPBfooLNuwynjgu6.2FJZiUU2O7ZqXAkq",
+      "type": "text",
+      "name": "КУ 11: Дом-ловушка",
+      "description": "<p>стены идут трещинами, а с потолка градом сыплются обломки, куски камнебетона и арматуры, а воздух наполняют разлетающиеся осколки бронекристалла. Все находящиеся внутри получают 1к5 попаданий и могут предпринять сложный (-20) тест «Уклонения», чтобы избежать одного попадания за каждую ступень успеха. Каждое попадание наносит 2к5 очков урона с бронебойностью 1 и свойством «Бритвенной остроты». Сама фортификация в любом случае теряет 1к10 очков брони или одно орудие.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        11,
+        11
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "j0Ojzq3rYrCeYJzt",
+      "_key": "!tables.results!zPBfooLNuwynjgu6.j0Ojzq3rYrCeYJzt",
+      "type": "text",
+      "name": "КУ 12: Крепость трёх стен",
+      "description": "<p>не выдержав обстрела или уступив взрыву, одна из стен крепости рушится, обдавая защитников градом обломков и оставляя из беззащитными перед врагом. Отныне у здания с одной из сторон нет стены (хотя за оставшимися от неё грудами обломков можно кое-как укрыться), а потому при расчёте урона от атак, проведённых с этой стороны, очки брони укрепления ополовиниваются (округлять вверх). Все установленные на той стене орудия приходят в негодность. Все защитники, перед которыми рухнула стена, должны немедленно пройти тест подавления огнём.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        12,
+        12
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "kro13pGA11MSilrD",
+      "_key": "!tables.results!zPBfooLNuwynjgu6.kro13pGA11MSilrD",
+      "type": "text",
+      "name": "КУ 13: Столпов рушение",
+      "description": "<p>важнейшие опоры и несущие стены разрушаются и почти погребают под собой гарнизон. Каждый персонаж должен потратить очко судьбы и тогда он всего лишь получит оглушение на один раунд. Если он этого не сделает, то окажется придавлен рухнувшей частью кладки, балкой, орудийным лафетом или чем-то в таком духе и получит результат «7» по таблице 8-15 «Эффекты ударного критического урона в руку», либо 8-16 «Эффекты ударного критического урона в торс», 8-17 «Эффекты ударного критического урона в ногу» или 8-18 «Эффекты ударного критического урона в ногу» (см. стр. 255-256 «Базовой книги правил»), а также 1к5 очков безумия. Чтобы определить, какой из таблиц критического урона нужно воспользоваться, определите зону попадания броском 1к100. Сама фортификация в любом случае теряет 2к10 очков брони.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        13,
+        13
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "p5uYJb7KS6KUKwqt",
+      "_key": "!tables.results!zPBfooLNuwynjgu6.p5uYJb7KS6KUKwqt",
+      "type": "text",
+      "name": "КУ 14: Последние камни",
+      "description": "<p>непоправимо изуродованная твердыня сдаётся под натиском врага и превращается в беспорядочную груду камней. Все крепостные орудия уничтожены, а гарнизон гибнет в пламени пожаров, взрывов и обрушений. Каждый персонаж получает результат «8» по таблице 8-11 «Эффекты взрывного критического урона в руку», либо 8-12 «Эффекты взрывного критического урона в торс», либо 8-13 «Эффекты взрывного критического урона в голову», либо 8-14 «Эффекты взрывного критического урона в ногу» (см. стр. 254-255 «Базовой книги правил»). Если персонаж потратит очко судьбы, он получит результат «7» вместо «8» и 1к10 очков безумия. Чтобы определить, какой из таблиц критического урона нужно воспользоваться, определите зону попадания броском 1к100.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        14,
+        14
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "O2z9w1xG0HqSdsuM",
+      "_key": "!tables.results!zPBfooLNuwynjgu6.O2z9w1xG0HqSdsuM",
+      "type": "text",
+      "name": "КУ 15: Братская могила",
+      "description": "<p>множество внутренних и внешних взрывов потрясает объятое пламенем укрепление, и происходит коллапс. Фортификация разрушается до основания, всё укрытое внутри имущество и снаряжение сгорает в пламени взрывов и обвалов, а от гарнизона или ворвавшихся внутрь неприятелей уже нечего будет даже хоронить. Если кто-то из персонажей видит это со стороны, он должен немедленно пройти тест страха (1).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        15,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 4700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "crit-fortification",
+      "tableNumber": "3-3",
+      "book": "brothers"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

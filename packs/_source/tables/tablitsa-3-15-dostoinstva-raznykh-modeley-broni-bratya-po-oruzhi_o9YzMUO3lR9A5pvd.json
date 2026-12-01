@@ -1,0 +1,305 @@
+{
+  "_id": "o9YzMUO3lR9A5pvd",
+  "_key": "!tables!o9YzMUO3lR9A5pvd",
+  "name": "Таблица 3-15 «Достоинства разных моделей брони» (Братья по оружию)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-15 «Достоинства разных моделей брони»</strong> — Братья по оружию, стр. 99.</p>",
+  "results": [
+    {
+      "_id": "jZgD3nKQ2fCMXFem",
+      "_key": "!tables.results!o9YzMUO3lR9A5pvd.jZgD3nKQ2fCMXFem",
+      "type": "text",
+      "name": "1: Амортизация",
+      "description": "<p>носитель брони снижает урон от падения на 1к5.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "L6MdyIfwjCaai1b5",
+      "_key": "!tables.results!o9YzMUO3lR9A5pvd.L6MdyIfwjCaai1b5",
+      "type": "text",
+      "name": "2: Всегда по размеру",
+      "description": "<p>для персонажа, получившего эту броню со склада, она всегда имеет на одну ступень качества выше (броня низкого качества считается броней среднего качества, среднее качество превращается в хорошее и т. д.)</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ndPtXMZO9hu9W143",
+      "_key": "!tables.results!o9YzMUO3lR9A5pvd.ndPtXMZO9hu9W143",
+      "type": "text",
+      "name": "3: Вставки из усиленной флак-ткани",
+      "description": "<p>персонаж получает дополнительный бонус +1 к очкам брони, при подсчёте урона от осколков и взрывов гранат (если не находился в самом центре взрыва).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "wMdWeGfI3FvEs8d5",
+      "_key": "!tables.results!o9YzMUO3lR9A5pvd.wMdWeGfI3FvEs8d5",
+      "type": "text",
+      "name": "4: Вязкая",
+      "description": "<p>против этой брони не работает свойство «Бритвенной остроты».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "aE39El0K901Kku9i",
+      "_key": "!tables.results!o9YzMUO3lR9A5pvd.aE39El0K901Kku9i",
+      "type": "text",
+      "name": "5: Дешёвая",
+      "description": "<p>все тесты снабжения для получения брони получают бонус +10.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "u6gnTWlZ5UgOt9SO",
+      "_key": "!tables.results!o9YzMUO3lR9A5pvd.u6gnTWlZ5UgOt9SO",
+      "type": "text",
+      "name": "6: Представительная",
+      "description": "<p>носитель этой брони получает бонус +5 ко всем социальным тестам.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "4pBmolARzI1GMTq4",
+      "_key": "!tables.results!o9YzMUO3lR9A5pvd.4pBmolARzI1GMTq4",
+      "type": "text",
+      "name": "7: Приметная",
+      "description": "<p>носитель брони получает талант «Непримечательный», потому что все запоминают его броню, а не лицо.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "HjqspHdub12okASi",
+      "_key": "!tables.results!o9YzMUO3lR9A5pvd.HjqspHdub12okASi",
+      "type": "text",
+      "name": "8: Простой уход",
+      "description": "<p>все тесты «Ремесла (Оружейник)» и «Пользования техники» в отношении этой брони облегчаются на одну ступень. Время на ежедневное обслуживание для обладателей таланта «Бронник» сокращается вдвое.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "tiF6h6I1EKQ5cFZA",
+      "_key": "!tables.results!o9YzMUO3lR9A5pvd.tiF6h6I1EKQ5cFZA",
+      "type": "text",
+      "name": "9: Разгрузка",
+      "description": "<p>броня снабжена встроенной разгрузочной системой.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "YpNiYSZySYDb9UtY",
+      "_key": "!tables.results!o9YzMUO3lR9A5pvd.YpNiYSZySYDb9UtY",
+      "type": "text",
+      "name": "10: Тёплая",
+      "description": "<p>владелец получает бонус +10 к тестам, предпринятым для сопротивления холодам.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 5200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "model-armour-merits",
+      "tableNumber": "3-15",
+      "book": "brothers"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

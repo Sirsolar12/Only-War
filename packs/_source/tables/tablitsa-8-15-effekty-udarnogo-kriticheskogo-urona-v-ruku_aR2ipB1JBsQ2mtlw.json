@@ -1,0 +1,305 @@
+{
+  "_id": "aR2ipB1JBsQ2mtlw",
+  "_key": "!tables!aR2ipB1JBsQ2mtlw",
+  "name": "Таблица 8-15 «Эффекты ударного критического урона в руку»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-15 «Эффекты ударного критического урона в руку»</strong> — Базовая книга правил Only War, стр. 254.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p>",
+  "results": [
+    {
+      "_id": "4e3oepi6sDEseSIr",
+      "_key": "!tables.results!aR2ipB1JBsQ2mtlw.4e3oepi6sDEseSIr",
+      "type": "text",
+      "name": "КУ 1: Сильный толчок отбрасывает руку персонажа, заставляя его выронить то, что он в ней держит.",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "aBunQnOWGCuTQDGI",
+      "_key": "!tables.results!aR2ipB1JBsQ2mtlw.aBunQnOWGCuTQDGI",
+      "type": "text",
+      "name": "КУ 2: Удар оставляет большой кровоподтек, а возможно и что-нибудь ломает…",
+      "description": "<p>Удар оставляет большой кровоподтек, а возможно и что-нибудь ломает. Персонаж получает один уровень усталости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "LzmqdHT0VmX9c6QM",
+      "_key": "!tables.results!aR2ipB1JBsQ2mtlw.LzmqdHT0VmX9c6QM",
+      "type": "text",
+      "name": "КУ 3: Попадание сотрясает руку или то, что персонаж в ней держит, принуждая…",
+      "description": "<p>Попадание сотрясает руку или то, что персонаж в ней держит, принуждая того пошатнуться от боли. Персонаж роняет то, что держит в руке и получает оглушение на один раунд. Предмет, что он держал в руке, с вероятностью 10% выйдет из строя и будет нуждаться в ремонте.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "9qdnNQQGkp7IX0w7",
+      "_key": "!tables.results!aR2ipB1JBsQ2mtlw.9qdnNQQGkp7IX0w7",
+      "type": "text",
+      "name": "КУ 4: Удар сокрушает плоть и кости. Персонаж роняет то, что держит и получает…",
+      "description": "<p>Удар сокрушает плоть и кости. Персонаж роняет то, что держит и получает 1к10 единиц урона Ближнему и Дальнему бою, если не пройдет средний (+0) тест Выносливости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "hZwWBoBblRxg1ORW",
+      "_key": "!tables.results!aR2ipB1JBsQ2mtlw.hZwWBoBblRxg1ORW",
+      "type": "text",
+      "name": "КУ 5: Мышцы и кости, не выдержав силы удара, ломаются. Рука персонажа…",
+      "description": "<p>Мышцы и кости, не выдержав силы удара, ломаются. Рука персонажа бесполезна до тех пор, пока он не получит медицинскую помощь.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "EDz7EOs94vAnZjLN",
+      "_key": "!tables.results!aR2ipB1JBsQ2mtlw.EDz7EOs94vAnZjLN",
+      "type": "text",
+      "name": "КУ 6: Попадание приходится по кисти персонажа, дробя и размалывая 1к5…",
+      "description": "<p>Попадание приходится по кисти персонажа, дробя и размалывая 1к5 пальцев. Также персонаж получает один уровень усталости и может навсегда потерять по два очка Ближнего и Дальнего боя, если не пройдет средний (+0) тест Выносливости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "7lv73DYIZ4PY0EEK",
+      "_key": "!tables.results!aR2ipB1JBsQ2mtlw.7lv73DYIZ4PY0EEK",
+      "type": "text",
+      "name": "КУ 7: С громким хрустом рука ломается и повисает плетью, истекая кровью. Рука…",
+      "description": "<p>С громким хрустом рука ломается и повисает плетью, истекая кровью. Рука сломана. Персонаж считается одноруким до тех пор, пока рука не будет исцелена. Кроме того, у персонажа открывается кровотечение.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "dVyyasd7luUi1LDg",
+      "_key": "!tables.results!aR2ipB1JBsQ2mtlw.dVyyasd7luUi1LDg",
+      "type": "text",
+      "name": "КУ 8: Сила удара вырывает руку из плеча, заливая все вокруг кровью. Персонаж…",
+      "description": "<p>Сила удара вырывает руку из плеча, заливая все вокруг кровью. Персонаж должен немедленно пройти средний (+0) тест Выносливости или умереть от шока. В случае успеха он просто получает оглушение на 1к10 раундов, 1к10 уровней усталости, кровотечение и навсегда теряет руку.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "9v9e5nBfI7XVX408",
+      "_key": "!tables.results!aR2ipB1JBsQ2mtlw.9v9e5nBfI7XVX408",
+      "type": "text",
+      "name": "КУ 9: Дождь из крови и мяса хлещет из плеча персонажа, когда рука отделяется…",
+      "description": "<p>Дождь из крови и мяса хлещет из плеча персонажа, когда рука отделяется от тела. Несколько секунд несчастный вопит, извиваясь в предсмертных судорогах, после чего валиться на землю и умирает.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "cm6UVzOz1xa3ZS6f",
+      "_key": "!tables.results!aR2ipB1JBsQ2mtlw.cm6UVzOz1xa3ZS6f",
+      "type": "text",
+      "name": "КУ 10+: Происходит описанное выше, но сила удара, отделившего руку от тела…",
+      "description": "<p>Происходит описанное выше, но сила удара, отделившего руку от тела такова, что осколки костей, брони и одежды персонажа разлетаются вокруг, подобно шрапнели, нанося всем, находящимся в радиусе двух метров, 1к5-3 единиц ударного урона в случайную зону попадания (см. таблицу 8-3 «Зоны попадания»).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 1700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "crit-impact-arm",
+      "tableNumber": "8-15",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,737 @@
+{
+  "_id": "cMeRylxNSMIOGO3Q",
+  "_key": "!tables!cMeRylxNSMIOGO3Q",
+  "name": "Таблица 6-5 «Случайное снаряжение»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 6-5 «Случайное снаряжение»</strong> — Базовая книга правил Only War, стр. 162.</p><p>Бросок к100 модифицируется так же, как исходный тест снабжения (см. таблицы 6-3 и 6-4).</p>",
+  "results": [
+    {
+      "_id": "MW2zs07yurm0fhHb",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.MW2zs07yurm0fhHb",
+      "type": "text",
+      "name": "<0: Вещмешок, набитый отчаянно грязной униформой",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        -999,
+        -1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "uUHaU7ZhmPXpwIWW",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.uUHaU7ZhmPXpwIWW",
+      "type": "text",
+      "name": "0-5: Партия превосходного качества мундиров, пошитых для огринов",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        0,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "1ZT3xvZ6R09zCtfc",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.1ZT3xvZ6R09zCtfc",
+      "type": "text",
+      "name": "6-10: 200-литровая бочка концентрированной кислоты",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "KY1VvEdE34YQa9EC",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.KY1VvEdE34YQa9EC",
+      "type": "text",
+      "name": "11-15: Ящик с 20 комплектами костюмов для выживания, совершенно не подходящих…",
+      "description": "<p>Ящик с 20 комплектами костюмов для выживания, совершенно не подходящих к климату на текущем фронте</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        11,
+        15
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "aE5C2NKWRsF0tVwP",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.aE5C2NKWRsF0tVwP",
+      "type": "text",
+      "name": "16-20: Ящик с 20 магазинами для специального оружия, которого нет у отделения…",
+      "description": "<p>Ящик с 20 магазинами для специального оружия, которого нет у отделения, и обычно не бывает в полку</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        16,
+        20
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "MaE852lHpWNgxijA",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.MaE852lHpWNgxijA",
+      "type": "text",
+      "name": "21-25: Ящик с 20 запчастями для повседневного обслуживания сервиторов",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        21,
+        25
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "w1cmDu5HwuWDn5AZ",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.w1cmDu5HwuWDn5AZ",
+      "type": "text",
+      "name": "26-30: Ящик с 10 пехотными лопатками или иным шанцевым инструментом",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        26,
+        30
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "eMVu7kZi72DsAywZ",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.eMVu7kZi72DsAywZ",
+      "type": "text",
+      "name": "31-35: Коробка со 100 копиями «Памятки имперского гвардейца для поднятия боевого духа»",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        31,
+        35
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "jjtJ0W21oSBzxFtM",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.jjtJ0W21oSBzxFtM",
+      "type": "text",
+      "name": "36-40: Ящик с 10 лазганами, аналогичными тем, что входят в стандартный полковой набор",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        36,
+        40
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "MMuCA9NGB3FWPx96",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.MMuCA9NGB3FWPx96",
+      "type": "text",
+      "name": "41-45: 200-литровая бочка прометия",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        41,
+        45
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "y1ds62ZR2Goi35Ed",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.y1ds62ZR2Goi35Ed",
+      "type": "text",
+      "name": "46-50: Ящик с 40 батареями, подходящими для лазганов из стандартного полкового набора",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        46,
+        50
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "QhfahyUe2Vta95gX",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.QhfahyUe2Vta95gX",
+      "type": "text",
+      "name": "51-55: Коробка с 50 пайками",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        51,
+        55
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "AeOY1Jy54YBdVpnO",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.AeOY1Jy54YBdVpnO",
+      "type": "text",
+      "name": "56-60: Коробка со 100 порциями рекафа",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        56,
+        60
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "5v5hi6usGNnEQbht",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.5v5hi6usGNnEQbht",
+      "type": "text",
+      "name": "61-65: Ящик с 4 гравишютами",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        61,
+        65
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "2jiaYpbrxPDgJSWN",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.2jiaYpbrxPDgJSWN",
+      "type": "text",
+      "name": "66-70: Ящик с 20 гранатами (тип определяется Мастером)",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        66,
+        70
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "lv3Otpadzg3o0WEO",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.lv3Otpadzg3o0WEO",
+      "type": "text",
+      "name": "71-75: Папка с надписью «Только для верховного командования» с масштабными…",
+      "description": "<p>Папка с надписью «Только для верховного командования» с масштабными орбитальными снимками фронта в высоком разрешении</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        71,
+        75
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "eJTqI1GyROvnxHK4",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.eJTqI1GyROvnxHK4",
+      "type": "text",
+      "name": "76-80: Непримечательный деревянный ящичек, внутри которого лежит украшенная…",
+      "description": "<p>Непримечательный деревянный ящичек, внутри которого лежит украшенная шкатулка с символом Инквизиции на крышке (содержимое шкатулки – на усмотрение Мастера)</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        76,
+        80
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "VS1KL6Wf30XqJGpp",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.VS1KL6Wf30XqJGpp",
+      "type": "text",
+      "name": "81-85: Ящик с одним тяжелым оружием (по выбору Мастера) и 6…",
+      "description": "<p>Ящик с одним тяжелым оружием (по выбору Мастера) и 6 магазинами/снарядами/ракетами для него</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        81,
+        85
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "RpAMM4YQol7wLyTy",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.RpAMM4YQol7wLyTy",
+      "type": "text",
+      "name": "86-90: Ящик с двумя комплектами панцирных доспехов штурмовиков",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        86,
+        90
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "1jAvz4WZUhuS49zZ",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.1jAvz4WZUhuS49zZ",
+      "type": "text",
+      "name": "91-95: Контейнер с 24 подрывными зарядами",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        91,
+        95
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "4RD3W20mdnQYAju1",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.4RD3W20mdnQYAju1",
+      "type": "text",
+      "name": "96-100: Коробка с 24 усиленными пищевыми рационами",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        96,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "b6faqZLr54VMh0zS",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.b6faqZLr54VMh0zS",
+      "type": "text",
+      "name": "101-105: Набор из 48 доз стимма",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        101,
+        105
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "JFOHkSEFsalbS6PK",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.JFOHkSEFsalbS6PK",
+      "type": "text",
+      "name": "106-110: Коробка со 144 пачками лхо-папирос, по 20 штук в пачке",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        106,
+        110
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Yxy0Q6cQyEUgom01",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.Yxy0Q6cQyEUgom01",
+      "type": "text",
+      "name": "111-115: Ящик с 12 бутылками амасека",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        111,
+        115
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "qRZtQGYOG4qNFmys",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.qRZtQGYOG4qNFmys",
+      "type": "text",
+      "name": "116-120: 1 любой предмет на усмотрение игрока, доступностью до очень редкого",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        116,
+        120
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "cwz0fb44Y6bhWjA8",
+      "_key": "!tables.results!cMeRylxNSMIOGO3Q.cwz0fb44Y6bhWjA8",
+      "type": "text",
+      "name": "121+: 1 любой предмет на усмотрение игрока, доступностью до чрезвычайно редкого",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        121,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d100",
+  "folder": null,
+  "sort": 200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "random-gear",
+      "tableNumber": "6-5",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,305 @@
+{
+  "_id": "ov1qm6tbVvY3JwJv",
+  "_key": "!tables!ov1qm6tbVvY3JwJv",
+  "name": "Таблица 3-10 «Характеры огринов» (Щит Человечества)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-10 «Характеры огринов»</strong> — Щит Человечества.</p>",
+  "results": [
+    {
+      "_id": "3ho5nA2V4TS1ATRv",
+      "_key": "!tables.results!ov1qm6tbVvY3JwJv.3ho5nA2V4TS1ATRv",
+      "type": "text",
+      "name": "1: Буян",
+      "description": "<p>Хотя огринам вообще мало свойственная дисциплина и сдержанность, этот персонаж по их отсутствию даст своим сородичам сто очков вперёд. Он пьёт всё, что горит, горланит нескладные песни и служит своим опекунам постоянным источником неприятностей.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "PwYDEjGecUwVZ5K5",
+      "_key": "!tables.results!ov1qm6tbVvY3JwJv.PwYDEjGecUwVZ5K5",
+      "type": "text",
+      "name": "2: Верный товарищ",
+      "description": "<p>Персонаж пылко предан друзьям-сослуживцам и доверяет им всей душой. Он может сблизиться всего с одним или парой других солдат, а может даже посторонних считать своими «почётными сослуживцами».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "SCUo9PimLwz9XNES",
+      "_key": "!tables.results!ov1qm6tbVvY3JwJv.SCUo9PimLwz9XNES",
+      "type": "text",
+      "name": "3: Драчун",
+      "description": "<p>Любовь персонажа к хорошей битве превосходит даже обычную огринскую свирепость. Он затевает драку с любым, кто выглядит достаточно крепким, чтобы заинтересовать его, и всегда с нетерпением ждёт следующего наступления.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "zhU6oHeUGGcahdOF",
+      "_key": "!tables.results!ov1qm6tbVvY3JwJv.zhU6oHeUGGcahdOF",
+      "type": "text",
+      "name": "4: Крикун",
+      "description": "<p>Мало что приводит персонажа в такое же восторг, как артиллерийская канонада или треск пулеметных очередей. Разговаривает он всегда криком, а иногда орёт просто, потому что тащится от этого. Полковые повара трепещут в ужасе от мысли, что в руки этого типа могут попасть их кастрюли и сковородки.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Wk8aeJEM2o7MCyIj",
+      "_key": "!tables.results!ov1qm6tbVvY3JwJv.Wk8aeJEM2o7MCyIj",
+      "type": "text",
+      "name": "5: Силач",
+      "description": "<p>Этот обычно добродушный персонаж обожает показывать всем, как он силён, отчего нередко страдают окружающие его люди и предметы. Ничто так не радует персонажа как очередная демонстрация своей силы, хотя он редко понимает, когда нужно остановиться и нередко ломает то, что попало в его мускулистые ручищи.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "kCa4U34jOsnzJFn1",
+      "_key": "!tables.results!ov1qm6tbVvY3JwJv.kCa4U34jOsnzJFn1",
+      "type": "text",
+      "name": "6: Тихоня",
+      "description": "<p>Для своей силы и доблести, этот персонаж удивительно тих и кроток. Хотя он будет сражаться за Империум с тем же пылом, что и любой другой огрин, вне боя он ведёт себя совсем по-другому. Он может привязываться ко всевозможному зверью в лагере, как в любимым питомцам или пытаться стать запевалой при исполнении боевых гимнов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "gbaTv5bD0EBFhZCF",
+      "_key": "!tables.results!ov1qm6tbVvY3JwJv.gbaTv5bD0EBFhZCF",
+      "type": "text",
+      "name": "7: Узколобый",
+      "description": "<p>Персонаж обладает исключительным даже для огрина упорством. В его твёрдом черепе нет места более чем для одной мысли за раз, и тому, кто попытается отвлечь его от того, на чем он сейчас зациклился, потребуется громадное терпение. Даже угроза наказания не может поколебать этого огрина, ведь зачастую он слишком поглощён своей мыслью, чтобы отвлекаться на такие мелочи.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "BIGmzDlpC4T7AQxm",
+      "_key": "!tables.results!ov1qm6tbVvY3JwJv.BIGmzDlpC4T7AQxm",
+      "type": "text",
+      "name": "8: Упрямец",
+      "description": "<p>Как правило, огрины отличаются бесспорной преданностью и беспрекословным повиновением приказам, но из правил бывают и исключения. Этот персонаж – именно такое исключение, что считает себя самым умным и только угрозы и уговоры могут заставить его прислушаться к приказу, что ему не понравился.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "rJGod66YnAaVbkbs",
+      "_key": "!tables.results!ov1qm6tbVvY3JwJv.rJGod66YnAaVbkbs",
+      "type": "text",
+      "name": "9: Фанатик",
+      "description": "<p>Верность Империуму Человека была накрепко вбита в персонажа, а его простодушная преданность Богу- Императору впечатлила бы самого строгого аббата-инструктора. Хотя его понимание религиозных догматов почти нулевое, он с радостью возьмётся за любую задачу, если будет уверен, что это – во имя веры.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "XyOw21pfr7ykmXFq",
+      "_key": "!tables.results!ov1qm6tbVvY3JwJv.XyOw21pfr7ykmXFq",
+      "type": "text",
+      "name": "10: Вот так умник!",
+      "description": "<p>Сделайте бросок по таблице 3-21 «Характеры», стр. 103 «Базовой книги правил Only War»</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 4400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "ogryn-personality",
+      "tableNumber": "3-10",
+      "book": "shield"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

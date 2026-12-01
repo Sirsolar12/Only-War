@@ -1,0 +1,305 @@
+{
+  "_id": "3zyFhDsA5d9QOMAs",
+  "_key": "!tables!3zyFhDsA5d9QOMAs",
+  "name": "Таблица 3-12 «Отклонения сервиторов» (Щит Человечества)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-12 «Отклонения сервиторов»</strong> — Щит Человечества.</p>",
+  "results": [
+    {
+      "_id": "vwLHV0ySZvWNymwg",
+      "_key": "!tables.results!3zyFhDsA5d9QOMAs.vwLHV0ySZvWNymwg",
+      "type": "text",
+      "name": "1: Безобразные придатки",
+      "description": "<p>Похоже, что слуга или преступник, что был приговорён к переработке в этого сервитора, страдал от недостатка мышечной массы, из-за чего потребовалась пересадка искусственной плоти. Неестественность привитых ему частей видна невооружённым глазом и делает сервитора гротескно здоровенным, и телосложением больше похожим на орка-ноба, чем на тело, в котором раньше обитала ныне приговорённая душа.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "12nW7TKzXi84RP0x",
+      "_key": "!tables.results!3zyFhDsA5d9QOMAs.12nW7TKzXi84RP0x",
+      "type": "text",
+      "name": "2: Богатые украшения",
+      "description": "<p>Изысканные гравировки и украшения покрывают каждую пластину и каждый привод этого сервитора, демонстрируя необычные таланты его создателя. На сервиторе могут быть запечатлены догмы культа Механикус или знаки победы и могущества Империума, призванные впечатлить обычных солдат. Хозяин должен будет тратить немало времени на уход за украшающими его сервитора произведениями искусства, дабы не прогневить обитающих внутри машинных духов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "bH5VxqVSP6qttgIs",
+      "_key": "!tables.results!3zyFhDsA5d9QOMAs.bH5VxqVSP6qttgIs",
+      "type": "text",
+      "name": "3: Древняя технология",
+      "description": "<p>Один или более узлов сервитора превосходит остальные древностью и качеством. Вероятно, ранее эти компоненты служили бессчетному множеству других сервиторов и их надо сберечь любой ценой. Вышестоящие члены Адептус Механикус будут чрезвычайно недовольны утратой таких древностей.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "LaBLmYj6OkqLbaBf",
+      "_key": "!tables.results!3zyFhDsA5d9QOMAs.LaBLmYj6OkqLbaBf",
+      "type": "text",
+      "name": "4: Жутковатый облик",
+      "description": "<p>Случается, что сервитор выходит с мануфакторума с такими искажениями плоти, которые любой нормальный человек назовёт вопиющими, но на которые не обращает внимания создавший сервитора техножрец. Быть может, у его творения остаётся слишком много лица, которое все ещё выглядит пугающе человеческим и хранит выражение тревоги или боли. И наоборот, у сервитора может вообще не остаться лица или даже кожи – например, потому что он сделан из плоти беспечного трудяги с мануфакторума, которой нашли лучшее применение. Но итогом таких отклонений всегда становится ужас, который будут испытывать как гвардейцы, так и их враги.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "6iUMyP1mZhJpOLPT",
+      "_key": "!tables.results!3zyFhDsA5d9QOMAs.6iUMyP1mZhJpOLPT",
+      "type": "text",
+      "name": "5: Логически-кортикальная нестабильность",
+      "description": "<p>Логис-мозг, управляющий мыслями этого сервитора, вносит в его поведение аномалии. Сервитор сохраняет некоторые рудименты присущего разумным существам поведения, что должны подавляться логисмозгом, из-за чего машина наблюдает за людьми или дергано пытается пожимать руки оказавшимся рядом незнакомцам, махать им или как-то ещё приветствовать их.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "vqoMCVPLOve237dS",
+      "_key": "!tables.results!3zyFhDsA5d9QOMAs.vqoMCVPLOve237dS",
+      "type": "text",
+      "name": "6: Недавнее изготовление",
+      "description": "<p>В конструкции сервитора нет следов древних технологий – он создан из деталей, произведённых совсем недавно, на закате Империума. И хотя все компоненты сервитора работают исправно, им недостаёт совершенства, присущего старым моделям.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "P16Bbep5Gu9p1kOE",
+      "_key": "!tables.results!3zyFhDsA5d9QOMAs.P16Bbep5Gu9p1kOE",
+      "type": "text",
+      "name": "7: Неестественное рождение",
+      "description": "<p>В отличие от большинства собратьев, этот сервитор никогда не был человеком, а полностью вырос в питательной среде биогенного бака. Быть может, его родной мир-кузница специализировался на таком выращивании или просто страдал от нехватки рабочих рук при строительстве, отчего и был вынужден пойти на такие меры. Несовершенства, присущие искусственному выращиванию плоти, отразились на сервиторе, потребовав большей степени киборгизации или приведя к жутковатым деформациям тела.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "mmeY114gqYMIhAiN",
+      "_key": "!tables.results!3zyFhDsA5d9QOMAs.mmeY114gqYMIhAiN",
+      "type": "text",
+      "name": "8: Практичная конструкция",
+      "description": "<p>Конструкция сервитора практична и надёжна. Достойное сквата телосложение и отсутствие всяких украшений, кроме обычных клейм мастера показывает методичный подход последнего не хуже чем каждый плотно подогнанный механизм, каждый идеальный стык на обшивке. Обряды обслуживания такого сервитора быстры и просты, а установленное на него тяжелое оружие будет работать идеально.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "QHMXlbJ4fVCeFhnb",
+      "_key": "!tables.results!3zyFhDsA5d9QOMAs.QHMXlbJ4fVCeFhnb",
+      "type": "text",
+      "name": "9: Сервомышечные спазмы",
+      "description": "<p>Недостатки, скрытые в механических компонентах сервитора, порождают неконтролируемые спазмы его усиленных сервоприводами мышц. Эти резкие рывки и подергивания происходят лишь от случая к случаю, и хотя поручать такому сервитору тонкую работу неосторожно, его мышечные отклонения редко переходят во что-то кроме тревожно выглядящих спазмов и движений.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "eNp22zUo236fzckX",
+      "_key": "!tables.results!3zyFhDsA5d9QOMAs.eNp22zUo236fzckX",
+      "type": "text",
+      "name": "10: Чистый лист",
+      "description": "<p>Этот сервитор не имеет почти никаких отличительных особенностей, выглядя, как наиболее типичный представитель своего вида. Несмотря на очевидные следы износа и отметины, оставленные годами службы, он не отмечен никакими дефектами, огрехами или иными приметными чертами.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 4600,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "servitor-deviations",
+      "tableNumber": "3-12",
+      "book": "shield"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -1,0 +1,521 @@
+{
+  "_id": "CD7ZfxF62KbfDwG1",
+  "_key": "!tables!CD7ZfxF62KbfDwG1",
+  "name": "Таблица 9-9 «Осквернения»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 9-9 «Осквернения»</strong> — Базовая книга правил Only War, стр. 300.</p>",
+  "results": [
+    {
+      "_id": "1D34TWcP62TNSsoi",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.1D34TWcP62TNSsoi",
+      "type": "text",
+      "name": "01-10: Дрожь",
+      "description": "<p>персонаж страдает от множества нервных тиков и мелких судорог, не имеющих никаких медицинских причин. Его Ловкость уменьшается на 1к10.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "fuzJn2joJHuoU9Zf",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.fuzJn2joJHuoU9Zf",
+      "type": "text",
+      "name": "11-15: Чёрное сердце",
+      "description": "<p>персонаж становится более жестоким, бездушным и мстительным. Его Товарищество уменьшается на 1к10.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        11,
+        15
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "7L5t7YZy5Y2xtuf0",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.7L5t7YZy5Y2xtuf0",
+      "type": "text",
+      "name": "16-20: Невезение",
+      "description": "<p>всякий раз, когда персонаж использует очко судьбы, бросьте к10. Если выпадет 7-10, очко тратится, не оказывая эффекта.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        16,
+        20
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "7e4j3szFfSniFuOl",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.7e4j3szFfSniFuOl",
+      "type": "text",
+      "name": "21-25: Кожный недуг",
+      "description": "<p>тело персонажа покрывают нарывы, струпья и мокнущие язвы. Он получает штраф -20 на тесты «Обаяния».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        21,
+        25
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "WfGwqEHZkSkZ9rVc",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.WfGwqEHZkSkZ9rVc",
+      "type": "text",
+      "name": "26-30: Глаза ночи",
+      "description": "<p>свет причиняет боль персонажу, и если его глаза не защищены, персонаж получает штраф -10 на все тесты, сделанные на ярком свету.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        26,
+        30
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "chEEfG3u0FLfNlK8",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.chEEfG3u0FLfNlK8",
+      "type": "text",
+      "name": "31-33: Пессимизм",
+      "description": "<p>персонажу трудно сосредоточиться, его мысли приобретают мрачный оттенок и все видится ему в чёрном свете. Его Интеллект уменьшается на 1к10.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        31,
+        33
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "K0zeB5l6KLTRc7ar",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.K0zeB5l6KLTRc7ar",
+      "type": "text",
+      "name": "34-45: Ведьмина метка",
+      "description": "<p>персонаж получает небольшой физический изъян или легко скрываемую мутацию. Она маленькая, но фанатичному охотнику на ведьм или бдительному комиссару хватит и её для того, чтобы отправить персонажа на смерть. Нужно прятать метку получше.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        34,
+        45
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "WoBlRVmuTvDswZ2p",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.WoBlRVmuTvDswZ2p",
+      "type": "text",
+      "name": "46-50: Странная одержимость",
+      "description": "<p>действует как психическое расстройство «Навязчивая идея» (см. выше), но в данном случае завладевшая разумом персонажа идея весьма зловеща или пагубна (например, коллекционирование фаланг пальцев с тел убитых врагов, ритуальная скарификация, нанесение бессмысленных увечий врагам, чтобы «посмотреть, что там внутри» и т. д.).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        46,
+        50
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "lksTt4BoeZWka10z",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.lksTt4BoeZWka10z",
+      "type": "text",
+      "name": "51-55: Ненормальное отвращение",
+      "description": "<p>персонаж чувствует себя плохо, видя, слыша или ощущая запах чего-то совершенно невинного (священные предметы, молитвенники, обнаженная плоть, человеческий смех, свежая еда и т. д.) Встречаясь с вызывающей неприятие вещью, персонаж должен пройти тест Выносливости или получить штраф -10 на все тесты, пока отвратительный ему предмет находится рядом.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        51,
+        55
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "y9Eo8gJG4iu9ZD1J",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.y9Eo8gJG4iu9ZD1J",
+      "type": "text",
+      "name": "56-60: Усыхание",
+      "description": "<p>персонаж становиться слабым и бледным как труп. Его Сила уменьшается на 1к10.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        56,
+        60
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Y4jXu6L4swLayYYc",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.Y4jXu6L4swLayYYc",
+      "type": "text",
+      "name": "61-63: Ночные кошмары",
+      "description": "<p>во снах персонажа терзают демонические видения. Это работает также как расстройство «Ночные кошмары» (см. выше).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        61,
+        63
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "2l1f6SuVp3ZZDwe5",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.2l1f6SuVp3ZZDwe5",
+      "type": "text",
+      "name": "64-70: Слабость",
+      "description": "<p>персонаж постоянно страдает от легких недугов или фантомных болей, а его раны никогда по-настоящему не заживают. Его Выносливость уменьшается на 1к10.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        64,
+        70
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "SY0f9DNL5qtEst3g",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.SY0f9DNL5qtEst3g",
+      "type": "text",
+      "name": "71-75: Недоверчивость",
+      "description": "<p>персонаж не может скрыть недоверия и неприятия, которые он испытывает к окружающим. Он получает штраф -20 на тесты Товарищества, когда имеет дело с незнакомцами.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        71,
+        75
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "PQecT6Na6wL41jgi",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.PQecT6Na6wL41jgi",
+      "type": "text",
+      "name": "76-80: Вялый взгляд",
+      "description": "<p>всё, на что персонаж смотрит достаточно долго, кажется ему тёмным, тусклым и прогнившим. Его Восприятие уменьшается на 1к10.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        76,
+        80
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "3Wl2Nt7KvARrDM8c",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.3Wl2Nt7KvARrDM8c",
+      "type": "text",
+      "name": "81-83: Вкус пепла",
+      "description": "<p>еда и питьё обретают отвратительный вкус и почти не насыщают персонажа. Он ест почти через силу, просто чтобы положить что-то в желудок. Все отрицательные эффекты уровней усталости удваиваются.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        81,
+        83
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "RCQN1xfiev6PvILt",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.RCQN1xfiev6PvILt",
+      "type": "text",
+      "name": "84-90: Кровожадность",
+      "description": "<p>убийственный гнев никогда не покидает разум персонажа. Будучи раненым в бою, он должен пройти тест Силы Воли для того, чтобы позволить врагам сбежать, сдаться или вывести их из строя, вместо того, чтобы поубивать всех до единого (даже если изначально планировалось иное).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        84,
+        90
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "LVT6mVYWPqFukcro",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.LVT6mVYWPqFukcro",
+      "type": "text",
+      "name": "91-93: Провалы в памяти",
+      "description": "<p>персонаж страдает от необъяснимых провалов в памяти. Когда они будут происходить, и что персонаж будет делать во время очередного провала, решать Мастеру.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        91,
+        93
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Ihzrw9XS5ZzDSwMy",
+      "_key": "!tables.results!CD7ZfxF62KbfDwG1.Ihzrw9XS5ZzDSwMy",
+      "type": "text",
+      "name": "94-00: Жуткая зависимость",
+      "description": "<p>персонаж испытывает зависимость от какого-то зловещего и необычного вещества (постоянно хочет поедать лепестки роз, пить кровь или слёзы вдов). Это действует как слабое психическое расстройство «Навязчивая привычка» (см. выше), но эта привычка настолько пугающая, что может вызвать серьезные подозрения, если выплывет наружу.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        94,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d100",
+  "folder": null,
+  "sort": 3400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "malignancies",
+      "tableNumber": "9-9",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

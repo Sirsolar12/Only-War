@@ -1,0 +1,305 @@
+{
+  "_id": "C4K4U1WaD8uSWu1b",
+  "_key": "!tables!C4K4U1WaD8uSWu1b",
+  "name": "Таблица 8-20 «Эффекты резаного критического урона в торс»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-20 «Эффекты резаного критического урона в торс»</strong> — Базовая книга правил Only War, стр. 254.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p>",
+  "results": [
+    {
+      "_id": "hD2uhPBEjQcjOCke",
+      "_key": "!tables.results!C4K4U1WaD8uSWu1b.hD2uhPBEjQcjOCke",
+      "type": "text",
+      "name": "КУ 1: Если персонаж не носит брони на торсе, нанесенный порез причиняет ему…",
+      "description": "<p>Если персонаж не носит брони на торсе, нанесенный порез причиняет ему один уровень усталости. Если на торсе есть броня, ничего не происходит. Повезло!</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "pKPfHHEpt5MtF5Qr",
+      "_key": "!tables.results!C4K4U1WaD8uSWu1b.pKPfHHEpt5MtF5Qr",
+      "type": "text",
+      "name": "КУ 2: Сильный удар проделывает в теле персонажа болезненную дыру. Он получает…",
+      "description": "<p>Сильный удар проделывает в теле персонажа болезненную дыру. Он получает один уровень усталости и будет оглушён на один раунд, если не пройдет средний (+0) тест Выносливости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Kjp1aScR48lNmyWj",
+      "_key": "!tables.results!C4K4U1WaD8uSWu1b.Kjp1aScR48lNmyWj",
+      "type": "text",
+      "name": "КУ 3: Удар срывает немалый кусок кожи с торса персонажа, заставляя его…",
+      "description": "<p>Удар срывает немалый кусок кожи с торса персонажа, заставляя его вскрикнуть. Он оглушён на один раунд. У него откроется кровотечение, если он не пройдет средний (+0) тест Выносливости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "He5FAAw9NtK8cj6b",
+      "_key": "!tables.results!C4K4U1WaD8uSWu1b.He5FAAw9NtK8cj6b",
+      "type": "text",
+      "name": "КУ 4: Удар оставляет на груди персонажа длинную рану, заставляя его согнуться…",
+      "description": "<p>Удар оставляет на груди персонажа длинную рану, заставляя его согнуться вдвое от боли. У него открывается кровотечение, и он оглушён на один раунд.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "qqES8i3gZKGgON1n",
+      "_key": "!tables.results!C4K4U1WaD8uSWu1b.qqES8i3gZKGgON1n",
+      "type": "text",
+      "name": "КУ 5: Из глубоких ран персонажа хлещет столько крови, что становится трудно…",
+      "description": "<p>Из глубоких ран персонажа хлещет столько крови, что становится трудно даже ходить вокруг. Все персонажи, пытающиеся прошагать по этим красным лужам, должны пройти средний (+0) тест Ловкости или быть сбитыми с ног. Сам пострадавший получает 1к10 единиц урона Выносливости и всё ещё страдает от кровотечения.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Q66QxJTStfb8khUF",
+      "_key": "!tables.results!C4K4U1WaD8uSWu1b.Q66QxJTStfb8khUF",
+      "type": "text",
+      "name": "КУ 6: Мощный удар вырезает немалый кусок плоти, и персонаж падает наземь…",
+      "description": "<p>Мощный удар вырезает немалый кусок плоти, и персонаж падает наземь, зажимая свои сочащиеся раны и вопя от боли. Он сбит с ног, страдает от кровотечения и получает 1к10 единиц урона Выносливости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "qik0XYdb20uP9W8A",
+      "_key": "!tables.results!C4K4U1WaD8uSWu1b.qik0XYdb20uP9W8A",
+      "type": "text",
+      "name": "КУ 7: Удар распарывает персонажу живот. Он может попытаться удержать…",
+      "description": "<p>Удар распарывает персонажу живот. Он может попытаться удержать вываливающиеся внутренности при себе одной рукой (если, конечно, рядом не будет врача, что успешным тестом умения «Медика» не сможет перевязать его) или продолжить бой, рискуя тем, что в каждом раунде кишки могут с 20%-й вероятностью вывалиться, что нанесет дополнительно 2к10 единиц урона. Кроме того, персонаж навсегда теряет 1к5 очков Выносливости. У него открывается кровотечение.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "4sVr9337ttYuqCB3",
+      "_key": "!tables.results!C4K4U1WaD8uSWu1b.4sVr9337ttYuqCB3",
+      "type": "text",
+      "name": "КУ 8: Удар с мерзким треском рвет кожу на груди персонажа и превращает мышцы…",
+      "description": "<p>Удар с мерзким треском рвет кожу на груди персонажа и превращает мышцы в кровавое месиво. Персонаж погибнет, если не пройдет средний (+0) тест Выносливости. В случае успеха теста, он просто навсегда потеряет 1к10 единиц Выносливости, будет оглушён на один раунд, а также будет страдать от кровотечения.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Z6FkHy3KPgu7v9nl",
+      "_key": "!tables.results!C4K4U1WaD8uSWu1b.Z6FkHy3KPgu7v9nl",
+      "type": "text",
+      "name": "КУ 9: Удар рассекает персонажа от глотки до паха, разбрасывая вокруг кишки и…",
+      "description": "<p>Удар рассекает персонажа от глотки до паха, разбрасывая вокруг кишки и другие потроха. Несчастный довольно-таки мёртв.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "glFwjm1QJBRVVSjw",
+      "_key": "!tables.results!C4K4U1WaD8uSWu1b.glFwjm1QJBRVVSjw",
+      "type": "text",
+      "name": "КУ 10+: Происходит описанное выше, но кроме того все вокруг заливает кровища…",
+      "description": "<p>Происходит описанное выше, но кроме того все вокруг заливает кровища. До конца боя любой, кто будет пытаться передвигаться в пределах четырех метров от трупа, должен будет пройти средний (+0) тест Ловкости или быть сбитым с ног.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 2200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "crit-rending-body",
+      "tableNumber": "8-20",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

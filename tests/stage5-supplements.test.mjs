@@ -164,7 +164,8 @@ describe("Stage 5 (v0.5.0): Hammer of the Emperor & Shield of Humanity Supplemen
     assert.ok(servitors.length >= 8);
 
     const tables = readPackDocs("tables");
-    const gearFlaws = tables.find(t => t.name.includes("Табл. 3-23"));
+    const gearFlaws = tables.find(t => t.flags?.["only-war"]?.rulebookTable === "model-gear-flaws");
+    assert.equal(gearFlaws.name, "Таблица 3-23 «Недостатки разных моделей снаряжения» (Молот Императора)");
     assert.ok(gearFlaws);
     assert.equal(gearFlaws.formula, "1d5");
     assert.equal(gearFlaws.results.length, 5);

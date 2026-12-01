@@ -1,0 +1,305 @@
+{
+  "_id": "Pufb2EgillWncSwt",
+  "_key": "!tables!Pufb2EgillWncSwt",
+  "name": "Таблица 4-7 «Асы» (Братья по оружию)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 4-7 «Асы»</strong> — Братья по оружию.</p>",
+  "results": [
+    {
+      "_id": "6IOhdxWEQi5Q5yib",
+      "_key": "!tables.results!Pufb2EgillWncSwt.6IOhdxWEQi5Q5yib",
+      "type": "text",
+      "name": "1: Беспощадный стрелок",
+      "description": "<p>массированным огнём ас может пробить даже самую надёжную защиту. При стрельбе короткой или длинной очередью, каждое нанесённое асом последующее попадание после первого, получает +1 к бронебойности (до максимума в +5 для шестого и последующих попаданий).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "SoHer6irYgI1LVoG",
+      "_key": "!tables.results!Pufb2EgillWncSwt.SoHer6irYgI1LVoG",
+      "type": "text",
+      "name": "2: Ведущий звена",
+      "description": "<p>этот ас прекрасно умеет действовать в составе звена из нескольких машин. Он получает одного товарища-ведомого на отдельном самолёте, который может принимать общие приказы.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "cNUwXsP82MnhaOP5",
+      "_key": "!tables.results!Pufb2EgillWncSwt.cNUwXsP82MnhaOP5",
+      "type": "text",
+      "name": "3: Глаз мстителя",
+      "description": "<p>у аса намётанный на слабые места самолётов глаз. Он получает талант «Глаз мстителя» (в дальнем бою он может потратить очко судьбы для того, чтобы урон и бронебойность атаки возросли на Х, где Х – количество ступеней успеха, набранных в броске на попадание).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "CE1TGLL2d6ZTaUbk",
+      "_key": "!tables.results!Pufb2EgillWncSwt.CE1TGLL2d6ZTaUbk",
+      "type": "text",
+      "name": "4: Киберуправление",
+      "description": "<p>благодаря вживлённым имплантатам, ас становится почти одним целым со своей машиной. Персонажас получает блок мыслеуправления хорошего качества (+10 к «Управлению», «Пользованию техники», «Логике», «Сбору информации», Дальнему бою и общению с машинными духами).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "BNajl0nP3pC5OERt",
+      "_key": "!tables.results!Pufb2EgillWncSwt.BNajl0nP3pC5OERt",
+      "type": "text",
+      "name": "5: Король неба",
+      "description": "<p>в воздухе этому лётчику нет равных. Он получает умение «Управление (Воздушная техника) (Лов)+30» и талант «Мастерство» к нему.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "llyiEF12E0aQUKhP",
+      "_key": "!tables.results!Pufb2EgillWncSwt.llyiEF12E0aQUKhP",
+      "type": "text",
+      "name": "6: Лихач",
+      "description": "<p>этот пилот известен фигурами высшего пилотажа и удивительными боевыми манёврами, которые всегда сходят ему с рук. Персонаж получает талант «Лихач» (Когда персонаж проваливает тест «Управления», он может потратить очко судьбы на то, чтобы уменьшить количество ступеней провала на величину своего бонуса Ловкости).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "hMa9t7xZJYRvADey",
+      "_key": "!tables.results!Pufb2EgillWncSwt.hMa9t7xZJYRvADey",
+      "type": "text",
+      "name": "7: Мастер таранов",
+      "description": "<p>ас прославился безрассудными таранами и умением переживать их. Он может применять описанное в «Базовой книге правил» действие «На таран!» и сам получает только половину урона от тарана, который проводит.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "eUuSI2ZyqslHmO5C",
+      "_key": "!tables.results!Pufb2EgillWncSwt.eUuSI2ZyqslHmO5C",
+      "type": "text",
+      "name": "8: Мрачный жнец",
+      "description": "<p>сражаясь с лётчиками Аэронавтики, этот ас набил внушительный боевой счёт. Считается, что он обладает количеством отметок за убийства, достаточным, чтобы считаться убийцей (благодаря чему получает +1 к бронебойности орудий и бонус +10 к тестам Интеллекта и Восприятия, когда ведёт бой с лётчиками Аэронавтики). По решению ведущего, ас может сжечь очко судьбы, чтобы обладать количеством отметок за убийства, достаточным, чтобы считаться истребителем (благодаря чему будет впадать в праведный гнев, выбрасывая 9 или 10 при определении урона).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "u2gX1VZHghiotHJ1",
+      "_key": "!tables.results!Pufb2EgillWncSwt.u2gX1VZHghiotHJ1",
+      "type": "text",
+      "name": "9: Резкий поворот",
+      "description": "<p>искусство аса такого, что даже не сумев уйти из-под вражеского огня, он может попутать карты неприятелю. Если ас предпринимает вираж, но проваливает тест меньше, чем на три ступени, стрельба попадает в ту сторону самолёта (лоб, борта, корма), которую выберет ас, а не в ту, куда была нацелена изначально.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ziQtXSifunUcDMMQ",
+      "_key": "!tables.results!Pufb2EgillWncSwt.ziQtXSifunUcDMMQ",
+      "type": "text",
+      "name": "10: Стервятник Фортуны",
+      "description": "<p>этот пилот будто бы притягивает удачу – когда везет кому-то поблизости, везёт и ему. Всякий раз, когда кто-то из игровых персонажей тратит очко судьбы, ас (если присутствует в этой сцене) получает временное очко судьбы, которое может потратить (но не сжечь) в ходе текущей сцены. Всякий раз, когда кто-то из игровых персонажей сжигает очко судьбы, ас (если присутствует в текущей сцене) получает постоянное очко судьбы.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 6100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "enemy-aces",
+      "tableNumber": "4-7",
+      "book": "brothers"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

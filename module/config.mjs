@@ -263,6 +263,20 @@ ONLY_WAR.VEHICLE_HIT_LOCATIONS = {
   turret:        { label: "ONLY_WAR.VehicleLocation.turret",        min: 81, max: 100 }
 };
 
+/** Vehicle faults / «поломки» (Core pp. 274-276). */
+ONLY_WAR.VEHICLE_FAULTS = {
+  motiveImpaired:     "ONLY_WAR.VehicleFault.motiveImpaired",
+  motiveCrippled:     "ONLY_WAR.VehicleFault.motiveCrippled",
+  motiveDestroyed:    "ONLY_WAR.VehicleFault.motiveDestroyed",
+  weaponLocked:       "ONLY_WAR.VehicleFault.weaponLocked",
+  turretLocked:       "ONLY_WAR.VehicleFault.turretLocked",
+  weaponDisabled:     "ONLY_WAR.VehicleFault.weaponDisabled",
+  weaponDestroyed:    "ONLY_WAR.VehicleFault.weaponDestroyed",
+  targetingDestroyed: "ONLY_WAR.VehicleFault.targetingDestroyed",
+  fireDamaged:        "ONLY_WAR.VehicleFault.fireDamaged",
+  vehicleDestroyed:   "ONLY_WAR.VehicleFault.vehicleDestroyed"
+};
+
 /** Availability & Logistics Modifiers (Table 6-2) */
 ONLY_WAR.AVAILABILITIES = {
   ubiquitous:    { label: "ONLY_WAR.Availability.ubiquitous",    logisticsModifier: 70 },

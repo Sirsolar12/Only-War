@@ -1008,7 +1008,12 @@
       "carpetBomb": "Carpet Bombing",
       "passengers": "Passenger Compartment",
       "embark": "Embark",
-      "disembark": "Disembark"
+      "disembark": "Disembark",
+      "evasivePenalty": "All attacks against the vehicle and all shooting from it suffer {penalty} until the start of its next turn.",
+      "skimmerCrash": "Failed by 5+ degrees: the skimmer crashes (see Crashes, p. 273).",
+      "walkerTopples": "Failed by 5+ degrees: the walker topples (see Toppling, p. 273).",
+      "lossOfControl": "Loss of Control",
+      "lossOfControlMove": "On its next turn the vehicle must move tactical speed + 1d10 metres in this direction; a collision counts as ramming with full damage, and crew must pass a Toughness (+0) test or be Stunned for 1 round."
     },
     "Dialog": {
       "roll": "Roll d100",
@@ -1253,7 +1258,12 @@
       "spawnCompanion": "Spawn / Open Companion",
       "size": "Size",
       "reactionsLeft": "Reactions",
-      "liveFilter": "Filter..."
+      "liveFilter": "Filter...",
+      "vehicleDamage": "Damage",
+      "operatePenalty": "Operate tests",
+      "armourLoss": "Armour lost (front / side / rear)",
+      "tacticalSpeedLoss": "Tactical speed lost",
+      "vehicleStatus": "Status"
     },
     "Phenomena": {
       "darkForeboding": {
@@ -1715,7 +1725,7 @@
       "effectTarget": "Target Attribute",
       "applyEffectBtn": "Create Effect",
       "browserTitle": "Smart Compendium Browser & RollTable Generator",
-      "searchPlaceholder": "Search across all 1,438 documents…",
+      "searchPlaceholder": "Search all system compendium documents…",
       "searchBtn": "Search",
       "rollTableGen": "Instant RollTable Generator",
       "createTableBtn": "Create RollTable"
@@ -1731,6 +1741,99 @@
     },
     "CombatStance": {
       "overwatch": "Overwatch"
+    },
+    "VehicleFault": {
+      "motiveImpaired": "Motive Systems Impaired",
+      "motiveCrippled": "Motive Systems Crippled",
+      "motiveDestroyed": "Motive Systems Destroyed",
+      "weaponLocked": "Weapon Locked",
+      "turretLocked": "Turret Locked",
+      "weaponDisabled": "Weapon Disabled",
+      "weaponDestroyed": "Weapon Destroyed",
+      "targetingDestroyed": "Targeting Systems Destroyed",
+      "fireDamaged": "Fire Damaged",
+      "vehicleDestroyed": "Vehicle Destroyed"
+    },
+    "Critical": {
+      "table": "Table",
+      "level": "Crit",
+      "righteousFuryNote": "Righteous Fury: effects apply but do not count as Critical Damage",
+      "death": "Death (a Fate Point may be burned to survive)",
+      "mayKill": "May be fatal",
+      "requiresTest": "Test required",
+      "test": "Test",
+      "fatigue": "Fatigue: +{n}",
+      "stun": "Stunned: {n} round(s)",
+      "prone": "Knocked Prone",
+      "bleeding": "Blood Loss",
+      "onFire": "Catches fire",
+      "unconscious": "Unconscious",
+      "blinded": "Blinded",
+      "deafened": "Deafened",
+      "halfAction": "Only a single Half Action on the next turn",
+      "drop": "Drops whatever is held in that hand",
+      "charDamage": "{char} Damage: {n}",
+      "charLoss": "{char} permanently reduced by {n}",
+      "charSet": "{char} becomes {n}",
+      "charHalved": "Halved: {char}",
+      "penalty": "Penalty",
+      "knockback": "Knocked back {n} m",
+      "gmAdjudication": "Other consequences per the row text (GM adjudicates)",
+      "applied": "Critical Effect applied",
+      "noMechanicalEffect": "No mechanical effect.",
+      "Duration": {
+        "permanent": "permanent",
+        "medicae": "until medical attention",
+        "scene": "until the end of the scene",
+        "untilRecovered": "until recovered",
+        "rounds": "{n} round(s)",
+        "hours": "{n} hour(s)",
+        "days": "{n} day(s)"
+      },
+      "Limb": {
+        "useless": "Useless",
+        "broken": "Broken",
+        "lost": "Lost"
+      },
+      "Part": {
+        "hand": "hand",
+        "arm": "arm",
+        "foot": "foot",
+        "leg": "leg",
+        "eye": "eye"
+      },
+      "Movement": {
+        "half": "Movement halved",
+        "noRunCharge": "Cannot Run or Charge",
+        "oneMetre": "Movement limited to 1 m per action"
+      },
+      "Scope": {
+        "arm": "tests using the arm",
+        "allButT": "all tests except Toughness",
+        "wsBs": "Weapon Skill and Ballistic Skill",
+        "perInt": "Perception and Intelligence"
+      },
+      "Vehicle": {
+        "exploded": "The vehicle explodes and is destroyed",
+        "fault": "Fault",
+        "onFire": "Fire! (Table 8-32 at the end of each round)",
+        "outOfControl": "Loss of Control",
+        "immobilised": "Immobilised",
+        "armourLoss": "{facing} armour reduced by {n}",
+        "speedLoss": "Tactical speed reduced by {n}",
+        "weaponPenalty": "Penalty to the weapon's attacks",
+        "jam": "The weapon jams",
+        "turretBreached": "Turret hits now count as rear hits",
+        "openTopped": "The vehicle gains the Open-Topped trait",
+        "fireCheck": "Fire",
+        "fireDetonation": "detonation! 8 Critical Damage"
+      }
+    },
+    "VehicleDamageState": {
+      "undamaged": "Undamaged",
+      "light": "Lightly Damaged",
+      "heavy": "Heavily Damaged",
+      "critical": "Critically Damaged"
     }
   }
 }

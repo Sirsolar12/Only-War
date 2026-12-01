@@ -1,0 +1,170 @@
+{
+  "_id": "gsS6eKOvpz9QGuUq",
+  "_key": "!tables!gsS6eKOvpz9QGuUq",
+  "name": "Таблица 3-23 «Недостатки разных моделей снаряжения» (Молот Императора)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-23 «Недостатки разных моделей снаряжения»</strong> — Молот Императора, стр. 76.</p><p>В таблице пять результатов: бросайте 1к5.</p>",
+  "results": [
+    {
+      "_id": "Hil2NHGDEFHLIlev",
+      "_key": "!tables.results!gsS6eKOvpz9QGuUq.Hil2NHGDEFHLIlev",
+      "type": "text",
+      "name": "1: Неизменная модель",
+      "description": "<p>тесты снабжения, предпринятые для того, чтобы добыть этот предмет хорошего или высшего качества получают штраф -10 в дополнение к любым другим модификаторам.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "TANq2g744XPq46I4",
+      "_key": "!tables.results!gsS6eKOvpz9QGuUq.TANq2g744XPq46I4",
+      "type": "text",
+      "name": "2: Необязательные побрякушки",
+      "description": "<p>вес предмета увеличивается на 2 кг.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "CSByPmJ6Q35ZMsOA",
+      "_key": "!tables.results!gsS6eKOvpz9QGuUq.CSByPmJ6Q35ZMsOA",
+      "type": "text",
+      "name": "3: Забытая конструкция",
+      "description": "<p>персонажи получают штраф -30 на тесты «Технологии» или иного подходящего умения, предпринятые для того, чтобы починить сломанный или вышедший из строя предмет.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "bew8C478kRFlaZ4I",
+      "_key": "!tables.results!gsS6eKOvpz9QGuUq.bew8C478kRFlaZ4I",
+      "type": "text",
+      "name": "4: Извращенная модель",
+      "description": "<p>если этот предмет – среднего качества, он считается предметом низшего качества.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "x4WJjzX9jPUm9lgF",
+      "_key": "!tables.results!gsS6eKOvpz9QGuUq.x4WJjzX9jPUm9lgF",
+      "type": "text",
+      "name": "5: Капризный предмет",
+      "description": "<p>всякий раз, когда персонаж использует предмет в ходе теста, бросьте к10. Если выпадет единичка, предмет накладывает штраф -10 на тест (в дополнение к любым другим модификаторам). Если такая особенность не подходит этой вещи, перебрасывайте этот результат.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d5",
+  "folder": null,
+  "sort": 3800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "model-gear-flaws",
+      "tableNumber": "3-23",
+      "book": "hammer"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

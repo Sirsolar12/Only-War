@@ -28,7 +28,7 @@ export function buildRollTableFromLines(title = "Случайная таблиц
 }
 
 /**
- * Stage 11 — Unified Smart Compendium Browser (all 1,438 docs) + Instant RollTable Generator (`ApplicationV2`).
+ * Stage 11 — Unified Smart Compendium Browser (all system compendium docs) + Instant RollTable Generator (`ApplicationV2`).
  */
 export default class CompendiumBrowserApp extends HandlebarsApplicationMixin(ApplicationV2) {
   constructor(options = {}) {

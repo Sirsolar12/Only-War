@@ -1,0 +1,305 @@
+{
+  "_id": "5A3CfAKk3Gdi2zPV",
+  "_key": "!tables!5A3CfAKk3Gdi2zPV",
+  "name": "Таблица 4-8 «Самолёты асов» (Братья по оружию)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 4-8 «Самолёты асов»</strong> — Братья по оружию.</p>",
+  "results": [
+    {
+      "_id": "uUORg8DREl0KPrWy",
+      "_key": "!tables.results!5A3CfAKk3Gdi2zPV.uUORg8DREl0KPrWy",
+      "type": "text",
+      "name": "1: Верный друг",
+      "description": "<p>ас летал на этой машине годами, знает её как никто другой и умеет воевать осторожно. Ас может потратить очко судьбы, чтобы снизить урон, полученный своим самолётом в этом ходу на 2к10.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "uA2dy7xrCR13G1Jm",
+      "_key": "!tables.results!5A3CfAKk3Gdi2zPV.uA2dy7xrCR13G1Jm",
+      "type": "text",
+      "name": "2: Гневливый машинный дух",
+      "description": "<p>машинный дух или обитающий внутри самолёта демон отличается скверным нравом и не терпит урона своему вместилищу. Если самолёт потеряет половину прочности, его маневренность возрастёт на +10, а наносимый урон и бронебойность – на +Х, где Х равен количеству оставшихся у аса очков судьбы.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "zCOQeePUHNyqnhFc",
+      "_key": "!tables.results!5A3CfAKk3Gdi2zPV.zCOQeePUHNyqnhFc",
+      "type": "text",
+      "name": "3: Двигатели необычного класса",
+      "description": "<p>этот самолёт оснащён нетипичными для него двигателями с изменяемым направлением тяги или реактивными двигателями. Этот самолёт может переключаться между режимами глиссера и самолета. Если он и так это мог, он получает +5 к маневренности.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "XXc5hXCevtuUVgmS",
+      "_key": "!tables.results!5A3CfAKk3Gdi2zPV.XXc5hXCevtuUVgmS",
+      "type": "text",
+      "name": "4: Защитное поле",
+      "description": "<p>благодаря генератору отражающего поля, очередной орочьей поделке или влиянию Варпа в полёте эту машину окутывает защитная сфера. Самолёт получает защитное поле среднего качества с уровнем защиты 30.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "4SrWmBpR0MnYTID6",
+      "_key": "!tables.results!5A3CfAKk3Gdi2zPV.4SrWmBpR0MnYTID6",
+      "type": "text",
+      "name": "5: Исцеляющийся зверь",
+      "description": "<p>этот самолёт способен залечивать свои раны – благодаря встроенным системам саморемонта, бортовому машиноведу, команде гротов-механиков или буквально заращивая пробоины демонической плотью. Самолёт аса получает особенность «Саморемонт» и восстанавливает 1к5 единиц прочности, если не получал попаданий в этом ходу.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "lirKmbN7ZxiG37vq",
+      "_key": "!tables.results!5A3CfAKk3Gdi2zPV.lirKmbN7ZxiG37vq",
+      "type": "text",
+      "name": "6: Невидимка",
+      "description": "<p>этот самолёт оснащён средствами вокс-электронной маскировки, укрыт пологом колдовских заклинаний или странными устройствами зеленокожих механьяков. Все попытки обнаружить самолёт при помощи авгуров, орбитальных ауспиций, сканеров и радаров, получают штраф -30.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "frm6kkHlpa70GxYM",
+      "_key": "!tables.results!5A3CfAKk3Gdi2zPV.frm6kkHlpa70GxYM",
+      "type": "text",
+      "name": "7: Распределённая броня",
+      "description": "<p>у этого самолёта нет слабых мест, и толщина задней брони не уступает лобовой. Показатель очков брони во лбу также распространяется на борта и корму.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "wLIOs3x1NKXBO4NJ",
+      "_key": "!tables.results!5A3CfAKk3Gdi2zPV.wLIOs3x1NKXBO4NJ",
+      "type": "text",
+      "name": "8: Сервопилот",
+      "description": "<p>в этот самолёт встроен пилотирующий сервитор и простой когитатор, способный помогать пилоту. Если ас будет убит или по каким-либо причинам выйдет из строя, самолёт попытается сам вернуться на аэродром, с которого взлетал. Считается, что сервопилот имеет Ловкость 35 и умение «Управление (Воздушная техника)+10». У орков вместо сервитора может быть шайка гротов-помощников, а у слуг Хаоса – скованная внутри демоническая сущность.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "jopWjlexWorbej5x",
+      "_key": "!tables.results!5A3CfAKk3Gdi2zPV.jopWjlexWorbej5x",
+      "type": "text",
+      "name": "9: Стремительный и свирепый",
+      "description": "<p>в скорости этому самолёту нет равных. Он получает особенность «Форсаж». Если у него уже была такая особенность, вся успешная стрельба с этого самолёта получает две дополнительные ступени успеха.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Wq97kM3p24mOyCSI",
+      "_key": "!tables.results!5A3CfAKk3Gdi2zPV.Wq97kM3p24mOyCSI",
+      "type": "text",
+      "name": "10: Хамелеон",
+      "description": "<p>в силу уникального хамелеолинового покрытия или тёмного колдовства, этот самолёт почти невозможно разглядеть. Он получает бонус +20 к «Скрытности», а вся стрельба по нему получает штраф -20.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 6200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "enemy-ace-aircraft",
+      "tableNumber": "4-8",
+      "book": "brothers"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

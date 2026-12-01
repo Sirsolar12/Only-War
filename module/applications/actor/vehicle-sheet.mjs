@@ -4,11 +4,11 @@ import { evaluateD100 } from "../../helpers/rules.mjs";
 import {
   computeCarpetBombChain,
   computeDisembarkPositions,
-  lookupOutOfControlTable823,
   resolveGForceTest,
   resolveRamOrTankShock,
   resolveWatercraftHullBreach
 } from "../../helpers/vehicle-combat.mjs";
+import { lookupLossOfControl } from "../../helpers/critical-effects.mjs";
 import BaseOnlyWarActorSheet from "./base-actor-sheet.mjs";
 
 /**
@@ -134,7 +134,7 @@ export default class VehicleSheet extends BaseOnlyWarActorSheet {
     if (!slot) return;
 
     const crewActor = slot.actorUuid ? await fromUuid(slot.actorUuid) : null;
-    const manMod = this.actor.system.effectiveManoeuvrability ?? 0;
+    const manMod = this.actor.system.operateModifier ?? this.actor.system.effectiveManoeuvrability ?? 0;
 
     if (crewActor) {
       await crewActor.rollSkill(slot.skillKey || "operate", { situationalMod: manMod });
@@ -167,7 +167,7 @@ export default class VehicleSheet extends BaseOnlyWarActorSheet {
     const manoeuvreKey = target?.dataset?.manoeuvre || select?.value || "accelerate";
     const manDef = ONLY_WAR.AERIAL_MANOEUVRES[manoeuvreKey] ?? ONLY_WAR.AERIAL_MANOEUVRES.accelerate;
     const manLabel = game.i18n.localize(manDef.label);
-    const manMod = (this.actor.system.effectiveManoeuvrability ?? 0)
+    const manMod = (this.actor.system.operateModifier ?? this.actor.system.effectiveManoeuvrability ?? 0)
       + Number(this.actor.system.flight?.angleBonus ?? 0)
       + Number(this.actor.system.flight?.gForcePenalty ?? 0)
       + Number(manDef.modifier ?? 0);
@@ -260,29 +260,71 @@ export default class VehicleSheet extends BaseOnlyWarActorSheet {
     return actor;
   }
 
+  /**
+   * Roll a test for a crew slot — the assigned crew Actor's Skill/Characteristic, or the slot's fallback target.
+   * @returns {Promise<{success:boolean, dos:number, dof:number}|null>}
+   */
+  async _rollCrewSlotTest(slot, { skillKey = null, characteristic = null, modifier = 0, label = "" } = {}) {
+    const crewActor = slot?.actorUuid ? await fromUuid(slot.actorUuid) : null;
+    if (crewActor) {
+      const msg = characteristic
+        ? await crewActor.rollCharacteristic(characteristic, { situationalMod: modifier, skipDialog: true, difficulty: "challenging" })
+        : await crewActor.rollSkill(skillKey || slot.skillKey || "operate", { situationalMod: modifier, skipDialog: true });
+      const state = msg?.getFlag?.("only-war", "state");
+      if (!state) return null;
+      return { success: Boolean(state.success), dos: Number(state.dos ?? 0), dof: Number(state.dof ?? 0) };
+    }
+    const effectiveTarget = Math.max(1, Math.min(100, Number(slot?.fallbackTarget || 35) + modifier));
+    const roll = await new Roll("1d100").evaluate();
+    const outcome = evaluateD100(roll.total, effectiveTarget);
+    const content = await foundry.applications.handlebars.renderTemplate(
+      "systems/only-war/templates/chat/test-card.hbs",
+      {
+        title: `${this.actor.name} — ${label || slot?.label || slot?.role || ""}`,
+        subtitle: `${modifier >= 0 ? `+${modifier}` : modifier}`,
+        rollTotal: roll.total,
+        effectiveTarget,
+        ...outcome,
+        breakdown: [],
+        canFateReroll: false
+      }
+    );
+    await roll.toMessage({ speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor }), content });
+    return { success: Boolean(outcome.success), dos: Number(outcome.dos ?? 0), dof: Number(outcome.dof ?? 0) };
+  }
+
+  /**
+   * Evasive Manoeuvring (Core p. 270): full action, move at tactical speed, Ordinary (+0) Operate test.
+   * Each DoS imposes −10 on attacks against the vehicle (and on its own shooting) until its next turn.
+   * Failing by 5+ DoF: tracked/wheeled lose control (Table 8-29), skimmers crash, walkers topple.
+   */
   static async #onEvasiveManoeuvre() {
     const slot = this.actor.system.crew?.[0];
-    const manMod = this.actor.system.effectiveManoeuvrability ?? 0;
-    const crewActor = slot?.actorUuid ? await fromUuid(slot.actorUuid) : null;
-    let success = false;
-    if (crewActor) {
-      const msg = await crewActor.rollSkill(slot.skillKey || "operate", { situationalMod: manMod, skipDialog: true });
-      success = Boolean(msg?.getFlag("only-war", "state")?.success);
-    } else {
-      const roll = await new Roll("1d100").evaluate();
-      success = roll.total <= Math.max(1, Math.min(100, Number(slot?.fallbackTarget || 35) + manMod));
+    const label = game.i18n.localize("ONLY_WAR.Vehicle.evasiveManoeuvre");
+    const result = await this._rollCrewSlotTest(slot, { modifier: this.actor.system.operateModifier ?? 0, label });
+    if (!result) return;
+    const lines = [];
+    if (result.success) {
+      const penalty = -10 * Math.max(1, result.dos);
+      lines.push(game.i18n.localize("ONLY_WAR.Vehicle.evasivePenalty", { penalty }));
+    } else if (result.dof >= 5) {
+      const loco = this.actor.system.locomotion;
+      if (this.actor.system.category === "skimmer" || loco === "skimmer") {
+        lines.push(game.i18n.localize("ONLY_WAR.Vehicle.skimmerCrash"));
+      } else if (this.actor.system.category === "walker" || loco === "walker") {
+        lines.push(game.i18n.localize("ONLY_WAR.Vehicle.walkerTopples"));
+      } else {
+        await this.actor.update({ "system.status.outOfControl": true });
+        const d5 = await new Roll("1d5").evaluate();
+        const ooc = lookupLossOfControl(d5.total);
+        lines.push(`${game.i18n.localize("ONLY_WAR.Vehicle.lossOfControl")} (${ooc.tableNumber}, 1к5 = ${ooc.roll}): ${ooc.text}`);
+        lines.push(game.i18n.localize("ONLY_WAR.Vehicle.lossOfControlMove"));
+      }
     }
-
-    if (!success) {
-      const d10 = await new Roll("1d10").evaluate();
-      const ooc = lookupOutOfControlTable823(d10.total);
-      const updates = { "system.status.outOfControl": true };
-      if (ooc.immobilised) updates["system.status.immobilised"] = true;
-      if (ooc.nextSpeedState) updates["system.speed.currentState"] = ooc.nextSpeedState;
-      await this.actor.update(updates);
+    if (lines.length) {
       await ChatMessage.implementation.create({
         speaker: ChatMessage.implementation.getSpeaker({ actor: this.actor }),
-        content: `<div class="only-war ow-chat-card"><header class="ow-card-header"><h3>${this.actor.name} — ${ooc.title} (${d10.total})</h3></header></div>`
+        content: `<div class="only-war ow-chat-card"><header class="ow-card-header"><h3>${this.actor.name} — ${label}</h3></header>${lines.map(l => `<p>${l}</p>`).join("")}</div>`
       });
     }
   }
@@ -301,22 +343,44 @@ export default class VehicleSheet extends BaseOnlyWarActorSheet {
     });
   }
 
+  /**
+   * Fight the fire (Core p. 273, «Пожар!»): full action, Hard (−20) Agility test (the −20 for being inside a
+   * burning vehicle is already included). Success puts the fire out and the vehicle gains «Последствия пожара».
+   * Watercraft: a successful damage-control test also reduces sinking progress.
+   */
   static async #onDamageControl() {
     if (!this.isEditable) return;
-    const updates = {
-      "system.status.onFire": false,
-      "system.status.outOfControl": false
-    };
-    if (this.actor.system.sinkingProgress > 0) {
-      const res = resolveWatercraftHullBreach({
-        currentSinkingProgress: this.actor.system.sinkingProgress,
+    const sys = this.actor.system;
+    const slot = sys.crew?.[0];
+    const updates = {};
+    if (sys.status.onFire) {
+      const result = await this._rollCrewSlotTest(slot, {
+        characteristic: "ag",
+        modifier: -20,
+        label: game.i18n.localize("ONLY_WAR.Vehicle.damageControl")
+      });
+      if (result?.success) {
+        updates["system.status.onFire"] = false;
+        updates["system.status.fireRounds"] = 0;
+        updates["system.damage.faults.fireDamaged"] = true;
+        if (sys.sinkingProgress > 0) {
+          updates["system.sinkingProgress"] = resolveWatercraftHullBreach({
+            currentSinkingProgress: sys.sinkingProgress,
+            hullBreached: false,
+            damageControlSuccess: true
+          }).sinkingProgress;
+        }
+      }
+    } else if (sys.sinkingProgress > 0) {
+      updates["system.sinkingProgress"] = resolveWatercraftHullBreach({
+        currentSinkingProgress: sys.sinkingProgress,
         hullBreached: false,
         damageControlSuccess: true
-      });
-      updates["system.sinkingProgress"] = res.sinkingProgress;
+      }).sinkingProgress;
     }
-    await this.actor.update(updates);
+    if (Object.keys(updates).length) await this.actor.update(updates);
   }
+
 
   static async #onEmbarkSelected() {
     if (!this.isEditable) return;

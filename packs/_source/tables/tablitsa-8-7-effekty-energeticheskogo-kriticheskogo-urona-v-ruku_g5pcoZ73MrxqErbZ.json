@@ -1,0 +1,305 @@
+{
+  "_id": "g5pcoZ73MrxqErbZ",
+  "_key": "!tables!g5pcoZ73MrxqErbZ",
+  "name": "Таблица 8-7 «Эффекты энергетического критического урона в руку»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-7 «Эффекты энергетического критического урона в руку»</strong> — Базовая книга правил Only War, стр. 254.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p>",
+  "results": [
+    {
+      "_id": "02NkAQiTqei5AMuZ",
+      "_key": "!tables.results!g5pcoZ73MrxqErbZ.02NkAQiTqei5AMuZ",
+      "type": "text",
+      "name": "КУ 1: Попадание в руку персонажа вызывает неконтролируемый спазм. Все тесты…",
+      "description": "<p>Попадание в руку персонажа вызывает неконтролируемый спазм. Все тесты, связанные с этой рукой, получают штраф -30 на 1к5 раундов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "eZKBNeVbh3s2WBNl",
+      "_key": "!tables.results!g5pcoZ73MrxqErbZ.eZKBNeVbh3s2WBNl",
+      "type": "text",
+      "name": "КУ 2: Рука персонажа содрогается, когда по ней от кончиков пальцев до плеча…",
+      "description": "<p>Рука персонажа содрогается, когда по ней от кончиков пальцев до плеча проноситься поток энергии. Рука бесполезна на 1к5 раундов, а персонаж получает один уровень усталости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "oe1GoVRxNtqSqooM",
+      "_key": "!tables.results!g5pcoZ73MrxqErbZ.oe1GoVRxNtqSqooM",
+      "type": "text",
+      "name": "КУ 3: На руке отпечатывается поверхностный ожог, причиняющий, однако, немалую…",
+      "description": "<p>На руке отпечатывается поверхностный ожог, причиняющий, однако, немалую боль. В своем следующем раунде персонаж может совершить только одно частичное действие и получает 1к5 уровней усталости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "OPvtWI1i3duJ6xox",
+      "_key": "!tables.results!g5pcoZ73MrxqErbZ.OPvtWI1i3duJ6xox",
+      "type": "text",
+      "name": "КУ 4: Шок временно лишает персонажа контроля над своим телом. Он оглушён на…",
+      "description": "<p>Шок временно лишает персонажа контроля над своим телом. Он оглушён на один раунд и сбит с ног. Рука будет бесполезна ещё 1к10 раундов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "MqCPZ4t4YVW3Jbzj",
+      "_key": "!tables.results!g5pcoZ73MrxqErbZ.MqCPZ4t4YVW3Jbzj",
+      "type": "text",
+      "name": "КУ 5: Волна огня проходит по руке персонажа, оглушая его на один раунд. Сама…",
+      "description": "<p>Волна огня проходит по руке персонажа, оглушая его на один раунд. Сама рука будет бесполезна до тех пор, пока персонаж не получит медпомощь.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "GYmaJ2e91tGlhXlg",
+      "_key": "!tables.results!g5pcoZ73MrxqErbZ.GYmaJ2e91tGlhXlg",
+      "type": "text",
+      "name": "КУ 6: Броня и одежда на руке персонажа вспыхивают, а его пальцы временно…",
+      "description": "<p>Броня и одежда на руке персонажа вспыхивают, а его пальцы временно сплавляются воедино. Персонаж получает 1к5 единиц урона Ближнему и Дальнему бою, 1к5 уровней усталости и обязан преуспеть в среднем (+0) тесте Выносливости, иначе навсегда потеряет возможность использовать кисть.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "XVkijZuAYeGbrGiL",
+      "_key": "!tables.results!g5pcoZ73MrxqErbZ.XVkijZuAYeGbrGiL",
+      "type": "text",
+      "name": "КУ 7: С отвратительным звуком костный мозг в руке персонажа вскипает, ломая…",
+      "description": "<p>С отвратительным звуком костный мозг в руке персонажа вскипает, ломая или кроша кости. Рука персонажа сломана и до тех пор, пока ему не будет оказана медпомощь, считается, что у него только одна рука. Также персонаж получает оглушение на один раунд и 1к5 уровней усталости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "sKzTXOEU1Pj7CcD2",
+      "_key": "!tables.results!g5pcoZ73MrxqErbZ.sKzTXOEU1Pj7CcD2",
+      "type": "text",
+      "name": "КУ 8: Жар обугливает кожу и мышцы, отрывая их от конечности, обнажая…",
+      "description": "<p>Жар обугливает кожу и мышцы, отрывая их от конечности, обнажая отвратительное липкое месиво костей и сухожилий. Жертва должна пройти средний (+0) тест Выносливости или получить оглушение на 1к5 раундов. Кроме того, она получает 1к10 уровней усталости и остаётся однорукой.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "62z9eU3bmxqejjhl",
+      "_key": "!tables.results!g5pcoZ73MrxqErbZ.62z9eU3bmxqejjhl",
+      "type": "text",
+      "name": "КУ 9: Огонь пожирает руку персонажа, сжигая плоть до самых костей. Персонаж…",
+      "description": "<p>Огонь пожирает руку персонажа, сжигая плоть до самых костей. Персонаж должен немедленно пройти средний (+0) тест Выносливости или умереть от шока. Если он выживет, то получит 1к10 уровней усталости, будет оглушён на один раунд и останется одноруким.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "XBODKPGaOMPt5BIp",
+      "_key": "!tables.results!g5pcoZ73MrxqErbZ.XBODKPGaOMPt5BIp",
+      "type": "text",
+      "name": "КУ 10+: Рука обращается в облако пепла, вызывая у персонажа такую страшную…",
+      "description": "<p>Рука обращается в облако пепла, вызывая у персонажа такую страшную боль, что он валиться наземь и умирает от шока, сжимая дымящуюся культю.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "crit-energy-arm",
+      "tableNumber": "8-7",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

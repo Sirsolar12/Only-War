@@ -1,0 +1,143 @@
+{
+  "_id": "UXwNGsanjMCwI2qA",
+  "_key": "!tables!UXwNGsanjMCwI2qA",
+  "name": "Таблица 8-24 «Зоны попадания техники»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-24 «Зоны попадания техники»</strong> — Базовая книга правил Only War, стр. 272.</p>",
+  "results": [
+    {
+      "_id": "kuZ9gD0AEA17OMkL",
+      "_key": "!tables.results!UXwNGsanjMCwI2qA.kuZ9gD0AEA17OMkL",
+      "type": "text",
+      "name": "0-20: Ходовая часть",
+      "description": "<p>Атака приходиться в гусеницы, колеса, силовые приводы ног, двигатель, коробку передач и т. д. Эти системы зачастую довольно уязвимы и после попадания в них большинство образцов техники, независимо от типа, будут скорее обездвижены, чем понесут серьезный урон.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        0,
+        20
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "HrA5do0R2riiSOV0",
+      "_key": "!tables.results!UXwNGsanjMCwI2qA.HrA5do0R2riiSOV0",
+      "type": "text",
+      "name": "21-60: Корпус",
+      "description": "<p>Атака приходится в корпус техники. Мощные попадания могут угробить весь экипаж или взорвать топливные баки и боеукладку.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        21,
+        60
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "l7OYHCc5859V53tc",
+      "_key": "!tables.results!UXwNGsanjMCwI2qA.l7OYHCc5859V53tc",
+      "type": "text",
+      "name": "61-80: Орудие",
+      "description": "<p>Атака поражает одно орудие, установленное на корпусе. Это может быть спонсонное или неподвижное орудие, торчащее из брони. Если на той стороне, в которую пришлась атака, несколько орудий, Мастер случайно выбирает одно. Если на той стороне, в которую пришлась атака, нет ни одного орудия, считайте это попаданием в корпус. Такие попадания обычно разрушают орудие, но некоторые могут воздействовать и на корпус, нанося дополнительный урон.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        61,
+        80
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "t12nrN2AO1IM1kDe",
+      "_key": "!tables.results!UXwNGsanjMCwI2qA.t12nrN2AO1IM1kDe",
+      "type": "text",
+      "name": "81-00: Башня",
+      "description": "<p>Атака приходится в башню. Если у техники несколько башен, атака приходится в ближайшую к атакующему. Если на той стороне, в которую пришлась атака, несколько башен, Мастер случайно выбирает одну. Если у техники нет башни, считайте это попаданием в корпус. Попадание в башню едва ли не опаснее пробития корпуса, ведь зачастую именно внутри башни сложены взрывоопасные боеприпасы, да и большинство командиров находится именно там.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        81,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d100",
+  "folder": null,
+  "sort": 2500,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "vehicle-hit-locations",
+      "tableNumber": "8-24",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

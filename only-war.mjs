@@ -309,6 +309,17 @@ Hooks.once("init", () => {
   Hooks.on("updateCombat", async (combat, changed) => {
     if (!game.user?.isActiveGM) return;
     if (!("turn" in changed) && !("round" in changed)) return;
+    // End of round: burning vehicles roll on Table 8-32 «Пожар».
+    const previousRound = combat.previous?.round ?? (changed.round - 1);
+    if ("round" in changed && previousRound > 0 && changed.round > previousRound) {
+      const seen = new Set();
+      for (const c of combat.combatants) {
+        const a = c.actor;
+        if (!a || a.type !== "vehicle" || !a.system.status?.onFire || seen.has(a.uuid)) continue;
+        seen.add(a.uuid);
+        await a.rollVehicleFireCheck?.();
+      }
+    }
     const combatant = combat.combatant;
     const actor = combatant?.actor;
     if (actor?.onCombatTurnStart) {

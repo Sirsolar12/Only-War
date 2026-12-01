@@ -1,0 +1,305 @@
+{
+  "_id": "gsY8sWrNmhHZFlPd",
+  "_key": "!tables!gsY8sWrNmhHZFlPd",
+  "name": "Таблица 8-21 «Эффекты резаного критического урона в голову»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-21 «Эффекты резаного критического урона в голову»</strong> — Базовая книга правил Only War, стр. 254.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p>",
+  "results": [
+    {
+      "_id": "6SX5AzVXQqYiAYYi",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.6SX5AzVXQqYiAYYi",
+      "type": "text",
+      "name": "КУ 1: Удар оставляет болезненную отметину на лице персонажа, причиняя один…",
+      "description": "<p>Удар оставляет болезненную отметину на лице персонажа, причиняя один уровень усталости. Если он носил шлем, то ничего не происходит. Счастливчик!</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "hvvPaETCBXxnAba5",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.hvvPaETCBXxnAba5",
+      "type": "text",
+      "name": "КУ 2: Удар срезает кусочек скальпа, и хлещущая кровь заливает глаза…",
+      "description": "<p>Удар срезает кусочек скальпа, и хлещущая кровь заливает глаза персонажа, накладывая штраф -10 на тесты Ближнего и Дальнего боя на следующе 1к10 ходов. У несчастного откроется кровотечение, если он не пройдет средний (+0) тест Выносливости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0k0gSf3lGGlvH6vN",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.0k0gSf3lGGlvH6vN",
+      "type": "text",
+      "name": "КУ 3: Персонаж оглушен на 1к5 раундов, приходя в себя, после пары рваных ран…",
+      "description": "<p>Персонаж оглушен на 1к5 раундов, приходя в себя, после пары рваных ран на лице. Если персонаж носил шлем, его сбивает. Кроме того, у персонажа открывается кровотечение.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "jg1DalCY84NEpxNs",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.jg1DalCY84NEpxNs",
+      "type": "text",
+      "name": "КУ 4: Удар проходит рядом с глазницей, нанося 1к10 единиц урона Восприятию…",
+      "description": "<p>Удар проходит рядом с глазницей, нанося 1к10 единиц урона Восприятию. Персонаж потеряет глаз, если не пройдет рутинный (+20) тест Выносливости. Ничего, поставит бионический.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "KDH0mDFJ9RFtdopU",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.KDH0mDFJ9RFtdopU",
+      "type": "text",
+      "name": "КУ 5: Удар срывает шлем с головы персонажа. Если он не носил шлем, ему…",
+      "description": "<p>Удар срывает шлем с головы персонажа. Если он не носил шлем, ему срезает ухо, и герой глохнет до тех пор пока не получит медицинскую помощь. Потерявший ухо навсегда потеряет одно очко Товарищества, если не пройдёт средний (+0) тест Выносливости. Также персонаж получает оглушение на 1к5 раундов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "F0qjtXs9glGx7nrH",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.F0qjtXs9glGx7nrH",
+      "type": "text",
+      "name": "КУ 6: Пришедшийся по лицу удар оставляет на нём неизгладимую отметину…",
+      "description": "<p>Пришедшийся по лицу удар оставляет на нём неизгладимую отметину. Сделайте бросок к10, чтобы определить, чего персонаж лишился. 1-3 – глаз; 4-7 – нос (Товарищество навсегда уменьшается на 1к10); 8-10 – ухо (персонаж глохнет до тех пор пока не получит медицинскую помощь). Кроме того, персонаж получает 1к5 уровней усталости. У него открывается кровотечение.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "lpulKUHKSR6HEsyU",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.lpulKUHKSR6HEsyU",
+      "type": "text",
+      "name": "КУ 7: Удар срезает персонажу часть лица, вдобавок вышибая немало зубов…",
+      "description": "<p>Удар срезает персонажу часть лица, вдобавок вышибая немало зубов. Персонаж навсегда слепнет, а его Товарищество навсегда уменьшается на 1к10. Кроме того, отныне персонажу нужно будет приложить усилия, чтобы говорить внятно. Кроме того, он получает кровотечение и оглушение на один раунд.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "L6zWhlHwDxVgV3j3",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.L6zWhlHwDxVgV3j3",
+      "type": "text",
+      "name": "КУ 8: Удар разрубает голову надвое, глаза вываливаются из глазниц, а мозг…",
+      "description": "<p>Удар разрубает голову надвое, глаза вываливаются из глазниц, а мозг стекает по щекам словно студень. Персонаж умирает ещё до того как упадет на землю.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "DDQpl0ygwjE0k4Ik",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.DDQpl0ygwjE0k4Ik",
+      "type": "text",
+      "name": "КУ 9: С непередаваемым влажным звуком голова персонажа отправляется в…",
+      "description": "<p>С непередаваемым влажным звуком голова персонажа отправляется в свободный полёт, с мерзким звуком приземляясь в 2к10 метрах от бывшего хозяина. Он мгновенно погибает.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "AwGCKDL44c4WRBxP",
+      "_key": "!tables.results!gsY8sWrNmhHZFlPd.AwGCKDL44c4WRBxP",
+      "type": "text",
+      "name": "КУ 10+: Происходит описанное выше, за исключением того, что шея персонажа…",
+      "description": "<p>Происходит описанное выше, за исключением того, что шея персонажа извергает поток крови, орошающий всех вокруг и заставляя их предпринять средний (+0) тест Ловкости. Провалившие этот тест получают штраф -10 на Ближний и Дальний бой на один раунд, поскольку кровь заливает их глаза или окуляры визоров.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 2300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "crit-rending-head",
+      "tableNumber": "8-21",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

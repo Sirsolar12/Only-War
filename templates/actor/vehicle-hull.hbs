@@ -80,6 +80,41 @@
     </div>
   </div>
 
+  <div class="ow-panel">
+    <h4>{{localize "ONLY_WAR.Sheet.vehicleDamage"}} — {{localize (concat "ONLY_WAR.VehicleDamageState." system.damageState)}}{{#if system.damageOperatePenalty}} ({{localize "ONLY_WAR.Sheet.operatePenalty"}} {{system.damageOperatePenalty}}){{/if}}</h4>
+    <div class="ow-form-grid">
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Sheet.armourLoss"}}</label>
+        <div class="form-fields">
+          <input type="number" name="system.damage.armourLoss.front" value="{{system.damage.armourLoss.front}}" data-dtype="Number" title="{{localize 'ONLY_WAR.Vehicle.front'}}">
+          <input type="number" name="system.damage.armourLoss.side" value="{{system.damage.armourLoss.side}}" data-dtype="Number" title="{{localize 'ONLY_WAR.Vehicle.side'}}">
+          <input type="number" name="system.damage.armourLoss.rear" value="{{system.damage.armourLoss.rear}}" data-dtype="Number" title="{{localize 'ONLY_WAR.Vehicle.rear'}}">
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Sheet.tacticalSpeedLoss"}}</label>
+        <div class="form-fields">
+          <input type="number" name="system.damage.tacticalSpeedLoss" value="{{system.damage.tacticalSpeedLoss}}" data-dtype="Number">
+          <span>→ {{system.speed.effectiveTactical}} / {{system.speed.effectiveCruising}}</span>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Sheet.vehicleStatus"}}</label>
+        <div class="form-fields">
+          <label><input type="checkbox" name="system.status.onFire" {{checked system.status.onFire}}> {{localize "ONLY_WAR.Critical.Vehicle.fireCheck"}} ({{system.status.fireRounds}})</label>
+          <label><input type="checkbox" name="system.status.outOfControl" {{checked system.status.outOfControl}}> {{localize "ONLY_WAR.Critical.Vehicle.outOfControl"}}</label>
+          <label><input type="checkbox" name="system.status.immobilised" {{checked system.status.immobilised}}> {{localize "ONLY_WAR.Critical.Vehicle.immobilised"}}</label>
+          <label><input type="checkbox" name="system.damage.turretBreached" {{checked system.damage.turretBreached}}> {{localize "ONLY_WAR.Critical.Vehicle.turretBreached"}}</label>
+        </div>
+      </div>
+    </div>
+    <ul class="ow-tag-list">
+      {{#each config.VEHICLE_FAULTS as |label key|}}
+        <li><label><input type="checkbox" name="system.damage.faults.{{key}}" {{checked (lookup ../system.damage.faults key)}}> {{localize label}}</label></li>
+      {{/each}}
+    </ul>
+  </div>
+
   {{#if system.isAircraft}}
     <div class="ow-panel">
       <h4>{{localize "ONLY_WAR.Actor.Vehicle.FIELDS.flight.label"}}</h4>

@@ -1,0 +1,521 @@
+{
+  "_id": "QC5UgbeW9xx0ZJvT",
+  "_key": "!tables!QC5UgbeW9xx0ZJvT",
+  "name": "Таблица 7-3 «Варп-прорывы»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 7-3 «Варп-прорывы»</strong> — Базовая книга правил Only War, стр. 220.</p>",
+  "results": [
+    {
+      "_id": "dzxv6kWLdGVidUYO",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.dzxv6kWLdGVidUYO",
+      "type": "text",
+      "name": "01-05: Бормотание",
+      "description": "<p>псайкер вопит от боли, когда неконтролируемые энергии Варпа проносятся сквозь его незащищенный разум. Он должен пройти средний (+0) тест Силы Воли или получить оглушение на 1к5 раундов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "EoikuF5dGV8taVgJ",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.EoikuF5dGV8taVgJ",
+      "type": "text",
+      "name": "06-09: Варп-ожог",
+      "description": "<p>страшный энергетический ожог отпечатывается в разуме псайкера, заставляя его кричать от боли. Он получает 2к5 единиц энергетического урона, от которого не спасают ни очки брони, ни бонус Выносливости. Кроме того, псайкер получает оглушение на 1к5 раундов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "KTiugZ6R4voOJyjy",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.KTiugZ6R4voOJyjy",
+      "type": "text",
+      "name": "10-13: Психическое оглушение",
+      "description": "<p>разряд энергии лишает псайкера сознания на 1к5 раундов, а все в пределах 3к10 метров, должны пройти простой (+10) тест Силы Воли или получить оглушение на один раунд.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        13
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "E4bWMLGQ669SWi5k",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.E4bWMLGQ669SWi5k",
+      "type": "text",
+      "name": "14-18: Пси-взрыв",
+      "description": "<p>происходит взрыв, подбрасывающий псайкера на 3к10 метров в воздух, после чего он падает вниз (о том, как определяется урон от падения, см. стр. 258).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        14,
+        18
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0i90mT7ZXbRhstTh",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.0i90mT7ZXbRhstTh",
+      "type": "text",
+      "name": "19-24: Иссушение души",
+      "description": "<p>сила Варпа проноситься по телу псайкера, опаляя его душу. Он не может применять никаких психосил ещё час и получает 2к5 очков порчи.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        19,
+        24
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "d17OdMSmOaiUVeem",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.d17OdMSmOaiUVeem",
+      "type": "text",
+      "name": "25-30: Темница",
+      "description": "<p>силы Варпа, терзая псайкера своими видениями, запирают его разум в эфирном узилище. Псайкер валится на землю и впадает в кататонию. Каждый раунд после этого он должен тратить полное действие на трудный (-10) тест Силы Воли. В случае успеха, его разум освобождается и воссоединяется с телом, потрясённый, но невредимый.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        25,
+        30
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "w3ZTBHJ0tnttEKGK",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.w3ZTBHJ0tnttEKGK",
+      "type": "text",
+      "name": "31-38: Временная аномалия",
+      "description": "<p>вокруг псайкера искажается время. Он исчезает из реальности и через 1к10 раундов (или через минуту повествовательного времени) появляется в том же месте. Он навсегда теряет по одной единице Выносливости и Интеллекта, ибо его тело и разум не могут безболезненно вынести произошедшего. Кроме того, псайкер получает 1к5 очков порчи.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        31,
+        38
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Px9fP2LyIv8WPaS9",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.Px9fP2LyIv8WPaS9",
+      "type": "text",
+      "name": "39-46: Психическое зеркало",
+      "description": "<p>психосила обращается против творца. Психосила срабатывает, но её целью становится псайкер. Если психосила оказывала благой эффект, вместо него псайкер получает 1к10+5 единиц энергетического урона, от которого не спасают очки брони.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        39,
+        46
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "pmzRP94BKG67zACx",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.pmzRP94BKG67zACx",
+      "type": "text",
+      "name": "47-55: Шёпот Варпа",
+      "description": "<p>воздух в 4к10 метрах вокруг псайкера наполняют голоса демонов, шепчущие ужасные тайны и раскрывающие чудовищные истины. Каждый в этой области (включая псайкера) должен пройти сложный (-20) тест Силы Воли или получить 1к5 очков порчи и столько же единиц урона Силе Воли. Кроме того, псайкер получает дополнительные 1к5+5 единиц урона Силе Воли вне зависимости от того, был тест пройден или нет.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        47,
+        55
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Qpuo9JPwbWXGsu9t",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.Qpuo9JPwbWXGsu9t",
+      "type": "text",
+      "name": "56-58: Обмен разумов",
+      "description": "<p>разум псайкера вырывает из его тела и забрасывает в тело другого человека или существа, находящегося поблизости. Псайкер и случайное существо (это не может быть демон, неразумный ксенос или другое «бездушное» существо) в пределах 50 метров меняются сознаниями на 1к10 раундов. Они могут быть как друзьями, так и врагами друг другу. Каждый из участников такого «обмена», попав в новое тело, сохраняет свой Ближний бой, Дальний бой, Интеллект, Восприятие, Силу Воли и Товарищество, но все остальные характеристики будут равны таковым у его временного тела. Если одно из тел будет убито, эффект немедленно прекращается и оба участника «обмена» возвращаются в свои изначальные тела. Пережитое приносит обоим по 1к5 очков безумия. Если в указанном радиусе нет никого подходящего для обмена разумами, псайкер впадает в кататонию на 1к5 раундов, пока его разум странствует в Варпе. Это путешествие приносит ему 1к10 единиц урона Силе Воли и Интеллекту, а также 1к10 очков порчи.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        56,
+        58
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "3grmLdW3H5uQOCKY",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.3grmLdW3H5uQOCKY",
+      "type": "text",
+      "name": "59-67: Тёмный призыв",
+      "description": "<p>возмущенный надменностью псайкера Эмпирей разверзается и исторгает из себя кровопускателя (см. главу XI: «Противники и NPC»). Он появляется в 3к10 метрах от псайкера на количество раундов, равное 1к5+Бонус Выносливости псайкера. Ход псайкера при этом немедленно заканчивается и тут же наступает ход демона. Он ненавидит псайкера и всеми силами пытается расправиться с невольно вызвавшим его глупцом. Демон не будет атаковать никого другого, даже если они будут атаковать демона сами.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        59,
+        67
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0ZsEV7QYlgvwro0i",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.0ZsEV7QYlgvwro0i",
+      "type": "text",
+      "name": "68-72: Разрыв завесы",
+      "description": "<p>в воздухе появляются лица хохочущих демонов и калейдоскоп потоков Варпа. Все разумные существа (те, что имеют характеристику Интеллект) в пределах 1к100 метров должны пройти тест страха (2). Псайкер проходит тест страха (4). Этот эффект длиться 1к5 раундов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        68,
+        72
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "wM5bMUpmyEWrZaQu",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.wM5bMUpmyEWrZaQu",
+      "type": "text",
+      "name": "73-78: Кровавый дождь",
+      "description": "<p>в области 5к10 метров разражается психический шторм. Все персонажи, попавшие в него (включая псайкера) должны пройти средний (+0) тест Силы или упасть на землю. Вдобавок к завывающему ветру и небесам, извергающим кровавый ливень, каждое сотворение психосил в этой области в течении 1к5 раундов автоматически вызывает ещё один варп-прорыв, в дополнение к тем варп-феноменам, что псайкер может вызвать по общим правилам. Кроме того, псайкер получает 1к5+1 очков порчи.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        73,
+        78
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Q2eE5jrW0zqn0gGo",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.Q2eE5jrW0zqn0gGo",
+      "type": "text",
+      "name": "79-82: Катаклизм",
+      "description": "<p>псайкер теряет контроль над своей силой, и она извергается множеством разрядов энергии Варпа. Все в радиусе 1к10 метров (включая псайкера) получают 1к10 единиц энергетического урона с бронебойностью 5. Псайкера от этой атаки не может спасти ни «Уклонение», ни защитные поля. Кроме того, вся одежда и снаряжение псайкера сгорают, оставляя его лежать на земле нагим и дымящимся. Ещё 1к5 часов после этого он не может творить психосил.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        79,
+        82
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ZxK5lJ65Zk7fqqZn",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.ZxK5lJ65Zk7fqqZn",
+      "type": "text",
+      "name": "83-86: Массовая одержимость",
+      "description": "<p>демоны терзают разумы всех живых существ в радиусе 1к100 метров. Каждый персонаж в этой области должен сопротивляться атаке вселением (см. описание особенности «Одержимость» в главе V: «Таланты и особенности»), которую проводит случайно выбранный младший демон. Эта одержимость длится не более 2к10 раундов, после которых демоны возвращаются в Варп.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        83,
+        86
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "umFikaTyjZyCd6Rn",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.umFikaTyjZyCd6Rn",
+      "type": "text",
+      "name": "87-90: Сотрясение реальности",
+      "description": "<p>реальность в радиусе 3к10 метров от псайкера вздрагивает и раскалывается. Твердые предметы начинают гнить, загораться и застывать, а все и вся получают 2к10 единиц резаного урона, от которого не спасают очки брони. Этого урона нельзя избежать «Уклонением». Защищенные объекты, демоны и неприкасаемые получают лишь половину урона.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        87,
+        90
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "wo0nZVXyQWcTrg8y",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.wo0nZVXyQWcTrg8y",
+      "type": "text",
+      "name": "91-99: Великая одержимость",
+      "description": "<p>могущественная и ужасная сущность Варпа заинтересовалась душой псайкера и нисходит из Варпа, дабы завладеть его телом. Сильный демон пытается вселиться в псайкера (см. описание особенности «Одержимость» в главе V: «Таланты и особенности»). Используйте профиль кровопускателя, но увеличьте все его характеристики на +20 и дайте ему особенность «Страх (4)». Даже если демону не удастся вселиться в псайкера, тот получит 2к10 единиц урона Выносливости и отныне всегда будет прибавлять +10 к броскам по таблице варп-феноменов и варппрорывов, ибо его тело ныне служит каналом для энергий Эмпирея. Если псайкер умрёт, будучи одержимым, демон воплотится в реальном мире на количество дней, равное своему бонусу Выносливости (или пока не будет убит).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        91,
+        99
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "A1YuWwcWNoLiAJDq",
+      "_key": "!tables.results!QC5UgbeW9xx0ZJvT.A1YuWwcWNoLiAJDq",
+      "type": "text",
+      "name": "00: Уничтожение",
+      "description": "<p>псайкер немедленно и неотвратимо погибает, обращаясь в ничто в вопящем пламени Имматериума или отправляясь в глубины вихрей Варпа. Псайкер не может потратить очко судьбы для того, чтобы отвратить смерть – он окончательно уничтожен. Есть вероятность, что на месте псайкера появится некая демоническая сущность – тип демона определяется Мастером, исходя из силы покойного псайкера – смерть более сильного вызовет и более могущественного демона. Шанс появления демона равен Силе Воле псайкера (бросьте к100, если результат равен или ниже Силы Воли псайкера, демон появляется)</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        100,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d100",
+  "folder": null,
+  "sort": 700,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "perils-of-the-warp",
+      "tableNumber": "7-3",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -5,7 +5,8 @@
   "type": "module",
   "private": true,
   "scripts": {
-    "generate:packs": "node tools/generate-core-packs.mjs",
+    "generate:packs": "node tools/generate-core-packs.mjs && node tools/enrich-v1-compendiums.mjs",
+    "extract:tables": "python3 tools/extract-rulebook-tables.py",
     "build:packs": "node tools/build-packs.mjs",
     "extract:packs": "node tools/build-packs.mjs --extract",
     "build:release": "npm run build:packs && node tools/build-release.mjs",

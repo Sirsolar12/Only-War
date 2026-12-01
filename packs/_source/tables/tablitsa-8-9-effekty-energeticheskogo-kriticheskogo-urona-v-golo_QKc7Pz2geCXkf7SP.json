@@ -1,0 +1,305 @@
+{
+  "_id": "QKc7Pz2geCXkf7SP",
+  "_key": "!tables!QKc7Pz2geCXkf7SP",
+  "name": "Таблица 8-9 «Эффекты энергетического критического урона в голову»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-9 «Эффекты энергетического критического урона в голову»</strong> — Базовая книга правил Only War, стр. 254.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p>",
+  "results": [
+    {
+      "_id": "zEc18OmADRYosYBM",
+      "_key": "!tables.results!QKc7Pz2geCXkf7SP.zEc18OmADRYosYBM",
+      "type": "text",
+      "name": "КУ 1: Скользящее попадание в голову дезориентирует цель, накладывая штраф -10…",
+      "description": "<p>Скользящее попадание в голову дезориентирует цель, накладывая штраф -10 на все тесты (кроме Выносливости) на один раунд.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "mxnyCjoNzlZExpQi",
+      "_key": "!tables.results!QKc7Pz2geCXkf7SP.mxnyCjoNzlZExpQi",
+      "type": "text",
+      "name": "КУ 2: Вспышка ослепляет цель на один раунд.",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "dVrXl05qpQZFLwtf",
+      "_key": "!tables.results!QKc7Pz2geCXkf7SP.dVrXl05qpQZFLwtf",
+      "type": "text",
+      "name": "КУ 3: Попадание прожаривает ухо персонажа, превращая его в обгорелый кусок…",
+      "description": "<p>Попадание прожаривает ухо персонажа, превращая его в обгорелый кусок хряща. Персонаж теряет слух до тех, пока он не получит медицинскую помощь или на 1к5 часов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "65f9LwC4wOGjchTB",
+      "_key": "!tables.results!QKc7Pz2geCXkf7SP.65f9LwC4wOGjchTB",
+      "type": "text",
+      "name": "КУ 4: Персонаж лишается всех волос на голове, спалённых точным попаданием…",
+      "description": "<p>Персонаж лишается всех волос на голове, спалённых точным попаданием, слепнет на 1к5 раундов и получает два уровня усталости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "GeYanG5eTyazM69Z",
+      "_key": "!tables.results!QKc7Pz2geCXkf7SP.GeYanG5eTyazM69Z",
+      "type": "text",
+      "name": "КУ 5: Пылающий ореол охватывает голову персонажа, сжигая его лицо и волосы…",
+      "description": "<p>Пылающий ореол охватывает голову персонажа, сжигая его лицо и волосы, прожаривая кожу до хрустящей корочки, и заставляя его выть, как раненый грокс. Персонаж теряет все волосы, слепнет на 1к10 раундов, получает оглушение на один раунд и навсегда теряет одно очко Товарищества.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "FSaOkg0NuKQ760Rc",
+      "_key": "!tables.results!QKc7Pz2geCXkf7SP.FSaOkg0NuKQ760Rc",
+      "type": "text",
+      "name": "КУ 6: Лицо персонажа плавится в огне, а глаза едва остаются целыми. Персонаж…",
+      "description": "<p>Лицо персонажа плавится в огне, а глаза едва остаются целыми. Персонаж слепнет на 1к10 часов, его Товарищество и Восприятие навсегда уменьшаются на 1к5. Также он получает 1к5 уровней усталости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "zucsfz0tUHp5LLnG",
+      "_key": "!tables.results!QKc7Pz2geCXkf7SP.zucsfz0tUHp5LLnG",
+      "type": "text",
+      "name": "КУ 7: Лицо персонажа чудовищно обгорает, обнажая обугленный череп. Персонаж…",
+      "description": "<p>Лицо персонажа чудовищно обгорает, обнажая обугленный череп. Персонаж слепнет навсегда и получает 1к10 уровней усталости. Кроме того, сделайте бросок 1к10. Выпавший результат – новый показатель Товарищества персонажа. Впрочем, если Товарищество персонажа уже было равно 10 или меньше, ничего не бросайте – все равно никто не заметит разницы.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "rir6tu1ZFKLSlYZr",
+      "_key": "!tables.results!QKc7Pz2geCXkf7SP.rir6tu1ZFKLSlYZr",
+      "type": "text",
+      "name": "КУ 8: Голова персонажа лопается, охваченная беспощадным огнём. Это не пережить.",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "C0OxXoTT6I0YXcVe",
+      "_key": "!tables.results!QKc7Pz2geCXkf7SP.C0OxXoTT6I0YXcVe",
+      "type": "text",
+      "name": "КУ 9: Вскипевший мозг персонажа взрывается, разбрасывая вокруг осколки черепа…",
+      "description": "<p>Вскипевший мозг персонажа взрывается, разбрасывая вокруг осколки черепа и горящие куски мяса. Владелец мозга очень мёртв!</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "yVH6B065vhGjXHC7",
+      "_key": "!tables.results!QKc7Pz2geCXkf7SP.yVH6B065vhGjXHC7",
+      "type": "text",
+      "name": "КУ 10+: Происходит описанное выше, но лишившийся головы и охваченный пламенем…",
+      "description": "<p>Происходит описанное выше, но лишившийся головы и охваченный пламенем персонаж пробегает 2к10 метров в случайном направлении (используйте схему направлений). Все, попавшееся ему на пути, что может гореть (включая игровых персонажей) должно пройти средний (+0) тест Ловкости или загореться (см. раздел «Особый урон»).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 1100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "crit-energy-head",
+      "tableNumber": "8-9",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

@@ -47,7 +47,6 @@ import {
 import {
   computeAttackFacing,
   computeHordeMagnitudeLoss,
-  resolveVehicleCriticalHit,
   resolveWatercraftHullBreach
 } from "../helpers/vehicle-combat.mjs";
 
@@ -312,14 +311,25 @@ export async function applyCreatureHitToActor(targetActor, damageState, hitIndex
     await targetActor.toggleStatusEffect?.("dead", { active: true });
   }
 
-  // Auto-roll Critical Table when Critical Damage increases or Righteous Fury triggers!
-  if (!instantKillTroop && !warpBanished && (adjustedNewCritical > prevCrit || applied.triggersRighteousFuryCrit)) {
-    const critTotal = Math.max(1, adjustedNewCritical || hit.critRoll || 1);
-    await rollCriticalInjury(targetActor, {
-      damageType: damageState.damageType || "impact",
-      hitLocation: loc,
-      criticalTotal: stMod.doubleDaemonCrit ? critTotal * 2 : critTotal
-    });
+  // Critical Effects (Core pp. 247, 254): every increase of Critical Damage → roll on the table for the
+  // accumulated total. A Righteous Fury that penetrated AP + TB additionally applies a 1d5 result that does
+  // NOT count as Critical Damage.
+  if (!instantKillTroop && !warpBanished) {
+    if (adjustedNewCritical > prevCrit) {
+      await rollCriticalInjury(targetActor, {
+        damageType: damageState.damageType || "impact",
+        hitLocation: loc,
+        criticalTotal: stMod.doubleDaemonCrit ? adjustedNewCritical * 2 : adjustedNewCritical
+      });
+    }
+    if (applied.triggersRighteousFuryCrit && hit.critRoll) {
+      await rollCriticalInjury(targetActor, {
+        damageType: damageState.damageType || "impact",
+        hitLocation: loc,
+        criticalTotal: hit.critRoll,
+        righteousFury: true
+      });
+    }
   }
 
   ui?.notifications?.info(
@@ -383,7 +393,18 @@ export async function applyVehicleHitToActor(targetVehicle, damageState, hitInde
     return;
   }
 
-  const facingArmour = targetVehicle.system.effectiveArmour?.[facing] ?? 20;
+  // Hit location (Table 8-24, reversed attack roll). No weapon / no turret → Hull (Core p. 272).
+  let vehicleLocation = hit.vehicleLocation || damageState.vehicleLocation || "hull";
+  const vWeapons = targetVehicle.items?.filter?.(i => i.type === "weapon") ?? [];
+  if (vehicleLocation === "weapon" && vWeapons.length === 0) vehicleLocation = "hull";
+  if (vehicleLocation === "turret" && !vWeapons.some(w => w.system?.mount?.slot === "turret")) vehicleLocation = "hull";
+  // A turret hit always strikes the turret's front armour (or rear once breached by Table 8-27 row 7).
+  const armourFacing = vehicleLocation === "turret"
+    ? (targetVehicle.system.damage?.turretBreached ? "rear" : "front")
+    : facing;
+
+  const facingArmour = targetVehicle.system.effectiveArmour?.[armourFacing] ?? 20;
+  const prevCrit = targetVehicle.system.structuralIntegrity.critical ?? 0;
   const applied = computeVehicleDamageApplication({
     rawDamage: hit.totalDamage,
     penetration: damageState.penetration ?? 0,
@@ -391,7 +412,7 @@ export async function applyVehicleHitToActor(targetVehicle, damageState, hitInde
     isMeltaShortRange: Boolean(damageState.isMeltaShortRange),
     isLance: Boolean(damageState.isLance),
     currentSI: targetVehicle.system.structuralIntegrity.value,
-    currentCritical: targetVehicle.system.structuralIntegrity.critical,
+    currentCritical: prevCrit,
     righteousFury: hit.righteousFury
   });
 
@@ -399,15 +420,6 @@ export async function applyVehicleHitToActor(targetVehicle, damageState, hitInde
     "system.structuralIntegrity.value": applied.newSI,
     "system.structuralIntegrity.critical": applied.newCritical
   });
-
-  if (applied.newCritical > (targetVehicle.system.structuralIntegrity.critical ?? 0) || applied.triggersRighteousFuryCrit) {
-    const vCrit = resolveVehicleCriticalHit({ hitLocation: hit.vehicleLocation || "hull", critTotal: Math.max(1, applied.newCritical) });
-    const critUpdates = {};
-    if (vCrit.immobilised) critUpdates["system.status.immobilised"] = true;
-    if (vCrit.onFire) critUpdates["system.status.onFire"] = true;
-    if (vCrit.outOfControl) critUpdates["system.status.outOfControl"] = true;
-    if (Object.keys(critUpdates).length > 0) await targetVehicle.update(critUpdates);
-  }
 
   if (targetVehicle.system.locomotion === "watercraft" && applied.netDamage > 0) {
     const sink = resolveWatercraftHullBreach({
@@ -417,10 +429,20 @@ export async function applyVehicleHitToActor(targetVehicle, damageState, hitInde
     await targetVehicle.update({ "system.sinkingProgress": sink.sinkingProgress });
   }
 
-  if (applied.newCritical > 0 || applied.triggersRighteousFuryCrit) {
+  if (applied.newCritical > prevCrit) {
     await rollCriticalInjury(targetVehicle, {
-      vehicleLocation: "hull",
-      criticalTotal: Math.max(1, applied.newCritical || hit.critRoll || 1)
+      vehicleLocation,
+      facing: armourFacing,
+      criticalTotal: applied.newCritical
+    });
+  }
+  // Righteous Fury vs vehicles: 1d5 on the location's table, only if the hit already damaged it; not Critical Damage.
+  if (applied.triggersRighteousFuryCrit && hit.critRoll) {
+    await rollCriticalInjury(targetVehicle, {
+      vehicleLocation,
+      facing: armourFacing,
+      criticalTotal: hit.critRoll,
+      righteousFury: true
     });
   }
 
@@ -734,10 +756,10 @@ export function registerChatHooks() {
           for (const t of targets) {
             await applyVehicleHitToActor(t, state, hitIndex);
           }
-        } else if (action === "applyCriticalInjury" && state?.lookup && !state.applied) {
+        } else if (action === "applyCriticalInjury" && state?.kind === "critical" && !state.applied) {
           const target = state.targetUuid ? await fromUuid(state.targetUuid) : resolveDefenderActor();
           if (target?.applyCriticalInjury) {
-            await target.applyCriticalInjury(state.lookup, state.summaryText);
+            await target.applyCriticalInjury(state);
             const nextState = foundry.utils.deepClone(state);
             nextState.applied = true;
             await message.update({ flags: { [SYSTEM_ID]: { state: nextState } } });

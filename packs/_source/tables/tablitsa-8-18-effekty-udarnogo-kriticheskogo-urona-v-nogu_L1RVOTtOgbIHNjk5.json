@@ -1,0 +1,305 @@
+{
+  "_id": "L1RVOTtOgbIHNjk5",
+  "_key": "!tables!L1RVOTtOgbIHNjk5",
+  "name": "Таблица 8-18 «Эффекты ударного критического урона в ногу»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-18 «Эффекты ударного критического урона в ногу»</strong> — Базовая книга правил Only War, стр. 254.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p>",
+  "results": [
+    {
+      "_id": "4XFKXgfb5mTt5ZuH",
+      "_key": "!tables.results!L1RVOTtOgbIHNjk5.4XFKXgfb5mTt5ZuH",
+      "type": "text",
+      "name": "КУ 1: Удар по ноге оставляет крупный синяк, вызывающий зубодробительную боль…",
+      "description": "<p>Удар по ноге оставляет крупный синяк, вызывающий зубодробительную боль. Персонаж получает один уровень усталости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "f14UlrCQbu6mHM9F",
+      "_key": "!tables.results!L1RVOTtOgbIHNjk5.f14UlrCQbu6mHM9F",
+      "type": "text",
+      "name": "КУ 2: Скользящий удар по ноге замедляет персонажа. На один раунд его скорость…",
+      "description": "<p>Скользящий удар по ноге замедляет персонажа. На один раунд его скорость передвижения падает вдвое (округлять вверх). Он получит оглушение на один раунд и будет сбит с ног, если не пройдет средний (+0) тест Выносливости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "tU1rYuhO1tTRuMVX",
+      "_key": "!tables.results!L1RVOTtOgbIHNjk5.tU1rYuhO1tTRuMVX",
+      "type": "text",
+      "name": "КУ 3: Мощный удар по ноге вызывает судороги по всему телу персонажа. Он сбит…",
+      "description": "<p>Мощный удар по ноге вызывает судороги по всему телу персонажа. Он сбит с ног и получает 1к10 единиц урона Ловкости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Rwvnv6WeH6zbSvC6",
+      "_key": "!tables.results!L1RVOTtOgbIHNjk5.Rwvnv6WeH6zbSvC6",
+      "type": "text",
+      "name": "КУ 4: Удар порождает микротрещины в костях ноги, вызывая сильную боль…",
+      "description": "<p>Удар порождает микротрещины в костях ноги, вызывая сильную боль. Персонаж сбит с ног и получает 2к10 единиц урона Ловкости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "YFieA2ZSBlpB4SlN",
+      "_key": "!tables.results!L1RVOTtOgbIHNjk5.YFieA2ZSBlpB4SlN",
+      "type": "text",
+      "name": "КУ 5: Удар ломает ногу персонажа, вызывая оглушение на один раунд и снижая…",
+      "description": "<p>Удар ломает ногу персонажа, вызывая оглушение на один раунд и снижая его скорость передвижения до 1 метра до тех пор, пока пострадавшему не будет оказана медицинская помощь. Также он сбит с ног.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "iWl1pOZHNcMCQXhe",
+      "_key": "!tables.results!L1RVOTtOgbIHNjk5.iWl1pOZHNcMCQXhe",
+      "type": "text",
+      "name": "КУ 6: С резким хрустом несколько маленьких костей в стопе персонажа ломаются…",
+      "description": "<p>С резким хрустом несколько маленьких костей в стопе персонажа ломаются, словно сухие сучья. Персонаж должен немедленно пройти средний (+0) тест Выносливости или навсегда потерять возможность пользоваться своей стопой. Передвижение персонажа падает вдвое (округлять вверх) до тех пор, пока ему не будет оказана медицинская помощь.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ncRIjIn621sMEKQm",
+      "_key": "!tables.results!L1RVOTtOgbIHNjk5.ncRIjIn621sMEKQm",
+      "type": "text",
+      "name": "КУ 7: Стенания персонажа заглушает треск ломаемой ноги. Несчастный сбит с…",
+      "description": "<p>Стенания персонажа заглушает треск ломаемой ноги. Несчастный сбит с ног, оглушен на два раунда, а его нога сломана. Персонаж считается одноногим до тех пор, пока нога не будет исцелена.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "I1GcJbXfwdXORVGm",
+      "_key": "!tables.results!L1RVOTtOgbIHNjk5.I1GcJbXfwdXORVGm",
+      "type": "text",
+      "name": "КУ 8: Сила удара такова, что нижняя часть ноги отрывается, и кровь фонтаном…",
+      "description": "<p>Сила удара такова, что нижняя часть ноги отрывается, и кровь фонтаном хлещет из открытой раны. Персонаж должен немедленно пройти средний (+0) тест Выносливости или умереть от шока. Он навсегда теряет 1к5 очков Ловкости и ногу. Кроме того, у персонажа открывается кровотечение.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "xw40lhJTlba8WlTT",
+      "_key": "!tables.results!L1RVOTtOgbIHNjk5.xw40lhJTlba8WlTT",
+      "type": "text",
+      "name": "КУ 9: Удар вырывает из ноги клок мяса, и всё вокруг захлестывают потоки…",
+      "description": "<p>Удар вырывает из ноги клок мяса, и всё вокруг захлестывают потоки крови. Попытки остановить их бессмысленны – персонаж умирает в растекающейся алой луже.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "tdthO46JaxaZV5Pt",
+      "_key": "!tables.results!L1RVOTtOgbIHNjk5.tdthO46JaxaZV5Pt",
+      "type": "text",
+      "name": "КУ 10+: Происходит описанное выше, но агония персонажа и его предсмертные вопли…",
+      "description": "<p>Происходит описанное выше, но агония персонажа и его предсмертные вопли заглушают все разговоры в пределах 2к10 метров до конца раунда.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 2000,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "crit-impact-leg",
+      "tableNumber": "8-18",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

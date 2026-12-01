@@ -1,9 +1,11 @@
 /**
  * Stage 9 — Combined Arms Engine (`vehicle-combat.mjs`):
  * Ground Vehicles, APCs & Embark/Disembark, Facing Armour & Firing Arcs, Speed States,
- * Ramming / Tank Shock, Table 8-23 Out of Control, Walkers, Skimmers, Watercraft Sinking,
+ * Ramming / Tank Shock, Table 8-29 Loss of Control, Walkers, Skimmers, Watercraft Sinking,
  * Vehicle Critical Hits, Hordes, Cavalry, Aeronautica Dogfights, Fortifications, Formations & Mass Battles.
  */
+
+import { lookupCriticalTable, lookupLossOfControl, summarizeCriticalEffects } from "./critical-effects.mjs";
 
 const DEG_TO_RAD = Math.PI / 180;
 const RAD_TO_DEG = 180 / Math.PI;
@@ -107,55 +109,10 @@ export function resolveRamOrTankShock({
 }
 
 /**
- * Canonical Table 8-23: Out of Control (`Потеря управления`, Core p. 273).
+ * Table 8-29 «Потеря управления» (Core p. 273) — d5 direction; the vehicle then moves tactical speed + 1d10 m.
  */
-export function lookupOutOfControlTable823(d10Roll = 5) {
-  const r = Math.max(1, Math.min(10, Math.trunc(Number(d10Roll))));
-  if (r <= 2) {
-    return {
-      key: "spin",
-      title: "Разворот",
-      rotationDelta: 90,
-      immobilised: false,
-      crewStunned: false
-    };
-  }
-  if (r <= 5) {
-    return {
-      key: "skid",
-      title: "Занос",
-      rotationDelta: 45,
-      immobilised: false,
-      crewStunned: false
-    };
-  }
-  if (r <= 7) {
-    return {
-      key: "stall",
-      title: "Заглохший двигатель",
-      rotationDelta: 0,
-      nextSpeedState: "stationary",
-      immobilised: false,
-      crewStunned: false
-    };
-  }
-  if (r <= 9) {
-    return {
-      key: "careen",
-      title: "Неуправляемый рывок",
-      rotationDelta: 45,
-      crewStunned: true,
-      immobilised: false
-    };
-  }
-  return {
-    key: "rollOver",
-    title: "Опрокидывание",
-    rotationDelta: 180,
-    immobilised: true,
-    crewStunned: true,
-    hullDamageFormula: "2d10"
-  };
+export function lookupOutOfControlTable829(d5Roll = 3) {
+  return lookupLossOfControl(d5Roll);
 }
 
 /**
@@ -180,41 +137,30 @@ export function computeDisembarkPositions(vehiclePos, vehicleRotationDeg = 0, pa
 }
 
 /**
- * Resolve Vehicle Critical Hit effects across Motive, Hull, Weapon, and Turret zones (Core Tables 8-18..8-21).
+ * Static summary of a vehicle Critical Hit row (Core Tables 8-25 … 8-28; aircraft turret → hull;
+ * fortifications use «Дополнения» Table 3-3). Dice-dependent parts are resolved by
+ * `resolveVehicleCriticalEffects()` in `critical-effects.mjs`.
  */
-export function resolveVehicleCriticalHit({ hitLocation = "hull", critTotal = 4 } = {}) {
-  const sev = Math.max(1, Math.trunc(Number(critTotal)));
-  if (hitLocation === "motive") {
-    return {
-      zone: "motive",
-      immobilised: sev >= 5,
-      manoeuvrabilityPenalty: sev >= 3 ? -10 : 0,
-      exploded: false
-    };
-  }
-  if (hitLocation === "weapon") {
-    return {
-      zone: "weapon",
-      weaponJammed: sev < 5,
-      weaponDestroyed: sev >= 5,
-      exploded: false
-    };
-  }
-  if (hitLocation === "turret") {
-    return {
-      zone: "turret",
-      turretLocked: sev >= 4,
-      onFire: sev >= 7,
-      exploded: sev >= 10
-    };
-  }
-  // Hull
+export function resolveVehicleCriticalHit({ hitLocation = "hull", critTotal = 1, vehicleCategory = "ground" } = {}) {
+  const location = hitLocation === "motive" ? "motiveSystems" : hitLocation;
+  const lookup = lookupCriticalTable({
+    targetType: "vehicle",
+    vehicleCategory,
+    vehicleLocation: location,
+    criticalTotal: critTotal
+  });
+  const summary = summarizeCriticalEffects(lookup.effects);
   return {
-    zone: "hull",
-    onFire: sev >= 5,
-    outOfControl: sev >= 4,
-    crewHitDamage: sev >= 6 ? "1d10" : null,
-    exploded: sev >= 9
+    zone: lookup.location,
+    tableId: lookup.tableId,
+    tableNumber: lookup.tableNumber,
+    text: lookup.text,
+    faults: summary.faults,
+    immobilised: summary.faults.includes("motiveDestroyed") || summary.faults.includes("vehicleDestroyed") || summary.explodes,
+    onFire: summary.vehicleStatuses.includes("onFire"),
+    outOfControl: summary.vehicleStatuses.includes("outOfControl"),
+    exploded: summary.explodes,
+    destroyed: summary.explodes || summary.faults.includes("vehicleDestroyed")
   };
 }
 

@@ -1,0 +1,359 @@
+{
+  "_id": "31DszV1OKm072nSd",
+  "_key": "!tables!31DszV1OKm072nSd",
+  "name": "Таблица 3-5 «Воздействие токсинов и радиации» (Братья по оружию)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-5 «Воздействие токсинов и радиации»</strong> — Братья по оружию, стр. 83.</p><p>Обладатели таланта «Сопротивляемость (Радиация)» или «Сопротивляемость (Токсины)» могут изменить результат броска на единицу.</p>",
+  "results": [
+    {
+      "_id": "mfuyzIurgnzCSQ0W",
+      "_key": "!tables.results!31DszV1OKm072nSd.mfuyzIurgnzCSQ0W",
+      "type": "text",
+      "name": "0: Закалка",
+      "description": "<p>персонаж смог воспротивиться радиации или яду, и развил свою врождённую устойчивость. Бонус, что предоставляет персонажу имеющийся у него талант «Сопротивляемость (Радиация)» или «Сопротивляемость (Токсины)» увеличивается на +10.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        0,
+        0
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "k6BMt9C3I14cd7NR",
+      "_key": "!tables.results!31DszV1OKm072nSd.k6BMt9C3I14cd7NR",
+      "type": "text",
+      "name": "1: Чистота",
+      "description": "<p>персонаж оказался выносливее или удачливее большинства товарищей – ни радиация, ни химическая отрава ничего не смогли с ним поделать.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "j7FAZ3oaJMhso0ls",
+      "_key": "!tables.results!31DszV1OKm072nSd.j7FAZ3oaJMhso0ls",
+      "type": "text",
+      "name": "2: Облысение",
+      "description": "<p>волосы персонажа начинают редеть и выпадать. Игромеханического эффекта это не несёт, зато черепную броню будет поставить куда проще.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "qaC8TtOrE4XyrsCO",
+      "_key": "!tables.results!31DszV1OKm072nSd.qaC8TtOrE4XyrsCO",
+      "type": "text",
+      "name": "3: Боли",
+      "description": "<p>воздействие ядов или излучения временами вызывает у персонажа колики и приступы, которые приходится глушить стиммом. Отныне каждое получение усталости для этого персонажа сопровождается приступом тупой, нощей боли. Чтобы сбросить усталость, персонаж должен принять хотя бы одну дозу стимма или иного похожего препарата. Сброс усталости при помощи психосил не требует стимулятора.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "izBJWsbAek13irzJ",
+      "_key": "!tables.results!31DszV1OKm072nSd.izBJWsbAek13irzJ",
+      "type": "text",
+      "name": "4: Язвы",
+      "description": "<p>вредное излучение или отравленная атмосфера оставили на лице персонажа мерзкого вида язвы и струпья. Он получает штраф -10 ко всем социальным тестам (кроме «Запугивания»).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "dXawnGFuahagiQyL",
+      "_key": "!tables.results!31DszV1OKm072nSd.dXawnGFuahagiQyL",
+      "type": "text",
+      "name": "5: Слезящиеся глаза",
+      "description": "<p>от долгого пребывания в неблагоприятной атмосфере, глаза персонажа постоянно слезятся, не давая нормально целиться и стрелять. Персонаж должен проходить рутинный (+20) тест Восприятия в начале каждого боя. В случае провала он получит штраф -10 на все тесты Восприятия и Дальнего боя до конца сцены. Этот недостаток естественным образом покинет персонажа вместе с глазами, если тот лишится их или заменит на бионические. Если у персонажа уже есть бионические глаза, этот результат не оказывает на него никакого воздействия.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "lSg9KDt1zcO0BX2Q",
+      "_key": "!tables.results!31DszV1OKm072nSd.lSg9KDt1zcO0BX2Q",
+      "type": "text",
+      "name": "6: Больная гортань",
+      "description": "<p>от постоянного воздействия отравленного воздуха персонаж потерял свой обычный голос, начав говорить болезненно-сиплым или хриплым и неразборчивым шёпотом, а каждая попытка закричать или просто повысить голос, отдаётся острой болью в горле. Всякий раз, когда персонаж отдаёт приказ голосом, принимающий его товарищ должен преуспеть в простом (+10) тесте Восприятия, чтобы понять своего напарника. По решению ведущего, искажённый голос может мешать персонажу и в других обстоятельствах. Голосовой имплантат или рупор лишь усиливают голос персонажа, но не делают его более разборчивым, а потому не снимают необходимости в тестах Восприятия.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "IQHiT3nAexRbjofg",
+      "_key": "!tables.results!31DszV1OKm072nSd.IQHiT3nAexRbjofg",
+      "type": "text",
+      "name": "7: Гниль в лёгких",
+      "description": "<p>некоторые токсины способны проникнуть даже сквозь лучший противогаз. Лёгкие персонажа повреждены настолько, что у него может сбиться дыхание от любого усилия. Персонаж должен проходить лёгкий (+30) тест Выносливости всякий раз, когда предпринимает любое мало-мальски серьёзное физическое усилие – бег, высокий или длинный прыжок, плаванье, любое другое действие, требующее теста «Атлетики» или «Акробатики». В случае провала, у персонажа не получается довести задуманное до конца – он выдыхается на полпути, не допрыгивает, начинает тонуть и т. д. Если у персонажа есть лёгочный фильтр или бионическая дыхательная система, этот результат не оказывает на него никакого воздействия. Если таковых не было, повреждённые лёгкие можно заменить бионической дыхательной системой и больше не обращать внимания на шутки про злоупотребление лхо.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "0FxxoT6EQAUDLyoo",
+      "_key": "!tables.results!31DszV1OKm072nSd.0FxxoT6EQAUDLyoo",
+      "type": "text",
+      "name": "8: Размякшие кости",
+      "description": "<p>проросшие в теле персонажа опухоли, иссушённые ядовитым воздухом мышцы или ставшие хрупкими кости делают его слабым и неповоротливым. Выносливость и Ловкость персонажа навсегда снижаются на количество единиц, равное количеству ступеней провала в только что проваленном тесте Выносливости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "43mSTO6FVnk3w0rd",
+      "_key": "!tables.results!31DszV1OKm072nSd.43mSTO6FVnk3w0rd",
+      "type": "text",
+      "name": "9: Деградация мозга",
+      "description": "<p>ядовитые вещества отравляют разум персонажа и подтачивают его здравомыслие. Персонаж получает 1к10 очков безумия и отныне может предпринимать основанные на Интеллекте тесты только в спокойной обстановке – иначе он просто не способен сосредоточиться. Вместо последнего эффекта персонаж может получить подходящее психическое расстройство (по согласованию с ведущим).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "IMexsN1Wtvfw31dE",
+      "_key": "!tables.results!31DszV1OKm072nSd.IMexsN1Wtvfw31dE",
+      "type": "text",
+      "name": "10: Товарищ",
+      "description": "<p>персонажу удалось отделаться сравнительно легко, а вот его товарищу не поздоровилось – жестокое воздействие излучения или химической отравы выводит его из строя или убивает. В том случае, если товарищ был огрином, сервитором-преторианцем или иным образом имел повышенную живучесть, он становится просто тяжело раненым.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "SqKRy5O60Gbaisxi",
+      "_key": "!tables.results!31DszV1OKm072nSd.SqKRy5O60Gbaisxi",
+      "type": "text",
+      "name": "11: Мутация",
+      "description": "<p>персонаж получает чрезмерную дозу радиации или яда, отчего его тело непоправимо и непредсказуемо меняется. Сделайте бросок по таблице 3-8 «Мутации», стр. 89.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        11,
+        11
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 4900,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "toxin-radiation-exposure",
+      "tableNumber": "3-5",
+      "book": "brothers"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

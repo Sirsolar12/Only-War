@@ -1,0 +1,305 @@
+{
+  "_id": "L3fmT483c21zAG6K",
+  "_key": "!tables!L3fmT483c21zAG6K",
+  "name": "Таблица 3-26 «Достоинства разных моделей оружия ближнего боя» (Молот Императора)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-26 «Достоинства разных моделей оружия ближнего боя»</strong> — Молот Императора, стр. 76.</p>",
+  "results": [
+    {
+      "_id": "bDv4yqsk83QyaPYg",
+      "_key": "!tables.results!L3fmT483c21zAG6K.bDv4yqsk83QyaPYg",
+      "type": "text",
+      "name": "1: Доведенное до ума",
+      "description": "<p>если оружие имело особенность «Несбалансированное», оно теряет её. Если оружие имело особенность «Громоздкое», эта особенность заменяется на «Несбалансированное». Если у оружие изначально нет ни «Громоздкого», ни «Несбалансированного», оно получает особенность «Сбалансированное».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "9jjzgcZutKEKt8p0",
+      "_key": "!tables.results!L3fmT483c21zAG6K.9jjzgcZutKEKt8p0",
+      "type": "text",
+      "name": "2: Зазубренное",
+      "description": "<p>если при атаке этим оружием владелец набирает три ступени успеха в тесте Ближнего боя, эта атака получает особенность «Разрывное». Если оружие и так имело эту особенность, при трёх ступенях успеха оно получает +1 к урону.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "2WJWaH52uSAPlNRl",
+      "_key": "!tables.results!L3fmT483c21zAG6K.2WJWaH52uSAPlNRl",
+      "type": "text",
+      "name": "3: Древняя конструкция",
+      "description": "<p>оружие получает особенность «Проверенное (2)». Если у него уже есть особенность «Проверенное (Х)», увеличьте её рейтинг на 1.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Eyh509Ibc2M1kqyG",
+      "_key": "!tables.results!L3fmT483c21zAG6K.Eyh509Ibc2M1kqyG",
+      "type": "text",
+      "name": "4: Лёгкие материалы",
+      "description": "<p>вес оружия уменьшается на 2 кг (до минимума в 0,5 кг). Если это двуручное оружие, оно становится одноручным. Если это уже одноручное оружие, владелец может выхватить его из ножен или вложить туда за свободное действие.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "nbG0fpz9TnlXHNBs",
+      "_key": "!tables.results!L3fmT483c21zAG6K.nbG0fpz9TnlXHNBs",
+      "type": "text",
+      "name": "5: Выдающаяся модель",
+      "description": "<p>тесты снабжения, предпринятые для того, чтобы добыть это оружие хорошего или высшего качества получают бонус +20 в дополнение к любым другим модификаторам.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "9iKo7a7sGS9vNa2B",
+      "_key": "!tables.results!L3fmT483c21zAG6K.9iKo7a7sGS9vNa2B",
+      "type": "text",
+      "name": "6: Стрижающее",
+      "description": "<p>оружие получает особенность «Бритвенной остроты». Если оно уже имеет эту особенность, или если его бронебойность равна нулю, вместо «Бритвенной остроты» оно получает +2 к бронебойности.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "UsWlXOOH21Ohr2bb",
+      "_key": "!tables.results!L3fmT483c21zAG6K.UsWlXOOH21Ohr2bb",
+      "type": "text",
+      "name": "7: Символ долга",
+      "description": "<p>носитель оружия получает бонус +5 к тестам Силы Воли для того, чтобы сопротивляться эффектам страха или подавления огнём.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "iKgdNnvTsRz8MT3C",
+      "_key": "!tables.results!L3fmT483c21zAG6K.iKgdNnvTsRz8MT3C",
+      "type": "text",
+      "name": "8: Отравленное",
+      "description": "<p>оружие получает особенность «Токсичное (1)». Если у него уже есть особенность «Токсичное (Х)», увеличьте её рейтинг на 1.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "lr53fc1FYB2h9uji",
+      "_key": "!tables.results!L3fmT483c21zAG6K.lr53fc1FYB2h9uji",
+      "type": "text",
+      "name": "9: Небывало прочное",
+      "description": "<p>оружие никогда не ломается при парировании оружия, имеющего особенность «Силовое поле». Кроме того, оружие получает особенность «Огриноустойчивое».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "PfHCPxNY4bbL5K6r",
+      "_key": "!tables.results!L3fmT483c21zAG6K.PfHCPxNY4bbL5K6r",
+      "type": "text",
+      "name": "10: Точно сбалансированное",
+      "description": "<p>это оружие можно метать. Оно считается не только оружием ближнего боя, но и метательным. При метании оно использует тот же профиль, что и в ближнем бою. Его дистанция – 10 метров.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 4100,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "model-melee-merits",
+      "tableNumber": "3-26",
+      "book": "hammer"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

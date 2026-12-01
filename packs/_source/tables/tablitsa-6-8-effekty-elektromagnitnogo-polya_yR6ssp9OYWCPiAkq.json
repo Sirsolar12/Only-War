@@ -1,0 +1,170 @@
+{
+  "_id": "yR6ssp9OYWCPiAkq",
+  "_key": "!tables!yR6ssp9OYWCPiAkq",
+  "name": "Таблица 6-8 «Эффекты электромагнитного поля»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 6-8 «Эффекты электромагнитного поля»</strong> — Базовая книга правил Only War, стр. 172.</p><p>Строка 9-0 в русском издании оборвана и приведена дословно. Ослабление поля на одну ступень за раунд описано в особенности «Электромагнитное (Х)».</p>",
+  "results": [
+    {
+      "_id": "6R2ThXICKHAw0t7r",
+      "_key": "!tables.results!yR6ssp9OYWCPiAkq.6R2ThXICKHAw0t7r",
+      "type": "text",
+      "name": "1-2: Незначительное: поле не оказывает никакого ощутимого воздействия.",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "iAA5kkk5rLu61tqh",
+      "_key": "!tables.results!yR6ssp9OYWCPiAkq.iAA5kkk5rLu61tqh",
+      "type": "text",
+      "name": "3-4: Слабый сбой: любые действия, требующие взаимодействия с…",
+      "description": "<p>Слабый сбой: любые действия, требующие взаимодействия с технологическими устройствами (включая стрельбу из дистанционного оружия, не имеющего особенности «Примитивное», тесты «Технологии», а также любые физические действия для тех, кто носит силовую броню) получают штраф -10. Скорость передвижения всех, облаченных в силовую броню уменьшается на 1.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "2w2COk4cG1vdy9wH",
+      "_key": "!tables.results!yR6ssp9OYWCPiAkq.2w2COk4cG1vdy9wH",
+      "type": "text",
+      "name": "5-6: Серьёзный сбой: любые действия, требующие взаимодействия с…",
+      "description": "<p>Серьёзный сбой: любые действия, требующие взаимодействия с технологическими устройствами (включая стрельбу из дистанционного оружия, не имеющего особенности «Примитивное», тесты «Технологии», а также любые физические действия для тех, кто носит силовую броню) получают штраф -20. Скорость передвижения всех, облаченных в силовую броню уменьшается на 3. Оружие ближнего боя, оснащенное высокотехнологичными компонентами (например, силовые мечи) действуют как обычное низкотехнологическое оружие соответствующего типа.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "2Mi01gIBsUMrzr1z",
+      "_key": "!tables.results!yR6ssp9OYWCPiAkq.2Mi01gIBsUMrzr1z",
+      "type": "text",
+      "name": "7-8: Мёртвая зона: технологические устройства в зоне действия поле полностью…",
+      "description": "<p>Мёртвая зона: технологические устройства в зоне действия поле полностью прекращают действовать. Силовая броня разряжается, снижая скорость передвижения носителя до 1. Персонажи с кибернетическими заменителями любых внутренних органов получают один уровень усталости за каждый раунд, который они находятся в мёртвой зоне. Оружие ближнего боя, оснащенное высокотехнологичными компонентами (например, силовые мечи) действуют как обычное низкотехнологическое оружие соответствующего типа.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "wz0fh3lnZgKeIv0B",
+      "_key": "!tables.results!yR6ssp9OYWCPiAkq.wz0fh3lnZgKeIv0B",
+      "type": "text",
+      "name": "9-0: Длительная Мертвая зона: то же, что и Мертвая зона",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "em-field",
+      "tableNumber": "6-8",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

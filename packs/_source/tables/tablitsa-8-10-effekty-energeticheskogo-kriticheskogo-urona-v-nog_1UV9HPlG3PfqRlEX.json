@@ -1,0 +1,305 @@
+{
+  "_id": "1UV9HPlG3PfqRlEX",
+  "_key": "!tables!1UV9HPlG3PfqRlEX",
+  "name": "Таблица 8-10 «Эффекты энергетического критического урона в ногу»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-10 «Эффекты энергетического критического урона в ногу»</strong> — Базовая книга правил Only War, стр. 254.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p><p>Выглядит так, будто №4 и №5 перепутаны местами, причем только эффекты, а не сами описания расчленёнки (прим. переводчика)</p>",
+  "results": [
+    {
+      "_id": "EjHe2Ci2pkX28D2u",
+      "_key": "!tables.results!1UV9HPlG3PfqRlEX.EjHe2Ci2pkX28D2u",
+      "type": "text",
+      "name": "КУ 1: Попадание обжигает плоть и кость, оставляя жутковатую отметину…",
+      "description": "<p>Попадание обжигает плоть и кость, оставляя жутковатую отметину. Персонаж не может бежать или совершать натиск следующие два раунда.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "9tGVpD3mY8Aon876",
+      "_key": "!tables.results!1UV9HPlG3PfqRlEX.9tGVpD3mY8Aon876",
+      "type": "text",
+      "name": "КУ 2: Нога персонажа поджаривается, а местами и обугливается. Персонаж должен…",
+      "description": "<p>Нога персонажа поджаривается, а местами и обугливается. Персонаж должен пройти тест Выносливости или получить один уровень усталости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "GFNjAL5yQ5b5bX55",
+      "_key": "!tables.results!1UV9HPlG3PfqRlEX.GFNjAL5yQ5b5bX55",
+      "type": "text",
+      "name": "КУ 3: Попадание по ноге отзывается мучительной болью во всем теле. Персонаж…",
+      "description": "<p>Попадание по ноге отзывается мучительной болью во всем теле. Персонаж считается сбитым с ног, получает один уровень усталости и ополовинивает свою скорость передвижения на 1к10 раундов (округлять вверх).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "RpfZJA3I75TtxpZc",
+      "_key": "!tables.results!1UV9HPlG3PfqRlEX.RpfZJA3I75TtxpZc",
+      "type": "text",
+      "name": "КУ 4: Взрыв оставляет на ноге персонажа страшную открытую рану. Он не может…",
+      "description": "<p>Взрыв оставляет на ноге персонажа страшную открытую рану. Он не может совершать натиск и бег и ополовинивает свою скорость передвижения до тех пор, пока не получит медицинскую помощь.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "VILY8RtBkaf7DAP2",
+      "_key": "!tables.results!1UV9HPlG3PfqRlEX.VILY8RtBkaf7DAP2",
+      "type": "text",
+      "name": "КУ 5: Страшный жар сплавляет воедино плоть, кости, одежду и броню на ноге…",
+      "description": "<p>Страшный жар сплавляет воедино плоть, кости, одежду и броню на ноге персонажа. Он сбит с ног, получает один уровень усталости, а его скорость передвижения ополовинивается на 2к10 раундов (округлять вверх).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "JyplFGJjzNQf9AFy",
+      "_key": "!tables.results!1UV9HPlG3PfqRlEX.JyplFGJjzNQf9AFy",
+      "type": "text",
+      "name": "КУ 6: Стопа персонажа сгорает, плоть на ноге обугливается, источая запах…",
+      "description": "<p>Стопа персонажа сгорает, плоть на ноге обугливается, источая запах горелого мяса. Персонаж должен преуспеть в среднем (+0) тесте Выносливости или навсегда попрощаться со своей стопой. В случае успеха, его скорость передвижения ополовинивается на 2к10 раундов (округлять вверх) до тех пор, пока он не получит медицинскую помощь. Кроме того, он получает два уровня усталости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "I2Ec6uVnb664RNLB",
+      "_key": "!tables.results!1UV9HPlG3PfqRlEX.I2Ec6uVnb664RNLB",
+      "type": "text",
+      "name": "КУ 7: Пламя, охватившее ногу, превращает её в месиво почерневшей плоти. Нога…",
+      "description": "<p>Пламя, охватившее ногу, превращает её в месиво почерневшей плоти. Нога сломана. Персонаж считается одноногим до тех пор, пока нога не будет исцелена. Кроме того, он обязан пройти средний (+0) тест Выносливости или получить оглушение на один раунд. В любом случае, несчастный также получает 1к5 уровней усталости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "tQYQ1tqphpYT6Q6r",
+      "_key": "!tables.results!1UV9HPlG3PfqRlEX.tQYQ1tqphpYT6Q6r",
+      "type": "text",
+      "name": "КУ 8: Нога сгорает до самой кости. Персонаж обязан пройти средний (+0) тест…",
+      "description": "<p>Нога сгорает до самой кости. Персонаж обязан пройти средний (+0) тест Выносливости или получить оглушение на один раунд. Кроме того, у персонажа открывается кровотечение, и он получает 1к10 уровней усталости. И, конечно, он теряет ногу.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ZuxymQjmzToTqXJF",
+      "_key": "!tables.results!1UV9HPlG3PfqRlEX.ZuxymQjmzToTqXJF",
+      "type": "text",
+      "name": "КУ 9: Сила атаки такова, что от ноги персонажа остается лишь жалкий клок…",
+      "description": "<p>Сила атаки такова, что от ноги персонажа остается лишь жалкий клок обугленной плоти. Персонаж обязан пройти средний (+0) тест Выносливости или умереть от шока. Отныне он совершенно одноногий.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "g3E554GiguxrsOxH",
+      "_key": "!tables.results!1UV9HPlG3PfqRlEX.g3E554GiguxrsOxH",
+      "type": "text",
+      "name": "КУ 10+: Нога сгорает дотла, а пламя перекидывается на тело персонажа, и он…",
+      "description": "<p>Нога сгорает дотла, а пламя перекидывается на тело персонажа, и он умирает через несколько мучительных мгновений.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 1200,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "crit-energy-leg",
+      "tableNumber": "8-10",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

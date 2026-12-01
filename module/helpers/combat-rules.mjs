@@ -396,12 +396,16 @@ export function computeCreatureDamageApplication({
   const effectiveTB = Math.max(0, Number(baseTB ?? 0) + reducedUnnaturalTB + Number(daemonicTB ?? 0));
 
   const totalSoak = effectiveAP + effectiveTB;
-  const netDamage = Math.max(0, Math.trunc(Number(rawDamage ?? 0)) - totalSoak);
+  const penetratingDamage = Math.max(0, Math.trunc(Number(rawDamage ?? 0)) - totalSoak);
+  // Righteous Fury (Core p. 247): if the hit dealt damage through AP + TB, roll 1d5 on the Critical Effects
+  // table (not counted as Critical Damage). Otherwise it simply deals 1 damage that ignores AP and TB.
+  const triggersRighteousFuryCrit = Boolean(righteousFury) && penetratingDamage >= 1;
+  const righteousFuryChip = Boolean(righteousFury) && penetratingDamage === 0;
+  const netDamage = righteousFuryChip ? 1 : penetratingDamage;
 
   const remainingWounds = Math.max(0, currentWounds - netDamage);
   const overflowCritical = Math.max(0, netDamage - currentWounds);
   const newCritical = currentCritical + overflowCritical;
-  const triggersRighteousFuryCrit = Boolean(righteousFury) && netDamage >= 1;
 
   return {
     effectivePen,
@@ -414,7 +418,8 @@ export function computeCreatureDamageApplication({
     overflowCritical,
     newCritical,
     triggersOverflowCrit: overflowCritical > 0,
-    triggersRighteousFuryCrit
+    triggersRighteousFuryCrit,
+    righteousFuryChip
   };
 }
 
@@ -440,7 +445,9 @@ export function computeVehicleDamageApplication({
   const newSI = Math.max(0, currentSI - netDamage);
   const overflowCritical = Math.max(0, netDamage - currentSI);
   const newCritical = currentCritical + overflowCritical;
-  const triggersCritical = overflowCritical > 0 || (Boolean(righteousFury) && netDamage >= 1);
+  // Righteous Fury against vehicles only counts if the hit already damaged the vehicle (Core p. 272).
+  const triggersRighteousFuryCrit = Boolean(righteousFury) && netDamage >= 1;
+  const triggersCritical = overflowCritical > 0 || triggersRighteousFuryCrit;
 
   return {
     effectivePen,
@@ -451,7 +458,8 @@ export function computeVehicleDamageApplication({
     newSI,
     overflowCritical,
     newCritical,
-    triggersCritical
+    triggersCritical,
+    triggersRighteousFuryCrit
   };
 }
 

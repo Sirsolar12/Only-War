@@ -1,0 +1,305 @@
+{
+  "_id": "7FHQ7nZACPisl80L",
+  "_key": "!tables!7FHQ7nZACPisl80L",
+  "name": "Таблица 3-17 «Достоинства разных моделей боевой техники» (Братья по оружию)",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 3-17 «Достоинства разных моделей боевой техники»</strong> — Братья по оружию, стр. 99.</p>",
+  "results": [
+    {
+      "_id": "5K74c1eeUfOtVdD9",
+      "_key": "!tables.results!7FHQ7nZACPisl80L.5K74c1eeUfOtVdD9",
+      "type": "text",
+      "name": "1: Дар братьев по оружию",
+      "description": "<p>когда-то эта машина принадлежала другому полку, но была передана вашему в дар. Экипаж этой машины считается имеющим талант «Связи» по отношению к дарителям и их землякам-гвардейцам.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "YeDVudZhHXHi3dNh",
+      "_key": "!tables.results!7FHQ7nZACPisl80L.YeDVudZhHXHi3dNh",
+      "type": "text",
+      "name": "2: Модифицированная",
+      "description": "<p>машина имеет одно стандартное улучшение (выбирается игроками).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "73BNfi4bTf6Nm4Gi",
+      "_key": "!tables.results!7FHQ7nZACPisl80L.73BNfi4bTf6Nm4Gi",
+      "type": "text",
+      "name": "3: Послушная",
+      "description": "<p>манёвренность этой машины увеличивается на +5.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "kZ0khGF2sDth5QG1",
+      "_key": "!tables.results!7FHQ7nZACPisl80L.kZ0khGF2sDth5QG1",
+      "type": "text",
+      "name": "4: Просторная",
+      "description": "<p>в машине может уместиться один дополнительный член экипажа.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "R0nsUGw0gH0xpAGj",
+      "_key": "!tables.results!7FHQ7nZACPisl80L.R0nsUGw0gH0xpAGj",
+      "type": "text",
+      "name": "5: Противовоздушные системы",
+      "description": "<p>одно турельное орудие машины получает особенность «Зенитка». Если у машины нет турельных орудий, любое её орудие получает особенность «Импровизированная зенитка».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "m1LWjz0NW7scUPHc",
+      "_key": "!tables.results!7FHQ7nZACPisl80L.m1LWjz0NW7scUPHc",
+      "type": "text",
+      "name": "6: Противоударная система",
+      "description": "<p>весь урон, получаемый членами экипажа из-за критического урона, снижается на 1к5.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "2wW2TVbUX2KjacwG",
+      "_key": "!tables.results!7FHQ7nZACPisl80L.2wW2TVbUX2KjacwG",
+      "type": "text",
+      "name": "7: Прочная как скала",
+      "description": "<p>машина получает +5 к прочности.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "98BaPOEQhn9N9x7m",
+      "_key": "!tables.results!7FHQ7nZACPisl80L.98BaPOEQhn9N9x7m",
+      "type": "text",
+      "name": "8: Реликварий",
+      "description": "<p>в корпусе этой машины похоронены останки прошлых членов её экипажа. Тесты Силы воли на борту этой машины получают бонус +5.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ZVFUGuyeUbk81DGB",
+      "_key": "!tables.results!7FHQ7nZACPisl80L.ZVFUGuyeUbk81DGB",
+      "type": "text",
+      "name": "9: Тайник",
+      "description": "<p>в машине обнаруживается припрятанная кем-то из бывших владельцев или заботливых цеховых мастеров бутылка амасека.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "rqvaa53xWW1y00KB",
+      "_key": "!tables.results!7FHQ7nZACPisl80L.rqvaa53xWW1y00KB",
+      "type": "text",
+      "name": "10: Уплотнители и фильтры",
+      "description": "<p>если машина имеет особенность «Закрытый», она получает особенность «Герметичный». Если она не имеет особенности «Закрытый», перебросьте этот результат.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        10
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 5400,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "model-vehicle-merits",
+      "tableNumber": "3-17",
+      "book": "brothers"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

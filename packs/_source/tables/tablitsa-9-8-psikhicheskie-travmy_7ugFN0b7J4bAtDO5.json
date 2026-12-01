@@ -1,0 +1,278 @@
+{
+  "_id": "7ugFN0b7J4bAtDO5",
+  "_key": "!tables!7ugFN0b7J4bAtDO5",
+  "name": "Таблица 9-8 «Психические травмы»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 9-8 «Психические травмы»</strong> — Базовая книга правил Only War, стр. 298.</p><p>Сделайте бросок к100, прибавив +10 за каждую ступень провала в тесте на травму.</p><p>В русском издании строка 121-130 в таблице отсутствует (после 101-120 сразу идёт 131-140).</p>",
+  "results": [
+    {
+      "_id": "k5Feezw21roDiRrF",
+      "_key": "!tables.results!7ugFN0b7J4bAtDO5.k5Feezw21roDiRrF",
+      "type": "text",
+      "name": "01-40: Персонаж становиться замкнутым и пришибленным. Он получает штраф -10 на…",
+      "description": "<p>Персонаж становиться замкнутым и пришибленным. Он получает штраф -10 на все основанные на Товариществе тесты на 3к10 часов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        40
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "AqKEJ6sedKgU5n4E",
+      "_key": "!tables.results!7ugFN0b7J4bAtDO5.AqKEJ6sedKgU5n4E",
+      "type": "text",
+      "name": "41-70: Персонаж принимается лихорадочно выполнять одно и то же повторяющееся…",
+      "description": "<p>Персонаж принимается лихорадочно выполнять одно и то же повторяющееся действие (истово молиться, судорожно чистить оружие, и т. д.), не обращая внимания ни на что другое. Все основанные на Интеллекте, Товариществе и Восприятии тесты для него получают штраф -10. Это продолжается 3к10 часов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        41,
+        70
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "z5RJ9l3f2mcvUJDY",
+      "_key": "!tables.results!7ugFN0b7J4bAtDO5.z5RJ9l3f2mcvUJDY",
+      "type": "text",
+      "name": "71-100: Персонаж постоянно на нервах, видит повсюду опасность и боится…",
+      "description": "<p>Персонаж постоянно на нервах, видит повсюду опасность и боится собственной тени. Он получает бонус +10 к тестам, основанным на Восприятии, и штраф -10 к Силе Воли на 1к5 дней.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        71,
+        100
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "C4R0Xy030gI2REoM",
+      "_key": "!tables.results!7ugFN0b7J4bAtDO5.C4R0Xy030gI2REoM",
+      "type": "text",
+      "name": "101-120: Персонаж получает временную серьезную фобию (см. раздел «Психические расстройства»).",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        101,
+        120
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "PePPnzI45s0aY1j9",
+      "_key": "!tables.results!7ugFN0b7J4bAtDO5.PePPnzI45s0aY1j9",
+      "type": "text",
+      "name": "131-140: Всякий раз, ложась спать, персонаж погружается в яркие и невероятно…",
+      "description": "<p>Всякий раз, ложась спать, персонаж погружается в яркие и невероятно правдоподобные кошмары. На следующий день и ещё на 1к10 дней измученный недостатком сна персонаж получает один уровень усталости.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        131,
+        140
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "18LYgCa9C6jCBqS2",
+      "_key": "!tables.results!7ugFN0b7J4bAtDO5.18LYgCa9C6jCBqS2",
+      "type": "text",
+      "name": "141-150: От пережитого персонаж временно теряет дар речи. Он не может говорить 1к5 дней.",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        141,
+        150
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "iZNrLz5ZAXBeczaT",
+      "_key": "!tables.results!7ugFN0b7J4bAtDO5.iZNrLz5ZAXBeczaT",
+      "type": "text",
+      "name": "151-160: Пережив страшное потрясение и став очень отстраненным, персонаж…",
+      "description": "<p>Пережив страшное потрясение и став очень отстраненным, персонаж отказывается от еды и питья и выглядит просто ужасно. Персонаж получает штраф -10 ко всем характеристикам (но характеристики от этого не могут упасть ниже 1) на 1к10 дней.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        151,
+        160
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "ukejQm4cdqujl8fN",
+      "_key": "!tables.results!7ugFN0b7J4bAtDO5.ukejQm4cdqujl8fN",
+      "type": "text",
+      "name": "161-170: Персонаж временно впадает в состояние истерической слепоты или глухоты на 1к10 дней.",
+      "description": "",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        161,
+        170
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "00XkdwADwetwIdJX",
+      "_key": "!tables.results!7ugFN0b7J4bAtDO5.00XkdwADwetwIdJX",
+      "type": "text",
+      "name": "171+: Пережитое делает персонажа безразличным ко всему вокруг. Он не может…",
+      "description": "<p>Пережитое делает персонажа безразличным ко всему вокруг. Он не может предпринимать никаких действий, но его можно мягко направлять. Это продолжается 1к10 дней.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        171,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d100",
+  "folder": null,
+  "sort": 3300,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "mental-trauma",
+      "tableNumber": "9-8",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

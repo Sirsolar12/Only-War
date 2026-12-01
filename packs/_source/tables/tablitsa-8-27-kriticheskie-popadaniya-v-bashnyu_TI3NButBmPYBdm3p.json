@@ -1,0 +1,305 @@
+{
+  "_id": "TI3NButBmPYBdm3p",
+  "_key": "!tables!TI3NButBmPYBdm3p",
+  "name": "Таблица 8-27 «Критические попадания в башню»",
+  "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+  "description": "<p><strong>Таблица 8-27 «Критические попадания в башню»</strong> — Базовая книга правил Only War, стр. 273.</p><p>Результат определяется суммарным критическим уроном (КУ) в этой зоне попадания; значения выше 10 читаются по строке «10+».</p>",
+  "results": [
+    {
+      "_id": "fpdWEfuZY2utJkHv",
+      "_key": "!tables.results!TI3NButBmPYBdm3p.fpdWEfuZY2utJkHv",
+      "type": "text",
+      "name": "КУ 1: Мощный удар сотрясает башню, оставляя орудие невредимым, но все…",
+      "description": "<p>Мощный удар сотрясает башню, оставляя орудие невредимым, но все, находящиеся в башне получают оглушение на один раунд.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        1,
+        1
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "bQnCBIuFsRsbVfY6",
+      "_key": "!tables.results!TI3NButBmPYBdm3p.bQnCBIuFsRsbVfY6",
+      "type": "text",
+      "name": "КУ 2: Толком и не разобрать, что повредил этот тяжелый удар. Экипаж не…",
+      "description": "<p>Толком и не разобрать, что повредил этот тяжелый удар. Экипаж не рискнёт выстрелить из орудия, пока не убедится, что снаряд не разорвется в стволе или что орудийные системы не перегрузятся. Считайте, что орудие машины дало осечку.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        2,
+        2
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "S7lNorjv6R4yUS5t",
+      "_key": "!tables.results!TI3NButBmPYBdm3p.S7lNorjv6R4yUS5t",
+      "type": "text",
+      "name": "КУ 3: Попадание выводит из строя прицельные системы, повреждает смотровые…",
+      "description": "<p>Попадание выводит из строя прицельные системы, повреждает смотровые щели, а на голову стрелку сыплется град осколков. Орудие получает штраф -10 на 1к5 раундов.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        3,
+        3
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "tulQxeYe933Wxqc8",
+      "_key": "!tables.results!TI3NButBmPYBdm3p.tulQxeYe933Wxqc8",
+      "type": "text",
+      "name": "КУ 4: Издавая звук корежащегося металла, башня застревает. Машина получает…",
+      "description": "<p>Издавая звук корежащегося металла, башня застревает. Машина получает поломку «Башню/Орудие заклинило». Теперь башенное орудие может стрелять лишь по прямой в ту сторону, в которую оно было повернуто при последнем выстреле (или туда куда было повернуто до получения этого урона). Турельные орудия могут сохранить свои сектора обстрела, даже если башню заклинило.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        4,
+        4
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "DgVBEqTPTS8NCAvt",
+      "_key": "!tables.results!TI3NButBmPYBdm3p.DgVBEqTPTS8NCAvt",
+      "type": "text",
+      "name": "КУ 5: В башне отрубается питание, и она перестает работать. Башня и…",
+      "description": "<p>В башне отрубается питание, и она перестает работать. Башня и установленные на ней орудия остаются неповрежденными, но поскольку все они обесточены, орудия (кроме турельных) не могут стрелять, а башня не может вращаться, пока питание не будет восстановлено. Если в башне установлено дополнительное оборудование, требующее питания (прожектора, средства связи), они тоже прекращают работать. В вопросах ремонта, техника считается получившей поломку «Орудие уничтожено», с той разницей, что орудие не нужно будет заменять при ремонте (если, конечно, оно не было уничтожено ранее или не будет уничтожено потом).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        5,
+        5
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "f3S5c4nYGgSDGPDD",
+      "_key": "!tables.results!TI3NButBmPYBdm3p.f3S5c4nYGgSDGPDD",
+      "type": "text",
+      "name": "КУ 6: Взрыв уничтожает прицельные приспособления башни. Каждое орудие в башне…",
+      "description": "<p>Взрыв уничтожает прицельные приспособления башни. Каждое орудие в башне (исключая турельные орудия, установленные на её верху) получают поломку «Прицельные системы уничтожены».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        6,
+        6
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "Efo4dME0Oipq24ca",
+      "_key": "!tables.results!TI3NButBmPYBdm3p.Efo4dME0Oipq24ca",
+      "type": "text",
+      "name": "КУ 7: Попадание пробивает в броне огромную дыру. Отныне все попадания по…",
+      "description": "<p>Попадание пробивает в броне огромную дыру. Отныне все попадания по башне в вопросах пробивания брони, считаются попавшими в корму, а не в лоб, независимо от того, с какой стороны фактически пришло попадание. В вопросах ремонта техника считается потерявшей 2к10 очков брони. Если этот урон был нанесен дистанционной атакой, то попадание также повреждает башню изнутри. Каждый из членов экипажа, находящихся в башне, с вероятностью 20% может получить четверть урона, что нанесло этим попаданием (округлять вверх). Кроме того, машина отныне получает особенность «Открытый», что может оказаться очень некстати, если бой вокруг неё токсичная атмосфера, вода или даже вакуум.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        7,
+        7
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "CJ6T2ZaYhdMOCFK4",
+      "_key": "!tables.results!TI3NButBmPYBdm3p.CJ6T2ZaYhdMOCFK4",
+      "type": "text",
+      "name": "КУ 8: В башне гремит несколько взрывов и её охватывает огонь. Все…",
+      "description": "<p>В башне гремит несколько взрывов и её охватывает огонь. Все установленные в башне орудия получают поломку «Орудие уничтожено». Все оборудование на башне или внутри неё уничтожено. Сама башня получает поломку «Башню/Орудие заклинило». Наконец, башня загорается (см. врезку «Пожар!»).</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        8,
+        8
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "6T0qJTblpAvb8pcc",
+      "_key": "!tables.results!TI3NButBmPYBdm3p.6T0qJTblpAvb8pcc",
+      "type": "text",
+      "name": "КУ 9: Происходит описанное выше, кроме того, что огонь перекидывается на…",
+      "description": "<p>Происходит описанное выше, кроме того, что огонь перекидывается на корпус машины. Каждый член экипажа и все пассажиры, если они не находятся в отдельном отсеке, загорятся, если не пройдут средний (+0) тест Ловкости. Если кто-то загорится, см. врезку «Пожар!» Любой загоревшийся может попробовать справиться с этой проблемой, как описано в разделе «Состояния персонажей и особый урон».</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        9,
+        9
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    },
+    {
+      "_id": "c6u7Qhf8a6vAqdC5",
+      "_key": "!tables.results!TI3NButBmPYBdm3p.c6u7Qhf8a6vAqdC5",
+      "type": "text",
+      "name": "КУ 10+: Колоссальный взрыв срывает башню и отправляет её в полет прочь от…",
+      "description": "<p>Колоссальный взрыв срывает башню и отправляет её в полет прочь от остова, сотрясаемого взрывами поменьше. Машина уничтожена и уже не может быть восстановлена. Никакое снаряжение из неё извлечь уже не удастся. Все, находящиеся внутри, получают 2к10+18 единиц взрывного урона, а все, находящиеся в пределах 2к10 метров от машины – 1к10+6 единиц взрывного урона. Если техника имела особенность «Открытый» или «Мотоцикл», члены экипажа и пассажиры могут попытаться предпринять «Избегание атаки», в последний миг выпрыгнув из машины прочь при помощи теста «Уклонения». Преуспевшие в тесте нём, получают лишь 1к10+6 единиц взрывного урона. Башня пролетает 3к10 метров в случайном направлении, и любой, оказавшийся под приземляющейся башней получает такой урон, будто машина, на которой раньше стояла эта башня, протаранила его, двигаясь с тактической скоростью. Все члены экипажа, находившиеся внутри башни, автоматически погибают – у них нет ни времени, ни возможности выпрыгнуть. Помните: в зависимости от того, что было на борту в момент взрыва, Мастер может увеличить наносимый урон или радиус взрыва, если сочтет нужным.</p>",
+      "documentUuid": null,
+      "img": "systems/only-war/assets/icons/rolltable-tarot.svg",
+      "weight": 1,
+      "range": [
+        10,
+        999
+      ],
+      "drawn": false,
+      "flags": {},
+      "_stats": {
+        "compendiumSource": null,
+        "duplicateSource": null,
+        "exportSource": null,
+        "coreVersion": "14.369",
+        "systemId": "only-war",
+        "systemVersion": "0.6.0",
+        "createdTime": 1732924800000,
+        "modifiedTime": 1732924800000,
+        "lastModifiedBy": "onlywarbuilder00"
+      }
+    }
+  ],
+  "replacement": true,
+  "displayRoll": true,
+  "formula": "1d10",
+  "folder": null,
+  "sort": 2800,
+  "ownership": {
+    "default": 0
+  },
+  "flags": {
+    "only-war": {
+      "rulebookTable": "vehicle-crit-turret",
+      "tableNumber": "8-27",
+      "book": "core"
+    }
+  },
+  "_stats": {
+    "compendiumSource": null,
+    "duplicateSource": null,
+    "exportSource": null,
+    "coreVersion": "14.369",
+    "systemId": "only-war",
+    "systemVersion": "0.6.0",
+    "createdTime": 1732924800000,
+    "modifiedTime": 1732924800000,
+    "lastModifiedBy": "onlywarbuilder00"
+  }
+}

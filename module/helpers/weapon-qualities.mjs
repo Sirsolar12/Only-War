@@ -1,4 +1,5 @@
 import { ONLY_WAR } from "../config.mjs";
+import { lookupCriticalTable, summarizeCriticalEffects } from "./critical-effects.mjs";
 import { evaluateD100, expandHitLocations } from "./rules.mjs";
 
 /**
@@ -470,79 +471,21 @@ export function computeDuelStanceModifiers(stanceKey = "none") {
 }
 
 /**
- * Resolve canonical Critical Damage Table name & severity effects for Creatures, Mounts, Ground Vehicles, Fortifications & Aircraft.
+ * Resolve the Critical Effects table & row (Core Tables 8-7 … 8-28, «Молот Императора» 3-23, «Дополнения» 3-3)
+ * and summarise what the row can do. The verbatim row text and its mechanical operations come from
+ * `module/data/tables/` — see `module/helpers/critical-effects.mjs` for the resolution engine.
  */
-export function resolveCriticalTableLookup({
-  targetType = "character",
-  isMount = false,
-  vehicleCategory = "ground",
-  damageType = "impact",
-  hitLocation = "body",
-  vehicleLocation = "hull",
-  criticalTotal = 1
-} = {}) {
-  const clampedCrit = Math.max(1, Math.min(10, Math.trunc(Number(criticalTotal || 1))));
-
-  if (targetType === "vehicle") {
-    if (vehicleCategory === "fortification") {
-      return { tableNameMatch: "Критический урон укреплений", clampedCrit };
-    }
-    if (vehicleCategory === "aircraft") {
-      const airMap = {
-        motiveSystems: "Двигатели",
-        hull: "Фюзеляж",
-        weapon: "Крылья",
-        turret: "Авионика"
-      };
-      return { tableNameMatch: `Критический урон самолёта: ${airMap[vehicleLocation] || "Фюзеляж"}`, clampedCrit };
-    }
-    const vehMap = {
-      motiveSystems: "Ходовая часть",
-      hull: "Корпус",
-      weapon: "Орудие",
-      turret: "Башня"
-    };
-    return { tableNameMatch: `Критический урон техники: ${vehMap[vehicleLocation] || "Корпус"}`, clampedCrit };
-  }
-
-  if (isMount) {
-    return { tableNameMatch: "Критические повреждения боевого скакуна", clampedCrit };
-  }
-
-  const dmgMap = {
-    energy: "Энергетический",
-    impact: "Ударный",
-    rending: "Разрывной",
-    explosive: "Взрывной",
-    warp: "Энергетический"
-  };
-  const locGroup = ONLY_WAR.HIT_LOCATIONS[hitLocation]?.group ?? "body";
-  const locMap = {
-    head: "Голова",
-    arm: "Рука",
-    body: "Корпус",
-    leg: "Нога"
-  };
-
-  const dmgRu = dmgMap[damageType] || "Ударный";
-  const locRu = locMap[locGroup] || "Корпус";
-
-  const isLimb = locGroup === "arm" || locGroup === "leg";
-  const disablesLimb = isLimb && clampedCrit >= 5 && clampedCrit < 8;
-  const seversLimb = isLimb && clampedCrit >= 8;
-  const inflictsBleeding = (damageType === "rending" || damageType === "explosive") && clampedCrit >= 4;
-  const inflictsStun = clampedCrit >= 3 ? Math.min(3, Math.floor(clampedCrit / 3)) : 0;
-  const instantDeath = clampedCrit >= 9 && (locGroup === "head" || locGroup === "body");
-
+export function resolveCriticalTableLookup(options = {}) {
+  const lookup = lookupCriticalTable(options);
+  const summary = summarizeCriticalEffects(lookup.effects);
   return {
-    tableNameMatch: `Критический урон: ${dmgRu} — ${locRu}`,
-    clampedCrit,
-    location: hitLocation,
-    disablesLimb,
-    seversLimb,
-    inflictsBleeding,
-    inflictsStun,
-    instantDeath
+    ...lookup,
+    summary,
+    // Legacy convenience flags (true when the row can produce the effect)
+    seversLimb: summary.maySeverLimb,
+    disablesLimb: summary.mayDisableLimb,
+    inflictsBleeding: summary.mayBleed,
+    instantDeath: summary.certainDeath
   };
 }
 
