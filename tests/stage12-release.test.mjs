@@ -12,8 +12,8 @@ const { SPINWARD_WORLDS, applySpinwardWorldPreset } = await import("../module/he
 test("Stage 12 (v1.0.0): Bespoke Grimdark SVG Icons across all 1,438 compendium docs & ActiveEffect V2 presets", () => {
   const sys = JSON.parse(fs.readFileSync("system.json", "utf8"));
   const pkg = JSON.parse(fs.readFileSync("package.json", "utf8"));
-  assert.match(sys.version, /^1\.0\.\d+$/);
-  assert.equal(sys.version, pkg.version);
+  assert.equal(sys.version, "1.0.0");
+  assert.equal(pkg.version, "1.0.0");
 
   // All 24 bespoke SVG files exist on disk
   const svgFiles = fs.readdirSync("assets/icons").filter(f => f.endsWith(".svg"));

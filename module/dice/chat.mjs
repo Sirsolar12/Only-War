@@ -32,10 +32,7 @@ import {
   computeOpposedPsychicDefense,
   resolveForceWeaponChannel
 } from "../helpers/psykana-automation.mjs";
-import {
-  computePassiveSurvivabilityModifiers,
-  getActorCombatTalentCapabilities
-} from "../helpers/talent-automation.mjs";
+import { computePassiveSurvivabilityModifiers } from "../helpers/talent-automation.mjs";
 import {
   evaluateCreatureTraitProfile,
   evaluateWarpInstabilityCheck
@@ -199,21 +196,10 @@ export async function applyCreatureHitToActor(targetActor, damageState, hitIndex
     (locArmour?.toughnessBonus ?? charT?.bonus ?? 0) - (charT?.unnatural ?? 0) - daemonicBonus
   );
 
-  const survPre = computePassiveSurvivabilityModifiers(targetActor, {
-    incomingCritical: 0,
-    damageType: Boolean(qualities.flame) ? "flame" : damageState.damageType,
-    isPrimitiveOrThrownRanged: Boolean(qualities.primitive)
-  });
-  if (survPre.immuneToFire) {
-    ui?.notifications?.info(`${targetActor.name}: Несгораемый (Fire-Proof) — 0 урона!`);
-    return;
-  }
-  const effectiveApWithDeflect = effectiveAp + survPre.deflectShotApBonus;
-
   const applied = computeCreatureDamageApplication({
     rawDamage: baseRawDamage,
     penetration: damageState.penetration ?? 0,
-    locationArmour: effectiveApWithDeflect,
+    locationArmour: effectiveAp,
     baseTB: baseTBWithoutDaemonic,
     unnaturalTB: charT?.unnatural ?? 0,
     daemonicTB: effectiveDaemonicTB,
@@ -446,11 +432,9 @@ async function handleFateReroll(message) {
 
   await actor.update({ "system.fate.value": currentFate - 1 });
 
-  const caps = getActorCombatTalentCapabilities(actor);
-  const rerollTarget = Math.min(100, (state.effectiveTarget ?? 30) + caps.penitentZealRerollBonus);
   const newRoll = await new Roll("1d100").evaluate();
-  const outcome = evaluateD100(newRoll.total, rerollTarget, {
-    unnaturalDoS: (state.unnaturalDoS ?? 0) + (caps.penitentZealRerollBonus > 0 ? 1 : 0),
+  const outcome = evaluateD100(newRoll.total, state.effectiveTarget, {
+    unnaturalDoS: state.unnaturalDoS ?? 0,
     autoFailThreshold: state.kind === "psychic" ? 91 : null
   });
 

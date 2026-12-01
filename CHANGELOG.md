@@ -2,13 +2,6 @@
 
 Все значимые изменения игровой системы **Only War** (*Warhammer 40,000 Roleplay*) для **Foundry Virtual Tabletop v14** документированы в настоящем файле.
 
-## [1.0.1] — 2026-11-30
-- **Полное 100% покрытие всех 225/225 талантов (`TALENT_REGISTRY` + реальные ветки исполнения, `0` fallback-заглушек):**
-  - В `CreatureActorData.prepareDerivedData()` подключены пассивные расчёты характеристик листа (`sound-constitution`, `armour-monger`, `h-the-flesh-is-weak`, `combat-sense`, `h-vigilant-sentry`, `h-tireless`, `preternatural-speed`, `sprint`, `b-mental-rage`, `sh-desperate-strength`).
-  - В `OnlyWarActor.getSkillTarget()`, `rollSkillTest()`, `performFirstAid()` и `spendFate()` подключены модификаторы всех прикладных, технических, социальных и медицинских талантов (`infused-knowledge`, `hotshot-pilot`, `polyglot`, `master-chirurgeon`, `master-enginseer`, `sh-field-enginseer`, `catfall`, `h-grav-chute-trooper`, `h-push-the-limit`, `h-daredevil`, `h-skilled-rider`, `b-psy-healing`, `h-field-dressing`, `h-hard-as-nails`, `hardy` и др.).
-  - В `rolls.mjs` и `chat.mjs` подключены оставшиеся оружейные, защитные, псионические и триггерные таланты (`weapons-master` `-10`, `deadeye-sniper`, `sure-strike`, `storm-of-iron`, `h-chain-weapon-expertise`, `h-solid-projectile-mastery`, `h-holy-promethium`, `h-righteous-blow`, `h-deadshot-professional`, `b-fire-proof`, `deflect-shot`, `iron-faith`, `sh-penitent-zeal`, `b-psy-focus-discipline`, `warp-conduit`, `unshakeable-faith` и все **41** активных триггеров в `triggerTalentAction`).
-  - Добавлен строгий автотест `tests/all-225-talents.test.mjs`.
-
 ## [1.0.0] — 2026-11-30 (Gold Release)
 - **Фирменный пакет Grimdark SVG-иконок (`assets/icons/*.svg`):** 24 авторские векторные пиктограммы Имперской Гвардии и Муниторума назначены всем **1 438** документам компендиумов и дефолтным классам `OnlyWarActor` / `OnlyWarItem`.
 - **Пресеты `Active Effects V2` в компендиумах:** обогащение приказов, талантов и бионики встроенными эффектами `system.changes`.
