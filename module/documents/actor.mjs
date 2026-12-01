@@ -811,10 +811,10 @@ export default class OnlyWarActor extends Actor {
     };
     await this.update({ "system.wounds.value": result.wounds, "system.wounds.critical": result.critical });
     const lines = [
-      `<p><strong>${label || game.i18n.localize("ONLY_WAR.Damage.direct")}</strong>: ${game.i18n.format("ONLY_WAR.Damage.directApplied", { name: this.name, amount: dmg })}</p>`
+      `<p><strong>${label || game.i18n.localize("ONLY_WAR.Damage.direct")}</strong>: ${game.i18n.localize("ONLY_WAR.Damage.directApplied", { name: this.name, amount: dmg })}</p>`
     ];
     if (criticalAdded > 0) {
-      lines.push(`<p>${game.i18n.format("ONLY_WAR.Damage.directCritical", { amount: criticalAdded, total: result.critical })}</p>`);
+      lines.push(`<p>${game.i18n.localize("ONLY_WAR.Damage.directCritical", { amount: criticalAdded, total: result.critical })}</p>`);
     }
     await ChatMessage.implementation.create({
       author: game.user.id,
