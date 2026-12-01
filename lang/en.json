@@ -1035,7 +1035,9 @@
       "isOpposed": "Opposed Test",
       "measuredDistance": "Measured Distance",
       "twoWeapon": "Two-Weapon Fighting",
-      "indirectBlind": "Indirect fire at an unseen target (Full Action)"
+      "indirectBlind": "Indirect fire at an unseen target (Full Action)",
+      "suppressBurst": "Suppression burst",
+      "indirectComradeAssist": "Comrade in contact helps aim (no −10, misses Xd5)"
     },
     "Roll": {
       "success": "Success",
@@ -1101,7 +1103,9 @@
       "indirectBlindPenalty": "Indirect fire at an unseen target: −10, Full Action.",
       "indirectBlindComrade": "Indirect fire at an unseen target: comrade assists — no −10, misses scatter Xd5.",
       "indirectHitScatter": "Hit scatter (d10 − BS bonus)",
-      "armourAgilityPenalty": "Armour (Agility)"
+      "armourAgilityPenalty": "Armour (Agility)",
+      "suppressionSemi": "Suppressing Fire (semi-auto): everyone in the 45° arc takes a Difficult (−10) Pinning test. Extra hits (1 per 2 DoS) strike random targets.",
+      "suppressionFull": "Suppressing Fire (full auto): everyone in the 45° arc takes a Hard (−20) Pinning test. Extra hits (1 per 2 DoS) strike random targets."
     },
     "Notify": {
       "weaponJammed": "Weapon is jammed! Clear the jam first.",

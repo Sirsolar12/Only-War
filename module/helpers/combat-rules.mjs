@@ -81,16 +81,31 @@ export function computeAmmoSpent({
   rofFull = 0,
   ammoPerShot = 1,
   isStorm = false,
-  isTwinLinked = false
+  isTwinLinked = false,
+  suppressBurst = ""
 } = {}) {
   let baseShots = 1;
   if (attackMode === "semi") baseShots = Math.max(1, rofSemi);
   else if (attackMode === "full") baseShots = Math.max(1, rofFull);
-  else if (attackMode === "suppressing") baseShots = Math.max(1, rofFull || rofSemi || 1);
+  else if (attackMode === "suppressing") {
+    // Suppressing Fire is fired as a semi- or full-auto burst and spends that burst's ammunition.
+    const burst = resolveSuppressBurst({ suppressBurst, rofSemi, rofFull });
+    baseShots = Math.max(1, burst === "full" ? rofFull : rofSemi);
+  }
 
   const stormMult = isStorm ? 2 : 1;
   const twinMult = isTwinLinked ? 2 : 1;
   return baseShots * ammoPerShot * stormMult * twinMult;
+}
+
+/**
+ * Which burst a Suppressing Fire action uses: the requested one if the weapon has it, else whichever exists
+ * (full auto preferred). Full-auto suppression makes the Pinning test Hard (−20) instead of Difficult (−10).
+ */
+export function resolveSuppressBurst({ suppressBurst = "", rofSemi = 0, rofFull = 0 } = {}) {
+  if (suppressBurst === "full" && rofFull > 0) return "full";
+  if (suppressBurst === "semi" && rofSemi > 0) return "semi";
+  return rofFull > 0 ? "full" : "semi";
 }
 
 /**
@@ -105,16 +120,23 @@ export function computeAttackHitCount({
   wsBonus = 3,
   effectivePR = 1,
   isStorm = false,
-  isTwinLinked = false
+  isTwinLinked = false,
+  suppressBurst = ""
 } = {}) {
   if (!success || dos <= 0) return 0;
 
   let hits = 1;
   let cap = 1;
 
-  if (attackMode === "semi" || attackMode === "suppressing") {
+  if (attackMode === "semi") {
     hits = 1 + Math.floor((dos - 1) / 2);
-    cap = Math.max(1, rofSemi || rofFull || 1);
+    cap = Math.max(1, rofSemi || 1);
+  } else if (attackMode === "suppressing") {
+    // Core «Огонь на подавление»: one hit, plus one more (random target) per two DoS,
+    // never more than the shots of the burst fired.
+    hits = 1 + Math.floor(dos / 2);
+    const burst = resolveSuppressBurst({ suppressBurst, rofSemi, rofFull });
+    cap = Math.max(1, (burst === "full" ? rofFull : rofSemi) || 1);
   } else if (attackMode === "full") {
     hits = dos;
     cap = Math.max(1, rofFull || 1);
@@ -167,7 +189,8 @@ export function resolveAttackRoll({
   unreliable = false,
   lasMode = "standard",
   isStorm = false,
-  isTwinLinked = false
+  isTwinLinked = false,
+  suppressBurst = ""
 } = {}) {
   if (isSpray) {
     return {
@@ -216,7 +239,8 @@ export function resolveAttackRoll({
     rofFull,
     wsBonus,
     isStorm,
-    isTwinLinked
+    isTwinLinked,
+    suppressBurst
   });
 
   const rev = reverseDigitsToLocation(roll);

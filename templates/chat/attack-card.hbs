@@ -36,6 +36,9 @@
     <div class="ow-meta-note"><strong>{{localize "ONLY_WAR.Roll.reaction"}}:</strong> {{reactionSummary}}</div>
   {{/if}}
 
+  {{#if suppressionNote}}
+    <div class="ow-meta-note">{{suppressionNote}}</div>
+  {{/if}}
   {{#if indirectNote}}
     <div class="ow-meta-note">{{indirectNote}}</div>
   {{/if}}

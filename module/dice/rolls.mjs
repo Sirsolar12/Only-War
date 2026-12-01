@@ -5,6 +5,7 @@ import {
   evaluateDamageRollFaces,
   parseDamageFormula,
   resolveAttackRoll,
+  resolveSuppressBurst,
   resolvePsychicFocus
 } from "../helpers/combat-rules.mjs";
 import { evaluateD100 } from "../helpers/rules.mjs";
@@ -910,6 +911,7 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
     : null;
 
   let attackMode = options.attackMode ?? "standard";
+  let suppressBurst = options.suppressBurst ?? "";
   let aim = options.aim ?? (actor.system.combatState?.aim ?? "none");
   let rangeBracket = options.rangeBracket ?? (smartRange?.bracket ?? "normal");
   let calledShotLocation = options.calledShotLocation ?? "body";
@@ -917,6 +919,8 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
   let isTwoWeapon = Boolean(options.isTwoWeapon);
   const isIndirect = !isMelee && Number(effQualities.indirect?.value ?? 0) > 0;
   let indirectBlind = isIndirect && Boolean(options.indirectBlind);
+  // A willing comrade in contact helps aim: no −10 for blind fire, misses scatter Xd5 instead of Xd10.
+  let indirectComradeAssist = isIndirect && Boolean(options.indirectComradeAssist ?? actor.system.comrade?.inCohesion);
 
   if (!options.skipDialog && !isSpray) {
     const { DialogV2 } = foundry.applications.api;
@@ -955,6 +959,14 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
           <label>${game.i18n.localize("ONLY_WAR.Dialog.attackMode")}</label>
           <div class="form-fields"><select name="attackMode">${modeOptions}</select></div>
         </div>
+        ${(sys.rof?.semi > 0 || sys.rof?.full > 0) ? `
+        <div class="form-group">
+          <label>${game.i18n.localize("ONLY_WAR.Dialog.suppressBurst")}</label>
+          <div class="form-fields"><select name="suppressBurst">
+            ${sys.rof?.full > 0 ? `<option value="full">${game.i18n.localize("ONLY_WAR.AttackMode.full")}</option>` : ""}
+            ${sys.rof?.semi > 0 ? `<option value="semi">${game.i18n.localize("ONLY_WAR.AttackMode.semi")}</option>` : ""}
+          </select></div>
+        </div>` : ""}
         <div class="form-group">
           <label>${game.i18n.localize("ONLY_WAR.Dialog.aim")}</label>
           <div class="form-fields"><select name="aim">${aimOptions}</select></div>
@@ -972,6 +984,10 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
         <div class="form-group">
           <label>${game.i18n.localize("ONLY_WAR.Dialog.indirectBlind")}</label>
           <div class="form-fields"><input type="checkbox" name="indirectBlind" ${indirectBlind ? "checked" : ""}></div>
+        </div>
+        <div class="form-group">
+          <label>${game.i18n.localize("ONLY_WAR.Dialog.indirectComradeAssist")}</label>
+          <div class="form-fields"><input type="checkbox" name="indirectComradeAssist" ${indirectComradeAssist ? "checked" : ""} ${actor.system.comrade?.inCohesion ? "" : "disabled"}></div>
         </div>` : ""}
         <div class="form-group">
           <label>${game.i18n.localize("ONLY_WAR.Dialog.twoWeapon")}</label>
@@ -994,11 +1010,13 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
           const els = btn.form.elements;
           return {
             attackMode: els.attackMode.value,
+            suppressBurst: els.suppressBurst?.value ?? "",
             aim: els.aim.value,
             rangeBracket: els.rangeBracket?.value ?? "normal",
             calledShotLocation: els.calledShotLocation.value,
             isTwoWeapon: Boolean(els.isTwoWeapon?.checked),
             indirectBlind: Boolean(els.indirectBlind?.checked),
+            indirectComradeAssist: Boolean(els.indirectComradeAssist?.checked),
             situationalMod: Number(els.situationalMod.value || 0)
           };
         }
@@ -1007,11 +1025,13 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
     });
     if (!chosen) return null;
     attackMode = chosen.attackMode;
+    suppressBurst = chosen.suppressBurst;
     aim = chosen.aim;
     rangeBracket = chosen.rangeBracket;
     calledShotLocation = chosen.calledShotLocation;
     isTwoWeapon = chosen.isTwoWeapon;
     indirectBlind = isIndirect && chosen.indirectBlind;
+    indirectComradeAssist = isIndirect && chosen.indirectComradeAssist && Boolean(actor.system.comrade?.inCohesion);
     situationalMod = chosen.situationalMod;
   }
 
@@ -1030,7 +1050,8 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
       rofFull: sys.rof.full,
       ammoPerShot: sys.ammoPerShot ?? 1,
       isStorm: Boolean(effQualities.storm),
-      isTwinLinked: Boolean(effQualities.twinLinked)
+      isTwinLinked: Boolean(effQualities.twinLinked),
+      suppressBurst
     });
     const actualSpent = Math.min(sys.clip.value, spent);
     if (sys.clip.value <= 0) {
@@ -1130,7 +1151,7 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
   const charData = actor.system.characteristics?.[charKey] ?? { total: 35, bonus: 3, unnaturalDoS: 0 };
 
   // Indirect (X) at an unseen target: Full Action, −10 unless a comrade in contact helps aim.
-  const comradeSteadies = Boolean(actor.system.comrade?.inCohesion);
+  const comradeSteadies = indirectComradeAssist;
   const indirectBlindMod = indirectBlind && !comradeSteadies ? -10 : 0;
 
   const targetCalc = computeAttackTarget({
@@ -1171,7 +1192,8 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
     lasMode: sys.weaponGroup === "las" ? sys.lasMode : "standard",
     isStorm: Boolean(effQualities.storm)
       || Boolean((isVehicleTarget || targetActor?.system?.horde?.isHorde) && (attackMode === "semi" || attackMode === "full") && actor.hasTalent?.("storm-of-iron")),
-    isTwinLinked: Boolean(effQualities.twinLinked)
+    isTwinLinked: Boolean(effQualities.twinLinked),
+    suppressBurst
   });
 
   // Overheats (`91+` on d100): weapon damage, Energy, Pen 0, to the arm — or drop the weapon (Free Action).
@@ -1255,7 +1277,8 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
     rofFull: sys.rof?.full ?? 0,
     ammoPerShot: 1,
     isStorm: Boolean(effQualities.storm),
-    isTwinLinked: false
+    isTwinLinked: false,
+    suppressBurst
   });
   const missedIndirectShots = isIndirect && attackOutcome.success && attackOutcome.hitCount < shotsFired;
   const canScatter = !attackOutcome.jammed && !isSpray
@@ -1293,11 +1316,16 @@ export async function rollWeaponAttack(actor, weapon, options = {}) {
     attackerQualities: effQualities,
     indirectRating: Number(effQualities.indirect?.value ?? 0),
     indirectBlind,
+    indirectComradeAssist,
     indirectNote: indirectBlind
       ? game.i18n.localize(comradeSteadies ? "ONLY_WAR.Roll.indirectBlindComrade" : "ONLY_WAR.Roll.indirectBlindPenalty")
       : "",
     indirectHitScatter,
     shotsFired,
+    suppressionNote: attackMode === "suppressing" && !attackOutcome.jammed
+      ? game.i18n.localize(resolveSuppressBurst({ suppressBurst, rofSemi: sys.rof?.semi ?? 0, rofFull: sys.rof?.full ?? 0 }) === "full"
+        ? "ONLY_WAR.Roll.suppressionFull" : "ONLY_WAR.Roll.suppressionSemi")
+      : "",
     canRollDamage: attackOutcome.success || isSpray,
     canDodge: attackOutcome.success || isSpray,
     canParry: attackOutcome.success && isMelee && !effQualities.flexible,

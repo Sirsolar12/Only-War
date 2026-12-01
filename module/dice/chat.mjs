@@ -571,12 +571,11 @@ async function handleScatter(message) {
   const rawState = message.getFlag(SYSTEM_ID, "state");
   if (!rawState) return;
   const state = foundry.utils.deepClone(rawState);
-  const attacker = state.actorUuid ? await fromUuid(state.actorUuid) : null;
 
   // Indirect (X): every missed shot scatters Xd10 m (Xd5 with a helping comrade in contact);
   // other thrown / Blast misses scatter 1d5 m.
   const indirectRating = Number(state.indirectRating || 0);
-  const comradeHelps = Boolean(attacker?.system?.comrade?.inCohesion);
+  const comradeHelps = Boolean(state.indirectComradeAssist);
   const misses = indirectRating > 0
     ? Math.max(1, Number(state.shotsFired || 1) - (state.success ? Number(state.hitCount || 0) : 0))
     : 1;

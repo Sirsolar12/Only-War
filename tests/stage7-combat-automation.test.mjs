@@ -235,3 +235,16 @@ test("Stage 7: Two-Weapon, Grapple, Duel Stances, Critical Lookup, Turn-Start Ti
   assert.equal(psych.malignancyTests, 1);
   assert.equal(psych.mutationTests, 1);
 });
+
+test("Suppressing Fire: 1 hit + 1 per 2 DoS, capped by the burst fired; ammo follows the burst", async () => {
+  const { computeAttackHitCount, computeAmmoSpent, resolveSuppressBurst } = await import("../module/helpers/combat-rules.mjs");
+  assert.equal(computeAttackHitCount({ success: true, dos: 1, attackMode: "suppressing", rofSemi: 3, rofFull: 10 }), 1);
+  assert.equal(computeAttackHitCount({ success: true, dos: 2, attackMode: "suppressing", rofSemi: 3, rofFull: 10 }), 2);
+  assert.equal(computeAttackHitCount({ success: true, dos: 9, attackMode: "suppressing", rofSemi: 3, rofFull: 10, suppressBurst: "semi" }), 3);
+  assert.equal(computeAttackHitCount({ success: true, dos: 9, attackMode: "suppressing", rofSemi: 3, rofFull: 10, suppressBurst: "full" }), 5);
+  assert.equal(computeAmmoSpent({ attackMode: "suppressing", rofSemi: 3, rofFull: 10, suppressBurst: "semi" }), 3);
+  assert.equal(computeAmmoSpent({ attackMode: "suppressing", rofSemi: 3, rofFull: 10 }), 10);
+  assert.equal(resolveSuppressBurst({ suppressBurst: "full", rofSemi: 3, rofFull: 0 }), "semi");
+  // Semi-auto keeps «one extra hit per two DoS beyond the first».
+  assert.equal(computeAttackHitCount({ success: true, dos: 2, attackMode: "semi", rofSemi: 3 }), 1);
+});
