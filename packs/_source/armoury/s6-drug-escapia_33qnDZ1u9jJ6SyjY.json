@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-drug-escapia",
-    "description": "<p>Запрещённый сновидческий наркотик окопного чёрного рынка, временно снимающий приступы психических расстройств с риском привыкания.</p>",
+    "description": "<p>Доза действует 1к5 дней: +20 к тестам Силы Воли для сопротивления эффектам психических расстройств (базовая книга, стр. 299). Вызывает зависимость; поборовший её персонаж получает 1к5 очков безумия.</p>",
     "gmNotes": "",
     "gearCategory": "drug",
     "consumable": {
@@ -18,8 +18,8 @@
       "autoDestroy": false
     },
     "quantity": 1,
-    "weight": 0.1,
-    "availability": "rare",
+    "weight": 0,
+    "availability": "veryRare",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,

@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s6-cluster-bombs",
-    "description": "<p>Раскрываются в воздухе сотнями противопехотных суббоеприпасов, выкашивая живую силу и лёгкую технику.</p>",
+    "description": "<p>Множество малых бомб, поражающих пехоту градом осколков; против танков почти бесполезны.</p>",
     "gmNotes": "",
     "weaponClass": "bomb",
     "weaponGroup": "explosive",
@@ -14,16 +14,16 @@
     "rangeFormula": "",
     "rof": {
       "single": true,
-      "semi": 0,
-      "full": 0
+      "semi": 2,
+      "full": 4
     },
     "damage": {
-      "formula": "2d10+6",
+      "formula": "2d10",
       "type": "explosive",
       "addSB": false,
       "maxSB": null
     },
-    "penetration": 4,
+    "penetration": 0,
     "clip": {
       "value": 1,
       "max": 1,
@@ -31,14 +31,14 @@
     },
     "reload": "-",
     "qualities": {
+      "blast": {
+        "value": 15
+      },
       "bomb": {
         "value": null
       },
-      "blast": {
-        "value": 16
-      },
-      "tearing": {
-        "value": null
+      "indirect": {
+        "value": 2
       }
     },
     "lasMode": "standard",
@@ -53,7 +53,7 @@
       "crewIndex": null
     },
     "quantity": 1,
-    "weight": 180,
+    "weight": 0,
     "availability": "rare",
     "craftsmanship": "common",
     "equipped": false,

@@ -1,12 +1,12 @@
 {
   "_id": "S8puglcYBTWecpg3",
   "_key": "!items!S8puglcYBTWecpg3",
-  "name": "Трофей: Гвардейский медальон Северова домината",
+  "name": "Трофей: трофейные жетоны имперского гвардейца",
   "type": "gear",
   "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-trophy-severan-medallion",
-    "description": "<p>Чеканный медальон с ликом герцога Севера XIII, снятый с офицера-сепаратиста (табл. 3-19; ценится разведкой или коллекционерами).</p>",
+    "description": "<p>Таблица 3-19 «Трофеи: солдаты Северова домината», результат 89. Находка без игровых характеристик; ведущий решает, что она значит (например, чья это судьба и как жетоны попали к врагу).</p>",
     "gmNotes": "",
     "gearCategory": "trophy",
     "consumable": {
@@ -18,8 +18,8 @@
       "autoDestroy": false
     },
     "quantity": 1,
-    "weight": 0.2,
-    "availability": "scarce",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,

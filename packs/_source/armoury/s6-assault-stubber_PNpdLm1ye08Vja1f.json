@@ -1,21 +1,21 @@
 {
   "_id": "PNpdLm1ye08Vja1f",
   "_key": "!items!PNpdLm1ye08Vja1f",
-  "name": "Штурмстаббер",
+  "name": "Штурмовой стаббер",
   "type": "weapon",
   "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s6-assault-stubber",
-    "description": "<p>Укороченный ручной скорострельный пулемёт диверсантов Оффицио Сабаторум и абордажных команд.</p>",
+    "description": "<p>Крупнокалиберный подвид автогана, популярный у ветеранов и агентов Оффицио Сабаторум. Стабберы Сабаторума оснащены переключателем вида боеприпасов и отъёмным глушителем: при стрельбе длинной очередью с глушителем бросьте к10 — на 5+ глушитель выходит из строя.</p>",
     "gmNotes": "",
     "weaponClass": "basic",
     "weaponGroup": "solidProjectile",
-    "range": 75,
+    "range": 100,
     "rangeFormula": "",
     "rof": {
-      "single": false,
-      "semi": 3,
-      "full": 6
+      "single": true,
+      "semi": 2,
+      "full": 8
     },
     "damage": {
       "formula": "1d10+4",
@@ -23,15 +23,15 @@
       "addSB": false,
       "maxSB": null
     },
-    "penetration": 2,
+    "penetration": 1,
     "clip": {
-      "value": 40,
-      "max": 40,
+      "value": 35,
+      "max": 35,
       "loadedAmmoId": null
     },
     "reload": "full",
     "qualities": {
-      "storm": {
+      "reliable": {
         "value": null
       }
     },
@@ -47,8 +47,8 @@
       "crewIndex": null
     },
     "quantity": 1,
-    "weight": 5.5,
-    "availability": "rare",
+    "weight": 4,
+    "availability": "scarce",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,

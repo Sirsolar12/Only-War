@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s6-herbicide-bombs",
-    "description": "<p>Дефолиантные авиабомбы, выжигающие джунгли и грибницы орков в радиусе 20 метров, лишая врага маскировки.</p>",
+    "description": "<p>Наносят урон только растениям.</p>",
     "gmNotes": "",
     "weaponClass": "bomb",
     "weaponGroup": "explosive",
@@ -14,11 +14,11 @@
     "rangeFormula": "",
     "rof": {
       "single": true,
-      "semi": 0,
+      "semi": 2,
       "full": 0
     },
     "damage": {
-      "formula": "2d10",
+      "formula": "3d10",
       "type": "energy",
       "addSB": false,
       "maxSB": null
@@ -31,14 +31,17 @@
     },
     "reload": "-",
     "qualities": {
+      "blast": {
+        "value": 10
+      },
       "bomb": {
         "value": null
       },
-      "blast": {
-        "value": 20
-      },
-      "toxic": {
+      "indirect": {
         "value": 2
+      },
+      "concussive": {
+        "value": 0
       }
     },
     "lasMode": "standard",
@@ -53,7 +56,7 @@
       "crewIndex": null
     },
     "quantity": 1,
-    "weight": 150,
+    "weight": 0,
     "availability": "scarce",
     "craftsmanship": "common",
     "equipped": false,

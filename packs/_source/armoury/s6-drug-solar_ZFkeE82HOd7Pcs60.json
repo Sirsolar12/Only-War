@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-drug-solar",
-    "description": "<p>Согревающий метаболический стимулятор для ледяных миров: на 1к5+3 часов повышает температуру тела, давая +20 к тестам против Холода.</p>",
+    "description": "<p>Таблетка против сна: действует 2к5 часов, в течение которых принявший не может уснуть; по окончании — 1 уровень усталости. Зависимый от солара без таблеток получает вдвое больше усталости.</p>",
     "gmNotes": "",
     "gearCategory": "drug",
     "consumable": {
@@ -18,8 +18,8 @@
       "autoDestroy": false
     },
     "quantity": 1,
-    "weight": 0.1,
-    "availability": "scarce",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,

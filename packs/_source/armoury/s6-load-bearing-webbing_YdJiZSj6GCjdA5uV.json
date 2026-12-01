@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-load-bearing-webbing",
-    "description": "<p>Удобный тактический жилет с подсумками: увеличивает переносимый вес боекомплекта на +5 кг и ускоряет доставание магазинов/гранат.</p>",
+    "description": "<p>Жилет с карманами и креплениями, позволяющий удобно носить до полутора десятков килограммов небольших предметов, которые должны быть под рукой: батареи, гранаты, фляги, иконы, перевязочные пакеты.</p>",
     "gmNotes": "",
     "gearCategory": "kit",
     "consumable": {
@@ -18,8 +18,8 @@
       "autoDestroy": false
     },
     "quantity": 1,
-    "weight": 1.5,
-    "availability": "plentiful",
+    "weight": 1,
+    "availability": "common",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,

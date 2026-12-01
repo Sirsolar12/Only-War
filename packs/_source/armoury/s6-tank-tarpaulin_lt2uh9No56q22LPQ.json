@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-tank-tarpaulin",
-    "description": "<p>Плотный прорезиненный брезент с борта «Химеры» или «Леман Русса» для укрытия отделения от кислотных дождей, пепла и стужи.</p>",
+    "description": "<p>Большое полотно прочной ткани: укрыть танк, выспаться, сделать навес или выстлать траншею. Хорошего качества может (при толковом применении) давать +10 к тестам Выносливости в зонах морталис (по решению ведущего); высшего — работать как маскировочная сеть. Считается стандартным улучшением техники со сложностью установки +20 («Щит человечества», стр. 111–112).</p>",
     "gmNotes": "",
     "gearCategory": "survival",
     "consumable": {
@@ -18,8 +18,8 @@
       "autoDestroy": false
     },
     "quantity": 1,
-    "weight": 12,
-    "availability": "common",
+    "weight": 20,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,

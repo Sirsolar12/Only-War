@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-marked-cards",
-    "description": "<p>Колода Имперского Таро или солдатских карт с тайным крапом (+10 к «Ловкости рук» и «Обману» в азартных играх на жалованье).</p>",
+    "description": "<p>Шулерская колода: +20 к «Азартным играм» (особое применение «Логики») и «Ловкости рук». Изготавливается из обычной колоды простым (+10) тестом «Ремесла (Резчик или Писец)».</p>",
     "gmNotes": "",
     "gearCategory": "misc",
     "consumable": {
@@ -18,8 +18,8 @@
       "autoDestroy": false
     },
     "quantity": 1,
-    "weight": 0.1,
-    "availability": "scarce",
+    "weight": 0,
+    "availability": "common",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,

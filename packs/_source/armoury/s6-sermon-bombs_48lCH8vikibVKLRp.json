@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s6-sermon-bombs",
-    "description": "<p>Агитационные авиабомбы, разбрасывающие тысячи листовок и громовые записи с призывами сложить оружие.</p>",
+    "description": "<p>Листовки, призывающие солдат Северова домината сдаваться, и обращения кардинала Кэла. Урона и бронебойности нет.</p>",
     "gmNotes": "",
     "weaponClass": "bomb",
     "weaponGroup": "explosive",
@@ -14,12 +14,12 @@
     "rangeFormula": "",
     "rof": {
       "single": true,
-      "semi": 0,
+      "semi": 2,
       "full": 0
     },
     "damage": {
-      "formula": "1d10",
-      "type": "impact",
+      "formula": "0",
+      "type": "explosive",
       "addSB": false,
       "maxSB": null
     },
@@ -31,11 +31,14 @@
     },
     "reload": "-",
     "qualities": {
+      "blast": {
+        "value": 20
+      },
       "bomb": {
         "value": null
       },
-      "blast": {
-        "value": 15
+      "indirect": {
+        "value": 2
       }
     },
     "lasMode": "standard",
@@ -50,7 +53,7 @@
       "crewIndex": null
     },
     "quantity": 1,
-    "weight": 100,
+    "weight": 0,
     "availability": "scarce",
     "craftsmanship": "common",
     "equipped": false,

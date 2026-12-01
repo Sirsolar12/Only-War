@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s6-salt-bombs",
-    "description": "<p>Химико-солевые бомбы для отравления почвы, водоёмов и разъедания уплотнителей вражеской техники.</p>",
+    "description": "<p>Химические боеприпасы, убивающие плодородие почвы; облако едких испарений. Урона и бронебойности нет.</p>",
     "gmNotes": "",
     "weaponClass": "bomb",
     "weaponGroup": "explosive",
@@ -14,16 +14,16 @@
     "rangeFormula": "",
     "rof": {
       "single": true,
-      "semi": 0,
+      "semi": 2,
       "full": 0
     },
     "damage": {
-      "formula": "2d10+2",
-      "type": "energy",
+      "formula": "0",
+      "type": "explosive",
       "addSB": false,
       "maxSB": null
     },
-    "penetration": 2,
+    "penetration": 0,
     "clip": {
       "value": 1,
       "max": 1,
@@ -31,14 +31,20 @@
     },
     "reload": "-",
     "qualities": {
+      "blast": {
+        "value": 10
+      },
       "bomb": {
         "value": null
       },
-      "blast": {
-        "value": 14
+      "smoke": {
+        "value": 15
       },
-      "corrosive": {
-        "value": null
+      "indirect": {
+        "value": 2
+      },
+      "toxic": {
+        "value": 1
       }
     },
     "lasMode": "standard",
@@ -53,7 +59,7 @@
       "crewIndex": null
     },
     "quantity": 1,
-    "weight": 160,
+    "weight": 0,
     "availability": "rare",
     "craftsmanship": "common",
     "equipped": false,

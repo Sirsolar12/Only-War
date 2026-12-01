@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-exequatur",
-    "description": "<p>Криптографический мандат высоких полномочий Оффицио Сабаторум или Комиссариата (+20 к официальным проверкам Власти и Запугивания).</p>",
+    "description": "<p>Жетон с кодами доступа Оффицио Сабаторум. Как верительная грамота даёт +20 к тестам снабжения для получения информации по текущему заданию; при взломе имперских электронных замков и когитаторов даёт +20 к тестам «Безопасности» и «Пользования техники». Не может быть получена тестами снабжения — это именной предмет диверсанта-исполнителя задания.</p>",
     "gmNotes": "",
     "gearCategory": "relic",
     "consumable": {
@@ -18,8 +18,8 @@
       "autoDestroy": false
     },
     "quantity": 1,
-    "weight": 0.3,
-    "availability": "extremelyRare",
+    "weight": 0,
+    "availability": "unique",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,

@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-loaded-dice",
-    "description": "<p>Утяжелённые свинцом игральные кости (+10 к шулерским проверкам в окопных играх, но горе шулеру при разоблачении!).</p>",
+    "description": "<p>Подпиленные или пропечённые кости: +20 к «Азартным играм» (особое применение «Логики») и «Ловкости рук». Изготавливаются из обычного набора костей простым (+10) тестом «Ремесла (Резчик или Писец)».</p>",
     "gmNotes": "",
     "gearCategory": "misc",
     "consumable": {
@@ -18,8 +18,8 @@
       "autoDestroy": false
     },
     "quantity": 1,
-    "weight": 0.1,
-    "availability": "scarce",
+    "weight": 0,
+    "availability": "common",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,

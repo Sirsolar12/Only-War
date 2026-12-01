@@ -1,12 +1,12 @@
 {
   "_id": "G1Mct2im7O3tLKA1",
   "_key": "!items!G1Mct2im7O3tLKA1",
-  "name": "Трофей: Орочья связка зубов («Жубы»)",
+  "name": "Трофей: мешочек с 1к100 зубов",
   "type": "gear",
   "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-trophy-ork-teef-pouch",
-    "description": "<p>Крупные клыки поверженного ноба (табл. 3-21): предмет гордости охотника за головами и твёрдая валюта у наёмников фронтира.</p>",
+    "description": "<p>Таблица 3-21 «Трофеи: орки Мракозуба», результат 44. Находка без игровых характеристик.</p>",
     "gmNotes": "",
     "gearCategory": "trophy",
     "consumable": {
@@ -18,8 +18,8 @@
       "autoDestroy": false
     },
     "quantity": 1,
-    "weight": 0.5,
-    "availability": "common",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,

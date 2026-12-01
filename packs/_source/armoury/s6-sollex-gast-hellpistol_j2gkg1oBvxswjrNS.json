@@ -1,44 +1,40 @@
 {
   "_id": "j2gkg1oBvxswjrNS",
   "_key": "!items!j2gkg1oBvxswjrNS",
-  "name": "Пробивной лазпистолет «Соллекс-Гаст»",
+  "name": "Ручной мультилазер «Соллекс-Гаст»",
   "type": "weapon",
   "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s6-sollex-gast-hellpistol",
-    "description": "<p>Тяжёлый офицерский и штурмовой пробивной лазпистолет культа Соллекс.</p>",
+    "description": "<p>Тяжёлое оружие, но при бонусе Силы 4+ используется как лёгкое (в т. ч. по талантам «Владения оружием» и без установки на опору). Заплечный блок питания. Переключение в режим стрельбы из обоих стволов — частичное действие и трудный (−10) тест «Пользования техники» или простой (+10) «Ремесла (Оружейник)» (автоматически с талантом «Оружейник» или «Знаток лазерного оружия»); в этом режиме оружие получает «Спаренное» и «Перегревающееся».</p>",
     "gmNotes": "",
-    "weaponClass": "pistol",
+    "weaponClass": "heavy",
     "weaponGroup": "las",
-    "range": 30,
+    "range": 50,
     "rangeFormula": "",
     "rof": {
-      "single": true,
-      "semi": 2,
-      "full": 0
+      "single": false,
+      "semi": 0,
+      "full": 5
     },
     "damage": {
-      "formula": "1d10+5",
+      "formula": "1d10+3",
       "type": "energy",
       "addSB": false,
       "maxSB": null
     },
-    "penetration": 7,
+    "penetration": 1,
     "clip": {
-      "value": 15,
-      "max": 15,
+      "value": 60,
+      "max": 60,
       "loadedAmmoId": null
     },
     "reload": "2full",
-    "qualities": {
-      "felling": {
-        "value": 1
-      }
-    },
+    "qualities": {},
     "lasMode": "standard",
     "maximalActive": false,
     "jammed": false,
-    "twoHanded": false,
+    "twoHanded": true,
     "requiredTalent": "",
     "upgrades": [],
     "mount": {
@@ -47,7 +43,7 @@
       "crewIndex": null
     },
     "quantity": 1,
-    "weight": 4,
+    "weight": 17,
     "availability": "veryRare",
     "craftsmanship": "common",
     "equipped": false,

@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s6-ork-traktor-kannon",
-    "description": "<p>Орочье гравитационно-магнитное зенитное орудие «Небострела» (табл. 4-6), захватывающее самолёты лучом и швыряющее их оземь!</p>",
+    "description": "<p>Турельное орудие неподвижной зенитки орков (экипаж — два гретчина). Попадание не наносит урона: самолёт захвачен лучом, не может передвигаться (в т. ч. виражи), но и не падает. Каждый ход пилот и стрелок тратят частичное действие или манёвр на состязательный тест «Управления (Воздушная техника)» против Дальнего боя; пилот получает −5 за каждую СУ стрелка при попадании. Победа пилота освобождает самолёт; победа стрелка — самолёт опускается на одну высоту (нередко это крушение). Если стрелок прекращает луч, самолёт свободен; если пилот прекращает сопротивляться — опускается на одну высоту.</p>",
     "gmNotes": "",
     "weaponClass": "mounted",
     "weaponGroup": "exotic",
@@ -18,26 +18,26 @@
       "full": 0
     },
     "damage": {
-      "formula": "3d10+10",
+      "formula": "0",
       "type": "impact",
       "addSB": false,
       "maxSB": null
     },
-    "penetration": 10,
+    "penetration": 0,
     "clip": {
       "value": 10,
       "max": 10,
       "loadedAmmoId": null
     },
-    "reload": "full",
+    "reload": "2full",
     "qualities": {
-      "antiAir": {
-        "value": null
-      },
-      "gravitic": {
-        "value": null
-      },
       "unreliable": {
+        "value": null
+      },
+      "inaccurate": {
+        "value": null
+      },
+      "recharge": {
         "value": null
       }
     },
@@ -53,7 +53,7 @@
       "crewIndex": null
     },
     "quantity": 1,
-    "weight": 600,
+    "weight": 0,
     "availability": "veryRare",
     "craftsmanship": "common",
     "equipped": false,

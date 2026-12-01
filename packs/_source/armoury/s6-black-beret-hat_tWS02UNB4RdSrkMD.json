@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-black-beret-hat",
-    "description": "<p>Знаковый головной убор бесшабашных ветеранов Схолы Прогениум (+5 к Товариществу с гвардейцами и +5 против Подавления огнём).</p>",
+    "description": "<p>Не является бронёй. Носимый на виду законным владельцем-штурмовиком, даёт преимущества таланта «Любимая безделушка» («Молот Императора», стр. 93), даже если у персонажа нет этого таланта. Носить его, не будучи чёрным беретом, — значит нарываться на очень большие неприятности.</p>",
     "gmNotes": "",
     "gearCategory": "clothing",
     "consumable": {
@@ -18,8 +18,8 @@
       "autoDestroy": false
     },
     "quantity": 1,
-    "weight": 0.2,
-    "availability": "rare",
+    "weight": 0,
+    "availability": "nearUnique",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,

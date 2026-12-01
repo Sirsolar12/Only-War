@@ -1,12 +1,12 @@
 {
   "_id": "Dymz663iM8D8k2zJ",
   "_key": "!items!Dymz663iM8D8k2zJ",
-  "name": "Трофей: Нечестивый гримуар понтификара",
+  "name": "Трофей: осквернённая нашейная аквила",
   "type": "gear",
   "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-trophy-heretic-grimoire",
-    "description": "<p>Опасная трофейная книжица проклятий Пропащих и проклятых (табл. 3-20; хранение грозит трибуналом Вигилантума и 1к5 Порчи при чтении!).</p>",
+    "description": "<p>Таблица 3-20 «Трофеи: Пропащие и проклятые», результат 49. Находка без игровых характеристик. Помните: сбор трофеев с убитых врагов запрещён уставом Имперской Гвардии для всех, кроме трофейных команд.</p>",
     "gmNotes": "",
     "gearCategory": "trophy",
     "consumable": {
@@ -18,8 +18,8 @@
       "autoDestroy": false
     },
     "quantity": 1,
-    "weight": 1,
-    "availability": "veryRare",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,

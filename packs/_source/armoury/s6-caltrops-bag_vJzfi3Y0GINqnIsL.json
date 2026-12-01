@@ -6,20 +6,20 @@
   "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-caltrops-bag",
-    "description": "<p>Россыпь четырёхконечных железных шипов: покрывает квадрат 4×4 м, нанося 1к5 разрывного урона в ногу и замедляя пехоту и кавалерию.</p>",
+    "description": "<p>Железные четырёхлистники, всегда ложащиеся остриём вверх. Персонаж, идущий по усыпанному ими месту, проходит тест Ловкости; при провале получает число попаданий, равное ступеням провала. Профиль попадания: 1к10 Р, ББ 1, Бритвенной остроты.</p>",
     "gmNotes": "",
     "gearCategory": "tool",
     "consumable": {
       "enabled": true,
       "uses": {
-        "value": 3,
-        "max": 3
+        "value": 1,
+        "max": 1
       },
       "autoDestroy": false
     },
     "quantity": 1,
-    "weight": 2,
-    "availability": "plentiful",
+    "weight": 3,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,

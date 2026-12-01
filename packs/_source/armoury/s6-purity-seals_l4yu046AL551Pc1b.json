@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/medikit-chem.svg",
   "system": {
     "slug": "s6-purity-seals",
-    "description": "<p>Восковая печать и пергамент с благословением за проявленную доблесть: даёт +10 против Страха или единоразовый переброс теста Силы Воли против скверны.</p>",
+    "description": "<p>Печати на оружии, доспехе или боевой машине: владелец получает +10 к тестам подавления огнём и дополнительную ступень успеха во всех успешных социальных тестах по отношению к священникам, сёстрам битвы, фанатичным последователям Имперской веры и т. п.</p>",
     "gmNotes": "",
     "gearCategory": "relic",
     "consumable": {
@@ -18,8 +18,8 @@
       "autoDestroy": false
     },
     "quantity": 1,
-    "weight": 0.2,
-    "availability": "rare",
+    "weight": 0,
+    "availability": "scarce",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,

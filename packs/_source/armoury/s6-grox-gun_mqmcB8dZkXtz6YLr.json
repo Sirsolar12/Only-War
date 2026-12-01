@@ -6,11 +6,11 @@
   "img": "systems/only-war/assets/icons/lasgun.svg",
   "system": {
     "slug": "s6-grox-gun",
-    "description": "<p>Крупнокалиберный штуцер погонщиков гроксов, способный свалить разъярённого зверя или орка одним выстрелом.</p>",
+    "description": "<p>Крупнокалиберный охотничий стаббер с сильной отдачей. Тяжёлое оружие, но при бонусе Силы 4+ из него можно стрелять без установки на опору.</p>",
     "gmNotes": "",
-    "weaponClass": "basic",
+    "weaponClass": "heavy",
     "weaponGroup": "solidProjectile",
-    "range": 45,
+    "range": 170,
     "rangeFormula": "",
     "rof": {
       "single": true,
@@ -18,24 +18,24 @@
       "full": 0
     },
     "damage": {
-      "formula": "2d10+3",
+      "formula": "1d10+5",
       "type": "impact",
       "addSB": false,
       "maxSB": null
     },
-    "penetration": 2,
+    "penetration": 3,
     "clip": {
-      "value": 2,
-      "max": 2,
+      "value": 5,
+      "max": 5,
       "loadedAmmoId": null
     },
     "reload": "2full",
     "qualities": {
-      "concussive": {
-        "value": 2
-      },
-      "inaccurate": {
+      "accurate": {
         "value": null
+      },
+      "felling": {
+        "value": 2
       }
     },
     "lasMode": "standard",
@@ -50,8 +50,8 @@
       "crewIndex": null
     },
     "quantity": 1,
-    "weight": 6.5,
-    "availability": "scarce",
+    "weight": 6,
+    "availability": "veryRare",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
