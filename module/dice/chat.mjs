@@ -26,7 +26,8 @@ import {
   rollDamageFromState,
   rollExtendedTest,
   rollReactionTest,
-  rollWarpTable
+  rollWarpTable,
+  rerollFearConsequences
 } from "./rolls.mjs";
 import {
   computeOpposedPsychicDefense,
@@ -476,9 +477,18 @@ async function handleFateReroll(message) {
     autoFailThreshold: state.kind === "psychic" ? 91 : null
   });
 
+  let fearChanges = {};
+  const extraRolls = [];
+  if (state.kind === "fear") {
+    const re = await rerollFearConsequences(actor, state, outcome);
+    fearChanges = re.stateChanges;
+    extraRolls.push(...re.rolls);
+  }
+
   const content = await foundry.applications.handlebars.renderTemplate(
     TPL.test,
     {
+      opposedOutcomeText: fearChanges.opposedOutcomeText,
       title: `${state.title || state.weaponName || state.powerName} (${game.i18n.localize("ONLY_WAR.Roll.fateReroll")})`,
       subtitle: state.subtitle || state.attackModeLabel || state.modeLabel || "",
       rollTotal: newRoll.total,
@@ -490,10 +500,12 @@ async function handleFateReroll(message) {
     }
   );
 
-  await newRoll.toMessage({
+  await ChatMessage.implementation.create({
+    author: game.user.id,
     speaker: ChatMessage.implementation.getSpeaker({ actor }),
     content,
-    flags: { [SYSTEM_ID]: { state: { ...state, ...outcome, rollTotal: newRoll.total, rerolled: true } } }
+    rolls: [newRoll, ...extraRolls],
+    flags: { [SYSTEM_ID]: { state: { ...state, ...outcome, ...fearChanges, rollTotal: newRoll.total, rerolled: true } } }
   });
 }
 
@@ -764,6 +776,11 @@ export function registerChatHooks() {
             nextState.applied = true;
             await message.update({ flags: { [SYSTEM_ID]: { state: nextState } } });
           }
+        } else if (["rollTrauma", "rollMalignancy", "rollMutation"].includes(action) && state?.kind === "psychology") {
+          const actor = state.actorUuid ? await fromUuid(state.actorUuid) : null;
+          if (!actor?.isOwner) return;
+          const method = { rollTrauma: "rollTrauma", rollMalignancy: "rollMalignancy", rollMutation: "rollMutation" }[action];
+          await actor[method]?.();
         } else if (action === "reactDodge") {
           await handleReaction(message, "dodge");
         } else if (action === "reactParry") {

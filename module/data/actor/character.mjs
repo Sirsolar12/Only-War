@@ -7,6 +7,7 @@ import {
   orderXpCost,
   talentXpCost
 } from "../../helpers/rules.mjs";
+import { corruptionDegree, insanityDegree } from "../../helpers/psychology.mjs";
 import CreatureActorData from "./base-creature.mjs";
 
 const {
@@ -161,9 +162,20 @@ export default class CharacterData extends CreatureActorData {
     // Fate clamping
     this.fate.value = Math.max(0, Math.min(this.fate.max, this.fate.value));
 
-    // Insanity & Corruption degrees (Tables 9-7 & 9-10)
+    // Insanity & Corruption (Tables 9-7 & 9-10). `degree` keeps the count of tens (used by Tainted
+    // weapons and the Fear immunity rule); `stage` is the named degree with its test modifier.
     this.insanity.degree = Math.floor(this.insanity.points / 10);
     this.corruption.degree = Math.floor(this.corruption.points / 10);
+    const ins = insanityDegree(this.insanity.points);
+    const cor = corruptionDegree(this.corruption.points);
+    this.insanity.stage = ins.key;
+    this.insanity.testModifier = ins.traumaModifier;
+    this.insanity.hasTestModifier = ins.traumaModifier !== null;
+    this.insanity.removed = this.insanity.points >= 100;
+    this.corruption.stage = cor.key;
+    this.corruption.testModifier = cor.malignancyModifier;
+    this.corruption.hasTestModifier = cor.malignancyModifier !== null;
+    this.corruption.removed = this.corruption.points >= 100;
 
     // Comrade availability
     this.comrade.canAct = this.comrade.hasComrade && this.comrade.state !== "dead";

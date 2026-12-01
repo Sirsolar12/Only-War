@@ -48,12 +48,23 @@
     <div class="ow-panel">
       <h4>{{localize "ONLY_WAR.Sheet.insanityAndCorruption"}}</h4>
       <div class="ow-form-inline">
-        <label>{{localize "ONLY_WAR.Actor.Character.FIELDS.insanity.label"}} ({{system.insanity.degree}})
-          <input type="number" name="system.insanity.points" value="{{system.insanity.points}}" data-dtype="Number">
+        <label>{{localize "ONLY_WAR.Actor.Character.FIELDS.insanity.label"}}
+          <input type="number" name="system.insanity.points" value="{{system.insanity.points}}" min="0" data-dtype="Number">
         </label>
-        <label>{{localize "ONLY_WAR.Actor.Character.FIELDS.corruption.label"}} ({{system.corruption.degree}})
-          <input type="number" name="system.corruption.points" value="{{system.corruption.points}}" data-dtype="Number">
+        <span class="ow-meta-note">{{localize (concat "ONLY_WAR.Psychology.insanityDegree." system.insanity.stage)}}{{#if system.insanity.hasTestModifier}} ({{localize "ONLY_WAR.Psychology.traumaTest"}} {{numberFormat system.insanity.testModifier sign=true}}){{/if}}</span>
+        <label>{{localize "ONLY_WAR.Actor.Character.FIELDS.corruption.label"}}
+          <input type="number" name="system.corruption.points" value="{{system.corruption.points}}" min="0" data-dtype="Number">
         </label>
+        <span class="ow-meta-note">{{localize (concat "ONLY_WAR.Psychology.corruptionDegree." system.corruption.stage)}}{{#if system.corruption.hasTestModifier}} ({{localize "ONLY_WAR.Psychology.malignancyTest"}} {{numberFormat system.corruption.testModifier sign=true}}){{/if}}</span>
+      </div>
+      {{#if (or system.insanity.removed system.corruption.removed)}}
+        <div class="ow-alert ow-alert--danger">{{localize "ONLY_WAR.Psychology.removedFromPlay"}}</div>
+      {{/if}}
+      <div class="ow-form-inline">
+        <button type="button" class="ow-mini-btn" data-action="rollTrauma"><i class="fa-solid fa-brain"></i> {{localize "ONLY_WAR.Psychology.traumaTest"}}</button>
+        <button type="button" class="ow-mini-btn" data-action="rollMalignancy"><i class="fa-solid fa-skull"></i> {{localize "ONLY_WAR.Psychology.malignancyTest"}}</button>
+        <button type="button" class="ow-mini-btn" data-action="rollMutation"><i class="fa-solid fa-dna"></i> {{localize "ONLY_WAR.Psychology.mutationTest"}}</button>
+        <button type="button" class="ow-mini-btn" data-action="buyOffInsanity"><i class="fa-solid fa-hand-holding-medical"></i> {{localize "ONLY_WAR.Psychology.buyOff"}}</button>
       </div>
     </div>
   </div>

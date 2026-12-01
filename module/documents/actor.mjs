@@ -4,7 +4,10 @@ import {
   rollExtendedTest,
   rollFearTest,
   rollLogisticsTest,
+  rollMalignancyTest,
+  rollMutationTest,
   rollRequisitionTest,
+  rollTraumaTest,
   rollPsychicPower,
   rollSkillTest,
   rollWeaponAttack
@@ -895,6 +898,21 @@ export default class OnlyWarActor extends Actor {
    */
   async rollFear(fearRating = 1, options = {}) {
     return rollFearTest(this, fearRating, options);
+  }
+
+  /** Trauma test (Willpower + Table 9-7 → Table 9-8). */
+  async rollTrauma(options = {}) {
+    return rollTraumaTest(this, options);
+  }
+
+  /** Malignancy test (Willpower + Table 9-10 → Table 9-9). */
+  async rollMalignancy(options = {}) {
+    return rollMalignancyTest(this, options);
+  }
+
+  /** Mutation test (two characteristics, each once). */
+  async rollMutation(options = {}) {
+    return rollMutationTest(this, options);
   }
 
   /**

@@ -28,12 +28,20 @@ import {
   computeOgrynWeaponPenalty,
   computeParryModifier,
   computeTwoWeaponPenalties,
-  evaluateFearTest,
   evaluateReactionDefense,
   resolvePlasmaOverheat,
   resolvePowerFieldWeaponBreak
 } from "../helpers/weapon-qualities.mjs";
 import { detectBestToolBonusForSkill } from "../helpers/inventory-automation.mjs";
+import {
+  CORRUPTION_DEGREES,
+  evaluateFearTest,
+  INSANITY_DEGREES,
+  lookupRow,
+  resolveMalignancyTest,
+  resolveMutationTest,
+  resolveTraumaTest
+} from "../helpers/psychology.mjs";
 import {
   canUseUltimateSanction,
   computeForceWeaponBonuses,
@@ -425,70 +433,112 @@ export async function rollExtendedTest(actor, options = {}) {
 }
 
 /**
- * Roll a Fear (`1–4`) Willpower Test and evaluate Table 9-5 Shock on failure.
+ * Whether another friendly character with the given talent stands within `meters` of the actor's
+ * token on the current scene (aura talents such as «К демону в пасть»).
+ */
+function nearbyAllyHasTalent(actor, slug, meters) {
+  const own = actor.getActiveTokens?.()?.[0];
+  if (!own || !globalThis.canvas?.tokens?.placeables) return false;
+  return canvas.tokens.placeables.some(t =>
+    t !== own
+    && t.actor
+    && t.actor.id !== actor.id
+    && t.document?.disposition === own.document?.disposition
+    && t.actor.hasTalent?.(slug)
+    && (measureTokenDistanceMeters(own, t) ?? Infinity) <= meters);
+}
+
+/**
+ * Fear test (Core ch. IX, Table 9-6). In combat a failure rolls Table 9-5 «Шок» (+10 per DoF);
+ * outside combat the character is shaken (−10) and gains 1d5 Insanity Points on 3+ DoF — plus
+ * Corruption Points equal to the Fear rating when the source is a warp entity («Варп-шок»).
+ * @param {Actor} actor
+ * @param {number} fearRating  1-4
+ * @param {object} [options]   `inCombat`, `isMundaneHorror`, `isWarpEntity`, `skipDialog`, `messageMode`.
  */
 export async function rollFearTest(actor, fearRating = 1, options = {}) {
   if (!actor) return null;
+  const L = key => game.i18n.localize(key);
   let rating = Number(fearRating || 1);
+  const combatant = game.combat?.started && game.combat.combatants?.some?.(c => c.actor?.id === actor.id);
+  let inCombat = options.inCombat ?? Boolean(combatant);
+  let isMundaneHorror = Boolean(options.isMundaneHorror);
+  let isWarpEntity = Boolean(options.isWarpEntity);
   if (!options.skipDialog) {
     const { DialogV2 } = foundry.applications.api;
+    const check = (name, label, on) =>
+      `<div class="form-group"><label>${label}</label><div class="form-fields"><input type="checkbox" name="${name}"${on ? " checked" : ""}></div></div>`;
     const content = `
       <div class="only-war ow-dialog-fields">
         <div class="form-group">
-          <label>${game.i18n.localize("ONLY_WAR.Dialog.fearRating")} (1–4)</label>
+          <label>${L("ONLY_WAR.Dialog.fearRating")} (1–4)</label>
           <div class="form-fields"><input type="number" name="rating" value="${rating}" min="1" max="4" step="1"></div>
         </div>
+        ${check("inCombat", L("ONLY_WAR.Psychology.inCombat"), inCombat)}
+        ${check("isMundaneHorror", L("ONLY_WAR.Psychology.mundaneHorror"), isMundaneHorror)}
+        ${check("isWarpEntity", L("ONLY_WAR.Psychology.warpEntity"), isWarpEntity)}
       </div>
     `;
     const chosen = await DialogV2.prompt({
-      window: { title: `${actor.name} — ${game.i18n.localize("ONLY_WAR.Roll.fearTest")}` },
+      window: { title: `${actor.name} — ${L("ONLY_WAR.Roll.fearTest")}` },
       content,
       ok: {
-        label: game.i18n.localize("ONLY_WAR.Dialog.roll"),
+        label: L("ONLY_WAR.Dialog.roll"),
         icon: "fa-solid fa-ghost",
-        callback: (_ev, btn) => Number(btn.form.elements.rating.value || 1)
+        callback: (_ev, btn) => ({
+          rating: Number(btn.form.elements.rating.value || 1),
+          inCombat: btn.form.elements.inCombat.checked,
+          isMundaneHorror: btn.form.elements.isMundaneHorror.checked,
+          isWarpEntity: btn.form.elements.isWarpEntity.checked
+        })
       },
       rejectClose: false
     });
     if (!chosen) return null;
-    rating = chosen;
+    ({ rating, inCombat, isMundaneHorror, isWarpEntity } = chosen);
   }
 
   const psychTalents = evaluatePsychologyAndDowntimeTalents(actor);
   const wpTotal = (actor.system.characteristics?.wp?.total ?? 30) + psychTalents.fearWpBonus;
+  const hasResistanceFear = Boolean(actor.hasTalent?.("resistance", "страх") || actor.hasTalent?.("resistance", "fear"));
+  const target = Math.max(1, Math.min(100, wpTotal + (hasResistanceFear ? 10 : 0) - (Math.max(1, rating) - 1) * 10));
   let wpRoll = await new Roll("1d100").evaluate();
-  if (psychTalents.rerollFear && wpRoll.total > wpTotal) {
+  if (psychTalents.rerollFear && wpRoll.total > target) {
     wpRoll = await new Roll("1d100").evaluate();
   }
-  const shockRoll = await new Roll("1d100").evaluate();
 
-  const fearEval = evaluateFearTest({
+  const insanityPoints = actor.system.insanity?.points ?? 0;
+  const baseArgs = {
     wpRoll: wpRoll.total,
     targetWP: wpTotal,
     fearRating: rating,
-    isMundaneHorror: Boolean(options.isMundaneHorror),
+    inCombat,
+    isMundaneHorror,
+    insanityPoints,
     hasJaded: actor.hasTalent?.("jaded") ?? false,
     hasFearless: actor.hasTalent?.("fearless") ?? false,
-    hasIntoTheJawsOfHell: actor.hasTalent?.("into-the-jaws-of-hell") ?? false,
-    shockRoll: shockRoll.total
-  });
-
+    hasIntoTheJawsOfHell: nearbyAllyHasTalent(actor, "into-the-jaws-of-hell", 10),
+    hasResistanceFear
+  };
+  let fearEval = evaluateFearTest({ ...baseArgs, shockRoll: 0 });
   if (fearEval.immune) {
-    ui?.notifications?.info(`${actor.name}: ${game.i18n.localize("ONLY_WAR.Roll.fearImmune")}`);
+    ui?.notifications?.info(`${actor.name}: ${L("ONLY_WAR.Roll.fearImmune")} (${L(`ONLY_WAR.Psychology.immune.${fearEval.immuneReason}`)})`);
     return null;
   }
 
-  let opposedOutcomeText = "";
-  if (!fearEval.success && fearEval.shockTotal !== null) {
-    opposedOutcomeText = `${game.i18n.localize("ONLY_WAR.Roll.shockTable")}: ${fearEval.shockTotal} (+${fearEval.shockModifier})`;
-    if (fearEval.shockTotal >= 100 && actor.system.insanity) {
-      const insRoll = await new Roll("1d5").evaluate();
-      await actor.update({ "system.insanity.points": (actor.system.insanity.points ?? 0) + insRoll.total });
-    }
-    if (fearEval.shockTotal >= 80 && actor.system.fatigue) {
-      await actor.update({ "system.fatigue.value": (actor.system.fatigue.value ?? 0) + 1 });
-    }
+  const rolls = [wpRoll];
+  if (!fearEval.success && inCombat) {
+    const shockRoll = await new Roll("1d100").evaluate();
+    rolls.push(shockRoll);
+    fearEval = evaluateFearTest({ ...baseArgs, shockRoll: shockRoll.total });
   }
+
+  const consequence = await applyFearConsequences(actor, fearEval, { inCombat, isWarpEntity, fearRating: rating });
+  rolls.push(...consequence.rolls);
+  const opposedOutcomeText = consequence.text;
+
+  const breakdown = [{ label: L("ONLY_WAR.Characteristic.wp.abbr"), value: wpTotal }];
+  if (fearEval.modifier) breakdown.push({ label: L("ONLY_WAR.Dialog.fearRating"), value: fearEval.modifier });
 
   const state = {
     kind: "fear",
@@ -500,10 +550,17 @@ export async function rollFearTest(actor, fearRating = 1, options = {}) {
     success: fearEval.success,
     dos: fearEval.dos ?? 0,
     dof: fearEval.dof ?? 0,
+    inCombat,
+    shockTotal: fearEval.shockTotal ?? null,
+    shockKey: fearEval.shock?.key ?? null,
+    isWarpEntity,
+    fearRating: rating,
+    insanityGained: consequence.insanityGained,
+    corruptionGained: consequence.corruptionGained,
     opposedOutcomeText,
-    title: `${actor.name} — ${game.i18n.localize("ONLY_WAR.Roll.fearTest")} (${rating})`,
-    subtitle: game.i18n.localize("ONLY_WAR.Characteristic.wp.label"),
-    breakdown: [{ label: game.i18n.localize("ONLY_WAR.Characteristic.wp.abbr"), value: wpTotal }],
+    title: `${actor.name} — ${L("ONLY_WAR.Roll.fearTest")} (${rating})`,
+    subtitle: L(inCombat ? "ONLY_WAR.Psychology.inCombat" : "ONLY_WAR.Psychology.outOfCombat"),
+    breakdown,
     rerolled: false,
     fateExtraUsed: false
   };
@@ -515,14 +572,290 @@ export async function rollFearTest(actor, fearRating = 1, options = {}) {
     canFateReroll: !fearEval.success && hasFateLeft
   });
 
-  return wpRoll.toMessage(
-    {
-      speaker: ChatMessage.implementation.getSpeaker({ actor }),
-      content,
-      flags: { [SYSTEM_ID]: { state } }
-    },
-    { messageMode: currentMessageMode(options.messageMode) }
-  );
+  return ChatMessage.implementation.create(ChatMessage.applyMode({
+    author: game.user.id,
+    speaker: ChatMessage.implementation.getSpeaker({ actor }),
+    content,
+    rolls,
+    flags: { [SYSTEM_ID]: { state } }
+  }, currentMessageMode(options.messageMode)));
+}
+
+/**
+ * Apply what a failed Fear test costs: the Table 9-5 result in combat (shown, with the recovery
+ * reminder), or — outside combat — the shaken penalty and 1d5 Insanity Points on 3+ DoF
+ * (with «Варп-шок» Corruption Points for warp entities).
+ * @returns {Promise<{text:string, rolls:Roll[], insanityGained:number, corruptionGained:number}>}
+ */
+export async function applyFearConsequences(actor, fearEval, { inCombat, isWarpEntity, fearRating }) {
+  const L = key => game.i18n.localize(key);
+  const out = { text: "", rolls: [], insanityGained: 0, corruptionGained: 0 };
+  if (fearEval.success) return out;
+  if (inCombat) {
+    out.text = `${L("ONLY_WAR.Roll.shockTable")}: ${fearEval.shockTotal - fearEval.shockModifier} + ${fearEval.shockModifier} = ${fearEval.shockTotal} (${fearEval.shock.key}). ${fearEval.shock.text} ${L("ONLY_WAR.Psychology.shockRecovery")}`;
+    return out;
+  }
+  const notes = [L("ONLY_WAR.Psychology.shaken")];
+  if (fearEval.gainsInsanityDie && actor.system.insanity) {
+    const insRoll = await new Roll(fearEval.gainsInsanityDie).evaluate();
+    out.rolls.push(insRoll);
+    out.insanityGained = insRoll.total;
+    const update = { "system.insanity.points": (actor.system.insanity.points ?? 0) + insRoll.total };
+    notes.push(game.i18n.localize("ONLY_WAR.Psychology.gainedInsanity", { amount: insRoll.total }));
+    if (isWarpEntity && actor.system.corruption) {
+      out.corruptionGained = fearRating;
+      update["system.corruption.points"] = (actor.system.corruption.points ?? 0) + fearRating;
+      notes.push(game.i18n.localize("ONLY_WAR.Psychology.warpShock", { amount: fearRating }));
+    }
+    await actor.update(update);
+  }
+  out.text = notes.join(" ");
+  return out;
+}
+
+/**
+ * Re-resolve a Fear card after a Fate reroll: refund points the first failure cost, then apply
+ * the new result.
+ */
+export async function rerollFearConsequences(actor, state, outcome) {
+  const refund = {};
+  if (state.insanityGained) refund["system.insanity.points"] = Math.max(0, (actor.system.insanity?.points ?? 0) - state.insanityGained);
+  if (state.corruptionGained) refund["system.corruption.points"] = Math.max(0, (actor.system.corruption?.points ?? 0) - state.corruptionGained);
+  if (Object.keys(refund).length) await actor.update(refund);
+  let fearEval = { ...outcome };
+  const rolls = [];
+  if (!outcome.success && state.inCombat) {
+    const shockRoll = await new Roll("1d100").evaluate();
+    rolls.push(shockRoll);
+    const shockModifier = outcome.dof * 10;
+    const shockTotal = shockRoll.total + shockModifier;
+    fearEval = { ...outcome, shockModifier, shockTotal, shock: lookupRow("shock", shockTotal) };
+  } else if (!outcome.success) {
+    fearEval = { ...outcome, gainsInsanityDie: outcome.dof >= 3 ? "1d5" : null };
+  }
+  const consequence = await applyFearConsequences(actor, fearEval, {
+    inCombat: state.inCombat,
+    isWarpEntity: state.isWarpEntity,
+    fearRating: state.fearRating
+  });
+  return {
+    rolls: [...rolls, ...consequence.rolls],
+    stateChanges: {
+      opposedOutcomeText: consequence.text,
+      insanityGained: consequence.insanityGained,
+      corruptionGained: consequence.corruptionGained,
+      shockTotal: fearEval.shockTotal ?? null,
+      shockKey: fearEval.shock?.key ?? null
+    }
+  };
+}
+
+/**
+ * Chat prompt after Insanity / Corruption Points change: which Chapter IX tests are now due, which
+ * disorders were gained, or that the character is removed from play. Buttons roll the tests.
+ */
+export async function postPsychologyPrompt(actor, consequences) {
+  const c = consequences;
+  const L = key => game.i18n.localize(key);
+  const lines = [];
+  const buttons = [];
+  if (c.insanityRemoved || c.corruptionRemoved) lines.push(`<strong>${L("ONLY_WAR.Psychology.removedFromPlay")}</strong>`);
+  if (c.traumaTests > 0) {
+    lines.push(game.i18n.localize("ONLY_WAR.Psychology.traumaDue", { count: c.traumaTests }));
+    buttons.push(["rollTrauma", "fa-brain", "ONLY_WAR.Psychology.traumaTest"]);
+  }
+  for (const severity of c.disordersGained) {
+    lines.push(L(`ONLY_WAR.Psychology.disorderGained.${severity}`));
+  }
+  if (c.malignancyTests > 0) {
+    lines.push(game.i18n.localize("ONLY_WAR.Psychology.malignancyDue", { count: c.malignancyTests }));
+    buttons.push(["rollMalignancy", "fa-skull", "ONLY_WAR.Psychology.malignancyTest"]);
+  }
+  if (c.mutationTests > 0) {
+    lines.push(game.i18n.localize("ONLY_WAR.Psychology.mutationDue", { count: c.mutationTests }));
+    buttons.push(["rollMutation", "fa-dna", "ONLY_WAR.Psychology.mutationTest"]);
+  }
+  if (!lines.length) return null;
+  const content = `
+    <div class="only-war ow-chat-card ow-test-card">
+      <header class="ow-card-header"><h3>${actor.name} — ${L("ONLY_WAR.Sheet.insanityAndCorruption")}</h3></header>
+      <div class="ow-phenomena-body">${lines.map(l => `<p>${l}</p>`).join("")}</div>
+      ${buttons.length ? `<footer class="ow-card-actions">${buttons.map(([a, i, k]) =>
+        `<button type="button" data-ow-action="${a}"><i class="fa-solid ${i}"></i> ${L(k)}</button>`).join("")}</footer>` : ""}
+    </div>`;
+  return ChatMessage.implementation.create({
+    author: game.user.id,
+    speaker: ChatMessage.implementation.getSpeaker({ actor }),
+    content,
+    whisper: (game.users?.filter?.(u => u.isGM || actor.testUserPermission?.(u, "OWNER")) ?? []).map(u => u.id),
+    flags: { [SYSTEM_ID]: { state: { kind: "psychology", actorUuid: actor.uuid, ...c } } }
+  });
+}
+
+async function postPsychologyCard(actor, { title, subtitle = "", roll, target, outcome, breakdown = [], resultHtml = "", rolls = [], state = {}, messageMode }) {
+  const L = key => game.i18n.localize(key);
+  const outcomeHtml = outcome.success
+    ? `<strong>${L("ONLY_WAR.Roll.success")}</strong> — ${outcome.dos} ${L("ONLY_WAR.Roll.dosAbbr")}`
+    : `<strong>${L("ONLY_WAR.Roll.failure")}</strong> — ${outcome.dof} ${L("ONLY_WAR.Roll.dofAbbr")}`;
+  const chips = breakdown.map(b => `<span class="ow-chip">${b.label}: ${b.value}</span>`).join("");
+  const content = `
+    <div class="only-war ow-chat-card ow-test-card">
+      <header class="ow-card-header"><h3>${title}</h3>${subtitle ? `<div class="ow-card-subtitle">${subtitle}</div>` : ""}</header>
+      <div class="ow-roll-summary">
+        <div class="ow-roll-numbers">
+          <span class="ow-roll-value ${outcome.success ? "is-success" : "is-failure"}">${roll}</span>
+          <span class="ow-roll-vs">/ ${target}</span>
+        </div>
+        <div class="ow-roll-outcome ${outcome.success ? "is-success" : "is-failure"}">${outcomeHtml}</div>
+      </div>
+      ${chips ? `<div class="ow-breakdown">${chips}</div>` : ""}
+      ${resultHtml}
+    </div>`;
+  return ChatMessage.implementation.create(ChatMessage.applyMode({
+    author: game.user.id,
+    speaker: ChatMessage.implementation.getSpeaker({ actor }),
+    content,
+    rolls,
+    flags: { [SYSTEM_ID]: { state: { actorUuid: actor.uuid, ...state } } }
+  }, currentMessageMode(messageMode)));
+}
+
+/**
+ * Trauma test (Core ch. IX): Willpower + Table 9-7; failure → Table 9-8 with +10 per DoF.
+ */
+export async function rollTraumaTest(actor, options = {}) {
+  if (!actor?.system?.insanity) return null;
+  const L = key => game.i18n.localize(key);
+  const wpTotal = actor.system.characteristics?.wp?.total ?? 30;
+  const points = actor.system.insanity.points ?? 0;
+  const roll = await new Roll("1d100").evaluate();
+  const traumaRoll = await new Roll("1d100").evaluate();
+  const res = resolveTraumaTest({ roll: roll.total, wpTotal, insanityPoints: points, traumaRoll: traumaRoll.total });
+  const degree = INSANITY_DEGREES.find(d => points >= d.min && points <= d.max);
+  const resultHtml = res.trauma
+    ? `<div class="ow-phenomena-body"><p><strong>${L("ONLY_WAR.Psychology.traumaTable")}: ${traumaRoll.total} + ${res.dof * 10} = ${res.traumaTotal} (${res.trauma.key})</strong></p><p>${res.trauma.text}</p><p><em>${L("ONLY_WAR.Psychology.traumaAfterScene")}</em></p></div>`
+    : "";
+  return postPsychologyCard(actor, {
+    title: `${actor.name} — ${L("ONLY_WAR.Psychology.traumaTest")}`,
+    subtitle: L(`ONLY_WAR.Psychology.insanityDegree.${degree?.key ?? "stable"}`),
+    roll: roll.total,
+    target: res.effectiveTarget,
+    outcome: res,
+    breakdown: [
+      { label: L("ONLY_WAR.Characteristic.wp.abbr"), value: wpTotal },
+      { label: L("ONLY_WAR.Psychology.table97"), value: res.modifier }
+    ],
+    resultHtml,
+    rolls: res.trauma ? [roll, traumaRoll] : [roll],
+    state: { kind: "trauma", success: res.success, traumaKey: res.trauma?.key ?? null },
+    messageMode: options.messageMode
+  });
+}
+
+/**
+ * Malignancy test (Core ch. IX): Willpower + Table 9-10; failure → Table 9-9, rerolling malignancies
+ * the character already has (tracked in `flags.only-war.malignancies`).
+ */
+export async function rollMalignancyTest(actor, options = {}) {
+  if (!actor?.system?.corruption) return null;
+  const L = key => game.i18n.localize(key);
+  const wpTotal = actor.system.characteristics?.wp?.total ?? 30;
+  const points = actor.system.corruption.points ?? 0;
+  const owned = actor.getFlag?.(SYSTEM_ID, "malignancies") ?? [];
+  const roll = await new Roll("1d100").evaluate();
+  const rolls = [roll];
+  let res = resolveMalignancyTest({ roll: roll.total, wpTotal, corruptionPoints: points });
+  if (!res.success) {
+    const extra = [];
+    for (let i = 0; i < 20; i += 1) {
+      const r = await new Roll("1d100").evaluate();
+      rolls.push(r);
+      extra.push(r.total);
+      res = resolveMalignancyTest({ roll: roll.total, wpTotal, corruptionPoints: points, malignancyRolls: extra, ownedKeys: owned });
+      if (!res.needsMoreRolls) break;
+    }
+    if (res.malignancy) await actor.setFlag?.(SYSTEM_ID, "malignancies", [...owned, res.malignancy.key]);
+  }
+  const degree = CORRUPTION_DEGREES.find(d => points >= d.min && points <= d.max);
+  const resultHtml = res.malignancy
+    ? `<div class="ow-phenomena-body"><p><strong>${L("ONLY_WAR.Psychology.malignancyTable")}: ${res.malignancyRoll} (${res.malignancy.key})${res.rerolls ? ` — ${game.i18n.localize("ONLY_WAR.Psychology.rerolled", { count: res.rerolls })}` : ""}</strong></p><p>${res.malignancy.text}</p></div>`
+    : "";
+  return postPsychologyCard(actor, {
+    title: `${actor.name} — ${L("ONLY_WAR.Psychology.malignancyTest")}`,
+    subtitle: L(`ONLY_WAR.Psychology.corruptionDegree.${degree?.key ?? "tainted"}`),
+    roll: roll.total,
+    target: res.effectiveTarget,
+    outcome: res,
+    breakdown: [
+      { label: L("ONLY_WAR.Characteristic.wp.abbr"), value: wpTotal },
+      { label: L("ONLY_WAR.Psychology.table910"), value: res.modifier }
+    ],
+    resultHtml,
+    rolls,
+    state: { kind: "malignancy", success: res.success, malignancyKey: res.malignancy?.key ?? null },
+    messageMode: options.messageMode
+  });
+}
+
+/**
+ * Mutation test (Core ch. IX): two characteristics of the player's choice, each usable only once
+ * against mutation (tracked in `flags.only-war.mutationCharacteristics`).
+ * @param {Actor} actor
+ * @param {object} [options]  `characteristics: [key, key]`, `skipDialog`, `messageMode`.
+ */
+export async function rollMutationTest(actor, options = {}) {
+  if (!actor?.system?.characteristics) return null;
+  const L = key => game.i18n.localize(key);
+  const used = new Set(actor.getFlag?.(SYSTEM_ID, "mutationCharacteristics") ?? []);
+  const available = Object.keys(actor.system.characteristics).filter(k => !used.has(k));
+  if (available.length < 2) {
+    ui?.notifications?.warn(L("ONLY_WAR.Psychology.noCharacteristicsLeft"));
+    return null;
+  }
+  let chosen = (options.characteristics ?? []).filter(k => available.includes(k)).slice(0, 2);
+  if (chosen.length < 2 && !options.skipDialog) {
+    const { DialogV2 } = foundry.applications.api;
+    const opts = available.map(k => `<option value="${k}">${L(`ONLY_WAR.Characteristic.${k}.label`)} (${actor.system.characteristics[k].total})</option>`).join("");
+    const picked = await DialogV2.prompt({
+      window: { title: `${actor.name} — ${L("ONLY_WAR.Psychology.mutationTest")}` },
+      content: `<div class="only-war ow-dialog-fields"><p>${L("ONLY_WAR.Psychology.mutationHint")}</p>
+        <div class="form-group"><div class="form-fields"><select name="c1">${opts}</select><select name="c2">${opts}</select></div></div></div>`,
+      ok: {
+        label: L("ONLY_WAR.Dialog.roll"),
+        icon: "fa-solid fa-dna",
+        callback: (_ev, btn) => [btn.form.elements.c1.value, btn.form.elements.c2.value]
+      },
+      rejectClose: false
+    });
+    if (!picked) return null;
+    chosen = [...new Set(picked)];
+  }
+  if (chosen.length < 2) {
+    // Without a choice, test the two highest characteristics still available.
+    chosen = [...available].sort((a, b) => actor.system.characteristics[b].total - actor.system.characteristics[a].total).slice(0, 2);
+  }
+  const rolls = [];
+  const tests = [];
+  for (const key of chosen) {
+    const r = await new Roll("1d100").evaluate();
+    rolls.push(r);
+    tests.push({ key, target: actor.system.characteristics[key].total, roll: r.total });
+  }
+  const res = resolveMutationTest(tests);
+  await actor.setFlag?.(SYSTEM_ID, "mutationCharacteristics", [...used, ...chosen]);
+  const lines = res.results.map(t =>
+    `<li>${L(`ONLY_WAR.Characteristic.${t.key}.label`)}: ${t.roll} / ${t.target} — ${t.success ? `${L("ONLY_WAR.Roll.success")} (${t.dos})` : `${L("ONLY_WAR.Roll.failure")} (${t.dof})`}</li>`).join("");
+  const resultHtml = `<div class="ow-phenomena-body"><ul>${lines}</ul><p><strong>${L(res.mutation ? "ONLY_WAR.Psychology.mutationGained" : "ONLY_WAR.Psychology.mutationResisted")}</strong></p></div>`;
+  return postPsychologyCard(actor, {
+    title: `${actor.name} — ${L("ONLY_WAR.Psychology.mutationTest")}`,
+    roll: res.results.map(t => t.roll).join(" / "),
+    target: res.results.map(t => t.target).join(" / "),
+    outcome: { success: !res.mutation, dos: res.results.length - res.failures, dof: res.failures },
+    resultHtml,
+    rolls,
+    state: { kind: "mutation", mutation: res.mutation, characteristics: chosen },
+    messageMode: options.messageMode
+  });
 }
 
 /**

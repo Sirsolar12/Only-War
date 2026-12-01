@@ -14,8 +14,8 @@ import {
   measureTokenDistanceMeters,
   resolveOpposedTest
 } from "../module/helpers/test-resolution.mjs";
+import { evaluateFearTest, psychologyConsequences } from "../module/helpers/psychology.mjs";
 import {
-  checkPsychologyThresholds,
   computeAntiAirModifier,
   computeCombatTurnStartTick,
   computeDuelStanceModifiers,
@@ -26,7 +26,6 @@ import {
   computeSanctifiedTaintedModifiers,
   computeScatterOffset,
   computeTwoWeaponPenalties,
-  evaluateFearTest,
   evaluateReactionDefense,
   resolveConcussiveHit,
   resolveCorrosiveShred,
@@ -222,8 +221,8 @@ test("Stage 7: Two-Weapon, Grapple, Duel Stances, Critical Lookup, Turn-Start Ti
   assert.equal(fear.success, false);
   assert.ok(fear.shockTotal >= 100);
 
-  const psych = checkPsychologyThresholds({ previousInsanity: 8, newInsanity: 12, previousCorruption: 28, newCorruption: 31 });
-  assert.equal(psych.triggersMentalTrauma, true);
-  assert.equal(psych.triggersCorruptionTest, true);
-  assert.equal(psych.triggersWarpMutation, true);
+  const psych = psychologyConsequences({ previousInsanity: 8, newInsanity: 12, previousCorruption: 28, newCorruption: 31 });
+  assert.equal(psych.traumaTests, 1);
+  assert.equal(psych.malignancyTests, 1);
+  assert.equal(psych.mutationTests, 1);
 });

@@ -62,6 +62,7 @@ import * as combatRules from "./module/helpers/combat-rules.mjs";
 import * as coverEnvironment from "./module/helpers/cover-environment.mjs";
 import * as inventoryAutomation from "./module/helpers/inventory-automation.mjs";
 import * as psykanaAutomation from "./module/helpers/psykana-automation.mjs";
+import * as psychology from "./module/helpers/psychology.mjs";
 import * as regimentLogistics from "./module/helpers/regiment-logistics.mjs";
 import * as rules from "./module/helpers/rules.mjs";
 import * as talentAutomation from "./module/helpers/talent-automation.mjs";
@@ -139,6 +140,7 @@ Hooks.once("init", () => {
     traitOrderAutomation,
     inventoryAutomation,
     psykanaAutomation,
+    psychology,
     vehicleCombat,
     coverEnvironment,
     regimentLogistics,
@@ -328,7 +330,7 @@ Hooks.once("init", () => {
     }
   });
 
-  // Psychology 10-point threshold checks (Table 9-8 Mental Trauma & Table 9-9 Malignancy / Mutation)
+  // Chapter IX thresholds: trauma / malignancy tests every 10 points, disorders at 40/60/80 IP, mutation every 30 CP, removal at 100
   Hooks.on("preUpdateActor", (actor, changes, options) => {
     if (actor.type !== "character") return;
     const nextIns = foundry.utils.getProperty(changes, "system.insanity.points");
@@ -342,22 +344,12 @@ Hooks.once("init", () => {
 
   Hooks.on("updateActor", async (actor, _changes, options, userId) => {
     if (game.user?.id !== userId || !options.owPrevPsychology) return;
-    const check = weaponQualities.checkPsychologyThresholds({
+    await rolls.postPsychologyPrompt(actor, psychology.psychologyConsequences({
       previousInsanity: options.owPrevPsychology.insanity,
       newInsanity: actor.system.insanity?.points ?? 0,
       previousCorruption: options.owPrevPsychology.corruption,
       newCorruption: actor.system.corruption?.points ?? 0
-    });
-    if (check.triggersMentalTrauma) {
-      ui?.notifications?.warn(
-        game.i18n.localize("ONLY_WAR.Notify.insanityThreshold", { name: actor.name, pts: check.insanityThresholdReached })
-      );
-    }
-    if (check.triggersCorruptionTest) {
-      ui?.notifications?.warn(
-        game.i18n.localize("ONLY_WAR.Notify.corruptionThreshold", { name: actor.name, pts: check.corruptionThresholdReached })
-      );
-    }
+    }));
   });
 
   // Preload ApplicationV2 & Chat Handlebars templates

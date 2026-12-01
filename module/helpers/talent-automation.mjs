@@ -353,7 +353,6 @@ export function computeActorSheetTalentBonuses(items = [], { isFrenzied = false,
   let hasPackMule = false;
   let desperateStrengthActive = false;
   let mentalRagePrBonus = 0;
-  let munitorumLogisticsBonus = 0;
   let installedBionicsCount = 0;
 
   for (const item of items ?? []) {
@@ -375,7 +374,6 @@ export function computeActorSheetTalentBonuses(items = [], { isFrenzied = false,
     else if (slug === "sh-pack-mule") hasPackMule = true;
     else if (slug === "sh-desperate-strength" && isFrenzied && isHeavilyDamaged) desperateStrengthActive = true;
     else if (slug === "b-mental-rage" && isFrenzied) mentalRagePrBonus = 1;
-    else if (slug === "munitorum-influence") munitorumLogisticsBonus = 5;
   }
 
   return {
@@ -391,8 +389,9 @@ export function computeActorSheetTalentBonuses(items = [], { isFrenzied = false,
     hasPackMule,
     unnaturalStrengthBonus: desperateStrengthActive ? 2 : 0,
     unnaturalToughnessBonus: desperateStrengthActive ? 2 : 0,
-    mentalRagePrBonus,
-    munitorumLogisticsBonus
+    // «Влияние в Муниторуме» is not a sheet bonus: buying it permanently raises the regiment
+    // `system.logistics.baseRating` by 5 (advancement manager), so it must not be added again here.
+    mentalRagePrBonus
   };
 }
 

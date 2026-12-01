@@ -1107,9 +1107,7 @@
       "selectOrTargetCreature": "Select or target a Character or NPC token first.",
       "selectOrTargetVehicle": "Select or target a Vehicle token first.",
       "cannotParry": "This attack cannot be parried!",
-      "corruptionThreshold": "{name}: reached Corruption threshold ({pts}) — test for Malignancy / Mutation!",
       "firstAidAlreadyUsed": "First Aid has already been applied since last injury.",
-      "insanityThreshold": "{name}: reached Insanity threshold ({pts}) — roll Mental Trauma!",
       "noReactionsLeft": "No Reactions remaining this round!",
       "weaponRecharging": "Weapon is recharging (Recharge quality) and skips this round!"
     },
@@ -1700,6 +1698,67 @@
       "randomGearHeading": "Table 6-5: Random Gear",
       "warzoneHint": "The Logistics Rating and front modifiers (regiments, time, situation, mission importance) come from the regiment sheet's squad tab.",
       "raiseRatingManually": "Munitorum Influence: raise the squad's Logistics Rating by +5 on the regiment sheet."
+    },
+    "Psychology": {
+      "inCombat": "In combat (failure → Table 9-5 Shock)",
+      "outOfCombat": "Out of combat",
+      "mundaneHorror": "Mundane horror (not Warp)",
+      "warpEntity": "Source is a Warp entity (Warp Shock)",
+      "shaken": "Shaken: −10 to tests requiring concentration while near the source of fear.",
+      "gainedInsanity": "Insanity Points gained: {amount}.",
+      "warpShock": "Warp Shock: Corruption Points gained: {amount}.",
+      "shockRecovery": "Where the effect allows recovery, a Willpower test on the next turn ends all shock effects (retry each turn on failure).",
+      "immune": {
+        "noFear": "no fear",
+        "fearless": "Fearless",
+        "intoTheJawsOfHell": "Into the Jaws of Hell",
+        "jaded": "Jaded",
+        "insanity": "IP tens ≥ 2× Fear rating"
+      },
+      "traumaTest": "Trauma Test",
+      "malignancyTest": "Malignancy Test",
+      "mutationTest": "Mutation Test",
+      "traumaTable": "Table 9-8 Mental Traumas",
+      "malignancyTable": "Table 9-9 Malignancies",
+      "table97": "Table 9-7",
+      "table910": "Table 9-10",
+      "traumaAfterScene": "Takes effect after the scene in which the Insanity Points were gained.",
+      "rerolled": "rerolled {count}",
+      "mutationHint": "Choose two characteristics. Each characteristic can be used for a mutation test only once.",
+      "noCharacteristicsLeft": "Fewer than two characteristics remain unused for mutation tests.",
+      "mutationGained": "Failed: the character gains a minor mutation (a trait chosen by the GM: Blind, Burrower, Dark-sight, Fear (1), Multiple Arms, Natural Armour (4), Natural Weapons, Quadruped, Regeneration, Size, Sonar Sense, Toxic).",
+      "mutationResisted": "The character resists mutation.",
+      "insanityDegree": {
+        "stable": "Stable",
+        "unsettled": "Unsettled",
+        "disturbed": "Disturbed",
+        "unhinged": "Unhinged",
+        "deranged": "Deranged",
+        "insane": "Insane"
+      },
+      "corruptionDegree": {
+        "tainted": "Tainted",
+        "soiled": "Soiled",
+        "debased": "Debased",
+        "profane": "Profane",
+        "damned": "Damned"
+      },
+      "removedFromPlay": "100 Insanity or Corruption Points: the character is removed from play.",
+      "traumaDue": "Trauma test due (Willpower, Table 9-7): {count}.",
+      "malignancyDue": "Malignancy test due (Willpower, Table 9-10): {count}.",
+      "mutationDue": "Mutation test due (two characteristics of the player's choice): {count}.",
+      "disorderGained": {
+        "minor": "The character gains a minor disorder (40 IP).",
+        "severe": "The character gains a severe disorder (60 IP) — or a minor one worsens.",
+        "acute": "The character gains an acute disorder (80 IP) — or a severe one worsens."
+      },
+      "buyOff": "Remove Insanity",
+      "buyOffHint": "With GM permission: 100 XP removes 1 Insanity Point. The degree already reached cannot be lowered.",
+      "buyOffXp": "XP to spend",
+      "confession": "Confession (+1 point per 100 XP)",
+      "buyOffNothing": "Nothing to remove: not enough XP or points already at the degree floor.",
+      "buyOffLog": "Insanity removal (−{points} IP)",
+      "buyOffDone": "{name}: removed {points} IP for {xp} XP."
     }
   }
 }

@@ -1,5 +1,6 @@
 import { ONLY_WAR } from "../../config.mjs";
 import { placeAreaRegion } from "../../canvas/regions.mjs";
+import { insanityBuyOff } from "../../helpers/psychology.mjs";
 import {
   getActorContextualTalents,
   getActorTriggeredTalents
@@ -39,6 +40,10 @@ export default class BaseOnlyWarActorSheet extends HandlebarsApplicationMixin(Ac
       placeWeaponRegion: BaseOnlyWarActorSheet.#onPlaceWeaponRegion,
       performFirstAid: BaseOnlyWarActorSheet.#onPerformFirstAid,
       rollFear: BaseOnlyWarActorSheet.#onRollFear,
+      rollTrauma: BaseOnlyWarActorSheet.#onRollTrauma,
+      rollMalignancy: BaseOnlyWarActorSheet.#onRollMalignancy,
+      rollMutation: BaseOnlyWarActorSheet.#onRollMutation,
+      buyOffInsanity: BaseOnlyWarActorSheet.#onBuyOffInsanity,
       spendFateHeal: BaseOnlyWarActorSheet.#onSpendFateHeal,
       spendFateInit: BaseOnlyWarActorSheet.#onSpendFateInit,
       resetRoundState: BaseOnlyWarActorSheet.#onResetRoundState,
@@ -374,6 +379,67 @@ export default class BaseOnlyWarActorSheet extends HandlebarsApplicationMixin(Ac
 
   static async #onRollFear() {
     await this.actor.rollFear?.(1);
+  }
+
+  static async #onRollTrauma() {
+    await this.actor.rollTrauma?.();
+  }
+
+  static async #onRollMalignancy() {
+    await this.actor.rollMalignancy?.();
+  }
+
+  static async #onRollMutation() {
+    await this.actor.rollMutation?.();
+  }
+
+  /**
+   * «Избавление от очков безумия» (Core ch. IX): 100 XP per Insanity Point, never below the
+   * current degree; confession removes an extra point per 100 XP.
+   */
+  static async #onBuyOffInsanity() {
+    if (!this.isEditable || this.actor.type !== "character") return;
+    const sys = this.actor.system;
+    const L = key => game.i18n.localize(key);
+    const squadConfessor = game.actors?.some?.(a => a.type === "character" && a.hasTalent?.("sh-confessor")) ?? false;
+    const { DialogV2 } = foundry.applications.api;
+    const result = await DialogV2.prompt({
+      window: { title: `${this.actor.name} — ${L("ONLY_WAR.Psychology.buyOff")}` },
+      content: `<div class="only-war ow-dialog-fields">
+        <p>${L("ONLY_WAR.Psychology.buyOffHint")}</p>
+        <div class="form-group"><label>${L("ONLY_WAR.Psychology.buyOffXp")}</label>
+          <div class="form-fields"><input type="number" name="xp" value="100" min="100" step="100"></div></div>
+        <div class="form-group"><label>${L("ONLY_WAR.Psychology.confession")}</label>
+          <div class="form-fields"><input type="checkbox" name="confession"${squadConfessor ? " checked" : ""}></div></div>
+      </div>`,
+      ok: {
+        label: L("ONLY_WAR.Psychology.buyOff"),
+        callback: (_ev, btn) => ({
+          xp: Number(btn.form.elements.xp.value || 0),
+          confession: btn.form.elements.confession.checked
+        })
+      },
+      rejectClose: false
+    });
+    if (!result) return;
+    const xpBudget = Math.min(result.xp, sys.experience.available);
+    const { points, xp } = insanityBuyOff({ insanityPoints: sys.insanity.points, xp: xpBudget, confession: result.confession });
+    if (points <= 0) {
+      ui.notifications.warn(L("ONLY_WAR.Psychology.buyOffNothing"));
+      return;
+    }
+    await this.actor.update({
+      "system.insanity.points": sys.insanity.points - points,
+      "system.experience.manualAdjustment": (this.actor._source.system.experience.manualAdjustment ?? 0) + xp,
+      "system.experience.log": [...foundry.utils.deepClone(this.actor._source.system.experience.log ?? []), {
+        id: foundry.utils.randomID(),
+        type: "insanity",
+        label: game.i18n.localize("ONLY_WAR.Psychology.buyOffLog", { points }),
+        cost: xp,
+        timestamp: Date.now()
+      }]
+    });
+    ui.notifications.info(game.i18n.localize("ONLY_WAR.Psychology.buyOffDone", { name: this.actor.name, points, xp }));
   }
 
   static async #onSpendFateHeal() {
