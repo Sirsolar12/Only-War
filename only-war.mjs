@@ -104,6 +104,7 @@ const PRELOAD_TEMPLATES = [
   "systems/only-war/templates/chat/damage-card.hbs",
   "systems/only-war/templates/chat/psychic-card.hbs",
   "systems/only-war/templates/chat/phenomena-card.hbs",
+  "systems/only-war/templates/chat/logistics-card.hbs",
   "systems/only-war/templates/chat/item-card.hbs",
   "systems/only-war/templates/wizards/regiment-wizard.hbs",
   "systems/only-war/templates/wizards/character-wizard.hbs",

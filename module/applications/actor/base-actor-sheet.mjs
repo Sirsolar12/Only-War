@@ -52,7 +52,8 @@ export default class BaseOnlyWarActorSheet extends HandlebarsApplicationMixin(Ac
       editEffect: BaseOnlyWarActorSheet.#onEditEffect,
       toggleEffect: BaseOnlyWarActorSheet.#onToggleEffect,
       deleteEffect: BaseOnlyWarActorSheet.#onDeleteEffect,
-      rollLogistics: BaseOnlyWarActorSheet.#onRollLogistics
+      rollLogistics: BaseOnlyWarActorSheet.#onRollLogistics,
+      rollRequisition: BaseOnlyWarActorSheet.#onRollRequisition
     }
   };
 
@@ -445,5 +446,9 @@ export default class BaseOnlyWarActorSheet extends HandlebarsApplicationMixin(Ac
 
   static async #onRollLogistics() {
     await this.actor.rollLogistics();
+  }
+
+  static async #onRollRequisition() {
+    await this.actor.rollRequisition();
   }
 }

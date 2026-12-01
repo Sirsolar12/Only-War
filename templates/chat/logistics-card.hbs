@@ -1,0 +1,47 @@
+<div class="only-war ow-chat-card ow-test-card ow-logistics-card">
+  <header class="ow-card-header">
+    <h3>{{title}}</h3>
+    {{#if subtitle}}<div class="ow-card-subtitle">{{subtitle}}</div>{{/if}}
+  </header>
+
+  {{#if automatic}}
+    <div class="ow-roll-outcome is-success"><strong>{{localize "ONLY_WAR.Logistics.automatic"}}</strong></div>
+  {{else}}
+    <div class="ow-roll-summary">
+      <div class="ow-roll-numbers">
+        <span class="ow-roll-value {{#if success}}is-success{{else}}is-failure{{/if}}">{{rollTotal}}</span>
+        <span class="ow-roll-vs">/ {{effectiveTarget}}</span>
+      </div>
+      <div class="ow-roll-outcome {{#if success}}is-success{{else}}is-failure{{/if}}">
+        {{#if success}}
+          <strong>{{localize "ONLY_WAR.Roll.success"}}</strong> — {{dos}} {{localize "ONLY_WAR.Roll.dosAbbr"}}
+        {{else}}
+          <strong>{{localize "ONLY_WAR.Roll.failure"}}</strong> — {{dof}} {{localize "ONLY_WAR.Roll.dofAbbr"}}
+        {{/if}}
+      </div>
+    </div>
+  {{/if}}
+
+  {{#if breakdown.length}}
+    <div class="ow-breakdown">
+      {{#each breakdown}}
+        <span class="ow-chip">{{this.label}}: {{this.value}}</span>
+      {{/each}}
+    </div>
+  {{/if}}
+
+  {{#if resultText}}
+    <div class="ow-meta-note"><strong>{{resultHeading}}</strong> {{resultText}}</div>
+  {{/if}}
+
+  {{#if randomGear.length}}
+    <div class="ow-phenomena-body">
+      <p><strong>{{localize "ONLY_WAR.Logistics.randomGearHeading"}}</strong></p>
+      <ol>
+        {{#each randomGear}}
+          <li>{{this.raw}}{{#if this.modifierLabel}} {{this.modifierLabel}}{{/if}} = {{this.total}} ({{this.row.key}}): {{this.row.text}}</li>
+        {{/each}}
+      </ol>
+    </div>
+  {{/if}}
+</div>

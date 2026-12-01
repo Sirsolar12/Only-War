@@ -49,8 +49,11 @@
       <div class="ow-stat-pill">
         <label>{{localize "ONLY_WAR.Actor.Regiment.FIELDS.logistics.label"}}</label>
         <input type="number" name="system.logistics.baseRating" value="{{system.logistics.baseRating}}" data-dtype="Number">
-        <button type="button" class="ow-mini-btn" data-action="rollLogistics">
+        <button type="button" class="ow-mini-btn" data-action="rollLogistics" data-tooltip="{{localize "ONLY_WAR.Logistics.acquisitionTitle"}}">
           <i class="fa-solid fa-dice-d20"></i> {{system.logistics.effectiveRating}}
+        </button>
+        <button type="button" class="ow-mini-btn" data-action="rollRequisition" data-tooltip="{{localize "ONLY_WAR.Logistics.requisitionTitle"}}">
+          <i class="fa-solid fa-truck-ramp-box"></i>
         </button>
       </div>
     </div>

@@ -370,8 +370,8 @@ EXTRA_SPECS: list[dict] = [
           stops=["Персонажи Only War и других игровых систем"], pauses=["Чем персонаж готов пожертвовать?"],
           extra_notes=["В книге шестая строка ошибочно обозначена «10-11»; по порядку таблицы это результат 11-12."]),
     _spec("core", "random-gear", "6-5", "Случайное снаряжение", "1d100", skip=["Случайный предмет"],
-          source={"book": "core", "page": "162"}, expect_rows=26, stops=["Помните, что формально"],
-          extra_notes=["Бросок к100 модифицируется так же, как исходный тест снабжения (см. таблицы 6-3 и 6-4)."]),
+          source={"book": "core", "page": "162"}, expect_rows=26, stops=["Помните, что формально"], runtime=True,
+          extra_notes=["Бросок к100 получает модификатор из таблицы 6-4 «Результаты запросов снаряжения» (−20, −10, +0, +10 или +20)."]),
     _spec("core", "hallucinogens", "6-7", "Эффекты галлюциногенов", "1d10", expect_rows=10, stops=["Дымовое (Х)"],
           source={"book": "core", "page": "170"}),
     _spec("core", "em-field", "6-8", "Эффекты электромагнитного поля", "1d10", expect_rows=5,
@@ -493,7 +493,8 @@ def main() -> int:
         for problem in validate(t, spec):
             failures += 1
             print(f"!! {spec['id']}: {problem}", file=sys.stderr)
-        extra[t["id"]] = t
+        # `runtime` tables are read by system code (e.g. Table 6-5 by the requisition engine).
+        (tables if spec.get("runtime") else extra)[t["id"]] = t
 
     OUT.parent.mkdir(parents=True, exist_ok=True)
     body = json.dumps(tables, ensure_ascii=False, indent=2)

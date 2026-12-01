@@ -78,7 +78,6 @@ export class PhysicalItemData extends foundry.abstract.TypeDataModel {
     super.prepareDerivedData();
     const unitWeight = this.effectiveUnitWeight;
     this.totalWeight = Math.round(this.quantity * unitWeight * 100) / 100;
-    this.logisticsModifier = ONLY_WAR.AVAILABILITIES[this.availability]?.logisticsModifier ?? 0;
   }
 
   /**

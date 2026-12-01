@@ -255,10 +255,10 @@ export function computeScourgeOfGodParams({ effectivePR = 3, extraPush = 0 } = {
 
 /**
  * Table 7-2 roll modifiers that depend on the psyker (Core Rulebook):
- * - «Благосклонность Варпа» (p. 132): roll one extra time on Table 7-2 and choose the result
+ * - «Благосклонность Варпа» (p. 135): roll one extra time on Table 7-2 and choose the result
  *   (automated as the lower total — the one furthest from «Варп-прорыв»); does not apply to Table 7-3.
  * - «Варп-блок» (p. 136): once per session ignore the rolled phenomenon entirely.
- * «Последняя предосторожность» (comrade advance, p. 92) is a reroll offered on the chat card,
+ * «Последняя предосторожность» (Sanctioned Psyker comrade advance, ch. III) is a reroll offered on the chat card,
  * see `canUseUltimateSanction`.
  */
 export function resolveWarpPhenomenaMitigation({

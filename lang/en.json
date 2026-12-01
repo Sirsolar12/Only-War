@@ -1206,9 +1206,6 @@
       "favouredBasic": "Favoured Basic Weapon",
       "favouredHeavy": "Favoured Heavy Weapon",
       "squadName": "Squad Callsign",
-      "frontConditionMod": "Front Condition Mod",
-      "missionStatusMod": "Mission Status Mod",
-      "timeAtFrontMod": "Time at Front Mod",
       "squadRoster": "Squad Roster",
       "dropActorsHint": "drag Actors here",
       "objectives": "Mission Objectives",
@@ -1395,15 +1392,6 @@
       "wolfpack": "Wolfpack Squadron",
       "artillery": "Artillery Battery"
     },
-    "FrontCondition": {
-      "quietRear": "Quiet Rear (+30)",
-      "dominant": "Total Dominance (+20)",
-      "winning": "Winning Front (+10)",
-      "stalemate": "Grinding Stalemate (+0)",
-      "contested": "Fiercely Contested (−10)",
-      "losing": "Retreating Front (−20)",
-      "cutOff": "Cut Off / Besieged (−30)"
-    },
     "Grapple": {
       "none": "Not Grappled",
       "controlling": "Controlling Grapple",
@@ -1456,13 +1444,6 @@
       "overwatch": "Overwatch",
       "delay": "Delayed Action"
     },
-    "TimeAtFront": {
-      "lessThanWeek": "Less than 1 Week (−10)",
-      "weeksToMonths": "1 Week to 3 Months (+0)",
-      "overThreeMonth": "Over 3 Months (+10)",
-      "overOneYear": "Over 1 Year (+20)",
-      "veteranYears": "Multi-Year Veterans (+30)"
-    },
     "Region": {
       "minefield": "Minefield",
       "minefieldTriggered": "Mine Detonation!",
@@ -1478,10 +1459,6 @@
       "munitorumSection": "Departmento Munitorum Requisition",
       "syncKitBtn": "Sync Standard Kit to Squad",
       "kitSynced": "Regimental Standard Kit synchronized to squad!",
-      "frontTable": "Front Conditions (Table 6-4)",
-      "timeTable": "Time at Front (Table 6-5)",
-      "barterBonus": "Barter / Trophies",
-      "submitRequisition": "Submit Requisition",
       "campAndMarch": "Field Camp, March & Trench Gambling",
       "rations": "Rations (days)",
       "marchHours": "March Hours",
@@ -1675,6 +1652,54 @@
       "direct": "Damage ignoring armour and Toughness bonus",
       "directApplied": "{name} suffers {amount} damage (ignoring armour and Toughness bonus).",
       "directCritical": "Wounds exhausted: +{amount} Critical Damage (total {total}). The source gives no damage type — the GM chooses the critical effects table."
+    },
+    "Logistics": {
+      "forceSizeLabel": "Regiments in the warzone (Table 6-2)",
+      "forceSize": {
+        "company": "Company or smaller",
+        "regiment": "One regiment",
+        "several": "Several regiments"
+      },
+      "regimentTimeLabel": "Regiment's time at the front (Table 6-2)",
+      "warzoneAgeLabel": "Warzone activity (Table 6-2)",
+      "time": {
+        "under3Months": "Under 3 months (−10)",
+        "months3to6": "3-6 months (+0)",
+        "months6to12": "6-12 months (+10)",
+        "years1to5": "1-5 years (+20)",
+        "over5Years": "Over 5 years (+30)"
+      },
+      "frontSituationLabel": "Situation at the front (Tables 6-2, 6-3)",
+      "front": {
+        "losingBadly": "Losing badly (−30)",
+        "barelyHolding": "Barely holding (−20)",
+        "stalemate": "Stalemate (−10)",
+        "respite": "Respite (+30)",
+        "nearlyWinning": "Nearly winning (+10)",
+        "dominating": "Dominating (+20)"
+      },
+      "missionImportanceLabel": "Mission importance (Table 6-3)",
+      "importance": {
+        "minor": "Minor (−10)",
+        "low": "Low (+0)",
+        "high": "High (+10)",
+        "vital": "Vital (+20)"
+      },
+      "miscModLabel": "Logistics Rating adjustment (rewards, penalties)",
+      "acquisitionTitle": "Logistics Test",
+      "requisitionTitle": "Requisitioned Gear",
+      "requisitionBase": "Ordinary test",
+      "inNearbyKit": "Standard kit of a regiment in this warzone (+20)",
+      "isAmmunition": "Seeking ammunition",
+      "automatic": "Automatic — no test needed",
+      "gmDecides": "Unique item with a company or smaller: availability is up to the GM.",
+      "weaponIssued": "Item obtained. If it uses ammunition — magazines: {count}.",
+      "ammoIssued": "Ammunition obtained: {count} magazines.",
+      "notFound": "The item could not be found or obtained.",
+      "table64": "Table 6-4:",
+      "randomGearHeading": "Table 6-5: Random Gear",
+      "warzoneHint": "The Logistics Rating and front modifiers (regiments, time, situation, mission importance) come from the regiment sheet's squad tab.",
+      "raiseRatingManually": "Munitorum Influence: raise the squad's Logistics Rating by +5 on the regiment sheet."
     }
   }
 }

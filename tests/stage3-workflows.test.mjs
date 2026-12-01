@@ -176,6 +176,15 @@ describe("Only War Stage 3 Workflows: Rolls, Chat Damage, Scene Regions & Applic
     mock.queueRolls(15);
     const logMsg = await shooter.rollLogistics({ skipDialog: true, availability: "common" });
     assert.equal(logMsg.flags["only-war"].state.kind, "logistics");
+
+    // Core p. 161 example: stalemate (−10), high importance (+10), 2 DoF → two Table 6-5 rolls at −10
+    mock.queueRolls(35, 56, 84);
+    const reqMsg = await shooter.rollRequisition({ skipDialog: true, frontSituation: "stalemate", missionImportance: "high" });
+    const reqState = reqMsg.flags["only-war"].state;
+    assert.equal(reqState.kind, "requisition");
+    assert.equal(reqState.effectiveTarget, 20);
+    assert.equal(reqState.result.row, "dof2");
+    assert.deepEqual(reqState.randomGear.map(g => g.key), ["46-50", "71-75"]);
   });
 
   it("places Foundry v14 Scene Regions for Blast (circle) and Spray (30° cone) and auto-targets tokens", async () => {

@@ -6,21 +6,39 @@
         <div class="form-fields"><input type="text" name="system.squad.callsign" value="{{system.squad.callsign}}"></div>
       </div>
       <div class="form-group">
-        <label>{{localize "ONLY_WAR.Sheet.frontConditionMod"}}</label>
+        <label>{{localize "ONLY_WAR.Logistics.forceSizeLabel"}}</label>
         <div class="form-fields">
-          <input type="number" name="system.logistics.frontConditionMod" value="{{system.logistics.frontConditionMod}}" data-dtype="Number">
+          <select name="system.logistics.forceSize">{{selectOptions config.LOGISTICS_FORCE_SIZES selected=system.logistics.forceSize localize=true}}</select>
         </div>
       </div>
       <div class="form-group">
-        <label>{{localize "ONLY_WAR.Sheet.missionStatusMod"}}</label>
+        <label>{{localize "ONLY_WAR.Logistics.regimentTimeLabel"}}</label>
         <div class="form-fields">
-          <input type="number" name="system.logistics.missionStatusMod" value="{{system.logistics.missionStatusMod}}" data-dtype="Number">
+          <select name="system.logistics.regimentTime">{{selectOptions config.FRONT_TIME selected=system.logistics.regimentTime labelAttr="label" localize=true}}</select>
         </div>
       </div>
       <div class="form-group">
-        <label>{{localize "ONLY_WAR.Sheet.timeAtFrontMod"}}</label>
+        <label>{{localize "ONLY_WAR.Logistics.warzoneAgeLabel"}}</label>
         <div class="form-fields">
-          <input type="number" name="system.logistics.timeAtFrontMod" value="{{system.logistics.timeAtFrontMod}}" data-dtype="Number">
+          <select name="system.logistics.warzoneAge">{{selectOptions config.FRONT_TIME selected=system.logistics.warzoneAge labelAttr="label" localize=true}}</select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Logistics.frontSituationLabel"}}</label>
+        <div class="form-fields">
+          <select name="system.logistics.frontSituation">{{selectOptions config.FRONT_SITUATIONS selected=system.logistics.frontSituation labelAttr="label" localize=true}}</select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Logistics.missionImportanceLabel"}}</label>
+        <div class="form-fields">
+          <select name="system.logistics.missionImportance">{{selectOptions config.MISSION_IMPORTANCE selected=system.logistics.missionImportance labelAttr="label" localize=true}}</select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Logistics.miscModLabel"}}</label>
+        <div class="form-fields">
+          <input type="number" name="system.logistics.miscMod" value="{{system.logistics.miscMod}}" data-dtype="Number">
         </div>
       </div>
     </div>

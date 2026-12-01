@@ -41,12 +41,16 @@ export default class RegimentData extends foundry.abstract.TypeDataModel {
         bonus: new NumberField({ required: true, nullable: false, integer: true, initial: 0 })
       }),
 
+      // Chapter VI: the squad's Logistics Rating (Table 6-1, starts at 10) and the current warzone,
+      // which supplies the default Table 6-2 / 6-3 modifiers for logistics tests.
       logistics: new SchemaField({
         baseRating: new NumberField({ required: true, nullable: false, integer: true, min: 0, initial: 10 }),
-        frontConditionMod: new NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
-        missionStatusMod: new NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
-        timeAtFrontMod: new NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
-        miscMod: new NumberField({ required: true, nullable: false, integer: true, initial: 0 })
+        miscMod: new NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+        forceSize: new StringField({ required: true, blank: false, choices: ONLY_WAR.LOGISTICS_FORCE_SIZES, initial: "regiment" }),
+        regimentTime: new StringField({ required: true, blank: false, choices: ONLY_WAR.FRONT_TIME, initial: "under3Months" }),
+        warzoneAge: new StringField({ required: true, blank: false, choices: ONLY_WAR.FRONT_TIME, initial: "months3to6" }),
+        frontSituation: new StringField({ required: true, blank: false, choices: ONLY_WAR.FRONT_SITUATIONS, initial: "stalemate" }),
+        missionImportance: new StringField({ required: true, blank: false, choices: ONLY_WAR.MISSION_IMPORTANCE, initial: "low" })
       }),
 
       squad: new SchemaField({
@@ -106,6 +110,31 @@ export default class RegimentData extends foundry.abstract.TypeDataModel {
     };
   }
 
+  /**
+   * Earlier versions stored free numeric front / mission / time modifiers; map them onto the
+   * rulebook rows with the same value.
+   */
+  static migrateData(source) {
+    const log = source?.logistics;
+    if (log && typeof log === "object") {
+      const byValue = (table, value, fallback) =>
+        Object.entries(table).find(([, row]) => row.modifier === Number(value))?.[0] ?? fallback;
+      if (log.frontConditionMod !== undefined && log.frontSituation === undefined) {
+        log.frontSituation = byValue(ONLY_WAR.FRONT_SITUATIONS, log.frontConditionMod, "stalemate");
+      }
+      if (log.missionStatusMod !== undefined && log.missionImportance === undefined) {
+        log.missionImportance = byValue(ONLY_WAR.MISSION_IMPORTANCE, log.missionStatusMod, "low");
+      }
+      if (log.timeAtFrontMod !== undefined && log.regimentTime === undefined) {
+        log.regimentTime = byValue(ONLY_WAR.FRONT_TIME, log.timeAtFrontMod, "under3Months");
+      }
+      delete log.frontConditionMod;
+      delete log.missionStatusMod;
+      delete log.timeAtFrontMod;
+    }
+    return super.migrateData(source);
+  }
+
   /** @override */
   prepareDerivedData() {
     super.prepareDerivedData();
@@ -154,13 +183,7 @@ export default class RegimentData extends foundry.abstract.TypeDataModel {
     this.kitPoints.spent = kitSpent;
     this.kitPoints.remaining = totalKitBudget - kitSpent;
 
-    this.logistics.effectiveRating = Math.max(
-      1,
-      this.logistics.baseRating
-        + this.logistics.frontConditionMod
-        + this.logistics.missionStatusMod
-        + this.logistics.timeAtFrontMod
-        + this.logistics.miscMod
-    );
+    // Front and mission modifiers belong to individual tests (Tables 6-2, 6-3), not to the rating.
+    this.logistics.effectiveRating = Math.max(0, this.logistics.baseRating + this.logistics.miscMod);
   }
 }

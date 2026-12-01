@@ -464,7 +464,9 @@ export function computeVehicleDamageApplication({
 }
 
 /**
- * Compute Focus Power parameters & Warp Phenomena trigger per Table 7-1 (Core p. 14).
+ * Compute Focus Power parameters & Warp Phenomena trigger per Table 7-1 «Уровни психической мощи»
+ * and «Поддержание психосил» (Core ch. VII): with 2+ sustained powers PR drops by their number and
+ * Table 7-2 gets +10 for each sustained power beyond the first.
  */
 export function resolvePsychicFocus({
   roll,
@@ -497,7 +499,7 @@ export function resolvePsychicFocus({
   const rawTarget = characteristicTotal + difficultyMod + prBonus + fatiguePenalty + situationalMod;
   const effectiveTarget = Math.max(1, Math.min(100, rawTarget));
 
-  // Roll of 91+ always fails a Focus Power test (Core p. 14)
+  // A roll of 91+ always fails a Focus Power test (Core ch. VII)
   const outcome = evaluateD100(roll, effectiveTarget, {
     unnaturalDoS,
     autoFailThreshold: 91
@@ -539,29 +541,3 @@ export function resolvePsychicFocus({
   };
 }
 
-/**
- * Compute Logistics Test Target (Chapter VI: Tables 6-2, 6-3, 6-6 + Favoured Weapons).
- */
-export function computeLogisticsTarget({
-  effectiveLogisticsRating = 10,
-  availability = "common",
-  craftsmanship = "common",
-  isFavoured = false,
-  situationalMod = 0
-} = {}) {
-  const availabilityMod = ONLY_WAR.AVAILABILITIES[availability]?.logisticsModifier ?? 0;
-  const craftsmanshipMod = ONLY_WAR.CRAFTSMANSHIP[craftsmanship]?.logisticsModifier ?? 0;
-  const favouredMod = isFavoured ? 10 : 0;
-  const rawTarget = effectiveLogisticsRating + availabilityMod + craftsmanshipMod + favouredMod + situationalMod;
-  const effectiveTarget = Math.max(1, Math.min(100, rawTarget));
-
-  return {
-    effectiveLogisticsRating,
-    availabilityMod,
-    craftsmanshipMod,
-    favouredMod,
-    situationalMod,
-    rawTarget,
-    effectiveTarget
-  };
-}

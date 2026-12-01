@@ -279,19 +279,23 @@ ONLY_WAR.VEHICLE_FAULTS = {
   vehicleDestroyed:   "ONLY_WAR.VehicleFault.vehicleDestroyed"
 };
 
-/** Availability & Logistics Modifiers (Table 6-2) */
+/**
+ * Availability with its Table 6-2 «Доступность предметов на фронте» modifiers to a «Тест снабжения»
+ * for each column (company or smaller / one regiment / several regiments in the warzone).
+ * "auto" = «Автоматически» (no test), "gm" = «По решению Мастера».
+ */
 ONLY_WAR.AVAILABILITIES = {
-  ubiquitous:    { label: "ONLY_WAR.Availability.ubiquitous",    logisticsModifier: 70 },
-  abundant:      { label: "ONLY_WAR.Availability.abundant",      logisticsModifier: 50 },
-  plentiful:     { label: "ONLY_WAR.Availability.plentiful",     logisticsModifier: 30 },
-  common:        { label: "ONLY_WAR.Availability.common",        logisticsModifier: 20 },
-  average:       { label: "ONLY_WAR.Availability.average",       logisticsModifier: 10 },
-  scarce:        { label: "ONLY_WAR.Availability.scarce",        logisticsModifier: 0 },
-  rare:          { label: "ONLY_WAR.Availability.rare",          logisticsModifier: -10 },
-  veryRare:      { label: "ONLY_WAR.Availability.veryRare",      logisticsModifier: -20 },
-  extremelyRare: { label: "ONLY_WAR.Availability.extremelyRare", logisticsModifier: -30 },
-  nearUnique:    { label: "ONLY_WAR.Availability.nearUnique",    logisticsModifier: -40 },
-  unique:        { label: "ONLY_WAR.Availability.unique",        logisticsModifier: -60 }
+  ubiquitous:    { label: "ONLY_WAR.Availability.ubiquitous",    logistics: { company: 30,   regiment: "auto", several: "auto" } },
+  abundant:      { label: "ONLY_WAR.Availability.abundant",      logistics: { company: 20,   regiment: 30,     several: "auto" } },
+  plentiful:     { label: "ONLY_WAR.Availability.plentiful",     logistics: { company: 10,   regiment: 20,     several: 30 } },
+  common:        { label: "ONLY_WAR.Availability.common",        logistics: { company: 0,    regiment: 10,     several: 20 } },
+  average:       { label: "ONLY_WAR.Availability.average",       logistics: { company: -10,  regiment: 0,      several: 10 } },
+  scarce:        { label: "ONLY_WAR.Availability.scarce",        logistics: { company: -20,  regiment: -10,    several: 0 } },
+  rare:          { label: "ONLY_WAR.Availability.rare",          logistics: { company: -30,  regiment: -20,    several: -10 } },
+  veryRare:      { label: "ONLY_WAR.Availability.veryRare",      logistics: { company: -40,  regiment: -30,    several: -20 } },
+  extremelyRare: { label: "ONLY_WAR.Availability.extremelyRare", logistics: { company: -50,  regiment: -40,    several: -30 } },
+  nearUnique:    { label: "ONLY_WAR.Availability.nearUnique",    logistics: { company: -60,  regiment: -50,    several: -40 } },
+  unique:        { label: "ONLY_WAR.Availability.unique",        logistics: { company: "gm", regiment: -60,    several: -50 } }
 };
 
 /** Craftsmanship (Table 6-6 & 6-18) */
@@ -746,23 +750,38 @@ ONLY_WAR.ATMOSPHERE_TYPES = {
   radiation:   "ONLY_WAR.Atmosphere.radiation"
 };
 
-/** Table 6-4 & 6-5 Munitorum Front Conditions & Time at Front */
-ONLY_WAR.FRONT_CONDITIONS = {
-  cutOff:     { label: "ONLY_WAR.FrontCondition.cutOff",     modifier: -30 },
-  losing:     { label: "ONLY_WAR.FrontCondition.losing",     modifier: -20 },
-  contested:  { label: "ONLY_WAR.FrontCondition.contested",  modifier: -10 },
-  stalemate:  { label: "ONLY_WAR.FrontCondition.stalemate",  modifier: 0 },
-  winning:    { label: "ONLY_WAR.FrontCondition.winning",    modifier: 10 },
-  dominant:   { label: "ONLY_WAR.FrontCondition.dominant",   modifier: 20 },
-  quietRear:  { label: "ONLY_WAR.FrontCondition.quietRear",  modifier: 30 }
+/** Table 6-2 column: number of regiments in the warzone. */
+ONLY_WAR.LOGISTICS_FORCE_SIZES = {
+  company:  "ONLY_WAR.Logistics.forceSize.company",
+  regiment: "ONLY_WAR.Logistics.forceSize.regiment",
+  several:  "ONLY_WAR.Logistics.forceSize.several"
 };
 
-ONLY_WAR.TIME_AT_FRONT = {
-  lessThanWeek:   { label: "ONLY_WAR.TimeAtFront.lessThanWeek",   modifier: -10 },
-  weeksToMonths:  { label: "ONLY_WAR.TimeAtFront.weeksToMonths",  modifier: 0 },
-  overThreeMonth: { label: "ONLY_WAR.TimeAtFront.overThreeMonth", modifier: 10 },
-  overOneYear:    { label: "ONLY_WAR.TimeAtFront.overOneYear",    modifier: 20 },
-  veteranYears:   { label: "ONLY_WAR.TimeAtFront.veteranYears",   modifier: 30 }
+/** Table 6-2: time the regiment has been at the front / how long the warzone has been active. */
+ONLY_WAR.FRONT_TIME = {
+  under3Months: { label: "ONLY_WAR.Logistics.time.under3Months", modifier: -10 },
+  months3to6:   { label: "ONLY_WAR.Logistics.time.months3to6",   modifier: 0 },
+  months6to12:  { label: "ONLY_WAR.Logistics.time.months6to12",  modifier: 10 },
+  years1to5:    { label: "ONLY_WAR.Logistics.time.years1to5",    modifier: 20 },
+  over5Years:   { label: "ONLY_WAR.Logistics.time.over5Years",   modifier: 30 }
+};
+
+/** Tables 6-2 and 6-3: situation at the front. */
+ONLY_WAR.FRONT_SITUATIONS = {
+  losingBadly:   { label: "ONLY_WAR.Logistics.front.losingBadly",   modifier: -30 },
+  barelyHolding: { label: "ONLY_WAR.Logistics.front.barelyHolding", modifier: -20 },
+  stalemate:     { label: "ONLY_WAR.Logistics.front.stalemate",     modifier: -10 },
+  respite:       { label: "ONLY_WAR.Logistics.front.respite",       modifier: 30 },
+  nearlyWinning: { label: "ONLY_WAR.Logistics.front.nearlyWinning", modifier: 10 },
+  dominating:    { label: "ONLY_WAR.Logistics.front.dominating",    modifier: 20 }
+};
+
+/** Table 6-3: mission importance (requisitioned gear only). */
+ONLY_WAR.MISSION_IMPORTANCE = {
+  minor: { label: "ONLY_WAR.Logistics.importance.minor", modifier: -10 },
+  low:   { label: "ONLY_WAR.Logistics.importance.low",   modifier: 0 },
+  high:  { label: "ONLY_WAR.Logistics.importance.high",  modifier: 10 },
+  vital: { label: "ONLY_WAR.Logistics.importance.vital", modifier: 20 }
 };
 
 ONLY_WAR.VEHICLE_FORMATIONS = {

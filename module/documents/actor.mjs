@@ -4,6 +4,7 @@ import {
   rollExtendedTest,
   rollFearTest,
   rollLogisticsTest,
+  rollRequisitionTest,
   rollPsychicPower,
   rollSkillTest,
   rollWeaponAttack
@@ -789,8 +790,8 @@ export default class OnlyWarActor extends Actor {
   }
 
   /**
-   * Damage that ignores armour and Toughness bonus (e.g. «Последняя предосторожность», Core p. 92).
-   * Wounds are reduced first; any excess becomes Critical Damage (Core p. 251). The source gives no damage
+   * Damage that ignores armour and Toughness bonus (e.g. «Последняя предосторожность», Core ch. III).
+   * Wounds are reduced first; any excess becomes Critical Damage (Core ch. VIII). The source gives no damage
    * type or location, so the chat message asks the GM to pick the critical table when one is needed.
    * @param {number} amount
    * @param {object} [options]
@@ -913,9 +914,16 @@ export default class OnlyWarActor extends Actor {
   }
 
   /**
-   * Roll a Logistics acquisition test.
+   * «Тест снабжения» for one item (Core ch. VI, Table 6-2).
    */
   async rollLogistics(options = {}) {
     return rollLogisticsTest(this, options);
+  }
+
+  /**
+   * «Запрашиваемое снаряжение» for a mission (Core ch. VI, Tables 6-3 … 6-5).
+   */
+  async rollRequisition(options = {}) {
+    return rollRequisitionTest(this, options);
   }
 }

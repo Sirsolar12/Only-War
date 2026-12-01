@@ -831,7 +831,7 @@ export function registerChatHooks() {
           const actor = uuid ? await fromUuid(uuid) : null;
           await rollWarpTable({ actor, modifier: 0, isPerils: true });
         } else if (action === "ultimateSanction") {
-          // «Последняя предосторожность» (Core p. 92): 1d5 damage ignoring armour and TB, then reroll Table 7-2.
+          // «Последняя предосторожность» (Core ch. III): 1d5 damage ignoring armour and TB, then reroll Table 7-2.
           const uuid = btn.dataset.actorUuid || state?.actorUuid;
           const actor = uuid ? await fromUuid(uuid) : null;
           if (!actor?.isOwner) return;

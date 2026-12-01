@@ -1,7 +1,6 @@
 import { ONLY_WAR } from "../../config.mjs";
 import {
   IMPERIAL_MEDALS,
-  evaluateMunitorumRequisition,
   generateReplacementComrade,
   resolveAmmoModification,
   resolveDailyMarch,
@@ -34,6 +33,7 @@ export default class MunitorumCampApp extends HandlebarsApplicationMixin(Applica
     },
     actions: {
       requisitionItem: MunitorumCampApp.#onRequisitionItem,
+      requisitionMission: MunitorumCampApp.#onRequisitionMission,
       syncStandardKit: MunitorumCampApp.#onSyncStandardKit,
       playTrenchGamble: MunitorumCampApp.#onPlayTrenchGamble,
       runDailyMarch: MunitorumCampApp.#onRunDailyMarch,
@@ -63,43 +63,44 @@ export default class MunitorumCampApp extends HandlebarsApplicationMixin(Applica
     return context;
   }
 
+  /**
+   * «Тест снабжения» (Table 6-2) for one item; on success the item is added to the actor with the
+   * magazines the rules issue alongside it.
+   */
   static async #onRequisitionItem() {
     const root = this.element;
-    const itemName = root?.querySelector("[name='reqItemName']")?.value?.trim() || "Полковой боекомплект";
-    const availability = root?.querySelector("[name='reqAvailability']")?.value || "scarce";
-    const craftsmanship = root?.querySelector("[name='reqCraftsmanship']")?.value || "common";
-    const frontKey = root?.querySelector("[name='reqFront']")?.value || "contested";
-    const timeKey = root?.querySelector("[name='reqTime']")?.value || "weeksToMonths";
-    const barterCount = Number(root?.querySelector("[name='reqBarter']")?.value || 0);
-
-    const roll = await new Roll("1d100").evaluate();
-    const res = evaluateMunitorumRequisition({
-      baseLogistics: this.regiment?.system?.logistics?.effectiveRating ?? 20,
-      frontConditionKey: frontKey,
-      timeAtFrontKey: timeKey,
-      quartermasterStanding: this.regiment?.system?.commandStanding?.quartermaster ?? 0,
+    const who = this.actor ?? this.regiment;
+    if (!who) return;
+    const val = name => root?.querySelector(`[name='${name}']`);
+    const itemName = val("reqItemName")?.value?.trim() || "";
+    const availability = val("reqAvailability")?.value || "common";
+    const craftsmanship = val("reqCraftsmanship")?.value || "common";
+    const message = await who.rollLogistics({
+      skipDialog: true,
+      itemName,
       availability,
       craftsmanship,
-      barterCount,
-      d100Roll: roll.total
+      inNearbyKit: Boolean(val("reqNearbyKit")?.checked),
+      isFavoured: Boolean(val("reqFavoured")?.checked),
+      isAmmunition: Boolean(val("reqAmmo")?.checked),
+      situationalMod: Number(val("reqSituational")?.value || 0)
     });
-
-    if (res.success && this.actor) {
+    const state = message?.flags?.["only-war"]?.state;
+    if (state?.success && itemName && this.actor) {
       await Item.implementation.create(
-        {
-          name: itemName,
-          type: "gear",
-          system: { quantity: res.quantityIssued, availability, craftsmanship }
-        },
+        { name: itemName, type: "gear", system: { quantity: 1, availability, craftsmanship } },
         { parent: this.actor }
       );
     }
-
-    const mishapHtml = res.mishap ? `<p class="ow-badge--danger">${res.mishap.summary}</p>` : "";
-    await roll.toMessage({
-      content: `<div class="only-war ow-chat-card"><header class="ow-card-header"><h3>${itemName} (${roll.total} / ${res.effectiveTarget})</h3></header><p>${res.success ? `+${res.quantityIssued}` : "—"}</p>${mishapHtml}</div>`
-    });
     this.render();
+  }
+
+  /** «Запрашиваемое снаряжение» for the coming mission (Tables 6-3 … 6-5). */
+  static async #onRequisitionMission() {
+    const who = this.regiment ?? this.actor;
+    if (!who) return;
+    const situational = Number(this.element?.querySelector("[name='reqSituational']")?.value || 0);
+    await who.rollRequisition({ skipDialog: true, situationalMod: situational });
   }
 
   static async #onSyncStandardKit() {

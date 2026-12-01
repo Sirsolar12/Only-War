@@ -2,13 +2,19 @@ import { ONLY_WAR, SYSTEM_ID } from "../config.mjs";
 import {
   computeAmmoSpent,
   computeAttackTarget,
-  computeLogisticsTarget,
   evaluateDamageRollFaces,
   parseDamageFormula,
   resolveAttackRoll,
   resolvePsychicFocus
 } from "../helpers/combat-rules.mjs";
 import { evaluateD100 } from "../helpers/rules.mjs";
+import {
+  acquiredMagazines,
+  computeAcquisitionTest,
+  REQUISITION_RESULT_TEXT,
+  requisitionResult,
+  resolveRequisition
+} from "../helpers/logistics.mjs";
 import {
   computeAssistanceModifiers,
   computeSmartRangeBracket,
@@ -62,6 +68,7 @@ const TPL = {
   damage: "systems/only-war/templates/chat/damage-card.hbs",
   psychic: "systems/only-war/templates/chat/psychic-card.hbs",
   phenomena: "systems/only-war/templates/chat/phenomena-card.hbs",
+  logistics: "systems/only-war/templates/chat/logistics-card.hbs",
   item: "systems/only-war/templates/chat/item-card.hbs"
 };
 
@@ -1450,59 +1457,106 @@ export async function rollWarpTable({ actor = null, modifier = 0, isPerils = fal
 }
 
 /**
- * Execute a Regiment / Character Logistics Test (Chapter VI).
+ * The regiment Actor whose Logistics Rating and warzone a character uses: the actor itself for a
+ * regiment, the character's linked regiment, or a regiment that lists the character in its squad.
+ */
+export function findLogisticsRegiment(actor) {
+  if (!actor) return null;
+  if (actor.type === "regiment") return actor;
+  const uuid = actor.system?.regiment?.actorUuid;
+  const linked = uuid ? globalThis.fromUuidSync?.(uuid) : null;
+  if (linked?.type === "regiment") return linked;
+  return game.actors?.find?.(a => a.type === "regiment" && a.system?.squad?.members?.includes?.(actor.uuid)) ?? null;
+}
+
+function logisticsDefaults(actor) {
+  const regiment = findLogisticsRegiment(actor);
+  const log = regiment?.system?.logistics ?? {};
+  return {
+    regiment,
+    rating: log.effectiveRating ?? log.baseRating ?? 10,
+    forceSize: log.forceSize ?? "regiment",
+    regimentTime: log.regimentTime ?? "under3Months",
+    warzoneAge: log.warzoneAge ?? "months3to6",
+    frontSituation: log.frontSituation ?? "stalemate",
+    missionImportance: log.missionImportance ?? "low"
+  };
+}
+
+function selectHtml(name, table, selected, { labelOf = row => row.label ?? row } = {}) {
+  const opts = Object.entries(table)
+    .map(([k, row]) => {
+      const label = game.i18n.localize(labelOf(row));
+      return `<option value="${k}"${k === selected ? " selected" : ""}>${label}</option>`;
+    })
+    .join("");
+  return `<select name="${name}">${opts}</select>`;
+}
+
+const signed = n => (n > 0 ? `+${n}` : `${n}`);
+
+/**
+ * «Тест снабжения» (Core ch. VI, Table 6-2, 6-6): try to obtain one item outside the standard kit.
+ * Weapons come with 1 magazine +1 per DoS after the first, ammunition with 2 +1 per DoS after the first.
+ * @param {Actor} actor
+ * @param {object} [options]  Any `computeAcquisitionTest` field, plus `itemName`, `isAmmunition`,
+ *                            `skipDialog`, `messageMode`.
  */
 export async function rollLogisticsTest(actor, options = {}) {
   if (!actor) return null;
-  const baseRating = actor.system.logistics?.effectiveRating ?? 10;
-
-  let availability = options.availability ?? "common";
-  let craftsmanship = options.craftsmanship ?? "common";
-  let isFavoured = Boolean(options.isFavoured);
-  let situationalMod = Number(options.situationalMod ?? 0);
+  const defaults = logisticsDefaults(actor);
+  const params = {
+    rating: options.rating ?? defaults.rating,
+    availability: options.availability ?? "common",
+    craftsmanship: options.craftsmanship ?? "common",
+    forceSize: options.forceSize ?? defaults.forceSize,
+    regimentTime: options.regimentTime ?? defaults.regimentTime,
+    warzoneAge: options.warzoneAge ?? defaults.warzoneAge,
+    frontSituation: options.frontSituation ?? defaults.frontSituation,
+    inNearbyKit: Boolean(options.inNearbyKit),
+    isFavoured: Boolean(options.isFavoured),
+    situationalMod: Number(options.situationalMod ?? 0)
+  };
+  let itemName = options.itemName ?? "";
+  let isAmmunition = Boolean(options.isAmmunition);
 
   if (!options.skipDialog) {
     const { DialogV2 } = foundry.applications.api;
-    const availHtml = Object.entries(ONLY_WAR.AVAILABILITIES)
-      .map(([k, m]) => `<option value="${k}"${k === availability ? " selected" : ""}>${game.i18n.localize(m.label)}</option>`)
-      .join("");
-    const craftHtml = Object.entries(ONLY_WAR.CRAFTSMANSHIP)
-      .map(([k, m]) => `<option value="${k}"${k === craftsmanship ? " selected" : ""}>${game.i18n.localize(m.label)}</option>`)
-      .join("");
-
+    const L = key => game.i18n.localize(key);
+    const row = (label, field) => `<div class="form-group"><label>${label}</label><div class="form-fields">${field}</div></div>`;
     const content = `
       <div class="only-war ow-dialog-fields">
-        <div class="form-group">
-          <label>${game.i18n.localize("ONLY_WAR.Item.Physical.FIELDS.availability.label")}</label>
-          <div class="form-fields"><select name="availability">${availHtml}</select></div>
-        </div>
-        <div class="form-group">
-          <label>${game.i18n.localize("ONLY_WAR.Item.Physical.FIELDS.craftsmanship.label")}</label>
-          <div class="form-fields"><select name="craftsmanship">${craftHtml}</select></div>
-        </div>
-        <div class="form-group">
-          <label>${game.i18n.localize("ONLY_WAR.Dialog.favouredWeapon")}</label>
-          <div class="form-fields"><input type="checkbox" name="isFavoured" ${isFavoured ? "checked" : ""}></div>
-        </div>
-        <div class="form-group">
-          <label>${game.i18n.localize("ONLY_WAR.Dialog.situationalMod")}</label>
-          <div class="form-fields"><input type="number" name="situationalMod" value="${situationalMod}" step="5"></div>
-        </div>
-      </div>
-    `;
-
+        ${row(L("ONLY_WAR.Sheet.name"), `<input type="text" name="itemName" value="${foundry.utils.escapeHTML?.(itemName) ?? itemName}">`)}
+        ${row(L("ONLY_WAR.Item.Physical.FIELDS.availability.label"), selectHtml("availability", ONLY_WAR.AVAILABILITIES, params.availability))}
+        ${row(L("ONLY_WAR.Item.Physical.FIELDS.craftsmanship.label"), selectHtml("craftsmanship", ONLY_WAR.CRAFTSMANSHIP, params.craftsmanship))}
+        ${row(L("ONLY_WAR.Logistics.forceSizeLabel"), selectHtml("forceSize", ONLY_WAR.LOGISTICS_FORCE_SIZES, params.forceSize))}
+        ${row(L("ONLY_WAR.Logistics.regimentTimeLabel"), selectHtml("regimentTime", ONLY_WAR.FRONT_TIME, params.regimentTime))}
+        ${row(L("ONLY_WAR.Logistics.warzoneAgeLabel"), selectHtml("warzoneAge", ONLY_WAR.FRONT_TIME, params.warzoneAge))}
+        ${row(L("ONLY_WAR.Logistics.frontSituationLabel"), selectHtml("frontSituation", ONLY_WAR.FRONT_SITUATIONS, params.frontSituation))}
+        ${row(L("ONLY_WAR.Logistics.inNearbyKit"), `<input type="checkbox" name="inNearbyKit"${params.inNearbyKit ? " checked" : ""}>`)}
+        ${row(L("ONLY_WAR.Dialog.favouredWeapon"), `<input type="checkbox" name="isFavoured"${params.isFavoured ? " checked" : ""}>`)}
+        ${row(L("ONLY_WAR.Logistics.isAmmunition"), `<input type="checkbox" name="isAmmunition"${isAmmunition ? " checked" : ""}>`)}
+        ${row(L("ONLY_WAR.Dialog.situationalMod"), `<input type="number" name="situationalMod" value="${params.situationalMod}" step="5">`)}
+      </div>`;
     const chosen = await DialogV2.prompt({
-      window: { title: `${actor.name} — ${game.i18n.localize("ONLY_WAR.Actor.Regiment.FIELDS.logistics.label")}` },
+      window: { title: `${actor.name} — ${L("ONLY_WAR.Logistics.acquisitionTitle")}` },
       content,
       ok: {
-        label: game.i18n.localize("ONLY_WAR.Dialog.roll"),
+        label: L("ONLY_WAR.Dialog.roll"),
         icon: "fa-solid fa-boxes-stacked",
         callback: (_ev, btn) => {
           const els = btn.form.elements;
           return {
+            itemName: els.itemName.value.trim(),
             availability: els.availability.value,
             craftsmanship: els.craftsmanship.value,
+            forceSize: els.forceSize.value,
+            regimentTime: els.regimentTime.value,
+            warzoneAge: els.warzoneAge.value,
+            frontSituation: els.frontSituation.value,
+            inNearbyKit: els.inNearbyKit.checked,
             isFavoured: els.isFavoured.checked,
+            isAmmunition: els.isAmmunition.checked,
             situationalMod: Number(els.situationalMod.value || 0)
           };
         }
@@ -1510,66 +1564,179 @@ export async function rollLogisticsTest(actor, options = {}) {
       rejectClose: false
     });
     if (!chosen) return null;
-    availability = chosen.availability;
-    craftsmanship = chosen.craftsmanship;
-    isFavoured = chosen.isFavoured;
-    situationalMod = chosen.situationalMod;
+    ({ itemName, isAmmunition } = chosen);
+    Object.assign(params, chosen);
+    delete params.itemName;
+    delete params.isAmmunition;
   }
 
-  const calc = computeLogisticsTarget({
-    effectiveLogisticsRating: baseRating,
-    availability,
-    craftsmanship,
-    isFavoured,
-    situationalMod
-  });
+  const test = computeAcquisitionTest(params);
+  const L = key => game.i18n.localize(key);
+  const title = `${actor.name} — ${L("ONLY_WAR.Logistics.acquisitionTitle")}`;
+  const subtitle = [itemName, L(ONLY_WAR.AVAILABILITIES[params.availability]?.label ?? "")].filter(Boolean).join(" · ");
 
-  const roll = await new Roll("1d100").evaluate();
-  const outcome = evaluateD100(roll.total, calc.effectiveTarget);
+  if (test.gmDecides) {
+    return ChatMessage.implementation.create(ChatMessage.applyMode({
+      author: game.user.id,
+      speaker: ChatMessage.implementation.getSpeaker({ actor }),
+      content: `<div class="only-war ow-chat-card"><header class="ow-card-header"><h3>${title}</h3><div class="ow-card-subtitle">${subtitle}</div></header><p>${L("ONLY_WAR.Logistics.gmDecides")}</p></div>`,
+      flags: { [SYSTEM_ID]: { state: { kind: "logistics", actorUuid: actor.uuid, gmDecides: true } } }
+    }, currentMessageMode(options.messageMode)));
+  }
 
-  const breakdown = [
-    { label: game.i18n.localize("ONLY_WAR.Actor.Regiment.FIELDS.logistics.label"), value: baseRating },
-    { label: game.i18n.localize(ONLY_WAR.AVAILABILITIES[availability].label), value: calc.availabilityMod }
-  ];
-  if (calc.craftsmanshipMod !== 0) {
-    breakdown.push({ label: game.i18n.localize(ONLY_WAR.CRAFTSMANSHIP[craftsmanship].label), value: calc.craftsmanshipMod });
+  const labels = {
+    availability: L(ONLY_WAR.AVAILABILITIES[params.availability]?.label ?? ""),
+    craftsmanship: L(ONLY_WAR.CRAFTSMANSHIP[params.craftsmanship]?.label ?? ""),
+    regimentTime: L("ONLY_WAR.Logistics.regimentTimeLabel"),
+    warzoneAge: L("ONLY_WAR.Logistics.warzoneAgeLabel"),
+    frontSituation: L("ONLY_WAR.Logistics.frontSituationLabel"),
+    inNearbyKit: L("ONLY_WAR.Logistics.inNearbyKit"),
+    favoured: L("ONLY_WAR.Dialog.favouredWeapon"),
+    situational: L("ONLY_WAR.Dialog.situationalMod")
+  };
+  const breakdown = [{ label: L("ONLY_WAR.Actor.Regiment.FIELDS.logistics.label"), value: test.rating }]
+    .concat(test.parts.filter(p => p.value !== 0).map(p => ({ label: labels[p.key], value: signed(p.value) })));
+
+  let roll = null;
+  let outcome = { success: true, dos: 1, dof: 0 };
+  if (!test.automatic) {
+    roll = await new Roll("1d100").evaluate();
+    outcome = evaluateD100(roll.total, test.effectiveTarget);
   }
-  if (calc.favouredMod !== 0) {
-    breakdown.push({ label: game.i18n.localize("ONLY_WAR.Dialog.favouredWeapon"), value: calc.favouredMod });
-  }
-  if (calc.situationalMod !== 0) {
-    breakdown.push({ label: game.i18n.localize("ONLY_WAR.Dialog.situationalMod"), value: calc.situationalMod });
-  }
+  const magazines = outcome.success ? acquiredMagazines({ dos: outcome.dos, isAmmunition }) : 0;
+  const resultText = outcome.success
+    ? game.i18n.localize(isAmmunition ? "ONLY_WAR.Logistics.ammoIssued" : "ONLY_WAR.Logistics.weaponIssued", { count: magazines })
+    : L("ONLY_WAR.Logistics.notFound");
 
   const state = {
     kind: "logistics",
     actorUuid: actor.uuid,
-    effectiveTarget: calc.effectiveTarget,
-    unnaturalDoS: 0,
-    title: `${actor.name} — ${game.i18n.localize("ONLY_WAR.Actor.Regiment.FIELDS.logistics.label")}`,
-    subtitle: game.i18n.localize(ONLY_WAR.AVAILABILITIES[availability].label),
-    breakdown,
-    rerolled: false,
-    fateExtraUsed: false
+    itemName,
+    automatic: test.automatic,
+    effectiveTarget: test.effectiveTarget,
+    success: outcome.success,
+    dos: outcome.dos,
+    dof: outcome.dof,
+    magazines
   };
-
-  const content = await foundry.applications.handlebars.renderTemplate(TPL.test, {
+  const content = await foundry.applications.handlebars.renderTemplate(TPL.logistics, {
     ...state,
-    rollTotal: roll.total,
-    ...outcome,
-    canFateExtraDoS: false,
-    canFateReroll: false
+    title,
+    subtitle,
+    rollTotal: roll?.total ?? "—",
+    breakdown,
+    resultHeading: "",
+    resultText
   });
-
-  return roll.toMessage(
-    {
-      speaker: ChatMessage.implementation.getSpeaker({ actor }),
-      content,
-      flags: { [SYSTEM_ID]: { state } }
-    },
-    { messageMode: currentMessageMode(options.messageMode) }
-  );
+  return ChatMessage.implementation.create(ChatMessage.applyMode({
+    author: game.user.id,
+    speaker: ChatMessage.implementation.getSpeaker({ actor }),
+    content,
+    rolls: roll ? [roll] : [],
+    flags: { [SYSTEM_ID]: { state } }
+  }, currentMessageMode(options.messageMode)));
 }
+
+/**
+ * «Запрашиваемое снаряжение» (Core ch. VI, Tables 6-3, 6-4, 6-5): the squad collects the gear its
+ * commander assigned for the mission. Rolls every Table 6-5 result the outcome calls for.
+ * @param {Actor} actor  A regiment, or a character (uses its regiment).
+ * @param {object} [options]  `frontSituation`, `missionImportance`, `situationalMod`, `rating`,
+ *                            `skipDialog`, `messageMode`.
+ */
+export async function rollRequisitionTest(actor, options = {}) {
+  if (!actor) return null;
+  const defaults = logisticsDefaults(actor);
+  const params = {
+    rating: options.rating ?? defaults.rating,
+    frontSituation: options.frontSituation ?? defaults.frontSituation,
+    missionImportance: options.missionImportance ?? defaults.missionImportance,
+    situationalMod: Number(options.situationalMod ?? 0)
+  };
+  const L = key => game.i18n.localize(key);
+
+  if (!options.skipDialog) {
+    const { DialogV2 } = foundry.applications.api;
+    const row = (label, field) => `<div class="form-group"><label>${label}</label><div class="form-fields">${field}</div></div>`;
+    const content = `
+      <div class="only-war ow-dialog-fields">
+        ${row(L("ONLY_WAR.Logistics.frontSituationLabel"), selectHtml("frontSituation", ONLY_WAR.FRONT_SITUATIONS, params.frontSituation))}
+        ${row(L("ONLY_WAR.Logistics.missionImportanceLabel"), selectHtml("missionImportance", ONLY_WAR.MISSION_IMPORTANCE, params.missionImportance))}
+        ${row(L("ONLY_WAR.Dialog.situationalMod"), `<input type="number" name="situationalMod" value="${params.situationalMod}" step="5">`)}
+      </div>`;
+    const chosen = await DialogV2.prompt({
+      window: { title: `${actor.name} — ${L("ONLY_WAR.Logistics.requisitionTitle")}` },
+      content,
+      ok: {
+        label: L("ONLY_WAR.Dialog.roll"),
+        icon: "fa-solid fa-truck-ramp-box",
+        callback: (_ev, btn) => {
+          const els = btn.form.elements;
+          return {
+            frontSituation: els.frontSituation.value,
+            missionImportance: els.missionImportance.value,
+            situationalMod: Number(els.situationalMod.value || 0)
+          };
+        }
+      },
+      rejectClose: false
+    });
+    if (!chosen) return null;
+    Object.assign(params, chosen);
+  }
+
+  const roll = await new Roll("1d100").evaluate();
+  // Peek at the outcome to know how many Table 6-5 rolls are needed.
+  const preview = resolveRequisition(params, roll.total, []);
+  const randomDice = [];
+  for (let i = 0; i < preview.result.randomRolls; i += 1) {
+    randomDice.push(await new Roll("1d100").evaluate());
+  }
+  const res = resolveRequisition(params, roll.total, randomDice.map(r => r.total));
+  const result = requisitionResult(res);
+
+  const labels = {
+    base: L("ONLY_WAR.Logistics.requisitionBase"),
+    frontSituation: L(ONLY_WAR.FRONT_SITUATIONS[params.frontSituation]?.label ?? ""),
+    missionImportance: L(ONLY_WAR.MISSION_IMPORTANCE[params.missionImportance]?.label ?? ""),
+    situational: L("ONLY_WAR.Dialog.situationalMod")
+  };
+  const breakdown = [{ label: L("ONLY_WAR.Actor.Regiment.FIELDS.logistics.label"), value: res.rating }]
+    .concat(res.parts.filter(p => p.value !== 0).map(p => ({ label: labels[p.key], value: signed(p.value) })));
+  const resultRow = REQUISITION_RESULT_TEXT[result.row];
+
+  const state = {
+    kind: "requisition",
+    actorUuid: actor.uuid,
+    effectiveTarget: res.effectiveTarget,
+    success: res.success,
+    dos: res.dos,
+    dof: res.dof,
+    result,
+    randomGear: res.randomGear.map(g => ({ raw: g.raw, total: g.total, key: g.row.key, text: g.row.text }))
+  };
+  const content = await foundry.applications.handlebars.renderTemplate(TPL.logistics, {
+    ...state,
+    title: `${actor.name} — ${L("ONLY_WAR.Logistics.requisitionTitle")}`,
+    subtitle: labels.missionImportance,
+    rollTotal: roll.total,
+    breakdown,
+    resultHeading: L("ONLY_WAR.Logistics.table64"),
+    resultText: resultRow,
+    randomGear: res.randomGear.map(g => ({
+      ...g,
+      modifierLabel: result.randomModifier ? signed(result.randomModifier) : ""
+    }))
+  });
+  return ChatMessage.implementation.create(ChatMessage.applyMode({
+    author: game.user.id,
+    speaker: ChatMessage.implementation.getSpeaker({ actor }),
+    content,
+    rolls: [roll, ...randomDice],
+    flags: { [SYSTEM_ID]: { state } }
+  }, currentMessageMode(options.messageMode)));
+}
+
 
 /**
  * Post any Item (Talent, Trait, Order, Gear, Injury, etc.) cleanly to Chat.

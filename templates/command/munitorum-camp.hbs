@@ -9,7 +9,7 @@
     <div class="ow-form-grid">
       <div class="form-group">
         <label>{{localize "ONLY_WAR.Sheet.name"}}</label>
-        <div class="form-fields"><input type="text" name="reqItemName" value="Краг-гранаты"></div>
+        <div class="form-fields"><input type="text" name="reqItemName" value=""></div>
       </div>
       <div class="form-group">
         <label>{{localize "ONLY_WAR.Item.Physical.FIELDS.availability.label"}}</label>
@@ -23,41 +23,34 @@
         <label>{{localize "ONLY_WAR.Item.Physical.FIELDS.craftsmanship.label"}}</label>
         <div class="form-fields">
           <select name="reqCraftsmanship">
-            {{selectOptions config.CRAFTSMANSHIP localize=true}}
+            {{selectOptions config.CRAFTSMANSHIP labelAttr="label" localize=true}}
           </select>
         </div>
       </div>
       <div class="form-group">
-        <label>{{localize "ONLY_WAR.Command.frontTable"}}</label>
-        <div class="form-fields">
-          <select name="reqFront">
-            <option value="contested">Позиционные бои (0)</option>
-            <option value="winning">Наступление (+10)</option>
-            <option value="securedSupply">Налаженный тыл (+20)</option>
-            <option value="losingHeavily">Отступление (−20)</option>
-            <option value="encircled">Окружение (−30)</option>
-          </select>
-        </div>
+        <label>{{localize "ONLY_WAR.Logistics.inNearbyKit"}}</label>
+        <div class="form-fields"><input type="checkbox" name="reqNearbyKit"></div>
       </div>
       <div class="form-group">
-        <label>{{localize "ONLY_WAR.Command.timeTable"}}</label>
-        <div class="form-fields">
-          <select name="reqTime">
-            <option value="weeksToMonths">Недели на передовой (0)</option>
-            <option value="justDeployed">Только прибыли (−10)</option>
-            <option value="monthsToYear">Полгода на фронте (+10)</option>
-            <option value="overYearVeteran">Старожилы фронта (+20)</option>
-          </select>
-        </div>
+        <label>{{localize "ONLY_WAR.Dialog.favouredWeapon"}}</label>
+        <div class="form-fields"><input type="checkbox" name="reqFavoured"></div>
       </div>
       <div class="form-group">
-        <label>{{localize "ONLY_WAR.Command.barterBonus"}}</label>
-        <div class="form-fields"><input type="number" name="reqBarter" value="0" min="0" max="6"></div>
+        <label>{{localize "ONLY_WAR.Logistics.isAmmunition"}}</label>
+        <div class="form-fields"><input type="checkbox" name="reqAmmo"></div>
+      </div>
+      <div class="form-group">
+        <label>{{localize "ONLY_WAR.Dialog.situationalMod"}}</label>
+        <div class="form-fields"><input type="number" name="reqSituational" value="0" step="5"></div>
       </div>
     </div>
+    <p class="ow-meta-note">{{localize "ONLY_WAR.Logistics.warzoneHint"}}</p>
     <div class="ow-card-actions">
       <button type="button" class="ow-btn" data-action="requisitionItem">
-        <i class="fa-solid fa-truck-ramp-box"></i> {{localize "ONLY_WAR.Command.submitRequisition"}}
+        <i class="fa-solid fa-boxes-stacked"></i> {{localize "ONLY_WAR.Logistics.acquisitionTitle"}}
+      </button>
+      <button type="button" class="ow-btn" data-action="requisitionMission">
+        <i class="fa-solid fa-truck-ramp-box"></i> {{localize "ONLY_WAR.Logistics.requisitionTitle"}}
       </button>
     </div>
   </div>

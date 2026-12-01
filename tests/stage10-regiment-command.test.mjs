@@ -4,7 +4,6 @@ import test from "node:test";
 import {
   IMPERIAL_MEDALS,
   computeAfterActionDebrief,
-  evaluateMunitorumRequisition,
   evaluateSupportRequest,
   garbleVoxTransmission,
   generateOperationalOrder,
@@ -17,32 +16,7 @@ import {
   shiftSocialDisposition
 } from "../module/helpers/regiment-logistics.mjs";
 
-test("Stage 10: Munitorum Requisition (Tables 6-4/6-5/6-6), Barter, Mishaps, Medals & Comrade Replacement", () => {
-  // Winning front (+10), veteran (+20), Quartermaster +10 (+5), Favoured (+10), Scarce (0), 2 barter (+10) -> 20 + 55 = 75
-  const req = evaluateMunitorumRequisition({
-    baseLogistics: 20,
-    frontConditionKey: "winning",
-    timeAtFrontKey: "overYearVeteran",
-    quartermasterStanding: 10,
-    availability: "scarce",
-    craftsmanship: "common",
-    isFavouredWeapon: true,
-    barterCount: 2,
-    d100Roll: 25
-  });
-  assert.equal(req.effectiveTarget, 75);
-  assert.equal(req.success, true);
-  assert.ok(req.quantityIssued >= 3);
-
-  // Failed doubles triggers Munitorum Bureaucratic Mishap!
-  const mishapReq = evaluateMunitorumRequisition({
-    baseLogistics: 15,
-    availability: "veryRare",
-    d100Roll: 77
-  });
-  assert.equal(mishapReq.success, false);
-  assert.ok(mishapReq.mishap);
-
+test("Stage 10: Medals & Comrade Replacement", () => {
   assert.equal(Object.keys(IMPERIAL_MEDALS).length, 5);
   const rep = generateReplacementComrade({ fallenName: "Рядовой Локен", indexSeed: 3 });
   assert.equal(rep.casualtyEntry.name, "Рядовой Локен");

@@ -5,6 +5,8 @@ import {
   parseGrantedSkillString
 } from "../../helpers/compendium-loader.mjs";
 import { countMatchingAptitudes, orderXpCost, skillRankXpCost, talentXpCost } from "../../helpers/rules.mjs";
+import { munitorumInfluenceSurcharge } from "../../helpers/logistics.mjs";
+import { findLogisticsRegiment } from "../../dice/rolls.mjs";
 import {
   computePsyRatingXpCost,
   computeSpecialtyMilestones,
@@ -301,7 +303,7 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
       .map(t => {
         const book = t.system?.source?.book || "core";
         const matches = countMatchingAptitudes(aptSet, t.system.aptitude1, t.system.aptitude2);
-        const cost = talentXpCost(t.system.tier, matches);
+        const cost = this._talentCost(t, matches);
         const owned = !t.system.hasSpecialization && ownedTalentNames.has(t.name.toLowerCase());
         return {
           slug: t.system.slug,
@@ -857,7 +859,7 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
 
     const aptSet = this.actor.system.aptitudes ?? new Set(["general"]);
     const matches = countMatchingAptitudes(aptSet, packDoc.system.aptitude1, packDoc.system.aptitude2);
-    const cost = talentXpCost(packDoc.system.tier, matches);
+    const cost = this._talentCost(packDoc, matches);
     if (this.actor.system.experience.available < cost) {
       ui?.notifications?.warn(game.i18n.localize("ONLY_WAR.Notify.insufficientXp"));
       return;
@@ -899,8 +901,30 @@ export default class AdvancementManager extends HandlebarsApplicationMixin(Appli
         "system.wounds.value": this.actor._source.system.wounds.value + 1
       });
     }
+    if (slug === "munitorum-influence") await this._raiseSquadLogistics();
     await this._appendXpLog("talent", obj.name, cost);
     this.render();
+  }
+
+  /**
+   * Talent price (Table 3-18); «Влияние на Муниторум» costs an extra 5 × the squad's current
+   * Logistics Rating.
+   */
+  _talentCost(talent, matches) {
+    const base = talentXpCost(talent.system.tier, matches);
+    if (talent.system.slug !== "munitorum-influence") return base;
+    const rating = findLogisticsRegiment(this.actor)?.system?.logistics?.baseRating ?? 10;
+    return base + munitorumInfluenceSurcharge(rating);
+  }
+
+  /** «Влияние на Муниторум»: the squad's Logistics Rating rises by 5 permanently. */
+  async _raiseSquadLogistics() {
+    const regiment = findLogisticsRegiment(this.actor);
+    if (!regiment?.isOwner) {
+      ui?.notifications?.info(game.i18n.localize("ONLY_WAR.Logistics.raiseRatingManually"));
+      return;
+    }
+    await regiment.update({ "system.logistics.baseRating": (regiment._source.system.logistics.baseRating ?? 10) + 5 });
   }
 
   static async #onBuyOrder(_event, target) {

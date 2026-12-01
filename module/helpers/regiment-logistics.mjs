@@ -1,82 +1,9 @@
-import { computeLogisticsTarget } from "./combat-rules.mjs";
 import { evaluateD100 } from "./rules.mjs";
 
 /**
- * Stage 10 — Regiment, Munitorum, Frontline Economy, Field Camp, Infirmary, Social &
- * Operation Architect / High Command / Vox-Net Engine (`regiment-logistics.mjs`).
+ * Stage 10 — Regiment, Field Camp, Infirmary, Social & Operation Architect / High Command /
+ * Vox-Net Engine (`regiment-logistics.mjs`). Logistics tests (Chapter VI) live in `logistics.mjs`.
  */
-
-export const FRONT_CONDITIONS_TABLE_6_4 = Object.freeze({
-  encircled: -30,
-  losingHeavily: -20,
-  losing: -10,
-  contested: 0,
-  winning: 10,
-  securedSupply: 20,
-  RearDepot: 30
-});
-
-export const TIME_AT_FRONT_TABLE_6_5 = Object.freeze({
-  justDeployed: -10,
-  weeksToMonths: 0,
-  monthsToYear: 10,
-  overYearVeteran: 20,
-  forgottenGarrison: 30
-});
-
-export const MUNITORUM_MISHAPS = Object.freeze([
-  { key: "wrongCaliber", summary: "Присланы ящики батарей и лент не того калибра (требуется обмен у маркитанта)." },
-  { key: "dressBoots", summary: "Вместо боевого снаряжения доставлены 200 пар левых парадных сапог и гуталин." },
-  { key: "corpseStarch", summary: "Контейнер просроченного трупного крахмала 80-летней выдержки." },
-  { key: "unprimedOrdnance", summary: "Боеприпасы без взрывателей — требуется проверка Техпользования перед боем." },
-  { key: "auditorInspection", summary: "Запрос привлёк внимание ревизора Департаменто Муниторум (−5 к Доверию Интенданта)." }
-]);
-
-/**
- * Evaluate a 1-Click Munitorum Requisition roll with Front Conditions, Time at Front,
- * Quartermaster Standing, Barter bonus, Favoured Weapon bonus, and Bureaucratic Mishaps on failed doubles!
- */
-export function evaluateMunitorumRequisition({
-  baseLogistics = 20,
-  frontConditionKey = "contested",
-  timeAtFrontKey = "weeksToMonths",
-  quartermasterStanding = 0,
-  availability = "scarce",
-  craftsmanship = "common",
-  isFavouredWeapon = false,
-  barterCount = 0,
-  d100Roll = 35
-} = {}) {
-  const frontMod = FRONT_CONDITIONS_TABLE_6_4[frontConditionKey] ?? 0;
-  const timeMod = TIME_AT_FRONT_TABLE_6_5[timeAtFrontKey] ?? 0;
-  const standingMod = Math.trunc(quartermasterStanding / 2);
-  const barterMod = Math.min(30, Math.max(0, barterCount) * 5);
-
-  const calc = computeLogisticsTarget({
-    effectiveLogisticsRating: baseLogistics,
-    availability,
-    craftsmanship,
-    isFavoured: isFavouredWeapon,
-    situationalMod: frontMod + timeMod + standingMod + barterMod
-  });
-
-  const outcome = evaluateD100(d100Roll, calc.effectiveTarget);
-  const isDoubles = d100Roll < 100 && d100Roll >= 11 && (d100Roll % 11 === 0);
-  const mishap = (!outcome.success && isDoubles)
-    ? MUNITORUM_MISHAPS[Math.floor((d100Roll / 11 - 1) % MUNITORUM_MISHAPS.length)]
-    : null;
-
-  const quantityIssued = outcome.success ? Math.max(1, 1 + Math.floor((outcome.dos - 1) / 2)) : 0;
-
-  return {
-    effectiveTarget: calc.effectiveTarget,
-    success: outcome.success,
-    dos: outcome.dos,
-    dof: outcome.dof,
-    quantityIssued,
-    mishap
-  };
-}
 
 /**
  * Canonical Imperial Guard Medals & Ribbons (Core p. 152 & *Shield of Humanity*).

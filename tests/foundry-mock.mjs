@@ -145,7 +145,13 @@ class TypeDataModel {
     return {};
   }
 
+  /** Mirrors `DataModel.migrateData`: run before the source is cleaned. */
+  static migrateData(source) {
+    return source;
+  }
+
   constructor(data = {}, options = {}) {
+    data = this.constructor.migrateData(structuredClone(data ?? {})) ?? data;
     const schemaFields = this.constructor.defineSchema();
     const defaults = new SchemaField(schemaFields).getInitialValue();
     applySource(schemaFields, defaults, data);

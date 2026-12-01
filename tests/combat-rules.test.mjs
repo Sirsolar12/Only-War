@@ -5,7 +5,6 @@ import {
   computeAttackHitCount,
   computeAttackTarget,
   computeCreatureDamageApplication,
-  computeLogisticsTarget,
   computeVehicleDamageApplication,
   evaluateDamageRollFaces,
   resolveAttackRoll,
@@ -156,18 +155,5 @@ describe("Only War Stage 3 Combat, Damage, Psykana & Logistics Math", () => {
 
     assert.equal(lookupWarpPhenomena(75).triggersPerils, true);
     assert.equal(lookupPerilsOfTheWarp(100).key, "annihilation");
-  });
-
-  it("computes Table 6-6 Craftsmanship & Favoured Weapon Logistics modifiers (Core p. 11)", () => {
-    const res = computeLogisticsTarget({
-      effectiveLogisticsRating: 30,
-      availability: "rare",
-      craftsmanship: "poor",
-      isFavoured: true
-    });
-    assert.equal(res.availabilityMod, -10);
-    assert.equal(res.craftsmanshipMod, 20);
-    assert.equal(res.favouredMod, 10);
-    assert.equal(res.effectiveTarget, 50);
   });
 });

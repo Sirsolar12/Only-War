@@ -255,7 +255,8 @@ describe("Foundry VTT v14 TypeDataModels & Documents (Stage 2)", () => {
       name: "Cadian 412th",
       type: "regiment",
       system: {
-        logistics: { baseRating: 20, frontConditionMod: 10, missionStatusMod: -5 }
+        // Legacy numeric modifiers migrate onto the Table 6-2 / 6-3 rows with the same value.
+        logistics: { baseRating: 20, miscMod: 5, frontConditionMod: 10, missionStatusMod: 20, timeAtFrontMod: -10 }
       },
       items: [
         {
@@ -281,6 +282,10 @@ describe("Foundry VTT v14 TypeDataModels & Documents (Stage 2)", () => {
     assert.equal(regiment.system.effectiveCharacteristicModifiers.bs, 3);
     assert.equal(regiment.system.kitPoints.totalBudget, 35);
     assert.equal(regiment.system.logistics.effectiveRating, 25);
+    assert.equal(regiment.system.logistics.frontSituation, "nearlyWinning");
+    assert.equal(regiment.system.logistics.missionImportance, "vital");
+    assert.equal(regiment.system.logistics.regimentTime, "under3Months");
+    assert.equal(regiment.system.logistics.forceSize, "regiment");
 
     const orderItem = new CONFIG.Item.documentClass({
       name: "Take Cover!",
