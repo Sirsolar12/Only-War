@@ -161,8 +161,6 @@ class TypeDataModel {
 }
 
 class MockDocumentSheetV2 {
-  #renderState = 0;
-
   constructor(options = {}) {
     this.document = options.document ?? null;
     this.isEditable = options.isEditable ?? true;
@@ -170,27 +168,6 @@ class MockDocumentSheetV2 {
       classes: [...(this.constructor.DEFAULT_OPTIONS?.classes ?? [])],
       document: this.document
     });
-  }
-
-  // Foundry VTT v14 ApplicationV2 read-only getters (assigning `this.state = ...` throws TypeError in strict ESM!)
-  get state() {
-    return this.#renderState;
-  }
-
-  get rendered() {
-    return this.#renderState === 2;
-  }
-
-  async render(_options = {}) {
-    this.#renderState = 1;
-    await this._prepareContext(_options);
-    this.#renderState = 2;
-    return this;
-  }
-
-  async close() {
-    this.#renderState = -2;
-    return this;
   }
 
   _initializeApplicationOptions(options) {
@@ -440,10 +417,6 @@ export function installFoundryMock() {
       const itemMap = new Map();
       this.items = {
         get: itemId => itemMap.get(itemId),
-        filter: fn => [...itemMap.values()].filter(fn),
-        find: fn => [...itemMap.values()].find(fn),
-        some: fn => [...itemMap.values()].some(fn),
-        map: fn => [...itemMap.values()].map(fn),
         [Symbol.iterator]: () => itemMap.values()
       };
       const ModelCls = CONFIG.Actor.dataModels[type];

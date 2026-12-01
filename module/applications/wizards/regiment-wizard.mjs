@@ -20,9 +20,9 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
     this._regimentOptions = [];
     this._armouryItems = [];
 
-    this.wizardState = {
+    this.state = {
       name: this.actor?.name ?? game.i18n.localize("ONLY_WAR.Wizard.Regiment.defaultName"),
-      number: this.actor?.system?.number || "412-й",
+      number: this.actor?.system?.number ?? "412-й",
       motto: this.actor?.system?.motto ?? "",
       commanderName: this.actor?.system?.commanderName ?? "",
       baseBudget: this.actor?.system?.creation?.budget ?? 12,
@@ -37,8 +37,6 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
       kitQuantities: new Map(),
       kitSearch: ""
     };
-
-    this._hydrateFromActor();
   }
 
   static DEFAULT_OPTIONS = {
@@ -71,40 +69,6 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
     }
   };
 
-  _hydrateFromActor() {
-    if (!this.actor?.items) return;
-    const embedded = [...this.actor.items];
-    const hasRegimentOptions = embedded.some(i => i.type === "regimentOption");
-    if (!hasRegimentOptions) return;
-
-    const doctrineSlugs = new Set();
-    const drawbackSlugs = new Set();
-    const kitQuantities = new Map();
-
-    for (const item of embedded) {
-      const slug = item.system?.slug;
-      if (!slug) continue;
-      if (item.type === "regimentOption") {
-        const optType = item.system.optionType;
-        if (optType === "homeWorld") this.wizardState.homeWorldSlug = slug;
-        else if (optType === "commandingOfficer") this.wizardState.commanderSlug = slug;
-        else if (optType === "regimentType") this.wizardState.regimentTypeSlug = slug;
-        else if (optType === "drawback") drawbackSlugs.add(slug);
-        else doctrineSlugs.add(slug);
-      } else if (item.system?.standardKit) {
-        kitQuantities.set(slug, Math.max(1, Number(item.system.quantity ?? 1)));
-      }
-    }
-
-    this.wizardState.doctrineSlugs = doctrineSlugs;
-    this.wizardState.drawbackSlugs = drawbackSlugs;
-    this.wizardState.kitQuantities = kitQuantities;
-
-    const manualMods = this.actor._source?.system?.characteristicModifiers ?? {};
-    const pickedChars = ONLY_WAR.CHARACTERISTIC_KEYS.filter(k => Number(manualMods[k] ?? 0) > 0);
-    if (pickedChars.length) this.wizardState.homeWorldChoices = pickedChars;
-  }
-
   async _ensureCatalogs() {
     if (this._catalogLoaded) return;
     this._regimentOptions = await loadPackDocuments("regiment-options", { types: "regimentOption" });
@@ -120,19 +84,15 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
   _selectedOptionDocs() {
     const bySlug = new Map(this._regimentOptions.map(d => [d.system.slug, d]));
     const selected = [];
-    for (const slug of [
-      this.wizardState.homeWorldSlug,
-      this.wizardState.commanderSlug,
-      this.wizardState.regimentTypeSlug
-    ]) {
+    for (const slug of [this.state.homeWorldSlug, this.state.commanderSlug, this.state.regimentTypeSlug]) {
       const doc = bySlug.get(slug);
       if (doc) selected.push(doc);
     }
-    for (const slug of this.wizardState.doctrineSlugs) {
+    for (const slug of this.state.doctrineSlugs) {
       const doc = bySlug.get(slug);
       if (doc) selected.push(doc);
     }
-    for (const slug of this.wizardState.drawbackSlugs) {
+    for (const slug of this.state.drawbackSlugs) {
       const doc = bySlug.get(slug);
       if (doc) selected.push(doc);
     }
@@ -143,7 +103,7 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
     const bonuses = {};
     const group = homeWorldDoc?.system?.characteristicChoices?.[0];
     if (!group) return bonuses;
-    const valid = this.wizardState.homeWorldChoices
+    const valid = this.state.homeWorldChoices
       .filter(k => group.options.includes(k))
       .slice(0, group.count);
     for (const k of valid) bonuses[k] = Number(group.amount ?? 3);
@@ -168,26 +128,26 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
           talents: doc.system.talents,
           kitItems: doc.system.kitItems,
           selected:
-            (type === "homeWorld" && this.wizardState.homeWorldSlug === doc.system.slug)
-            || (type === "commandingOfficer" && this.wizardState.commanderSlug === doc.system.slug)
-            || (type === "regimentType" && this.wizardState.regimentTypeSlug === doc.system.slug)
-            || this.wizardState.doctrineSlugs.has(doc.system.slug)
-            || this.wizardState.drawbackSlugs.has(doc.system.slug)
+            (type === "homeWorld" && this.state.homeWorldSlug === doc.system.slug)
+            || (type === "commandingOfficer" && this.state.commanderSlug === doc.system.slug)
+            || (type === "regimentType" && this.state.regimentTypeSlug === doc.system.slug)
+            || this.state.doctrineSlugs.has(doc.system.slug)
+            || this.state.drawbackSlugs.has(doc.system.slug)
         }));
 
-    const homeWorldDoc = this._regimentOptions.find(d => d.system.slug === this.wizardState.homeWorldSlug) ?? null;
+    const homeWorldDoc = this._regimentOptions.find(d => d.system.slug === this.state.homeWorldSlug) ?? null;
     const hwChoiceGroup = homeWorldDoc?.system?.characteristicChoices?.[0] ?? null;
     const homeWorldCharOptions = hwChoiceGroup
       ? hwChoiceGroup.options.map(k => ({
         key: k,
         abbr: ONLY_WAR.CHARACTERISTICS[k]?.abbr ?? k,
         amount: hwChoiceGroup.amount,
-        active: this.wizardState.homeWorldChoices.includes(k)
+        active: this.state.homeWorldChoices.includes(k)
       }))
       : [];
 
     const selectedKitEntries = [];
-    for (const [slug, qty] of this.wizardState.kitQuantities.entries()) {
+    for (const [slug, qty] of this.state.kitQuantities.entries()) {
       if (qty <= 0) continue;
       const item = this._armouryItems.find(i => i.system.slug === slug);
       if (!item) continue;
@@ -201,15 +161,15 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
     }
 
     const evaluation = evaluateRegimentBuild({
-      baseBudget: this.wizardState.baseBudget,
-      bonusPoints: this.wizardState.bonusPoints,
+      baseBudget: this.state.baseBudget,
+      bonusPoints: this.state.bonusPoints,
       selectedOptions: this._selectedOptionDocs(),
       chosenCharBonuses: this._computeChosenCharBonuses(homeWorldDoc),
       selectedKitItems: selectedKitEntries,
-      convertRemainingToKit: this.wizardState.convertRemainingToKit
+      convertRemainingToKit: this.state.convertRemainingToKit
     });
 
-    const query = this.wizardState.kitSearch.trim().toLowerCase();
+    const query = this.state.kitSearch.trim().toLowerCase();
     const filteredKitCatalog = this._armouryItems
       .filter(i => !query || i.name.toLowerCase().includes(query))
       .slice(0, 80)
@@ -218,7 +178,7 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
         name: i.name,
         typeLabel: `TYPES.Item.${i.type}`,
         cost: i.system.kitPointCost,
-        quantity: this.wizardState.kitQuantities.get(i.system.slug) ?? 0
+        quantity: this.state.kitQuantities.get(i.system.slug) ?? 0
       }));
 
     const charSummary = ONLY_WAR.CHARACTERISTIC_KEYS.map(k => {
@@ -244,7 +204,7 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
       isStep2: this.step === 2,
       isStep3: this.step === 3,
       isStep4: this.step === 4,
-      state: this.wizardState,
+      state: this.state,
       homeWorlds: byType("homeWorld"),
       homeWorldChoiceCount: hwChoiceGroup?.count ?? 0,
       homeWorldCharOptions,
@@ -268,10 +228,10 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
     for (const input of this.element.querySelectorAll("[data-state-field]")) {
       input.addEventListener("change", ev => {
         const field = ev.currentTarget.dataset.stateField;
-        let val = ev.currentTarget.value;
-        if (ev.currentTarget.type === "checkbox") val = ev.currentTarget.checked;
-        else if (ev.currentTarget.type === "number") val = Number(val ?? 0);
-        this.wizardState[field] = val;
+        const val = ev.currentTarget.type === "number"
+          ? Number(ev.currentTarget.value ?? 0)
+          : ev.currentTarget.value;
+        this.state[field] = val;
         this.render();
       });
     }
@@ -296,14 +256,14 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
     const category = target.dataset.category;
     const slug = target.dataset.slug;
     if (category === "homeWorld") {
-      this.wizardState.homeWorldSlug = slug;
+      this.state.homeWorldSlug = slug;
       const doc = this._regimentOptions.find(d => d.system.slug === slug);
       const group = doc?.system?.characteristicChoices?.[0];
-      this.wizardState.homeWorldChoices = group ? group.options.slice(0, group.count) : [];
+      this.state.homeWorldChoices = group ? group.options.slice(0, group.count) : [];
     } else if (category === "commandingOfficer") {
-      this.wizardState.commanderSlug = slug;
+      this.state.commanderSlug = slug;
     } else if (category === "regimentType") {
-      this.wizardState.regimentTypeSlug = slug;
+      this.state.regimentTypeSlug = slug;
     }
     this.render();
   }
@@ -311,7 +271,7 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
   static #onToggleMultiOption(_event, target) {
     const category = target.dataset.category;
     const slug = target.dataset.slug;
-    const set = category === "drawback" ? this.wizardState.drawbackSlugs : this.wizardState.doctrineSlugs;
+    const set = category === "drawback" ? this.state.drawbackSlugs : this.state.doctrineSlugs;
     if (set.has(slug)) {
       set.delete(slug);
     } else {
@@ -326,9 +286,9 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
 
   static #onToggleHomeWorldChar(_event, target) {
     const key = target.dataset.charKey;
-    const doc = this._regimentOptions.find(d => d.system.slug === this.wizardState.homeWorldSlug);
+    const doc = this._regimentOptions.find(d => d.system.slug === this.state.homeWorldSlug);
     const maxCount = doc?.system?.characteristicChoices?.[0]?.count ?? 1;
-    const current = [...this.wizardState.homeWorldChoices];
+    const current = [...this.state.homeWorldChoices];
     const idx = current.indexOf(key);
     if (idx >= 0) {
       current.splice(idx, 1);
@@ -336,29 +296,29 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
       if (current.length >= maxCount) current.shift();
       current.push(key);
     }
-    this.wizardState.homeWorldChoices = current;
+    this.state.homeWorldChoices = current;
     this.render();
   }
 
   static #onToggleConvertKit() {
-    this.wizardState.convertRemainingToKit = !this.wizardState.convertRemainingToKit;
+    this.state.convertRemainingToKit = !this.state.convertRemainingToKit;
     this.render();
   }
 
   static #onAdjustKitItem(_event, target) {
     const slug = target.dataset.slug;
     const delta = Number(target.dataset.delta ?? 1);
-    const next = Math.max(0, (this.wizardState.kitQuantities.get(slug) ?? 0) + delta);
-    if (next === 0) this.wizardState.kitQuantities.delete(slug);
-    else this.wizardState.kitQuantities.set(slug, next);
+    const next = Math.max(0, (this.state.kitQuantities.get(slug) ?? 0) + delta);
+    if (next === 0) this.state.kitQuantities.delete(slug);
+    else this.state.kitQuantities.set(slug, next);
     this.render();
   }
 
   static async #onApplyRegiment() {
-    const homeWorldDoc = this._regimentOptions.find(d => d.system.slug === this.wizardState.homeWorldSlug) ?? null;
+    const homeWorldDoc = this._regimentOptions.find(d => d.system.slug === this.state.homeWorldSlug) ?? null;
     const chosenCharBonuses = this._computeChosenCharBonuses(homeWorldDoc);
     const selectedKitEntries = [];
-    for (const [slug, qty] of this.wizardState.kitQuantities.entries()) {
+    for (const [slug, qty] of this.state.kitQuantities.entries()) {
       const item = this._armouryItems.find(i => i.system.slug === slug);
       if (item && qty > 0) {
         selectedKitEntries.push({ item, quantity: qty, cost: item.system.kitPointCost });
@@ -366,38 +326,32 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
     }
 
     const evaluation = evaluateRegimentBuild({
-      baseBudget: this.wizardState.baseBudget,
-      bonusPoints: this.wizardState.bonusPoints,
+      baseBudget: this.state.baseBudget,
+      bonusPoints: this.state.bonusPoints,
       selectedOptions: this._selectedOptionDocs(),
       chosenCharBonuses,
       selectedKitItems: selectedKitEntries,
-      convertRemainingToKit: this.wizardState.convertRemainingToKit
+      convertRemainingToKit: this.state.convertRemainingToKit
     });
 
     const systemUpdate = {
-      number: this.wizardState.number,
-      motto: this.wizardState.motto,
-      commanderName: this.wizardState.commanderName,
-      creation: {
-        budget: this.wizardState.baseBudget,
-        bonusPoints: this.wizardState.bonusPoints
-      },
+      number: this.state.number,
+      motto: this.state.motto,
+      commanderName: this.state.commanderName,
+      "creation.budget": this.state.baseBudget,
+      "creation.bonusPoints": this.state.bonusPoints,
       characteristicModifiers: Object.fromEntries(
         ONLY_WAR.CHARACTERISTIC_KEYS.map(k => [k, Number(chosenCharBonuses[k] ?? 0)])
       ),
-      kitPoints: {
-        budget: 30,
-        bonus: evaluation.convertedKitPoints
-      },
-      logistics: {
-        baseRating: evaluation.baseLogistics
-      }
+      "kitPoints.budget": 30,
+      "kitPoints.bonus": evaluation.convertedKitPoints,
+      "logistics.baseRating": evaluation.baseLogistics
     };
 
     let targetActor = this.actor;
     if (!targetActor) {
       targetActor = await Actor.create({
-        name: this.wizardState.name || game.i18n.localize("ONLY_WAR.Wizard.Regiment.defaultName"),
+        name: this.state.name || game.i18n.localize("ONLY_WAR.Wizard.Regiment.defaultName"),
         type: "regiment",
         system: systemUpdate
       });
@@ -405,7 +359,7 @@ export default class RegimentWizard extends HandlebarsApplicationMixin(Applicati
       const existingIds = targetActor.items.map(i => i.id);
       if (existingIds.length) await targetActor.deleteEmbeddedDocuments("Item", existingIds);
       await targetActor.update({
-        name: this.wizardState.name || targetActor.name,
+        name: this.state.name || targetActor.name,
         system: systemUpdate
       });
     }

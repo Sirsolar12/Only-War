@@ -147,7 +147,7 @@
       <div class="ow-panel">
         <div class="ow-kit-toolbar">
           <label class="ow-checkbox-inline">
-            <input type="checkbox" {{#if state.convertRemainingToKit}}checked{{/if}} data-state-field="convertRemainingToKit">
+            <input type="checkbox" {{#if state.convertRemainingToKit}}checked{{/if}} data-action="toggleConvertKit">
             <span>{{localize "ONLY_WAR.Wizard.Regiment.convertUnspent"}} (+{{evaluation.convertedKitPoints}})</span>
           </label>
           <input type="search" placeholder="{{localize 'ONLY_WAR.Wizard.searchPlaceholder'}}" value="{{state.kitSearch}}" data-state-field="kitSearch">
