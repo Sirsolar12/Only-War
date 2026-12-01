@@ -29,6 +29,7 @@ import {
 } from "../helpers/weapon-qualities.mjs";
 import { detectBestToolBonusForSkill } from "../helpers/inventory-automation.mjs";
 import {
+  canUseUltimateSanction,
   computeForceWeaponBonuses,
   resolvePsychicAttackHits,
   resolveWarpPhenomenaMitigation
@@ -1385,45 +1386,66 @@ export async function rollPsychicPower(actor, power, options = {}) {
 }
 
 /**
- * Roll on Table 7-2 (Psychic Phenomena) or Table 7-3 (Perils of the Warp).
+ * Roll on Table 7-2 «Варп-феномены» or Table 7-3 «Варп-прорывы» (Core Rulebook p. 219-220).
+ * Row text is quoted verbatim from the rulebook. «Благосклонность Варпа» rolls Table 7-2 twice
+ * and keeps the lower total; «Последняя предосторожность» is offered as a reroll button.
+ * @param {object} [options]
+ * @param {Actor|null} [options.actor]      The psyker.
+ * @param {number} [options.modifier]       Modifier added to the d100 (e.g. from pushing).
+ * @param {boolean} [options.isPerils]      Roll Table 7-3 instead of 7-2.
+ * @param {boolean} [options.sanctionReroll] This roll is the «Последняя предосторожность» reroll.
  */
-export async function rollWarpTable({ actor = null, modifier = 0, isPerils = false, messageMode } = {}) {
+export async function rollWarpTable({ actor = null, modifier = 0, isPerils = false, sanctionReroll = false, messageMode } = {}) {
+  const mod = Number(modifier ?? 0);
   const roll = await new Roll("1d100").evaluate();
   const hasFavoured = !isPerils && Boolean(actor?.hasTalent?.("favoured-by-the-warp"));
   const roll2 = hasFavoured ? await new Roll("1d100").evaluate() : roll;
-  const hasOverseerOrder = !isPerils && Boolean(
-    actor?.items?.some?.(i => i.type === "order" && i.system.active && /надзирател|overseer/i.test(i.name))
-  );
-  const mitigated = !isPerils
-    ? resolveWarpPhenomenaMitigation({
+  const mitigated = isPerils
+    ? { chosenRoll: roll.total, finalTotal: roll.total + mod }
+    : resolveWarpPhenomenaMitigation({
         roll1: roll.total,
         roll2: roll2.total,
-        baseModifier: Number(modifier ?? 0),
-        hasFavouredByTheWarp: hasFavoured,
-        hasSanctioningOverseerOrder: hasOverseerOrder
-      })
-    : { chosenRoll: roll.total, finalTotal: roll.total + Number(modifier ?? 0) };
+        baseModifier: mod,
+        hasFavouredByTheWarp: hasFavoured
+      });
 
   const total = mitigated.finalTotal;
   const entry = isPerils ? lookupPerilsOfTheWarp(total) : lookupWarpPhenomena(total);
-  const ns = isPerils ? "Perils" : "Phenomena";
+  const comradeReady = Boolean(actor?.system?.comrade?.inCohesion);
+  const offerSanction = !isPerils && !sanctionReroll && !entry.triggersPerils && comradeReady && canUseUltimateSanction(actor);
+  // Perils can also be avoided by a sanction reroll before it is rolled: offer it on the 75+ card too.
+  const offerSanctionOnPerils = !isPerils && !sanctionReroll && entry.triggersPerils && comradeReady && canUseUltimateSanction(actor);
 
   const content = await foundry.applications.handlebars.renderTemplate(TPL.phenomena, {
     title: game.i18n.localize(isPerils ? "ONLY_WAR.Roll.perilsTitle" : "ONLY_WAR.Roll.phenomenaTitle"),
     rollTotal: total,
     baseRoll: mitigated.chosenRoll,
-    modifier: Number(modifier ?? 0),
-    entryTitle: game.i18n.localize(`ONLY_WAR.${ns}.${entry.key}.title`),
-    entryText: game.i18n.localize(`ONLY_WAR.${ns}.${entry.key}.text`),
-    triggersPerils: !isPerils && Boolean(entry.triggersPerils)
+    otherRoll: hasFavoured ? mitigated.otherRoll : null,
+    modifier: mod,
+    modifierLabel: mod ? (mod > 0 ? `+${mod}` : `${mod}`) : "",
+    showActions: Boolean(offerSanction || offerSanctionOnPerils || (!isPerils && entry.triggersPerils)),
+    entryRange: entry.range,
+    entryTitle: entry.title,
+    entryText: entry.text,
+    favoured: hasFavoured,
+    sanctionReroll,
+    triggersPerils: !isPerils && Boolean(entry.triggersPerils),
+    offerSanction: offerSanction || offerSanctionOnPerils,
+    actorUuid: actor?.uuid ?? "",
   });
 
-  return roll.toMessage(
-    {
-      speaker: actor ? ChatMessage.implementation.getSpeaker({ actor }) : undefined,
-      content
-    },
-    { messageMode: currentMessageMode(messageMode) }
+  const rolls = hasFavoured ? [roll, roll2] : [roll];
+  return ChatMessage.implementation.create(
+    ChatMessage.applyMode(
+      {
+        author: game.user.id,
+        speaker: actor ? ChatMessage.implementation.getSpeaker({ actor }) : undefined,
+        content,
+        rolls,
+        flags: { [SYSTEM_ID]: { state: { actorUuid: actor?.uuid ?? null, warpTable: isPerils ? "7-3" : "7-2", key: entry.key, total } } }
+      },
+      currentMessageMode(messageMode)
+    )
   );
 }
 

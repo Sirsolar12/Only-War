@@ -10,7 +10,7 @@ import { resolveOpposedTest } from "./test-resolution.mjs";
  * - Live Sustained Power `ActiveEffect V2` builder & auto-drop on Stun/Unconscious;
  * - Force Weapon `+PR` Damage/Penetration & Channel Force Opposed WP pure damage;
  * - Supplement Tables 2-1 & 2-2 (Psychometry / Gaze into Past), Table 2-3 (Illusion), Table 2-4 (Scourge of God),
- *   Sanctioning Overseer Comrade Orders, Favoured by the Warp, and Warp Lock.
+ *   Ultimate Sanction comrade advance, Favoured by the Warp, and Warp Lock.
  */
 
 /**
@@ -254,32 +254,41 @@ export function computeScourgeOfGodParams({ effectivePR = 3, extraPush = 0 } = {
 }
 
 /**
- * Evaluate Warp Phenomena roll with *Favoured by the Warp* (best of 2 rolls), Sanctioning Overseer (`-10` / `-15`), and *Warp Lock* ignore!
+ * Table 7-2 roll modifiers that depend on the psyker (Core Rulebook):
+ * - «Благосклонность Варпа» (p. 132): roll one extra time on Table 7-2 and choose the result
+ *   (automated as the lower total — the one furthest from «Варп-прорыв»); does not apply to Table 7-3.
+ * - «Варп-блок» (p. 136): once per session ignore the rolled phenomenon entirely.
+ * «Последняя предосторожность» (comrade advance, p. 92) is a reroll offered on the chat card,
+ * see `canUseUltimateSanction`.
  */
 export function resolveWarpPhenomenaMitigation({
-  roll1 = 78,
-  roll2 = 34,
-  baseModifier = 10,
+  roll1 = 1,
+  roll2 = roll1,
+  baseModifier = 0,
   hasFavouredByTheWarp = false,
-  hasSanctioningOverseerOrder = false,
   useWarpLock = false
 } = {}) {
   if (useWarpLock) {
     return { negatedByWarpLock: true, finalTotal: 0, chosenRoll: null };
   }
-  const overseerDelta = hasSanctioningOverseerOrder ? -15 : 0;
-  const total1 = roll1 + baseModifier + overseerDelta;
-  const total2 = roll2 + baseModifier + overseerDelta;
-
+  const total1 = roll1 + baseModifier;
+  const total2 = roll2 + baseModifier;
   if (!hasFavouredByTheWarp) {
-    return { negatedByWarpLock: false, chosenRoll: roll1, finalTotal: Math.max(1, total1) };
+    return { negatedByWarpLock: false, chosenRoll: roll1, finalTotal: total1 };
   }
-
-  // Lower roll on Table 7-2 is always safer (< 75 avoids Perils of the Warp!)
   const pickFirst = total1 <= total2;
   return {
     negatedByWarpLock: false,
     chosenRoll: pickFirst ? roll1 : roll2,
-    finalTotal: Math.max(1, pickFirst ? total1 : total2)
+    otherRoll: pickFirst ? roll2 : roll1,
+    finalTotal: pickFirst ? total1 : total2
   };
+}
+
+/**
+ * «Последняя предосторожность» (Ultimate Sanction): while the comrade is in contact (cohesion),
+ * the psyker may suffer 1d5 damage ignoring armour and Toughness bonus to reroll on Table 7-2.
+ */
+export function canUseUltimateSanction(actor) {
+  return Boolean(actor?.items?.some?.(i => i.type === "order" && i.system?.slug === "ultimate-sanction"));
 }

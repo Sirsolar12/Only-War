@@ -789,6 +789,43 @@ export default class OnlyWarActor extends Actor {
   }
 
   /**
+   * Damage that ignores armour and Toughness bonus (e.g. «Последняя предосторожность», Core p. 92).
+   * Wounds are reduced first; any excess becomes Critical Damage (Core p. 251). The source gives no damage
+   * type or location, so the chat message asks the GM to pick the critical table when one is needed.
+   * @param {number} amount
+   * @param {object} [options]
+   * @param {string} [options.label]  Source shown in chat.
+   * @param {Roll}   [options.roll]   The damage roll, attached to the message.
+   * @returns {Promise<{wounds:number, critical:number, criticalAdded:number}|null>}
+   */
+  async sufferDirectDamage(amount, { label = "", roll = null } = {}) {
+    const wounds = this.system.wounds;
+    if (!wounds) return null;
+    const dmg = Math.max(0, Math.trunc(Number(amount) || 0));
+    const fromWounds = Math.min(wounds.value, dmg);
+    const criticalAdded = dmg - fromWounds;
+    const result = {
+      wounds: wounds.value - fromWounds,
+      critical: (wounds.critical ?? 0) + criticalAdded,
+      criticalAdded
+    };
+    await this.update({ "system.wounds.value": result.wounds, "system.wounds.critical": result.critical });
+    const lines = [
+      `<p><strong>${label || game.i18n.localize("ONLY_WAR.Damage.direct")}</strong>: ${game.i18n.format("ONLY_WAR.Damage.directApplied", { name: this.name, amount: dmg })}</p>`
+    ];
+    if (criticalAdded > 0) {
+      lines.push(`<p>${game.i18n.format("ONLY_WAR.Damage.directCritical", { amount: criticalAdded, total: result.critical })}</p>`);
+    }
+    await ChatMessage.implementation.create({
+      author: game.user.id,
+      speaker: ChatMessage.implementation.getSpeaker({ actor: this }),
+      content: `<div class="only-war ow-chat-card">${lines.join("")}</div>`,
+      rolls: roll ? [roll] : []
+    });
+    return result;
+  }
+
+  /**
    * Tick temporary Critical Effect Active Effects that last a number of rounds.
    */
   async tickCriticalEffectDurations() {

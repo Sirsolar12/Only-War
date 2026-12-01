@@ -1091,7 +1091,11 @@
       "scatter": "Scatter",
       "shockTable": "Shock Table",
       "weaponDropped": "weapon dropped",
-      "channelForce": "Channel Force Strike"
+      "channelForce": "Channel Force Strike",
+      "favouredOther": "Favoured by the Warp: second roll {roll}",
+      "favouredTooltip": "Favoured by the Warp: the psyker rolls Table 7-2 twice and chooses the result (the lower one was kept).",
+      "ultimateSanction": "Ultimate Sanction: 1d5 damage and reroll",
+      "ultimateSanctionUsed": "Reroll: Ultimate Sanction"
     },
     "Notify": {
       "weaponJammed": "Weapon is jammed! Clear the jam first.",
@@ -1264,174 +1268,6 @@
       "armourLoss": "Armour lost (front / side / rear)",
       "tacticalSpeedLoss": "Tactical speed lost",
       "vehicleStatus": "Status"
-    },
-    "Phenomena": {
-      "darkForeboding": {
-        "title": "01–03: Dark Foreboding",
-        "text": "A faint chill and sense of dread washes over everyone near the psyker."
-      },
-      "warpEcho": {
-        "title": "04–05: Warp Echo",
-        "text": "For a few moments every sound nearby echoes unnaturally."
-      },
-      "unholyStench": {
-        "title": "06–08: Unholy Stench",
-        "text": "The air fills with a sudden stench of ozone, brimstone, or rot."
-      },
-      "mindWarp": {
-        "title": "09–11: Mind Warp",
-        "text": "Nearby minds reel briefly (−5 to Willpower tests for 1 Round)."
-      },
-      "hoarfrost": {
-        "title": "12–14: Hoarfrost",
-        "text": "Temperature plummets, coating surfaces within 3d10m in thin rime."
-      },
-      "auraOfTaint": {
-        "title": "15–17: Aura of Taint",
-        "text": "Animals panic and mortals sense an unnatural taint around the psyker."
-      },
-      "memoryWorm": {
-        "title": "18–20: Memory Worm",
-        "text": "Everyone nearby briefly forgets a minor trivial detail."
-      },
-      "spoiledFood": {
-        "title": "21–23: Spoilage",
-        "text": "Uncovered rations and water nearby turn sour and taste of ash."
-      },
-      "hauntingBreeze": {
-        "title": "24–26: Haunting Breeze",
-        "text": "Phantom winds extinguish open flames and scatter loose gear."
-      },
-      "veilOfDarkness": {
-        "title": "27–29: Veil of Darkness",
-        "text": "Shadows deepen for 1 Round, plunging the immediate area into gloom."
-      },
-      "distortedRefl": {
-        "title": "30–32: Distorted Reflections",
-        "text": "Mirrors, scopes, and reflective surfaces show twisted visages."
-      },
-      "bleedingWalls": {
-        "title": "33–35: Bleeding Walls",
-        "text": "Walls, stones, and armour plates weep crimson droplets."
-      },
-      "breathLeech": {
-        "title": "36–38: Breath Leech",
-        "text": "Everyone within 3d10m gasps for air; fail a (+0) Toughness test or take 1 Fatigue."
-      },
-      "daemonicMask": {
-        "title": "39–41: Daemonic Mask",
-        "text": "The psyker's face twists monstrously, gaining Fear (1) for 1 Round."
-      },
-      "unearthlyCry": {
-        "title": "42–45: Unearthly Cry",
-        "text": "A psychic shriek echoes across the battlefield, giving away positions."
-      },
-      "spectralGale": {
-        "title": "46–49: Spectral Gale",
-        "text": "Howling aetheric winds impose −10 to ranged attacks within 2d10m for 1 Round."
-      },
-      "bloodTears": {
-        "title": "50–53: Tears of Blood",
-        "text": "Statues and mortals weep blood; pass a (+0) Willpower test or gain 1 Insanity Point."
-      },
-      "earthTremor": {
-        "title": "54–57: Tremor",
-        "text": "The ground shakes within 3d10m; pass a (+0) Agility test or be knocked Prone."
-      },
-      "techScorn": {
-        "title": "58–61: Scorn of the Machine Spirits",
-        "text": "Vox-casters shriek with static, auspexes flicker, and machine spirits rebel."
-      },
-      "warpMadness": {
-        "title": "62–65: Warp Madness",
-        "text": "A wave of hysteria strikes within 2d10m; fail (+0) Willpower or gain 1d5 Insanity."
-      },
-      "graveChill": {
-        "title": "66–69: Grave Chill",
-        "text": "Freezing aether saps warmth: the psyker suffers Fatigue unless resisting with Toughness."
-      },
-      "gravityFlip": {
-        "title": "70–74: Localized Gravity Reversal",
-        "text": "Gravity briefly inverts around the psyker, hurling nearby creatures upward!"
-      },
-      "perilsOfTheWarp": {
-        "title": "75+: Perils of the Warp!",
-        "text": "The veil tears open! Roll immediately on Table 7-3: Perils of the Warp."
-      }
-    },
-    "Perils": {
-      "gibbering": {
-        "title": "01–05: The Gibbering",
-        "text": "The psyker screams uncontrollably, is Stunned for 1d5 Rounds, and gains 1d5 Insanity."
-      },
-      "warpBurn": {
-        "title": "06–09: Warp Burn",
-        "text": "Psychic backlash deals 1d10 Energy damage (ignoring Armour) and Stuns the psyker for 1 Round."
-      },
-      "psychicConcussion": {
-        "title": "10–13: Psychic Concussion",
-        "text": "The psyker falls Unconscious for 1d5 Rounds; creatures within 3d10m test (+0) WP or are Stunned."
-      },
-      "psyBlast": {
-        "title": "14–18: Psy-Blast",
-        "text": "An explosive wave hurls the psyker and deals 1d10+3 Impact damage within 1d10m."
-      },
-      "soulSear": {
-        "title": "19–24: Soul Sear",
-        "text": "Warp fire scorches the psyker's soul: suffer 1d5 Fatigue and lose Psy Rating for 1 hour."
-      },
-      "lockedIn": {
-        "title": "25–30: Locked In",
-        "text": "The psyker's mind is trapped in catatonic shock until passing a Difficult (−10) WP test."
-      },
-      "chronologicalIncontinence": {
-        "title": "31–38: Chronological Incontinence",
-        "text": "The psyker vanishes from time and reappears 1d10 Rounds later with 1d5 Insanity Points."
-      },
-      "psychicMirror": {
-        "title": "39–46: Psychic Mirror",
-        "text": "The manifested psychic power rebounds directly onto the psyker!"
-      },
-      "warpWhispers": {
-        "title": "47–55: Warp Whispers",
-        "text": "Voices from the Warp whisper within 4d10m; fail (−10) Willpower or gain 1d10 Corruption Points."
-      },
-      "viceVersa": {
-        "title": "56–58: Vice Versa",
-        "text": "The psyker's mind swaps bodies with a random creature within 50m for 1d5 Rounds!"
-      },
-      "darkSummoning": {
-        "title": "59–67: Dark Summoning",
-        "text": "A lesser Warp entity claws through the veil near the psyker and attacks!"
-      },
-      "rendingTheVeil": {
-        "title": "68–72: Rending the Veil",
-        "text": "A shimmering Warp rift tears open for 1d10 Rounds, radiating Fear (2)."
-      },
-      "bloodRain": {
-        "title": "73–78: Rain of Blood",
-        "text": "A storm of blood drenches 5d10m, forcing automatic Phenomena on nearby powers."
-      },
-      "cataclysmicBlast": {
-        "title": "79–82: Cataclysmic Blast",
-        "text": "Pure Warp energy detonates for 2d10+5 Energy damage to everyone within 2d10m!"
-      },
-      "massPossession": {
-        "title": "83–86: Shadows of Possession",
-        "text": "Daemonic entities assault the psyker's mind, requiring a Hard (−20) Willpower test."
-      },
-      "realityQuake": {
-        "title": "87–90: Reality Quake",
-        "text": "Reality buckles violently around the psyker, tearing cover and flesh alike."
-      },
-      "grandPossession": {
-        "title": "91–99: Daemonic Possession",
-        "text": "A Daemon attempts to possess the psyker in an Opposed (−30) Willpower struggle!"
-      },
-      "annihilation": {
-        "title": "100+: Annihilation!",
-        "text": "The psyker is consumed utterly by the Immaterium in a catastrophic Warp implosion!"
-      }
     },
     "Wizard": {
       "prev": "Back",
@@ -1834,6 +1670,11 @@
       "light": "Lightly Damaged",
       "heavy": "Heavily Damaged",
       "critical": "Critically Damaged"
+    },
+    "Damage": {
+      "direct": "Damage ignoring armour and Toughness bonus",
+      "directApplied": "{name} suffers {amount} damage (ignoring armour and Toughness bonus).",
+      "directCritical": "Wounds exhausted: +{amount} Critical Damage (total {total}). The source gives no damage type — the GM chooses the critical effects table."
     }
   }
 }

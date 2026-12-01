@@ -827,7 +827,18 @@ export function registerChatHooks() {
           const actor = state?.actorUuid ? await fromUuid(state.actorUuid) : null;
           await rollWarpTable({ actor, modifier: Number(btn.dataset.mod || 0), isPerils: false });
         } else if (action === "rollPerils") {
-          await rollWarpTable({ modifier: 0, isPerils: true });
+          const uuid = btn.dataset.actorUuid || state?.actorUuid;
+          const actor = uuid ? await fromUuid(uuid) : null;
+          await rollWarpTable({ actor, modifier: 0, isPerils: true });
+        } else if (action === "ultimateSanction") {
+          // «Последняя предосторожность» (Core p. 92): 1d5 damage ignoring armour and TB, then reroll Table 7-2.
+          const uuid = btn.dataset.actorUuid || state?.actorUuid;
+          const actor = uuid ? await fromUuid(uuid) : null;
+          if (!actor?.isOwner) return;
+          const dmgRoll = await new Roll("1d5").evaluate();
+          await actor.sufferDirectDamage(dmgRoll.total, { label: game.i18n.localize("ONLY_WAR.Roll.ultimateSanction"), roll: dmgRoll });
+          btn.disabled = true;
+          await rollWarpTable({ actor, modifier: Number(btn.dataset.mod || 0), isPerils: false, sanctionReroll: true });
         } else if (action === "clearJam" && state) {
           const actor = state.actorUuid ? await fromUuid(state.actorUuid) : null;
           const weapon = actor?.items?.get(state.weaponId);

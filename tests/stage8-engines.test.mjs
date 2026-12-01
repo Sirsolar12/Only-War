@@ -214,7 +214,9 @@ test("Stage 8: PsykanaAutomationEngine (59 powers) — @pr, Barrage/Storm, Oppos
   assert.equal(computeIllusionModifier({ scaleMeters: 5, movingAndSpeaking: true, affectsMultipleSenses: true }), -30);
   assert.equal(computeScourgeOfGodParams({ effectivePR: 4, extraPush: 2 }).radiusMeters, 12);
 
-  const warpMit = resolveWarpPhenomenaMitigation({ roll1: 88, roll2: 24, baseModifier: 20, hasFavouredByTheWarp: true, hasSanctioningOverseerOrder: true });
+  const warpMit = resolveWarpPhenomenaMitigation({ roll1: 88, roll2: 24, baseModifier: 20, hasFavouredByTheWarp: true });
   assert.equal(warpMit.chosenRoll, 24);
-  assert.equal(warpMit.finalTotal, 29); // 24 + 20 - 15
+  assert.equal(warpMit.finalTotal, 44); // 24 + 20; «Благосклонность Варпа» picks a result, it never lowers it
+  assert.equal(resolveWarpPhenomenaMitigation({ roll1: 70, baseModifier: 10 }).finalTotal, 80);
+  assert.equal(resolveWarpPhenomenaMitigation({ roll1: 70, useWarpLock: true }).negatedByWarpLock, true);
 });

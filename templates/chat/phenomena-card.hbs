@@ -1,17 +1,28 @@
 <div class="only-war ow-chat-card ow-phenomena-card">
   <header class="ow-card-header">
     <h3>{{title}}</h3>
-    <div class="ow-card-subtitle">{{rollTotal}} ({{baseRoll}} + {{modifier}})</div>
+    <div class="ow-card-subtitle">
+      {{rollTotal}} ({{baseRoll}}{{#if modifierLabel}} {{modifierLabel}}{{/if}})
+      {{#if favoured}}<span class="ow-tag" data-tooltip="{{localize "ONLY_WAR.Roll.favouredTooltip"}}">{{localize "ONLY_WAR.Roll.favouredOther" roll=otherRoll}}</span>{{/if}}
+      {{#if sanctionReroll}}<span class="ow-tag">{{localize "ONLY_WAR.Roll.ultimateSanctionUsed"}}</span>{{/if}}
+    </div>
   </header>
   <div class="ow-phenomena-body">
-    <p><strong>{{entryTitle}}</strong></p>
+    <p><strong>{{entryRange}}{{#if entryTitle}}: {{entryTitle}}{{/if}}</strong></p>
     <p>{{entryText}}</p>
   </div>
-  {{#if triggersPerils}}
+  {{#if showActions}}
     <footer class="ow-card-actions">
-      <button type="button" data-ow-action="rollPerils">
-        <i class="fa-solid fa-biohazard"></i> {{localize "ONLY_WAR.Roll.rollPerils"}}
-      </button>
+      {{#if offerSanction}}
+        <button type="button" data-ow-action="ultimateSanction" data-actor-uuid="{{actorUuid}}" data-mod="{{modifier}}">
+          <i class="fa-solid fa-user-shield"></i> {{localize "ONLY_WAR.Roll.ultimateSanction"}}
+        </button>
+      {{/if}}
+      {{#if triggersPerils}}
+        <button type="button" data-ow-action="rollPerils" data-actor-uuid="{{actorUuid}}">
+          <i class="fa-solid fa-biohazard"></i> {{localize "ONLY_WAR.Roll.rollPerils"}}
+        </button>
+      {{/if}}
     </footer>
   {{/if}}
 </div>
