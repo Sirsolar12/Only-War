@@ -1,12 +1,12 @@
 {
   "_id": "VEDfQ6A3bYGRTDxO",
   "_key": "!items!VEDfQ6A3bYGRTDxO",
-  "name": "Модификация самолёта: Катапультируемое кресло",
+  "name": "Улучшение самолёта: катапультируемое кресло",
   "type": "modification",
   "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-ejection-seat",
-    "description": "<p>Пиропатронное кресло с гравишютом и авгуром-спасителем, выбрасывающее пилота из гибнущего в воздухе самолёта.</p>",
+    "description": "<p>Стандартное; любой самолёт; сложность +0. Катапульта активируется реакцией или свободным действием (например, чтобы избежать взрыва машины при 10+ критического урона в корпус или орудие или покинуть падающий самолёт); срабатывает сама при поломке «Ходовая часть уничтожена» или «Техника уничтожена». Для безопасного приземления нужен гравишют (базовая книга, стр. 198). Доступность и вес в книге не указаны.</p>",
     "gmNotes": "",
     "targetType": "aircraft",
     "slot": "other",
@@ -22,16 +22,17 @@
       "armourSide": 0,
       "armourRear": 0,
       "manoeuvrability": 0,
-      "tacticalSpeed": 0
+      "tacticalSpeed": 0,
+      "speedMultiplier": 1
     },
     "quantity": 1,
-    "weight": 40,
-    "availability": "scarce",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
     "standardKit": false,
-    "kitPointCost": 6,
+    "kitPointCost": 10,
     "isRelic": false,
     "isTrophy": false,
     "pattern": {
@@ -41,12 +42,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "147"
+      "page": "162"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 55900,
+  "sort": 56100,
   "ownership": {
     "default": 0
   },

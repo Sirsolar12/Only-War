@@ -148,9 +148,9 @@ test("Stage 8: TraitAutomationEngine (83 traits), OrderAutomationEngine (166 ord
   assert.equal(compData.system.wounds.max, 14);
 });
 
-test("Stage 8: InventoryAutomationEngine (384 items) — Auto-Tools, Chems, Drop Rucksack, Upgrades & Gadgets", () => {
+test("Stage 8: InventoryAutomationEngine (386 items) — Auto-Tools, Chems, Drop Rucksack, Upgrades & Gadgets", () => {
   const armDir = path.join(ROOT, "packs", "_source", "armoury");
-  assert.equal(fs.readdirSync(armDir).filter(f => f.endsWith(".json")).length, 384);
+  assert.equal(fs.readdirSync(armDir).filter(f => f.endsWith(".json")).length, 386);
 
   const medicActor = {
     items: [

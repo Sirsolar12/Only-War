@@ -1,36 +1,49 @@
 {
   "_id": "JG1rpqjlqGjJrzHb",
   "_key": "!items!JG1rpqjlqGjJrzHb",
-  "name": "Боеголовка «Смертельного удара»: Вихревая",
-  "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "name": "Ракета «Смертельный удар»: вихревая боеголовка",
+  "type": "weapon",
+  "img": "systems/only-war/assets/icons/bolter.svg",
   "system": {
     "slug": "s6-deathstrike-warhead-vortex",
-    "description": "<p>Реликтовая вихревая боеголовка, разрывающая ткань реальности и затягивающая всё в радиусе воронки прямо в Имматериум!</p>",
+    "description": "<p>В точке попадания образуется варп-разлом. Все, кого зацепил взрыв, проходят тест «Уклонения» как от атаки по площади; при провале их навсегда затягивает в разлом. Каждый ход разлом смещается на 20 м в случайном направлении и с вероятностью 10% схлопывается. Требует разрешения командования сегментума или приказа инквизитора. Запуск — как у плазменной ракеты.</p>",
     "gmNotes": "",
-    "ammoType": "ordnanceShell",
-    "weaponGroups": [
-      "artillery",
-      "launcher"
-    ],
-    "weaponClasses": [
-      "ordnance",
-      "mounted"
-    ],
-    "modifiers": {
-      "damageDelta": 30,
-      "damageType": "warp",
-      "penDelta": 99,
-      "rangeMultiplier": 1,
-      "addQualities": {
-        "blast": {
-          "value": 20
-        }
-      },
-      "removeQualities": []
+    "weaponClass": "ordnance",
+    "weaponGroup": "launcher",
+    "range": 0,
+    "rangeFormula": "",
+    "rof": {
+      "single": true,
+      "semi": 0,
+      "full": 0
+    },
+    "damage": {
+      "formula": "0",
+      "type": "energy",
+      "addSB": false,
+      "maxSB": null
+    },
+    "penetration": 0,
+    "clip": {
+      "value": 1,
+      "max": 1,
+      "loadedAmmoId": null
+    },
+    "reload": "-",
+    "qualities": {},
+    "lasMode": "standard",
+    "maximalActive": false,
+    "jammed": false,
+    "twoHanded": true,
+    "requiredTalent": "",
+    "upgrades": [],
+    "mount": {
+      "slot": "none",
+      "facingArcs": [],
+      "crewIndex": null
     },
     "quantity": 1,
-    "weight": 1000,
+    "weight": 0,
     "availability": "unique",
     "craftsmanship": "common",
     "equipped": false,
@@ -51,7 +64,7 @@
   },
   "effects": [],
   "folder": null,
-  "sort": 52000,
+  "sort": 51400,
   "ownership": {
     "default": 0
   },

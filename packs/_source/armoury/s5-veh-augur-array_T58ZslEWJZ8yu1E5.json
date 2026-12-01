@@ -22,7 +22,8 @@
       "armourSide": 0,
       "armourRear": 0,
       "manoeuvrability": 0,
-      "tacticalSpeed": 0
+      "tacticalSpeed": 0,
+      "speedMultiplier": 1
     },
     "quantity": 1,
     "weight": 40,

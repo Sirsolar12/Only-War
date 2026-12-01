@@ -98,7 +98,7 @@ describe("Stage 4: Core Rulebook Compendiums (719 docs), Wizards & Advancement",
       }
     }
 
-    assert.equal(totalDocs, 1441);
+    assert.equal(totalDocs, 1443);
   });
 
   it("evaluates Regiment Creation point budgets, Highborn Logistics, Penal Kit penalty, and ×2 conversion", () => {

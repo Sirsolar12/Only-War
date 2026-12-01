@@ -2,46 +2,54 @@
   "_id": "ZCmQDccRoOPONHap",
   "_key": "!items!ZCmQDccRoOPONHap",
   "name": "Поисково-ударная флакк-ракета",
-  "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "type": "weapon",
+  "img": "systems/only-war/assets/icons/bolter.svg",
   "system": {
     "slug": "s6-hunter-seeker-flakk-missile",
-    "description": "<p>Самонаводящаяся зенитная ракета с тепловым авгуром (+20 к попаданию по самолётам, «Зенитное», «Точное»).</p>",
+    "description": "<p>Устанавливается на боевую технику как обычная поисково-ударная ракета и даёт стрелку +20 к Дальнему бою. Штрафов за поражение воздушных целей нет.</p>",
     "gmNotes": "",
-    "ammoType": "special",
-    "weaponGroups": [
-      "launcher"
-    ],
-    "weaponClasses": [
-      "heavy",
-      "mounted"
-    ],
-    "modifiers": {
-      "damageDelta": 4,
-      "damageType": "explosive",
-      "penDelta": 6,
-      "rangeMultiplier": 2,
-      "addQualities": {
-        "antiAir": {
-          "value": null
-        },
-        "accurate": {
-          "value": null
-        },
-        "blast": {
-          "value": 4
-        }
-      },
-      "removeQualities": []
+    "weaponClass": "mounted",
+    "weaponGroup": "launcher",
+    "range": 350,
+    "rangeFormula": "",
+    "rof": {
+      "single": true,
+      "semi": 0,
+      "full": 0
+    },
+    "damage": {
+      "formula": "3d10+6",
+      "type": "explosive",
+      "addSB": false,
+      "maxSB": null
+    },
+    "penetration": 6,
+    "clip": {
+      "value": 1,
+      "max": 1,
+      "loadedAmmoId": null
+    },
+    "reload": "-",
+    "qualities": {},
+    "lasMode": "standard",
+    "maximalActive": false,
+    "jammed": false,
+    "twoHanded": true,
+    "requiredTalent": "",
+    "upgrades": [],
+    "mount": {
+      "slot": "none",
+      "facingArcs": [],
+      "crewIndex": null
     },
     "quantity": 1,
-    "weight": 2.5,
+    "weight": 64,
     "availability": "veryRare",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
     "standardKit": false,
-    "kitPointCost": 20,
+    "kitPointCost": 18,
     "isRelic": false,
     "isTrophy": false,
     "pattern": {
@@ -56,7 +64,7 @@
   },
   "effects": [],
   "folder": null,
-  "sort": 51800,
+  "sort": 51200,
   "ownership": {
     "default": 0
   },

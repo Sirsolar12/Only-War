@@ -1,12 +1,12 @@
 {
   "_id": "4JAbMimlMkd4JCbD",
   "_key": "!items!4JAbMimlMkd4JCbD",
-  "name": "Модификация самолёта орков: Железный нос",
+  "name": "Улучшение самолёта орков: железный нос",
   "type": "modification",
   "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-ork-iron-gob",
-    "description": "<p>Зубастый стальной таран на носу истребилы (+4 к Лобовой броне и +2к10 урона при воздушном таране!).</p>",
+    "description": "<p>Стандартное; истребилы и трофейные самолёты; сложность −10. +3 очка брони во лбу; совершая «На таран!», самолёт получает лишь половину урона.</p>",
     "gmNotes": "",
     "targetType": "aircraft",
     "slot": "hull",
@@ -18,15 +18,16 @@
       "penDelta": 0,
       "rangeDelta": 0,
       "clipMultiplier": 1,
-      "armourFront": 4,
+      "armourFront": 3,
       "armourSide": 0,
       "armourRear": 0,
       "manoeuvrability": 0,
-      "tacticalSpeed": 0
+      "tacticalSpeed": 0,
+      "speedMultiplier": 1
     },
     "quantity": 1,
-    "weight": 250,
-    "availability": "rare",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
@@ -41,12 +42,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "149"
+      "page": "165"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 57100,
+  "sort": 57300,
   "ownership": {
     "default": 0
   },

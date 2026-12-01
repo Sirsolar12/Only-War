@@ -1,19 +1,19 @@
 {
   "_id": "0X0511nhKrm8P89x",
   "_key": "!items!0X0511nhKrm8P89x",
-  "name": "Писчая рука летописца",
+  "name": "Писчая рука",
   "type": "cybernetic",
   "img": "systems/only-war/assets/icons/bionics.svg",
   "system": {
     "slug": "s6-scribe-tine-arm",
-    "description": "<p>Изящная бионическая кисть предыстории «Эрудит» со встроенными перьями, вокс-диктофоном и автокаллиграфом (+10 к «Ремеслу (Летописец)» и «Логике»).</p>",
+    "description": "<p>Кисть и предплечье заменены чувствительным инструментом с захватами, держателями, фонарями, увеличительными стёклами и разъёмами для работы с книгами и инфопланшетами. Даёт +10 ко всем следственным тестам. Имплантат скудной распространённости.</p>",
     "gmNotes": "",
     "location": "rightArm",
     "installed": true,
     "locationToughnessBonus": 0,
     "quantity": 1,
-    "weight": 2,
-    "availability": "rare",
+    "weight": 0,
+    "availability": "scarce",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
@@ -33,7 +33,7 @@
   },
   "effects": [],
   "folder": null,
-  "sort": 55400,
+  "sort": 55600,
   "ownership": {
     "default": 0
   },

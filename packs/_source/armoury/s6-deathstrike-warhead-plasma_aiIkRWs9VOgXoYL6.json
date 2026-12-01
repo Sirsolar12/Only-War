@@ -1,39 +1,59 @@
 {
   "_id": "aiIkRWs9VOgXoYL6",
   "_key": "!items!aiIkRWs9VOgXoYL6",
-  "name": "Боеголовка «Смертельного удара»: Плазменная",
-  "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "name": "Ракета «Смертельный удар»: плазменная боеголовка",
+  "type": "weapon",
+  "img": "systems/only-war/assets/icons/bolter.svg",
   "system": {
     "slug": "s6-deathstrike-warhead-plasma",
-    "description": "<p>Штатная термоплазменная межконтинентальная боеголовка ракеты «Смертельный удар», испаряющая целые укрепрайоны.</p>",
+    "description": "<p>Запуск: машиновед — очень сложный (−30) тест «Запретного знания (Адептус Механикус)», наводчик — напряжённый (−40) тест «Пользования техники» с +10 за каждую СУ машиноведа. Нужно накопить 10 СУ (каждый следующий тест на ступень сложнее); 5+ СП — ракета не взлетит без долгого переосвящения. Крит в башню или орудие установки: к10 меньше полученного крита — ракета взрывается.</p>",
     "gmNotes": "",
-    "ammoType": "ordnanceShell",
-    "weaponGroups": [
-      "artillery",
-      "launcher"
-    ],
-    "weaponClasses": [
-      "ordnance",
-      "mounted"
-    ],
-    "modifiers": {
-      "damageDelta": 15,
-      "damageType": "energy",
-      "penDelta": 12,
-      "rangeMultiplier": 1,
-      "addQualities": {
-        "blast": {
-          "value": 30
-        },
-        "maximal": {
-          "value": null
-        }
+    "weaponClass": "ordnance",
+    "weaponGroup": "launcher",
+    "range": 0,
+    "rangeFormula": "",
+    "rof": {
+      "single": true,
+      "semi": 0,
+      "full": 0
+    },
+    "damage": {
+      "formula": "10d10+10",
+      "type": "energy",
+      "addSB": false,
+      "maxSB": null
+    },
+    "penetration": 15,
+    "clip": {
+      "value": 1,
+      "max": 1,
+      "loadedAmmoId": null
+    },
+    "reload": "-",
+    "qualities": {
+      "blast": {
+        "value": 30
       },
-      "removeQualities": []
+      "concussive": {
+        "value": 5
+      },
+      "felling": {
+        "value": 6
+      }
+    },
+    "lasMode": "standard",
+    "maximalActive": false,
+    "jammed": false,
+    "twoHanded": true,
+    "requiredTalent": "",
+    "upgrades": [],
+    "mount": {
+      "slot": "none",
+      "facingArcs": [],
+      "crewIndex": null
     },
     "quantity": 1,
-    "weight": 1000,
+    "weight": 0,
     "availability": "nearUnique",
     "craftsmanship": "common",
     "equipped": false,
@@ -54,7 +74,7 @@
   },
   "effects": [],
   "folder": null,
-  "sort": 51900,
+  "sort": 51300,
   "ownership": {
     "default": 0
   },

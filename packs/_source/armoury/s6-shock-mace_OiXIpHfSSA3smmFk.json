@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "s6-shock-mace",
-    "description": "<p>Утяжелённый жезл провостов и экзекуторов с высоковольтным разрядником в навершии.</p>",
+    "description": "<p>Требует таланта «Владение оружием (Шоковое)». Разряженной или выключенной булавой можно сражаться как обычной дубинкой (холодное, 1к10 У, ББ 0, Примитивное (7)).</p>",
     "gmNotes": "",
     "weaponClass": "melee",
     "weaponGroup": "shock",
@@ -18,12 +18,12 @@
       "full": 0
     },
     "damage": {
-      "formula": "1d10+3",
+      "formula": "1d10",
       "type": "impact",
       "addSB": true,
       "maxSB": null
     },
-    "penetration": 2,
+    "penetration": 0,
     "clip": {
       "value": 0,
       "max": 0,
@@ -31,9 +31,6 @@
     },
     "reload": "-",
     "qualities": {
-      "concussive": {
-        "value": 1
-      },
       "shocking": {
         "value": null
       }
@@ -50,7 +47,7 @@
       "crewIndex": null
     },
     "quantity": 1,
-    "weight": 3,
+    "weight": 2,
     "availability": "scarce",
     "craftsmanship": "common",
     "equipped": false,
@@ -71,7 +68,7 @@
   },
   "effects": [],
   "folder": null,
-  "sort": 51200,
+  "sort": 52100,
   "ownership": {
     "default": 0
   },

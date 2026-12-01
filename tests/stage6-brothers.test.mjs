@@ -108,9 +108,9 @@ describe("Stage 6 (v0.6.0): Brothers in Arms & Aeronautica Imperialis", () => {
     assert.equal(orders.filter(d => d.system.orderType === "aerialManoeuvre").length, 8);
   });
 
-  it("includes all 75 Armoury items (7 Bombs, 19 Aircraft Upgrades), 48 Actors (15 Fortifications, 19 Aircraft, 6 AA, Watercraft), and 16 rulebook RollTables", () => {
+  it("includes all 77 Armoury items (7 Bombs, 19 Aircraft Upgrades), 48 Actors (15 Fortifications, 19 Aircraft, 6 AA, Watercraft), and 16 rulebook RollTables", () => {
     const armoury = readPackDocs("armoury").filter(d => d.system.source.book === "brothers");
-    assert.equal(armoury.length, 75);
+    assert.equal(armoury.length, 77);
     const bombs = armoury.filter(d => d.type === "weapon" && d.system.weaponClass === "bomb");
     assert.equal(bombs.length, 7);
     assert.ok(bombs.every(b => "bomb" in b.system.qualities));

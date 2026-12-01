@@ -411,6 +411,7 @@ export function buildStage5ArmouryDocs(startSort = 30000) {
             armourRear: 0,
             manoeuvrability: 0,
             tacticalSpeed: 0,
+            speedMultiplier: 1,
             ...modPatch
           },
           quantity: 1,

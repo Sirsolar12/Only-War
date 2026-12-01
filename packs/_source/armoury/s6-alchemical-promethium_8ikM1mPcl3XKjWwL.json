@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "s6-alchemical-promethium",
-    "description": "<p>Зеленоватая алхимическая огнесмесь полков химзащиты: горит даже под водой и разъедает керамитовую броню (+2 урона, +2 ББ, Едкое).</p>",
+    "description": "<p>Однокомпонентное топливо магосов Алхимис: вспыхивает на воздухе, не гаснет от воды. Оружие получает +1 к бронебойности; враг получает дополнительный −10 к тесту Ловкости, чтобы избежать возгорания; загоревшийся от него персонаж получает дополнительный −20 к тестам Силы Воли, чтобы взять себя в руки.</p>",
     "gmNotes": "",
     "ammoType": "special",
     "weaponGroups": [
@@ -15,25 +15,19 @@
     "weaponClasses": [
       "pistol",
       "basic",
-      "heavy"
+      "heavy",
+      "mounted"
     ],
     "modifiers": {
-      "damageDelta": 2,
-      "damageType": "energy",
-      "penDelta": 2,
+      "damageDelta": 0,
+      "damageType": "",
+      "penDelta": 1,
       "rangeMultiplier": 1,
-      "addQualities": {
-        "corrosive": {
-          "value": null
-        },
-        "flame": {
-          "value": null
-        }
-      },
+      "addQualities": {},
       "removeQualities": []
     },
     "quantity": 1,
-    "weight": 3,
+    "weight": 0,
     "availability": "veryRare",
     "craftsmanship": "common",
     "equipped": false,
@@ -54,7 +48,7 @@
   },
   "effects": [],
   "folder": null,
-  "sort": 51500,
+  "sort": 52400,
   "ownership": {
     "default": 0
   },

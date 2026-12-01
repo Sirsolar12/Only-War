@@ -1,42 +1,56 @@
 {
   "_id": "g2oLfOvwu7aHxhN3",
   "_key": "!items!g2oLfOvwu7aHxhN3",
-  "name": "Ракета «Мантикоры»: Зенитная грозовая («Небесный орёл»)",
-  "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "name": "Ракета «Мантикоры»: «Небесный орёл»",
+  "type": "weapon",
+  "img": "systems/only-war/assets/icons/bolter.svg",
   "system": {
     "slug": "s6-manticore-sky-eagle-missile",
-    "description": "<p>Дальнобойная зенитная ракета платформы «Мантикора» для перехвата тяжёлых бомбардировщиков и десантных челноков на больших высотах.</p>",
+    "description": "<p>Зенитная ракета: «Мантикора» с ними получает особенность «Зенитка». Все четыре ракеты в установке должны быть одного типа; зарядка одной ракеты — три минуты (36 ПД) и отдельная машина обслуживания.</p>",
     "gmNotes": "",
-    "ammoType": "aircraftOrdnance",
-    "weaponGroups": [
-      "artillery",
-      "launcher"
-    ],
-    "weaponClasses": [
-      "ordnance",
-      "mounted"
-    ],
-    "modifiers": {
-      "damageDelta": 6,
-      "damageType": "explosive",
-      "penDelta": 8,
-      "rangeMultiplier": 1.5,
-      "addQualities": {
-        "antiAir": {
-          "value": null
-        },
-        "accurate": {
-          "value": null
-        },
-        "proven": {
-          "value": 3
-        }
+    "weaponClass": "mounted",
+    "weaponGroup": "launcher",
+    "range": 4000,
+    "rangeFormula": "",
+    "rof": {
+      "single": true,
+      "semi": 2,
+      "full": 4
+    },
+    "damage": {
+      "formula": "4d10+12",
+      "type": "explosive",
+      "addSB": false,
+      "maxSB": null
+    },
+    "penetration": 12,
+    "clip": {
+      "value": 4,
+      "max": 4,
+      "loadedAmmoId": null
+    },
+    "reload": "-",
+    "qualities": {
+      "proven": {
+        "value": 4
       },
-      "removeQualities": []
+      "indirect": {
+        "value": 4
+      }
+    },
+    "lasMode": "standard",
+    "maximalActive": false,
+    "jammed": false,
+    "twoHanded": true,
+    "requiredTalent": "",
+    "upgrades": [],
+    "mount": {
+      "slot": "none",
+      "facingArcs": [],
+      "crewIndex": null
     },
     "quantity": 1,
-    "weight": 400,
+    "weight": 4000,
     "availability": "veryRare",
     "craftsmanship": "common",
     "equipped": false,
@@ -52,12 +66,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "150"
+      "page": "108"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 52300,
+  "sort": 51700,
   "ownership": {
     "default": 0
   },

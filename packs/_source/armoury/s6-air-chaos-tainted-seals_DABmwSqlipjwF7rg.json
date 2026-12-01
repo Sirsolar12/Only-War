@@ -1,12 +1,12 @@
 {
   "_id": "DABmwSqlipjwF7rg",
   "_key": "!items!DABmwSqlipjwF7rg",
-  "name": "Модификация самолёта Хаоса: Печати порчи",
+  "name": "Улучшение самолёта Хаоса: печати порчи",
   "type": "modification",
   "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-chaos-tainted-seals",
-    "description": "<p>Богохульные руны и нечестивые свитки отводят выстрелы праведников (+2 к Броне от обычного оружия, уязвимость к «Освящённому»).</p>",
+    "description": "<p>Стандартное; любые самолёты; сложность −10. Защитное поле с уровнем защиты 40, низкого качества; при перегрузке не отключается, а вызывает психический феномен у пилота.</p>",
     "gmNotes": "",
     "targetType": "aircraft",
     "slot": "hull",
@@ -18,15 +18,16 @@
       "penDelta": 0,
       "rangeDelta": 0,
       "clipMultiplier": 1,
-      "armourFront": 2,
-      "armourSide": 2,
-      "armourRear": 2,
+      "armourFront": 0,
+      "armourSide": 0,
+      "armourRear": 0,
       "manoeuvrability": 0,
-      "tacticalSpeed": 0
+      "tacticalSpeed": 0,
+      "speedMultiplier": 1
     },
     "quantity": 1,
-    "weight": 15,
-    "availability": "veryRare",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
@@ -41,12 +42,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "149"
+      "page": "165"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 57000,
+  "sort": 57200,
   "ownership": {
     "default": 0
   },

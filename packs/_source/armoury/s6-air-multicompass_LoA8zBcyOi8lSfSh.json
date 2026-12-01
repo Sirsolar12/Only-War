@@ -1,12 +1,12 @@
 {
   "_id": "LoA8zBcyOi8lSfSh",
   "_key": "!items!LoA8zBcyOi8lSfSh",
-  "name": "Модификация самолёта: Мультикомпас",
+  "name": "Улучшение самолёта: мультикомпас",
   "type": "modification",
   "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-multicompass",
-    "description": "<p>Изначально встроенный гирокомпас Аэронавтики: даёт +15 ко всем проверкам «Навигации (Воздушная)» в бурю, облачность и ночью.</p>",
+    "description": "<p>Любой самолёт; сложность +10. Пилот получает +20 к тестам «Выживания» и «Навигации (Планетарная)». Изначально встроенное: нельзя установить, самолёт должен обладать им с самого начала (решает ведущий). Доступность и вес в книге не указаны.</p>",
     "gmNotes": "",
     "targetType": "aircraft",
     "slot": "avionics",
@@ -22,16 +22,17 @@
       "armourSide": 0,
       "armourRear": 0,
       "manoeuvrability": 0,
-      "tacticalSpeed": 0
+      "tacticalSpeed": 0,
+      "speedMultiplier": 1
     },
     "quantity": 1,
-    "weight": 10,
-    "availability": "rare",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
     "standardKit": false,
-    "kitPointCost": 12,
+    "kitPointCost": 20,
     "isRelic": false,
     "isTrophy": false,
     "pattern": {
@@ -41,12 +42,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "147"
+      "page": "163"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 56200,
+  "sort": 56400,
   "ownership": {
     "default": 0
   },

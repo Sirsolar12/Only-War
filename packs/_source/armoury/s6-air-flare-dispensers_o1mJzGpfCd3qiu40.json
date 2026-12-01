@@ -1,12 +1,12 @@
 {
   "_id": "o1mJzGpfCd3qiu40",
   "_key": "!items!o1mJzGpfCd3qiu40",
-  "name": "Модификация самолёта: Ложные цели",
+  "name": "Улучшение самолёта: ложные цели",
   "type": "modification",
   "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-flare-dispensers",
-    "description": "<p>Кассеты тепловых ловушек и дипольных отражателей (3 залпа): Реакцией навязывают врагу переброс успешного зенитного или ракетного попадания.</p>",
+    "description": "<p>Стандартное; любой самолёт; сложность +10. Реакцией пилот выпускает ложные цели: до начала следующего раунда все успешные тесты Дальнего боя против самолёта перебрасываются. Одноразовое — заменяется после каждого применения; на какую стрельбу действует, решает ведущий. Доступность и вес в книге не указаны.</p>",
     "gmNotes": "",
     "targetType": "aircraft",
     "slot": "other",
@@ -22,16 +22,17 @@
       "armourSide": 0,
       "armourRear": 0,
       "manoeuvrability": 0,
-      "tacticalSpeed": 0
+      "tacticalSpeed": 0,
+      "speedMultiplier": 1
     },
     "quantity": 1,
-    "weight": 30,
-    "availability": "common",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
     "standardKit": false,
-    "kitPointCost": 6,
+    "kitPointCost": 8,
     "isRelic": false,
     "isTrophy": false,
     "pattern": {
@@ -41,12 +42,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "147"
+      "page": "162"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 56000,
+  "sort": 56200,
   "ownership": {
     "default": 0
   },

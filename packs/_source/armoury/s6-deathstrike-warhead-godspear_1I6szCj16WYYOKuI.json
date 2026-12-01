@@ -1,40 +1,57 @@
 {
   "_id": "1I6szCj16WYYOKuI",
   "_key": "!items!1I6szCj16WYYOKuI",
-  "name": "Боеголовка «Смертельного удара»: Осколочно-фугасная («Годспир»)",
-  "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "name": "Ракета «Смертельный удар»: титанобой",
+  "type": "weapon",
+  "img": "systems/only-war/assets/icons/bolter.svg",
   "system": {
     "slug": "s6-deathstrike-warhead-godspear",
-    "description": "<p>Конвенциональная сверхмощная фугасная боеголовка Северова домината для площадного уничтожения колонн.</p>",
+    "description": "<p>Любая цель с «Размером (5)» или ниже, получившая хоть одно очко урона, погибает; более крупные цели получают урон по общим правилам. Если цель с пустотными щитами уцелела, но щиты отключились, их нельзя включить 2к10 раундов. Запуск — как у плазменной ракеты.</p>",
     "gmNotes": "",
-    "ammoType": "ordnanceShell",
-    "weaponGroups": [
-      "artillery",
-      "launcher"
-    ],
-    "weaponClasses": [
-      "ordnance",
-      "mounted"
-    ],
-    "modifiers": {
-      "damageDelta": 10,
-      "damageType": "explosive",
-      "penDelta": 8,
-      "rangeMultiplier": 1,
-      "addQualities": {
-        "blast": {
-          "value": 40
-        },
-        "concussive": {
-          "value": 10
-        }
+    "weaponClass": "ordnance",
+    "weaponGroup": "launcher",
+    "range": 0,
+    "rangeFormula": "",
+    "rof": {
+      "single": true,
+      "semi": 0,
+      "full": 0
+    },
+    "damage": {
+      "formula": "15d10+20",
+      "type": "energy",
+      "addSB": false,
+      "maxSB": null
+    },
+    "penetration": 25,
+    "clip": {
+      "value": 1,
+      "max": 1,
+      "loadedAmmoId": null
+    },
+    "reload": "-",
+    "qualities": {
+      "blast": {
+        "value": 10
       },
-      "removeQualities": []
+      "felling": {
+        "value": 6
+      }
+    },
+    "lasMode": "standard",
+    "maximalActive": false,
+    "jammed": false,
+    "twoHanded": true,
+    "requiredTalent": "",
+    "upgrades": [],
+    "mount": {
+      "slot": "none",
+      "facingArcs": [],
+      "crewIndex": null
     },
     "quantity": 1,
-    "weight": 1000,
-    "availability": "extremelyRare",
+    "weight": 0,
+    "availability": "nearUnique",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
@@ -54,7 +71,7 @@
   },
   "effects": [],
   "folder": null,
-  "sort": 52100,
+  "sort": 51500,
   "ownership": {
     "default": 0
   },

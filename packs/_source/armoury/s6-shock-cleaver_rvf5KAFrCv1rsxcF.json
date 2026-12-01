@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "s6-shock-cleaver",
-    "description": "<p>Тяжёлый абордажный и контрразведывательный клинок Вигилантума с электрошоковой кромкой.</p>",
+    "description": "<p>Требует таланта «Владение оружием (Шоковое)». Разряженным или выключенным тесаком можно сражаться как обычным армейским ножом (холодное, 1к5+3 Р, ББ 0).</p>",
     "gmNotes": "",
     "weaponClass": "melee",
     "weaponGroup": "shock",
@@ -18,12 +18,12 @@
       "full": 0
     },
     "damage": {
-      "formula": "1d10+2",
+      "formula": "1d10",
       "type": "rending",
       "addSB": true,
       "maxSB": null
     },
-    "penetration": 2,
+    "penetration": 0,
     "clip": {
       "value": 0,
       "max": 0,
@@ -47,8 +47,8 @@
       "crewIndex": null
     },
     "quantity": 1,
-    "weight": 2.5,
-    "availability": "rare",
+    "weight": 1,
+    "availability": "scarce",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
@@ -68,7 +68,7 @@
   },
   "effects": [],
   "folder": null,
-  "sort": 51300,
+  "sort": 52200,
   "ownership": {
     "default": 0
   },

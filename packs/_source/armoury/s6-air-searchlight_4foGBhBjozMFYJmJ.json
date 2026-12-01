@@ -1,12 +1,12 @@
 {
   "_id": "4foGBhBjozMFYJmJ",
   "_key": "!items!4foGBhBjozMFYJmJ",
-  "name": "Модификация самолёта: Прожектор",
+  "name": "Улучшение самолёта: прожектор",
   "type": "modification",
   "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-searchlight",
-    "description": "<p>Мощный посадочно-поисковый прожектор (+30 к установке): освещает наземные цели с малой высоты в ночных вылетах.</p>",
+    "description": "<p>Стандартное; «Валькирия», «Вендетта», «Стервятник», «Арв»; сложность установки/ремонта +30. Член экипажа тратит действие и проходит средний (+0) тест Восприятия, чтобы осветить цель. Пока прожектор включён, атаки против освещённой цели (и против самолёта) не получают штрафов за темноту. Доступность и вес в книге не указаны.</p>",
     "gmNotes": "",
     "targetType": "aircraft",
     "slot": "avionics",
@@ -22,16 +22,17 @@
       "armourSide": 0,
       "armourRear": 0,
       "manoeuvrability": 0,
-      "tacticalSpeed": 0
+      "tacticalSpeed": 0,
+      "speedMultiplier": 1
     },
     "quantity": 1,
-    "weight": 20,
-    "availability": "abundant",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
     "standardKit": false,
-    "kitPointCost": 3,
+    "kitPointCost": 8,
     "isRelic": false,
     "isTrophy": false,
     "pattern": {
@@ -41,12 +42,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "146"
+      "page": "162"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 55600,
+  "sort": 55800,
   "ownership": {
     "default": 0
   },

@@ -44,7 +44,9 @@ export default class ModificationData extends PhysicalItemData {
         armourSide: new NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
         armourRear: new NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
         manoeuvrability: new NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
-        tacticalSpeed: new NumberField({ required: true, nullable: false, integer: true, initial: 0 })
+        tacticalSpeed: new NumberField({ required: true, nullable: false, integer: true, initial: 0 }),
+        // Multiplies tactical and cruising speed (aircraft extra armour ×0.8, ork «Красная краска» ×1.2).
+        speedMultiplier: new NumberField({ required: true, nullable: false, min: 0, initial: 1 })
       })
     };
   }

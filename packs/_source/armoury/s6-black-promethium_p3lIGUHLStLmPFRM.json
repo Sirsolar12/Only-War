@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/ammunition.svg",
   "system": {
     "slug": "s6-black-promethium",
-    "description": "<p>Густая неочищенная смесь, окутывающая поражённый сектор плотным чёрным дымом («Дымовое (4)») и трудносбиваемым пламенем (−20 к тушению).</p>",
+    "description": "<p>Дурно очищенное, сильно дымящее топливо. Оружие получает «Дымовое (1)» и даёт осечку, если на кубе урона выпадает 8 или 9. Боевая машина на чёрном прометии получает −5 к маневренности и, по решению ведущего, демаскируется клубами дыма.</p>",
     "gmNotes": "",
     "ammoType": "special",
     "weaponGroups": [
@@ -15,26 +15,24 @@
     "weaponClasses": [
       "pistol",
       "basic",
-      "heavy"
+      "heavy",
+      "mounted"
     ],
     "modifiers": {
-      "damageDelta": 1,
-      "damageType": "energy",
+      "damageDelta": 0,
+      "damageType": "",
       "penDelta": 0,
       "rangeMultiplier": 1,
       "addQualities": {
-        "flame": {
-          "value": null
-        },
         "smoke": {
-          "value": 4
+          "value": 1
         }
       },
       "removeQualities": []
     },
     "quantity": 1,
-    "weight": 3,
-    "availability": "rare",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
@@ -54,7 +52,7 @@
   },
   "effects": [],
   "folder": null,
-  "sort": 51600,
+  "sort": 52500,
   "ownership": {
     "default": 0
   },

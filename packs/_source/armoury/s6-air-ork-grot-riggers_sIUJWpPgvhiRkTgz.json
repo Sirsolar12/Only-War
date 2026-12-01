@@ -1,12 +1,12 @@
 {
   "_id": "sIUJWpPgvhiRkTgz",
   "_key": "!items!sIUJWpPgvhiRkTgz",
-  "name": "Модификация самолёта орков: Отборные гроты-механики",
+  "name": "Улучшение самолёта орков: отборные гроты-механики",
   "type": "modification",
   "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-ork-grot-riggers",
-    "description": "<p>Шайка цепких гротов с молотками ползает прямо по крыльям в полёте, давая +5 к ремонту и тушению пожаров («Саморемонт»).</p>",
+    "description": "<p>Стандартное; орочьи и трофейные самолёты; сложность +0. Все гретчины в экипаже получают +5 к Дальнему бою, +5 к Ловкости и умение «Пользование техники».</p>",
     "gmNotes": "",
     "targetType": "aircraft",
     "slot": "other",
@@ -22,11 +22,12 @@
       "armourSide": 0,
       "armourRear": 0,
       "manoeuvrability": 0,
-      "tacticalSpeed": 0
+      "tacticalSpeed": 0,
+      "speedMultiplier": 1
     },
     "quantity": 1,
-    "weight": 60,
-    "availability": "scarce",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
@@ -41,12 +42,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "149"
+      "page": "165"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 57300,
+  "sort": 57500,
   "ownership": {
     "default": 0
   },

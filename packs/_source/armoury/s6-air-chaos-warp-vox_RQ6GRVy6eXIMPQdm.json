@@ -1,12 +1,12 @@
 {
   "_id": "RQ6GRVy6eXIMPQdm",
   "_key": "!items!RQ6GRVy6eXIMPQdm",
-  "name": "Модификация самолёта Хаоса: Вещатель Варпа",
+  "name": "Улучшение самолёта Хаоса: вещатель Варпа",
   "type": "modification",
   "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-chaos-warp-vox",
-    "description": "<p>Вокс-рупоры исторгают с небес нечеловеческий вой демонов, накладывая штраф −10 на тесты Страха и Подавления у наземных войск под самолётом.</p>",
+    "description": "<p>Стандартное; любые самолёты; сложность −20. Включение/выключение — свободное действие и простой (+10) тест «Пользования техники» или рутинный (+20) «Запретного знания (Адептус Механикус)». Все, кто слышит эфир, находятся под действием демонического присутствия (−10 к тестам Силы Воли); понять переговоры по воксу — средний (+0) тест «Бдительности», и преуспевший получает очки порчи по числу СУ (минус бонус Силы Воли).</p>",
     "gmNotes": "",
     "targetType": "aircraft",
     "slot": "avionics",
@@ -22,11 +22,12 @@
       "armourSide": 0,
       "armourRear": 0,
       "manoeuvrability": 0,
-      "tacticalSpeed": 0
+      "tacticalSpeed": 0,
+      "speedMultiplier": 1
     },
     "quantity": 1,
-    "weight": 40,
-    "availability": "veryRare",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
@@ -41,12 +42,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "148"
+      "page": "164"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 56600,
+  "sort": 56800,
   "ownership": {
     "default": 0
   },

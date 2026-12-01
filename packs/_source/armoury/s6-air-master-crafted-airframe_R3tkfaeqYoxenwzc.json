@@ -1,12 +1,12 @@
 {
   "_id": "R3tkfaeqYoxenwzc",
   "_key": "!items!R3tkfaeqYoxenwzc",
-  "name": "Модификация самолёта: Искусно сконструированный корпус",
+  "name": "Улучшение самолёта: искусно сконструированный корпус",
   "type": "modification",
   "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-master-crafted-airframe",
-    "description": "<p>Изначально встроенный шедевр авиастроения Механикус: +10 к Маневренности и +5 к Прочности корпуса.</p>",
+    "description": "<p>Любой самолёт; сложность −40. Получаемый критический урон снижается на 4; +10 к манёврам «Вираж» и «Иммельман»; тесты ремонта получают дополнительный штраф −20. Изначально встроенное: нельзя установить, самолёт должен обладать им с самого начала (решает ведущий). Доступность и вес в книге не указаны.</p>",
     "gmNotes": "",
     "targetType": "aircraft",
     "slot": "hull",
@@ -21,17 +21,18 @@
       "armourFront": 0,
       "armourSide": 0,
       "armourRear": 0,
-      "manoeuvrability": 10,
-      "tacticalSpeed": 0
+      "manoeuvrability": 0,
+      "tacticalSpeed": 0,
+      "speedMultiplier": 1
     },
     "quantity": 1,
     "weight": 0,
-    "availability": "extremelyRare",
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
     "standardKit": false,
-    "kitPointCost": 25,
+    "kitPointCost": 20,
     "isRelic": false,
     "isTrophy": false,
     "pattern": {
@@ -41,12 +42,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "147"
+      "page": "162"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 55800,
+  "sort": 56000,
   "ownership": {
     "default": 0
   },

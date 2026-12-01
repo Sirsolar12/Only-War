@@ -324,6 +324,7 @@ export function buildArmouryDocs() {
             armourRear: 0,
             manoeuvrability: 0,
             tacticalSpeed: 0,
+            speedMultiplier: 1,
             ...modPatch
           },
           quantity: 1,

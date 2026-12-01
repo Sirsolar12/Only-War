@@ -2,38 +2,56 @@
   "_id": "dxmhkOpHBVoOZNNc",
   "_key": "!items!dxmhkOpHBVoOZNNc",
   "name": "Флакк-ракета",
-  "type": "ammunition",
-  "img": "systems/only-war/assets/icons/ammunition.svg",
+  "type": "weapon",
+  "img": "systems/only-war/assets/icons/bolter.svg",
   "system": {
     "slug": "s6-flakk-missile",
-    "description": "<p>Зенитная ракета с дистанционным радиовзрывателем для пехотных ракетных установок (табл. 3-Ф-1): получает свойство «Зенитное» против авиации и летунов.</p>",
+    "description": "<p>Зенитная ракета для обычной ракетной установки. При стрельбе флакк-ракетами персонаж не получает штрафов за поражение воздушных целей (самолётов, глиссеров, летающих чудовищ).</p>",
     "gmNotes": "",
-    "ammoType": "special",
-    "weaponGroups": [
-      "launcher"
-    ],
-    "weaponClasses": [
-      "heavy",
-      "mounted"
-    ],
-    "modifiers": {
-      "damageDelta": 2,
-      "damageType": "explosive",
-      "penDelta": 4,
-      "rangeMultiplier": 1.5,
-      "addQualities": {
-        "antiAir": {
-          "value": null
-        },
-        "blast": {
-          "value": 6
-        }
+    "weaponClass": "heavy",
+    "weaponGroup": "launcher",
+    "range": 300,
+    "rangeFormula": "",
+    "rof": {
+      "single": true,
+      "semi": 0,
+      "full": 0
+    },
+    "damage": {
+      "formula": "3d10",
+      "type": "explosive",
+      "addSB": false,
+      "maxSB": null
+    },
+    "penetration": 6,
+    "clip": {
+      "value": 1,
+      "max": 1,
+      "loadedAmmoId": null
+    },
+    "reload": "-",
+    "qualities": {
+      "blast": {
+        "value": 2
       },
-      "removeQualities": []
+      "proven": {
+        "value": 3
+      }
+    },
+    "lasMode": "standard",
+    "maximalActive": false,
+    "jammed": false,
+    "twoHanded": true,
+    "requiredTalent": "",
+    "upgrades": [],
+    "mount": {
+      "slot": "none",
+      "facingArcs": [],
+      "crewIndex": null
     },
     "quantity": 1,
-    "weight": 2,
-    "availability": "rare",
+    "weight": 0.5,
+    "availability": "scarce",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
@@ -53,7 +71,7 @@
   },
   "effects": [],
   "folder": null,
-  "sort": 51700,
+  "sort": 51100,
   "ownership": {
     "default": 0
   },

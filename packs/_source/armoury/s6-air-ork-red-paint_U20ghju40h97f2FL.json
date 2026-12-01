@@ -1,12 +1,12 @@
 {
   "_id": "U20ghju40h97f2FL",
   "_key": "!items!U20ghju40h97f2FL",
-  "name": "Модификация самолёта орков: Красная краска",
+  "name": "Улучшение самолёта орков: красная краска",
   "type": "modification",
   "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-ork-red-paint",
-    "description": "<p>«Красный летаит быстрей!» — увеличивает Тактическую скорость орочьего самолёта на +3 м и Крейсерскую на +20 км/ч.</p>",
+    "description": "<p>Стандартное; орочьи и трофейные самолёты; сложность +0. Тактическая и крейсерская скорость повышаются на 20%.</p>",
     "gmNotes": "",
     "targetType": "aircraft",
     "slot": "hull",
@@ -22,11 +22,12 @@
       "armourSide": 0,
       "armourRear": 0,
       "manoeuvrability": 0,
-      "tacticalSpeed": 3
+      "tacticalSpeed": 0,
+      "speedMultiplier": 1.2
     },
     "quantity": 1,
-    "weight": 10,
-    "availability": "common",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
@@ -41,12 +42,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "149"
+      "page": "165"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 57200,
+  "sort": 57400,
   "ownership": {
     "default": 0
   },

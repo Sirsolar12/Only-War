@@ -6,7 +6,7 @@
   "img": "systems/only-war/assets/icons/chainsword.svg",
   "system": {
     "slug": "s6-torch",
-    "description": "<p>Пропитанный смолой или прометием факел: освещает 10 м и поджигает цели в рукопашной.</p>",
+    "description": "<p>Можно метнуть на БС×3 м по правилам метания гранат. Потухший или погашенный факел в ближнем бою теряет свойства «Огненное» и «Перегревающееся».</p>",
     "gmNotes": "",
     "weaponClass": "melee",
     "weaponGroup": "lowTech",
@@ -18,8 +18,8 @@
       "full": 0
     },
     "damage": {
-      "formula": "1d5+1",
-      "type": "impact",
+      "formula": "1d10",
+      "type": "energy",
       "addSB": true,
       "maxSB": null
     },
@@ -34,8 +34,14 @@
       "flame": {
         "value": null
       },
+      "ogrynProof": {
+        "value": null
+      },
+      "overheats": {
+        "value": null
+      },
       "primitive": {
-        "value": 6
+        "value": 7
       }
     },
     "lasMode": "standard",
@@ -50,7 +56,7 @@
       "crewIndex": null
     },
     "quantity": 1,
-    "weight": 1,
+    "weight": 2,
     "availability": "ubiquitous",
     "craftsmanship": "common",
     "equipped": false,
@@ -71,7 +77,7 @@
   },
   "effects": [],
   "folder": null,
-  "sort": 51400,
+  "sort": 52300,
   "ownership": {
     "default": 0
   },

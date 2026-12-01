@@ -1,12 +1,12 @@
 {
   "_id": "ZDK7ahFMdVDMDSRW",
   "_key": "!items!ZDK7ahFMdVDMDSRW",
-  "name": "Модификация самолёта: Дополнительное бронирование",
+  "name": "Улучшение самолёта: дополнительное бронирование",
   "type": "modification",
   "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-extra-armour",
-    "description": "<p>Накладные бронеплиты (+2 ОБ на все проекции ценой −2 к тактической скорости и −5 к Маневренности; сбивается при Праведном гневе).</p>",
+    "description": "<p>Стандартное; «Валькирия», «Вендетта», «Стервятник», «Арв»; сложность −10. +4 очка брони на каждой стороне, тактическая скорость −20%, маневренность −10. Любой критический урон (в т. ч. от праведного гнева) в защищённую часть уничтожает доп. броню вместо критического эффекта. Чинить нельзя — только заменять. Доступность и вес в книге не указаны.</p>",
     "gmNotes": "",
     "targetType": "aircraft",
     "slot": "hull",
@@ -18,20 +18,21 @@
       "penDelta": 0,
       "rangeDelta": 0,
       "clipMultiplier": 1,
-      "armourFront": 2,
-      "armourSide": 2,
-      "armourRear": 2,
-      "manoeuvrability": -5,
-      "tacticalSpeed": -2
+      "armourFront": 4,
+      "armourSide": 4,
+      "armourRear": 4,
+      "manoeuvrability": -10,
+      "tacticalSpeed": 0,
+      "speedMultiplier": 0.8
     },
     "quantity": 1,
-    "weight": 350,
-    "availability": "rare",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
     "standardKit": false,
-    "kitPointCost": 14,
+    "kitPointCost": 10,
     "isRelic": false,
     "isTrophy": false,
     "pattern": {
@@ -41,12 +42,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "146"
+      "page": "162"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 55700,
+  "sort": 55900,
   "ownership": {
     "default": 0
   },

@@ -1,12 +1,12 @@
 {
   "_id": "HEi6IhWntc7V6kNV",
   "_key": "!items!HEi6IhWntc7V6kNV",
-  "name": "Модификация самолёта: Приметная раскраска",
+  "name": "Улучшение самолёта: приметная раскраска",
   "type": "modification",
   "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-distinctive-livery",
-    "description": "<p>Яркая эмблема эскадрильи («Акулий оскал», «Охотники» и др.): повышает боевой дух союзной пехоты внизу (+10 против Страха).</p>",
+    "description": "<p>Стандартное; любой самолёт; сложность +50. Действует вместе с отметками за убийства («Враги Империума», стр. 156; каждый сбитый самолёт засчитывается за десять убитых). Против врагов, по которым у лётчиков достаточно отметок: «Охотники» — враги получают −10 к тестам подавления огнём; «Убийцы» — −10 к их тестам Дальнего боя против этих самолётов; «Истребители» — самолёты получают «Страх (1)». Доступность и вес в книге не указаны.</p>",
     "gmNotes": "",
     "targetType": "aircraft",
     "slot": "hull",
@@ -22,16 +22,17 @@
       "armourSide": 0,
       "armourRear": 0,
       "manoeuvrability": 0,
-      "tacticalSpeed": 0
+      "tacticalSpeed": 0,
+      "speedMultiplier": 1
     },
     "quantity": 1,
-    "weight": 5,
-    "availability": "ubiquitous",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
     "standardKit": false,
-    "kitPointCost": 2,
+    "kitPointCost": 3,
     "isRelic": false,
     "isTrophy": false,
     "pattern": {
@@ -41,12 +42,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "148"
+      "page": "163"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 56400,
+  "sort": 56600,
   "ownership": {
     "default": 0
   },

@@ -1,12 +1,12 @@
 {
   "_id": "J1AlZeSksRoDli6L",
   "_key": "!items!J1AlZeSksRoDli6L",
-  "name": "Модификация самолёта орков: Оборонительные огнемёты",
+  "name": "Улучшение самолёта орков: оборонительные огнемёты",
   "type": "modification",
   "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-ork-belcha-jets",
-    "description": "<p>Кормовые сопла выбрасывают сноп пламени в любого перехватчика, осмелившегося «Сесть на хвост» орочьей машине!</p>",
+    "description": "<p>Орочьи и трофейные самолёты; сложность +0. При вираже или таране командир или пилот поражает всех в 5 м от корпуса (кроме находящихся внутри техники и самой техники) одним попаданием: оборонительный огнемёт (лёгкое, 2к10 Э, ББ 0, Маг 1к5, Огненное, Распыляющее, Дымовое (2)) или оборонительная мельта-горелка (лёгкое, 2к10+10 Э, ББ 12, Маг 1к5, Мельта, Перегревающееся).</p>",
     "gmNotes": "",
     "targetType": "aircraft",
     "slot": "other",
@@ -22,11 +22,12 @@
       "armourSide": 0,
       "armourRear": 0,
       "manoeuvrability": 0,
-      "tacticalSpeed": 0
+      "tacticalSpeed": 0,
+      "speedMultiplier": 1
     },
     "quantity": 1,
-    "weight": 90,
-    "availability": "rare",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
@@ -41,12 +42,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "149"
+      "page": "165"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 57400,
+  "sort": 57600,
   "ownership": {
     "default": 0
   },

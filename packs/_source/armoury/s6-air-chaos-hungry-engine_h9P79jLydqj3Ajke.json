@@ -1,12 +1,12 @@
 {
   "_id": "h9P79jLydqj3Ajke",
   "_key": "!items!h9P79jLydqj3Ajke",
-  "name": "Модификация самолёта Хаоса: Голодный двигатель",
+  "name": "Улучшение самолёта Хаоса: голодный двигатель",
   "type": "modification",
   "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-chaos-hungry-engine",
-    "description": "<p>Одержимая турбина пожирает души и кровь, увеличивая Тактическую скорость на +4 и давая бесплатный «Форсаж».</p>",
+    "description": "<p>Стандартное; любые самолёты; сложность +0. Вместо манёвра или стрельбы пилот наносит себе 1к5 ран (без брони и бонуса Выносливости) — самолёт получает «Форсаж» на один раунд. Можно каждый ход; при нескольких членах экипажа жертву приносит каждый.</p>",
     "gmNotes": "",
     "targetType": "aircraft",
     "slot": "engine",
@@ -22,11 +22,12 @@
       "armourSide": 0,
       "armourRear": 0,
       "manoeuvrability": 0,
-      "tacticalSpeed": 4
+      "tacticalSpeed": 0,
+      "speedMultiplier": 1
     },
     "quantity": 1,
-    "weight": 100,
-    "availability": "veryRare",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
@@ -41,12 +42,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "148"
+      "page": "164"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 56700,
+  "sort": 56900,
   "ownership": {
     "default": 0
   },

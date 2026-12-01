@@ -1,12 +1,12 @@
 {
   "_id": "oBTMBmPEzBrQAJ5c",
   "_key": "!items!oBTMBmPEzBrQAJ5c",
-  "name": "Модификация самолёта Хаоса: Жертвы",
+  "name": "Улучшение самолёта Хаоса: жертвы",
   "type": "modification",
   "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-chaos-sacrifices",
-    "description": "<p>Прикованные к фюзеляжу пленники умиротворяют губительные силы, позволяя перебрасывать критические повреждения машины.</p>",
+    "description": "<p>Стандартное; любые самолёты (чем больше самолёт, тем больше жертв); сложность +10. Психосилы, психические феномены и прорывы Варпа, нацеленные на самолёт или пилота, срабатывают на прикованную жертву. Потратив манёвр или стрельбу и убив жертву, пилот/командир даёт орудиям «Максимальный режим» на ход, либо устраняет любую поломку (кроме «Техника уничтожена»), либо снимает один уровень усталости.</p>",
     "gmNotes": "",
     "targetType": "aircraft",
     "slot": "hull",
@@ -22,11 +22,12 @@
       "armourSide": 0,
       "armourRear": 0,
       "manoeuvrability": 0,
-      "tacticalSpeed": 0
+      "tacticalSpeed": 0,
+      "speedMultiplier": 1
     },
     "quantity": 1,
-    "weight": 80,
-    "availability": "rare",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
@@ -41,12 +42,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "149"
+      "page": "164"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 56900,
+  "sort": 57100,
   "ownership": {
     "default": 0
   },

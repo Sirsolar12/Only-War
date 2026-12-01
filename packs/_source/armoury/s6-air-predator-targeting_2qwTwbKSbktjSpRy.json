@@ -1,18 +1,18 @@
 {
   "_id": "2qwTwbKSbktjSpRy",
   "_key": "!items!2qwTwbKSbktjSpRy",
-  "name": "Модификация самолёта: Прицельная система хищника",
+  "name": "Улучшение самолёта: прицельная система хищника",
   "type": "modification",
   "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-predator-targeting",
-    "description": "<p>Изначально встроенный баллистический когитатор перехватчика: даёт +10 к тестам Дальнего боя курсовым вооружением по воздушным целям.</p>",
+    "description": "<p>Любой самолёт; сложность −20. Пилот не получает штрафов от темноты и получает +20 к основанным на зрении тестам Восприятия в тёмное время суток. Изначально встроенное: нельзя установить, самолёт должен обладать им с самого начала (решает ведущий). Доступность и вес в книге не указаны.</p>",
     "gmNotes": "",
     "targetType": "aircraft",
     "slot": "avionics",
     "allowedWeaponClasses": [],
     "modifiers": {
-      "hitBonus": 10,
+      "hitBonus": 0,
       "singleShotBonus": 0,
       "damageDelta": 0,
       "penDelta": 0,
@@ -22,16 +22,17 @@
       "armourSide": 0,
       "armourRear": 0,
       "manoeuvrability": 0,
-      "tacticalSpeed": 0
+      "tacticalSpeed": 0,
+      "speedMultiplier": 1
     },
     "quantity": 1,
-    "weight": 35,
-    "availability": "veryRare",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
     "standardKit": false,
-    "kitPointCost": 20,
+    "kitPointCost": 15,
     "isRelic": false,
     "isTrophy": false,
     "pattern": {
@@ -41,12 +42,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "148"
+      "page": "163"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 56500,
+  "sort": 56700,
   "ownership": {
     "default": 0
   },

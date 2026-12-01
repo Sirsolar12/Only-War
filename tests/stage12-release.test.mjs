@@ -41,7 +41,7 @@ test("Stage 12 (v1.0.0): Bespoke Grimdark SVG Icons across all 1,441 compendium 
       }
     }
   }
-  assert.equal(docCount, 1441);
+  assert.equal(docCount, 1443);
   assert.equal(orderEffectsCount, 166);
 });
 

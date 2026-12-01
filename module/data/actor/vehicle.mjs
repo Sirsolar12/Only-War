@@ -178,6 +178,7 @@ export default class VehicleData extends foundry.abstract.TypeDataModel {
     let rearBonus = 0;
     let manoeuvrabilityBonus = 0;
     let tacticalSpeedBonus = 0;
+    let speedMultiplier = 1;
 
     for (const item of this.parent?.items ?? []) {
       if (item.type !== "modification" || !item.system?.equipped) continue;
@@ -188,6 +189,7 @@ export default class VehicleData extends foundry.abstract.TypeDataModel {
       rearBonus += Number(mods.armourRear ?? 0);
       manoeuvrabilityBonus += Number(mods.manoeuvrability ?? 0);
       tacticalSpeedBonus += Number(mods.tacticalSpeed ?? 0);
+      speedMultiplier *= Number(mods.speedMultiplier ?? 1) || 1;
     }
 
     const loss = this.damage?.armourLoss ?? {};
@@ -202,11 +204,11 @@ export default class VehicleData extends foundry.abstract.TypeDataModel {
       || faults.motiveDestroyed || faults.vehicleDestroyed;
     this.speed.effectiveTactical = cannotMove
       ? 0
-      : Math.max(0, this.speed.tactical + tacticalSpeedBonus - (this.damage?.tacticalSpeedLoss ?? 0));
+      : Math.max(0, Math.floor((this.speed.tactical + tacticalSpeedBonus) * speedMultiplier) - (this.damage?.tacticalSpeedLoss ?? 0));
     // «Ходовая часть сломана» halves cruising speed (Core p. 276).
     this.speed.effectiveCruising = cannotMove
       ? 0
-      : (faults.motiveCrippled ? Math.floor(this.speed.cruising / 2) : this.speed.cruising);
+      : Math.floor((faults.motiveCrippled ? this.speed.cruising / 2 : this.speed.cruising) * speedMultiplier);
 
     // Damage state (Core p. 275): light ≤ half SI lost; heavy > half lost (no Critical Damage) → −10 Operate;
     // critical (any Critical Damage) → −20 Operate. «Последствия пожара» adds a further −10.

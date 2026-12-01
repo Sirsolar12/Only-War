@@ -1,12 +1,12 @@
 {
   "_id": "OB47yKZlx3PhxTyL",
   "_key": "!items!OB47yKZlx3PhxTyL",
-  "name": "Модификация самолёта: Мельта-заряд",
+  "name": "Улучшение самолёта: мельта-заряд",
   "type": "modification",
   "img": "systems/only-war/assets/icons/weapon-mod.svg",
   "system": {
     "slug": "s6-air-melta-cutter",
-    "description": "<p>Аварийный пиро-мельта-заряд для мгновенного уничтожения секретных когитаторов сбитой машины или прожигания фонаря кабины.</p>",
+    "description": "<p>Стандартное; любой самолёт; сложность +10. Пилот в кабине свободным действием активирует заряд; взрыв через 1, 2 или 3 раунда (по выбору). После взрыва самолёт немедленно терпит крушение (базовая книга, стр. 271). Доступность и вес в книге не указаны.</p>",
     "gmNotes": "",
     "targetType": "aircraft",
     "slot": "other",
@@ -22,11 +22,12 @@
       "armourSide": 0,
       "armourRear": 0,
       "manoeuvrability": 0,
-      "tacticalSpeed": 0
+      "tacticalSpeed": 0,
+      "speedMultiplier": 1
     },
     "quantity": 1,
-    "weight": 25,
-    "availability": "rare",
+    "weight": 0,
+    "availability": "average",
     "craftsmanship": "common",
     "equipped": false,
     "stowed": false,
@@ -41,12 +42,12 @@
     },
     "source": {
       "book": "brothers",
-      "page": "147"
+      "page": "163"
     }
   },
   "effects": [],
   "folder": null,
-  "sort": 56100,
+  "sort": 56300,
   "ownership": {
     "default": 0
   },
