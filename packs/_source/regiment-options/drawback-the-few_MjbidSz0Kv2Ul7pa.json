@@ -6,6 +6,10 @@
   "img": "icons/svg/shield.svg",
   "system": {
     "slug": "drawback-the-few",
+    "source": {
+      "book": "core",
+      "page": "62"
+    },
     "description": "<p>Даёт +5 очков создания полка. Пополнения для замены павших товарищей требуют сложного (-20) теста снабжения.</p>",
     "gmNotes": "",
     "optionType": "drawback",
@@ -29,11 +33,7 @@
     "traits": [],
     "kitItems": [],
     "kitPointsBonus": 0,
-    "grantsFavouredWeapon": false,
-    "source": {
-      "book": "core",
-      "page": "62"
-    }
+    "grantsFavouredWeapon": false
   },
   "effects": [],
   "folder": null,
@@ -48,7 +48,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

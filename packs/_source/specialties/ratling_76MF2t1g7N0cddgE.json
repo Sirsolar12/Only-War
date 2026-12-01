@@ -6,6 +6,10 @@
   "img": "icons/svg/combat.svg",
   "system": {
     "slug": "ratling",
+    "source": {
+      "book": "core",
+      "page": "90"
+    },
     "description": "<p>Низкорослый нелюдь-снайпер (+10 Вос, +10 Тов, -10 Вын), непревзойдённый стрелок и полковой добытчик.</p>",
     "gmNotes": "",
     "tier": "support",
@@ -67,11 +71,7 @@
           "Чуткий сон"
         ]
       }
-    ],
-    "source": {
-      "book": "core",
-      "page": "90"
-    }
+    ]
   },
   "effects": [],
   "folder": null,
@@ -86,7 +86,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

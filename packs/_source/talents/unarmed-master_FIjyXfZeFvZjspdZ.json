@@ -6,6 +6,10 @@
   "img": "icons/svg/upgrade.svg",
   "system": {
     "slug": "unarmed-master",
+    "source": {
+      "book": "core",
+      "page": "130-150"
+    },
     "description": "<p>Атаки голыми руками наносят 1к10 + БС урона и теряют особенность «Примитивное».</p>",
     "gmNotes": "",
     "tier": 2,
@@ -18,11 +22,7 @@
     "stackable": false,
     "rank": 1,
     "grantedFree": false,
-    "xpPaid": null,
-    "source": {
-      "book": "core",
-      "page": "130-150"
-    }
+    "xpPaid": null
   },
   "effects": [],
   "folder": null,
@@ -37,7 +37,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

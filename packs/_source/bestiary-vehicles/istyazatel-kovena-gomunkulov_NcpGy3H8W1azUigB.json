@@ -141,6 +141,10 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "slug": "poisoned-blades",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Отравленные хирургические клинки</p>",
         "gmNotes": "",
         "weaponClass": "melee",
@@ -195,10 +199,6 @@
           "worldName": "",
           "merits": [],
           "flaws": []
-        },
-        "source": {
-          "book": "core",
-          "page": "352-395"
         }
       },
       "effects": [],
@@ -214,7 +214,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -228,6 +228,10 @@
       "img": "icons/svg/shield.svg",
       "system": {
         "slug": "armour",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Искорёженная плоть и костяные пластины</p>",
         "gmNotes": "",
         "armourType": "mundane",
@@ -270,10 +274,6 @@
           "worldName": "",
           "merits": [],
           "flaws": []
-        },
-        "source": {
-          "book": "core",
-          "page": "352-395"
         }
       },
       "effects": [],
@@ -289,7 +289,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -303,17 +303,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-t",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Сверхъестественная Выносливость (+2)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 2,
         "targetCharacteristic": "t",
-        "specialization": "",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "specialization": ""
       },
       "effects": [],
       "folder": null,
@@ -328,7 +328,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -342,17 +342,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "fear",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Страх (1)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 1,
         "targetCharacteristic": "",
-        "specialization": "",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "specialization": ""
       },
       "effects": [],
       "folder": null,
@@ -367,7 +367,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -387,7 +387,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

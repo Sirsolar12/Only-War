@@ -141,6 +141,10 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "slug": "klaive",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Клейв Инкуба</p>",
         "gmNotes": "",
         "weaponClass": "melee",
@@ -201,10 +205,6 @@
           "worldName": "",
           "merits": [],
           "flaws": []
-        },
-        "source": {
-          "book": "core",
-          "page": "352-395"
         }
       },
       "effects": [],
@@ -220,7 +220,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -234,6 +234,10 @@
       "img": "icons/svg/shield.svg",
       "system": {
         "slug": "armour",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Воинский доспех Инкуба</p>",
         "gmNotes": "",
         "armourType": "power",
@@ -276,10 +280,6 @@
           "worldName": "",
           "merits": [],
           "flaws": []
-        },
-        "source": {
-          "book": "core",
-          "page": "352-395"
         }
       },
       "effects": [],
@@ -295,7 +295,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -309,6 +309,10 @@
       "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-parry-base",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Парирование</p>",
         "gmNotes": "",
         "key": "parry",
@@ -322,11 +326,7 @@
         "bonus": 0,
         "descriptors": [],
         "grantedFree": true,
-        "xpPaid": 0,
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "xpPaid": 0
       },
       "effects": [],
       "folder": null,
@@ -341,7 +341,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -355,6 +355,10 @@
       "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-dodge-base",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Уклонение</p>",
         "gmNotes": "",
         "key": "dodge",
@@ -368,11 +372,7 @@
         "bonus": 0,
         "descriptors": [],
         "grantedFree": true,
-        "xpPaid": 0,
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "xpPaid": 0
       },
       "effects": [],
       "folder": null,
@@ -387,7 +387,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -401,17 +401,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-ag",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Сверхъестественная Ловкость (+2)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 2,
         "targetCharacteristic": "ag",
-        "specialization": "",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "specialization": ""
       },
       "effects": [],
       "folder": null,
@@ -426,7 +426,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -440,17 +440,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "dark-sight",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Ночное зрение</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": "",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "specialization": ""
       },
       "effects": [],
       "folder": null,
@@ -465,7 +465,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -485,7 +485,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

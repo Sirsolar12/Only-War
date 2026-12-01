@@ -6,6 +6,10 @@
   "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "levitation",
+    "source": {
+      "book": "core",
+      "page": "231"
+    },
     "description": "<p>Псайкер отрывается от земли и получает особенность «Летун (2 × ПР)», а также «Мягкое падение» при завершении действия.</p>",
     "gmNotes": "",
     "discipline": "telekinesis",
@@ -36,10 +40,6 @@
       "penetration": 0,
       "penPerPR": 0,
       "qualities": {}
-    },
-    "source": {
-      "book": "core",
-      "page": "231"
     }
   },
   "effects": [],
@@ -55,7 +55,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

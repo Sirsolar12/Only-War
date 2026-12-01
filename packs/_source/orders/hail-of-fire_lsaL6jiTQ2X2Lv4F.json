@@ -6,6 +6,10 @@
   "img": "icons/svg/horn.svg",
   "system": {
     "slug": "hail-of-fire",
+    "source": {
+      "book": "core",
+      "page": "82"
+    },
     "description": "<p>В контакте с товарищем все цели, атакованные Стрелком в этом ходу, обязаны пройти средний (+0) тест на подавление огнём.</p>",
     "gmNotes": "",
     "orderType": "comrade",
@@ -22,11 +26,7 @@
     "prerequisites": "Специальность: Стрелок",
     "active": false,
     "grantedFree": false,
-    "xpPaid": null,
-    "source": {
-      "book": "core",
-      "page": "82"
-    }
+    "xpPaid": null
   },
   "effects": [],
   "folder": null,
@@ -41,7 +41,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

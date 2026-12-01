@@ -6,6 +6,10 @@
   "img": "icons/svg/horn.svg",
   "system": {
     "slug": "righteous-oration",
+    "source": {
+      "book": "core",
+      "page": "86"
+    },
     "description": "<p>Раз за сцену товарищ читает литании: все слышащие его ИП перебрасывают броски урона в следующем раунде.</p>",
     "gmNotes": "",
     "orderType": "comrade",
@@ -22,11 +26,7 @@
     "prerequisites": "Специальность: Священник Министорума",
     "active": false,
     "grantedFree": false,
-    "xpPaid": null,
-    "source": {
-      "book": "core",
-      "page": "86"
-    }
+    "xpPaid": null
   },
   "effects": [],
   "folder": null,
@@ -41,7 +41,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

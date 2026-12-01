@@ -6,17 +6,17 @@
   "img": "icons/svg/gears.svg",
   "system": {
     "slug": "rugged",
+    "source": {
+      "book": "core",
+      "page": "208"
+    },
     "description": "<p>Неприхотливая конструкция даёт бонус +20 ко всем тестам ремонта машины.</p>",
     "gmNotes": "",
     "category": "vehicle",
     "hasRating": false,
     "rating": null,
     "targetCharacteristic": "",
-    "specialization": "",
-    "source": {
-      "book": "core",
-      "page": "208"
-    }
+    "specialization": ""
   },
   "effects": [],
   "folder": null,
@@ -31,7 +31,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

@@ -141,6 +141,10 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "slug": "grot-blasta",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Самопал грота</p>",
         "gmNotes": "",
         "weaponClass": "pistol",
@@ -195,10 +199,6 @@
           "worldName": "",
           "merits": [],
           "flaws": []
-        },
-        "source": {
-          "book": "core",
-          "page": "352-395"
         }
       },
       "effects": [],
@@ -214,7 +214,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -228,6 +228,10 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "slug": "shiv",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Заточка</p>",
         "gmNotes": "",
         "weaponClass": "melee",
@@ -282,10 +286,6 @@
           "worldName": "",
           "merits": [],
           "flaws": []
-        },
-        "source": {
-          "book": "core",
-          "page": "352-395"
         }
       },
       "effects": [],
@@ -301,7 +301,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -315,6 +315,10 @@
       "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-stealth-base",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Скрытность</p>",
         "gmNotes": "",
         "key": "stealth",
@@ -328,11 +332,7 @@
         "bonus": 0,
         "descriptors": [],
         "grantedFree": true,
-        "xpPaid": 0,
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "xpPaid": 0
       },
       "effects": [],
       "folder": null,
@@ -347,7 +347,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -361,6 +361,10 @@
       "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-dodge-base",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Уклонение</p>",
         "gmNotes": "",
         "key": "dodge",
@@ -374,11 +378,7 @@
         "bonus": 0,
         "descriptors": [],
         "grantedFree": true,
-        "xpPaid": 0,
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "xpPaid": 0
       },
       "effects": [],
       "folder": null,
@@ -393,7 +393,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -407,17 +407,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "size",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Размер (3)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 3,
         "targetCharacteristic": "",
-        "specialization": "",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "specialization": ""
       },
       "effects": [],
       "folder": null,
@@ -432,7 +432,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -452,7 +452,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

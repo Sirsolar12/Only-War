@@ -6,6 +6,10 @@
   "img": "icons/svg/chest.svg",
   "system": {
     "slug": "promethium-canister",
+    "source": {
+      "book": "core",
+      "page": "194-196"
+    },
     "description": "<p>Топливный бак очищенного прометия для огнемётов.</p>",
     "gmNotes": "",
     "ammoType": "standard",
@@ -39,10 +43,6 @@
       "worldName": "",
       "merits": [],
       "flaws": []
-    },
-    "source": {
-      "book": "core",
-      "page": "194-196"
     }
   },
   "effects": [],
@@ -58,7 +58,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

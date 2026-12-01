@@ -6,6 +6,10 @@
   "img": "icons/svg/shield.svg",
   "system": {
     "slug": "hive-world",
+    "source": {
+      "book": "core",
+      "page": "52"
+    },
     "description": "<p><strong>Привычка к толпе:</strong> толпа не считается пересечённой местностью.</p><p><strong>Привязанный к улью:</strong> -10 на тесты Выживания вне искусственных сооружений.</p><p><strong>Стартовые раны:</strong> -1.</p>",
     "gmNotes": "",
     "optionType": "homeWorld",
@@ -45,11 +49,7 @@
     "traits": [],
     "kitItems": [],
     "kitPointsBonus": 0,
-    "grantsFavouredWeapon": false,
-    "source": {
-      "book": "core",
-      "page": "52"
-    }
+    "grantsFavouredWeapon": false
   },
   "effects": [],
   "folder": null,
@@ -64,7 +64,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

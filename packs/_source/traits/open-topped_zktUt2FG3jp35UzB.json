@@ -6,17 +6,17 @@
   "img": "icons/svg/gears.svg",
   "system": {
     "slug": "open-topped",
+    "source": {
+      "book": "core",
+      "page": "207"
+    },
     "description": "<p>Пассажиры могут вести огонь из личного оружия, но уязвимы для объявленных выстрелов, Взрывов и Распыления.</p>",
     "gmNotes": "",
     "category": "vehicle",
     "hasRating": false,
     "rating": null,
     "targetCharacteristic": "",
-    "specialization": "",
-    "source": {
-      "book": "core",
-      "page": "207"
-    }
+    "specialization": ""
   },
   "effects": [],
   "folder": null,
@@ -31,7 +31,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

@@ -122,6 +122,10 @@
       "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "turret-multilaser",
+        "source": {
+          "book": "core",
+          "page": "210-217"
+        },
         "description": "<p>Бортовое орудие «Башенный мультилазер».</p>",
         "gmNotes": "",
         "weaponClass": "mounted",
@@ -178,10 +182,6 @@
           "worldName": "",
           "merits": [],
           "flaws": []
-        },
-        "source": {
-          "book": "core",
-          "page": "210-217"
         }
       },
       "effects": [],
@@ -197,7 +197,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -211,6 +211,10 @@
       "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "hull-heavy-bolter",
+        "source": {
+          "book": "core",
+          "page": "210-217"
+        },
         "description": "<p>Бортовое орудие «Курсовой тяжёлый болтер».</p>",
         "gmNotes": "",
         "weaponClass": "mounted",
@@ -267,10 +271,6 @@
           "worldName": "",
           "merits": [],
           "flaws": []
-        },
-        "source": {
-          "book": "core",
-          "page": "210-217"
         }
       },
       "effects": [],
@@ -286,7 +286,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -300,6 +300,10 @@
       "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "lasgun-arrays",
+        "source": {
+          "book": "core",
+          "page": "210-217"
+        },
         "description": "<p>Бортовое орудие «Бортовые лазганные установки (x6)».</p>",
         "gmNotes": "",
         "weaponClass": "mounted",
@@ -357,10 +361,6 @@
           "worldName": "",
           "merits": [],
           "flaws": []
-        },
-        "source": {
-          "book": "core",
-          "page": "210-217"
         }
       },
       "effects": [],
@@ -376,7 +376,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -390,17 +390,17 @@
       "img": "icons/svg/gears.svg",
       "system": {
         "slug": "tracked-vehicle",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Гусеничная техника</p>",
         "gmNotes": "",
         "category": "vehicle",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": "",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "specialization": ""
       },
       "effects": [],
       "folder": null,
@@ -415,7 +415,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -429,17 +429,17 @@
       "img": "icons/svg/gears.svg",
       "system": {
         "slug": "enclosed",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Закрытый</p>",
         "gmNotes": "",
         "category": "vehicle",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": "",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "specialization": ""
       },
       "effects": [],
       "folder": null,
@@ -454,7 +454,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -468,17 +468,17 @@
       "img": "icons/svg/gears.svg",
       "system": {
         "slug": "amphibious",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Амфибия</p>",
         "gmNotes": "",
         "category": "vehicle",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": "",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "specialization": ""
       },
       "effects": [],
       "folder": null,
@@ -493,7 +493,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -513,7 +513,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

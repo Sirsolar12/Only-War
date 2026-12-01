@@ -6,6 +6,10 @@
   "img": "icons/svg/skull.svg",
   "system": {
     "slug": "disorder-visions-severe",
+    "source": {
+      "book": "core",
+      "page": "305"
+    },
     "description": "<p>Яркие слуховые и зрительные галлюцинации в бою: тест СВ или штраф -20 к восприятию реальности.</p>",
     "gmNotes": "",
     "injuryType": "mentalDisorder",
@@ -14,11 +18,7 @@
     "damageType": "",
     "durationText": "",
     "healed": false,
-    "permanent": false,
-    "source": {
-      "book": "core",
-      "page": "305"
-    }
+    "permanent": false
   },
   "effects": [],
   "folder": null,
@@ -33,7 +33,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

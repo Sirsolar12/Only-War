@@ -6,6 +6,10 @@
   "img": "icons/svg/horn.svg",
   "system": {
     "slug": "servo-arm-assist",
+    "source": {
+      "book": "core",
+      "page": "94"
+    },
     "description": "<p>Вместе с сервитором Техножрец получает +10 ко всем тестам «Технологии» для ремонта и тратит на них вдвое меньше времени.</p>",
     "gmNotes": "",
     "orderType": "servitorDirective",
@@ -22,11 +26,7 @@
     "prerequisites": "Специальность: Техножрец-машиновед",
     "active": false,
     "grantedFree": false,
-    "xpPaid": null,
-    "source": {
-      "book": "core",
-      "page": "94"
-    }
+    "xpPaid": null
   },
   "effects": [],
   "folder": null,
@@ -41,7 +41,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

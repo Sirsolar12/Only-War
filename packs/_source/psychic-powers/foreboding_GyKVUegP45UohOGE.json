@@ -6,6 +6,10 @@
   "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "foreboding",
+    "source": {
+      "book": "core",
+      "page": "227"
+    },
     "description": "<p>В качестве Реакции на вражескую атаку позволяет уклониться от удара с использованием теста Прорицания (+10 Восприятие) вместо Уклонения.</p>",
     "gmNotes": "",
     "discipline": "divination",
@@ -36,10 +40,6 @@
       "penetration": 0,
       "penPerPR": 0,
       "qualities": {}
-    },
-    "source": {
-      "book": "core",
-      "page": "227"
     }
   },
   "effects": [],
@@ -55,7 +55,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

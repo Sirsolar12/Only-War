@@ -6,6 +6,10 @@
   "img": "icons/svg/shield.svg",
   "system": {
     "slug": "drop-troops",
+    "source": {
+      "book": "core",
+      "page": "56"
+    },
     "description": "<p>Узкоспециализированные воздушно-десантные части, высаживающиеся на гравишютах глубоко в тыл врага.</p>",
     "gmNotes": "",
     "optionType": "regimentType",
@@ -41,11 +45,7 @@
       "Дымовая граната x2"
     ],
     "kitPointsBonus": 0,
-    "grantsFavouredWeapon": false,
-    "source": {
-      "book": "core",
-      "page": "56"
-    }
+    "grantsFavouredWeapon": false
   },
   "effects": [],
   "folder": null,
@@ -60,7 +60,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

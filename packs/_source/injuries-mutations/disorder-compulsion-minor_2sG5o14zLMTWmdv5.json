@@ -6,6 +6,10 @@
   "img": "icons/svg/skull.svg",
   "system": {
     "slug": "disorder-compulsion-minor",
+    "source": {
+      "book": "core",
+      "page": "305"
+    },
     "description": "<p>Ритуал чистки оружия, пересчёта патронов или молитв: средний (+0) тест СВ, чтобы воздержаться (-10 ко всем тестам при невозможности).</p>",
     "gmNotes": "",
     "injuryType": "mentalDisorder",
@@ -14,11 +18,7 @@
     "damageType": "",
     "durationText": "",
     "healed": false,
-    "permanent": false,
-    "source": {
-      "book": "core",
-      "page": "305"
-    }
+    "permanent": false
   },
   "effects": [],
   "folder": null,
@@ -33,7 +33,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

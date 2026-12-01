@@ -6,17 +6,17 @@
   "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "clumsy-abhuman",
+    "source": {
+      "book": "core",
+      "page": "88"
+    },
     "description": "<p>Огрин не может пользоваться оружием обычного человеческого размера без особенности «Огриноустойчивое» (-20 к тонким манипуляциям).</p>",
     "gmNotes": "",
     "category": "creature",
     "hasRating": false,
     "rating": null,
     "targetCharacteristic": "",
-    "specialization": "",
-    "source": {
-      "book": "core",
-      "page": "88"
-    }
+    "specialization": ""
   },
   "effects": [],
   "folder": null,
@@ -31,7 +31,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

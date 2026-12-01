@@ -6,6 +6,10 @@
   "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "fire-shield",
+    "source": {
+      "book": "core",
+      "page": "225"
+    },
     "description": "<p>Создаёт стену ревущего огня длиной до 3 × ПР м и высотой 3 м, дающую укрытие и поджигающую каждого, кто попытается пересечь её.</p>",
     "gmNotes": "",
     "discipline": "pyromancy",
@@ -36,10 +40,6 @@
       "penetration": 0,
       "penPerPR": 0,
       "qualities": {}
-    },
-    "source": {
-      "book": "core",
-      "page": "225"
     }
   },
   "effects": [],
@@ -55,7 +55,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

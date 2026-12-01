@@ -6,6 +6,10 @@
   "img": "icons/svg/item-bag.svg",
   "system": {
     "slug": "filtration-plugs",
+    "source": {
+      "book": "core",
+      "page": "199-203"
+    },
     "description": "<p>Носовые фильтры дают +20 к Выносливости против газов и пыли.</p>",
     "gmNotes": "",
     "gearCategory": "survival",
@@ -31,10 +35,6 @@
       "worldName": "",
       "merits": [],
       "flaws": []
-    },
-    "source": {
-      "book": "core",
-      "page": "199-203"
     }
   },
   "effects": [],
@@ -50,7 +50,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

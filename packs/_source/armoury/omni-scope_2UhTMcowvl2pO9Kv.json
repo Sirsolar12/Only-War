@@ -6,6 +6,10 @@
   "img": "icons/svg/wrench.svg",
   "system": {
     "slug": "omni-scope",
+    "source": {
+      "book": "core",
+      "page": "191-194"
+    },
     "description": "<p>Совмещает оптический, лазерный и тепловизионный прицелы в едином корпусе.</p>",
     "gmNotes": "",
     "targetType": "weapon",
@@ -40,10 +44,6 @@
       "worldName": "",
       "merits": [],
       "flaws": []
-    },
-    "source": {
-      "book": "core",
-      "page": "191-194"
     }
   },
   "effects": [],
@@ -59,7 +59,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

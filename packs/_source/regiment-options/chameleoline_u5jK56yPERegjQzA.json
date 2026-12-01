@@ -6,6 +6,10 @@
   "img": "icons/svg/shield.svg",
   "system": {
     "slug": "chameleoline",
+    "source": {
+      "book": "core",
+      "page": "61"
+    },
     "description": "<p>Полк оснащён хамелеолиновыми плащами или маскировочным покрытием брони (+20 к Скрытности).</p>",
     "gmNotes": "",
     "optionType": "equipmentDoctrine",
@@ -31,11 +35,7 @@
       "Хамелеолиновый плащ"
     ],
     "kitPointsBonus": 0,
-    "grantsFavouredWeapon": false,
-    "source": {
-      "book": "core",
-      "page": "61"
-    }
+    "grantsFavouredWeapon": false
   },
   "effects": [],
   "folder": null,
@@ -50,7 +50,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

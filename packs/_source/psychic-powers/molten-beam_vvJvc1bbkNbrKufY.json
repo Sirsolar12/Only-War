@@ -6,6 +6,10 @@
   "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "molten-beam",
+    "source": {
+      "book": "core",
+      "page": "226"
+    },
     "description": "<p>Ослепительный луч плазмы плавит танковую броню: 1к10 + 5 + (2 × ПР) энергетического урона, ББ = 3 × ПР, «Мельта».</p>",
     "gmNotes": "",
     "discipline": "pyromancy",
@@ -43,10 +47,6 @@
           "value": null
         }
       }
-    },
-    "source": {
-      "book": "core",
-      "page": "226"
     }
   },
   "effects": [],
@@ -62,7 +62,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

@@ -6,6 +6,10 @@
   "img": "icons/svg/shield.svg",
   "system": {
     "slug": "death-world",
+    "source": {
+      "book": "core",
+      "page": "50"
+    },
     "description": "<p><strong>Неграмотные:</strong> говорят на Низком готике, но не умеют читать и писать без изучения умения.</p><p><strong>Недоверие к чужакам:</strong> штраф -10 на социальные тесты в официальной обстановке и с чужаками.</p><p><strong>Стартовые раны:</strong> +2.</p>",
     "gmNotes": "",
     "optionType": "homeWorld",
@@ -43,11 +47,7 @@
     "traits": [],
     "kitItems": [],
     "kitPointsBonus": 0,
-    "grantsFavouredWeapon": false,
-    "source": {
-      "book": "core",
-      "page": "50"
-    }
+    "grantsFavouredWeapon": false
   },
   "effects": [],
   "folder": null,
@@ -62,7 +62,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

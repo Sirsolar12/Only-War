@@ -6,6 +6,10 @@
   "img": "icons/svg/aura.svg",
   "system": {
     "slug": "refractor-field",
+    "source": {
+      "book": "core",
+      "page": "198"
+    },
     "description": "<p>Генератор энергетического ореола с Защитным рейтингом 30 (перегрузка на 01–10).</p>",
     "gmNotes": "",
     "armourType": "forceField",
@@ -48,10 +52,6 @@
       "worldName": "",
       "merits": [],
       "flaws": []
-    },
-    "source": {
-      "book": "core",
-      "page": "198"
     }
   },
   "effects": [],
@@ -67,7 +67,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

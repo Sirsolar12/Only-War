@@ -6,6 +6,10 @@
   "img": "icons/svg/skull.svg",
   "system": {
     "slug": "malignancy-decayed-mind",
+    "source": {
+      "book": "core",
+      "page": "307"
+    },
     "description": "<p>Порча разъедает рассудок: Интеллект снижается на 1к10.</p>",
     "gmNotes": "",
     "injuryType": "malignancy",
@@ -14,11 +18,7 @@
     "damageType": "",
     "durationText": "",
     "healed": false,
-    "permanent": true,
-    "source": {
-      "book": "core",
-      "page": "307"
-    }
+    "permanent": true
   },
   "effects": [],
   "folder": null,
@@ -33,7 +33,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

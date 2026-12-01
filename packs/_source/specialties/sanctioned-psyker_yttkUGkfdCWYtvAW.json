@@ -6,6 +6,10 @@
   "img": "icons/svg/combat.svg",
   "system": {
     "slug": "sanctioned-psyker",
+    "source": {
+      "book": "core",
+      "page": "92"
+    },
     "description": "<p>Одарённый санкционат Схоластики Псайкана (Пси-рейтинг 2 и психосилы на сумму до 400 ОО).</p>",
     "gmNotes": "",
     "tier": "support",
@@ -60,11 +64,7 @@
           "Владение оружием (Стаб)"
         ]
       }
-    ],
-    "source": {
-      "book": "core",
-      "page": "92"
-    }
+    ]
   },
   "effects": [],
   "folder": null,
@@ -79,7 +79,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

@@ -6,6 +6,10 @@
   "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "warp-speed",
+    "source": {
+      "book": "core",
+      "page": "223"
+    },
     "description": "<p>Время замедляется вокруг псайкера: он получает «Сверхъестественная Ловкость (ПР)», а также бонус +2 × ПР к ББ и ДБ.</p>",
     "gmNotes": "",
     "discipline": "biomancy",
@@ -36,10 +40,6 @@
       "penetration": 0,
       "penPerPR": 0,
       "qualities": {}
-    },
-    "source": {
-      "book": "core",
-      "page": "223"
     }
   },
   "effects": [],
@@ -55,7 +55,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

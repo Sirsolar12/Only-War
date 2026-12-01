@@ -6,6 +6,10 @@
   "img": "icons/svg/combat.svg",
   "system": {
     "slug": "tech-priest-enginseer",
+    "source": {
+      "book": "core",
+      "page": "94"
+    },
     "description": "<p>Посвящённый жрец Адептус Механикус в сопровождении сервитора, исцеляющий гнев машинных духов.</p>",
     "gmNotes": "",
     "tier": "support",
@@ -81,11 +85,7 @@
           "Ритуал освобождения"
         ]
       }
-    ],
-    "source": {
-      "book": "core",
-      "page": "94"
-    }
+    ]
   },
   "effects": [],
   "folder": null,
@@ -100,7 +100,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

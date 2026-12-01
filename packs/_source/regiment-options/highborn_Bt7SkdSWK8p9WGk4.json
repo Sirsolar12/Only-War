@@ -6,6 +6,10 @@
   "img": "icons/svg/shield.svg",
   "system": {
     "slug": "highborn",
+    "source": {
+      "book": "core",
+      "page": "48"
+    },
     "description": "<p><strong>Плавная речь:</strong> не получают «Язык (Низкий готик)» при создании, но свободно говорят на нём без тестов.</p><p><strong>Изобилие ресурсов:</strong> стартовый уровень снабжения отделения +10.</p><p><strong>Долг и честь:</strong> -10 на Обаяние, Сбор информации и Обман с простолюдинами; +10 со знатью и властями.</p><p><strong>Стартовые раны:</strong> -1.</p>",
     "gmNotes": "",
     "optionType": "homeWorld",
@@ -45,11 +49,7 @@
     "traits": [],
     "kitItems": [],
     "kitPointsBonus": 0,
-    "grantsFavouredWeapon": false,
-    "source": {
-      "book": "core",
-      "page": "48"
-    }
+    "grantsFavouredWeapon": false
   },
   "effects": [],
   "folder": null,
@@ -64,7 +64,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

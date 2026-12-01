@@ -6,6 +6,10 @@
   "img": "icons/svg/horn.svg",
   "system": {
     "slug": "vox-tech",
+    "source": {
+      "book": "core",
+      "page": "80"
+    },
     "description": "<p>Пока товарищ в контакте с Сержантом, все приказы Сержанта действуют на всех товарищей в радиусе действия вокса.</p>",
     "gmNotes": "",
     "orderType": "squad",
@@ -22,11 +26,7 @@
     "prerequisites": "Специальность: Сержант",
     "active": false,
     "grantedFree": false,
-    "xpPaid": null,
-    "source": {
-      "book": "core",
-      "page": "80"
-    }
+    "xpPaid": null
   },
   "effects": [],
   "folder": null,
@@ -41,7 +41,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

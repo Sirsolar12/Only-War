@@ -6,17 +6,17 @@
   "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "unnatural-t",
+    "source": {
+      "book": "core",
+      "page": "155"
+    },
     "description": "<p>Увеличивает Бонус Выносливости на +2 и даёт +1 ступень успеха в тестах Выносливости.</p>",
     "gmNotes": "",
     "category": "creature",
     "hasRating": true,
     "rating": 2,
     "targetCharacteristic": "t",
-    "specialization": "",
-    "source": {
-      "book": "core",
-      "page": "155"
-    }
+    "specialization": ""
   },
   "effects": [],
   "folder": null,
@@ -31,7 +31,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

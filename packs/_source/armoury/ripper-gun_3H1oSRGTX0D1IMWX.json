@@ -6,6 +6,10 @@
   "img": "icons/svg/sword.svg",
   "system": {
     "slug": "ripper-gun",
+    "source": {
+      "book": "core",
+      "page": "172-182"
+    },
     "description": "<p>Дробовик «Потрошитель» — стандартное вооружение Арсенала Империума.</p>",
     "gmNotes": "",
     "weaponClass": "heavy",
@@ -63,10 +67,6 @@
       "worldName": "",
       "merits": [],
       "flaws": []
-    },
-    "source": {
-      "book": "core",
-      "page": "172-182"
     }
   },
   "effects": [],
@@ -82,7 +82,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

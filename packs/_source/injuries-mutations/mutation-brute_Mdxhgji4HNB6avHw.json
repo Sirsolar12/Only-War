@@ -6,6 +6,10 @@
   "img": "icons/svg/skull.svg",
   "system": {
     "slug": "mutation-brute",
+    "source": {
+      "book": "core",
+      "page": "308"
+    },
     "description": "<p>Мутант раздаётся в плечах: +10 к Силе, +10 к Выносливости, +2 раны и -10 к Ловкости.</p>",
     "gmNotes": "",
     "injuryType": "mutation",
@@ -14,11 +18,7 @@
     "damageType": "",
     "durationText": "",
     "healed": false,
-    "permanent": true,
-    "source": {
-      "book": "core",
-      "page": "308"
-    }
+    "permanent": true
   },
   "effects": [],
   "folder": null,
@@ -33,7 +33,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

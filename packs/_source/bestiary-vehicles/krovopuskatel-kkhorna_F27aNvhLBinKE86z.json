@@ -141,6 +141,10 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "slug": "hellblade",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Адский клинок</p>",
         "gmNotes": "",
         "weaponClass": "melee",
@@ -201,10 +205,6 @@
           "worldName": "",
           "merits": [],
           "flaws": []
-        },
-        "source": {
-          "book": "core",
-          "page": "352-395"
         }
       },
       "effects": [],
@@ -220,7 +220,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -234,6 +234,10 @@
       "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-dodge-base",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Уклонение</p>",
         "gmNotes": "",
         "key": "dodge",
@@ -247,11 +251,7 @@
         "bonus": 0,
         "descriptors": [],
         "grantedFree": true,
-        "xpPaid": 0,
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "xpPaid": 0
       },
       "effects": [],
       "folder": null,
@@ -266,7 +266,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -280,6 +280,10 @@
       "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-parry-base",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Парирование</p>",
         "gmNotes": "",
         "key": "parry",
@@ -293,11 +297,7 @@
         "bonus": 0,
         "descriptors": [],
         "grantedFree": true,
-        "xpPaid": 0,
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "xpPaid": 0
       },
       "effects": [],
       "folder": null,
@@ -312,7 +312,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -326,17 +326,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "daemonic",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Демоническое (3)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 3,
         "targetCharacteristic": "",
-        "specialization": "",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "specialization": ""
       },
       "effects": [],
       "folder": null,
@@ -351,7 +351,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -365,17 +365,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "unnatural-s",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Сверхъестественная Сила (+3)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 3,
         "targetCharacteristic": "s",
-        "specialization": "",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "specialization": ""
       },
       "effects": [],
       "folder": null,
@@ -390,7 +390,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -404,17 +404,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "fear",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Страх (2)</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": true,
         "rating": 2,
         "targetCharacteristic": "",
-        "specialization": "",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "specialization": ""
       },
       "effects": [],
       "folder": null,
@@ -429,7 +429,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -443,17 +443,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "from-beyond",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Потустороннее</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": "",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "specialization": ""
       },
       "effects": [],
       "folder": null,
@@ -468,7 +468,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -482,17 +482,17 @@
       "img": "icons/svg/pawprint.svg",
       "system": {
         "slug": "warp-instability",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Варп-нестабильность</p>",
         "gmNotes": "",
         "category": "creature",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": "",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "specialization": ""
       },
       "effects": [],
       "folder": null,
@@ -507,7 +507,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -527,7 +527,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

@@ -6,6 +6,10 @@
   "img": "icons/svg/horn.svg",
   "system": {
     "slug": "stabilise",
+    "source": {
+      "book": "core",
+      "page": "74"
+    },
     "description": "<p>Товарищ удерживает тяжёлое оружие: при стрельбе короткой или длинной очередью персонаж получает <strong>+10 к Дальнему бою</strong> вместо обычного модификатора очереди.</p>",
     "gmNotes": "",
     "orderType": "comrade",
@@ -22,11 +26,7 @@
     "prerequisites": "Специальность: Специалист по тяжёлому вооружению",
     "active": false,
     "grantedFree": false,
-    "xpPaid": null,
-    "source": {
-      "book": "core",
-      "page": "74"
-    }
+    "xpPaid": null
   },
   "effects": [],
   "folder": null,
@@ -41,7 +41,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

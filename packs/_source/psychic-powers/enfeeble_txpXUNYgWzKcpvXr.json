@@ -6,6 +6,10 @@
   "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "enfeeble",
+    "source": {
+      "book": "core",
+      "page": "222"
+    },
     "description": "<p>Состязательный тест СВ против Выносливости цели: снижает Силу и Выносливость врага на 5 × ПР и наносит 1 уровень усталости.</p>",
     "gmNotes": "",
     "discipline": "biomancy",
@@ -37,10 +41,6 @@
       "penetration": 0,
       "penPerPR": 0,
       "qualities": {}
-    },
-    "source": {
-      "book": "core",
-      "page": "222"
     }
   },
   "effects": [],
@@ -56,7 +56,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

@@ -141,6 +141,10 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "slug": "lasgun",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Лазган М36</p>",
         "gmNotes": "",
         "weaponClass": "basic",
@@ -195,10 +199,6 @@
           "worldName": "",
           "merits": [],
           "flaws": []
-        },
-        "source": {
-          "book": "core",
-          "page": "352-395"
         }
       },
       "effects": [],
@@ -214,7 +214,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -228,6 +228,10 @@
       "img": "icons/svg/sword.svg",
       "system": {
         "slug": "knife",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Боевой нож</p>",
         "gmNotes": "",
         "weaponClass": "melee",
@@ -278,10 +282,6 @@
           "worldName": "",
           "merits": [],
           "flaws": []
-        },
-        "source": {
-          "book": "core",
-          "page": "352-395"
         }
       },
       "effects": [],
@@ -297,7 +297,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -311,6 +311,10 @@
       "img": "icons/svg/shield.svg",
       "system": {
         "slug": "armour",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Багровый флак-доспех Домината</p>",
         "gmNotes": "",
         "armourType": "flak",
@@ -353,10 +357,6 @@
           "worldName": "",
           "merits": [],
           "flaws": []
-        },
-        "source": {
-          "book": "core",
-          "page": "352-395"
         }
       },
       "effects": [],
@@ -372,7 +372,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -386,6 +386,10 @@
       "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-awareness-base",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Бдительность</p>",
         "gmNotes": "",
         "key": "awareness",
@@ -399,11 +403,7 @@
         "bonus": 0,
         "descriptors": [],
         "grantedFree": true,
-        "xpPaid": 0,
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "xpPaid": 0
       },
       "effects": [],
       "folder": null,
@@ -418,7 +418,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -432,6 +432,10 @@
       "img": "icons/svg/book.svg",
       "system": {
         "slug": "skill-dodge-base",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Уклонение</p>",
         "gmNotes": "",
         "key": "dodge",
@@ -445,11 +449,7 @@
         "bonus": 0,
         "descriptors": [],
         "grantedFree": true,
-        "xpPaid": 0,
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "xpPaid": 0
       },
       "effects": [],
       "folder": null,
@@ -464,7 +464,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -484,7 +484,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

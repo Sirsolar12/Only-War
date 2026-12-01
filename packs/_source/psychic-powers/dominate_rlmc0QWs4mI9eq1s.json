@@ -6,6 +6,10 @@
   "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "dominate",
+    "source": {
+      "book": "core",
+      "page": "234"
+    },
     "description": "<p>Состязательный тест Силы Воли заставляет цель выполнить простой односложный приказ псайкера в свой следующий ход.</p>",
     "gmNotes": "",
     "discipline": "telepathy",
@@ -37,10 +41,6 @@
       "penetration": 0,
       "penPerPR": 0,
       "qualities": {}
-    },
-    "source": {
-      "book": "core",
-      "page": "234"
     }
   },
   "effects": [],
@@ -56,7 +56,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

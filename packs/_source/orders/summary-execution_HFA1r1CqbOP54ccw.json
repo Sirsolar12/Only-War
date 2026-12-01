@@ -6,6 +6,10 @@
   "img": "icons/svg/horn.svg",
   "system": {
     "slug": "summary-execution",
+    "source": {
+      "book": "core",
+      "page": "84"
+    },
     "description": "<p>Если раны видимого ИП падают ниже 0, Комиссар средним (+0) тестом ДБ казнит его товарища: ИП игнорирует эффекты критического урона до конца боя.</p>",
     "gmNotes": "",
     "orderType": "squad",
@@ -22,11 +26,7 @@
     "prerequisites": "Специальность: Комиссар",
     "active": false,
     "grantedFree": false,
-    "xpPaid": null,
-    "source": {
-      "book": "core",
-      "page": "84"
-    }
+    "xpPaid": null
   },
   "effects": [],
   "folder": null,
@@ -41,7 +41,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

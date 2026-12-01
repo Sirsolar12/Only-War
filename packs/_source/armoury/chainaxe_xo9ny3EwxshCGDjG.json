@@ -6,6 +6,10 @@
   "img": "icons/svg/sword.svg",
   "system": {
     "slug": "chainaxe",
+    "source": {
+      "book": "core",
+      "page": "186-190"
+    },
     "description": "<p>Цепной топор — оружие ближнего боя (+ Бонус Силы к урону).</p>",
     "gmNotes": "",
     "weaponClass": "melee",
@@ -60,10 +64,6 @@
       "worldName": "",
       "merits": [],
       "flaws": []
-    },
-    "source": {
-      "book": "core",
-      "page": "186-190"
     }
   },
   "effects": [],
@@ -79,7 +79,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

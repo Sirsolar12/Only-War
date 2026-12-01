@@ -6,6 +6,10 @@
   "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "fiery-form",
+    "source": {
+      "book": "core",
+      "page": "225"
+    },
     "description": "<p>Псайкера окутывает живое пламя: даёт «Страх (2)», иммунитет к огню и наносит 1к10 + ПР огненного урона всем врагам в ближнем бою.</p>",
     "gmNotes": "",
     "discipline": "pyromancy",
@@ -36,10 +40,6 @@
       "penetration": 0,
       "penPerPR": 0,
       "qualities": {}
-    },
-    "source": {
-      "book": "core",
-      "page": "225"
     }
   },
   "effects": [],
@@ -55,7 +55,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

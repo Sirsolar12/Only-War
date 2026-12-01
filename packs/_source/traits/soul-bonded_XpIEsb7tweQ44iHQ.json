@@ -6,17 +6,17 @@
   "img": "icons/svg/pawprint.svg",
   "system": {
     "slug": "soul-bonded",
+    "source": {
+      "book": "core",
+      "page": "152"
+    },
     "description": "<p>Дополнительная кость выбора при бросках по таблице Варп-прорывов.</p>",
     "gmNotes": "",
     "category": "creature",
     "hasRating": false,
     "rating": null,
     "targetCharacteristic": "",
-    "specialization": "",
-    "source": {
-      "book": "core",
-      "page": "152"
-    }
+    "specialization": ""
   },
   "effects": [],
   "folder": null,
@@ -31,7 +31,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

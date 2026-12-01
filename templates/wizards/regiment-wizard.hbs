@@ -23,17 +23,6 @@
   </header>
 
   <section class="ow-wizard-body">
-    {{#unless isStep4}}
-      <div class="ow-choice-banner ow-book-filter-bar">
-        <span>{{localize "ONLY_WAR.Item.base.FIELDS.source.book.label"}}:</span>
-        {{#each bookFilterButtons}}
-          <button type="button" class="ow-chip-btn {{#if active}}active{{/if}}" data-action="setBookFilter" data-book="{{value}}">
-            {{localize label}}
-          </button>
-        {{/each}}
-      </div>
-    {{/unless}}
-
     {{#if isStep1}}
       <div class="ow-panel">
         <h3>{{localize "ONLY_WAR.Wizard.Regiment.identityHeading"}}</h3>
@@ -76,7 +65,6 @@
                 <strong>{{name}}</strong>
                 <span class="ow-badge">{{cost}} {{localize "ONLY_WAR.Wizard.ptsAbbr"}}</span>
               </div>
-              <div class="ow-source-tag">{{localize bookLabel}}</div>
               <div class="ow-option-desc">{{{description}}}</div>
             </div>
           {{/each}}
@@ -109,7 +97,6 @@
                 <strong>{{name}}</strong>
                 <span class="ow-badge">{{cost}} {{localize "ONLY_WAR.Wizard.ptsAbbr"}}</span>
               </div>
-              <div class="ow-source-tag">{{localize bookLabel}}</div>
               <div class="ow-option-desc">{{{description}}}</div>
             </div>
           {{/each}}
@@ -125,7 +112,6 @@
                 <strong>{{name}}</strong>
                 <span class="ow-badge">{{cost}} {{localize "ONLY_WAR.Wizard.ptsAbbr"}}</span>
               </div>
-              <div class="ow-source-tag">{{localize bookLabel}}</div>
               <div class="ow-option-desc">{{{description}}}</div>
             </div>
           {{/each}}
@@ -135,7 +121,6 @@
                 <strong>{{name}}</strong>
                 <span class="ow-badge">{{cost}} {{localize "ONLY_WAR.Wizard.ptsAbbr"}}</span>
               </div>
-              <div class="ow-source-tag">{{localize bookLabel}}</div>
               <div class="ow-option-desc">{{{description}}}</div>
             </div>
           {{/each}}
@@ -151,7 +136,6 @@
                 <strong>{{name}}</strong>
                 <span class="ow-badge">+{{absCost}} {{localize "ONLY_WAR.Wizard.ptsAbbr"}}</span>
               </div>
-              <div class="ow-source-tag">{{localize bookLabel}}</div>
               <div class="ow-option-desc">{{{description}}}</div>
             </div>
           {{/each}}

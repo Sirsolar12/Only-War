@@ -114,6 +114,10 @@
       "img": "icons/svg/cannon.svg",
       "system": {
         "slug": "triple-dark-lances",
+        "source": {
+          "book": "core",
+          "page": "210-217"
+        },
         "description": "<p>Бортовое орудие «Три Тёмных копья».</p>",
         "gmNotes": "",
         "weaponClass": "mounted",
@@ -172,10 +176,6 @@
           "worldName": "",
           "merits": [],
           "flaws": []
-        },
-        "source": {
-          "book": "core",
-          "page": "210-217"
         }
       },
       "effects": [],
@@ -191,7 +191,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -205,17 +205,17 @@
       "img": "icons/svg/gears.svg",
       "system": {
         "slug": "skimmer-vehicle",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Глиссер</p>",
         "gmNotes": "",
         "category": "vehicle",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": "",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "specialization": ""
       },
       "effects": [],
       "folder": null,
@@ -230,7 +230,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -244,17 +244,17 @@
       "img": "icons/svg/gears.svg",
       "system": {
         "slug": "open-topped",
+        "source": {
+          "book": "core",
+          "page": "352-395"
+        },
         "description": "<p>Открытый</p>",
         "gmNotes": "",
         "category": "vehicle",
         "hasRating": false,
         "rating": null,
         "targetCharacteristic": "",
-        "specialization": "",
-        "source": {
-          "book": "core",
-          "page": "352-395"
-        }
+        "specialization": ""
       },
       "effects": [],
       "folder": null,
@@ -269,7 +269,7 @@
         "exportSource": null,
         "coreVersion": "14.369",
         "systemId": "only-war",
-        "systemVersion": "0.5.0",
+        "systemVersion": "0.4.0",
         "createdTime": 1732924800000,
         "modifiedTime": 1732924800000,
         "lastModifiedBy": "onlywarbuilder00"
@@ -289,7 +289,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

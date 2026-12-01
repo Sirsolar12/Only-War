@@ -6,6 +6,10 @@
   "img": "icons/svg/skull.svg",
   "system": {
     "slug": "injury-lost-foot",
+    "source": {
+      "book": "core",
+      "page": "278"
+    },
     "description": "<p>Все скорости передвижения ополовинены, штраф -20 на Уклонение и движение до установки бионики.</p>",
     "gmNotes": "",
     "injuryType": "criticalInjury",
@@ -14,11 +18,7 @@
     "damageType": "",
     "durationText": "",
     "healed": false,
-    "permanent": true,
-    "source": {
-      "book": "core",
-      "page": "278"
-    }
+    "permanent": true
   },
   "effects": [],
   "folder": null,
@@ -33,7 +33,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

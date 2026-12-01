@@ -6,6 +6,10 @@
   "img": "icons/svg/lightning.svg",
   "system": {
     "slug": "hallucination",
+    "source": {
+      "book": "core",
+      "page": "235"
+    },
     "description": "<p>Погружает врагов в радиусе ПР метров в безумный морок иллюзий: жертвы сражаются с фантомами, цепенеют или атакуют ближайших существ.</p>",
     "gmNotes": "",
     "discipline": "telepathy",
@@ -38,10 +42,6 @@
       "penetration": 0,
       "penPerPR": 0,
       "qualities": {}
-    },
-    "source": {
-      "book": "core",
-      "page": "235"
     }
   },
   "effects": [],
@@ -57,7 +57,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

@@ -6,6 +6,10 @@
   "img": "icons/svg/shield.svg",
   "system": {
     "slug": "combat-drugs",
+    "source": {
+      "book": "core",
+      "page": "60"
+    },
     "description": "<p>В стандартный полковой набор входят инъектор и боевые стимуляторы.</p>",
     "gmNotes": "",
     "optionType": "equipmentDoctrine",
@@ -32,11 +36,7 @@
       "Стимм x5 (или Озверин x3)"
     ],
     "kitPointsBonus": 0,
-    "grantsFavouredWeapon": false,
-    "source": {
-      "book": "core",
-      "page": "60"
-    }
+    "grantsFavouredWeapon": false
   },
   "effects": [],
   "folder": null,
@@ -51,7 +51,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

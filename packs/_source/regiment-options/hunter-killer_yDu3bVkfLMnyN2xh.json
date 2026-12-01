@@ -6,6 +6,10 @@
   "img": "icons/svg/shield.svg",
   "system": {
     "slug": "hunter-killer",
+    "source": {
+      "book": "core",
+      "page": "56"
+    },
     "description": "<p>Мобильные противотанковые и ударные экипажи шагоходов «Страж» и огнемётных машин «Цербер».</p>",
     "gmNotes": "",
     "optionType": "regimentType",
@@ -35,11 +39,7 @@
       "Шагоход «Страж» или танк «Цербер» (на отделение)"
     ],
     "kitPointsBonus": 0,
-    "grantsFavouredWeapon": false,
-    "source": {
-      "book": "core",
-      "page": "56"
-    }
+    "grantsFavouredWeapon": false
   },
   "effects": [],
   "folder": null,
@@ -54,7 +54,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

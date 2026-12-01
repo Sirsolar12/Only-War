@@ -6,6 +6,10 @@
   "img": "icons/svg/book.svg",
   "system": {
     "slug": "common-lore-astra-telepathica",
+    "source": {
+      "book": "core",
+      "page": "121"
+    },
     "description": "<p>Специализированное умение «Обыденное знание (Адептус Астра Телепатика)».</p>",
     "gmNotes": "",
     "key": "commonLore",
@@ -19,11 +23,7 @@
     "bonus": 0,
     "descriptors": [],
     "grantedFree": false,
-    "xpPaid": null,
-    "source": {
-      "book": "core",
-      "page": "121"
-    }
+    "xpPaid": null
   },
   "effects": [],
   "folder": null,
@@ -38,7 +38,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

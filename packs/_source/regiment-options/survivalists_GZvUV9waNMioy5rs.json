@@ -6,6 +6,10 @@
   "img": "icons/svg/shield.svg",
   "system": {
     "slug": "survivalists",
+    "source": {
+      "book": "core",
+      "page": "58"
+    },
     "description": "<p>Склонность: Ловкость. Переброс проваленных тестов Выживания и Навигации (Наземная) в избранном типе местности.</p>",
     "gmNotes": "",
     "optionType": "trainingDoctrine",
@@ -29,11 +33,7 @@
     "traits": [],
     "kitItems": [],
     "kitPointsBonus": 0,
-    "grantsFavouredWeapon": false,
-    "source": {
-      "book": "core",
-      "page": "58"
-    }
+    "grantsFavouredWeapon": false
   },
   "effects": [],
   "folder": null,
@@ -48,7 +48,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

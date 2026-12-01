@@ -6,6 +6,10 @@
   "img": "icons/svg/eye.svg",
   "system": {
     "slug": "mind-impulse-unit",
+    "source": {
+      "book": "core",
+      "page": "204-205"
+    },
     "description": "<p>Нейроинтерфейс даёт +10 к «Технологии», «Управлению» и стрельбе из подключённой техники/оружия.</p>",
     "gmNotes": "",
     "location": "implant",
@@ -25,10 +29,6 @@
       "worldName": "",
       "merits": [],
       "flaws": []
-    },
-    "source": {
-      "book": "core",
-      "page": "204-205"
     }
   },
   "effects": [],
@@ -44,7 +44,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"

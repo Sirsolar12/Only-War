@@ -6,6 +6,10 @@
   "img": "icons/svg/skull.svg",
   "system": {
     "slug": "mutation-corrupted-flesh",
+    "source": {
+      "book": "core",
+      "page": "308"
+    },
     "description": "<p>Под кожей шевелятся варп-паразиты: при получении критического урона брызги ихора жгут всех рядом (1к5 урона).</p>",
     "gmNotes": "",
     "injuryType": "mutation",
@@ -14,11 +18,7 @@
     "damageType": "",
     "durationText": "",
     "healed": false,
-    "permanent": true,
-    "source": {
-      "book": "core",
-      "page": "308"
-    }
+    "permanent": true
   },
   "effects": [],
   "folder": null,
@@ -33,7 +33,7 @@
     "exportSource": null,
     "coreVersion": "14.369",
     "systemId": "only-war",
-    "systemVersion": "0.5.0",
+    "systemVersion": "0.4.0",
     "createdTime": 1732924800000,
     "modifiedTime": 1732924800000,
     "lastModifiedBy": "onlywarbuilder00"
