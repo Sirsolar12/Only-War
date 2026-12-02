@@ -10,6 +10,24 @@ from pathlib import Path
 
 BOOK = "Only War: Базовая книга правил"
 ROOT_NOTE = "Only War — Книга правил"
+ROOT_LABEL = "Книга правил"
+TABLES_NOTE = "Указатель таблиц"
+PREFIX = ""  # подпапка книги внутри хранилища (для дополнений)
+PAGE_OFFSET = 0
+TAG = "only-war"
+INTRO = ("Русский перевод базовой книги правил **Only War** (Fantasy Flight Games), "
+         "разобранный на заметки Obsidian. Номера страниц в свойстве `source` соответствуют "
+         "страницам книги.")
+
+
+def configure(**kw):
+    """Настройка писателя под конкретную книгу."""
+    g = globals()
+    for k, v in kw.items():
+        if k == "split":
+            g["SPLIT"] = v
+        else:
+            g[k.upper()] = v
 
 # Разделы, подразделы которых выносятся в отдельные заметки в подпапке.
 # (папка главы, заголовок раздела) -> (уровень дочерних заголовков, имя подпапки, тип для frontmatter)
@@ -92,7 +110,7 @@ def items_to_events(items, para_text, chapter_title) -> list[Ev]:
             # многострочные заголовки, разбитые на блоки
             if (evs and evs[-1].kind == "heading" and prev_heading_item is not None
                     and prev_heading_item.level == it.level and prev_heading_item.page == it.page
-                    and prev_heading_item.col == it.col and -4 <= it.bbox[1] - prev_heading_item.bbox[3] < 12):
+                    and prev_heading_item.col == it.col and -20 <= it.bbox[1] - prev_heading_item.bbox[3] < 12):
                 evs[-1].text += " " + t
                 prev_heading_item = it
                 continue
@@ -137,6 +155,12 @@ def items_to_events(items, para_text, chapter_title) -> list[Ev]:
             e.open = False
         res.append(e)
     evs = res
+    # одиночный заголовок «врезки» без содержимого — обычный заголовок
+    for k, e in enumerate(evs):
+        if e.kind == "heading" and e.sidebar:
+            nxt = evs[k + 1] if k + 1 < len(evs) else None
+            if nxt is None or not nxt.sidebar:
+                e.sidebar = False
     # «*текст* *текст*» -> «*текст текст*»
     for e in evs:
         if e.kind == "para":
@@ -296,13 +320,13 @@ def assign_paths(chapters_notes):
     used: dict[str, int] = {}
     for root, notes in chapters_notes:
         folder = root.folder
-        root.path = f"{folder}/{safe_name(root.title)}"
+        root.path = f"{PREFIX}{folder}/{safe_name(root.title)}"
         counter = 0
         for n in notes:
             sub = getattr(n, "subfolder", None)
             if sub:
                 name = safe_name(n.title)
-                base = f"{folder}/{sub}/{name}"
+                base = f"{PREFIX}{folder}/{sub}/{name}"
                 path = base
                 k = 2
                 while path.lower() in used:
@@ -311,7 +335,7 @@ def assign_paths(chapters_notes):
             else:
                 counter += 1
                 name = f"{counter:02d} {safe_name(n.title)}"
-                path = f"{folder}/{name}"
+                path = f"{PREFIX}{folder}/{name}"
             used[path.lower()] = 1
             n.path = path
 
@@ -362,13 +386,16 @@ def write_vault(out: Path, chapters, para_text):
             fm.append(f"aliases:\n  - {yaml_str(n.title)}")
         fm.append(f"chapter: {yaml_str(n.chapter_title)}")
         fm.append(f"type: {n.kind}")
-        pages = f"{n.page_from}" if n.page_from == n.page_to else f"{n.page_from}–{n.page_to}"
+        pf, pt = n.page_from - PAGE_OFFSET, n.page_to - PAGE_OFFSET
+        pages = f"{pf}" if pf == pt else f"{pf}–{pt}"
         fm.append(f"source: {yaml_str(BOOK + ', с. ' + pages)}")
         fm.append("tags:")
         fm.append("  - only-war")
+        if TAG != "only-war":
+            fm.append(f"  - {TAG}")
         fm.append(f"  - only-war/{n.kind.replace(' ', '-')}")
         chnum = n.folder.split(" ")[0]
-        fm.append(f"  - only-war/глава-{chnum}")
+        fm.append(f"  - {TAG}/глава-{chnum}")
         fm.append("---")
         parts = ["\n".join(fm), ""]
         parts.append(f"# {n.title}")
@@ -379,11 +406,11 @@ def write_vault(out: Path, chapters, para_text):
             while p is not None:
                 crumbs.append(link(p))
                 p = p.parent
-            crumbs.append(f"[[{ROOT_NOTE}|Книга правил]]")
+            crumbs.append(f"[[{PREFIX}{ROOT_NOTE}|{ROOT_LABEL}]]")
             parts.append("> " + " › ".join(reversed(crumbs)))
             parts.append("")
         else:
-            parts.append(f"> [[{ROOT_NOTE}|Книга правил]]")
+            parts.append(f"> [[{PREFIX}{ROOT_NOTE}|{ROOT_LABEL}]]")
             parts.append("")
         if body:
             parts.append(body)
@@ -401,7 +428,7 @@ def write_vault(out: Path, chapters, para_text):
         next_n = all_seq[idx + 1] if idx + 1 < len(all_seq) else None
         nav = []
         nav.append(f"← {link(prev_n)}" if prev_n else "")
-        nav.append(f"[[{ROOT_NOTE}|Оглавление]]")
+        nav.append(f"[[{PREFIX}{ROOT_NOTE}|Оглавление]]")
         nav.append(f"{link(next_n)} →" if next_n else "")
         parts.append("---")
         parts.append(" | ".join(x for x in nav if x))
@@ -412,26 +439,24 @@ def write_vault(out: Path, chapters, para_text):
 
     # корневая заметка
     lines = ["---", f"title: {yaml_str(ROOT_NOTE)}", "tags:", "  - only-war", "  - only-war/оглавление", "---", "",
-             f"# {ROOT_NOTE}", "",
-             "Русский перевод базовой книги правил **Only War** (Fantasy Flight Games), "
-             "разобранный на заметки Obsidian. Номера страниц в свойстве `source` соответствуют "
-             "страницам книги.", "",
-             "- [[Указатель таблиц]]", ""]
+             f"# {ROOT_NOTE}", "", INTRO, "",
+             f"- [[{PREFIX}{TABLES_NOTE}|Указатель таблиц]]", ""]
     for root, notes in chapters_notes:
         lines.append(f"## {link(root)}")
         lines.append("")
         for c in root.children:
             lines.append(f"- {link(c)}")
         lines.append("")
-    (out / f"{ROOT_NOTE}.md").write_text("\n".join(lines), encoding="utf-8")
+    (out / PREFIX).mkdir(parents=True, exist_ok=True)
+    (out / f"{PREFIX}{ROOT_NOTE}.md").write_text("\n".join(lines), encoding="utf-8")
 
     # указатель таблиц
     def tkey(t):
         m = re.search(r"(\d+)[-–](\d+)", t[0])
         return (int(m.group(1)), int(m.group(2))) if m else (99, 99)
 
-    tl = ["---", 'title: "Указатель таблиц"', "tags:", "  - only-war", "  - only-war/оглавление", "---", "",
-          "# Указатель таблиц", "", f"> [[{ROOT_NOTE}|Книга правил]]", ""]
+    tl = ["---", f"title: {yaml_str(TABLES_NOTE)}", "tags:", "  - only-war", "  - only-war/оглавление", "---", "",
+          f"# {TABLES_NOTE}", "", f"> [[{PREFIX}{ROOT_NOTE}|{ROOT_LABEL}]]", ""]
     seen = set()
     for title, note, bid in sorted(tables_index, key=tkey):
         if bid in seen:
@@ -439,5 +464,5 @@ def write_vault(out: Path, chapters, para_text):
         seen.add(bid)
         tl.append(f"- [[{note.path}#^{bid}|{plain(title)}]] — {note.title}")
     tl.append("")
-    (out / "Указатель таблиц.md").write_text("\n".join(tl), encoding="utf-8")
+    (out / f"{PREFIX}{TABLES_NOTE}.md").write_text("\n".join(tl), encoding="utf-8")
     print(f"заметок: {len(all_seq)}, таблиц: {len(seen)}")

@@ -55,18 +55,23 @@ def flatten(src_path: str) -> pymupdf.Document:
 # 2. Чистка текста
 # --------------------------------------------------------------------------
 
-MOJIBAKE_RE = re.compile(r"[À-ÿ]{2,}")
+MOJIBAKE_RE = re.compile(r"[\u00c0-\u00ff]{3,}")
+MOJIBAKE_RUN = re.compile(r"[\u00a8\u00b8\u00b9\u00c0-\u00ff]+")
+
+
+def _cp1251(m: re.Match) -> str:
+    try:
+        return m.group(0).encode("latin1").decode("cp1251")
+    except (UnicodeEncodeError, UnicodeDecodeError):
+        return m.group(0)
 
 
 def fix_text(s: str) -> str:
     # «ѐ» (U+0450) в этом PDF используется вместо «ё»
     s = s.replace("ѐ", "ё").replace("Ѐ", "Ё")
-    # cp1251, прочитанный как latin-1 (подписи на картах)
-    if MOJIBAKE_RE.search(s) and not re.search(r"[а-яА-Я]", s):
-        try:
-            s = s.encode("latin1").decode("cp1251")
-        except (UnicodeEncodeError, UnicodeDecodeError):
-            pass
+    # cp1251, прочитанный как latin-1 (подписи на картах, заголовки в «Братьях по оружию»)
+    if MOJIBAKE_RE.search(s):
+        s = MOJIBAKE_RUN.sub(_cp1251, s)
     s = s.replace("\u00ad", "").replace("\t", " ").replace("\u00a0", " ")
     return s
 
@@ -75,7 +80,7 @@ def fix_text(s: str) -> str:
 # 3. Модель элементов
 # --------------------------------------------------------------------------
 
-HEADING_FONTS = ("CyrillicGoth", "GothicRus")
+HEADING_FONTS = ("CyrillicGoth", "GothicRus", "NewCyrillicGoth")
 
 
 @dataclass
@@ -218,7 +223,7 @@ def table_to_md(rows: list[list]) -> tuple[str, str]:
 
 
 def line_text(ln) -> str:
-    return "".join(s["text"] for s in ln["spans"])
+    return fix_text("".join(s["text"] for s in ln["spans"]))
 
 
 def line_bold(ln) -> bool:
@@ -244,7 +249,7 @@ def text_tables(d: dict, tab_rects: list, mid: float):
     blocks = [b for b in d["blocks"] if b["type"] == 0]
     for bi, b in enumerate(blocks):
         lines = [ln for ln in b["lines"] if line_text(ln).strip()]
-        if not lines or not line_bold(lines[0]) or not re.match(r"\s*Таблица\s+\d+[-–]\d+", line_text(lines[0])):
+        if not lines or not re.match(r"\s*Таблица\s+\d+[-–]\d+", line_text(lines[0])):
             continue
         title_ln = lines[0]
         trect = pymupdf.Rect(title_ln["bbox"])
@@ -253,9 +258,10 @@ def text_tables(d: dict, tab_rects: list, mid: float):
             continue
         # заголовок может быть многострочным (обычно — одна строка)
         title_parts = [line_text(title_ln)]
-        hdr = [ln for ln in lines[1:] if line_bold(ln)]
-        # заголовки колонок — полужирные строки сразу под названием
-        hdr = [ln for ln in hdr if ln["bbox"][1] - trect.y1 < 30]
+        # заголовки колонок — полужирные строки сразу под названием (в любом блоке)
+        hdr = [ln for bb in blocks for ln in bb["lines"]
+               if ln is not title_ln and line_text(ln).strip() and line_bold(ln)
+               and -3 <= ln["bbox"][1] - trect.y1 < 14 and ln["bbox"][0] >= trect.x0 - 12]
         xs: list[float] = []
         for ln in sorted(hdr, key=lambda l_: l_["bbox"][0]):
             x = ln["bbox"][0]
@@ -297,13 +303,17 @@ def text_tables(d: dict, tab_rects: list, mid: float):
                 continue
             prev_col = None
             new_block = True
+            blines = [l_ for l_ in blines if id(l_) not in used]
+            if not blines:
+                continue
             for ln in sorted(blines, key=lambda l_: (round(l_["bbox"][1]), l_["bbox"][0])):
                 x0, y0, x1, _ = ln["bbox"]
                 t = line_text(ln)
                 if right is None:
                     if x0 >= mid - 8:
                         continue
-                    right = 10_000 if x1 > mid + 8 else mid + 8
+                    bx1 = max(l_["bbox"][2] for l_ in blines if l_["bbox"][0] < mid - 8)
+                    right = 10_000 if bx1 > mid + 8 else mid + 8
                 if not (left <= x0 and x1 <= right):
                     if x1 <= left or x0 >= right:
                         continue  # другая колонка страницы
@@ -379,11 +389,11 @@ def page_items(page: pymupdf.Page, pno: int) -> list[Item]:
             cand = [ln for ln in all_lines
                     if top - 16 <= ln["bbox"][3] <= top + 2 and ln["bbox"][0] >= r.x0 - 12 and ln["bbox"][2] <= r.x1 + 12
                     and ln not in hdr_lines]
-            cand = [ln for ln in cand if "".join(s_["text"] for s_ in ln["spans"]).strip()]
+            cand = [ln for ln in cand if line_text(ln).strip()]
             if not cand:
                 break
             cand = [ln for ln in cand
-                    if not "".join(s_["text"] for s_ in ln["spans"]).strip().startswith("Таблица")]
+                    if not line_text(ln).strip().startswith("Таблица")]
             if not cand:
                 break
             if not all(all(span_style(s_)[0] for s_ in ln["spans"] if s_["text"].strip()) for ln in cand):
@@ -393,7 +403,7 @@ def page_items(page: pymupdf.Page, pno: int) -> list[Item]:
         # заголовок, слипшийся с первой строкой таблицы («Заголовок\nзначение»)
         if rows and not hdr_lines:
             y0r, y1r = t.rows[0].bbox[1], t.rows[0].bbox[3]
-            bold_txt = {"".join(s_["text"] for s_ in ln["spans"]).strip() for ln in all_lines
+            bold_txt = {line_text(ln).strip() for ln in all_lines
                         if y0r - 5 <= ln["bbox"][1] <= y1r and r.x0 - 2 <= ln["bbox"][0] <= r.x1
                         and all(span_style(s_)[0] for s_ in ln["spans"] if s_["text"].strip())}
             r0 = rows[0]
@@ -407,7 +417,7 @@ def page_items(page: pymupdf.Page, pno: int) -> list[Item]:
                 cx = ln["bbox"][0] + 2
                 ci = max([k for k, x in enumerate(xs) if x <= cx + 4] or [0])
                 ci = min(ci, ncol - 1)
-                hdr[ci] = (hdr[ci] + " " + "".join(s_["text"] for s_ in ln["spans"]).strip()).strip()
+                hdr[ci] = (hdr[ci] + " " + line_text(ln).strip()).strip()
             rows = [hdr] + rows
             for ln in hdr_lines:
                 r |= pymupdf.Rect(ln["bbox"])
@@ -471,7 +481,7 @@ def page_items(page: pymupdf.Page, pno: int) -> list[Item]:
 
         # буквица
         if first["size"] >= 24 and is_heading_span(first) and all(
-                len("".join(s["text"] for s in sp).strip()) <= 1 for _, sp in lines):
+                len("".join(s["text"] for s in sp).strip().lstrip("«\"„")) <= 1 for _, sp in lines):
             for ln, sp in lines:
                 lb = pymupdf.Rect(ln["bbox"])
                 it = Item("dropcap", tuple(lb), pno, text=fix_text("".join(s["text"] for s in sp).strip()))
@@ -518,6 +528,19 @@ def page_items(page: pymupdf.Page, pno: int) -> list[Item]:
         if re.fullmatch(r"\d{1,3}", alltext) and (bbox.y0 > page.rect.height - 60 or bbox.y1 < 40):
             continue
 
+        is_table_title = bool(re.match(r"\s*Таблица\s+\d+[-–]\d+", fix_text(alltext)))
+        if is_table_title and is_heading_span(first):
+            row = [Span(fix_text(" ".join(line_text(ln).strip() for ln, _ in lines[:1])), True, False)]
+            it = Item("para", tuple(pymupdf.Rect(lines[0][0]["bbox"])), pno, spans=[row])
+            it.col = col_of(pymupdf.Rect(lines[0][0]["bbox"]))
+            items.append(it)
+            lines = lines[1:]
+            if not lines:
+                continue
+            bbox = pymupdf.Rect()
+            for ln, _ in lines:
+                bbox |= pymupdf.Rect(ln["bbox"])
+            first = next(s for s in lines[0][1] if s["text"].strip())
         if is_heading_span(first) and first["size"] >= 7.5:
             # заголовок (возможно, многострочный); если блок содержит и
             # заголовок, и обычный текст — разделяем
@@ -564,7 +587,7 @@ def page_items(page: pymupdf.Page, pno: int) -> list[Item]:
     for it in items:
         if it.col in margins and it.kind in ("para", "heading", "table"):
             ind = it.bbox[0] - margins[it.col]
-            if 4.5 <= ind <= 14.5 and it.kind != "table":
+            if 4.5 <= ind <= 14.5 and it.kind != "table" and not (it.kind == "heading" and it.level <= 2):
                 it.sidebar = True
             elif it.kind == "table" and ind > 4.5:
                 it.sidebar = None  # таблица внутри колонки — решим по соседям
@@ -737,64 +760,163 @@ CHAPTERS = [
 # страницы без полезного текста: обложки, оглавление, англ. заставки глав, карты
 SKIP_PAGES = {0, 1, 2, 3, 4, 5, 24, 35, 67, 105, 129, 155, 216, 233, 275, 303, 310, 320, 321, 333, 359, 376}
 
-# Разделы, чьи подразделы (на уровень ниже) выносятся в отдельные заметки.
-# ключ: (папка главы, заголовок раздела) -> уровень заголовков, которые становятся заметками
-SPLIT_CHILDREN = {}
+# --------------------------------------------------------------------------
+# 7. Дополнения (Дополнения.pdf): три книги в одном файле
+# --------------------------------------------------------------------------
+
+ADDITIONS_ROOT = "Only War — Дополнения"
+
+ADDITIONS = [
+    dict(
+        name="Молот Императора",
+        book="Only War: Молот Императора (Hammer of the Emperor)",
+        offset=0,
+        skip={0, 1, 2, 3},
+        chapters=[
+            (4, "00 Вступление", "Вступление"),
+            (6, "01 Герои Империума", "Глава I. Герои Империума"),
+            (49, "02 Полевая тренировка", "Глава II. Полевая тренировка"),
+            (83, "03 Правила войны", "Глава III. Правила войны"),
+            (130, "04 Примечания", "Примечания"),
+            (132, None, None),
+        ],
+        split={
+            ("03 Правила войны", "Новые таланты"): (4, "Таланты", "талант"),
+            ("03 Правила войны", "Новые приказы"): (4, "Приказы", "приказ"),
+        },
+    ),
+    dict(
+        name="Щит Человечества",
+        book="Only War: Щит Человечества (Shield of Humanity)",
+        offset=132,
+        skip={132, 133, 134},
+        chapters=[
+            (135, "00 Вступление", "Вступление"),
+            (143, "01 Защитники Империума", "Глава I. Защитники Империума"),
+            (166, "02 Подготовка специалистов", "Глава II. Подготовка специалистов"),
+            (210, "03 Пламя битвы", "Глава III. Пламя битвы"),
+            (257, "04 Примечания", "Примечания"),
+            (258, None, None),
+        ],
+        split={
+            ("03 Пламя битвы", "Новые таланты"): (4, "Таланты", "талант"),
+            ("03 Пламя битвы", "Новые приказы"): (4, "Приказы", "приказ"),
+            ("03 Пламя битвы", "Новая техника Имперской Гвардии"): (4, "Боевая техника", "техника"),
+        },
+    ),
+    dict(
+        name="Братья по оружию",
+        book="Only War: Братья по оружию (Книга приписанного специалиста II)",
+        offset=258,
+        skip={258, 259, 260, 261, 263, 299, 315, 391},
+        chapters=[
+            (262, "00 Вступление", "Вступление"),
+            (264, "01 Воины Империума", "Глава I. Воины Империума"),
+            (300, "02 Псайкана Милитарум", "Глава II. Псайкана Милитарум"),
+            (316, "03 Жизнь гвардейца", "Глава III. Жизнь гвардейца"),
+            (392, "04 Аэронавтика Империалис", "Глава IV. Аэронавтика Империалис"),
+            (430, "05 Примечания", "Примечания"),
+            (431, None, None),
+        ],
+        split={
+            ("02 Псайкана Милитарум", "Психические таланты"): (4, "Таланты", "талант"),
+            ("02 Псайкана Милитарум", "Новые психосилы Биомантии"): (4, "Психосилы", "психосила"),
+            ("02 Псайкана Милитарум", "Новые психосилы Пиромантии"): (4, "Психосилы", "психосила"),
+            ("02 Псайкана Милитарум", "Новые психосилы Прорицаний"): (4, "Психосилы", "психосила"),
+            ("02 Псайкана Милитарум", "Новые психосилы Телекинеза"): (4, "Психосилы", "психосила"),
+            ("02 Псайкана Милитарум", "Новые психосилы Телепатии"): (4, "Психосилы", "психосила"),
+            ("02 Псайкана Милитарум", "Эсхатология"): (4, "Психосилы", "психосила"),
+            ("03 Жизнь гвардейца", "Укрепления Имперской Гвардии"): (4, "Укрепления", "укрепление"),
+            ("04 Аэронавтика Империалис", "Авиация Империума и Северова домината"): (4, "Самолёты", "техника"),
+            ("04 Аэронавтика Империалис", "Авиация орков"): (4, "Самолёты", "техника"),
+            ("04 Аэронавтика Империалис", "Авиация Хаоса"): (4, "Самолёты", "техника"),
+        },
+    ),
+]
 
 
-def safe_name(s: str) -> str:
-    s = re.sub(r'[\\/:*?"<>|#^\[\]]', "", s)
-    s = re.sub(r"\s+", " ", s).strip().rstrip(".")
-    return s[:90]
-
-
-def main(src: str, out_dir: str):
-    doc = flatten(src)
-    n = doc.page_count
-    # английские заставки глав определяем автоматически
-    skip = set(SKIP_PAGES)
-    for i in range(n):
-        txt = doc[i].get_text()
-        cyr = len(re.findall(r"[а-яА-Я]", txt))
-        if cyr < 20 and i < 399:
-            skip.add(i)
-
+def extract_pages(doc, skip: set, limit: int):
     import os
     import pickle
 
     cache = os.environ.get("OW_CACHE")  # для отладки: кэш извлечённых элементов
     if cache and os.path.exists(cache):
-        pages_items = pickle.load(open(cache, "rb"))
-    else:
-        pages_items: dict[int, list[Item]] = {}
-        for i in range(n):
-            if i in skip or i >= 399:
-                continue
-            pages_items[i] = page_items(doc[i], i)
-            print(f"\rстраница {i + 1}/{n}", end="", file=sys.stderr)
-        print(file=sys.stderr)
-        if cache:
-            pickle.dump(pages_items, open(cache, "wb"))
+        return pickle.load(open(cache, "rb"))
+    n = doc.page_count
+    pages_items: dict[int, list[Item]] = {}
+    for i in range(min(n, limit)):
+        if i in skip:
+            continue
+        pages_items[i] = page_items(doc[i], i)
+        print(f"\rстраница {i + 1}/{n}", end="", file=sys.stderr)
+    print(file=sys.stderr)
+    if cache:
+        pickle.dump(pages_items, open(cache, "wb"))
+    return pages_items
 
-    all_items = [it for i in sorted(pages_items) for it in pages_items[i]]
-    collect_hyphen_words(all_items)
 
+def auto_skip(doc, limit: int) -> set:
+    """Страницы почти без русского текста: обложки, английские заставки глав."""
+    skip = set()
+    for i in range(min(doc.page_count, limit)):
+        txt = fix_text(doc[i].get_text())
+        if len(re.findall(r"[а-яА-ЯёЁ]", txt)) < 20:
+            skip.add(i)
+    return skip
+
+
+def chapters_from(cfg_chapters, pages_items):
+    chapters = []
+    for k, (start, folder, title) in enumerate(cfg_chapters):
+        if folder is None:
+            continue
+        end = cfg_chapters[k + 1][0]
+        items = [it for i in range(start, end) if i in pages_items for it in pages_items[i]]
+        chapters.append((folder, title, start, end, items))
+    return chapters
+
+
+def main(src: str, out_dir: str):
+    import obsidian_writer as W
+
+    doc = flatten(src)
     out = Path(out_dir)
     if out.exists():
         shutil.rmtree(out)
     out.mkdir(parents=True)
 
-    chapters = []
-    for k, (start, folder, title) in enumerate(CHAPTERS):
-        if folder is None:
-            continue
-        end = CHAPTERS[k + 1][0]
-        items = [it for i in range(start, end) if i in pages_items for it in pages_items[i]]
-        chapters.append((folder, title, start, end, items))
+    if Path(src).name.startswith("Дополнения"):
+        skip = auto_skip(doc, doc.page_count)
+        for b in ADDITIONS:
+            skip |= b["skip"]
+        pages_items = extract_pages(doc, skip, doc.page_count)
+        collect_hyphen_words([it for i in sorted(pages_items) for it in pages_items[i]])
+        books = []
+        for b in ADDITIONS:
+            root = f"{b['name']} — Оглавление"
+            W.configure(book=b["book"], root_note=root, root_label=b["name"],
+                        tables_note=f"Указатель таблиц — {b['name']}", prefix=f"{b['name']}/",
+                        page_offset=b["offset"], tag="only-war/" + b["name"].replace(" ", "-").lower(),
+                        split=b["split"],
+                        intro=(f"Русский перевод дополнения **{b['book'].split(': ', 1)[1]}** для Only War, "
+                               "разобранный на заметки Obsidian. Номера страниц в свойстве `source` "
+                               "соответствуют страницам этой книги."))
+            W.write_vault(out, chapters_from(b["chapters"], pages_items), para_text)
+            books.append((b, root))
+        lines = ["---", f'title: "{ADDITIONS_ROOT}"', "tags:", "  - only-war", "  - only-war/оглавление", "---", "",
+                 f"# {ADDITIONS_ROOT}", "",
+                 "Дополнения к Only War из файла «Дополнения.pdf», разобранные на заметки Obsidian.", ""]
+        for b, root in books:
+            lines.append(f"- [[{b['name']}/{root}|{b['name']}]] — {b['book'].split(': ', 1)[1]}")
+        lines.append("")
+        (out / f"{ADDITIONS_ROOT}.md").write_text("\n".join(lines), encoding="utf-8")
+        return
 
-    from obsidian_writer import write_vault  # noqa: E402
-
-    write_vault(out, chapters, para_text)
+    # основная книга правил
+    skip = auto_skip(doc, 399) | SKIP_PAGES
+    pages_items = extract_pages(doc, skip, 399)
+    collect_hyphen_words([it for i in sorted(pages_items) for it in pages_items[i]])
+    W.write_vault(out, chapters_from(CHAPTERS, pages_items), para_text)
 
 
 if __name__ == "__main__":
