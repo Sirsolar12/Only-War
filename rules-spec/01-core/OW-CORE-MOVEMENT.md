@@ -1,9 +1,9 @@
 ---
 id: OW-CORE-MOVEMENT
 title: Скорость передвижения в структурированном времени
-status: draft
+status: verified
 phase: 1
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [таблица 1-4, таблицу 1-4, таблицей 1-4, таблица 5-6, таблице 5-6]

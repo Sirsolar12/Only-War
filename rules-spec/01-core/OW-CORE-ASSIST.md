@@ -1,9 +1,9 @@
 ---
 id: OW-CORE-ASSIST
 title: Помощь в тестах
-status: draft
+status: verified
 phase: 2
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [ограничения на помощь, помогающих ему, помогающий персонаж]
