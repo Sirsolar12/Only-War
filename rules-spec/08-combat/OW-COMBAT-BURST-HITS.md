@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-BURST-HITS
 title: Очереди — число попаданий, осечки, распределение
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [короткой очередью, длинной очередью, множественные попадания, 94-00]
