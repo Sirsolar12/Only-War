@@ -134,7 +134,9 @@ function allVaultNotes() {
 const cards = new Map();
 const citedNotes = new Map(); // note → [ids]
 
-for (const file of walk(SPEC_DIR, p => p.endsWith(".md") && !path.basename(p).startsWith("_"))) {
+// служебные файлы: _README, _TEMPLATE, сводки digests/ и overrides таблиц — не карточки
+const isCard = p => p.endsWith(".md") && !path.basename(p).startsWith("_") && !/(^|[\\/])(digests|tables)[\\/]/.test(path.relative(SPEC_DIR, p));
+for (const file of walk(SPEC_DIR, isCard)) {
   const src = fs.readFileSync(file, "utf8");
   const { data, body } = parseFrontmatter(src);
   if (!data) { err(file, "нет frontmatter"); continue; }
