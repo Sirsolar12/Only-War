@@ -1,0 +1,20 @@
+---
+description: Правила переноса Only War в Foundry VTT v14
+globs:
+  - "system/**"
+  - "tools/**"
+  - ".agents/**"
+alwaysApply: true
+---
+
+# Only War → Foundry VTT v14
+
+Главный документ — `AGENTS.md` в корне репозитория. Прочитай его перед изменениями. Подробности лежат в `.agents/`.
+
+Ключевые правила:
+1. Только API v14: `TypeDataModel`, `ApplicationV2` + `HandlebarsApplicationMixin`, `DialogV2`, `DocumentSheetConfig.registerSheet`, `messageMode`, `effect.system.changes`, Regions вместо MeasuredTemplate.
+2. Под запретом: `template.json`, `getData()`, `activateListeners`, jQuery, `new Dialog`, `rollMode`, `CONFIG.ActiveEffect.legacyTransferral`, `ACTIVE_EFFECT_MODES`.
+3. Механики берутся из хранилищ `Only War — Книга правил/` и `Only War — Дополнения/` со ссылкой `@see`.
+4. Документация и общение ведутся на русском, код на английском, интерфейс идёт через `lang/ru.json`.
+5. Компендиумы правятся только в `system/packs/_source/`. Стабильный `_id` из 16 символов, обязательный `_key`.
+6. Каждый шаг завершается проверкой (AGENTS.md §8) и блоком «Передача» (§3).

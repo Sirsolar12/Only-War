@@ -1,5 +1,21 @@
 # Only-War
-Foudry VTT AI Only War System
+Foundry VTT AI Only War System
+
+## Для ИИ-агентов и разработчиков
+
+Перенос системы в Foundry VTT v14 ведётся по правилам из [`AGENTS.md`](AGENTS.md). Это обязательный контракт
+для любых нейросетей: роли, запрещённое устаревшее API, порядок работ, проверка, язык. Подробности лежат в [`.agents/`](.agents/README.md):
+
+- [`ROADMAP.md`](.agents/ROADMAP.md) — фазы работ;
+- [`ARCHITECTURE.md`](.agents/ARCHITECTURE.md) — структура `system/`;
+- [`DATA_MODEL.md`](.agents/DATA_MODEL.md) — типы и схемы;
+- [`RULES_REFERENCE.md`](.agents/RULES_REFERENCE.md) — где в хранилищах каждая механика, выверенные таблицы;
+- [`GLOSSARY.md`](.agents/GLOSSARY.md) — RU ↔ EN ↔ id;
+- [`FOUNDRY_V14_PITFALLS.md`](.agents/FOUNDRY_V14_PITFALLS.md) — устаревшее API и ловушки v14;
+- [`CONTENT_IMPORT.md`](.agents/CONTENT_IMPORT.md), [`PROMPTS.md`](.agents/PROMPTS.md), [`TESTING.md`](.agents/TESTING.md),
+  [`HANDOFFS.md`](.agents/HANDOFFS.md), [`DECISIONS.md`](.agents/DECISIONS.md).
+
+Указатели для конкретных инструментов: `CLAUDE.md`, `.github/copilot-instructions.md`, `.cursor/rules/only-war.mdc`.
 
 ## Книга правил в формате Obsidian
 
