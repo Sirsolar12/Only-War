@@ -46,6 +46,20 @@ system/
 │   │   ├── hit-location.mjs          # reverseDigits(), locationFromRoll()
 │   │   ├── damage-roll.mjs           # DamageRoll extends Roll: righteous fury, замена кости на DoS
 │   │   └── tables.mjs                # константы таблиц (сложность, зоны, стоимость опыта)
+│   ├── automation/
+│   │   ├── pipeline.mjs              # конвейер действия: prepare→validate→collect→dialog→roll→evaluate→consequences→card→followUps
+│   │   ├── context.mjs               # сериализуемый контекст действия (флаги сообщения)
+│   │   ├── modifiers.mjs             # сбор модификаторов из всех источников
+│   │   ├── predicate.mjs             # декларативные условия для system.rules
+│   │   ├── rules/                    # типы правил предметов: modifier, situational, damage, grantQuality, reroll, …
+│   │   ├── actions/                  # боевые и прочие действия (Таблица 8-1): standard-attack.mjs, semi-auto.mjs, aim.mjs, …
+│   │   ├── qualities/                # 39 особенностей оружия: tearing.mjs, proven.mjs, blast.mjs, …
+│   │   ├── handlers/                 # именованные обработчики талантов/особенностей/психосил
+│   │   ├── combat/                   # реакции, трекер (начало/конец хода), тики состояний
+│   │   ├── targeting.mjs             # дистанции, вовлечённость, численное превосходство, высота (по токенам)
+│   │   ├── damage.mjs                # применение урона, криты, товарищи, техника
+│   │   ├── undo.mjs                  # снимки «до/после», отмена
+│   │   └── socket.mjs                # запросы к активному ГМу
 │   ├── applications/
 │   │   ├── sheets/
 │   │   │   ├── base-actor-sheet.mjs  # HandlebarsApplicationMixin(ActorSheetV2) + общие actions
@@ -55,7 +69,9 @@ system/
 │   │   │   ├── test-dialog.mjs       # выбор сложности (Таблица 1-3), модификаторов, messageMode
 │   │   │   ├── attack-dialog.mjs     # режим огня, дистанция, прицеливание, укрытие
 │   │   │   └── advancement-dialog.mjs# покупка улучшений за ОО с учётом склонностей
-│   │   └── chat/                     # рендер-функции карточек
+│   │   ├── chat/                     # рендер-функции карточек и обработчики кнопок
+│   │   ├── hud/combat-hud.mjs        # боевая панель для контролируемого токена
+│   │   └── wizard/character-wizard.mjs # мастер создания персонажа
 │   ├── helpers/
 │   │   ├── handlebars.mjs            # registerHandlebarsHelpers()
 │   │   └── utils.mjs
@@ -74,8 +90,8 @@ system/
 ## 3. Слои и зависимости
 
 ```
-config.mjs  ←  data/*  ←  documents/*  ←  applications/*
-                 ↑            ↑
+config.mjs  ←  data/*  ←  documents/*  ←  automation/*  ←  applications/*
+                 ↑            ↑               ↑
                dice/* (чистые функции, зависят только от config)
 ```
 
@@ -85,7 +101,8 @@ config.mjs  ←  data/*  ←  documents/*  ←  applications/*
 | `data` | Схема, валидация, `prepareBaseData`/`prepareDerivedData`, `migrateData` | Обращаться к `game`, UI, создавать документы |
 | `dice` | Броски, ступени, зоны, формулы урона | Писать в БД. Допускается только `Roll` и чистая математика |
 | `documents` | Действия над документами: тест, атака, урон, покупка улучшений | Генерировать разметку (кроме вызова шаблона карточки) |
-| `applications` | Листы, диалоги, карточки чата, обработка кликов | Считать механику. Им можно только вызывать методы документов |
+| `automation` | Конвейер действий, модификаторы, правила предметов, особенности оружия, состояния, трекер, урон, отмена | Генерировать HTML вне шаблонов карточек; выполнять код из данных |
+| `applications` | Листы, диалоги, карточки чата, боевая панель, мастер создания, обработка кликов | Считать механику. Им можно только вызывать документы и конвейер |
 | `helpers` | Хелперы Handlebars, утилиты форматирования | Хранить состояние |
 
 ## 4. Точка входа `only-war.mjs` (каркас)
@@ -146,13 +163,13 @@ Hooks.once("ready", async () => {
 - Кнопки на карточке («Бросить урон», «Уклониться/Парировать», «Применить урон к цели») обрабатываются в `renderChatMessageHTML` через `data-action`. Документ меняет его владелец или ГМ. Если у пользователя нет прав, запрос уходит через сокет `system.only-war` активному ГМу.
 - Применение урона описано в `RULES_REFERENCE.md`: урон − (ОБ зоны − ББ, не ниже 0) − БВ (с учётом сверхъестественной Выносливости), минимум 0. Праведный гнев обрабатывается отдельно.
 
-## 6. Настройки мира (хоумрулы)
+## 6. Настройки мира
+
+Настройки автоматизации перечислены в `AUTOMATION.md` §10. Дополнительно:
 
 | Ключ | Тип | По умолчанию | Смысл |
 |---|---|---|---|
 | `righteousFuryScope` | `all` / `pcAndNamed` | `all` | Кому доступен праведный гнев (опция из «08 Бой/07 Атака») |
-| `autoApplyDamage` | boolean | `false` | Кнопка «применить» против автоматического применения |
-| `comradeHitOnDoubles` | boolean | `true` | Автоподсказка о попадании в товарища при дубле |
 | `systemMigrationVersion` | string (скрытая) | `""` | Версия последней миграции |
 
 ## 7. Стили

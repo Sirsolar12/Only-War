@@ -280,6 +280,31 @@ const skillField = () => new SchemaField({
   - `wounds` (формула, например `8+1d5`);
   - `orders[]`.
 
+## 5.9 Автоматизация у Item (все типы с механикой)
+
+```js
+rules: new ArrayField(new SchemaField({
+  type:      new StringField({ required: true, choices: () => CONFIG.OW.ruleTypes }),
+  selector:  new StringField({ required: true, blank: true, initial: "" }),   // "skill:dodge", "weapon:group:las", …
+  stage:     new StringField({ required: true, blank: true, initial: "test" }),
+  value:     new NumberField({ required: false, nullable: true, integer: true, initial: null }),
+  formula:   new StringField({ required: false, blank: true, initial: "" }),
+  predicate: new ObjectField({ initial: {} }),   // декларативное условие, проверяется automation/predicate.mjs
+  mode:      new StringField({ required: true, choices: ["always", "toggle", "prompt"], initial: "always" }),
+  label:     new StringField({ required: false, blank: true, initial: "" }),  // ключ локализации или текст
+  key:       new StringField({ required: false, blank: true, initial: "" }),  // для type:"handler"/"grantQuality"/…
+  options:   new ObjectField({ initial: {} })
+}))
+```
+
+Схема правил расширяется по мере реализации типов из `AUTOMATION.md` §4. Валидация конкретного типа выполняется в `rules/<type>.mjs`. `flags.only-war.automation` хранит статус покрытия: `full|partial|note|none`.
+
+## 5.10 Боевое и временное состояние
+
+Состояние, которое живёт только в бою, хранится на **комбатанте** (`combatant.flags["only-war"]`): `reactionsUsed`, `actionsUsed`. Так оно исчезает вместе с боем.
+
+На **актёре** хранится то, что переживает бой: состояния и эффекты с длительностью (Active Effects), `aiming` (статус), заклинившее оружие (`weapon.system.jammed`), поддерживаемые психосилы (`psy.sustained` + эффекты), таймеры лечения (`woundedAt`).
+
 ## 6. Active Effects
 
 - Изменения хранятся в `effect.system.changes` и ссылаются на **хранимые** поля: `system.characteristics.ag.modifier`, `system.characteristics.s.unnatural`, `system.skills.dodge.modifier`.

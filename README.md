@@ -6,7 +6,8 @@ Foundry VTT AI Only War System
 Перенос системы в Foundry VTT v14 ведётся по правилам из [`AGENTS.md`](AGENTS.md). Это обязательный контракт
 для любых нейросетей: роли, запрещённое устаревшее API, порядок работ, проверка, язык. Подробности лежат в [`.agents/`](.agents/README.md):
 
-- [`ROADMAP.md`](.agents/ROADMAP.md) — фазы работ;
+- [`ROADMAP.md`](.agents/ROADMAP.md) — фазы работ (0–13);
+- [`AUTOMATION.md`](.agents/AUTOMATION.md) — спецификация полной автоматизации;
 - [`ARCHITECTURE.md`](.agents/ARCHITECTURE.md) — структура `system/`;
 - [`DATA_MODEL.md`](.agents/DATA_MODEL.md) — типы и схемы;
 - [`RULES_REFERENCE.md`](.agents/RULES_REFERENCE.md) — где в хранилищах каждая механика, выверенные таблицы;

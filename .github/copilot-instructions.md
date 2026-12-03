@@ -13,3 +13,4 @@
 - Видимый текст бери только из `lang/ru.json` / `lang/en.json` (ключи `OW.*`).
 - `NumberField` объявляй всегда с `{ required: true, nullable: false, integer: true, initial }`.
 - Механики Only War бери из `Only War — Книга правил/` и указывай `@see` на заметку.
+- Цель — полная автоматизация. Действия идут через конвейер `module/automation/pipeline.mjs`, эффекты предметов описываются декларативно в `system.rules`, без `eval`. См. `.agents/AUTOMATION.md`.
