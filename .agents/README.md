@@ -8,6 +8,8 @@
 | [AUTOMATION.md](AUTOMATION.md) | **Перед любой механикой, UI или контентом:** конвейер действий, модификаторы, правила предметов, что и как автоматизируется |
 | [ARCHITECTURE.md](ARCHITECTURE.md) | Перед созданием файлов: структура `system/`, слои, точка входа |
 | [DATA_MODEL.md](DATA_MODEL.md) | Перед работой с `module/data` и `system.json → documentTypes` |
+| [RULES_VERIFICATION.md](RULES_VERIFICATION.md) | **Перед любой механикой:** «нет цитаты — нет кода», карточки правил, роли, автоматические проверки |
+| [../rules-spec/](../rules-spec/_README.md) | Карточки правил — единственный мост между книгой и кодом |
 | [RULES_REFERENCE.md](RULES_REFERENCE.md) | Перед реализацией любой механики: где в хранилище правило и выверенные значения таблиц |
 | [GLOSSARY.md](GLOSSARY.md) | При именовании полей, ключей локализации, при переводе |
 | [FOUNDRY_V14_PITFALLS.md](FOUNDRY_V14_PITFALLS.md) | Перед любым кодом для Foundry; при ошибках в консоли |

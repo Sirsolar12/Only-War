@@ -17,6 +17,7 @@
 
 - Тесты лежат в `tests/*.test.mjs` и используют `node:test` + `node:assert/strict`.
 - Тестируемый код не должен импортировать глобалы Foundry. Поэтому механика живёт в чистых функциях, а `Roll` подменяется детерминированной функцией (передаётся параметром).
+- **Тесты пишутся по тест-кейсам карточки правила и до кода.** Имя теста содержит ID карточки и номер кейса. Ожидаемые значения меняются только вместе с карточкой (`.agents/RULES_VERIFICATION.md`).
 - **Примеры из книги — обязательные кейсы.** Пример:
 
 ```js
@@ -25,7 +26,7 @@ import assert from "node:assert/strict";
 import { degrees } from "../system/module/dice/degrees.mjs";
 import { hitLocation } from "../system/module/dice/hit-location.mjs";
 
-test("Йоханссон: бросок 14 → 41 → торс", () => assert.equal(hitLocation(14), "body"));
+test("OW-COMBAT-HIT-LOCATION #1: Йоханссон, бросок 14 → 41 → торс", () => assert.equal(hitLocation(14), "body"));
 test("00 переставляется в 00 → левая нога", () => assert.equal(hitLocation(100), "leftLeg"));
 test("ступени: 45 против 23 → успех, 3 ступени", () =>
   assert.deepEqual(degrees(23, 45), { success: true, dos: 3, dof: 0 }));

@@ -10,6 +10,7 @@ Foundry VTT AI Only War System
 - [`AUTOMATION.md`](.agents/AUTOMATION.md) — спецификация полной автоматизации;
 - [`ARCHITECTURE.md`](.agents/ARCHITECTURE.md) — структура `system/`;
 - [`DATA_MODEL.md`](.agents/DATA_MODEL.md) — типы и схемы;
+- [`RULES_VERIFICATION.md`](.agents/RULES_VERIFICATION.md) — как проверяется соответствие кода книге («нет цитаты — нет кода»), карточки правил в [`rules-spec/`](rules-spec/_README.md);
 - [`RULES_REFERENCE.md`](.agents/RULES_REFERENCE.md) — где в хранилищах каждая механика, выверенные таблицы;
 - [`GLOSSARY.md`](.agents/GLOSSARY.md) — RU ↔ EN ↔ id;
 - [`FOUNDRY_V14_PITFALLS.md`](.agents/FOUNDRY_V14_PITFALLS.md) — устаревшее API и ловушки v14;
