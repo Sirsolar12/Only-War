@@ -54,6 +54,7 @@ export function characteristicAdvanceCost(n, currentAdvance) {
  * @param {number} [other=0]
  */
 export function characteristicTotal(base, advance, other = 0) {
+  if (!Number.isInteger(advance) || advance < 0 || advance > 4) throw new RangeError(`advance должен быть целым 0…4: ${advance}`);
   return base + 5 * advance + other;
 }
 

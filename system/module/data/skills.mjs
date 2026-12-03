@@ -3,6 +3,7 @@
  */
 import table41 from "./tables/table-4-1.mjs";
 import { SKILL_RANK_IN_CAP, testTarget } from "../dice/modifiers.mjs";
+import { countMatchingAptitudes, skillRankCost } from "./advancement.mjs";
 
 const skill = (characteristic, aptitudes, specialist = false) =>
   Object.freeze({ characteristic, aptitudes: Object.freeze(aptitudes), specialist });
@@ -51,36 +52,93 @@ const RANK_MODIFIERS = Object.freeze([
   ...table41.rows.slice(1).map(([, text]) => Number(text.match(/\+(\d+)/)[1]))
 ]);
 
+/** Ранг — целое 0…4; иное — ошибка данных, а не игровое правило. */
+function assertRank(rank) {
+  if (!Number.isInteger(rank) || rank < 0 || rank > 4) throw new RangeError(`ранг умения должен быть целым 0…4: ${rank}`);
+}
+
 /**
  * Модификатор ранга умения: 0 → −20, 1 → +0, 2 → +10, 3 → +20, 4 → +30.
  * @rule OW-SKILL-RANKS
- * @param {number} rank 0–4
+ * @param {number} rank целое 0–4
+ * @throws {RangeError} ранг вне 0…4 или нецелый
  */
 export function skillRankModifier(rank) {
-  return RANK_MODIFIERS[Math.max(0, Math.min(4, rank))];
+  assertRank(rank);
+  return RANK_MODIFIERS[rank];
 }
 
 /**
  * Можно ли тестировать умение: специализированное без ранга ≥ 1 — нельзя.
  * @rule OW-SKILL-RANKS
  * @param {{specialist: boolean}} skillData
- * @param {number} rank ранг по нужной специализации
+ * @param {number} rank ранг по нужной специализации (целое 0–4)
+ * @throws {RangeError} ранг вне 0…4 или нецелый
  */
 export function canTestSkill(skillData, rank) {
+  assertRank(rank);
   return !(skillData.specialist && rank < 1);
 }
 
 /**
  * Цель теста умения: характеристика умения + ранг + прочие модификаторы, предел ±60.
- * Входит ли ранг в предел — `SKILL_RANK_IN_CAP` (D-017, временно).
+ * Входит ли ранг в предел — `SKILL_RANK_IN_CAP` (D-017, временно); `rankInCap` нужен только для проверки другой ветки.
  * @rule OW-SKILL-RANKS
  * @param {number} characteristicValue значение характеристики умения
- * @param {number} rank
+ * @param {number} rank целое 0–4
  * @param {number[]} [modifiers=[]]
+ * @param {{rankInCap?: boolean}} [opts]
+ * @throws {RangeError} ранг вне 0…4 или нецелый
  */
-export function skillTestTarget(characteristicValue, rank, modifiers = []) {
+export function skillTestTarget(characteristicValue, rank, modifiers = [], { rankInCap = SKILL_RANK_IN_CAP } = {}) {
   const rankMod = skillRankModifier(rank);
-  return SKILL_RANK_IN_CAP
+  return rankInCap
     ? testTarget(characteristicValue, [rankMod, ...modifiers])
     : testTarget(characteristicValue, modifiers, [rankMod]);
+}
+
+/**
+ * Ранг умения в хранилище персонажа (`.agents/DATA_MODEL.md` §4.3): обычное — `skills.<id>.rank`,
+ * специализированное — `skills.<id>.specialities.<ключ>.rank`; не изученное — 0. Каждая специализация — отдельное умение.
+ * @rule OW-SKILL-LIST
+ * @param {object} skills    `system.skills` персонажа
+ * @param {string} id        id умения
+ * @param {string} [speciality] ключ специализации (обязателен для специализированного)
+ * @throws {RangeError} специализированное умение без специализации; неизвестное умение
+ */
+export function getSkillRank(skills, id, speciality) {
+  const def = SKILLS[id];
+  if (!def) throw new RangeError(`неизвестное умение: ${id}`);
+  if (def.specialist) {
+    if (!speciality) throw new RangeError(`умение ${id} специализированное: нужна специализация`);
+    return skills?.[id]?.specialities?.[speciality]?.rank ?? 0;
+  }
+  return skills?.[id]?.rank ?? 0;
+}
+
+/**
+ * Покупка ранга умения: только следующий по порядку; цена — Таблица 3-16 по числу совпавших склонностей.
+ * Специализация покупается отдельно и не затрагивает другие. Списание опыта — забота вызывающего (фаза развития персонажа).
+ * @rule OW-SKILL-COST
+ * @param {object}   skills    `system.skills` персонажа (не мутируется)
+ * @param {string[]} aptitudes склонности персонажа
+ * @param {{id: string, speciality?: string, toRank: number}} purchase
+ * @returns {{ok: true, cost: number, skills: object} | {ok: false, reason: "specialityRequired"|"notNextRank"|"maxRank", skills: object}}
+ *   при отказе `skills` — тот же исходный объект
+ */
+export function purchaseSkillRank(skills, aptitudes, { id, speciality, toRank }) {
+  const def = SKILLS[id];
+  if (!def) throw new RangeError(`неизвестное умение: ${id}`);
+  if (def.specialist && !speciality) return { ok: false, reason: "specialityRequired", skills };
+  const current = getSkillRank(skills, id, speciality);
+  if (current >= 4) return { ok: false, reason: "maxRank", skills };
+  if (toRank !== current + 1) return { ok: false, reason: "notNextRank", skills };
+  const cost = skillRankCost(countMatchingAptitudes(def.aptitudes, aptitudes), current);
+  const next = structuredClone(skills ?? {});
+  const entry = (next[id] ??= { rank: 0 });
+  if (def.specialist) {
+    entry.specialities ??= {};
+    (entry.specialities[speciality] ??= { label: speciality, rank: 0 }).rank = toRank;
+  } else entry.rank = toRank;
+  return { ok: true, cost, skills: next };
 }

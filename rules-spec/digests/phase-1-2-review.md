@@ -117,3 +117,13 @@
 > 6. `npm ci && npm run check` зелёный.
 >
 > Сам код **не исправляй** — запиши отчёт по шаблону `.agents/HANDOFFS.md` §4 ниже этого раздела (вердикт PASS / PASS_WITH_NOTES / BLOCK по каждой карточке; при BLOCK — вернуть карточку в `status: verified`, поля `code:`/`tests:` оставить). Закоммить отчёт и запушь **в ветку `arena/921d72fd-only-war`**: `npm run check && git add -A && git commit -m "review: код фаз 1–2" && git push origin HEAD:arena/921d72fd-only-war`.
+
+### Повторное ревью кода (после BLOCK 797911b)
+
+Отчёт первого ревью и «Ответ исполнителя» — `.agents/HANDOFFS.md` §4. Промпт для новой сессии:
+
+> Ты — ревьюер кода проекта Only War (`Sirsolar12/Only-War`). Исходная ветка — `arena/921d72fd-only-war`: `git fetch origin refs/heads/arena/921d72fd-only-war && git merge --ff-only FETCH_HEAD` (или checkout). Прочитай `AGENTS.md`, `.agents/RULES_VERIFICATION.md`, `.agents/HANDOFFS.md` §3–4 (твоё предыдущее ревью 797911b и «Ответ исполнителя»), D-023…D-025 в `.agents/DECISIONS.md`, раздел «Интеграционные карточки» в `.agents/ROADMAP.md`.
+>
+> Проверь: (1) закрыты ли B1–B4 и N1–N4, N6 по существу, а не формально; (2) правки формализаций в OW-CORE-DIFFICULTY, OW-CORE-OPPOSED, OW-CORE-EXTENDED, OW-SKILL-RANKS, OW-SKILL-LIST, OW-COMBAT-FATIGUE (`git diff 797911b -- rules-spec/`) — только границы D-025, хранение специализаций и D-024, без новых игровых правил; (3) все 11 карточек `implemented` — код по формализации, тест-кейсы с ожиданиями карточек; (4) `npm ci && npm run check` зелёный; мутации: `SKILL_RANK_IN_CAP = false` и перестановка веток в `restFatigue` должны ронять тесты.
+>
+> Код не исправляй. Отчёт — по шаблону `.agents/HANDOFFS.md` §4 в конец файла; при BLOCK — вернуть карточку в `status: verified`. Коммит и push. Если среда разрешает push только в ветку своей сессии — пушь туда и сообщи её имя пользователю.

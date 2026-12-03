@@ -41,16 +41,19 @@ export function applyFatigue(toughnessBonus, current, gained) {
 }
 
 /**
- * Отдых: −1 уровень за час; 6 часов подряд снимают всю усталость.
- * Усталость форсированного марша проходит по 1 уровню за 2 часа отдыха ([Ц6] карточки).
+ * Отдых: −1 уровень за час; 6 часов подряд снимают всю усталость, включая маршевую (D-024).
+ * Усталость форсированного марша при отдыхе короче 6 часов подряд проходит по 1 уровню за 2 часа ([Ц6] карточки).
  * Время без сознания отдыхом не считается ([Ц3]) — его сюда не передавать.
  * @rule OW-COMBAT-FATIGUE
  * @param {number} level  текущая усталость
  * @param {number} hours  полных часов отдыха (без боёв, психосил и выматывающей активности)
  * @param {{consecutive?: boolean, forcedMarch?: boolean}} [opts]
+ * @throws {RangeError} нецелые или отрицательные усталость/часы — ошибка данных
  */
 export function restFatigue(level, hours, { consecutive = false, forcedMarch = false } = {}) {
-  if (forcedMarch) return Math.max(0, level - Math.floor(hours / 2));
+  if (!Number.isInteger(level) || level < 0) throw new RangeError(`усталость должна быть целым ≥ 0: ${level}`);
+  if (!Number.isInteger(hours) || hours < 0) throw new RangeError(`часы отдыха должны быть целым ≥ 0: ${hours}`);
   if (consecutive && hours >= 6) return 0;
+  if (forcedMarch) return Math.max(0, level - Math.floor(hours / 2));
   return Math.max(0, level - hours);
 }

@@ -24,6 +24,20 @@ export const APTITUDE_BY_NAME = Object.freeze({
 });
 
 /**
+ * Умения по названию в Таблице 3-17 (без звёздочки специализированного умения).
+ * @internal терминология, не механика
+ */
+export const SKILL_ID_BY_NAME = Object.freeze({
+  "Акробатика": "acrobatics", "Атлетика": "athletics", "Бдительность": "awareness", "Безопасность": "security",
+  "Выживание": "survival", "Допрос": "interrogation", "Запретное знание": "forbiddenLore", "Запугивание": "intimidate",
+  "Командование": "command", "Ловкость рук": "sleightOfHand", "Логика": "logic", "Медика": "medicae",
+  "Навигация": "navigate", "Обаяние": "charm", "Обман": "deceive", "Обыденное знание": "commonLore",
+  "Парирование": "parry", "Проницательность": "scrutiny", "Психическое чутьё": "psyniscience", "Ремесло": "trade",
+  "Сбор информации": "inquiry", "Скрытность": "stealth", "Технология": "techUse", "Торговля": "commerce",
+  "Уклонение": "dodge", "Управление": "operate", "Учёное знание": "scholasticLore", "Язык": "linguistics"
+});
+
+/**
  * Первая колонка таблиц стоимости (3-14, 3-16, 3-18): «Количество склонностей».
  * @internal терминология, не механика
  */

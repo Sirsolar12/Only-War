@@ -23,6 +23,11 @@ test("OW-CORE-DEGREES: тест-кейсы 1–7", () => {
   assert.equal(r7.extra, 4, "кейс 7: дополнительные ступени = dos − 1");
 });
 
+test("OW-CORE-DEGREES: цель вне шкалы 1–100 (без механики 01/100)", () => {
+  assert.deepEqual(computeDegrees(50, -20), { success: false, dos: 0, dof: 8, extra: 7 });
+  assert.deepEqual(computeDegrees(50, 130), { success: true, dos: 9, dof: 0, extra: 8 });
+});
+
 test("OW-CORE-CHAR-BONUS: тест-кейсы 1–8", () => {
   for (const [v, b] of [[42, 4], [40, 4], [39, 3], [9, 0], [100, 10], [41, 4]]) {
     assert.equal(characteristicBonus(v), b, `value ${v}`);
@@ -31,6 +36,7 @@ test("OW-CORE-CHAR-BONUS: тест-кейсы 1–8", () => {
   assert.equal(characteristicBonus(effectiveCharacteristic(34, 5)), 2);
   assert.equal(effectiveCharacteristic(4, 10), 0, "не ниже нуля");
   assert.equal(characteristicBonus(effectiveCharacteristic(4, 10)), 0);
+  assert.equal(characteristicBonus(125), 12, "без верхнего предела");
 });
 
 test("OW-CORE-DIFFICULTY: 13 уровней Таблицы 1-3", () => {
@@ -54,4 +60,7 @@ test("OW-CORE-DIFFICULTY: тест-кейсы 1–7", () => {
   const k6 = testTarget(30, [30, DIFFICULTIES.elementary]);
   assert.deepEqual([k6.total, k6.target], [60, 90], "кейс 6 (D-017: ранг в пределе)");
   assert.equal(sumModifiers([-20, DIFFICULTIES.punishing]).total, -60, "кейс 7");
+  assert.equal(testTarget(20, [-60]).target, -40, "цель не ограничена снизу");
+  assert.equal(testTarget(80, [60]).target, 140, "цель не ограничена сверху");
+  assert.deepEqual(sumModifiers([60, 20]), { raw: 80, total: 60, capped: true }, "данные для показа слагаемых");
 });

@@ -27,16 +27,26 @@ test("OW-CORE-OPPOSED: тест-кейсы 1–9", () => {
   assert.deepEqual(crowd, ["a", "a", "b"], "кейс 8: толпа — сравнение с каждым");
 });
 
-test("OW-CORE-EXTENDED: тест-кейсы 1–3", () => {
-  const run = (goal, results) => results.reduce((s, r) => advanceExtendedTest(s, r), startExtendedTest(goal));
+test("OW-CORE-EXTENDED: тест-кейсы 1–3, каждый шаг и время", () => {
   const ok = dos => ({ success: true, dos, dof: 0 });
   const fail = dof => ({ success: false, dos: 0, dof });
-  const k1 = run(4, [ok(1), fail(2), ok(1), ok(2)]);
-  assert.deepEqual([k1.accumulated, k1.rolls, k1.done], [4, 4, true], "кейс 1");
-  const k2 = run(4, [ok(4)]);
-  assert.deepEqual([k2.rolls, k2.done], [1, true], "кейс 2");
-  const k3 = run(7, [ok(3), fail(1), ok(2), ok(3)]);
-  assert.deepEqual([k3.accumulated, k3.rolls, k3.done], [8, 4, true], "кейс 3");
-  const partial = run(7, [ok(3), fail(1)]);
-  assert.deepEqual([partial.accumulated, partial.rolls, partial.done], [3, 2, false], "провал ничего не отнимает");
+  /** Прогон серии: возвращает накопленное после каждого броска и финальное состояние. */
+  const run = (goal, interval, results) => {
+    let st = startExtendedTest(goal, interval);
+    const steps = [];
+    for (const r of results) { st = advanceExtendedTest(st, r); steps.push(st.accumulated); }
+    return { steps, st };
+  };
+  const k1 = run(4, 1, [ok(1), fail(2), ok(1), ok(2)]);
+  assert.deepEqual(k1.steps, [1, 1, 2, 4], "кейс 1: шаги");
+  assert.deepEqual([k1.st.rolls, k1.st.done, k1.st.elapsed], [4, true, 4], "кейс 1: 4 броска, 4 интервала");
+  const k2 = run(4, 30, [ok(4)]);
+  assert.deepEqual([k2.st.rolls, k2.st.done, k2.st.elapsed], [1, true, 30], "кейс 2");
+  const k3 = run(7, 60, [ok(3), fail(1), ok(2), ok(3)]);
+  assert.deepEqual(k3.steps, [3, 3, 5, 8], "кейс 3: шаги");
+  assert.deepEqual([k3.st.rolls, k3.st.done, k3.st.elapsed], [4, true, 240], "кейс 3");
+  const partial = run(7, 60, [ok(3), fail(1)]);
+  assert.deepEqual([partial.st.accumulated, partial.st.done, partial.st.elapsed], [3, false, 120], "провал отнимает только интервал");
+  const after = advanceExtendedTest(k2.st, ok(2));
+  assert.equal(after, k2.st, "завершённая серия не меняется");
 });
