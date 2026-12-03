@@ -3,6 +3,7 @@
  * импортируем only-war.mjs и проверяем, что init/ready регистрируют модели и настройки.
  * Это не заменяет проверку в настоящем Foundry v14 (TESTING.md), но ловит ошибки импорта и опечатки.
  */
+/* global CONFIG, game */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 

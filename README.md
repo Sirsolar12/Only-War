@@ -1,6 +1,32 @@
 # Only-War
 Foundry VTT AI Only War System
 
+## Система для Foundry VTT v14 (в разработке)
+
+Код системы лежит в [`system/`](system/system.json) (id `only-war`). Сейчас готов каркас (фаза 0 из [`ROADMAP.md`](.agents/ROADMAP.md)).
+
+**Подключить к Foundry v14** (папка должна называться `only-war`):
+
+```bash
+# Linux / macOS
+ln -s "$(pwd)/system" "<FoundryData>/Data/systems/only-war"
+# Windows (PowerShell от администратора)
+New-Item -ItemType SymbolicLink -Path "<FoundryData>\Data\systems\only-war" -Target "$PWD\system"
+```
+
+**Проверки** (нужен Node.js ≥ 20):
+
+```bash
+npm install
+npm run check        # всё сразу: lint + test + i18n:check + rules:check
+npm run lint         # ESLint + запреты устаревшего API v14 (tools/lint-v14.mjs)
+npm test             # юнит-тесты (node --test)
+npm run i18n:check   # ключи ru/en совпадают, все используемые ключи существуют
+npm run rules:check  # карточки правил ↔ книга ↔ код (rules-spec/)
+```
+
+Те же проверки запускает CI (`.github/workflows/ci.yml`) на каждый PR.
+
 ## Для ИИ-агентов и разработчиков
 
 Перенос системы в Foundry VTT v14 ведётся по правилам из [`AGENTS.md`](AGENTS.md). Это обязательный контракт

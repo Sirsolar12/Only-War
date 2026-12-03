@@ -24,11 +24,13 @@
 ---
 
 ## Фаза 0. Каркас
-- [ ] `system/system.json`: id `only-war`, `minimum "14"`, `verified "14.369"`, минимальные `documentTypes`, языки ru/en, `socket: true`, `grid: {distance: 1, units: "м"}`.
-- [ ] `only-war.mjs` (`init`/`ready`), `module/config.mjs` (характеристики, умения, склонности, сложности, зоны, типы урона, классы оружия, доступность, качество).
-- [ ] `lang/ru.json`, `lang/en.json` + `tools/i18n-check.mjs`.
-- [ ] `package.json`: `@foundryvtt/foundryvtt-cli`, линтер; скрипты `lint`, `test` (`node --test`), `i18n:check`, `rules:check` (`tools/rules/check-rules.mjs`), `pack`. `.gitignore`.
-- [ ] Карточки правил фазы 1–2 (характеристики, бонусы, ранги умений, стоимость опыта, ступени, 01/100, сложность) + сводка `rules-spec/digests/phase-1-2.md`.
+- [x] `system/system.json`: id `only-war`, `minimum "14"`, `verified "14.369"`, минимальные `documentTypes`, языки ru/en, `socket: true`, `grid: {distance: 1, units: "м"}`.
+- [x] `only-war.mjs` (`init`/`ready`), `module/config.mjs` (характеристики, умения, склонности, сложности, зоны, типы урона, классы оружия, доступность, качество).
+- [x] `lang/ru.json`, `lang/en.json` + `tools/i18n-check.mjs`.
+- [x] `package.json`: `@foundryvtt/foundryvtt-cli`, линтер; скрипты `lint`, `test` (`node --test`), `i18n:check`, `rules:check` (`tools/rules/check-rules.mjs`), `pack`. `.gitignore`.
+- [~] Карточки правил фазы 1–2 (характеристики, бонусы, ранги умений, стоимость опыта, ступени, 01/100, сложность) + сводка `rules-spec/digests/phase-1-2.md`.
+- [x] CI (`.github/workflows/ci.yml`), `tools/lint-v14.mjs`, `tools/packs.mjs`, дымовой тест точки входа без Foundry.
+- Примечание: `config.mjs` содержит только идентификаторы и ключи локализации; числа правил приходят из карточек и таблиц (D-012). Подтипы документов в фазе 0: `character`, `npc`, `weapon`, `armour`, `gear`, `talent`, `trait`; остальные добавляются в фазе 1.
 - **Готово, когда:** мир на системе создаётся, ошибок в консоли нет, `npm test` и `npm run lint` проходят.
 
 ## Фаза 1. Модели данных (вместе со схемой автоматизации)

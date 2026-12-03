@@ -216,9 +216,10 @@ tools/                          # скрипты репозитория (кон�
 Задача считается выполненной, когда:
 
 1. `node tools/rules/check-rules.mjs` проходит (цитаты, полнота, `@rule`, статусы карточек).
-2. `node --check` проходит для всех изменённых `.mjs`. Если настроен линтер, `npm run lint` проходит без ошибок.
+2. `npm run lint` проходит без ошибок (ESLint + `tools/lint-v14.mjs` — запреты из §4).
 3. `system.json` — валидный JSON, все пути в нём существуют. Типы в `documentTypes` совпадают с ключами `CONFIG.*.dataModels`.
-4. Ключи `lang/ru.json` и `lang/en.json` совпадают (`npm run i18n:check`, если скрипт есть).
+4. Ключи `lang/ru.json` и `lang/en.json` совпадают, все используемые ключи существуют (`npm run i18n:check`).
+   Всё вместе: `npm run check` (то же запускает CI).
 5. Нет вхождений из колонки «Нельзя» §4: `grep -rnE "template\.json|getData\(|activateListeners|rollMode|legacyTransferral|new Dialog\(|ACTIVE_EFFECT_MODES|(effect|ae)\.changes\b|\.registerSheet\(\"core\"|Actors\.registerSheet|\\\$\(" system/module`. Каждое найденное вхождение нужно объяснить или исправить.
 6. Механика покрыта примером из книги (юнит-тест в `tests/` на чистых функциях `module/dice`, `module/data`, `module/automation`). Новая автоматизация покрыта сценарным тестом конвейера, у предметов проставлен статус покрытия `flags.only-war.automation`.
 7. Если доступен Foundry (локально или через MCP/браузер):
