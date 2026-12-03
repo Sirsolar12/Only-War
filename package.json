@@ -13,7 +13,9 @@
     "i18n:check": "node tools/i18n-check.mjs",
     "rules:check": "node tools/rules/check-rules.mjs",
     "rules:coverage": "node tools/rules/check-rules.mjs --coverage",
-    "check": "npm run lint && npm test && npm run i18n:check && npm run rules:check",
+    "tables:build": "node tools/rules/extract-tables.mjs",
+    "tables:check": "node tools/rules/extract-tables.mjs --check",
+    "check": "npm run lint && npm test && npm run i18n:check && npm run rules:check && npm run tables:check",
     "pack": "node tools/packs.mjs pack",
     "unpack": "node tools/packs.mjs unpack"
   },
