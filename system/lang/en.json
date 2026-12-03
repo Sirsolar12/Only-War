@@ -1,0 +1,401 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Character",
+      "npc": "NPC"
+    },
+    "Item": {
+      "weapon": "Weapon",
+      "armour": "Armour",
+      "gear": "Gear",
+      "talent": "Talent",
+      "trait": "Trait"
+    }
+  },
+  "OW": {
+    "Characteristic": {
+      "ws": {
+        "label": "Weapon Skill",
+        "abbr": "WS"
+      },
+      "bs": {
+        "label": "Ballistic Skill",
+        "abbr": "BS"
+      },
+      "s": {
+        "label": "Strength",
+        "abbr": "S"
+      },
+      "t": {
+        "label": "Toughness",
+        "abbr": "T"
+      },
+      "ag": {
+        "label": "Agility",
+        "abbr": "Ag"
+      },
+      "int": {
+        "label": "Intelligence",
+        "abbr": "Int"
+      },
+      "per": {
+        "label": "Perception",
+        "abbr": "Per"
+      },
+      "wp": {
+        "label": "Willpower",
+        "abbr": "WP"
+      },
+      "fel": {
+        "label": "Fellowship",
+        "abbr": "Fel"
+      }
+    },
+    "Skill": {
+      "acrobatics": {
+        "label": "Acrobatics"
+      },
+      "athletics": {
+        "label": "Athletics"
+      },
+      "awareness": {
+        "label": "Awareness"
+      },
+      "security": {
+        "label": "Security"
+      },
+      "survival": {
+        "label": "Survival"
+      },
+      "interrogation": {
+        "label": "Interrogation"
+      },
+      "forbiddenLore": {
+        "label": "Forbidden Lore"
+      },
+      "intimidate": {
+        "label": "Intimidate"
+      },
+      "command": {
+        "label": "Command"
+      },
+      "sleightOfHand": {
+        "label": "Sleight of Hand"
+      },
+      "logic": {
+        "label": "Logic"
+      },
+      "medicae": {
+        "label": "Medicae"
+      },
+      "navigate": {
+        "label": "Navigate"
+      },
+      "charm": {
+        "label": "Charm"
+      },
+      "deceive": {
+        "label": "Deceive"
+      },
+      "commonLore": {
+        "label": "Common Lore"
+      },
+      "parry": {
+        "label": "Parry"
+      },
+      "scrutiny": {
+        "label": "Scrutiny"
+      },
+      "psyniscience": {
+        "label": "Psyniscience"
+      },
+      "trade": {
+        "label": "Trade"
+      },
+      "inquiry": {
+        "label": "Inquiry"
+      },
+      "stealth": {
+        "label": "Stealth"
+      },
+      "techUse": {
+        "label": "Tech-Use"
+      },
+      "commerce": {
+        "label": "Commerce"
+      },
+      "dodge": {
+        "label": "Dodge"
+      },
+      "operate": {
+        "label": "Operate"
+      },
+      "scholasticLore": {
+        "label": "Scholastic Lore"
+      },
+      "linguistics": {
+        "label": "Linguistics"
+      }
+    },
+    "Aptitude": {
+      "general": {
+        "label": "General"
+      },
+      "ws": {
+        "label": "Weapon Skill"
+      },
+      "bs": {
+        "label": "Ballistic Skill"
+      },
+      "s": {
+        "label": "Strength"
+      },
+      "t": {
+        "label": "Toughness"
+      },
+      "ag": {
+        "label": "Agility"
+      },
+      "int": {
+        "label": "Intelligence"
+      },
+      "per": {
+        "label": "Perception"
+      },
+      "wp": {
+        "label": "Willpower"
+      },
+      "fel": {
+        "label": "Fellowship"
+      },
+      "defence": {
+        "label": "Defence"
+      },
+      "knowledge": {
+        "label": "Knowledge"
+      },
+      "finesse": {
+        "label": "Finesse"
+      },
+      "leadership": {
+        "label": "Leadership"
+      },
+      "offence": {
+        "label": "Offence"
+      },
+      "social": {
+        "label": "Social"
+      },
+      "fieldcraft": {
+        "label": "Fieldcraft"
+      },
+      "psyker": {
+        "label": "Psyker"
+      },
+      "tech": {
+        "label": "Tech"
+      }
+    },
+    "HitLocation": {
+      "head": {
+        "label": "Head"
+      },
+      "rightArm": {
+        "label": "Right Arm"
+      },
+      "leftArm": {
+        "label": "Left Arm"
+      },
+      "body": {
+        "label": "Body"
+      },
+      "rightLeg": {
+        "label": "Right Leg"
+      },
+      "leftLeg": {
+        "label": "Left Leg"
+      }
+    },
+    "DamageType": {
+      "energy": {
+        "label": "Energy",
+        "abbr": "E"
+      },
+      "explosive": {
+        "label": "Explosive",
+        "abbr": "X"
+      },
+      "impact": {
+        "label": "Impact",
+        "abbr": "I"
+      },
+      "rending": {
+        "label": "Rending",
+        "abbr": "R"
+      }
+    },
+    "WeaponClass": {
+      "melee": {
+        "label": "Melee"
+      },
+      "thrown": {
+        "label": "Thrown"
+      },
+      "pistol": {
+        "label": "Pistol"
+      },
+      "basic": {
+        "label": "Basic"
+      },
+      "heavy": {
+        "label": "Heavy"
+      },
+      "vehicle": {
+        "label": "Vehicle"
+      }
+    },
+    "Availability": {
+      "ubiquitous": {
+        "label": "Ubiquitous"
+      },
+      "abundant": {
+        "label": "Abundant"
+      },
+      "plentiful": {
+        "label": "Plentiful"
+      },
+      "common": {
+        "label": "Common"
+      },
+      "average": {
+        "label": "Average"
+      },
+      "scarce": {
+        "label": "Scarce"
+      },
+      "rare": {
+        "label": "Rare"
+      },
+      "veryRare": {
+        "label": "Very Rare"
+      },
+      "extremelyRare": {
+        "label": "Extremely Rare"
+      },
+      "nearUnique": {
+        "label": "Near Unique"
+      },
+      "unique": {
+        "label": "Unique"
+      }
+    },
+    "Craftsmanship": {
+      "poor": {
+        "label": "Poor"
+      },
+      "common": {
+        "label": "Common"
+      },
+      "good": {
+        "label": "Good"
+      },
+      "best": {
+        "label": "Best"
+      }
+    },
+    "ActionType": {
+      "full": {
+        "label": "Full"
+      },
+      "half": {
+        "label": "Half"
+      },
+      "free": {
+        "label": "Free"
+      },
+      "reaction": {
+        "label": "Reaction"
+      }
+    },
+    "Difficulty": {
+      "trivial": {
+        "label": "Trivial"
+      },
+      "elementary": {
+        "label": "Elementary"
+      },
+      "simple": {
+        "label": "Simple"
+      },
+      "easy": {
+        "label": "Easy"
+      },
+      "routine": {
+        "label": "Routine"
+      },
+      "ordinary": {
+        "label": "Ordinary"
+      },
+      "challenging": {
+        "label": "Challenging"
+      },
+      "difficult": {
+        "label": "Difficult"
+      },
+      "hard": {
+        "label": "Hard"
+      },
+      "veryHard": {
+        "label": "Very Hard"
+      },
+      "arduous": {
+        "label": "Arduous"
+      },
+      "punishing": {
+        "label": "Punishing"
+      },
+      "hellish": {
+        "label": "Hellish"
+      }
+    },
+    "Actor": {
+      "Character": {
+        "FIELDS": {
+          "biography": {
+            "label": "Biography"
+          },
+          "notes": {
+            "label": "Notes"
+          }
+        }
+      },
+      "Npc": {
+        "FIELDS": {
+          "description": {
+            "label": "Description"
+          },
+          "notes": {
+            "label": "Notes"
+          }
+        }
+      }
+    },
+    "Item": {
+      "Base": {
+        "FIELDS": {
+          "description": {
+            "label": "Description"
+          }
+        }
+      }
+    },
+    "Setting": {
+      "systemMigrationVersion": {
+        "name": "Data migration version"
+      }
+    },
+    "Notify": {
+      "Ready": "Only War system loaded (version {version})."
+    }
+  }
+}

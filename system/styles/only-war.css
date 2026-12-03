@@ -1,0 +1,5 @@
+/* Only War — стили системы. Все селекторы внутри .only-war; файл подключён в слое "system" (system.json). */
+.only-war {
+  --ow-accent: #7a8b3a;      /* хаки Имперской Гвардии */
+  --ow-danger: #8b1e1e;
+}

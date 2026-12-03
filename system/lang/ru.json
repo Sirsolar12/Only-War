@@ -1,0 +1,401 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Персонаж",
+      "npc": "NPC"
+    },
+    "Item": {
+      "weapon": "Оружие",
+      "armour": "Броня",
+      "gear": "Снаряжение",
+      "talent": "Талант",
+      "trait": "Особенность"
+    }
+  },
+  "OW": {
+    "Characteristic": {
+      "ws": {
+        "label": "Ближний бой",
+        "abbr": "ББ"
+      },
+      "bs": {
+        "label": "Дальний бой",
+        "abbr": "ДБ"
+      },
+      "s": {
+        "label": "Сила",
+        "abbr": "Сил"
+      },
+      "t": {
+        "label": "Выносливость",
+        "abbr": "Вын"
+      },
+      "ag": {
+        "label": "Ловкость",
+        "abbr": "Лов"
+      },
+      "int": {
+        "label": "Интеллект",
+        "abbr": "Инт"
+      },
+      "per": {
+        "label": "Восприятие",
+        "abbr": "Вос"
+      },
+      "wp": {
+        "label": "Сила Воли",
+        "abbr": "СВ"
+      },
+      "fel": {
+        "label": "Товарищество",
+        "abbr": "Тов"
+      }
+    },
+    "Skill": {
+      "acrobatics": {
+        "label": "Акробатика"
+      },
+      "athletics": {
+        "label": "Атлетика"
+      },
+      "awareness": {
+        "label": "Бдительность"
+      },
+      "security": {
+        "label": "Безопасность"
+      },
+      "survival": {
+        "label": "Выживание"
+      },
+      "interrogation": {
+        "label": "Допрос"
+      },
+      "forbiddenLore": {
+        "label": "Запретное знание"
+      },
+      "intimidate": {
+        "label": "Запугивание"
+      },
+      "command": {
+        "label": "Командование"
+      },
+      "sleightOfHand": {
+        "label": "Ловкость рук"
+      },
+      "logic": {
+        "label": "Логика"
+      },
+      "medicae": {
+        "label": "Медика"
+      },
+      "navigate": {
+        "label": "Навигация"
+      },
+      "charm": {
+        "label": "Обаяние"
+      },
+      "deceive": {
+        "label": "Обман"
+      },
+      "commonLore": {
+        "label": "Обыденное знание"
+      },
+      "parry": {
+        "label": "Парирование"
+      },
+      "scrutiny": {
+        "label": "Проницательность"
+      },
+      "psyniscience": {
+        "label": "Психическое чутьё"
+      },
+      "trade": {
+        "label": "Ремесло"
+      },
+      "inquiry": {
+        "label": "Сбор информации"
+      },
+      "stealth": {
+        "label": "Скрытность"
+      },
+      "techUse": {
+        "label": "Технология"
+      },
+      "commerce": {
+        "label": "Торговля"
+      },
+      "dodge": {
+        "label": "Уклонение"
+      },
+      "operate": {
+        "label": "Управление"
+      },
+      "scholasticLore": {
+        "label": "Учёное знание"
+      },
+      "linguistics": {
+        "label": "Язык"
+      }
+    },
+    "Aptitude": {
+      "general": {
+        "label": "Универсальная"
+      },
+      "ws": {
+        "label": "Ближний бой"
+      },
+      "bs": {
+        "label": "Дальний бой"
+      },
+      "s": {
+        "label": "Сила"
+      },
+      "t": {
+        "label": "Выносливость"
+      },
+      "ag": {
+        "label": "Ловкость"
+      },
+      "int": {
+        "label": "Интеллект"
+      },
+      "per": {
+        "label": "Восприятие"
+      },
+      "wp": {
+        "label": "Сила Воли"
+      },
+      "fel": {
+        "label": "Товарищество"
+      },
+      "defence": {
+        "label": "Защита"
+      },
+      "knowledge": {
+        "label": "Знания"
+      },
+      "finesse": {
+        "label": "Искусность"
+      },
+      "leadership": {
+        "label": "Лидерство"
+      },
+      "offence": {
+        "label": "Нападение"
+      },
+      "social": {
+        "label": "Общение"
+      },
+      "fieldcraft": {
+        "label": "Полевые навыки"
+      },
+      "psyker": {
+        "label": "Псайкерство"
+      },
+      "tech": {
+        "label": "Техника"
+      }
+    },
+    "HitLocation": {
+      "head": {
+        "label": "Голова"
+      },
+      "rightArm": {
+        "label": "Правая рука"
+      },
+      "leftArm": {
+        "label": "Левая рука"
+      },
+      "body": {
+        "label": "Торс"
+      },
+      "rightLeg": {
+        "label": "Правая нога"
+      },
+      "leftLeg": {
+        "label": "Левая нога"
+      }
+    },
+    "DamageType": {
+      "energy": {
+        "label": "Энергетический",
+        "abbr": "Э"
+      },
+      "explosive": {
+        "label": "Взрывной",
+        "abbr": "В"
+      },
+      "impact": {
+        "label": "Ударный",
+        "abbr": "У"
+      },
+      "rending": {
+        "label": "Резаный",
+        "abbr": "Р"
+      }
+    },
+    "WeaponClass": {
+      "melee": {
+        "label": "Ближнего боя"
+      },
+      "thrown": {
+        "label": "Метательное"
+      },
+      "pistol": {
+        "label": "Пистолет"
+      },
+      "basic": {
+        "label": "Основное"
+      },
+      "heavy": {
+        "label": "Тяжёлое"
+      },
+      "vehicle": {
+        "label": "Станковое"
+      }
+    },
+    "Availability": {
+      "ubiquitous": {
+        "label": "Повсеместный"
+      },
+      "abundant": {
+        "label": "Изобильный"
+      },
+      "plentiful": {
+        "label": "Распространённый"
+      },
+      "common": {
+        "label": "Обычный"
+      },
+      "average": {
+        "label": "Средний"
+      },
+      "scarce": {
+        "label": "Скудный"
+      },
+      "rare": {
+        "label": "Редкий"
+      },
+      "veryRare": {
+        "label": "Очень редкий"
+      },
+      "extremelyRare": {
+        "label": "Чрезвычайно редкий"
+      },
+      "nearUnique": {
+        "label": "Почти уникальный"
+      },
+      "unique": {
+        "label": "Уникальный"
+      }
+    },
+    "Craftsmanship": {
+      "poor": {
+        "label": "Плохое"
+      },
+      "common": {
+        "label": "Обычное"
+      },
+      "good": {
+        "label": "Хорошее"
+      },
+      "best": {
+        "label": "Лучшее"
+      }
+    },
+    "ActionType": {
+      "full": {
+        "label": "Полное"
+      },
+      "half": {
+        "label": "Частичное"
+      },
+      "free": {
+        "label": "Свободное"
+      },
+      "reaction": {
+        "label": "Реакция"
+      }
+    },
+    "Difficulty": {
+      "trivial": {
+        "label": "Тривиальный"
+      },
+      "elementary": {
+        "label": "Элементарный"
+      },
+      "simple": {
+        "label": "Очень лёгкий"
+      },
+      "easy": {
+        "label": "Лёгкий"
+      },
+      "routine": {
+        "label": "Рутинный"
+      },
+      "ordinary": {
+        "label": "Простой"
+      },
+      "challenging": {
+        "label": "Средний"
+      },
+      "difficult": {
+        "label": "Трудный"
+      },
+      "hard": {
+        "label": "Сложный"
+      },
+      "veryHard": {
+        "label": "Очень сложный"
+      },
+      "arduous": {
+        "label": "Напряжённый"
+      },
+      "punishing": {
+        "label": "Изнурительный"
+      },
+      "hellish": {
+        "label": "Адский"
+      }
+    },
+    "Actor": {
+      "Character": {
+        "FIELDS": {
+          "biography": {
+            "label": "Биография"
+          },
+          "notes": {
+            "label": "Заметки"
+          }
+        }
+      },
+      "Npc": {
+        "FIELDS": {
+          "description": {
+            "label": "Описание"
+          },
+          "notes": {
+            "label": "Заметки"
+          }
+        }
+      }
+    },
+    "Item": {
+      "Base": {
+        "FIELDS": {
+          "description": {
+            "label": "Описание"
+          }
+        }
+      }
+    },
+    "Setting": {
+      "systemMigrationVersion": {
+        "name": "Версия миграции данных"
+      }
+    },
+    "Notify": {
+      "Ready": "Система Only War загружена (версия {version})."
+    }
+  }
+}

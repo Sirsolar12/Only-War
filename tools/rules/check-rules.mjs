@@ -23,7 +23,10 @@ import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+// OW_RULES_ROOT — корень для тестов самого скрипта (tests/fixtures/rules-root).
+const ROOT = process.env.OW_RULES_ROOT
+  ? path.resolve(process.env.OW_RULES_ROOT)
+  : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
 const SPEC_DIR = path.join(ROOT, "rules-spec");
 const STATUSES = ["draft", "needs-ruling", "verified", "implemented", "deprecated"];
 const TRUSTED = new Set(["verified", "implemented"]);
