@@ -130,3 +130,31 @@ test("OW-SKILL-COST: кейсы 1–4 через покупку ранга", () 
   const noSpec = purchaseSkillRank({}, [], { id: "trade", toRank: 1 });
   assert.deepEqual([noSpec.ok, noSpec.reason], [false, "specialityRequired"]);
 });
+
+test("OW-SKILL-COST: сохранённый или целевой ранг вне домена — отказ без результата покупки", () => {
+  for (const bad of [-1, 0.5, 5, NaN, "1"]) {
+    const plain = { parry: { rank: bad } };
+    const spec = { commonLore: { specialities: { imperium: { label: "Империум", rank: bad } } } };
+    const snapPlain = structuredClone(plain), snapSpec = structuredClone(spec);
+    assert.throws(() => getSkillRank(plain, "parry"), RangeError, `getSkillRank ${bad}`);
+    assert.throws(() => purchaseSkillRank(plain, [], { id: "parry", toRank: 1 }), RangeError, `обычное ${bad}`);
+    assert.throws(() => purchaseSkillRank(spec, [], { id: "commonLore", speciality: "imperium", toRank: 1 }),
+      RangeError, `специализация ${bad}`);
+    assert.deepEqual(plain, snapPlain, "вход не меняется");
+    assert.deepEqual(spec, snapSpec, "вход не меняется");
+  }
+  for (const badTarget of [1.5, "1", NaN, -1]) {
+    assert.throws(() => purchaseSkillRank({ parry: { rank: 0 } }, [], { id: "parry", toRank: badTarget }),
+      RangeError, `целевой ранг ${badTarget}`);
+  }
+  // Ни один корректный путь не даёт ok: true без числовой цены.
+  for (const id of Object.keys(SKILLS)) {
+    for (let rank = 0; rank < 4; rank++) {
+      const skills = SKILLS[id].specialist
+        ? { [id]: { specialities: { x: { label: "x", rank } } } } : { [id]: { rank } };
+      const r = purchaseSkillRank(skills, [], { id, speciality: "x", toRank: rank + 1 });
+      assert.equal(r.ok, true, `${id} ${rank}`);
+      assert.equal(typeof r.cost, "number", `${id} ${rank}: цена — число`);
+    }
+  }
+});

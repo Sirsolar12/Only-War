@@ -82,7 +82,8 @@ export function canTestSkill(skillData, rank) {
 
 /**
  * Цель теста умения: характеристика умения + ранг + прочие модификаторы, предел ±60.
- * Входит ли ранг в предел — `SKILL_RANK_IN_CAP` (D-017, временно); `rankInCap` нужен только для проверки другой ветки.
+ * Входит ли ранг в предел — `SKILL_RANK_IN_CAP` (D-017, временно). `rankInCap` — только для тестов другой ветки D-017:
+ * не передавать его из пользовательских данных или UI без нового решения пользователя.
  * @rule OW-SKILL-RANKS
  * @param {number} characteristicValue значение характеристики умения
  * @param {number} rank целое 0–4
@@ -104,16 +105,15 @@ export function skillTestTarget(characteristicValue, rank, modifiers = [], { ran
  * @param {object} skills    `system.skills` персонажа
  * @param {string} id        id умения
  * @param {string} [speciality] ключ специализации (обязателен для специализированного)
- * @throws {RangeError} специализированное умение без специализации; неизвестное умение
+ * @throws {RangeError} специализированное умение без специализации; неизвестное умение; сохранённый ранг не целое 0…4
  */
 export function getSkillRank(skills, id, speciality) {
   const def = SKILLS[id];
   if (!def) throw new RangeError(`неизвестное умение: ${id}`);
-  if (def.specialist) {
-    if (!speciality) throw new RangeError(`умение ${id} специализированное: нужна специализация`);
-    return skills?.[id]?.specialities?.[speciality]?.rank ?? 0;
-  }
-  return skills?.[id]?.rank ?? 0;
+  if (def.specialist && !speciality) throw new RangeError(`умение ${id} специализированное: нужна специализация`);
+  const rank = def.specialist ? skills?.[id]?.specialities?.[speciality]?.rank ?? 0 : skills?.[id]?.rank ?? 0;
+  assertRank(rank);
+  return rank;
 }
 
 /**
@@ -125,15 +125,19 @@ export function getSkillRank(skills, id, speciality) {
  * @param {{id: string, speciality?: string, toRank: number}} purchase
  * @returns {{ok: true, cost: number, skills: object} | {ok: false, reason: "specialityRequired"|"notNextRank"|"maxRank", skills: object}}
  *   при отказе `skills` — тот же исходный объект
+ * @throws {RangeError} ошибка данных: неизвестное умение, сохранённый ранг не целое 0…4, целевой ранг не целое 0…5
  */
 export function purchaseSkillRank(skills, aptitudes, { id, speciality, toRank }) {
   const def = SKILLS[id];
   if (!def) throw new RangeError(`неизвестное умение: ${id}`);
   if (def.specialist && !speciality) return { ok: false, reason: "specialityRequired", skills };
+  // Целевой ранг — целое 0…5: запрос 5 при ранге 4 законен и получает отказ «maxRank», всё прочее — ошибка данных.
+  if (!Number.isInteger(toRank) || toRank < 0 || toRank > 5) throw new RangeError(`целевой ранг должен быть целым: ${toRank}`);
   const current = getSkillRank(skills, id, speciality);
   if (current >= 4) return { ok: false, reason: "maxRank", skills };
   if (toRank !== current + 1) return { ok: false, reason: "notNextRank", skills };
   const cost = skillRankCost(countMatchingAptitudes(def.aptitudes, aptitudes), current);
+  if (typeof cost !== "number") throw new RangeError(`нет цены ранга ${toRank} умения ${id}`);
   const next = structuredClone(skills ?? {});
   const entry = (next[id] ??= { rank: 0 });
   if (def.specialist) {

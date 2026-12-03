@@ -1,7 +1,7 @@
 ---
 id: OW-SKILL-COST
 title: Стоимость улучшений умений
-status: verified
+status: implemented
 phase: 1
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: [system/module/data/advancement.mjs, system/module/data/skills.mjs]
