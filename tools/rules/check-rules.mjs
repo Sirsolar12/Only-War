@@ -27,6 +27,7 @@ import { fileURLToPath } from "node:url";
 const ROOT = process.env.OW_RULES_ROOT
   ? path.resolve(process.env.OW_RULES_ROOT)
   : path.resolve(path.dirname(fileURLToPath(import.meta.url)), "../..");
+const ALL = process.argv.includes("--all"); // полный список непросмотренных заметок
 const SPEC_DIR = path.join(ROOT, "rules-spec");
 const STATUSES = ["draft", "needs-ruling", "verified", "implemented", "deprecated"];
 const TRUSTED = new Set(["verified", "implemented"]);
@@ -210,7 +211,7 @@ for (const file of walk(SPEC_DIR, isCard)) {
     if (hit) missed.push(`${rel(note)} [«${hit}»]`);
   }
   if (missed.length) {
-    const msg = `не просмотрено заметок с ключевыми словами: ${missed.length}\n    ${missed.slice(0, 15).join("\n    ")}${missed.length > 15 ? "\n    …" : ""}`;
+    const msg = `не просмотрено заметок с ключевыми словами: ${missed.length}\n    ${(ALL ? missed : missed.slice(0, 15)).join("\n    ")}${!ALL && missed.length > 15 ? "\n    … (полный список: --all)" : ""}`;
     TRUSTED.has(data.status) ? err(file, msg) : warn(file, msg);
   }
   cards.set(data.id, { file, data });
