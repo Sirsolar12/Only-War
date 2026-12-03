@@ -116,4 +116,4 @@
 > 5. Граничные случаи: отрицательная цель, цель > 100, ранг вне 0–4, уровень улучшения 4, n вне 0–2, усталость 0, БВ ≥ 10.
 > 6. `npm ci && npm run check` зелёный.
 >
-> Сам код **не исправляй** — запиши отчёт по шаблону `.agents/HANDOFFS.md` §4 ниже этого раздела (вердикт PASS / PASS_WITH_NOTES / BLOCK по каждой карточке; при BLOCK — карточку вернуть в `verified`, очистив `code:`/`tests:` не нужно). Закоммить отчёт и запушь **в ветку `arena/921d72fd-only-war`**: `npm run check && git add -A && git commit -m "review: код фаз 1–2" && git push origin HEAD:arena/921d72fd-only-war`.
+> Сам код **не исправляй** — запиши отчёт по шаблону `.agents/HANDOFFS.md` §4 ниже этого раздела (вердикт PASS / PASS_WITH_NOTES / BLOCK по каждой карточке; при BLOCK — вернуть карточку в `status: verified`, поля `code:`/`tests:` оставить). Закоммить отчёт и запушь **в ветку `arena/921d72fd-only-war`**: `npm run check && git add -A && git commit -m "review: код фаз 1–2" && git push origin HEAD:arena/921d72fd-only-war`.
