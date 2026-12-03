@@ -1,7 +1,7 @@
 ---
 id: OW-CORE-OPPOSED
 title: Состязательные тесты
-status: implemented
+status: verified
 phase: 2
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: [system/module/dice/opposed.mjs]

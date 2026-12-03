@@ -1,7 +1,7 @@
 ---
 id: OW-SKILL-LIST
 title: Список умений — характеристики, склонности, специализированные
-status: implemented
+status: verified
 phase: 1
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: [system/module/data/skills.mjs]

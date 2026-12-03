@@ -1,7 +1,7 @@
 ---
 id: OW-SKILL-RANKS
 title: Ранги умений и тест без обучения
-status: implemented
+status: verified
 phase: 2
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: [system/module/data/skills.mjs]
