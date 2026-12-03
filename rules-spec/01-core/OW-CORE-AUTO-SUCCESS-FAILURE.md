@@ -1,9 +1,9 @@
 ---
 id: OW-CORE-AUTO-SUCCESS-FAILURE
 title: Автоматический успех на 01 и провал на 100
-status: draft
+status: verified
 phase: 2
-verified_by:                          # правило подтверждено пользователем (D-014); ждёт независимой проверки
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03 — PASS на 34cfd03"
 code: []
 tests: []
 keywords: [выпало 01, выпало 100]
