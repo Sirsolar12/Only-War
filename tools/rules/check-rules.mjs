@@ -257,7 +257,7 @@ if (process.argv.includes("--coverage")) {
   }
   const covered = rows.filter(r => r[1].length).length;
   console.log(`# Покрытие заметок карточками правил\n\nПокрыто: ${covered} из ${rows.length}\n\n| Заметка | Карточки |\n|---|---|`);
-  for (const [n, ids] of rows) console.log(`| ${n} | ${ids.join(", ") || "—"} |`);
+  for (const [n, ids] of rows) console.log(`| ${n} | ${[...new Set(ids)].join(", ") || "—"} |`);
 }
 
 if (errors.length) { console.error(`\nОшибок: ${errors.length}`); process.exit(1); }
