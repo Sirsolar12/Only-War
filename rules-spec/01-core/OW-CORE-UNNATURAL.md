@@ -1,9 +1,9 @@
 ---
 id: OW-CORE-UNNATURAL
 title: Сверхъестественная характеристика (X)
-status: draft
+status: verified
 phase: 1
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), PASS на a0040a8, 2026-12-03 (отчёт aeced2c)"
 code: []
 tests: []
 keywords: [сверхъестественная характеристика, сверхъестественной характеристик, сверхъестественную характеристику]
