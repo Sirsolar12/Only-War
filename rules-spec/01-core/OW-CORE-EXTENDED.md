@@ -1,9 +1,9 @@
 ---
 id: OW-CORE-EXTENDED
 title: Длительные тесты
-status: draft
+status: verified
 phase: 2
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [длительный тест, длительного теста, длительном тесте, длительным тестом]

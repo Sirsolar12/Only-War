@@ -1,9 +1,9 @@
 ---
 id: OW-CHAR-ADVANCE
 title: Улучшения характеристик и их стоимость
-status: draft
+status: verified
 phase: 1
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [улучшение характеристики, улучшения характеристик, уровень улучшения, таблице 3-14]

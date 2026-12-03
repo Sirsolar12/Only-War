@@ -1,9 +1,9 @@
 ---
 id: OW-CORE-CHAR-BONUS
 title: Бонус характеристики
-status: draft
+status: verified
 phase: 1
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [бонус характеристики, бонусы характеристик]

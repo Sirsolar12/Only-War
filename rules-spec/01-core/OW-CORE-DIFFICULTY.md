@@ -1,9 +1,9 @@
 ---
 id: OW-CORE-DIFFICULTY
 title: Сложность тестов и предел модификаторов ±60
-status: draft
+status: verified
 phase: 2
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [таблица 1-3, таблице 1-3, не может превышать +60, больше +60]

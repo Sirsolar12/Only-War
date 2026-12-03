@@ -1,9 +1,9 @@
 ---
 id: OW-SKILL-RANKS
 title: Ранги умений и тест без обучения
-status: draft
+status: verified
 phase: 2
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [ранг умения, ранги умений, ранга умения, без тренировки, без обучения]

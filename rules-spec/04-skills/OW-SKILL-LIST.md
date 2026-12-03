@@ -1,9 +1,9 @@
 ---
 id: OW-SKILL-LIST
 title: Список умений — характеристики, склонности, специализированные
-status: draft
+status: verified
 phase: 1
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [таблица 3-17, таблице 3-17, таблица 4-3, таблице 4-3]

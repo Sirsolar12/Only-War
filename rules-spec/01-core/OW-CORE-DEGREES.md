@@ -1,9 +1,9 @@
 ---
 id: OW-CORE-DEGREES
 title: Ступени успеха и провала
-status: draft
+status: verified
 phase: 2
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [ступеней успеха или провала, дополнительную ступень успеха, дополнительную ступень провала]

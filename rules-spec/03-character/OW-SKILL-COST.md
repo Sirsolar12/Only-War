@@ -1,9 +1,9 @@
 ---
 id: OW-SKILL-COST
 title: Стоимость улучшений умений
-status: draft
+status: verified
 phase: 1
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [таблица 3-16, таблице 3-16, стоимость умений]

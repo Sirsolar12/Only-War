@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-FATIGUE
 title: Усталость
-status: draft
+status: verified
 phase: 1
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [снятие усталости, усталости сверх, усталый, усталого, хоть один уровень усталости]

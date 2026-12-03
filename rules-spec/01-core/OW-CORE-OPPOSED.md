@@ -1,9 +1,9 @@
 ---
 id: OW-CORE-OPPOSED
 title: Состязательные тесты
-status: draft
+status: verified
 phase: 2
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [преуспели оба, оба участника теста провалились, итоговое количество ступеней успеха в состязательном тесте]
