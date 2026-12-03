@@ -1,11 +1,11 @@
 ---
 id: OW-CHAR-WOUNDS
 title: Раны, урон и критический урон (учёт на листе)
-status: verified
+status: implemented
 phase: 1
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
-code: []
-tests: []
+code: [system/module/data/wounds.mjs]
+tests: [tests/rules/wounds-fate.test.mjs]
 keywords: [стартовое количество ран, критически раненый, критически раненым, очков урона станет больше]
 reviewed:
   - Only War — Книга правил/02 Создание полка/04 55-й полк востроянских первенцев.md   # модификатор ран полка — данные предмета «полк»

@@ -1,11 +1,11 @@
 ---
 id: OW-CORE-ASSIST
 title: Помощь в тестах
-status: verified
+status: implemented
 phase: 2
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
-code: []
-tests: []
+code: [system/module/dice/assist.mjs]
+tests: [tests/rules/auto-assist.test.mjs]
 keywords: [ограничения на помощь, помогающих ему, помогающий персонаж]
 reviewed: []
 depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-SKILL-RANKS]

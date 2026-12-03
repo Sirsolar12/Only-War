@@ -1,11 +1,11 @@
 ---
 id: OW-CORE-MOVEMENT
 title: Скорость передвижения в структурированном времени
-status: verified
+status: implemented
 phase: 1
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
-code: []
-tests: []
+code: [system/module/data/movement.mjs]
+tests: [tests/rules/movement-unnatural.test.mjs]
 keywords: [таблица 1-4, таблицу 1-4, таблицей 1-4, таблица 5-6, таблице 5-6]
 reviewed:
   - Only War — Книга правил/03 Создание персонажа/Глава III. Создание персонажа.md   # только ссылка на Таблицу 1-4

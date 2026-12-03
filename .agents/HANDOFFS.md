@@ -344,3 +344,17 @@
 - **Проверка:** полный npm ci/check снимка 7099bee (41/41), независимые сценарии и мутация нового теста; полный npm ci/check сессионного checkout (40/40).
 - **Статус:** проверка R1 завершена, PASS для 7099bee. Успешного fast-forward нет; интеграция веток не выполнялась.
 - **Вопросы к пользователю:** по R1 нет. Отчёт коммитится и отправляется только в разрешённую ветку сессии **arena/ad590595-only-war**; исходная arena/921d72fd-only-war не изменяется.
+
+### Передача: код шести карточек фаз 1–2 (2026-12-03)
+- **Цель:** реализовать вычисления карточек, проверенных независимо (D-023: код пишет сессия-аналитик, ревью — отдельная сессия).
+- **Карточки → `implemented`:**
+  - OW-CORE-AUTO-SUCCESS-FAILURE — `system/module/dice/auto.mjs` (`resolveRolledTest`, `resolveForcedTest`);
+  - OW-CORE-ASSIST — `system/module/dice/assist.mjs` (`resolveAssistance`, `applyAssistDegrees`);
+  - OW-CORE-MOVEMENT — `system/module/data/movement.mjs` (Таблицы 1-4 и 5-6 из `data/tables`, «Четвероногое», пересечённая местность, толпа);
+  - OW-CORE-UNNATURAL — `system/module/data/unnatural.mjs` (источники D-026, предел D-029, `ceil(X/2)` ступеней);
+  - OW-CHAR-WOUNDS — `system/module/data/wounds.mjs` (`damage`/`crit`, D-019/D-022, 1к5 = к10/2 вверх);
+  - OW-CHAR-FATE — `system/module/data/fate.mjs` (`{max, value, temporary[]}`, D-026…D-028, трата без расхода D-030, траты, лечение).
+- **Тесты:** `tests/rules/auto-assist.test.mjs`, `movement-unnatural.test.mjs`, `wounds-fate.test.mjs` — все тест-кейсы карточек, кроме FATE 14/17 (порядок перебросов по Таблице 7-2 — карточка психосил; проверен только общий запрет повторного переброса), плюс границы и ошибки данных.
+- **Проверка:** `npm run check` — 57/57 тестов, lint, i18n (131), rules, tables (12). Мутации (16): 15 убиты; выжила `total <= max → total < max` в `applyDamage` — эквивалентна (при `total = max` обе ветви дают `crit 0`).
+- **Не сделано (D-025):** подключение к схеме актёра, листу, чату — интеграционные карточки `OW-UI-*`. `.agents/DATA_MODEL.md` обновлён (раны `{max, damage, crit}`, судьба `{max, value, temporary[]}`).
+- **Нужно:** ревью кода в отдельной сессии (`.agents/PROMPTS.md` §8, чек-лист §3).

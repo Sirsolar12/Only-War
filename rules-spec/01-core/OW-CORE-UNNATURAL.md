@@ -1,11 +1,11 @@
 ---
 id: OW-CORE-UNNATURAL
 title: Сверхъестественная характеристика (X)
-status: verified
+status: implemented
 phase: 1
 verified_by: "независимый проверяющий (Arena Agent Mode), PASS на a0040a8, 2026-12-03 (отчёт aeced2c)"
-code: []
-tests: []
+code: [system/module/data/unnatural.mjs]
+tests: [tests/rules/movement-unnatural.test.mjs]
 keywords: [сверхъестественная характеристика, сверхъестественной характеристик, сверхъестественную характеристику]
 reviewed:
   - Only War — Книга правил/05 Таланты и особенности/05 Описание особенностей.md   # сводная строка и навигация

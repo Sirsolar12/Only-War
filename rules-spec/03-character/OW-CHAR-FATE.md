@@ -1,11 +1,11 @@
 ---
 id: OW-CHAR-FATE
 title: Очки судьбы
-status: verified
+status: implemented
 phase: 1
 verified_by: "независимый проверяющий (Arena Agent Mode), PASS на a0040a8, 2026-12-03 (отчёт aeced2c)"
-code: []
-tests: []
+code: [system/module/data/fate.mjs]
+tests: [tests/rules/wounds-fate.test.mjs]
 keywords: [таблица 3-13, таблицей 3-13, сжечь очко судьбы, сжигание очков судьбы, потратив очко судьбы]
 reviewed:
   - Only War — Книга правил/01 Игровой процесс/12 Роль Судьбы.md   # вводный текст и оглавление

@@ -1,11 +1,11 @@
 ---
 id: OW-CORE-AUTO-SUCCESS-FAILURE
 title: Автоматический успех на 01 и провал на 100
-status: verified
+status: implemented
 phase: 2
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03 — PASS на 34cfd03"
-code: []
-tests: []
+code: [system/module/dice/auto.mjs]
+tests: [tests/rules/auto-assist.test.mjs]
 keywords: [выпало 01, выпало 100]
 reviewed:
   - Only War — Книга правил/08 Бой/Боевые условия/Беспомощность.md   # автоуспех ББ, ступени = БББ — карточка боевых условий (фаза 3), в движок через forced

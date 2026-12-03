@@ -83,8 +83,7 @@ export const sourceField = () => new SchemaField({
 | Поле | Тип | Примечание |
 |---|---|---|
 | `characteristics.<ws\|bs\|s\|t\|ag\|int\|per\|wp\|fel>` | `characteristicField()` | Ключи из `OW.characteristics` |
-| `wounds` | `{ value, max }` | `value` — оставшиеся раны |
-| `wounds.critical` | int ≥ 0 | Накопленный критический урон |
+| `wounds` | `{ max, damage, crit }` | D-022, OW-CHAR-WOUNDS: `damage` — обычный урон 0…max, `crit` — критический ≥ 0. Расчёт — `module/data/wounds.mjs` |
 | `fatigue` | int ≥ 0 | Уровни усталости |
 | `size` | `StringField(choices: OW.sizes)` | Таблица 5-6; влияет на БЛ для движения и модификатор попадания |
 | `skills` | `TypedObjectField(skillField)` | См. 4.3 |
@@ -95,10 +94,10 @@ export const sourceField = () => new SchemaField({
 ```js
 for (const c of Object.values(this.characteristics)) {
   c.total = c.base + c.advance * 5 + c.modifier;
-  c.bonus = Math.floor(c.total / 10) + c.unnatural;
+  c.bonus = Math.floor(c.total / 10) + c.unnatural; // unnatural — итог по источникам: module/data/unnatural.mjs (D-026, D-029)
 }
-// Скорость: Таблица 1-4 — половинная = БЛ, полная = 2×БЛ, натиск = 3×БЛ, бег = 6×БЛ (при БЛ 0: ½/1/2/3)
-// Размер модифицирует БЛ для движения (Таблица 5-6).
+// Скорость: module/data/movement.mjs (OW-CORE-MOVEMENT) — B = БЛ + модификатор размера (Таблица 5-6),
+// «Четвероногое» ×2 (+2 за пару ног сверх двух пар), Таблица 1-4; B ≤ 0 → ½/1/2/3, B > 10 → B/2B/3B/6B.
 // Броня по зонам — максимум ОБ среди надетых предметов armour, покрывающих зону (+ эффекты).
 // Порог усталости = БВ. Усталость > БВ → без сознания («08 Бой/13 Усталость»).
 // Хотя бы один уровень усталости → −10 ко всем тестам (там же).
@@ -112,7 +111,7 @@ for (const c of Object.values(this.characteristics)) {
 |---|---|---|
 | `experience` | `{ total, spent }` | Доступно = total − spent (derived). Стартовый опыт описан в «03 Создание персонажа/21 Стартовый опыт» |
 | `aptitudes` | `SetField(StringField({ choices: OW.aptitudes }))` | Всегда содержит `general`. Дубликаты от полка/специальности заменяются выбором характеристики (см. «22 Склонности») |
-| `fate` | `{ value, max }` | Таблица 3-13 |
+| `fate` | `{ max, value, temporary[] }` | OW-CHAR-FATE, D-027/D-028: `0 ≤ value ≤ max ≤ 5`; `temporary[] = {source, expires: scene\|session, burnable}` — разовые очки. Расчёт — `module/data/fate.mjs` |
 | `insanity` | int ≥ 0 | Психические травмы и пороги описаны в главе 9 |
 | `corruption` | int ≥ 0 | Осквернения и мутации описаны в главе 9 |
 | `psy` | `{ rating: int, nature: "bound"\|"unbound"\|"daemonic", sustained: int }` | Только для псайкеров. Остальным выставляется `rating 0` |
