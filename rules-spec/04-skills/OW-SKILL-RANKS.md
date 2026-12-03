@@ -1,11 +1,11 @@
 ---
 id: OW-SKILL-RANKS
 title: Ранги умений и тест без обучения
-status: verified
+status: implemented
 phase: 2
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
-code: []
-tests: []
+code: [system/module/data/skills.mjs]
+tests: [tests/rules/skills.test.mjs]
 keywords: [ранг умения, ранги умений, ранга умения, без тренировки, без обучения]
 reviewed:
   - Only War — Книга правил/04 Умения/04 Специализированные умения.md   # только навигационная ссылка «без тренировки»

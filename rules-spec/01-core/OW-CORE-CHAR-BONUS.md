@@ -1,11 +1,11 @@
 ---
 id: OW-CORE-CHAR-BONUS
 title: Бонус характеристики
-status: verified
+status: implemented
 phase: 1
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
-code: []
-tests: []
+code: [system/module/data/characteristics.mjs]
+tests: [tests/rules/core-tests.test.mjs]
 keywords: [бонус характеристики, бонусы характеристик]
 reviewed:
   - Only War — Книга правил/09 Мастер/39 Правила переноса.md   # перенос из других систем; сверхъестественная характеристика — отдельная карточка

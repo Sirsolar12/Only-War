@@ -1,11 +1,11 @@
 ---
 id: OW-CORE-DEGREES
 title: Ступени успеха и провала
-status: verified
+status: implemented
 phase: 2
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
-code: []
-tests: []
+code: [system/module/dice/degrees.mjs]
+tests: [tests/rules/core-tests.test.mjs, tests/rules/opposed-extended.test.mjs]
 keywords: [ступеней успеха или провала, дополнительную ступень успеха, дополнительную ступень провала]
 reviewed:
   - Only War — Книга правил/01 Игровой процесс/11 Сложность тестов.md   # помощь: +1 ступень при успехе — карточка помощи в тестах

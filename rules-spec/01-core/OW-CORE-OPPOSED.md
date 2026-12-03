@@ -1,11 +1,11 @@
 ---
 id: OW-CORE-OPPOSED
 title: Состязательные тесты
-status: verified
+status: implemented
 phase: 2
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
-code: []
-tests: []
+code: [system/module/dice/opposed.mjs]
+tests: [tests/rules/opposed-extended.test.mjs]
 keywords: [преуспели оба, оба участника теста провалились, итоговое количество ступеней успеха в состязательном тесте]
 reviewed:
   - Only War — Книга правил/01 Игровой процесс/04 Тесты.md   # оглавление

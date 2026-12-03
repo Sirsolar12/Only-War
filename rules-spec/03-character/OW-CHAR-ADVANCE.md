@@ -1,11 +1,11 @@
 ---
 id: OW-CHAR-ADVANCE
 title: Улучшения характеристик и их стоимость
-status: verified
+status: implemented
 phase: 1
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
-code: []
-tests: []
+code: [system/module/data/advancement.mjs]
+tests: [tests/rules/character.test.mjs]
 keywords: [улучшение характеристики, улучшения характеристик, уровень улучшения, таблице 3-14]
 reviewed:
   - Only War — Книга правил/03 Создание персонажа/18 Шаг 3 Раны, очки судьбы и трата опыта.md   # навигация

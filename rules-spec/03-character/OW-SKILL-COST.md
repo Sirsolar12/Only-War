@@ -1,11 +1,11 @@
 ---
 id: OW-SKILL-COST
 title: Стоимость улучшений умений
-status: verified
+status: implemented
 phase: 1
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
-code: []
-tests: []
+code: [system/module/data/advancement.mjs]
+tests: [tests/rules/character.test.mjs]
 keywords: [таблица 3-16, таблице 3-16, стоимость умений]
 reviewed:
   - Only War — Дополнения/Братья по оружию/03 Жизнь гвардейца/28 Разнообразие моделей брони и боевой техники.md   # другая «Таблица 3-16»

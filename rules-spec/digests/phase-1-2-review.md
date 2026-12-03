@@ -95,3 +95,25 @@
 Все вопросы закрыты решением D-022. **На повторную проверку** (тем же промптом, только эти карточки):
 - `OW-CORE-AUTO-SUCCESS-FAILURE`, `OW-CORE-MOVEMENT`, `OW-CORE-UNNATURAL`, `OW-CORE-ASSIST`, `OW-CHAR-FATE` — исправлены по замечаниям;
 - `OW-CHAR-WOUNDS` — была verified, **сброшена в draft**: по D-022 урон и крит хранятся в двух полях, критически раненый получает весь новый урон в крит.
+
+---
+
+## Ревью кода фаз 1–2 (отдельная сессия, D-023)
+
+Код по 11 проверенным карточкам написан сессией-аналитиком (исключение D-023), поэтому ревью кода обязательно в **другой** сессии.
+
+**Промпт для сессии-ревьюера кода:**
+
+> Ты — ревьюер кода проекта Only War для Foundry VTT (репозиторий `Sirsolar12/Only-War`). Работай **в ветке `arena/921d72fd-only-war`** (сначала `git fetch origin && git checkout arena/921d72fd-only-war`; если сессия открыта в другой ветке — `git fetch origin refs/heads/arena/921d72fd-only-war && git merge --ff-only FETCH_HEAD`). Прочитай `AGENTS.md`, `.agents/RULES_VERIFICATION.md`, `.agents/HANDOFFS.md` §3–4, `.agents/DECISIONS.md` (D-013…D-023).
+>
+> Предмет ревью — 11 карточек в статусе `implemented`: OW-CORE-DEGREES, OW-CORE-CHAR-BONUS, OW-CORE-DIFFICULTY, OW-CORE-OPPOSED, OW-CORE-EXTENDED, OW-CHAR-ADVANCE, OW-SKILL-COST, OW-TALENT-COST, OW-SKILL-LIST, OW-SKILL-RANKS, OW-COMBAT-FATIGUE. Код: `system/module/dice/*.mjs`, `system/module/data/{names,characteristics,advancement,skills,fatigue}.mjs`. Тесты: `tests/rules/*.test.mjs`.
+>
+> Проверь для каждой карточки:
+> 1. Каждая строка «Формализации» реализована, и ничего сверх неё (никаких правил «по памяти»; комментарии в коде не добавляют фактов, которых нет в карточке).
+> 2. Каждый тест-кейс карточки есть в тестах **с ожиданием из карточки** (ожидания не подогнаны под код); тесты не тавтологичны.
+> 3. Числа таблиц (1-3, 3-14, 3-15, 3-16, 3-18, 4-1, 3-17) берутся из `system/module/data/tables/*.mjs`, а не набраны литералами; разбор строк таблиц корректен.
+> 4. D-017 (ранг умения и −20 в пределе ±60) задан в одном месте (`SKILL_RANK_IN_CAP`), и `skillTestTarget` его действительно использует.
+> 5. Граничные случаи: отрицательная цель, цель > 100, ранг вне 0–4, уровень улучшения 4, n вне 0–2, усталость 0, БВ ≥ 10.
+> 6. `npm ci && npm run check` зелёный.
+>
+> Сам код **не исправляй** — запиши отчёт по шаблону `.agents/HANDOFFS.md` §4 ниже этого раздела (вердикт PASS / PASS_WITH_NOTES / BLOCK по каждой карточке; при BLOCK — карточку вернуть в `verified`, очистив `code:`/`tests:` не нужно). Закоммить отчёт и запушь **в ветку `arena/921d72fd-only-war`**: `npm run check && git add -A && git commit -m "review: код фаз 1–2" && git push origin HEAD:arena/921d72fd-only-war`.

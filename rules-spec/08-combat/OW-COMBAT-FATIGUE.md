@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-FATIGUE
 title: Усталость
-status: verified
+status: implemented
 phase: 1
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
-code: []
-tests: []
+code: [system/module/data/fatigue.mjs]
+tests: [tests/rules/character.test.mjs]
 keywords: [снятие усталости, усталости сверх, усталый, усталого, хоть один уровень усталости]
 reviewed:
   - Only War — Книга правил/05 Таланты и особенности/02 Приобретение талантов.md   # талант «Медитация» (снятие усталости) — карточка таланта

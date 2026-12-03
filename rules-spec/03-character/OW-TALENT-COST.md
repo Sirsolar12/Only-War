@@ -1,11 +1,11 @@
 ---
 id: OW-TALENT-COST
 title: Стоимость талантов
-status: verified
+status: implemented
 phase: 1
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
-code: []
-tests: []
+code: [system/module/data/advancement.mjs]
+tests: [tests/rules/character.test.mjs]
 keywords: [таблица 3-18, таблице 3-18, стоимость талантов]
 reviewed:
   - Only War — Книга правил/03 Создание персонажа/24 Приобретение умений.md   # опечатка книги: «таблица 3-18» вместо 3-16 (см. OW-SKILL-COST)

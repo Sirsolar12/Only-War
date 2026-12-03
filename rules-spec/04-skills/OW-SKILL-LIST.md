@@ -1,11 +1,11 @@
 ---
 id: OW-SKILL-LIST
 title: Список умений — характеристики, склонности, специализированные
-status: verified
+status: implemented
 phase: 1
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
-code: []
-tests: []
+code: [system/module/data/skills.mjs]
+tests: [tests/rules/skills.test.mjs]
 keywords: [таблица 3-17, таблице 3-17, таблица 4-3, таблице 4-3]
 reviewed:
   - Only War — Дополнения/Братья по оружию/03 Жизнь гвардейца/28 Разнообразие моделей брони и боевой техники.md   # другая «Таблица 3-17» (дополнение)

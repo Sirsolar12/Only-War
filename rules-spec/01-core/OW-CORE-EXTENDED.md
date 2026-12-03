@@ -1,11 +1,11 @@
 ---
 id: OW-CORE-EXTENDED
 title: Длительные тесты
-status: verified
+status: implemented
 phase: 2
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
-code: []
-tests: []
+code: [system/module/dice/extended.mjs]
+tests: [tests/rules/opposed-extended.test.mjs]
 keywords: [длительный тест, длительного теста, длительном тесте, длительным тестом]
 reviewed:
   - Only War — Книга правил/04 Умения/05 Виды умений.md   # процитировано [Ц7]; ремесленные умения — длительный тест по врезке «Ремёсла»
