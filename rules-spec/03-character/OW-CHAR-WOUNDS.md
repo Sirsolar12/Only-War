@@ -1,9 +1,9 @@
 ---
 id: OW-CHAR-WOUNDS
 title: Раны, урон и критический урон (учёт на листе)
-status: draft
+status: verified
 phase: 1
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [стартовое количество ран, критически раненый, критически раненым, очков урона станет больше]
