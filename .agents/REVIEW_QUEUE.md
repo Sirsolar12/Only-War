@@ -477,8 +477,8 @@
 ## Q-028 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-SUPPRESSION.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-suppression-review1-SNAPSHOT.md`
+- Снимок: `bba50a5`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-suppression-review1-bba50a5.md`
 
 ### Задание
 Первое ревью карточки подавления огнём и контроля сектора (тест подавления, состояние «подавлен огнём», снятие, контроль сектора, подавление при огне на подавление, товарищи).
