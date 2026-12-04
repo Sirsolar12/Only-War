@@ -531,7 +531,7 @@ reviewed:
 | 42 | автоган, `holyOilShotsLeft` 3, `burst` длинная (`ammoSpent` 10), цель 120, `roll` 95 | без осечки, `forcedMiss`; `holyOilShotsLeft` 0 | [Ц22], D-059 |
 | 43 | автоган, `holyOilShotsLeft` 0, `single`, `roll` 97 | `jammed` | [Ц22] |
 | 44 | автоган `jammed`, `loaded` 12; `clearJam` `standard`, тест успешен | `jammed: false`, `loaded` 0, `needsReload`; действие полное | [Ц1] |
-| 44a | «Тарантул» со «Сторожевым» из №54: сохранённая внешняя осечка `jam = { weaponId: <Тарантул>, source: 'sentry', ammoLossOnClear: 'none' }`, `loaded` 40; `clearJam` `standard`, тест успешен (ревью 5, ревью 6) | `jammed: false`, `loaded` 40, `needsReload: false` — для сравнения: автоган с осечкой атаки (`all`) из №44 → `loaded` 0 | [Ц1], п. 4, «Сторожевой» |
+| 44a | «Тарантул» со «Сторожевым»: состояние после `applyJam` из №54 — `weapon.jammed: true`, сохранённая внешняя осечка `jam = { weaponId: <Тарантул>, source: 'sentry', ammoLossOnClear: 'none' }`, `loaded` 40 (ревью 7); `clearJam` `standard`, тест успешен (ревью 5, ревью 6) | `jammed: false`, `loaded` 40, `needsReload: false` — для сравнения: автоган с осечкой атаки (`all`) из №44 → `loaded` 0 | [Ц1], п. 4, «Сторожевой» |
 | 45 | То же, что №44 (автоган `jammed`, `loaded` 12, осечка атаки), тест провален; затем вторая попытка `standard` в том же ходу | остаётся `jammed`; вторая — `ALREADY_TRIED` | [Ц1] |
 | 46 | автоган `jammed`, грант «Ритуал освобождения», `canTouch`; `clearJam` `ritual`, тест провален; затем `ritual` в том же раунде | первая: частичное, остаётся `jammed`; вторая — `ONCE_PER_ROUND` | [Ц16], D-060 |
 | 47 | То же, `canTouch: false` | `REQUIREMENT` | [Ц16] |
@@ -545,7 +545,7 @@ reviewed:
 | 54a | автоган: осечка атаки (`roll` 96) → `jam = { source: 'attack', ammoLossOnClear: 'all' }`; затем `clearJam` (`standard`, успех) | `loaded` 0, `needsReload` | [Ц1], D-060 |
 | 54b | `clearJam` по автогану с `jammed: true` и **явным** `jam: null` (умолчание не применяется) / `applyJam` без `protection` / `applyJam` с корректным `protection: { neverJam: false, holyOilShotsLeft: 0 }` и `ammoLossOnClear: 'some'` | `RangeError` ×3 | Ошибки данных (ревью 2, ревью 5) |
 | 54c | `clearJam` по автогану с `jammed: false` (ревью 5) | `NOT_JAMMED` — не путать с 54b (`jammed: true`, `jam: null` → `RangeError`) | п. 4 |
-| 54d | фраг-граната (`explosive: grenade`) с `ammoProfile.damage: '2к10 В'` (строка) / `damage: { dice: { count: 2, sides: 10 }, flat: 0, type: 'blast' }` (ревью 6) | `RangeError` ×2 | Ошибки данных |
+| 54d | `resolveJam` (п. 2): фраг-граната (`explosive: grenade`), `single`, цель 60, бросок 97, `shooterId: S` — прочие входы корректны; повреждено только `ammoProfile.damage`: `'2к10 В'` (строка) / `{ dice: { count: 2, sides: 10 }, flat: 0, type: 'blast' }` (ревью 6, ревью 7) | `RangeError` ×2 | Ошибки данных |
 | 55 | плазмомёт `quality: best`: `applyJam` (феномен 69–71, `protection: { neverJam: true, holyOilShotsLeft: 0 }`) (полное) | `jammed: false`, `jam: null`, `fatigue: 0`, `seized: false`, `ammoLostNow` по умолчанию, `events = []` (событие `jam` не испускается) | [Ц8], D-061 |
 | 55a | автоган, магазин 30, `holyOilShotsLeft` 3; короткая очередь (`ammoSpent` 3), `roll` 94, цель 120 | `forcedMiss` (защита), выход `holyOilShotsLeft: 0` — записывается в оружие; затем `applyJam` (феномен 69–71, `protection: { neverJam: false, holyOilShotsLeft: 0 }`) → `jammed`, `jam = { source: 'phenomenon', ammoLossOnClear: 'all' }` | [Ц22], D-059, D-061, ревью 2 |
 | 55b | автоган, `holyOilShotsLeft` 3: `applyJam` (феномен 69–71, `protection: { neverJam: false, holyOilShotsLeft: 3 }`) (полное) | `jammed: false`, `jam: null`, `fatigue: 0`, `seized: false`, `ammoLostNow` по умолчанию, `events = []`; остаток масла 3 не меняется | [Ц22], D-061 |
@@ -574,6 +574,7 @@ reviewed:
 
 ## Пробелы и решения
 - **Ревью 6:** `ammoProfile.damage` — объект `{ dice: { count, sides }, flat, type }` (строка — `RangeError`); флаг `explosive` задаётся явно (31a, 32b); ожидания — выборочная проверка с полными строками 1, 55, 55b; 44a — настоящая внешняя осечка «Тарантула» (`sentry`, `none`); входы 32, 45, 49, 50 уточнены.
+- **Ревью 7:** в 44a явно задано заклинившее состояние (`jammed: true` после `applyJam` из №54); в 54d названа функция `resolveJam` и перечислены корректные прочие входы.
 - **Ревью 5:** полные `ammoProfile` гранат (в том числе ББ 0 и «Огриноустойчивое» фраг-гранаты, стабильные `id`); ожидания — частичное сравнение, изменённые поля (`forcedMiss`, `detonation` целиком, `jam`, `itemLost`) выписаны в 31–36, 32b–32d, 34b; входы 35 (`single`, цель 60), 49–50 (`jammed`), 54b/55/55b (`protection` полностью); новые кейсы 31a, 32d, 44a, 54c.
 - **«Бросьте к100»** у неразорвавшихся снарядов (с. 178) — опечатка, к10 (D-058).
 - **Перегрев и осечка независимы** (D-058); урон перегрева — D-059; обмотки — D-060; оружие ближнего боя — D-061.
