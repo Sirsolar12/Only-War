@@ -577,13 +577,13 @@
 ## Q-034 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-ACTIONS.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-actions-review9-SNAPSHOT.md`
+- Снимок: `65afbfa`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-actions-review9-65afbfa.md`
 
 ### Задание
 Девятое ревью карточки действий. Прочитай `rules-spec/digests/2026-12-05-combat-actions-review8-bdf7f07.md` с «Ответом аналитика».
 1. Проверь исправления: фикстурное соглашение `targetEngaged`, п. 2.10, п. 2a и D-077, ограниченный грант «Два бойца» и `effectiveSurprised(state, attackMode?)`, `extraEvasion` с `until`, граница «Контратаки», п. 3a (бой двумя оружиями, `TWO_WEAPON`).
-2. Пересчитай кейсы 53r, 53s, 53t, 53u, 53v; проверь, что прочие не сломаны (diff `bdf7f07..SNAPSHOT` по карточке); стык п. 3 с `OW-COMBAT-EVASION` (`defender.surprised`).
+2. Пересчитай кейсы 53r, 53s, 53t, 53u, 53v; проверь, что прочие не сломаны (diff `bdf7f07..65afbfa` по карточке); стык п. 3 с `OW-COMBAT-EVASION` (`defender.surprised`).
 3. D-052: назови поимённо механически значимые неперечисленные заметки, если найдёшь.
 
 - **Решения:** D-013…D-077 — правила. Если замечаний по существу нет — PASS (косметика — PASS_WITH_NOTES).
@@ -593,13 +593,13 @@
 ## Q-035 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-JAMS.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-jams-review7-SNAPSHOT.md`
+- Снимок: `65afbfa`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-jams-review7-65afbfa.md`
 
 ### Задание
 Седьмое ревью карточки осечек и перегрева. Прочитай `rules-spec/digests/2026-12-05-combat-jams-review6-bdf7f07.md` с «Ответом аналитика».
 1. Проверь исправления: объектная форма `ammoProfile.damage` и ошибки данных (54d), соглашение о фикстурах (явный `explosive`, «То же, что №N», выборочная проверка и полные строки 1/55/55b), входы 31a, 32, 32b, 45, 49, 50, кейсы 32d, 44a.
-2. Проверь, что прочие кейсы не сломаны (diff `bdf7f07..SNAPSHOT` по карточке).
+2. Проверь, что прочие кейсы не сломаны (diff `bdf7f07..65afbfa` по карточке).
 
 - **Решения:** D-013…D-077 — правила. Если замечаний по существу нет — PASS (косметика — PASS_WITH_NOTES).
 
