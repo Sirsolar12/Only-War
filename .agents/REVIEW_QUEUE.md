@@ -398,8 +398,8 @@
 ## Q-023 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-UNARMED-GRAPPLE.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-unarmed-grapple-review1-SNAPSHOT.md`
+- Снимок: `d704c0d`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-unarmed-grapple-review1-d704c0d.md`
 
 ### Задание
 Первое ревью карточки боя без оружия и захвата (безоружная атака, природное оружие и «Кулачный боец», попытка захвата, состояние захвата, действия контролирующего и жертвы), полное.
