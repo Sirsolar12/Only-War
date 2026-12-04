@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-DAMAGE
 title: Бросок урона и его применение (броня, бронебойность, БВ)
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [бронебойност, заменить количество урона, вычитает свой бонус выносливости]

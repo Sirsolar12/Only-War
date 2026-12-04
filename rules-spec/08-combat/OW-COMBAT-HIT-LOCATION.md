@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-HIT-LOCATION
 title: Зона попадания (первое попадание)
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [поменять местами, зоны попадания, зону попадания]
