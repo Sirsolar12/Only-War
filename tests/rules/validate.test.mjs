@@ -37,6 +37,23 @@ test("assertTestResult: каждое поле и каждый инвариант
   for (const [r, why] of bad) assert.throws(() => assertTestResult(r), RangeError, why);
 });
 
+test("N4-rest: dos/dof строкой или boolean отвергаются (третье ревью кода)", () => {
+  // Остальные поля согласованы: без requireInt такие объекты прошли бы сравнения через приведение типов.
+  const bad = [
+    [{ success: true, dos: "1", dof: 0, extra: 0 }, "dos строка"],
+    [{ success: true, dos: true, dof: 0, extra: 0 }, "dos boolean"],
+    [{ success: false, dos: 0, dof: "1", extra: 0 }, "dof строка"],
+    [{ success: false, dos: 0, dof: true, extra: 0 }, "dof boolean"]
+  ];
+  for (const [r, why] of bad) {
+    assert.throws(() => assertTestResult(r), RangeError, why);
+    assert.throws(() => applyAssistDegrees(r, 1), RangeError, `ASSIST: ${why}`);
+    assert.throws(() => applyUnnaturalDegrees(r, 3), RangeError, `UNNATURAL: ${why}`);
+    assert.throws(() => canFateReroll(r), RangeError, `FATE переброс: ${why}`);
+  }
+  assert.throws(() => fateExtraDegree(bad[0][0]), RangeError, "FATE: dos строка");
+});
+
 test("R1 через публичные пути: противоречивый extra отвергается", () => {
   const bad = { success: true, dos: 1, dof: 0, extra: 99 };
   assert.throws(() => applyAssistDegrees(bad, 1), RangeError, "ASSIST");
