@@ -331,13 +331,13 @@
 ## Q-018 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-MANOEUVRES.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-manoeuvres-review2-SNAPSHOT.md`
+- Снимок: `7997aa7`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-manoeuvres-review2-7997aa7.md`
 
 ### Задание
 Второе ревью карточки приёмов ближнего боя. Прочитай `rules-spec/digests/2026-12-05-combat-manoeuvres-review1-713da70.md` с «Ответом аналитика».
 1. Проверь исправления: адаптер `resolveOpposed` → `result`/`winnerDos` (п. 0; ничья `reroll` ≠ `bothFailed`); `headAP = max(0, zoneAP0(head) − penA)` по ARMOUR пп. 1–3 и D-054; `knockDownVia` и контракт `charge` с `replaceAttack: 'knockDown'` (без `actionHits`, без `FULL_PLUS_HALF`); оглушение в товарища без последствий; усталость сбивания `1 + unarmedFatigue`; «Нокдаун» только `standardAttack`/натиск, один тест Выносливости; финт — первый бросок стандартной атаки по той же цели; новая цитата о товарище; 25 новых записей `reviewed:`.
-2. Пересчитай кейсы 5a, 7a, 15, 16, 20a, 20b, 27a, 27b, 34, 36a, 41a, 42; проверь, что прочие кейсы не сломаны (diff `713da70..SNAPSHOT` по карточке).
+2. Пересчитай кейсы 5a, 7a, 15, 16, 20a, 20b, 27a, 27b, 34, 36a, 41a, 42; проверь, что прочие кейсы не сломаны (diff `713da70..7997aa7` по карточке).
 3. Сверь классификацию 78 прочих совпадений поиска по синонимам в «Ответе аналитика» (выборочно).
 - **Решения:** D-013…D-069 — правила. Если замечаний по существу нет — PASS (косметика — PASS_WITH_NOTES).
 
