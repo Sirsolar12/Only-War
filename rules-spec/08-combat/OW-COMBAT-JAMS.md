@@ -153,8 +153,8 @@ reviewed:
 - Особенности оружия, с. 165–167: [[Only War — Книга правил/06 Арсенал/Особенности оружия/Надёжное (Reliable)]], [[Only War — Книга правил/06 Арсенал/Особенности оружия/Ненадёжное (Unreliable)]], [[Only War — Книга правил/06 Арсенал/Особенности оружия/Перегревающееся (Overheats)]], [[Only War — Книга правил/06 Арсенал/Особенности оружия/Максимальный режим (Maximal)]], [[Only War — Книга правил/06 Арсенал/Особенности оружия/Распыляющее (Spray)]]
 - [[Only War — Книга правил/06 Арсенал/16 Гранаты, ракеты и мины]] — с. 178–180 (неразорвавшиеся снаряды; сверено с PDF, с. 178)
 - Таланты и снаряжение: «Ритуал освобождения» (с. 145), священное масло (с. 194–196), «Злосчастие» (с. 228); Молот Императора — «Знаток стаб-/плазменного оружия» (с. 89), «Железоточец» (с. 104–105), «Символ святости» (с. 110–111), «Чувствительное» (Таблица 3-25, с. 116–120); Щит Человечества — «Посвящённый техник» (с. 85), «Чти оружие своё» (с. 89–90), интегрированное оружие (с. 102–105); Братья по оружию — питание цепного/силового оружия и факел (с. 92–93), обмотки плазмомётчика (с. 93–95)
-- Порядок особенностей: FAQ (с. 397), батарея из огня (с. 188–189), М36 высокой мощности (с. 170–171), «А ну работай!» (с. 347); интегрированное оружие и «Железоточец» в гранатомёте — Щит Человечества, с. 102–105; Молот Императора, с. 104–105
-- Решения: D-014 (01/100, осечка — промах), D-034/D-035 («Надёжное» при очередях, «Распыляющее»), **D-058–D-061, D-064** (эта карточка)
+- Порядок особенностей: FAQ (с. 397), батарея из огня (с. 188–189), М36 высокой мощности (с. 169, сверено с PDF), «А ну работай!» (с. 347); интегрированное оружие и «Железоточец» в гранатомёте — Щит Человечества, с. 102–105; Молот Императора, с. 104–105
+- Решения: D-014 (01/100, осечка — промах), D-034/D-035 («Надёжное» при очередях, «Распыляющее»), **D-058–D-061, D-064, D-067** (эта карточка)
 
 ## Цитаты
 
@@ -275,15 +275,15 @@ reviewed:
 - `roll` — натуральный результат к100 теста на попадание (1…100, «00» = 100). Пороги сравниваются с **немодифицированным** броском [Ц1][Ц4]. Модификаторы теста на пороги не влияют.
 - `testSuccess` — исход теста **без учёта осечки** (по цели, D-014: 01 — успех, 100 — провал). Для «Распыляющего» не задаётся (теста нет [Ц11]).
 - `kind` — способ атаки: `single` (одиночный выстрел, бросок гранаты, выстрел из гранатомёта), `burst` (короткая или длинная очередь, огонь на подавление, контроль сектора с очередью), `spray` («Распыляющее»), `melee` (тест ББ).
-- `weapon` — `{ reliable, unreliable, quality ∈ poor|common|good|best, overheats, sensitive, integrated ∈ null|connected|disconnected, explosive ∈ null|grenade|launcher, acid, powered ∈ null|chain|power, stub, plasma }`. `reliable`/`unreliable` — особенности **профиля выбранного режима** (шаг 0 п. 1): из данных оружия с правилами режима (М36 высокой мощности теряет «Надёжное» и получает «Ненадёжное» [Ц37]; «Хеш М38 Mk II» — «Ненадёжное» при коротких очередях; «Люций № 98», «Соллекс» — `reviewed:`), а также выданные до качества (психосилы, мороз — их карточки). `quality` — **итоговый** уровень качества (повышение «Идеальным уходом» считает карточка таланта). `acid` — заряженный или брошенный снаряд — граната «Железоточец», при броске рукой и в гранатомёте (D-064) [Ц33].
-- `traitChanges[]` — упорядоченные изменения особенностей **после** качества (п. 1, шаг 4): `{ op ∈ remove|add|degrade, trait ∈ reliable|unreliable, source }` (`trait` у `degrade` не задаётся). Пример: батарея, заряженная в огне, — `{ op: 'degrade', source: 'fireChargedBattery' }` [Ц35]. Выдаёт карточка-владелец (боеприпасы, улучшения).
+- `weapon` — `{ reliable, unreliable, quality ∈ poor|common|good|best, overheats, sensitive, integrated ∈ null|connected|disconnected, explosive ∈ null|grenade|launcher, ammoProfile, acid, powered ∈ null|chain|power, stub, plasma }`. `reliable`/`unreliable` — особенности **профиля выбранного режима** (шаг 0 п. 1), применяемые **до качества** (D-067: правило режима определяет профиль, которым ведётся стрельба, а качество — свойство экземпляра оружия, применяемое к профилю этого режима; поэтому хорошее качество снимает «Ненадёжное» высокой мощности М36 и коротких очередей «Хеша М38 Mk II»): из данных оружия с правилами режима (М36 высокой мощности теряет «Надёжное» и получает «Ненадёжное» [Ц37]; «Хеш М38 Mk II» — «Ненадёжное» при коротких очередях; «Люций № 98», «Соллекс» — `reviewed:`), а также выданные до качества (психосилы, мороз — их карточки). `quality` — **итоговый** уровень качества (повышение «Идеальным уходом» считает карточка таланта). `acid` — заряженный или брошенный снаряд — граната «Железоточец», при броске рукой и в гранатомёте (D-064) [Ц33].
+- `traitChanges[]` — упорядоченные изменения особенностей **после** качества (п. 1, шаг 4): `{ op ∈ remove|add|degrade, trait ∈ reliable|unreliable, source }` (`trait` у `degrade` не задаётся). Пример: батарея, заряженная в огне, — `{ op: 'degrade', source: 'fireChargedBattery' }` [Ц35]. Выдаёт карточка-владелец (боеприпасы, улучшения). Передаётся в `effectiveJamTraits` **третьим аргументом**: `resolveJam` вызывает `effectiveJamTraits(ctx.weapon, ctx.grants, ctx.traitChanges ?? [])`.
 - `grants` — `{ initiatedMaintenance, plasmaExpertise, stubExpertise, jamOnMiss, holyOilShotsLeft, technicalKnock, symbolOfSanctity, makeItWork }`. `makeItWork` («А ну работай!») выдаётся, только если стрелок — орк с этой особенностью и оружие орочье (данные оружия) [Ц36]. Условия выдачи («плазменное оружие», «стаб-оружие», «цель Злосчастия», «мороз») проверяет карточка-владелец. `plasmaExpertise` выдаётся только для плазменного оружия [Ц18], `stubExpertise` — только для стаб-оружия [Ц17].
 - `rng` — инъекция источника случайности (к10 неразорвавшегося снаряда, «Чувствительного», 1к10 обмоток, сторона руки); в тестах детерминированный.
 - `settings.poweredMeleeFailure` — опция мира «питание цепного и силового оружия», по умолчанию **выкл.** [Ц28].
 
-### 1. Действующие флаги `effectiveJamTraits(weapon, grants)`
+### 1. Действующие флаги `effectiveJamTraits(weapon, grants, traitChanges = [])`
 Особенность у оружия бывает **только одна**: повторная выдача ничего не добавляет, потеря снимает её полностью, независимо от того, сколько источников её давали [Ц34]. Шаги выполняются строго по порядку; каждый работает с результатом предыдущего:
-0. **Профиль режима:** `reliable`, `unreliable` из входа `weapon` (данные с правилами режима и выданное до качества — см. п. 0).
+0. **Профиль режима:** `reliable`, `unreliable` из входа `weapon` (данные с правилами режима и выданное до качества — см. п. 0; порядок «режим → качество» — D-067).
 0а. **«А ну работай!»** (`grants.makeItWork`): `unreliable = false` (D-064, до качества) [Ц36].
 Качество (шаги 1–3) применяется к **дистанционному** оружию [Ц6][Ц7][Ц8] (у оружия ближнего боя качество на осечки не влияет):
 1. `poor`: если уже `unreliable` → `jamOnMiss = true` [Ц6]; иначе если `reliable` → `reliable = false`, `unreliable = true` (D-061); иначе `unreliable = true` [Ц6].
@@ -296,7 +296,11 @@ reviewed:
 Выход: `{ reliable, unreliable, jamOnMiss, neverJam, neverOverheat }`.
 
 ### 2. Проверка осечки и перегрева `resolveJam(ctx)`
-Выход: `{ jammed, forcedMiss, noDamage, overheat, fatigue, ammoLostNow, dud, itemLost, destroyed, seized, poweredFailure, events[] }`. Флаги по умолчанию `false`/`0`/`null`. `itemLost` — предмет израсходован (брошенная граната); `destroyed` — оружие уничтожено (взрыв в стволе, п. 2.5); оба — переходы состояния предмета, которые применяет инвентарь.
+Выход: `{ jammed, jam, forcedMiss, noDamage, overheat, fatigue, ammoLostNow, dud, detonation, itemLost, destroyed, seized, poweredFailure, holyOilShotsLeft, events[] }`. Флаги по умолчанию `false`/`0`/`null`. `itemLost` — предмет израсходован (брошенная граната); `destroyed` — оружие уничтожено (взрыв в стволе, п. 2.5); оба — переходы состояния предмета, которые применяет инвентарь.
+- **Долговечное состояние оружия** (записывает вызывающая сторона в данные предмета, читают следующие вызовы):
+  - `jam` — при `jammed = true` объект осечки `{ weaponId, source, ammoLossOnClear }` (у осечки атаки `source: 'attack'`, `ammoLossOnClear: 'all'`); хранится на оружии, пока осечка не снята; его читает `clearJam` (п. 4). При `jammed = false` — `null`.
+  - `holyOilShotsLeft` — новый остаток защиты маслом после этой атаки (п. 2.3); задаётся всегда, когда на начало атаки остаток был > 0, иначе `null` (не менялся). Вызывающая сторона записывает его в состояние оружия; оттуда он приходит в `grants.holyOilShotsLeft` следующей атаки и в `protection.holyOilShotsLeft` для `applyJam` (п. 6).
+  - `detonation` — взрыв неразорвавшегося снаряда (п. 2.5), иначе `null`.
 
 **2.1. Ближний бой** (`kind: 'melee'`). Осечек нет. Проверяются только:
 - перегрев — п. 2.6 (перегрев «при броске на попадание» [Ц9], в том числе в тесте ББ: факел [Ц30], D-061);
@@ -314,7 +318,7 @@ reviewed:
 - `kind ∈ {single, burst}` → `forcedMiss = true` (обычный промах при любой цели, 0 попаданий) [Ц8], D-059;
 - `kind: 'spray'` → урон наносится как обычно: у распыляющего оружия нет теста, «промахом» выстрел не становится (D-061).
 
-Масло расходуется по патронам: `holyOilShotsLeft = max(0, holyOilShotsLeft − ammoSpent)` после **каждой** атаки этим оружием, в том числе без осечки. `ammoSpent` приходит от карточки боеприпасов (D-059).
+Масло расходуется по патронам: `holyOilShotsLeft = max(0, holyOilShotsLeft − ammoSpent)` после **каждой** атаки этим оружием, в том числе без осечки. `ammoSpent` приходит от карточки боеприпасов (D-059). Новый остаток возвращается в выходе `holyOilShotsLeft` (см. «Долговечное состояние»).
 
 **2.4. Последствия осечки** (`jamRaw` и нет защиты → `jamOccurred = true`). Единая функция `jamConsequences(weapon, kind)` — вызывается и здесь, и в `applyJam` (п. 6, `kind: 'external'`):
 - **Промах и урон** (кроме `external`): `single`/`burst` → `forcedMiss = true` (автоматический промах при любой цели, 0 попаданий) [Ц1], D-014; `spray` → `noDamage = true`: выстрел не наносит урона ни одной цели (D-060) — в том числе у подключённого интегрированного: теста у распыляющего нет, поэтому `forcedMiss` урон не отменяет, его отменяет только `noDamage`.
@@ -325,10 +329,11 @@ reviewed:
 **2.5. Неразорвавшиеся снаряды** (`explosive`, при `jamOccurred` и не интегрированное) [Ц12]. Бросок **к10** (опечатка «к100» в книге, D-058); порог детонации `T = acid ? 7 : 10` [Ц13]. «Железоточец» — тип снаряда: порог 7 действует и при броске рукой, и в гранатомёте (D-064) [Ц33]. Результат п. 2.5 **заменяет** `jammed` из п. 2.4:
 - `grenade` (брошенная) — в **обеих** ветвях `jammed = false` (заклинивать нечему) и `itemLost = true` (граната израсходована):
   - 1…T−1 → `dud = 'dud'`: граната потеряна, не взорвалась.
-  - T…10 → `dud = 'detonate'`: взрыв по полному профилю гранаты, центр взрыва — бросавший [Ц12].
+  - T…10 → `dud = 'detonate'`: взрыв по полному профилю гранаты, центр взрыва — бросавший [Ц12]; `detonation = { centre: 'shooter', shooterId, ammo: weapon.ammoProfile, halve: false }`.
 - `launcher` (гранатомёт, пусковая установка):
   - 1…T−1 → `dud = 'dud'`: снаряд потерян, **гранатомёт заклинило** (`jammed = true`, снятие — п. 4), D-060.
-  - T…10 → `dud = 'barrel'`: снаряд детонирует в стволе, центр взрыва — стрелок. Урон = `ceil(урон / 2)` (округление вверх [Ц14]), рейтинг «Взрыва» не меняется; `destroyed = true`, `jammed = false` (оружия больше нет) [Ц12], D-059.
+  - T…10 → `dud = 'barrel'`: снаряд детонирует в стволе, центр взрыва — стрелок. Урон = `ceil(урон / 2)` (округление вверх [Ц14]), рейтинг «Взрыва» не меняется; `destroyed = true`, `jammed = false` (оружия больше нет) [Ц12], D-059; `detonation = { centre: 'shooter', shooterId, ammo: weapon.ammoProfile, halve: true }`.
+- **Контракт взрыва:** `weapon.ammoProfile` — профиль заряженного снаряда/гранаты `{ dice, flat, type, pen, blast, traits }` (обязателен при `explosive`), `shooterId` — из `ctx` (обязателен при `explosive`). Эта карточка урон **не бросает**. Владелец взрыва (карточка особенности «Взрыв (X)» / гранат) бросает урон профиля `ammo` (`OW-COMBAT-DAMAGE`, шаги 1–2, без бонуса Силы) → `rolled`, затем вызывает `detonationRaw(detonation, rolled) = detonation.halve ? ceil(rolled / 2) : rolled` (функция этой карточки) и проводит взрыв радиусом `ammo.blast` с центром в позиции `shooterId`: цели в области, избегание, броня — по своим правилам.
 
 **2.6. Перегрев** (`weapon.overheats`, не `spray`, не `neverOverheat`):
 - `overheat = roll ≥ 91` [Ц9];
@@ -356,7 +361,7 @@ reviewed:
 - Атака с этим оружием при `round < cannotAttackUntilRound` — ошибка `OVERHEATED` (`canAttackWith(weapon, round)`).
 
 ### 4. Снятие осечки `clearJam(ctx)`
-Вход: `method ∈ standard|ritual|symbol|order|oil`, `weapon` (`jammed`, `seized`, `loaded`, `stub`), `grants`, `turnState` (сколько попыток было в этом ходу и раунде), `testSuccess` (для методов с тестом), `ammoLossOnClear ∈ all|none` (по умолчанию `all`; `none` передаёт карточка техники для «Сторожевого», `reviewed:`).
+Вход: `method ∈ standard|ritual|symbol|order|oil`, `weapon` (`jammed`, `jam`, `seized`, `loaded`, `stub`), `grants`, `turnState` (сколько попыток было в этом ходу и раунде), `testSuccess` (для методов с тестом). Потеря боезапаса при снятии — **из сохранённой осечки** `weapon.jam.ammoLossOnClear` (`all` | `none`; записана `resolveJam` или `applyJam`, п. 2 и п. 6); отдельного входа нет. `jammed = true` без объекта `jam` — `RangeError`.
 
 Общие проверки:
 - оружие не `jammed` — `NOT_JAMMED`;
@@ -378,7 +383,8 @@ reviewed:
 
 **Успех** (любой метод) [Ц1], D-060:
 - `jammed = false`;
-- если `ammoLossOnClear = 'all'`: `loaded = 0`, `needsReload = true`;
+- `jam = null`;
+- если `weapon.jam.ammoLossOnClear = 'all'`: `loaded = 0`, `needsReload = true`; если `'none'` — `loaded` не меняется (провал теста «Сторожевого», `reviewed:`);
 - «Знаток стаб-оружия» → `loaded = max(0, loaded − 1)` вместо 0, `needsReload` не ставится. Выход `freeReload = true`: перезарядка как свободное действие в составе этого снятия [Ц17];
 - интегрированное отключённое — боезапас уже потерян (п. 2.4).
 
@@ -395,10 +401,10 @@ reviewed:
 
 ### 6. События для смежных карточек
 - `events` получают `jam` (`{ weaponId, source }`) при каждой осечке, в том числе у интегрированного и «Распыляющего», а также `overheat`, `dud`, `poweredFailure`. На событие `jam` подписаны «Символ святости» и приказ «Чти оружие своё» (окна п. 4), «Бешеный стрелок» и лаз-глаз — карточки владельцев (`reviewed:`).
-- `applyJam(weapon, { source, ammoLossOnClear })` — внешняя осечка без броска: психический феномен 69–71, крит орудия 2, провал теста «Сторожевого» (`reviewed:`).
-  - Высшее качество и масло (пока `holyOilShotsLeft > 0`) защищают и от внешних осечек: `applyJam` ничего не делает и `jam` не испускает (D-061) [Ц8][Ц22].
+- `applyJam(weapon, { source, ammoLossOnClear = 'all', protection })` — внешняя осечка без броска: психический феномен 69–71, крит орудия 2, провал теста «Сторожевого» (`reviewed:`; `ammoLossOnClear: 'none'` передаёт карточка техники для «Сторожевого»). `protection = { neverJam, holyOilShotsLeft }` — **обязателен**: `neverJam` — из `effectiveJamTraits` (высшее качество), `holyOilShotsLeft` — сохранённый остаток масла (п. 2, «Долговечное состояние»).
+  - Высшее качество и масло (пока `protection.holyOilShotsLeft > 0`) защищают и от внешних осечек: `applyJam` ничего не делает и `jam` не испускает (D-061) [Ц8][Ц22]. Остаток масла внешняя осечка не расходует (патроны не тратятся).
   - Иначе — те же последствия, что у осечки атаки: `jamConsequences(weapon, 'external')` (п. 2.4, без промаха и урона — атаки нет). Подключённое интегрированное: `jammed = false`, `fatigue = 1` [Ц24]; отключённое интегрированное: `jammed = true`, `ammoLostNow = 'all'` [Ц25]; прочее: `jammed = true`. «Чувствительное» проверяется при `jammed` (п. 2.4).
-  - Выход: `{ jammed, fatigue, ammoLostNow, seized, events[] }`; `jam` испускается при каждой состоявшейся осечке, в том числе у подключённого интегрированного.
+  - Выход: `{ jammed, jam, fatigue, ammoLostNow, seized, events[] }`; при `jammed` — `jam = { weaponId, source, ammoLossOnClear }`, его сохраняет вызывающая сторона (п. 2, «Долговечное состояние») и читает `clearJam`. Событие `jam` испускается при каждой состоявшейся осечке, в том числе у подключённого интегрированного.
 
 ### 7. Владелец исхода и стык с `OW-COMBAT-BURST-HITS` / `OW-COMBAT-ACTIONS`
 - **Единственный владелец** осечки, защищённого результата (`forcedMiss`, `noDamage`), перегрева и отказа питания — эта карточка. Другие карточки эти исходы не вычисляют, а получают.
@@ -412,7 +418,8 @@ reviewed:
 - `reliable && unreliable` после п. 1 — `RangeError`.
 - `kind: 'spray'` без `sprayDice` — `RangeError`.
 - `traitChanges` с `op` вне {remove, add, degrade}, `trait` вне {reliable, unreliable} у `remove`/`add` или с `trait` у `degrade` — `RangeError`.
-- `acid` без `explosive` — `RangeError`.
+- `acid` без `explosive` — `RangeError`; `explosive` без `weapon.ammoProfile` или без `shooterId` — `RangeError`.
+- `applyJam` без `protection`; `ammoLossOnClear` вне {all, none} — `RangeError`.
 - `roll` вне 1…100 — `RangeError`.
 
 
@@ -461,10 +468,11 @@ reviewed:
 | 16 | йоба-пушка `quality: poor`, стреляет человек, `single`, цель 40, `roll` 50 | `jammed` (промах при «Ненадёжном» низкого качества) | [Ц6], D-060 |
 | 17 | лазган М36 `quality: poor`, `single`, цель 120, `roll` 93 | `jammed`: «Надёжное» потеряно, «Ненадёжное» получено | [Ц6], D-061 |
 | 18 | автоган `quality: good`, `single`, цель 50, `roll` 98 | без осечки («Надёжное», порог 100); тест провален | [Ц7][Ц4] |
-| 18a | лазган М36 `quality: good`, батарея заряжена в огне (`traitChanges: [{ op: 'degrade', source: 'fireChargedBattery' }]`), `single`, цель 120, `roll` 99 | `jammed`, `forcedMiss` (шаг 4 снял «Надёжное», качество его не возвращает; порог 96) | [Ц35][Ц34][Ц7], ревью 1 |
+| 18a | лазган М36 `quality: good`, батарея заряжена в огне (`traitChanges: [{ op: 'degrade', source: 'fireChargedBattery' }]` — третий аргумент `effectiveJamTraits`), `single`, цель 120, `roll` 99 | `jammed`, `forcedMiss` (шаг 4 снял «Надёжное», качество его не возвращает; порог 96) | [Ц35][Ц34][Ц7], ревью 1 |
 | 18b | лазган М36 `quality: common`, та же батарея, `single`, цель 120: `roll` 92 / `roll` 96; лазган М36 высокой мощности, та же батарея, `roll` 91 | без осечки (шаг 4: «Надёжное» снято, «Ненадёжное» не добавлено — оружие было «надёжным»; порог 96) / `jammed` / `jammed` (шаг 4: не «Надёжное» → «Ненадёжное», особенность одна; порог 91) | [Ц35][Ц34][Ц37] |
-| 18c | лазган М36 высокой мощности: `quality: good` / `quality: common`; `single`, цель 120, `roll` 92 | без осечки (шаг 2 снял «Ненадёжное» профиля); тест успешен / `jammed`, `forcedMiss` | [Ц37][Ц7][Ц5] |
+| 18c | лазган М36 высокой мощности: `quality: good` / `quality: common`; `single`, цель 120, `roll` 92 | без осечки (шаг 2 снял «Ненадёжное» профиля режима, D-067); тест успешен / `jammed`, `forcedMiss` | [Ц37][Ц7][Ц5], D-067 |
 | 18d | «Хеш М38 Mk II», `burst` (профиль режима короткой очереди — «Ненадёжное»), цель 120, `roll` 92 | `jammed`, `forcedMiss` (порог 91 вместо 94) | [Ц5][Ц3]; `reviewed:` (Болтерное оружие) |
+| 18e | «Хеш М38 Mk II» `quality: good`, `burst`, цель 120: `roll` 92 / `roll` 95; тот же пистолет `single`, `roll` 99 | без осечки (шаг 2 снял «Ненадёжное» режима, D-067; порог очереди 94) / `jammed`, `forcedMiss` / без осечки (одиночный профиль без «Ненадёжного», хорошее качество дало «Надёжное», порог 100) | [Ц7][Ц3][Ц4], D-067 |
 | 19 | йоба-пушка `quality: good`, стреляет человек, `single`, цель 40, `roll` 92 | без осечки («Ненадёжное» снято); тест провален; `overheat` | [Ц7][Ц9] |
 | 20 | плазмомёт `quality: best`, `single`, цель 100, `roll` 97 | `forcedMiss` (обычный промах); без осечки и перегрева | [Ц8], D-059 |
 | 21 | То же, `roll` 93 | попадание; без перегрева | [Ц8], D-059 |
@@ -482,10 +490,10 @@ reviewed:
 | 32 | То же, к10 = 10 | `dud: 'detonate'`: 2к10 В, «Взрыв (3)», центр — бросавший; `jammed: false`, `itemLost`, `forcedMiss` | [Ц12] |
 | 33 | граната «Железоточец» (`explosive: grenade`, `acid`), `single`, цель 60, `roll` 98, к10 = 7 | `dud: 'detonate'`; `jammed: false`, `itemLost`, `forcedMiss` | [Ц13] |
 | 34 | То же, к10 = 6 | `dud: 'dud'`; `jammed: false`, `itemLost` | [Ц13] |
-| 34a | гранатомёт с «Железоточцем» (`explosive: launcher`, `acid`), `single`, цель 60, `roll` 98, к10 = 7, бросок урона 11 | `dud: 'barrel'`: урон 6 (`ceil(11/2)`), «Взрыв (2)», центр — стрелок; `destroyed`, `jammed: false`; `forcedMiss` | [Ц13][Ц33][Ц12][Ц14], D-064 |
+| 34a | гранатомёт с «Железоточцем» (`explosive: launcher`, `acid`, `ammoProfile` «Железоточца»: 2к10 Э, ББ 5, «Взрыв (2)»), `shooterId` S, `single`, цель 60, `roll` 98, к10 = 7; владелец взрыва бросил урон 11 | `dud: 'barrel'`, `detonation = { centre: 'shooter', shooterId: S, ammo: «Железоточец», halve: true }`; `detonationRaw(detonation, 11) = 6`, радиус 2, центр — S; `destroyed`, `jammed: false`, `jam: null`; `forcedMiss` | [Ц13][Ц33][Ц12][Ц14], D-064 |
 | 34b | То же, к10 = 6 | `dud: 'dud'`, снаряд потерян, `jammed` | [Ц13][Ц12], D-060, D-064 |
 | 35 | гранатомёт (`explosive: launcher`) с фраг-гранатой, `roll` 99, к10 = 3 | `dud: 'dud'`, снаряд потерян, `jammed` | [Ц12], D-060 |
-| 36 | То же, к10 = 10, бросок урона 13 | `dud: 'barrel'`: урон 7 (`ceil(13/2)`), «Взрыв (3)», центр — стрелок; `destroyed: true`, `jammed: false` (оружие уничтожено — снимать осечку не с чего) | [Ц12][Ц14], D-059 |
+| 36 | То же, к10 = 10, владелец взрыва бросил урон 13 | `dud: 'barrel'`, `detonation.halve = true`: `detonationRaw = 7` (`ceil(13/2)`), «Взрыв (3)», центр — стрелок; `destroyed: true`, `jammed: false` (оружие уничтожено — снимать осечку не с чего) | [Ц12][Ц14], D-059 |
 | 37 | лазбластер Станков (`integrated: connected`), `single`, цель 120, `roll` 97 | `forcedMiss`, `fatigue: 1`; `jammed: false`; боезапас не теряется | [Ц24], D-059 |
 | 38 | То же, `integrated: disconnected` | `jammed`, `forcedMiss`, `ammoLostNow: 'all'` | [Ц25] |
 | 38a | лазбластер Станков (`integrated: connected`): `applyJam` (психический феномен 69–71) | `jammed: false`, `fatigue: 1`; событие `jam` | [Ц24], D-059, D-061 |
@@ -505,8 +513,12 @@ reviewed:
 | 51 | автоган `jammed`, приказ «Чти оружие своё», товарищ в 4 м, слышит | без теста; `jammed: false`, `loaded` 0, `needsReload` | [Ц20], D-060 |
 | 52 | То же, товарищ в 6 м | `REQUIREMENT` | [Ц20] |
 | 53 | автоган `jammed`, `holyOilShotsLeft` 0; `oil` | полное действие; без теста; `jammed: false`, `loaded` 0, `needsReload`; `holyOilShotsLeft` 0 | [Ц22], D-060 |
-| 54 | «Сторожевой»: `applyJam(…, ammoLossOnClear: none)`, `loaded` 40; `standard`, успех | `jammed: false`, `loaded` 40 | [Ц1] |
-| 55 | плазмомёт `quality: best`: `applyJam` (феномен 69–71) | `jammed: false`; событие `jam` не испускается | [Ц8], D-061 |
+| 54 | «Тарантул» со «Сторожевым» (спаренные тяжёлые болтеры): провал теста «Технологии» → `applyJam(weapon, { source: 'sentry', ammoLossOnClear: 'none', protection: { neverJam: false, holyOilShotsLeft: 0 } })`, `loaded` 40 | `jammed`, `jam = { source: 'sentry', ammoLossOnClear: 'none' }` сохранён на оружии; через ход `clearJam` (`standard`, успех) без иных входов → `jammed: false`, `jam: null`, `loaded` 40, `needsReload` нет | [Ц1], ревью 2 |
+| 54a | автоган: осечка атаки (`roll` 96) → `jam = { source: 'attack', ammoLossOnClear: 'all' }`; затем `clearJam` (`standard`, успех) | `loaded` 0, `needsReload` | [Ц1], D-060 |
+| 54b | `clearJam` по оружию с `jammed: true`, но `jam: null` / `applyJam` без `protection` / `ammoLossOnClear: 'some'` | `RangeError` ×3 | Ошибки данных (ревью 2) |
+| 55 | плазмомёт `quality: best`: `applyJam` (феномен 69–71, `protection.neverJam: true`) | `jammed: false`; событие `jam` не испускается | [Ц8], D-061 |
+| 55a | автоган, магазин 30, `holyOilShotsLeft` 3; короткая очередь (`ammoSpent` 3), `roll` 94, цель 120 | `forcedMiss` (защита), выход `holyOilShotsLeft: 0` — записывается в оружие; затем `applyJam` (феномен 69–71, `protection: { neverJam: false, holyOilShotsLeft: 0 }`) → `jammed`, `jam = { source: 'phenomenon', ammoLossOnClear: 'all' }` | [Ц22], D-059, D-061, ревью 2 |
+| 55b | автоган, `holyOilShotsLeft` 3: `applyJam` (феномен 69–71, `protection.holyOilShotsLeft: 3`) | ничего; событие `jam` не испускается; остаток 3 не меняется | [Ц22], D-061 |
 | 56 | плазмомёт, перегрев, `hands: two`, `rng` → правая | особое попадание в `rightArm`: 1к10+7 Э, ББ 0, без праведного гнева и особенностей | [Ц9], D-059 |
 | 57 | То же, выстрел в «Максимальном режиме» | урон 2к10+7 Э (1к10+7 + 1к10), ББ 0 | [Ц10][Ц9], D-059 |
 | 58 | То же (обычный режим), грань 5 → `raw` 12, обмотки, 1к10 = 4; ОБ правой руки 4, БВ 3, укрытия нет | `raw` 8 → ARMOUR (`hit.ignoreCover`, `penCover = penArmour = penArmourNoViscous = 0`): `8 − 3 − 4 = 1`; `OW-CHAR-WOUNDS` записывает 1 в `rightArm`; гнев не проверяется | [Ц31], D-059, D-060 |
@@ -528,7 +540,7 @@ reviewed:
 | 71 | автоган с `reliable` и `unreliable` во входе, `quality: common` | `RangeError` | `OW-COMBAT-BURST-HITS` |
 | 71a | `traitChanges: [{ op: 'swap', trait: 'reliable' }]` / `[{ op: 'degrade', trait: 'reliable' }]` / фраг-граната с `acid`, но без `explosive` | `RangeError` ×3 | Ошибки данных |
 | 72 | автоган (1/3/10), `burst` (короткая), цель 120, `roll` 94, `grants.initiatedMaintenance` | JAMS: без осечки; BURST-HITS с `reliable: true, unreliable: false`: 3 ступени → 2 попадания | [Ц19][Ц3], п. 7 |
-| 72a | То же без техника, `quality: best` / без техника, `holyOilShotsLeft` 30, `ammoSpent` 3 | `forcedMiss`, 0 попаданий, BURST-HITS не вызывается / то же, `holyOilShotsLeft` 27 | [Ц8][Ц22], D-059, п. 7 |
+| 72a | То же без техника, `quality: best` / без техника, `holyOilShotsLeft` 30, `ammoSpent` 3 | `forcedMiss`, 0 попаданий, BURST-HITS не вызывается / то же, выход `holyOilShotsLeft: 27` | [Ц8][Ц22], D-059, п. 7 |
 
 ## Пробелы и решения
 - **«Бросьте к100»** у неразорвавшихся снарядов (с. 178) — опечатка, к10 (D-058).
