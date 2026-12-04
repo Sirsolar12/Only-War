@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-RIGHTEOUS-FURY
 title: Праведный гнев
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [праведный гнев, праведного гнева, праведным гневом, праведном гневе, праведному гневу]

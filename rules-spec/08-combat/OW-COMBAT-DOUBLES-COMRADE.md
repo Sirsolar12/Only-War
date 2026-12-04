@@ -80,7 +80,7 @@ depends: [OW-CORE-DEGREES]
 
 ## Тест-кейсы
 
-Если в строке не сказано иное, «товарищ в контакте» = `{inContact: true, reachable: true, protected: false}`, «не в контакте» = `inContact: false`, «под «Прячься за меня!»» = `protected: true`; «укрыт за стеной» = `reachable: false`.
+Объекты `comrades[]` в тест-векторах — **всегда полные** (три поля). Словесные описания в строках 1–15 разворачиваются в полные объекты так: «товарищ в контакте» = `{inContact: true, reachable: true, protected: false}`; «не в контакте» = `{inContact: false, reachable: true, protected: false}`; «под «Прячься за меня!»» = `{inContact: true, reachable: true, protected: true}`; «укрыт за стеной» = `{inContact: true, reachable: false, protected: false}`; «товарища нет» = пустой список. Это правило записи тестов, а не умолчание функции: функция на объекте без любого из трёх полей выдаёт ошибку (тест 21).
 | # | Вход | Ожидается | Основание |
 |---|---|---|---|
 | 1 | Цель 45, бросок 33, товарищ в контакте | попадание в товарища | [Ц1] |
@@ -96,15 +96,15 @@ depends: [OW-CORE-DEGREES]
 | 13 | Раненый обычный товарищ получил попадание | dead | [Ц6] |
 | 14 | Здоровый товарищ, попадание из орудия титана, решение Мастера | dead | [Ц7] |
 | 15 | Цель 60, бросок 44, товарищ не в контакте | дубль, но перенаправления нет: попадание в цель | [Ц1] «находится в контакте» |
-| 16 | Цель 60, бросок 11, два товарища в контакте, один под «Прячься за меня!»; rng → защищённый | попадание в персонажа | [Ц8][Ц9], D-036 |
-| 17 | То же, rng → незащищённый | попадание в незащищённого товарища | [Ц8], D-036 |
-| 18 | Цель 60, бросок 11, товарищи A (`reachable=false`) и B (`reachable=true`) | rng выбирает только из [B] → попадание в B | [Ц3][Ц8], D-039 |
-| 19 | Цель 60, бросок 11, единственный товарищ `reachable=false` | попадание в персонажа | [Ц3], D-039 |
-| 20 | Цель 60, бросок 11, A недосягаем, B защищён, C досягаем; rng по [B, C] → B | попадание в персонажа | [Ц8][Ц9], D-036, D-039 |
-| 21 | Элемент `comrades[]` без `reachable`, `inContact` или `protected` | ошибка данных | — |
-| 22 | Цель 60, бросок 22; A `{inContact: true, reachable: false}`, B `{inContact: true, reachable: true, protected: false}` | попадание в B (недосягаемость A не перенаправляет в персонажа) | [Ц3][Ц8], D-039 |
-| 23 | Цель 60, бросок 44; A `{inContact: true, reachable: true}`, B `{inContact: false, reachable: true}` | rng только по [A] → попадание в A | [Ц1], D-039 |
-| 24 | Цель 60, бросок 44; все `inContact: false` | попадание в персонажа | [Ц1] |
+| 16 | Цель 60, бросок 11; A `{inContact: true, reachable: true, protected: true}`, B `{inContact: true, reachable: true, protected: false}`; rng по [A, B] → A | попадание в персонажа | [Ц8][Ц9], D-036 |
+| 17 | То же; rng по [A, B] → B | попадание в B | [Ц8], D-036 |
+| 18 | Цель 60, бросок 11; A `{inContact: true, reachable: false, protected: false}`, B `{inContact: true, reachable: true, protected: false}` | rng только по [B] → попадание в B | [Ц3][Ц8], D-039 |
+| 19 | Цель 60, бросок 11; единственный A `{inContact: true, reachable: false, protected: false}` | попадание в персонажа | [Ц3], D-039 |
+| 20 | Цель 60, бросок 11; A `{inContact: true, reachable: false, protected: false}`, B `{inContact: true, reachable: true, protected: true}`, C `{inContact: true, reachable: true, protected: false}`; rng по [B, C] → B | попадание в персонажа | [Ц8][Ц9], D-036, D-039 |
+| 21 | Цель 60, бросок 33; единственный A `{inContact: true, reachable: true}` (нет `protected`); аналогично без `reachable` или без `inContact` | ошибка данных (не подставлять `false`) | — |
+| 22 | Цель 60, бросок 22; A `{inContact: true, reachable: false, protected: false}`, B `{inContact: true, reachable: true, protected: false}` | попадание в B (недосягаемость A не перенаправляет в персонажа) | [Ц3][Ц8], D-039 |
+| 23 | Цель 60, бросок 44; A `{inContact: true, reachable: true, protected: false}`, B `{inContact: false, reachable: true, protected: false}` | rng только по [A] → попадание в A | [Ц1], D-039 |
+| 24 | Цель 60, бросок 44; A `{inContact: false, reachable: true, protected: false}`, B `{inContact: true, reachable: false, protected: false}` | подходящих нет, rng не вызывается → попадание в персонажа | [Ц1][Ц3], D-039 |
 | 8 | Цель 45, бросок 05, товарищ в контакте | не дубль, попадание в цель | [Ц1] |
 | 9 | Цель 45, бросок 33, товарищ в контакте, но укрыт за стеной (решение Мастера) | попадание в цель | [Ц3] |
 
