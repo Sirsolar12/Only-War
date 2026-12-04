@@ -703,8 +703,8 @@
 ## Q-041 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-TWO-WEAPON.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-two-weapon-review1-SNAPSHOT.md`
+- Снимок: `c65f7ce`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-two-weapon-review1-c65f7ce.md`
 
 ### Задание
 **Первое ревью (полное)** новой карточки боя двумя руками — по `.agents/PROMPTS.md` §2б и разделу «Объём ревью» в начале этого файла.
