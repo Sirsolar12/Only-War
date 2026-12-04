@@ -337,7 +337,7 @@ reviewed:
 - `launcher` (гранатомёт, пусковая установка):
   - 1…T−1 → `dud = 'dud'`: снаряд потерян, **гранатомёт заклинило** (`jammed = true`, снятие — п. 4), D-060.
   - T…10 → `dud = 'barrel'`: снаряд детонирует в стволе, центр взрыва — стрелок. Урон = `ceil(урон / 2)` (округление вверх [Ц14]), рейтинг «Взрыва» не меняется; `destroyed = true`, `jammed = false` (оружия больше нет) [Ц12], D-059; `detonation = { centre: 'shooter', shooterId, ammo: weapon.ammoProfile, halve: true }`.
-- **Контракт взрыва** (ревью 3): `weapon.ammoProfile` — **полный** профиль заряженного снаряда/гранаты из данных `{ id, damage, pen, blast, traits[] }` (обязателен при `explosive`), где `damage` — `{ dice, flat, type }` или `null` (в профиле «-»: фотонная, дымовая граната), `blast` — рейтинг «Взрыва (X)» или `null` (крак-граната), `traits[]` — все прочие особенности как в данных («Оглушающее (0)», «Дымовое (6)», «Взрыв (10)» фотонной и т. п.); `shooterId` — из `ctx` (обязателен при `explosive`). Эта карточка урон **не бросает**, радиус и урон **не придумывает** и особые эффекты не разбирает — она передаёт профиль целиком владельцу взрыва (карточка особенности «Взрыв (X)» / гранат), который:
+- **Контракт взрыва** (ревью 3): `weapon.ammoProfile` — **полный** профиль заряженного снаряда/гранаты из данных `{ id, damage, pen, blast, traits[] }` (обязателен при `explosive`), где `damage` — `{ dice: { count, sides }, flat, type }` (ревью 6: `count`, `sides` — целые ≥ 1, `flat` — целое, `type` ∈ {`impact`, `rending`, `explosive`, `energy`} — У/Р/В/Э; строка вида «2к10 В» не допускается — `RangeError`) или `null` (в профиле «-»: фотонная, дымовая граната), `blast` — рейтинг «Взрыва (X)» или `null` (крак-граната), `traits[]` — все прочие особенности как в данных («Оглушающее (0)», «Дымовое (6)», «Взрыв (10)» фотонной и т. п.); `shooterId` — из `ctx` (обязателен при `explosive`). Эта карточка урон **не бросает**, радиус и урон **не придумывает** и особые эффекты не разбирает — она передаёт профиль целиком владельцу взрыва (карточка особенности «Взрыв (X)» / гранат), который:
   - **урон** — только при `damage ≠ null`: бросает урон профиля (`OW-COMBAT-DAMAGE`, шаги 1–2, без бонуса Силы) → `rolled`, затем вызывает `detonationRaw(detonation, rolled) = detonation.halve ? ceil(rolled / 2) : rolled` (функция этой карточки; при `damage = null` вызов — `RangeError`). D-059 (урон пополам, рейтинг «Взрыва» не меняется) относится только к имеющимся урону и «Взрыву»;
   - **область** — при `blast ≠ null`: взрыв радиусом `blast` с центром в позиции `shooterId`, цели в области, избегание, броня — по своим правилам;
   - **без «Взрыва»** (`blast = null`, D-070 «а»): урон получает **только** стрелок/бросавший — одно попадание (`detonationRaw`), зона — обычным броском зоны попадания (`OW-COMBAT-HIT-LOCATION`), броня и укрытие — `OW-COMBAT-ARMOUR`; соседи не задеты, радиус не вводится. Пример: крак-граната — одно попадание 2к10+4 В, ББ 6 по бросавшему (в стволе — пополам);
@@ -426,7 +426,7 @@ reviewed:
 - `reliable && unreliable` после п. 1 — `RangeError`.
 - `kind: 'spray'` без `sprayDice` — `RangeError`.
 - `traitChanges` с `op` вне {remove, add, degrade}, `trait` вне {reliable, unreliable} у `remove`/`add` или с `trait` у `degrade` — `RangeError`.
-- `acid` без `explosive` — `RangeError`; `explosive` без `weapon.ammoProfile` или без `shooterId` — `RangeError`; `ammoProfile` без полей `damage`/`blast` (должны быть заданы, хотя бы `null`) — `RangeError`.
+- `acid` без `explosive` — `RangeError`; `explosive` без `weapon.ammoProfile` или без `shooterId` — `RangeError`; `ammoProfile` без полей `damage`/`blast` (должны быть заданы, хотя бы `null`) — `RangeError`. `damage` не `null` и не объект `{ dice: { count, sides }, flat, type }` (например, строка «2к10 В»), `type` вне {`impact`, `rending`, `explosive`, `energy`} — `RangeError` (ревью 6).
 - `sprayJamFaces` не `null` и не `[8, 9]`, либо задан при `kind ≠ 'spray'` — `RangeError`.
 - `detonationRaw` при `detonation.ammo.damage = null` — `RangeError`.
 - `applyJam` без `protection`; `ammoLossOnClear` вне {all, none} — `RangeError`.
@@ -438,8 +438,9 @@ reviewed:
 **Соглашение о фикстурах.**
 - Не указанные флаги — `false`, качество — `common`, `grants` пусты. Оружие задаётся реальным профилем и несёт **только** перечисленные в профиле особенности.
 - `цель N` — целевое значение теста; `testSuccess` выводится из `roll ≤ N` по D-014.
-- Ожидание — **частичное сравнение** (ревью 5): проверяются только перечисленные поля выхода, неперечисленные в этой строке **не проверяются**. Каждое поле, которое правило меняет относительно умолчания (`forcedMiss`, `jammed`, `jam`, `dud`, `detonation`, `itemLost`, `destroyed`, …), строка перечисляет явно; `detonation` — всем объектом.
-- «То же» наследует все входы предыдущей строки, кроме явно названных.
+- Ожидание — **выборочная проверка** (ревью 5, уточнено в ревью 6): проверяются только перечисленные поля выхода, неперечисленные **не проверяются** и полнота строки не обещается. Строки перечисляют поля, ради которых написан сценарий; `detonation`, если указан, — всем объектом. **Полные строки** (помечены «полное»: перечислены все поля, отличные от умолчания, включая `jam` и `events`) — №1 (обычная осечка атаки) и №55 / №55b (защита от внешней осечки — пустые `events`).
+- Название гранаты или снаряда в строке **не** включает `explosive` само: флаг `explosive` (`grenade` / `launcher`) строка указывает явно или наследует через «То же».
+- «То же» наследует все входы предыдущей строки, кроме явно названных; «То же, что №N» — входы строки N.
 - Стрелок — человек без особенностей (нет `makeItWork`), если не указано иное; `traitChanges` пуст.
 - **Обязательные входы по умолчанию** (ревью 4): `ctx.shooterId = 'S'` (стрелок/бросавший) во всех строках; у оружия с `explosive` `weapon.ammoProfile` — **полный** профиль заряженного снаряда (для гранаты — самой гранаты) из списка «Профили» ниже по названию в строке — там он выписан полностью `{ id, damage, pen, blast, traits[] }` (ревью 5; урон «-» → `damage: null`, нет «Взрыва» → `blast: null`; гранатомёт стреляет профилем заряженной гранаты); у оружия, названного в строке `jammed`, — `weapon.jam = { weaponId: <это оружие>, source: 'attack', ammoLossOnClear: 'all' }` (обычная осечка атаки, п. 2). Явно заданное значение отменяет умолчание: `ammoLossOnClear: 'none'` (№54), `jam: null` и `applyJam` без `protection` (№54b — проверка ошибок данных, умолчание к ним **не** применяется).
 
@@ -452,11 +453,11 @@ reviewed:
 - огнемёт (1к10+4 Э, ББ 2, Маг 6, «Распыляющее», «Огненное»);
 - автопистолет (О/-/6, 1к10+2 У, Маг 18; стаб);
 - гранаты — с. 178–180, таблица 6-10 (Молот Императора — «Железоточец»), полные `ammoProfile` (ревью 5):
-  - фраг-граната — `{ id: 'fragGrenade', damage: '2к10 В', pen: 0, blast: 3, traits: ['Взрыв (3)', 'Огриноустойчивое'] }`;
-  - крак-граната — `{ id: 'krakGrenade', damage: '2к10+4 В', pen: 6, blast: null, traits: ['Оглушающее (0)'] }`;
+  - фраг-граната — `{ id: 'fragGrenade', damage: { dice: { count: 2, sides: 10 }, flat: 0, type: 'explosive' }, pen: 0, blast: 3, traits: ['Взрыв (3)', 'Огриноустойчивое'] }`;
+  - крак-граната — `{ id: 'krakGrenade', damage: { dice: { count: 2, sides: 10 }, flat: 4, type: 'explosive' }, pen: 6, blast: null, traits: ['Оглушающее (0)'] }`;
   - фотонная граната — `{ id: 'photonGrenade', damage: null, pen: 0, blast: 10, traits: ['Взрыв (10)'] }`;
   - дымовая граната — `{ id: 'smokeGrenade', damage: null, pen: 0, blast: null, traits: ['Дымовое (6)'] }`;
-  - граната «Железоточец» — `{ id: 'ironRotGrenade', damage: '2к10 Э', pen: 5, blast: 2, traits: ['Взрыв (2)', 'Коррозийное'] }`;
+  - граната «Железоточец» — `{ id: 'ironRotGrenade', damage: { dice: { count: 2, sides: 10 }, flat: 0, type: 'energy' }, pen: 5, blast: 2, traits: ['Взрыв (2)', 'Коррозийное'] }`;
   - гранатомёт (Маг 6) — профиль заряженной гранаты (фраг, крак или «Железоточец» по строке);
 - лазбластер Станков (интегрированное, 1/-/4, 1к10+5 Э, ББ 8);
 - интегрированный плазмомёт и интегрированный огнемёт — переделка обычных (профили плазмомёта и огнемёта выше; переделка допустима для зажигательного и плазменного, Щит Человечества, с. 102–105);
@@ -465,7 +466,7 @@ reviewed:
 
 | № | Вход | Ожидание | Источник |
 |---|---|---|---|
-| 1 | автоган, `single`, цель 120, `roll` 96 | `jammed`, `forcedMiss` | [Ц1], D-014 |
+| 1 | автоган, `single`, цель 120, `roll` 96 (полное) | `jammed`, `forcedMiss`, `jam = { weaponId: <автоган>, source: 'attack', ammoLossOnClear: 'all' }`, `events = [{ type: 'jam', weaponId: <автоган>, source: 'attack' }]`; прочие поля — по умолчанию | [Ц1], D-014 |
 | 2 | То же, `roll` 95 | без осечки; тест успешен | [Ц1] |
 | 3 | автоган, `burst`, цель 120, `roll` 94 | `jammed`, `forcedMiss` | [Ц3] |
 | 4 | лазган М36, `single`, цель 50, `roll` 99 | без осечки; тест провален | [Ц4] |
@@ -508,14 +509,14 @@ reviewed:
 | 30c | огнемёт `quality: best` на чёрном прометии, `sprayDice` [8] / обычный огнемёт на чёрном прометии с маслом (`holyOilShotsLeft` 6), [9] | без осечки, урон наносится / без осечки, урон наносится, масло 6 − 1 = 5 | [Ц38][Ц8][Ц22], D-061, D-070 |
 | 30d | автоган, `single`, `sprayJamFaces: [8, 9]` / огнемёт, `sprayJamFaces: [9]` | `RangeError` ×2 | Ошибки данных |
 | 31 | фраг-граната (`explosive: grenade`), `single`, цель 60, `roll` 97, к10 = 4 | `dud: 'dud'`, `detonation: null`, `itemLost`; `jammed: false`; `forcedMiss` | [Ц12], D-058 |
-| 31a | фраг-граната, `single`, цель 60, `roll` 96, к10 = 9 / к10 = 10 (ревью 5) | `forcedMiss`, `dud: 'dud'`, `detonation: null`, `itemLost`, `jammed: false` / `forcedMiss`, `dud: 'detonate'`, `detonation = { centre: 'shooter', shooterId: 'S', ammo: <фраг-граната полностью>, halve: false }`, `itemLost`, `jammed: false` | [Ц12], D-058, D-070 |
-| 32 | То же, к10 = 10 | `dud: 'detonate'`, `detonation = { centre: 'shooter', shooterId: 'S', ammo: <фраг-граната полностью>, halve: false }` — «Взрыв (3)», центр — бросавший; `jammed: false`, `itemLost`, `forcedMiss` | [Ц12] |
+| 31a | фраг-граната (`explosive: grenade`), `single`, цель 60, `roll` 96, к10 = 9 / к10 = 10 (ревью 5) | `forcedMiss`, `dud: 'dud'`, `detonation: null`, `itemLost`, `jammed: false` / `forcedMiss`, `dud: 'detonate'`, `detonation = { centre: 'shooter', shooterId: 'S', ammo: <фраг-граната полностью>, halve: false }`, `itemLost`, `jammed: false` | [Ц12], D-058, D-070 |
+| 32 | То же, что №31 (`roll` 97), к10 = 10 | `dud: 'detonate'`, `detonation = { centre: 'shooter', shooterId: 'S', ammo: <фраг-граната полностью>, halve: false }` — «Взрыв (3)», центр — бросавший; `jammed: false`, `itemLost`, `forcedMiss` | [Ц12] |
 | 33 | граната «Железоточец» (`explosive: grenade`, `acid`), `single`, цель 60, `roll` 98, к10 = 7 | `dud: 'detonate'`, `detonation = { centre: 'shooter', shooterId: 'S', ammo: <«Железоточец» полностью>, halve: false }`; `jammed: false`, `itemLost`, `forcedMiss` | [Ц13] |
 | 34 | То же, к10 = 6 | `dud: 'dud'`, `detonation: null`; `jammed: false`, `itemLost`, `forcedMiss` | [Ц13] |
 | 32a | крак-граната (`explosive: grenade`, `ammoProfile` крак-гранаты: `damage` 2к10+4 В, ББ 6, `blast: null`, `traits` [«Оглушающее (0)»]), `shooterId` S, `single`, цель 60, `roll` 97, к10 = 10; владелец взрыва бросил урон 15 | `dud: 'detonate'`, `detonation = { centre: 'shooter', shooterId: S, ammo: крак, halve: false }`; `detonationRaw = 15`; радиуса нет — одно попадание 15 только по S (зона — обычным броском), соседи не задеты; `itemLost`, `jammed: false`, `forcedMiss` | [Ц12], D-070 |
-| 32b | фотонная граната (`damage: null`, `blast: 10`) / дымовая граната (`damage: null`, `blast: null`, `traits` [«Дымовое (6)»]), те же броски | `forcedMiss`, `itemLost`, `jammed: false`, `dud: 'detonate'`, `detonation = { centre: 'shooter', shooterId: 'S', ammo: <профиль полностью>, halve: false }`; бросок урона не делается (`detonationRaw` → `RangeError`); владелец применяет «Взрыв (10)» фотонной с центром S / облако «Дымового (6)» с центром S | [Ц12], D-070 (ревью 3) |
+| 32b | фотонная граната (`explosive: grenade`, профиль «Профили»: `damage: null`, `blast: 10`) / дымовая граната (`explosive: grenade`, `damage: null`, `blast: null`, `traits` [«Дымовое (6)»]); в обеих ветвях `single`, цель 60, `roll` 97, к10 = 10 (ревью 6) | `forcedMiss`, `itemLost`, `jammed: false`, `dud: 'detonate'`, `detonation = { centre: 'shooter', shooterId: 'S', ammo: <профиль полностью>, halve: false }`; бросок урона не делается (`detonationRaw` → `RangeError`); владелец применяет «Взрыв (10)» фотонной с центром S / облако «Дымового (6)» с центром S | [Ц12], D-070 (ревью 3) |
 | 32c | гранатомёт с крак-гранатой (`explosive: launcher`, `ammoProfile` крак-гранаты, `shooterId` S), `single`, цель 60, `roll` 99, к10 = 10, владелец взрыва бросил урон 15 | `forcedMiss`, `dud: 'barrel'`, `detonation = { centre: 'shooter', shooterId: 'S', ammo: <крак-граната полностью>, halve: true }`, `detonationRaw = 8` (`ceil(15/2)`); одно попадание по S, без области; `destroyed`, `jammed: false` | [Ц12][Ц14], D-059, D-070 |
-| 32d | То же, владелец взрыва бросил урон 14 (ревью 5) | `detonationRaw = 7`; только S, без области; `destroyed`, `forcedMiss` | [Ц12][Ц14], D-059, D-070 |
+| 32d | То же, владелец взрыва бросил урон 14 (ревью 5) | `forcedMiss`, `dud: 'barrel'`, `detonation = { centre: 'shooter', shooterId: 'S', ammo: <крак-граната полностью>, halve: true }`, `detonationRaw = 7`; только S, без области; `destroyed`, `jammed: false` | [Ц12][Ц14], D-059, D-070 |
 | 34a | гранатомёт с «Железоточцем» (`explosive: launcher`, `acid`, `ammoProfile` «Железоточца»: 2к10 Э, ББ 5, «Взрыв (2)»), `shooterId` S, `single`, цель 60, `roll` 98, к10 = 7; владелец взрыва бросил урон 11 | `dud: 'barrel'`, `detonation = { centre: 'shooter', shooterId: S, ammo: «Железоточец», halve: true }`; `detonationRaw(detonation, 11) = 6`, радиус 2, центр — S; `destroyed`, `jammed: false`, `jam: null`; `forcedMiss` | [Ц13][Ц33][Ц12][Ц14], D-064 |
 | 34b | То же, к10 = 6 | `forcedMiss`, `dud: 'dud'`, `detonation: null`, снаряд потерян, `jammed`, `jam = { weaponId: <гранатомёт>, source: 'attack', ammoLossOnClear: 'all' }` | [Ц13][Ц12], D-060, D-064 |
 | 35 | гранатомёт (`explosive: launcher`) с фраг-гранатой, `single`, цель 60, `roll` 99, к10 = 3 | `forcedMiss`, `dud: 'dud'`, `detonation: null`, снаряд потерян, `jammed`, `jam = { weaponId: <гранатомёт>, source: 'attack', ammoLossOnClear: 'all' }` | [Ц12], D-060 |
@@ -530,13 +531,13 @@ reviewed:
 | 42 | автоган, `holyOilShotsLeft` 3, `burst` длинная (`ammoSpent` 10), цель 120, `roll` 95 | без осечки, `forcedMiss`; `holyOilShotsLeft` 0 | [Ц22], D-059 |
 | 43 | автоган, `holyOilShotsLeft` 0, `single`, `roll` 97 | `jammed` | [Ц22] |
 | 44 | автоган `jammed`, `loaded` 12; `clearJam` `standard`, тест успешен | `jammed: false`, `loaded` 0, `needsReload`; действие полное | [Ц1] |
-| 44a | автоган `jammed`, `loaded` 12, `jam.ammoLossOnClear: 'none'` (сохранённая внешняя осечка); `clearJam` `standard`, тест успешен (ревью 5) | `jammed: false`, `loaded` 12, `needsReload: false` | [Ц1], п. 4 |
-| 45 | То же, тест провален; затем вторая попытка `standard` в том же ходу | остаётся `jammed`; вторая — `ALREADY_TRIED` | [Ц1] |
+| 44a | «Тарантул» со «Сторожевым» из №54: сохранённая внешняя осечка `jam = { weaponId: <Тарантул>, source: 'sentry', ammoLossOnClear: 'none' }`, `loaded` 40; `clearJam` `standard`, тест успешен (ревью 5, ревью 6) | `jammed: false`, `loaded` 40, `needsReload: false` — для сравнения: автоган с осечкой атаки (`all`) из №44 → `loaded` 0 | [Ц1], п. 4, «Сторожевой» |
+| 45 | То же, что №44 (автоган `jammed`, `loaded` 12, осечка атаки), тест провален; затем вторая попытка `standard` в том же ходу | остаётся `jammed`; вторая — `ALREADY_TRIED` | [Ц1] |
 | 46 | автоган `jammed`, грант «Ритуал освобождения», `canTouch`; `clearJam` `ritual`, тест провален; затем `ritual` в том же раунде | первая: частичное, остаётся `jammed`; вторая — `ONCE_PER_ROUND` | [Ц16], D-060 |
 | 47 | То же, `canTouch: false` | `REQUIREMENT` | [Ц16] |
 | 48 | автопистолет `jammed`, `loaded` 10, `grants.stubExpertise`; `standard`, успех | `loaded` 9, `needsReload: false`, `freeReload: true` | [Ц17] |
-| 49 | автоган с «Символом святости», `jammed` (первая осечка за сессию; `jam` — осечка атаки по умолчанию), `atJamMoment`; `symbol`, тест успешен | свободное действие; `jammed: false`, `loaded` 0, `needsReload`; `symbolUsedThisSession: true` | [Ц21], D-060 |
-| 50 | То же (`jammed`, `jam` по умолчанию), вторая осечка за сессию | `symbol` — `REQUIREMENT` | [Ц21] |
+| 49 | автоган с «Символом святости», `loaded` 12, `jammed` (первая осечка за сессию; `jam` — осечка атаки по умолчанию), `atJamMoment`; `symbol`, тест успешен | свободное действие; `jammed: false`, `loaded` 0, `needsReload`; `symbolUsedThisSession: true` | [Ц21], D-060 |
+| 50 | То же (`loaded` 12, `jammed`, `jam` по умолчанию), вторая осечка за сессию | `symbol` — `REQUIREMENT` | [Ц21] |
 | 51 | автоган `jammed`, приказ «Чти оружие своё», товарищ в 4 м, слышит | без теста; `jammed: false`, `loaded` 0, `needsReload` | [Ц20], D-060 |
 | 52 | То же, товарищ в 6 м | `REQUIREMENT` | [Ц20] |
 | 53 | автоган `jammed`, `holyOilShotsLeft` 0; `oil` | полное действие; без теста; `jammed: false`, `loaded` 0, `needsReload`; `holyOilShotsLeft` 0 | [Ц22], D-060 |
@@ -544,9 +545,10 @@ reviewed:
 | 54a | автоган: осечка атаки (`roll` 96) → `jam = { source: 'attack', ammoLossOnClear: 'all' }`; затем `clearJam` (`standard`, успех) | `loaded` 0, `needsReload` | [Ц1], D-060 |
 | 54b | `clearJam` по автогану с `jammed: true` и **явным** `jam: null` (умолчание не применяется) / `applyJam` без `protection` / `applyJam` с корректным `protection: { neverJam: false, holyOilShotsLeft: 0 }` и `ammoLossOnClear: 'some'` | `RangeError` ×3 | Ошибки данных (ревью 2, ревью 5) |
 | 54c | `clearJam` по автогану с `jammed: false` (ревью 5) | `NOT_JAMMED` — не путать с 54b (`jammed: true`, `jam: null` → `RangeError`) | п. 4 |
-| 55 | плазмомёт `quality: best`: `applyJam` (феномен 69–71, `protection: { neverJam: true, holyOilShotsLeft: 0 }`) | `jammed: false`; событие `jam` не испускается | [Ц8], D-061 |
+| 54d | фраг-граната (`explosive: grenade`) с `ammoProfile.damage: '2к10 В'` (строка) / `damage: { dice: { count: 2, sides: 10 }, flat: 0, type: 'blast' }` (ревью 6) | `RangeError` ×2 | Ошибки данных |
+| 55 | плазмомёт `quality: best`: `applyJam` (феномен 69–71, `protection: { neverJam: true, holyOilShotsLeft: 0 }`) (полное) | `jammed: false`, `jam: null`, `fatigue: 0`, `seized: false`, `ammoLostNow` по умолчанию, `events = []` (событие `jam` не испускается) | [Ц8], D-061 |
 | 55a | автоган, магазин 30, `holyOilShotsLeft` 3; короткая очередь (`ammoSpent` 3), `roll` 94, цель 120 | `forcedMiss` (защита), выход `holyOilShotsLeft: 0` — записывается в оружие; затем `applyJam` (феномен 69–71, `protection: { neverJam: false, holyOilShotsLeft: 0 }`) → `jammed`, `jam = { source: 'phenomenon', ammoLossOnClear: 'all' }` | [Ц22], D-059, D-061, ревью 2 |
-| 55b | автоган, `holyOilShotsLeft` 3: `applyJam` (феномен 69–71, `protection: { neverJam: false, holyOilShotsLeft: 3 }`) | ничего; событие `jam` не испускается; остаток 3 не меняется | [Ц22], D-061 |
+| 55b | автоган, `holyOilShotsLeft` 3: `applyJam` (феномен 69–71, `protection: { neverJam: false, holyOilShotsLeft: 3 }`) (полное) | `jammed: false`, `jam: null`, `fatigue: 0`, `seized: false`, `ammoLostNow` по умолчанию, `events = []`; остаток масла 3 не меняется | [Ц22], D-061 |
 | 56 | плазмомёт, перегрев, `hands: two`, `rng` → правая | особое попадание в `rightArm`: 1к10+7 Э, ББ 0, без праведного гнева и особенностей | [Ц9], D-059 |
 | 57 | То же, выстрел в «Максимальном режиме» | урон 2к10+7 Э (1к10+7 + 1к10), ББ 0 | [Ц10][Ц9], D-059 |
 | 58 | То же (обычный режим), грань 5 → `raw` 12, обмотки, 1к10 = 4; ОБ правой руки 4, БВ 3, укрытия нет | `raw` 8 → ARMOUR (`hit.ignoreCover`, `penCover = penArmour = penArmourNoViscous = 0`): `8 − 3 − 4 = 1`; `OW-CHAR-WOUNDS` записывает 1 в `rightArm`; гнев не проверяется | [Ц31], D-059, D-060 |
@@ -571,6 +573,7 @@ reviewed:
 | 72a | То же без техника, `quality: best` / без техника, `holyOilShotsLeft` 30, `ammoSpent` 3 | `forcedMiss`, 0 попаданий, BURST-HITS не вызывается / то же, выход `holyOilShotsLeft: 27` | [Ц8][Ц22], D-059, п. 7 |
 
 ## Пробелы и решения
+- **Ревью 6:** `ammoProfile.damage` — объект `{ dice: { count, sides }, flat, type }` (строка — `RangeError`); флаг `explosive` задаётся явно (31a, 32b); ожидания — выборочная проверка с полными строками 1, 55, 55b; 44a — настоящая внешняя осечка «Тарантула» (`sentry`, `none`); входы 32, 45, 49, 50 уточнены.
 - **Ревью 5:** полные `ammoProfile` гранат (в том числе ББ 0 и «Огриноустойчивое» фраг-гранаты, стабильные `id`); ожидания — частичное сравнение, изменённые поля (`forcedMiss`, `detonation` целиком, `jam`, `itemLost`) выписаны в 31–36, 32b–32d, 34b; входы 35 (`single`, цель 60), 49–50 (`jammed`), 54b/55/55b (`protection` полностью); новые кейсы 31a, 32d, 44a, 54c.
 - **«Бросьте к100»** у неразорвавшихся снарядов (с. 178) — опечатка, к10 (D-058).
 - **Перегрев и осечка независимы** (D-058); урон перегрева — D-059; обмотки — D-060; оружие ближнего боя — D-061.
