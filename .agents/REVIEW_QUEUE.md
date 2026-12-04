@@ -528,13 +528,13 @@
 ## Q-031 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-MANOEUVRES.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-manoeuvres-review5-SNAPSHOT.md`
+- Снимок: `9635cd4`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-manoeuvres-review5-9635cd4.md`
 
 ### Задание
 Пятое ревью карточки манёвров. Прочитай `rules-spec/digests/2026-12-05-combat-manoeuvres-review4-323884e.md` с «Ответом аналитика».
 1. Проверь исправления: профиль урона сбивания с `unarmedRules` и правило «десятки = пятёрки» (п. 3.5), фикстура Огрина в 34a/34b, пометка 41d, кейсы 21a, 21b, 41e.
-2. Проверь, что прочие кейсы не сломаны (diff `323884e..SNAPSHOT` по карточке); стыки с UNARMED-GRAPPLE (D-076) и ACTIONS (`replaceAttack`).
+2. Проверь, что прочие кейсы не сломаны (diff `323884e..9635cd4` по карточке); стыки с UNARMED-GRAPPLE (D-076) и ACTIONS (`replaceAttack`).
 3. D-052: назови поимённо механически значимые неперечисленные заметки, если найдёшь.
 
 - **Решения:** D-013…D-076 — правила. Если замечаний по существу нет — PASS (косметика — PASS_WITH_NOTES).
@@ -544,13 +544,13 @@
 ## Q-032 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-UNARMED-GRAPPLE.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-unarmed-grapple-review3-SNAPSHOT.md`
+- Снимок: `9635cd4`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-unarmed-grapple-review3-9635cd4.md`
 
 ### Задание
 Третье ревью карточки безоружного боя и захвата. Прочитай `rules-spec/digests/2026-12-05-combat-unarmed-grapple-review2-323884e.md` с «Ответом аналитика».
 1. Проверь исправления: запрет захвата по «держит оружие» (список ошибок, кейс 19a), D-076 «а» — дубль при товарище не перенаправляет попытку захвата (п. 4.0, кейс 21).
-2. Проверь, что прочие кейсы не сломаны (diff `323884e..SNAPSHOT` по карточке); стыки с DOUBLES-COMRADE, MANOEUVRES (п. 3.5) и ACTIONS.
+2. Проверь, что прочие кейсы не сломаны (diff `323884e..9635cd4` по карточке); стыки с DOUBLES-COMRADE, MANOEUVRES (п. 3.5) и ACTIONS.
 3. D-052: выборочная проверка `reviewed:` продолжается — назови поимённо механически значимые пропуски, если найдёшь.
 
 - **Решения:** D-013…D-076 — правила. Если замечаний по существу нет — PASS (косметика — PASS_WITH_NOTES).
@@ -560,8 +560,8 @@
 ## Q-033 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-SUPPRESSION.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-suppression-review2-SNAPSHOT.md`
+- Снимок: `9635cd4`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-suppression-review2-9635cd4.md`
 
 ### Задание
 Второе ревью карточки подавления огнём и контроля сектора. Прочитай оба отчёта первого ревью с «Ответом аналитика»: `rules-spec/digests/2026-12-05-combat-suppression-review1-bba50a5.md` и `…-review1b-bba50a5.md`.
