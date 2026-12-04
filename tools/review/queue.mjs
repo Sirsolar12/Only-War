@@ -78,7 +78,7 @@ if (cmd === 'next') {
     console.log('Сообщи пользователю: «Свободных задач ревью нет».');
     process.exit(0);
   }
-  console.log(`Свободная задача: ${free.id}. Сначала возьми её: node tools/review/queue.mjs claim ${free.id}\n`);
+  console.log(`Свободная задача: ${free.id}. Сначала возьми её: node ${process.argv[1]} claim ${free.id}\n`);
   console.log(free.body);
 } else if (cmd === 'claim') {
   const t = open.find((x) => x.id === arg);
