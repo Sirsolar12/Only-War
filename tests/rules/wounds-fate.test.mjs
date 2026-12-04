@@ -132,3 +132,38 @@ test("OW-CHAR-FATE: прочие траты, границы и данные", ()
   for (const bad of [0, 11, 1.5]) assert.throws(() => startingFate(bad), RangeError, `d10 ${bad}`);
   assert.throws(() => fateHeal(W(10, 5), 5, { fatigue: -1 }), RangeError);
 });
+
+// Ревью кода 0f943f0: B4, B5, N1, N3.
+test("OW-CHAR-WOUNDS: отрицательные стартовые раны — ошибка данных (ревью B4)", () => {
+  assert.throws(() => startingWounds(6, 1, -10), RangeError, "6 + 1 − 10 = −3");
+  assert.equal(startingWounds(6, 1, -7), 0, "итог 0 допустим (D-022: max ≥ 0), без обрезания");
+  assert.equal(startingWounds(8, 2, -1), 8, "−1 аристократа законен");
+});
+
+test("OW-CHAR-FATE: валидация результата, индекса и разовых очков (ревью B5, N3)", () => {
+  for (const bad of [{}, { success: undefined }, null, { success: "false", dos: 0, dof: 1, extra: 0 }]) {
+    assert.throws(() => canFateReroll(bad), RangeError, `canFateReroll ${JSON.stringify(bad)}`);
+  }
+  const fail = { success: false, dos: 0, dof: 1, extra: 0 };
+  assert.equal(canFateReroll(fail), true);
+  assert.equal(canFateReroll(fail, { rerolledByFate: true }), false);
+  assert.throws(() => canFateReroll(fail, { rerolledByFate: "true" }), RangeError);
+  assert.throws(() => fateExtraDegree({ success: true }), RangeError, "неполный результат");
+  const withGm = F(1, 1, [gm]);
+  for (const bad of [0.5, NaN, -1, "0"]) {
+    assert.throws(() => spendFate(withGm, { pool: "temporary", index: bad }), RangeError, `index ${String(bad)}`);
+  }
+  assert.throws(() => spendFate(withGm, { pool: "temporary", index: 1 }), RangeError, "за пределами непустого пула");
+  assert.equal(spendFate(F(1, 1), { pool: "temporary", index: 0 }), null, "пустой пул — нечего тратить");
+  assert.throws(() => spendFate(withGm, { thresholds: 9, d10: 9 }), RangeError, "пороги не массив");
+  assert.throws(() => assertFate(F(1, 1, [{ source: "gm", expires: "session", burnable: true }])), RangeError, "N3: burnable true");
+  assert.throws(() => assertFate(F(1, 1, [{ source: "gm", expires: "session" }])), RangeError, "N3: нет burnable");
+  assert.throws(() => fateHeal(W(10, 5), 5, { aidingResilience: "yes", toughnessBonus: 3 }), RangeError);
+});
+
+test("OW-CHAR-FATE: полный результат +1 ступени (ревью N1)", () => {
+  const ok = { success: true, dos: 3, dof: 0, extra: 2, note: "x" };
+  assert.deepEqual(fateExtraDegree(ok), { success: true, dos: 4, dof: 0, extra: 3, note: "x" });
+  assert.deepEqual(ok, { success: true, dos: 3, dof: 0, extra: 2, note: "x" }, "вход не мутирует");
+  assert.equal(fateExtraDegree({ success: false, dos: 0, dof: 2, extra: 1 }), null);
+});

@@ -23,12 +23,15 @@ export function d5FromD10(d10) {
  * @rule OW-CHAR-WOUNDS
  * @param {number} base     база специальности
  * @param {number} d10      бросок к10 для 1к5
- * @param {number} [modifier=0] сумма модификаторов полка и происхождения
+ * @param {number} [modifier=0] сумма модификаторов полка и происхождения (может быть отрицательной)
+ * @throws {RangeError} неверные данные; итог < 0 — недопустимый `wounds.max` (без молчаливого обрезания)
  */
 export function startingWounds(base, d10, modifier = 0) {
   int(base, "база ран");
   if (!Number.isInteger(modifier)) throw new RangeError(`модификатор ран должен быть целым: ${modifier}`);
-  return base + d5FromD10(d10) + modifier;
+  const total = base + d5FromD10(d10) + modifier;
+  if (total < 0) throw new RangeError(`стартовые раны отрицательны (${base} + к5 + ${modifier} = ${total}) — ошибка данных`);
+  return total;
 }
 
 /**

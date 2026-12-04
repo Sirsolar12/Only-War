@@ -358,3 +358,20 @@
 - **Проверка:** `npm run check` — 57/57 тестов, lint, i18n (131), rules, tables (12). Мутации (16): 15 убиты; выжила `total <= max → total < max` в `applyDamage` — эквивалентна (при `total = max` обе ветви дают `crit 0`).
 - **Не сделано (D-025):** подключение к схеме актёра, листу, чату — интеграционные карточки `OW-UI-*`. `.agents/DATA_MODEL.md` обновлён (раны `{max, damage, crit}`, судьба `{max, value, temporary[]}`).
 - **Нужно:** ревью кода в отдельной сессии (`.agents/PROMPTS.md` §8, чек-лист §3).
+
+### Ответ исполнителя на ревью кода 0f943f0 (отчёт `rules-spec/digests/2026-12-03-code-review-0f943f0.md`, 2026-12-03)
+| № | Исправление |
+|---|---|
+| B1 ASSIST | `resolveAssistance`: обязательный объект теста, `helpers` — массив объектов, `action` ∈ full/half/reaction/free/null, `noAssist` — boolean, `skill` — строка/null. `applyAssistDegrees`: полная проверка результата теста, `helpersUsed` — целое ≥ 0 (верхний предел не вводится: ГМ может разрешить больше) |
+| B2 MOVEMENT | `difficultTerrain`, `difficult`, `crowdOnly`, `crowdImmune` — строго boolean, умолчания сохранены; B < 0 → 0 по D-019 не тронуто |
+| B3 UNNATURAL | Все источники проверяются **до** фильтрации (непустой `characteristic`, целый `x`, boolean `stacks`/`active`, предел); `unnaturalBonus` — `value` целое ≥ 0; `applyUnnaturalDegrees` — проверка результата. Формула D-029 и max/Σ не менялись |
+| B4 WOUNDS | `startingWounds`: итог < 0 → `RangeError` (без обрезания; итог 0 допустим, −1 аристократа законен) |
+| B5 FATE | `canFateReroll`/`fateExtraDegree` — проверка результата и boolean `rerolledByFate`; `spendFate`: индекс не целое ≥ 0 или за пределами непустого `temporary` → `RangeError`, пустой пул → `null`; `thresholds` — массив; `fateHeal`: `aidingResilience` — boolean |
+| N1 | Тесты `deepEqual` полного результата (dos/dof/extra/посторонние поля, неизменность входа) для ASSIST, UNNATURAL, FATE; успех с 0 помощников |
+| N2 | Граница принята: FATE 14/17 — карточка психосил; окончание эффекта «Божественного повара» — карточка таланта (интеграционный тест там). Общий вычислитель не меняется |
+| N3 | `assertFate`: у разового очка обязательно `burnable: false` |
+
+- Общие проверки — новый `system/module/data/validate.mjs` (`@internal`: `optionalBool`, `requireObject`, `requireInt`, `assertTestResult`; игровых правил нет). Результат теста: `success` boolean, `dos/dof/extra` целые ≥ 0, у успеха `dos ≥ 1, dof = 0`, у провала `dof ≥ 1, dos = 0` (OW-CORE-DEGREES).
+- **Проверка:** `npm run check` — 65/65 (+8 тестов), lint, i18n 131, rules, tables 12. Мутации по выжившим из отчёта и по новым проверкам (12): все убиты.
+- **Для интеграции:** `DATA_MODEL.md` хранит `size` строкой, `sizeMovementModifier` ждёт номер 1–10 — преобразование на границе схемы (интеграционная карточка).
+- **Нужно:** повторное ревью кода в отдельной сессии.

@@ -89,3 +89,37 @@ test("OW-CORE-ASSIST: реакция/свободное действие, про
   assert.throws(() => resolveAssistance({}, [], { maxHelpers: -1 }), RangeError);
   assert.equal(resolveAssistance({}, []).allowed, false, "без помощников");
 });
+
+// Ревью кода 0f943f0: B1 (валидация) и N1 (полный результат, ветка без помощников).
+test("OW-CORE-ASSIST: полный результат и ноль помощников (ревью N1)", () => {
+  const ok = { success: true, dos: 1, dof: 0, extra: 0, note: "x" };
+  assert.deepEqual(applyAssistDegrees(ok, 1), { success: true, dos: 2, dof: 0, extra: 1, note: "x" }, "+1 dos и +1 extra, прочие поля сохранены");
+  assert.deepEqual(applyAssistDegrees(ok, 3), { success: true, dos: 2, dof: 0, extra: 1, note: "x" }, "сколько бы ни было помощников — +1");
+  assert.deepEqual(applyAssistDegrees(ok, 0), ok, "0 помощников — успех без изменений");
+  assert.deepEqual(ok, { success: true, dos: 1, dof: 0, extra: 0, note: "x" }, "вход не мутирует");
+  const fail = { success: false, dos: 0, dof: 2, extra: 1 };
+  assert.deepEqual(applyAssistDegrees(fail, 1), fail, "провал не меняется");
+  assert.deepEqual(resolveAssistance({}, []), {
+    allowed: false, reason: "noHelpers", modifiers: [], helpers: [], rejected: [], excess: [], helperAction: null
+  });
+});
+
+test("OW-CORE-ASSIST: ошибочные входы — ошибка данных (ревью B1)", () => {
+  const ok = { success: true, dos: 1, dof: 0, extra: 0 };
+  for (const bad of [NaN, 0.5, -1, undefined, "1", null]) {
+    assert.throws(() => applyAssistDegrees(ok, bad), RangeError, `helpersUsed ${String(bad)}`);
+  }
+  for (const bad of [{ success: true }, {}, null, { success: "true", dos: 1, dof: 0, extra: 0 },
+    { success: true, dos: 1, dof: 1, extra: 0 }, { success: false, dos: 1, dof: 1, extra: 0 }, { success: true, dos: NaN, dof: 0, extra: 0 }]) {
+    assert.throws(() => applyAssistDegrees(bad, 1), RangeError, JSON.stringify(bad));
+  }
+  assert.throws(() => resolveAssistance({ action: "teleport" }, [{}]), RangeError, "неизвестное действие");
+  assert.throws(() => resolveAssistance(undefined, [{}]), RangeError, "нет объекта теста");
+  assert.throws(() => resolveAssistance(null, [{}]), RangeError);
+  assert.throws(() => resolveAssistance({}, null), RangeError, "helpers не массив");
+  assert.throws(() => resolveAssistance({}, [null]), RangeError, "помощник не объект");
+  assert.throws(() => resolveAssistance({ noAssist: "false" }, [{}]), RangeError, "noAssist строкой");
+  assert.throws(() => resolveAssistance({ skill: 5 }, [{ skillRank: 1 }]), RangeError, "skill не строка");
+  assert.throws(() => resolveAssistance({}, [{}], { maxHelpers: NaN }), RangeError);
+  for (const action of ["full", "half", null, undefined]) assert.equal(resolveAssistance({ action }, [{}]).allowed, true, String(action));
+});

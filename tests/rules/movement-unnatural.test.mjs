@@ -109,3 +109,42 @@ test("OW-CORE-UNNATURAL: данные источников", () => {
   assert.throws(() => unnaturalBonus(40, -1), RangeError);
   assert.throws(() => applyUnnaturalDegrees({ success: true, dos: 1, dof: 0, extra: 0 }, 1.5), RangeError);
 });
+
+// Ревью кода 0f943f0: B2, B3 (валидация) и N1 (полный результат).
+test("OW-CORE-MOVEMENT: флаги местности — только boolean (ревью B2)", () => {
+  for (const bad of ["false", "true", 1, 0, null, NaN]) {
+    assert.throws(() => movementRates(3, { difficultTerrain: bad }), RangeError, `difficultTerrain ${String(bad)}`);
+    assert.throws(() => isDifficultTerrain({ difficult: bad }), RangeError, `difficult ${String(bad)}`);
+    assert.throws(() => isDifficultTerrain({ difficult: true, crowdOnly: bad }), RangeError, `crowdOnly ${String(bad)}`);
+    assert.throws(() => isDifficultTerrain({ difficult: true, crowdOnly: true, crowdImmune: bad }), RangeError, `crowdImmune ${String(bad)}`);
+  }
+  assert.deepEqual(m(movementRates(3)), m(movementRates(3, { difficultTerrain: false })), "по умолчанию — обычная местность");
+  assert.equal(isDifficultTerrain(), false);
+  assert.equal(isDifficultTerrain({ difficult: true }), true);
+  assert.equal(isDifficultTerrain({ difficult: true, crowdOnly: true, crowdImmune: true }), false);
+});
+
+test("OW-CORE-UNNATURAL: валидация значения, источников и результата (ревью B3)", () => {
+  for (const bad of [NaN, undefined, "41", -1, 4.5, null]) {
+    assert.throws(() => unnaturalBonus(bad, 3), RangeError, `value ${String(bad)}`);
+  }
+  assert.throws(() => unnaturalValue([{ characteristic: "s", x: 2 }, { characteristic: "s", x: 3, stacks: "false" }], "s"), RangeError, "stacks строкой");
+  assert.throws(() => unnaturalValue([{ characteristic: "s", x: 2, active: "no" }], "s"), RangeError, "active строкой");
+  assert.throws(() => unnaturalValue([{ x: 3 }], "s"), RangeError, "нет characteristic");
+  assert.throws(() => unnaturalValue([{ characteristic: "t", x: NaN }], "s"), RangeError, "чужой источник тоже проверяется");
+  assert.throws(() => unnaturalValue([null], "s"), RangeError);
+  assert.throws(() => unnaturalValue(null, "s"), RangeError);
+  assert.throws(() => unnaturalValue([], ""), RangeError);
+  assert.throws(() => applyUnnaturalDegrees({ success: true }, 3), RangeError, "неполный результат");
+  assert.throws(() => applyUnnaturalDegrees({ success: true, dos: 1, dof: 0, extra: 0 }, NaN), RangeError);
+  assert.equal(unnaturalValue([{ characteristic: "s", x: 2, stacks: false, active: true, cap: null }], "s"), 2, "явные корректные флаги");
+});
+
+test("OW-CORE-UNNATURAL: полный результат +ceil(X/2) (ревью N1)", () => {
+  const ok = { success: true, dos: 2, dof: 0, extra: 1, note: "x" };
+  assert.deepEqual(applyUnnaturalDegrees(ok, 3), { success: true, dos: 4, dof: 0, extra: 3, note: "x" }, "X 3 → +2 dos и +2 extra");
+  assert.deepEqual(applyUnnaturalDegrees(ok, 0), ok, "X 0 — без изменений");
+  assert.deepEqual(ok, { success: true, dos: 2, dof: 0, extra: 1, note: "x" }, "вход не мутирует");
+  const fail = { success: false, dos: 0, dof: 1, extra: 0 };
+  assert.deepEqual(applyUnnaturalDegrees(fail, 4), fail, "провал не меняется");
+});
