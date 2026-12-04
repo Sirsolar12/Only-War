@@ -375,3 +375,14 @@
 - **Проверка:** `npm run check` — 65/65 (+8 тестов), lint, i18n 131, rules, tables 12. Мутации по выжившим из отчёта и по новым проверкам (12): все убиты.
 - **Для интеграции:** `DATA_MODEL.md` хранит `size` строкой, `sizeMovementModifier` ждёт номер 1–10 — преобразование на границе схемы (интеграционная карточка).
 - **Нужно:** повторное ревью кода в отдельной сессии.
+
+### Ответ исполнителя на повторное ревью кода de4fc29 (отчёт `rules-spec/digests/2026-12-04-code-rereview-de4fc29.md`)
+| № | Исправление |
+|---|---|
+| R1 | `assertTestResult`: `extra = dos − 1` (успех) / `dof − 1` (провал) по OW-CORE-DEGREES; противоречивый объект → `RangeError`, без нормализации. Отказ проверен через ASSIST, UNNATURAL, FATE (`fateExtraDegree`, `canFateReroll`) |
+| R2 | `canFateReroll`: `rerolledByFate` проверяется до логического выбора — ошибка при любом исходе теста |
+| N4 | Новый `tests/rules/validate.test.mjs`: каждое поле и инвариант результата по отдельности (dof/extra NaN и отсутствие, нулевые ступени на обоих исходах, массив), прямые тесты `requireObject`/`requireInt`/`optionalBool`, массивы через публичные пути |
+| N5 | Общий `@typedef TestResult` в `validate.mjs`; JSDoc `canFateReroll`/`fateExtraDegree` ссылаются на него |
+
+- **Проверка:** `npm run check` — 70/70 (+5), lint, i18n 131, rules, tables 12. Мутации (10): пять выживших из N4, R1, R2, проверки `optionalBool` — все убиты на полном наборе тестов.
+- **Нужно:** третье ревью кода в отдельной сессии.

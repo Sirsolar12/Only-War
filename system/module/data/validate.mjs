@@ -46,11 +46,18 @@ export function requireInt(v, name, min = 0) {
 }
 
 /**
+ * Результат теста (OW-CORE-DEGREES).
+ * @typedef {{success: boolean, dos: number, dof: number, extra: number}} TestResult
+ */
+
+/**
  * Результат теста `{success, dos, dof, extra}` (OW-CORE-DEGREES): `success` — boolean,
- * `dos`/`dof`/`extra` — целые ≥ 0; у успеха `dos ≥ 1`, `dof = 0`, у провала `dof ≥ 1`, `dos = 0`.
+ * `dos`/`dof`/`extra` — целые ≥ 0; у успеха `dos ≥ 1`, `dof = 0`, `extra = dos − 1`;
+ * у провала `dof ≥ 1`, `dos = 0`, `extra = dof − 1` (OW-CORE-DEGREES: «дополнительные» ступени — сверх первой).
+ * Противоречивый объект отвергается, а не исправляется.
  * @internal
  * @param {*} r
- * @returns {{success: boolean, dos: number, dof: number, extra: number}}
+ * @returns {TestResult}
  * @throws {RangeError} неполный или противоречивый результат
  */
 export function assertTestResult(r) {
@@ -61,5 +68,7 @@ export function assertTestResult(r) {
   requireInt(r.extra, "результат теста: extra");
   if (r.success && (r.dof !== 0 || r.dos < 1)) throw new RangeError(`успешный тест: dos ≥ 1 и dof = 0, получено dos ${r.dos}, dof ${r.dof}`);
   if (!r.success && (r.dos !== 0 || r.dof < 1)) throw new RangeError(`проваленный тест: dof ≥ 1 и dos = 0, получено dos ${r.dos}, dof ${r.dof}`);
+  const degrees = r.success ? r.dos : r.dof;
+  if (r.extra !== degrees - 1) throw new RangeError(`результат теста: extra ${r.extra} должен быть ${degrees - 1} (ступени ${degrees} − 1)`);
   return r;
 }

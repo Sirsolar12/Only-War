@@ -172,21 +172,22 @@ export function resetSessionFate(f) {
 /**
  * Можно ли перебросить тест за очко: только проваленный и только один раз (результат переброса окончателен).
  * @rule OW-CHAR-FATE
- * @param {{success: boolean}} result
+ * @param {import("./validate.mjs").TestResult} result полный результат теста `{success, dos, dof, extra}`
  * @param {{rerolledByFate?: boolean}} [opts] тест уже перебрасывали за очко судьбы
- * @throws {RangeError} неполный результат теста или флаг не boolean
+ * @throws {RangeError} неполный/противоречивый результат теста или флаг не boolean (при любом исходе)
  */
 export function canFateReroll(result, { rerolledByFate } = {}) {
   assertTestResult(result);
-  return !result.success && !optionalBool(rerolledByFate, "rerolledByFate");
+  const rerolled = optionalBool(rerolledByFate, "rerolledByFate");
+  return !result.success && !rerolled;
 }
 
 /**
  * +1 ступень успеха за очко (заявляется после броска) — только на успешный тест (D-019).
  * @rule OW-CHAR-FATE
- * @param {{success: boolean, dos: number, dof: number, extra: number}} result
+ * @param {import("./validate.mjs").TestResult} result
  * @returns {object|null} новый результат или null (провал)
- * @throws {RangeError} неполный результат теста
+ * @throws {RangeError} неполный или противоречивый результат теста
  */
 export function fateExtraDegree(result) {
   assertTestResult(result);
