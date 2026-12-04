@@ -32,7 +32,8 @@
 
 ---
 
-## Q-001 · открыта
+## Q-001 · закрыта
+- Итог: PASS (`5400dff`, `arena/4f699e72-only-war`); `verified` перенесён аналитиком.
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-PENETRATION.md`
 - Снимок: `e35bfa2`
