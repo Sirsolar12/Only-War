@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-DOUBLES-COMRADE
 title: Дубль при атаке — попадание в товарища цели
-status: draft
+status: verified
 phase: 8
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
 code: []
 tests: []
 keywords: [дубль]
