@@ -1995,8 +1995,8 @@
 Отчёт пиши строго в указанный файл.
 
 ## Q-119 · открыта
-- Тип: проверка diff решения
-- Карточки: `OW-COMBAT-CRIT-IMPACT`, `OW-COMBAT-CRIT-EXPLOSIVE`, `OW-COMBAT-CRIT-RENDING`, `OW-COMBAT-CRITICAL`, `OW-COMBAT-SUPPRESSION`, `OW-COMBAT-CIRCUMSTANCES`, `OW-COMBAT-UNARMED-GRAPPLE`, `OW-COMBAT-CONDITIONS` (`rules-spec/08-combat/`)
+- Тип: ревью карточки
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CRIT-EXPLOSIVE.md` (и ещё 7 карточек: `OW-COMBAT-CRIT-IMPACT`, `OW-COMBAT-CRIT-RENDING`, `OW-COMBAT-CRITICAL`, `OW-COMBAT-SUPPRESSION`, `OW-COMBAT-CIRCUMSTANCES`, `OW-COMBAT-UNARMED-GRAPPLE`, `OW-COMBAT-CONDITIONS`)
 - Снимок: `4b6f4e7`
 - Отчёт: `rules-spec/digests/2026-12-05-d118-diff-review1-4b6f4e7.md`
 
