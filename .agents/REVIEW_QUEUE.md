@@ -1721,13 +1721,13 @@
 ## Q-102 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-FIRE.md`
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-fire-review6-SNAP.md`
+- Снимок: `b848c22`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-fire-review6-b848c22.md`
 
 ### Задание
 **Повторное ревью (объём: исправления и diff)** — по разделу «Объём ревью» в начале этого файла.
 1. Таблица «Ответ аналитика» в отчёте Q-099: закрыты ли замечания (замена кости приказа ступенями в DAMAGE шаг 1 и QUALITY-DAMAGE п. 4; новый п. 5а QUALITY-DAMAGE; кейс 28 без `flat`; порядок осечки при нескольких целях).
-2. Diff `3db05e7..SNAP` по `OW-COMBAT-QUALITY-ONHIT.md` (п. 4, кейсы 28–31), `OW-COMBAT-DAMAGE.md` (шаг 1, кейсы 18o–18p), `OW-COMBAT-QUALITY-DAMAGE.md` (п. 0, 4, 5а, кейсы 22o–22p); DAMAGE и QUALITY-DAMAGE — verified, проверить, что стык не ломает их прежние кейсы; 1 свой граничный пример.
+2. Diff `3db05e7..b848c22` по `OW-COMBAT-QUALITY-ONHIT.md` (п. 4, кейсы 28–31), `OW-COMBAT-DAMAGE.md` (шаг 1, кейсы 18o–18p), `OW-COMBAT-QUALITY-DAMAGE.md` (п. 0, 4, 5а, кейсы 22o–22p); DAMAGE и QUALITY-DAMAGE — verified, проверить, что стык не ломает их прежние кейсы; 1 свой граничный пример.
 3. Новый поиск D-052 не нужен.
 - **Решения:** D-013…D-113 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
 
@@ -1736,13 +1736,13 @@
 ## Q-103 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CONTACT.md`
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-contact-review3-SNAP.md`
+- Снимок: `b848c22`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-contact-review3-b848c22.md`
 
 ### Задание
 **Повторное ревью (объём: исправления и diff)** — по разделу «Объём ревью» в начале этого файла.
 1. Таблица «Ответ аналитика» в отчёте Q-100 и Q-101: закрыты ли замечания (`followMove` в бюджете товарища, кейс 10b; гранты `fireOrder`/`outnumberFloor` с `executor` и фильтрация по контакту, кейс 2c ORDERS).
-2. Diff `3db05e7..SNAP` по `OW-COMBAT-CONTACT.md` и `OW-COMBAT-ORDERS.md`; 1 свой граничный пример.
+2. Diff `3db05e7..b848c22` по `OW-COMBAT-CONTACT.md` и `OW-COMBAT-ORDERS.md`; 1 свой граничный пример.
 3. Новый поиск D-052 не нужен.
 - **Решения:** D-013…D-113 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
 
