@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-CIRCUMSTANCES
 title: Боевые условия — полосы дистанции, допустимость атаки, вовлечённость, модификаторы условий к тестам ББ/ДБ/избегания, беспомощная цель
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-062 / ревью 4, PASS на c180a75, 2026-12-05"
 code: []
 tests: []
 depends: [OW-CORE-DIFFICULTY, OW-CORE-AUTO-SUCCESS-FAILURE, OW-COMBAT-ACTIONS, OW-COMBAT-DAMAGE, OW-COMBAT-EVASION, OW-COMBAT-MANOEUVRES, OW-COMBAT-UNARMED-GRAPPLE, OW-COMBAT-SUPPRESSION, OW-COMBAT-TWO-WEAPON, OW-COMBAT-ARMOUR]
