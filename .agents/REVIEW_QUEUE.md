@@ -1997,12 +1997,12 @@
 ## Q-119 · открыта
 - Тип: проверка diff решения
 - Карточки: `OW-COMBAT-CRIT-IMPACT`, `OW-COMBAT-CRIT-EXPLOSIVE`, `OW-COMBAT-CRIT-RENDING`, `OW-COMBAT-CRITICAL`, `OW-COMBAT-SUPPRESSION`, `OW-COMBAT-CIRCUMSTANCES`, `OW-COMBAT-UNARMED-GRAPPLE`, `OW-COMBAT-CONDITIONS` (`rules-spec/08-combat/`)
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-d118-diff-review1-SNAP.md`
+- Снимок: `4b6f4e7`
+- Отчёт: `rules-spec/digests/2026-12-05-d118-diff-review1-4b6f4e7.md`
 
 ### Задание
 **Проверка diff (объём: только D-118)** — по разделу «Объём ревью» в начале этого файла.
-1. Diff `f13ed48..SNAP` по перечисленным карточкам: точно ли правки передают D-118 «а»–«е» (`.agents/DECISIONS.md`), не задеты ли соседние правила, согласованы ли поля (`knockback.direction: random`, `moveGoal`, `engaged` и сознание, `breathHold.spent`).
+1. Diff `f13ed48..4b6f4e7` по перечисленным карточкам: точно ли правки передают D-118 «а»–«е» (`.agents/DECISIONS.md`), не задеты ли соседние правила, согласованы ли поля (`knockback.direction: random`, `moveGoal`, `engaged` и сознание, `breathHold.spent`).
 2. Новые кейсы: CRIT-RENDING 4d, CIRCUMSTANCES 10a, UNARMED-GRAPPLE 24a, CONDITIONS 25b; по 1 своему граничному примеру на «б» и «е».
 3. Статусы verified не меняются, если нет блокирующих замечаний.
 - **Решения:** D-013…D-118 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
