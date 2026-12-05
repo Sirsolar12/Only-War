@@ -5,7 +5,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  d5FromD10, startingWounds, assertWounds, isCriticallyWounded, applyDamage, healNormalDamage
+  d5FromD10, startingWounds, assertWounds, isCriticallyWounded, applyDamage, healNormalDamage,
+  splitDamage, commitDamage
 } from "../../system/module/data/wounds.mjs";
 import {
   FATE_MAX_LIMIT, FATE_TEST_BONUS, FATE_INITIATIVE_ROLL, startingFate, assertFate, availableFate, spendFate,
@@ -166,4 +167,31 @@ test("OW-CHAR-FATE: полный результат +1 ступени (ревь�
   assert.deepEqual(fateExtraDegree(ok), { success: true, dos: 4, dof: 0, extra: 3, note: "x" });
   assert.deepEqual(ok, { success: true, dos: 3, dof: 0, extra: 2, note: "x" }, "вход не мутирует");
   assert.equal(fateExtraDegree({ success: false, dos: 0, dof: 2, extra: 1 }), null);
+});
+
+test("OW-CHAR-WOUNDS: тест-кейсы 7–10 (splitDamage / commitDamage, OW-COMBAT-CRITICAL п. 0, кейс 31)", () => {
+  const W = (max, damage, crit = 0) => ({ max, damage, crit });
+  const w = W(10, 8);
+  const split = splitDamage(w, 4);
+  assert.deepEqual(split, { normal: 2, overflow: 2 }, "кейс 7: {2, 2}");
+  assert.deepEqual(w, W(10, 8), "splitDamage не меняет состояние");
+  assert.deepEqual(commitDamage(w, split.normal, 4), W(10, 10, 4), "кейс 8: «Калечащий выстрел» critAdded 4 → crit 4");
+  assert.deepEqual(commitDamage(w, split.normal, split.overflow), applyDamage(w, 4), "кейс 8: без талантов = applyDamage");
+  assert.deepEqual(commitDamage(w, split.normal, split.overflow), W(10, 10, 2));
+  assert.deepEqual(splitDamage(W(10, 10, 3), 5), { normal: 0, overflow: 5 }, "кейс 9: crit > 0 — всё в превышение");
+  assert.deepEqual(splitDamage(W(10, 6, 3), 2), { normal: 0, overflow: 2 }, "кейс 9: после лечения обычного урона");
+  assert.deepEqual(splitDamage(W(10, 3), 4), { normal: 4, overflow: 0 });
+  assert.deepEqual(splitDamage(W(10, 3), 0), { normal: 0, overflow: 0 });
+  for (const [ww, n] of [[W(10, 4), 3], [W(10, 8), 5], [W(10, 10, 3), 2], [W(10, 6, 3), 3], [W(10, 9), 1], [W(0, 0), 2]]) {
+    const s2 = splitDamage(ww, n);
+    assert.deepEqual(commitDamage(ww, s2.normal, s2.overflow), applyDamage(ww, n), `эквивалентность ${JSON.stringify(ww)} + ${n}`);
+  }
+  // кейс 10: ошибки данных
+  assert.throws(() => commitDamage(W(10, 8), 3, 0), RangeError, "damage > max");
+  assert.throws(() => commitDamage(W(10, 10, 2), 1, 0), RangeError, "обычный урон при crit > 0");
+  assert.throws(() => commitDamage(W(10, 5), 2, 1), RangeError, "крит. урон при незаполненных ранах");
+  assert.throws(() => commitDamage(W(10, 5), -1, 0), RangeError);
+  assert.throws(() => commitDamage(W(10, 5), 0, 1.5), RangeError);
+  assert.throws(() => splitDamage(W(10, 5), -1), RangeError);
+  assert.throws(() => splitDamage(W(10, 11), 1), RangeError, "неверное состояние");
 });
