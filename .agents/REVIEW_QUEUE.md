@@ -1174,13 +1174,13 @@
 ## Q-069 · открыта
 - Тип: повторное ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-critical-review4-SNAPSHOT.md`
+- Снимок: `bc068b1`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-critical-review4-bc068b1.md`
 
 ### Задание
 **Повторное ревью (объём: исправления и diff)** — по разделу «Объём ревью» в начале этого файла. Прочитай `rules-spec/digests/2026-12-05-combat-critical-review3-9bb51f9.md` с ответом аналитика.
 1. Исправление: `critDamageReceived` только при записанном крит. уроне, не при виртуальной прибавке «Долга превыше рассудка» (п. 0 шаг 6, п. 9), кейс 39.
-2. Diff `9bb51f9..SNAPSHOT` по карточке: новые виды `roll`, `woundsDamage`, параметр `dropItem.item` (п. 5), кейс 40; строка `extraAttack` → грант с `outsideLimit` (D-092 «а») — согласованность с п. 0, п. 6 (рекурсия по полосам `roll`) и использованием в `OW-COMBAT-CRIT-RENDING`; 1–2 своих граничных примера.
+2. Diff `9bb51f9..bc068b1` по карточке: новые виды `roll`, `woundsDamage`, параметр `dropItem.item` (п. 5), кейс 40; строка `extraAttack` → грант с `outsideLimit` (D-092 «а») — согласованность с п. 0, п. 6 (рекурсия по полосам `roll`) и использованием в `OW-COMBAT-CRIT-RENDING`; 1–2 своих граничных примера.
 3. Новый полный поиск D-052 не нужен. Ошибки блокируют всегда.
 - **Решения:** D-013…D-092 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
 
@@ -1189,8 +1189,8 @@
 ## Q-070 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRIT-RENDING.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-crit-rending-review1-SNAPSHOT.md`
+- Снимок: `bc068b1`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-crit-rending-review1-bc068b1.md`
 
 ### Задание
 **Первое ревью (полное)** построчной карточки режущих критов — по `.agents/PROMPTS.md` §2б и разделу «Объём ревью» в начале этого файла.
@@ -1207,14 +1207,14 @@
 ## Q-071 · открыта
 - Тип: повторное ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRIT-IMPACT.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-crit-impact-review2-SNAPSHOT.md`
+- Снимок: `bc068b1`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-crit-impact-review2-bc068b1.md`
 
 ### Задание
 **Повторное ревью (объём: исправления и diff)** — по разделу «Объём ревью» в начале этого файла. Прочитай `rules-spec/digests/2026-12-05-combat-crit-impact-review1-db3b8e9.md` с ответом аналитика.
 1. Замечание 1 → D-092 «а»: 8-17/10+ `extraAttack` и «Стыки» (грант ACTIONS п. 4 `crit-8-17`, `outsideBudget`, `outsideLimit`), кейс 14a.
 2. Замечание 2 → D-092 «б»: 8-16/7, бросок сразу после реакции после своего хода, не больше одного за раунд; кейс 9a.
-3. 8-15/3 `itemBreakChance { item }`. Diff `db3b8e9..SNAPSHOT` по карточке; 1–2 своих граничных примера.
+3. 8-15/3 `itemBreakChance { item }`. Diff `db3b8e9..bc068b1` по карточке; 1–2 своих граничных примера.
 - Само исключение в ACTIONS проверяется в Q-072; здесь — только его использование. Новый полный поиск D-052 не нужен.
 - **Решения:** D-013…D-092 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
 
@@ -1223,12 +1223,12 @@
 ## Q-072 · открыта
 - Тип: повторное ревью карточки (короткая проверка правки verified-карточки)
 - Карточка: `rules-spec/08-combat/OW-COMBAT-ACTIONS.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-actions-review14-SNAPSHOT.md`
+- Снимок: `bc068b1`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-actions-review14-bc068b1.md`
 
 ### Задание
 **Повторное ревью (объём: только diff)** — по разделу «Объём ревью». Карточка была verified (Q-057, `a911817`); после этого по D-092 «а» изменена.
-1. Diff `a911817..SNAPSHOT` по карточке: п. 4 — исключение из лимита подтипов для доп. атаки ударного крита 8-17/10+ (грант `source: 'crit-8-17'`, `outsideBudget`, `outsideLimit`; `RangeError` при неверных сочетаниях), кейс 53j, строка журнала.
+1. Diff `a911817..bc068b1` по карточке: п. 4 — исключение из лимита подтипов для доп. атаки ударного крита 8-17/10+ (грант `source: 'crit-8-17'`, `outsideBudget`, `outsideLimit`; `RangeError` при неверных сочетаниях), кейс 53j, строка журнала.
 2. Согласованность с п. 2.0 (`outsideBudget`), п. 3, п. 10 («Вихрь смерти»), кейсами 53c, 53f, 53i; 1–2 своих граничных примера.
 - **Решения:** D-013…D-092 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
 
