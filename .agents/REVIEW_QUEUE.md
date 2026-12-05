@@ -1554,8 +1554,8 @@
 ## Q-092 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-FIRE.md`
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-fire-review1-SNAP.md`
+- Снимок: `c0b03f3`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-fire-review1-c0b03f3.md`
 
 ### Задание
 **Первое ревью (полное)** — по `.agents/PROMPTS.md` §2б и разделу «Объём ревью» в начале этого файла. Общий контракт (D-095): состояние «Огонь».
