@@ -3,7 +3,7 @@ id: OW-COMBAT-CRIT-EXPLOSIVE
 title: Критические эффекты взрывного урона — построчный разбор Таблиц 8-11…8-14 (рука, торс, голова, нога)
 status: verified
 phase: 4
-verified_by: "независимый проверяющий (Arena Agent Mode), Q-068 / ревью 2, PASS на 9bb51f9, 2026-12-05"
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-080, PASS на 55ca930, 2026-12-05"
 code: []
 tests: []
 depends: [OW-COMBAT-CRITICAL, OW-COMBAT-FATIGUE, OW-CORE-DIFFICULTY, OW-CORE-MOVEMENT, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-DAMAGE]
@@ -195,3 +195,4 @@ reviewed:
 - **Verified** (Q-068, PASS на `9bb51f9`).
 - **После снимка Q-068** (D-094 «а», ревью Q-070 RENDING): потеря конечности, описанная как уже случившаяся, — при любом исходе теста и вместе со смертью: 8-11/7, 8-11/8, 8-11/9, 8-14/8, 8-14/9; кейсы 5, 18. 8-14/7 без изменений (потеря названа только в ветви успеха). Повторная проверка — Q-075.
 - **Ревью 3** (Q-075): кейс 6 — явная потеря правой руки; блокирующее замечание (пример 8-11/7 в фильтре «Долга» ядра) исправлено в `OW-COMBAT-CRITICAL` п. 6 (повтор ядра — Q-081). Повтор — Q-080.
+- **Verified** (Q-080, PASS на `55ca930`).

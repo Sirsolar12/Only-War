@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-CRIT-RENDING
 title: Критические эффекты режущего урона — построчный разбор Таблиц 8-19…8-22 (рука, торс, голова, нога)
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-083, PASS на d820e4b, 2026-12-05"
 code: []
 tests: []
 depends: [OW-COMBAT-CRITICAL, OW-COMBAT-FATIGUE, OW-CORE-DIFFICULTY, OW-CORE-MOVEMENT, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-DAMAGE, OW-COMBAT-ARMOUR]
@@ -201,3 +201,4 @@ reviewed:
 - **Создана** (2026-12-05): построчный разбор 8-19…8-22 по D-083, D-084, D-086, D-091; словарь ядра дополнен `roll`, `woundsDamage`, `dropItem.item`.
 - **Ревью 1** (Q-070): D-094 «а» — ампутации 8-19/8, 8-19/9, 8-22/8, 8-22/9 при любом исходе / со смертью; D-094 «б» — 8-19/10+ только оружие в отрубленной руке; кейсы 4, 4a, 4b, 4c.
 - **Ревью 2** (Q-076, два отчёта): кейс 20 — явная потеря левой ноги. Блокирующее замечание (пример 8-22/8 в фильтре «Долга» ядра) исправлено в `OW-COMBAT-CRITICAL` п. 6 «б» (Q-081).
+- **Verified** (Q-083, PASS на `d820e4b`).

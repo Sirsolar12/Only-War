@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-CRIT-IMPACT
 title: Критические эффекты ударного урона — построчный разбор Таблиц 8-15…8-18 (рука, торс, голова, нога)
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-084, PASS на d820e4b, 2026-12-05"
 code: []
 tests: []
 depends: [OW-COMBAT-CRITICAL, OW-COMBAT-FATIGUE, OW-CORE-DIFFICULTY, OW-CORE-MOVEMENT, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-DAMAGE, OW-COMBAT-HIT-LOCATION]
@@ -198,3 +198,4 @@ reviewed:
 - **Ревью 1** (Q-067): D-092 «а» — доп. атака 8-17/10+ вне бюджета и лимита (стык ACTIONS п. 4, кейс 14a); D-092 «б» — 8-16/7 реакция после своего хода: бросок сразу, не больше одного за раунд (кейс 9a); 8-15/3 `itemBreakChance` по предмету, бывшему в руке.
 - **Ревью 2** (Q-071): D-094 «в» — доп. атака всегда `standardAttack` (одиночный выстрел), полный грант (`type`, `subtypes`, `item`, `instance`), цепочка срабатываний; кейсы 14 / 14a — ударное оружие (огрин «Потрошитель», автоган), 14b; D-094 «а» — 8-15/8, 8-15/9, кейс 5.
 - **Ревью 3** (Q-077): кейс 6 — явная потеря правой руки. Замечание 1 (ключ гранта с `instance`) исправлено в `OW-COMBAT-ACTIONS` (кейс 53m), замечание 2 (пример 8-15/8 в фильтре «Долга») — в `OW-COMBAT-CRITICAL` п. 6 «б» (Q-081).
+- **Verified** (Q-084, PASS на `d820e4b`).

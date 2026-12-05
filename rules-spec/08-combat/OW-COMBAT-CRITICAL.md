@@ -3,7 +3,7 @@ id: OW-COMBAT-CRITICAL
 title: Критический урон — таланты, меняющие крит. урон, выбор таблицы и строки (8-7…8-22), накопление и длительность эффектов, словарь эффектов, урон характеристикам и Таблица 8-6
 status: verified
 phase: 4
-verified_by: "независимый проверяющий (Arena Agent Mode), Q-069 / ревью 4, PASS на bc068b1, 2026-12-05"
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-081, PASS на 55ca930, 2026-12-05"
 code: []
 tests: []
 depends: [OW-CHAR-WOUNDS, OW-COMBAT-DAMAGE, OW-COMBAT-ARMOUR, OW-COMBAT-HIT-LOCATION, OW-COMBAT-RIGHTEOUS-FURY, OW-COMBAT-FATIGUE, OW-CHAR-FATE, OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-COMBAT-CIRCUMSTANCES]
@@ -382,3 +382,4 @@ reviewed:
 - **После снимка Q-069** (D-092 «а»): строка `extraAttack` ссылается на грант с `outsideLimit` (`OW-COMBAT-ACTIONS` п. 4).
 - **Verified** (Q-069, PASS на `bc068b1`).
 - **После PASS** (ревью Q-075 `OW-COMBAT-CRIT-EXPLOSIVE`, D-094 «а»): п. 6 — два вида «теста или смерти» с потерей конечности (только в успехе / вне ветвей), перечень строк по построчным карточкам; кейс 20 — обе ветви. Короткая повторная проверка — Q-081.
+- **Verified** (Q-081, PASS на `55ca930`).
