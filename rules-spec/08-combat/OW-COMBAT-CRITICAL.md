@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-CRITICAL
 title: Критический урон — таланты, меняющие крит. урон, выбор таблицы и строки (8-7…8-22), накопление и длительность эффектов, словарь эффектов, урон характеристикам и Таблица 8-6
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-069 / ревью 4, PASS на bc068b1, 2026-12-05"
 code: []
 tests: []
 depends: [OW-CHAR-WOUNDS, OW-COMBAT-DAMAGE, OW-COMBAT-ARMOUR, OW-COMBAT-HIT-LOCATION, OW-COMBAT-RIGHTEOUS-FURY, OW-COMBAT-FATIGUE, OW-CHAR-FATE, OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-COMBAT-CIRCUMSTANCES]
@@ -380,3 +380,4 @@ reviewed:
 - **После снимка Q-066 `6ba9c2f`** (по ревью 1 `OW-COMBAT-CRIT-EXPLOSIVE`; Q-066 ещё не взята — снимок Q-066 обновлён): вид `forcedAction` (бегство); срок `move.standUpFull` — до ближайшего подъёма.
 - **Ревью 3** (Q-066): событие `critDamageReceived` — только при записанном крит. уроне, при «Долге превыше рассудка» нет (шаг 6, п. 9, кейс 39). Новые виды для `OW-COMBAT-CRIT-RENDING`: `roll` (полосы одного броска), `woundsDamage`; `dropItem.item`.
 - **После снимка Q-069** (D-092 «а»): строка `extraAttack` ссылается на грант с `outsideLimit` (`OW-COMBAT-ACTIONS` п. 4).
+- **Verified** (Q-069, PASS на `bc068b1`).
