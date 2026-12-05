@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-CRIT-EXPLOSIVE
 title: Критические эффекты взрывного урона — построчный разбор Таблиц 8-11…8-14 (рука, торс, голова, нога)
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-068 / ревью 2, PASS на 9bb51f9, 2026-12-05"
 code: []
 tests: []
 depends: [OW-COMBAT-CRITICAL, OW-COMBAT-FATIGUE, OW-CORE-DIFFICULTY, OW-CORE-MOVEMENT, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-DAMAGE]
@@ -192,3 +192,4 @@ reviewed:
 ## Журнал
 - **Создана** (2026-12-05): построчный разбор 8-11…8-14 по D-083, D-084, D-086, D-087.
 - **Ревью 1** (Q-065): 8-13/10+ — `forcedAction { flee }` (новый вид ядра); 8-11/9 — оружие задетой руки (D-090 «а», кейс 5); пересекающиеся взрывы — отдельные попадания (D-090 «б», кейс 6).
+- **Verified** (Q-068, PASS на `9bb51f9`).
