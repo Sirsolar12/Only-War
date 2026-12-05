@@ -1020,8 +1020,8 @@
 ## Q-060 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRIT-ENERGY.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-crit-energy-review1-SNAPSHOT.md`
+- Снимок: `f8864bd`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-crit-energy-review1-f8864bd.md`
 
 ### Задание
 **Первое ревью (полное)** построчной карточки энергетических критов — по `.agents/PROMPTS.md` §2б и разделу «Объём ревью» в начале этого файла.
