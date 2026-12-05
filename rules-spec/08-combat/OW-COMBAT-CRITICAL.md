@@ -251,7 +251,7 @@ reviewed:
 | `charSet` | `char`, `value`, условие, `permanent` (bool) | `char`; `exclusive`, если не `permanent` | п. 8 |
 | `testPenalty` | `scope` (все кроме Выносливости / ББ и ДБ / Восприятие и Интеллект / тесты этой руки …), `value`, `duration` | `penalty` | складываются (п. 4) |
 | `actionLimit` | `'singleHalf'`, `nextTurn` | `action` | `OW-COMBAT-ACTIONS` (бюджет хода) |
-| `move` | `mode` (`half` вверх / `fixed1m` / `noRunCharge` / `standUpFull`), `duration` | `move`, `exclusive` для `half`/`fixed1m` | `OW-CORE-MOVEMENT` |
+| `move` | `mode` (`half` вверх / `fixed1m` / `noRunCharge` / `standUpFull`), `duration` (`standUpFull` — до ближайшего подъёма на ноги: он занимает полное действие, затем эффект снимается) | `move`, `exclusive` для `half`/`fixed1m` | `OW-CORE-MOVEMENT` |
 | `dropItem` / `itemDestroyed` / `itemBreakChance` | `hand`, `pct` | `item` | карточки снаряжения |
 | `knockback` | `metres`, `direction` | `move` | Мастер / карта |
 | `death` | — | `death` | п. 7 |
@@ -259,6 +259,7 @@ reviewed:
 | `chance` | `pct`, `per` (`once`/`round`), `effects[]` | по вложенным (п. 6, рекурсивно) | |
 | `area` / `hazard` | радиус, кому, `effects[]`, `duration` | `area` | эффекты на других (детонация боеприпасов, лужи крови); Мастер |
 | `extraAttack` | условия строки | `action` | `OW-COMBAT-ACTIONS` (8-17, «10+») |
+| `forcedAction` | `action: 'flee'`, `from` (`attacker`), `duration: nextTurn` | `action` | весь следующий ход пострадавшего — передвижение бегом прочь от `from` (`OW-COMBAT-ACTIONS`, `OW-CORE-MOVEMENT`), других действий в этом ходу нет (8-13/10+) |
 | `narrative` | текст | — | без механики |
 
 ### 6. Фильтры (кто игнорирует эффекты)
@@ -372,3 +373,4 @@ reviewed:
 - **Ревью 1** (Q-059): п. 0 — вход `n` по маршруту ARMOUR/RF (коррозия, 1 урон гнева), атомарные `splitDamage`/`commitDamage`; `limbLossTest` — `mod` по сложности строки, бонусы D-084 «б» сверху; п. 6 — рекурсивные фильтры; п. 8 — `charLoss` по D-085; кейсы 30–34. Замечание о сроке `limbBroken` устранено ещё правкой после снимка (D-084).
 - **После снимка Q-063 `c180a75`** (по ревью 1 `OW-COMBAT-CRIT-ENERGY`, D-086; Q-063 уже взята на `c180a75` — войдёт в diff следующего ревью): порядок эффектов строки (п. 5); `charSet.permanent` (п. 8); кейс 35.
 - **Ревью 2** (Q-063): «Долг превыше рассудка» — урон не записывается вовсе ([Ц29]), строка по D-088 (п. 0, шаги 4–5); п. 6 — разрешённые эффекты остаются в каждой ветви (ампутация при успехе «теста или смерти»); кейсы 36–38.
+- **После снимка Q-066 `6ba9c2f`** (по ревью 1 `OW-COMBAT-CRIT-EXPLOSIVE`; Q-066 ещё не взята — снимок Q-066 обновлён): вид `forcedAction` (бегство); срок `move.standUpFull` — до ближайшего подъёма.

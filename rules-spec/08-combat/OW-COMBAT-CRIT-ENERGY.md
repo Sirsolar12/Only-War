@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-CRIT-ENERGY
 title: Критические эффекты энергетического урона — построчный разбор Таблиц 8-7…8-10 (рука, торс, голова, нога)
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-064 / ревью 2, PASS на c1121b9, 2026-12-05"
 code: []
 tests: []
 depends: [OW-COMBAT-CRITICAL, OW-COMBAT-FATIGUE, OW-CORE-DIFFICULTY, OW-CORE-MOVEMENT, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES]
