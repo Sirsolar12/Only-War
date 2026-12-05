@@ -253,7 +253,7 @@ reviewed:
 | `actionLimit` | `'singleHalf'`, `nextTurn` | `action` | `OW-COMBAT-ACTIONS` (бюджет хода) |
 | `move` | `mode` (`half` вверх / `fixed1m` / `noRunCharge` / `standUpFull`), `duration` (`standUpFull` — до ближайшего подъёма на ноги: он занимает полное действие, затем эффект снимается) | `move`, `exclusive` для `half`/`fixed1m` | `OW-CORE-MOVEMENT` |
 | `dropItem` / `itemDestroyed` / `itemBreakChance` | `hand` или `item` (например, `helmet` — «сбивает / срывает шлем»), `pct` | `item` | карточки снаряжения |
-| `knockback` | `metres`, `direction` (`awayFromAttacker` — по тексту строки; `random` — к10 по схеме направлений, D-118 «б») | `move` | карта; препятствие обрывает полёт |
+| `knockback` | `metres`, `direction` (`awayFromAttacker` — по тексту строки; `random` — к10 по схеме направлений `OW-COMBAT-QUALITY-INDIRECT` п. 5, «2» — куда обращён отбрасываемый; D-118 «б», D-119 «б») | `move` | карта; препятствие обрывает полёт |
 | `death` | — | `death` | п. 7 |
 | `testOrElse` | `{ char, mod }`, `onFail[]`, `onSuccess[]` | по вложенным (п. 6, рекурсивно) | «тест или …»; `deathUnlessTest` = `onFail: [death]` |
 | `chance` | `pct`, `per` (`once`/`round`), `effects[]` | по вложенным (п. 6, рекурсивно) | |
