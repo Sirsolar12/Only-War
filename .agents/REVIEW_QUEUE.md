@@ -1172,13 +1172,13 @@
 ## Q-069 · открыта
 - Тип: повторное ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-critical-review4-SNAPSHOT.md`
+- Снимок: `157feab`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-critical-review4-157feab.md`
 
 ### Задание
 **Повторное ревью (объём: исправления и diff)** — по разделу «Объём ревью» в начале этого файла. Прочитай `rules-spec/digests/2026-12-05-combat-critical-review3-9bb51f9.md` с ответом аналитика.
 1. Исправление: `critDamageReceived` только при записанном крит. уроне, не при виртуальной прибавке «Долга превыше рассудка» (п. 0 шаг 6, п. 9), кейс 39.
-2. Diff `9bb51f9..SNAPSHOT` по карточке: новые виды `roll`, `woundsDamage`, параметр `dropItem.item` (п. 5), кейс 40 — согласованность с п. 0, п. 6 (рекурсия по полосам `roll`) и использованием в `OW-COMBAT-CRIT-RENDING`; 1–2 своих граничных примера.
+2. Diff `9bb51f9..157feab` по карточке: новые виды `roll`, `woundsDamage`, параметр `dropItem.item` (п. 5), кейс 40 — согласованность с п. 0, п. 6 (рекурсия по полосам `roll`) и использованием в `OW-COMBAT-CRIT-RENDING`; 1–2 своих граничных примера.
 3. Новый полный поиск D-052 не нужен. Ошибки блокируют всегда.
 - **Решения:** D-013…D-091 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
 
@@ -1187,8 +1187,8 @@
 ## Q-070 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRIT-RENDING.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-crit-rending-review1-SNAPSHOT.md`
+- Снимок: `157feab`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-crit-rending-review1-157feab.md`
 
 ### Задание
 **Первое ревью (полное)** построчной карточки режущих критов — по `.agents/PROMPTS.md` §2б и разделу «Объём ревью» в начале этого файла.
