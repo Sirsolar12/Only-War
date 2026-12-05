@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-JAMS
 title: Осечки, перегрев, неразорвавшиеся снаряды, отказ цепного и силового оружия, снятие осечки
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-042 / ревью 8, PASS на e289aa2, 2026-12-05"
 code: []
 tests: []
 depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-COMBAT-BURST-HITS, OW-COMBAT-ACTIONS, OW-COMBAT-DAMAGE, OW-COMBAT-ARMOUR, OW-COMBAT-HIT-LOCATION, OW-COMBAT-FATIGUE]
