@@ -1905,13 +1905,13 @@
 ## Q-113 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-ONHIT.md`
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-quality-onhit-review2-SNAP.md`
+- Снимок: `d3be39f`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-quality-onhit-review2-d3be39f.md`
 
 ### Задание
 **Повторное ревью (объём: исправления и diff)** — по разделу «Объём ревью» в начале этого файла.
 1. Таблица «Ответ аналитика» в отчёте Q-104: закрыты ли замечания (`holy` до DAMAGE шаг 4 и CRITICAL — п. 1.4, п. 9; кейс 5; привязанный `stun` галлюцинации; защита дыхания по D-115; ±60 после суммы; `compulsion` вместо `forcedAction`, строки 0 и 6).
-2. Diff `a0c2dcb..SNAP` по `OW-COMBAT-QUALITY-ONHIT.md` (кейсы 5, 14, 14a, 16b, 25, 25a, 27a; цитата [Ц13]); 1 свой граничный пример.
+2. Diff `a0c2dcb..d3be39f` по `OW-COMBAT-QUALITY-ONHIT.md` (кейсы 5, 14, 14a, 16b, 25, 25a, 27a; цитата [Ц13]); 1 свой граничный пример.
 3. Новый поиск D-052 не нужен.
 - **Решения:** D-013…D-117 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
 
@@ -1920,13 +1920,13 @@
 ## Q-114 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-USE.md` (и стык `OW-COMBAT-EVASION.md`)
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-quality-use-review2-SNAP.md`
+- Снимок: `d3be39f`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-quality-use-review2-d3be39f.md`
 
 ### Задание
 **Повторное ревью (объём: исправления и diff)** — по разделу «Объём ревью» в начале этого файла.
 1. Таблица «Ответ аналитика» в отчёте Q-105: закрыты ли замечания (выход `testModifiers` вместо входа `attackTestModifiers`; `canWield` в EVASION; «Спаренное» + «Распыляющее»; кейс 6).
-2. Diff `a0c2dcb..SNAP` по `OW-COMBAT-QUALITY-USE.md` (кейсы 6, 6a, 6b, 10a) и `OW-COMBAT-EVASION.md` (verified: п. 0 поле `canWield`, п. 10, кейс 26a, «Пробелы») — не ломает ли правка EVASION прежние кейсы и D-063; 1 свой граничный пример.
+2. Diff `a0c2dcb..d3be39f` по `OW-COMBAT-QUALITY-USE.md` (кейсы 6, 6a, 6b, 10a) и `OW-COMBAT-EVASION.md` (verified: п. 0 поле `canWield`, п. 10, кейс 26a, «Пробелы») — не ломает ли правка EVASION прежние кейсы и D-063; 1 свой граничный пример.
 3. Новый поиск D-052 не нужен.
 - **Решения:** D-013…D-117 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
 
@@ -1935,13 +1935,13 @@
 ## Q-115 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-AREA.md`
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-quality-area-review2-SNAP.md`
+- Снимок: `d3be39f`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-quality-area-review2-d3be39f.md`
 
 ### Задание
 **Повторное ревью (объём: исправления и diff)** — по разделу «Объём ревью» в начале этого файла.
 1. Таблица «Ответ аналитика» в отчёте Q-106: закрыты ли замечания 1–8 (товарищи и «Прячься за меня!» по D-116; осечка через `resolveJam`; индивидуальная к5 приказа; `inBlastCentre` по фактической точке; гнев только у неостановленных попаданий; `detonationRaw`; «Инферно» [Ц22]; дым по D-083 «д»).
-2. Diff `a0c2dcb..SNAP` по `OW-COMBAT-QUALITY-AREA.md` (кейсы 2a, 3–3c, 7a, 7b, 15–15c, 18b, 19a); 1 свой граничный пример.
+2. Diff `a0c2dcb..d3be39f` по `OW-COMBAT-QUALITY-AREA.md` (кейсы 2a, 3–3c, 7a, 7b, 15–15c, 18b, 19a); 1 свой граничный пример.
 3. Новый поиск D-052 не нужен. Пересекается с Q-111 (кейс 18a, D-114 «б») — здесь только diff ревью 1.
 - **Решения:** D-013…D-117 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
 
@@ -1950,13 +1950,13 @@
 ## Q-116 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO.md`
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-ammo-review2-SNAP.md`
+- Снимок: `d3be39f`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-ammo-review2-d3be39f.md`
 
 ### Задание
 **Повторное ревью (объём: исправления и diff)** — по разделу «Объём ревью» в начале этого файла.
 1. Таблица «Ответ аналитика» в отчёте Q-107: закрыты ли замечания 1–7 (порядок подзарядки в огне; `actionResolved` / `completed`, `typeOverride` по D-068; `ammoId`/`accepts` [Ц22]; снятие осечки по JAMS; ветвь `infinite`, `drawn`/`ammoSpent`; «Тщательный уход» по D-117 [Ц21]; метательное п. 2а).
-2. Diff `a0c2dcb..SNAP` по `OW-COMBAT-AMMO.md` (кейсы 16a, 17, 17a, 18a, 25, 27–27b); 1 свой граничный пример.
+2. Diff `a0c2dcb..d3be39f` по `OW-COMBAT-AMMO.md` (кейсы 16a, 17, 17a, 18a, 25, 27–27b); 1 свой граничный пример.
 3. Новый поиск D-052 не нужен.
 - **Решения:** D-013…D-117 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
 
