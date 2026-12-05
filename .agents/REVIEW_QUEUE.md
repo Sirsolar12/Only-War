@@ -1870,12 +1870,12 @@
 ## Q-111 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-FIRE.md` (и ещё 7 карточек, см. задание)
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-d114-review1-SNAP.md`
+- Снимок: `032b574`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-d114-review1-032b574.md`
 
 ### Задание
 **Повторное ревью (объём: только правки по D-114)** — по разделу «Объём ревью» в начале этого файла. Пользователь ответил на вопросы сводки `rules-spec/digests/phase-4.md` → D-114 «а»–«к».
-1. Diff `e59f643..SNAP` по карточкам: `OW-COMBAT-ORDERS` (лимит на товарища, кейсы 3–3b), `OW-COMBAT-QUALITY-AREA` (кейс 18a), `OW-COMBAT-FIRE` (п. 1 — урон пребывания, п. 3а, кейсы 21a–21d), `OW-COMBAT-CONDITIONS` (п. 3–4, кейсы 29a–29b), `OW-COMBAT-CONTACT` (видпередатчик); verified-карточки `OW-COMBAT-RIGHTEOUS-FURY`, `OW-COMBAT-PENETRATION`, `OW-COMBAT-CRITICAL` — только ❓ → ✅, формализация не менялась (проверить, что это так).
+1. Diff `e59f643..032b574` по карточкам: `OW-COMBAT-ORDERS` (лимит на товарища, кейсы 3–3b), `OW-COMBAT-QUALITY-AREA` (кейс 18a), `OW-COMBAT-FIRE` (п. 1 — урон пребывания, п. 3а, кейсы 21a–21d), `OW-COMBAT-CONDITIONS` (п. 3–4, кейсы 29a–29b), `OW-COMBAT-CONTACT` (видпередатчик); verified-карточки `OW-COMBAT-RIGHTEOUS-FURY`, `OW-COMBAT-PENETRATION`, `OW-COMBAT-CRITICAL` — только ❓ → ✅, формализация не менялась (проверить, что это так).
 2. Верно ли каждая правка исполняет D-114; не сломаны ли старые кейсы и стыки; 1–2 своих граничных примера на «а», «е», «з», «и».
 3. Вывод без решения в FIRE п. 1 (горящий в огне — урон пребывания не прибавляется) — оценить.
 4. Пересекается с открытыми Q-102 (FIRE), Q-103 (CONTACT, ORDERS), Q-106 (QUALITY-AREA), Q-109 (CONDITIONS): те ревью идут по своим снимкам, здесь — только diff D-114.
