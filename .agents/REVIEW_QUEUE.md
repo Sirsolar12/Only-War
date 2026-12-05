@@ -1100,8 +1100,8 @@
 ## Q-065 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRIT-EXPLOSIVE.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-crit-explosive-review1-SNAPSHOT.md`
+- Снимок: `9ddbc91`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-crit-explosive-review1-9ddbc91.md`
 
 ### Задание
 **Первое ревью (полное)** построчной карточки взрывных критов — по `.agents/PROMPTS.md` §2б и разделу «Объём ревью» в начале этого файла.
