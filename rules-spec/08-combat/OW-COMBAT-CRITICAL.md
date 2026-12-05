@@ -253,7 +253,7 @@ reviewed:
 | `actionLimit` | `'singleHalf'`, `nextTurn` | `action` | `OW-COMBAT-ACTIONS` (бюджет хода) |
 | `move` | `mode` (`half` вверх / `fixed1m` / `noRunCharge` / `standUpFull`), `duration` (`standUpFull` — до ближайшего подъёма на ноги: он занимает полное действие, затем эффект снимается) | `move`, `exclusive` для `half`/`fixed1m` | `OW-CORE-MOVEMENT` |
 | `dropItem` / `itemDestroyed` / `itemBreakChance` | `hand` или `item` (например, `helmet` — «сбивает / срывает шлем»), `pct` | `item` | карточки снаряжения |
-| `knockback` | `metres`, `direction` | `move` | Мастер / карта |
+| `knockback` | `metres`, `direction` (`awayFromAttacker` — по тексту строки; `random` — к10 по схеме направлений, D-118 «б») | `move` | карта; препятствие обрывает полёт |
 | `death` | — | `death` | п. 7 |
 | `testOrElse` | `{ char, mod }`, `onFail[]`, `onSuccess[]` | по вложенным (п. 6, рекурсивно) | «тест или …»; `deathUnlessTest` = `onFail: [death]` |
 | `chance` | `pct`, `per` (`once`/`round`), `effects[]` | по вложенным (п. 6, рекурсивно) | |
@@ -384,3 +384,4 @@ reviewed:
 - **После PASS** (ревью Q-075 `OW-COMBAT-CRIT-EXPLOSIVE`, D-094 «а»): п. 6 — два вида «теста или смерти» с потерей конечности (только в успехе / вне ветвей), перечень строк по построчным карточкам; кейс 20 — обе ветви. Короткая повторная проверка — Q-081.
 - **Verified** (Q-081, PASS на `55ca930`).
 - **D-114 «к»** (2026-12-05, без смены статуса): ❓ о порядке `charHalve` закрыт — прежний вариант подтверждён.
+- **D-118** (после ревью): `knockback.direction` — `awayFromAttacker` | `random` (D-118 «б»).
