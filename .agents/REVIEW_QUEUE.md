@@ -1751,8 +1751,8 @@
 ## Q-104 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-ONHIT.md`
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-quality-onhit-review1-SNAP.md`
+- Снимок: `a0c2dcb`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-quality-onhit-review1-a0c2dcb.md`
 
 ### Задание
 **Первое ревью (полное)** — по `.agents/PROMPTS.md` §2б и разделу «Объём ревью» в начале этого файла. Листовая карточка, пакет конца фазы 4 (D-095).
@@ -1768,8 +1768,8 @@
 ## Q-105 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-USE.md`
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-quality-use-review1-SNAP.md`
+- Снимок: `a0c2dcb`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-quality-use-review1-a0c2dcb.md`
 
 ### Задание
 **Первое ревью (полное)** — по `.agents/PROMPTS.md` §2б и разделу «Объём ревью» в начале этого файла. Листовая карточка, пакет конца фазы 4 (D-095).
@@ -1785,8 +1785,8 @@
 ## Q-106 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-AREA.md`
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-quality-area-review1-SNAP.md`
+- Снимок: `a0c2dcb`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-quality-area-review1-a0c2dcb.md`
 
 ### Задание
 **Первое ревью (полное)** — по `.agents/PROMPTS.md` §2б и разделу «Объём ревью» в начале этого файла. Листовая карточка, пакет конца фазы 4 (D-095).
@@ -1802,8 +1802,8 @@
 ## Q-107 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO.md`
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-ammo-review1-SNAP.md`
+- Снимок: `a0c2dcb`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-ammo-review1-a0c2dcb.md`
 
 ### Задание
 **Первое ревью (полное)** — по `.agents/PROMPTS.md` §2б и разделу «Объём ревью» в начале этого файла. Листовая карточка, пакет конца фазы 4 (D-095).
@@ -1819,8 +1819,8 @@
 ## Q-108 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-INDIRECT.md`
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-quality-indirect-review1-SNAP.md`
+- Снимок: `a0c2dcb`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-quality-indirect-review1-a0c2dcb.md`
 
 ### Задание
 **Первое ревью (полное)** — по `.agents/PROMPTS.md` §2б и разделу «Объём ревью» в начале этого файла. Листовая карточка, пакет конца фазы 4 (D-095).
@@ -1836,8 +1836,8 @@
 ## Q-109 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CONDITIONS.md`
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-conditions-review1-SNAP.md`
+- Снимок: `a0c2dcb`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-conditions-review1-a0c2dcb.md`
 
 ### Задание
 **Первое ревью (полное)** — по `.agents/PROMPTS.md` §2б и разделу «Объём ревью» в начале этого файла. Листовая карточка, пакет конца фазы 4 (D-095).
@@ -1853,8 +1853,8 @@
 ## Q-110 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO-SPECIAL.md`
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-ammo-special-review1-SNAP.md`
+- Снимок: `a0c2dcb`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-ammo-special-review1-a0c2dcb.md`
 
 ### Задание
 **Первое ревью (полное)** — по `.agents/PROMPTS.md` §2б и разделу «Объём ревью» в начале этого файла. Листовая карточка, пакет конца фазы 4 (D-095).
