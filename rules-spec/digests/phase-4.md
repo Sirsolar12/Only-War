@@ -180,7 +180,7 @@
 ## Что ещё не сделано в фазе 4
 
 - **Идущие ревью** (после разбора Q-098…Q-120): Q-121–Q-132 — INITIATIVE, FIRE, CONTACT + ORDERS + ACTIONS, AMMO-SPECIAL, ARMOUR, QUALITY-ONHIT + QUALITY-DAMAGE + CRITICAL, QUALITY-USE, QUALITY-AREA, AMMO, QUALITY-INDIRECT, CONDITIONS, GRAPPLE + CIRCUMSTANCES + криты.
-- **Код:** по проверенным карточкам (сводка утверждена). Сделано: `splitDamage`/`commitDamage` в `wounds.mjs` с кейсом 31 (OW-CHAR-WOUNDS кейсы 7–10, Q-133); `critIncrement`, `critTable`, `resolveHitDamage` в `critical.mjs` (CRITICAL пп. 0–2, Q-134). Далее — словарь эффектов и фильтры CRITICAL пп. 4–6.
+- **Код:** по проверенным карточкам (сводка утверждена). Сделано: `splitDamage`/`commitDamage` в `wounds.mjs` с кейсом 31 (OW-CHAR-WOUNDS кейсы 7–10, Q-133); `critIncrement`, `critTable`, `resolveHitDamage` в `critical.mjs` (CRITICAL пп. 0–2, Q-134). `critical-effects.mjs` и `char-damage.mjs` (CRITICAL пп. 4–6, 8; Q-135). Далее — применение строк построчных карточек CRIT-* и пп. 7, 9.
 - **Техника** (вождение, атаки из техники, урон и ремонт) — фаза 12.
 
 ## Что дальше
