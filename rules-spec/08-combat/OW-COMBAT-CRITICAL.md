@@ -4,8 +4,8 @@ title: Критический урон — таланты, меняющие кр
 status: verified
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-081, PASS на 55ca930, 2026-12-05"
-code: []
-tests: []
+code: [system/module/data/critical.mjs]
+tests: [tests/rules/critical.test.mjs]
 depends: [OW-CHAR-WOUNDS, OW-COMBAT-DAMAGE, OW-COMBAT-ARMOUR, OW-COMBAT-HIT-LOCATION, OW-COMBAT-RIGHTEOUS-FURY, OW-COMBAT-FATIGUE, OW-CHAR-FATE, OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-COMBAT-CIRCUMSTANCES]
 keywords: [критический эффект, критические эффекты, критических эффектов, критическим эффектом, критическими эффектами, критического эффекта, критическом эффекте, критических эффектах, урон характеристикам, урона характеристикам, урону характеристикам, таблице критическ, таблицей критическ, таблиц критическ, таблицы критическ, наносит критический урон, получая критический урон, получив критический урон, причиняет критический урон, результат критического урона, эффекты критического урона, критического урона, критическому урону, критическим уроном]
 reviewed:
@@ -302,7 +302,7 @@ reviewed:
 - Событие `critDamageReceived { target, attacker, critAdded, zone, damageType }` при `critAdded > 0`, **записанном** в `crit` (виртуальная прибавка D-088 при «Долге превыше рассудка» события не создаёт) — для «Отчаянной силы», «Гневного защитника», «Закипающего гнева», «Рви их на части!», причуды брони «Хлипкая» (их карточки, `reviewed:`). Эффект гнева события не создаёт (п. 3).
 
 ### Стыки
-- `OW-CHAR-WOUNDS` (implemented): нужны `splitDamage` и `commitDamage` (п. 0, шаги 2 и 4) рядом с `applyDamage`; `applyDamage(w, n)` = `commitDamage(w, normal, overflow)` — правка кода и тест перехода (кейс 31) после перевода этой карточки в `verified`.
+- `OW-CHAR-WOUNDS` (implemented): `splitDamage` и `commitDamage` (п. 0, шаги 2 и 4) реализованы рядом с `applyDamage` (`wounds.mjs`, Q-133); `applyDamage(w, n)` = `commitDamage(w, normal, overflow)` — правка кода и тест перехода (кейс 31) после перевода этой карточки в `verified`.
 - `OW-COMBAT-ARMOUR` п. 0 / `OW-COMBAT-RIGHTEOUS-FURY`: `dealtTotal` и 1 урон гнева без пробития → `n` (п. 0, шаг 1).
 - `OW-COMBAT-RIGHTEOUS-FURY`: `critRoll` → п. 3.
 - `OW-COMBAT-HIT-LOCATION`: зона → п. 2.
@@ -387,3 +387,4 @@ reviewed:
 - **D-114 «к»** (2026-12-05, без смены статуса): ❓ о порядке `charHalve` закрыт — прежний вариант подтверждён.
 - **D-118** (после ревью): `knockback.direction` — `awayFromAttacker` | `random` (D-118 «б»).
 - **Ревью Q-113** (ONHIT): п. 4 — вид длительности `linked(instanceId)` для эффектов, срок которых задаёт другое состояние (привязанное оглушение галлюцинации).
+- **Код пп. 0–2** (после утверждения сводки фазы 4): `system/module/data/critical.mjs` — `critIncrement`, `critTable`, `resolveHitDamage` (шаги 2–5 п. 0); тесты — кейсы 1–4, 6–14, 27, 30, 31, 36, 37 (`tests/rules/critical.test.mjs`). Словарь эффектов (п. 5), фильтры (п. 6), характеристики (п. 8) — следующим шагом; статус `verified` до полной реализации. Проверка — Q-134.

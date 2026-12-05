@@ -1,0 +1,100 @@
+/**
+ * Критический урон попадания: прибавки талантов, выбор таблицы и строки, конвейер записи
+ * (OW-COMBAT-CRITICAL пп. 0–2). Эффекты строк (словарь п. 5, фильтры п. 6) — отдельные модули.
+ */
+
+import { splitDamage, commitDamage, assertWounds } from "./wounds.mjs";
+
+const int = (v, name, min = 0) => {
+  if (!Number.isInteger(v) || v < min) throw new RangeError(`${name} должен быть целым ≥ ${min}: ${v}`);
+  return v;
+};
+
+const ATTACK_KINDS = new Set(["melee", "ranged", "other"]);
+
+/**
+ * Крит. урон попадания с прибавками талантов (OW-COMBAT-CRITICAL п. 1, порядок D-083 «б»).
+ * `overflow = 0` → 0: таланты не срабатывают.
+ * @rule OW-COMBAT-CRITICAL
+ * @param {object} p
+ * @param {number} p.overflow превышение из `splitDamage` (целое ≥ 0)
+ * @param {{kind: 'melee'|'ranged'|'other', streetFightingWeapon?: boolean}} p.attack
+ * @param {{talents?: string[], wsBonus?: number}} [p.attacker] таланты `crackShot`, `cripplingStrike`, `streetFighting`
+ * @param {{trueGrit?: boolean, tb?: number}} [p.target] `tb` — действующий БВ этого попадания (после «Разящего»)
+ * @returns {number} `critAdded`
+ * @throws {RangeError} неверные данные
+ */
+export function critIncrement({ overflow, attack, attacker = {}, target = {} }) {
+  int(overflow, "overflow");
+  if (!attack || !ATTACK_KINDS.has(attack.kind)) throw new RangeError(`attack.kind должен быть melee | ranged | other: ${attack?.kind}`);
+  const talents = new Set(attacker.talents ?? []);
+  if (overflow === 0) return 0;
+  let x = overflow;
+  if (talents.has("crackShot") && attack.kind === "ranged") x += 2;
+  if (talents.has("cripplingStrike") && attack.kind === "melee") x += 2;
+  if (talents.has("streetFighting") && attack.kind === "melee" && attack.streetFightingWeapon) {
+    x += Math.ceil(int(attacker.wsBonus, "wsBonus") / 2);
+  }
+  if (target.trueGrit) x = Math.max(1, x - int(target.tb, "tb"));
+  return x;
+}
+
+const LIMB = { head: "head", body: "body", rightArm: "arm", leftArm: "arm", rightLeg: "leg", leftLeg: "leg" };
+const TABLES = {
+  energy: { arm: 7, body: 8, head: 9, leg: 10 },
+  explosive: { arm: 11, body: 12, head: 13, leg: 14 },
+  impact: { arm: 15, body: 16, head: 17, leg: 18 },
+  rending: { arm: 19, body: 20, head: 21, leg: 22 },
+};
+
+/**
+ * Таблица и строка критического эффекта (OW-COMBAT-CRITICAL п. 2).
+ * Тип `null` — ударный; строка `min(total, 10)` («10+»). Своя таблица источника (`table`) заменяет выбор по типу и зоне.
+ * @rule OW-COMBAT-CRITICAL
+ * @param {object} p
+ * @param {'energy'|'explosive'|'impact'|'rending'|null} [p.damageType]
+ * @param {'head'|'rightArm'|'leftArm'|'body'|'rightLeg'|'leftLeg'} [p.zone] обязательна без `table`
+ * @param {number} p.total накопленный крит. урон после попадания (целое ≥ 1)
+ * @param {string} [p.table] id своей таблицы источника (например, `table-3-23`)
+ * @returns {{tableId: string, row: number}}
+ * @throws {RangeError} нет зоны, неизвестный тип, `total < 1`
+ */
+export function critTable({ damageType = null, zone, total, table }) {
+  int(total, "total", 1);
+  const row = Math.min(total, 10);
+  if (table !== undefined) {
+    if (typeof table !== "string" || !table) throw new RangeError(`table должен быть id таблицы: ${table}`);
+    return { tableId: table, row };
+  }
+  const type = damageType ?? "impact";
+  if (!TABLES[type]) throw new RangeError(`неизвестный тип урона: ${damageType}`);
+  const limb = LIMB[zone];
+  if (!limb) throw new RangeError(`зона попадания не задана или неизвестна: ${zone}`);
+  return { tableId: `table-8-${TABLES[type][limb]}`, row };
+}
+
+/**
+ * Конвейер записи одного попадания (OW-COMBAT-CRITICAL п. 0, шаги 2–5): разделение, крит. урон с талантами,
+ * одна запись, выбор строки для новой суммы `crit`. «Долг превыше рассудка» (`dutyBeyondReason`): записи нет,
+ * строка — по `w.crit + critAdded` до попадания (D-088), события нет. Применение эффекта — вызывающая сторона.
+ * @rule OW-COMBAT-CRITICAL
+ * @param {object} p
+ * @param {{max: number, damage: number, crit: number}} p.wounds состояние ран цели
+ * @param {number} p.n урон к записи (ARMOUR п. 0 / RF; целое ≥ 0)
+ * @param {object} p.attack `{ kind, streetFightingWeapon?, damageType?, zone, table? }`
+ * @param {object} [p.attacker]
+ * @param {object} [p.target]
+ * @param {boolean} [p.dutyBeyondReason=false]
+ * @returns {{wounds: object, normal: number, overflow: number, critAdded: number,
+ *   effect: {tableId: string, row: number}|null, critDamageReceived: boolean}}
+ */
+export function resolveHitDamage({ wounds, n, attack, attacker = {}, target = {}, dutyBeyondReason = false }) {
+  assertWounds(wounds);
+  const { normal, overflow } = splitDamage(wounds, n);
+  const critAdded = critIncrement({ overflow, attack, attacker, target });
+  const after = dutyBeyondReason ? wounds : commitDamage(wounds, normal, critAdded);
+  const effect = critAdded > 0
+    ? critTable({ damageType: attack.damageType ?? null, zone: attack.zone, total: wounds.crit + critAdded, table: attack.table })
+    : null;
+  return { wounds: after, normal, overflow, critAdded, effect, critDamageReceived: !dutyBeyondReason && critAdded > 0 };
+}
