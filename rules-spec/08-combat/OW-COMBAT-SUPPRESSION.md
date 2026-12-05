@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-SUPPRESSION
 title: Подавление огнём и контроль сектора — тест подавления, состояние «подавлен огнём», огонь на подавление, контроль сектора
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-051 / ревью 5, PASS на a4336b9, 2026-12-05"
 code: []
 tests: []
 depends: [OW-CORE-DIFFICULTY, OW-CORE-AUTO-SUCCESS-FAILURE, OW-CORE-OPPOSED, OW-CHAR-FATE, OW-COMBAT-ACTIONS, OW-COMBAT-JAMS, OW-COMBAT-BURST-HITS, OW-COMBAT-ARMOUR, OW-COMBAT-EVASION, OW-COMBAT-DOUBLES-COMRADE]
