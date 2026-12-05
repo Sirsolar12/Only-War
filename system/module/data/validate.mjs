@@ -1,0 +1,74 @@
+/**
+ * Общие проверки входных данных вычислителей. Игровых правил здесь нет:
+ * некорректные данные — ошибка (`RangeError`), а не молчаливое приведение.
+ */
+
+/**
+ * Необязательный логический флаг: `undefined` → значение по умолчанию; иначе строго `true`/`false`.
+ * @internal
+ * @param {*} v
+ * @param {string} name
+ * @param {boolean} [fallback=false]
+ * @returns {boolean}
+ * @throws {RangeError} не boolean (строка, число, null, NaN …)
+ */
+export function optionalBool(v, name, fallback = false) {
+  if (v === undefined) return fallback;
+  if (typeof v !== "boolean") throw new RangeError(`${name} должен быть true/false: ${String(v)}`);
+  return v;
+}
+
+/**
+ * Обязательный объект (не null, не массив).
+ * @internal
+ * @param {*} v
+ * @param {string} name
+ * @returns {object}
+ * @throws {RangeError}
+ */
+export function requireObject(v, name) {
+  if (v === null || typeof v !== "object" || Array.isArray(v)) throw new RangeError(`${name} должен быть объектом: ${String(v)}`);
+  return v;
+}
+
+/**
+ * Целое не меньше `min`.
+ * @internal
+ * @param {*} v
+ * @param {string} name
+ * @param {number} [min=0]
+ * @returns {number}
+ * @throws {RangeError}
+ */
+export function requireInt(v, name, min = 0) {
+  if (!Number.isInteger(v) || v < min) throw new RangeError(`${name} должен быть целым ≥ ${min}: ${String(v)}`);
+  return v;
+}
+
+/**
+ * Результат теста (OW-CORE-DEGREES).
+ * @typedef {{success: boolean, dos: number, dof: number, extra: number}} TestResult
+ */
+
+/**
+ * Результат теста `{success, dos, dof, extra}` (OW-CORE-DEGREES): `success` — boolean,
+ * `dos`/`dof`/`extra` — целые ≥ 0; у успеха `dos ≥ 1`, `dof = 0`, `extra = dos − 1`;
+ * у провала `dof ≥ 1`, `dos = 0`, `extra = dof − 1` (OW-CORE-DEGREES: «дополнительные» ступени — сверх первой).
+ * Противоречивый объект отвергается, а не исправляется.
+ * @internal
+ * @param {*} r
+ * @returns {TestResult}
+ * @throws {RangeError} неполный или противоречивый результат
+ */
+export function assertTestResult(r) {
+  requireObject(r, "результат теста");
+  if (typeof r.success !== "boolean") throw new RangeError(`результат теста: success должен быть true/false: ${String(r.success)}`);
+  requireInt(r.dos, "результат теста: dos");
+  requireInt(r.dof, "результат теста: dof");
+  requireInt(r.extra, "результат теста: extra");
+  if (r.success && (r.dof !== 0 || r.dos < 1)) throw new RangeError(`успешный тест: dos ≥ 1 и dof = 0, получено dos ${r.dos}, dof ${r.dof}`);
+  if (!r.success && (r.dos !== 0 || r.dof < 1)) throw new RangeError(`проваленный тест: dof ≥ 1 и dos = 0, получено dos ${r.dos}, dof ${r.dof}`);
+  const degrees = r.success ? r.dos : r.dof;
+  if (r.extra !== degrees - 1) throw new RangeError(`результат теста: extra ${r.extra} должен быть ${degrees - 1} (ступени ${degrees} − 1)`);
+  return r;
+}
