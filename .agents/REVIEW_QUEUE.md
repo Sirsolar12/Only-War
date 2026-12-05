@@ -1000,8 +1000,8 @@
 ## Q-059 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-critical-review1-SNAPSHOT.md`
+- Снимок: `a61f21a`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-critical-review1-a61f21a.md`
 
 ### Задание
 **Первое ревью (полное)** новой карточки-ядра критических эффектов — по `.agents/PROMPTS.md` §2б и разделу «Объём ревью» в начале этого файла.
