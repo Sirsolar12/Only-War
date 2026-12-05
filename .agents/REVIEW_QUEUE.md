@@ -1238,8 +1238,8 @@
 ## Q-073 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-DAMAGE.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-quality-damage-review1-SNAPSHOT.md`
+- Снимок: `0f6c9db`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-quality-damage-review1-0f6c9db.md`
 
 ### Задание
 **Первое ревью (полное)** — по `.agents/PROMPTS.md` §2б и разделу «Объём ревью» в начале этого файла.
