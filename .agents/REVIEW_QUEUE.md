@@ -1603,8 +1603,8 @@
 ## Q-095 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CONTACT.md`
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-contact-review1-SNAP.md`
+- Снимок: `c77281b`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-contact-review1-c77281b.md`
 
 ### Задание
 **Первое ревью (полное)** — по `.agents/PROMPTS.md` §2б и разделу «Объём ревью» в начале этого файла. Общий контракт (D-095): предикат `inContact`.
