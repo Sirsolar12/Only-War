@@ -2012,13 +2012,13 @@
 ## Q-120 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-INDIRECT.md` (и ещё 6 карточек: `OW-COMBAT-QUALITY-AREA`, `OW-COMBAT-FIRE`, `OW-COMBAT-CRIT-EXPLOSIVE`, `OW-COMBAT-CRIT-ENERGY`, `OW-COMBAT-CRITICAL`, `OW-COMBAT-QUALITY-ONHIT`)
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-d119-diff-review1-SNAP.md`
+- Снимок: `67b135d`
+- Отчёт: `rules-spec/digests/2026-12-05-d119-diff-review1-67b135d.md`
 
 ### Задание
 **Проверка diff (объём: только D-119)** — по разделу «Объём ревью» в начале этого файла.
 1. Таблица `scatterDiagram` в `OW-COMBAT-QUALITY-INDIRECT` п. 5 против изображения `rules-spec/digests/assets/scatter-diagram-p247.png` (с. 247): номера, направления, углы.
-2. Diff `4b6f4e7..SNAP` по перечисленным карточкам: ориентация по D-119 «а» (стрельба, метание) и «б» (без стрелка) применена везде, где карточки ссылаются на схему; кейсы INDIRECT 7, 7b, FIRE 3; 1 свой граничный пример.
+2. Diff `4b6f4e7..67b135d` по перечисленным карточкам: ориентация по D-119 «а» (стрельба, метание) и «б» (без стрелка) применена везде, где карточки ссылаются на схему; кейсы INDIRECT 7, 7b, FIRE 3; 1 свой граничный пример.
 3. Q-117 (INDIRECT r2) проверяет ревью 1 по снимку `1f4fd45`; здесь — только D-119.
 - **Решения:** D-013…D-119 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
 
