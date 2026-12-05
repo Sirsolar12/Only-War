@@ -1534,11 +1534,12 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-091 · открыта
+## Q-091 · закрыта
 - Тип: повторное ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-DAMAGE.md`
 - Снимок: `8b8f46b`
 - Отчёт: `rules-spec/digests/2026-12-05-combat-quality-damage-review5-8b8f46b.md`
+- Итог: PASS — карточка `verified`.
 
 ### Задание
 **Короткая проверка** — прочитай `rules-spec/digests/2026-12-05-combat-quality-damage-review4-273c784.md` с ответом аналитика.
