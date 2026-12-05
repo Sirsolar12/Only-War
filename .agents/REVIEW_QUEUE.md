@@ -1136,8 +1136,8 @@
 ## Q-067 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRIT-IMPACT.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-crit-impact-review1-SNAPSHOT.md`
+- Снимок: `db3b8e9`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-crit-impact-review1-db3b8e9.md`
 
 ### Задание
 **Первое ревью (полное)** построчной карточки ударных критов — по `.agents/PROMPTS.md` §2б и разделу «Объём ревью» в начале этого файла.
