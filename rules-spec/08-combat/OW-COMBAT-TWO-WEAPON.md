@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-TWO-WEAPON
 title: Бой двумя руками — рабочая и нерабочая рука, право на пару атак, штрафы пары и таланты стиля, цели пары, огонь двумя оружиями
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-055 / ревью 3, PASS на 7d57d34, 2026-12-05"
 code: []
 tests: []
 depends: [OW-CORE-DIFFICULTY, OW-COMBAT-ACTIONS, OW-COMBAT-EVASION, OW-COMBAT-SUPPRESSION, OW-COMBAT-JAMS, OW-COMBAT-CIRCUMSTANCES]

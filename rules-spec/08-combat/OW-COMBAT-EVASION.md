@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-EVASION
 title: Избегание атаки — уклонение и парирование (допустимость, цель теста, снятые попадания, атаки по площади, силовое поле, «Контратака»)
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-053 / ревью 7, PASS на a4336b9, 2026-12-05"
 code: []
 tests: []
 depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-SKILL-RANKS, OW-SKILL-LIST, OW-COMBAT-ACTIONS, OW-COMBAT-BURST-HITS, OW-COMBAT-DOUBLES-COMRADE, OW-COMBAT-HIT-LOCATION, OW-COMBAT-FATIGUE]
