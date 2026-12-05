@@ -1085,13 +1085,13 @@
 ## Q-064 · открыта
 - Тип: повторное ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRIT-ENERGY.md`
-- Снимок: `SNAPSHOT`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-crit-energy-review2-SNAPSHOT.md`
+- Снимок: `c1121b9`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-crit-energy-review2-c1121b9.md`
 
 ### Задание
 **Повторное ревью (объём: исправления и diff)** — по разделу «Объём ревью» в начале этого файла. Прочитай `rules-spec/digests/2026-12-05-combat-crit-energy-review1-f8864bd.md` с ответом аналитика.
 1. Исправления: 8-9/7 — порог по текущему Товариществу и `charSet { permanent }` (D-086 «а»), кейс 11; порядок эффектов строки (D-086 «б»), кейс 2.
-2. Diff `f8864bd..SNAPSHOT` по карточке; согласованность с ядром `OW-COMBAT-CRITICAL` на этом снимке (п. 5 порядок, п. 8 `charSet.permanent`, `limbLossTest` — `mod` строки); 1–2 своих граничных примера.
+2. Diff `f8864bd..c1121b9` по карточке; согласованность с ядром `OW-COMBAT-CRITICAL` на этом снимке (п. 5 порядок, п. 8 `charSet.permanent`, `limbLossTest` — `mod` строки); 1–2 своих граничных примера.
 3. Новый полный поиск D-052 не нужен. Ошибки блокируют всегда.
 - **Решения:** D-013…D-086 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
 
