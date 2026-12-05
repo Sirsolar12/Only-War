@@ -9,6 +9,7 @@ tests: []
 depends: [OW-COMBAT-CRITICAL, OW-COMBAT-FATIGUE, OW-COMBAT-FIRE, OW-COMBAT-ARMOUR, OW-COMBAT-HIT-LOCATION, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-EVASION, OW-COMBAT-ACTIONS, OW-CHAR-WOUNDS, OW-CORE-AUTO-SUCCESS-FAILURE, OW-CORE-DIFFICULTY, OW-CORE-MOVEMENT, OW-CORE-UNNATURAL]
 keywords: [кровотеч, удушь, вакуум, ампутир, глухот, слепот, от падени]
 reviewed:
+  - Only War — Дополнения/Братья по оружию/03 Жизнь гвардейца/15 Космос и пустота.md   # открытый космос — отсылка к «Вакууму» (с опечаткой «Ваккум», ключевое слово не ловит) → п. 7; пустотная болезнь, безумие — карточки условий среды
   - Only War — Книга правил/08 Бой/15 Состояния персонажей и особый урон.md   # оглавление раздела состояний — механики нет
   - Only War — Книга правил/08 Бой/16 Исцеление.md   # навигационная ссылка на «Удушье» — механики нет (исцеление — своя карточка)
   - Only War — Книга правил/08 Бой/Глава VIII. Бой.md   # оглавление главы — механики нет
@@ -278,3 +279,4 @@ reviewed:
 
 ## Журнал
 - **Создана** (2026-12-05): листовая карточка состояний по D-106 (два ask_user); `draft`, на ревью не ставится (D-095).
+- **Дополнено** (2026-12-05): «Кровопийца» вызывает `bleeding` (D-108 «а», `OW-COMBAT-AMMO-SPECIAL` п. 4); «Космос и пустота» (Братья по оружию) — в `reviewed:`.
