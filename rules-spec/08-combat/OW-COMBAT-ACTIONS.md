@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-ACTIONS
 title: Боевые действия — типы, подтипы, экономия хода, модификаторы теста атаки, число попаданий
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-057 / ревью 13, PASS на a911817, 2026-12-05"
 code: []
 tests: []
 depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-CORE-MOVEMENT, OW-COMBAT-BURST-HITS, OW-COMBAT-HIT-LOCATION, OW-COMBAT-ARMOUR]

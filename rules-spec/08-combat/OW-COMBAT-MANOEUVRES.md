@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-MANOEUVRES
 title: Приёмы ближнего боя — финт, манёвр, сбивание с ног, оглушение, «Нокдаун»
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-056 / ревью 9, PASS на 8f97483, 2026-12-05"
 code: []
 tests: []
 depends: [OW-CORE-OPPOSED, OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-COMBAT-ACTIONS, OW-COMBAT-EVASION, OW-COMBAT-DOUBLES-COMRADE, OW-COMBAT-ARMOUR, OW-COMBAT-DAMAGE, OW-COMBAT-RIGHTEOUS-FURY, OW-COMBAT-FATIGUE]
