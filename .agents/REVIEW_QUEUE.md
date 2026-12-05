@@ -1638,13 +1638,13 @@
 ## Q-097 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-FIRE.md`
-- Снимок: `SNAP`
-- Отчёт: `rules-spec/digests/2026-12-05-combat-fire-review4-SNAP.md`
+- Снимок: `ae1df2d`
+- Отчёт: `rules-spec/digests/2026-12-05-combat-fire-review4-ae1df2d.md`
 
 ### Задание
 **Повторное ревью (объём: исправления и diff)** — по разделу «Объём ревью» в начале этого файла.
 1. Таблица «Ответ аналитика» в отчёте Q-094: закрыт ли блокер — грань к5 приказа священника в `faces[]` праведного гнева (`OW-COMBAT-QUALITY-ONHIT` п. 4, кейс 28a), стык с `OW-COMBAT-DAMAGE` / `OW-COMBAT-RIGHTEOUS-FURY`.
-2. Diff `226d6c2..SNAP` по `OW-COMBAT-FIRE.md` и `OW-COMBAT-QUALITY-ONHIT.md`; 1 свой граничный пример.
+2. Diff `226d6c2..ae1df2d` по `OW-COMBAT-FIRE.md` и `OW-COMBAT-QUALITY-ONHIT.md`; 1 свой граничный пример.
 3. Новый поиск D-052 не нужен.
 - **Решения:** D-013…D-110 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
 
