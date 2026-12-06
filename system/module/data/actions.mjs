@@ -25,7 +25,7 @@ export const ACTION_CATALOG = Object.freeze({
   fullAuto: T("half", ["attack", "ranged"]),
   grapple: T(null, ["attack", "melee"], { allowedTypes: ["half", "full"] }),
   defensiveStance: T("full", ["concentration", "melee"]),
-  evasion: T("reaction", ["move"]),
+  evasion: T("reaction", null, { subtypesBySkill: { dodge: ["move"], parry: ["melee"] } }),
   useSkill: T(null, ["misc"], { allowedTypes: ["half", "full", "extended"] }),
   overwatch: T("full", ["attack", "concentration", "ranged"]),
   semiAuto: T("half", ["attack", "ranged"]),
@@ -64,8 +64,27 @@ const fail = (msg) => { throw new RangeError(msg); };
 const isStr = (v) => typeof v === "string" && v.length > 0;
 const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x)) && b.every((x) => a.includes(x));
 
-function catalogSubtypes(id, a) {
+/**
+ * Эффективные подтипы действия каталога (п. 1, п. 2.0): постоянные; «по способу атаки» (`BY_MODE`, добавляется
+ * `mode`); «по входу» (`INPUT`, `subtypes` записи); по умению реакции (кейс 53z2): `evasion` при `skill: 'dodge'`
+ * → `move`, при `'parry'` → `melee` (Таблица 8-1), без умения или с неизвестным — `RangeError`; концентрация
+ * «Использования умения». Подтип `evasion` — реакция на атаку соответствующим умением: уклонение — движение,
+ * парирование — ближний бой.
+ * @rule OW-COMBAT-ACTIONS
+ * @see Only War — Книга правил/08 Бой/05 Использование действий.md — Таблица 8-1 «Действия в бою»: уклонение (передвижение), парирование (ближний бой)
+ * @param {string} id
+ * @param {object} a действие / вход: `{ mode?, subtypes?, concentration?, skill? }`
+ * @returns {string[]}
+ * @throws {RangeError} неизвестное действие; `evasion` без `skill` `'dodge'`/`'parry'`; `subtypes` не массив при `INPUT`
+ */
+export function catalogSubtypes(id, a) {
   const c = ACTION_CATALOG[id];
+  if (!c) fail(`неизвестное действие ${id}`);
+  if (c.subtypesBySkill) {
+    const by = c.subtypesBySkill[a?.skill];
+    if (!by) fail(`${id}: подтип по умению — нужен skill 'dodge' | 'parry': ${a?.skill}`);
+    return [...by];
+  }
   if (c.subtypes === INPUT) {
     if (a.subtypes !== undefined && !Array.isArray(a.subtypes)) fail(`${id}: subtypes — массив`);
     return [...(a.subtypes ?? [])];
@@ -571,15 +590,21 @@ export function attackTestModifiers(ctx) {
 
 /**
  * Прицел и контроль сектора после события (п. 4.2, п. 5): `{ aim, overwatch }` → новое состояние и бонус,
- * применённый к атаке (`aimApplied`). События: `{ kind: 'aim', value }`, `{ kind: 'action', id, free?, attack? }`,
- * `{ kind: 'reaction', skill? }`, `{ kind: 'overwatchFire' }`.
+ * применённый к атаке (`aimApplied`). События: `{ kind: 'aim', value }`, `{ kind: 'action', id, free?, attack?, pair? }`,
+ * `{ kind: 'reaction', skill? }`, `{ kind: 'overwatchFire', pair? }`.
+ * Протокол пары (п. 4.2, ревью кода Q-143): пара — одно действие, передаётся **одним** событием
+ * `{ kind: 'action', attack: true, pair: true }`, а не двумя записями подряд; выданный `aimApplied` вызывающая
+ * сторона передаёт в `attackTestModifiers` **обеих** атак пары; прицел сбрасывается после этого события.
+ * Контроль сектора с `pairItem` — так же, одно событие `{ kind: 'overwatchFire', pair: true }` при срабатывании.
  * @rule OW-COMBAT-ACTIONS
  * @see Only War — Книга правил/08 Бой/Действия/Прицеливание (Aim).md — к следующей атаке; сбивается другими действиями
  * @see Only War — Книга правил/08 Бой/Действия/Контроль сектора (Overwatch).md — прекращается любым другим действием или реакцией
+ * @see Only War — Книга правил/08 Бой/09 Бой двумя руками.md — пара атак; прицел действует на обе (TWO-WEAPON, D-079 «е»)
  * @param {{aim: null|10|20, overwatch?: boolean}} st
  * @param {object} ev
  * @param {{lockOn?: boolean, aimBonusSuppressed?: boolean}} [o]
  * @returns {{aim: null|10|20, overwatch: boolean, aimApplied: number}}
+ * @throws {RangeError} `pair` не boolean; событие пары без `attack: true`; контроль не объявлен
  */
 export function aimAfter(st, ev, o = {}) {
   const aim = st.aim ?? null;
@@ -587,12 +612,17 @@ export function aimAfter(st, ev, o = {}) {
   const keep = { aim, overwatch: Boolean(st.overwatch), aimApplied: 0 };
   const reset = { aim: null, overwatch: false, aimApplied: 0 };
   const applied = (id) => (aim && id !== "allOut" && !o.aimBonusSuppressed ? aim : 0);
+  const pairFlag = () => {
+    if (ev.pair !== undefined && typeof ev.pair !== "boolean") fail(`pair: ${ev.pair}`);
+    return ev.pair === true;
+  };
   switch (ev?.kind) {
     case "aim":
       if (![10, 20].includes(ev.value)) fail(`прицел: ${ev.value}`);
       return { aim: ev.value, overwatch: false, aimApplied: 0 };
     case "action":
       if (ev.free) return keep;
+      if (pairFlag() && ev.attack !== true) fail("пара: одно событие { kind: 'action', attack: true, pair: true } (п. 4.2)");
       if (ev.id === "overwatch") return { aim, overwatch: true, aimApplied: 0 };
       if (ev.attack) return { ...reset, aimApplied: applied(ev.id) };
       return reset;
@@ -601,6 +631,7 @@ export function aimAfter(st, ev, o = {}) {
       return reset;
     case "overwatchFire":
       if (!st.overwatch) fail("контроль сектора не объявлен");
+      pairFlag();
       return { ...reset, aimApplied: applied("overwatch") };
     default:
       return fail(`событие прицела: ${ev?.kind}`);
