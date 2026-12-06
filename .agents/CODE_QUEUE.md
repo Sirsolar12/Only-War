@@ -373,22 +373,24 @@
 ### Задание
 Реализовать карточку `OW-COMBAT-CONTACT` (фаза 8, чистые правила) по «Формализации» пп. 0–5 и всем тест-кейсам: предикат `inContact` (п. 1: `range = max(5, …rangeMods)`, ≤ включительно, `solidBarrier`, без хранимого состояния, D-109 «б»); проверка требования контакта приказа (п. 2: `NOT_IN_CONTACT`, флаг `deliverOutOfContact` — только отдача); `followMove` (п. 3: условие на момент траты, частичное действие в бюджете товарища, конец ≤ 5 м иначе `FOLLOW_END_OUT_OF_RANGE`; сервитор `autoFollow` — п. 4); `gmControlled` → `GM_CONTROLLED` (п. 5, D-109 «в»). Стыки — `actions.mjs` (бюджет товарища, `followMove`), `doubles-comrade.mjs` (вход `comrades[].inContact`), `suppression.mjs`. Карточки приказов (ORDERS) и INDIRECT ещё без кода — форму выхода опиши в отчёте. Открытые ❓ и B-029 — в «Не реализовано».
 
-## C-024 · открыта
+## C-024 · закрыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO.md`
 - Снимок: `71cfdeb`
 - Модуль: `system/module/data/ammo.mjs`, тесты `tests/rules/ammo.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-ammo-C-024.md`
+- Итог: `arena/ed34ac10-only-war@94a0287`. `ammo.mjs` (15 экспортов), 43 теста, карточка `implemented`. Вопросы к карточке → B-031. Ревью кода — Q-175.
 
 ### Задание
 Реализовать карточку `OW-COMBAT-AMMO` (`verified`) целиком по «Формализации» и всем тест-кейсам: магазины и их классы, расход по режимам (`ammoSpent`), `NO_AMMO`, `AMMO_TYPE`, перезарядка (полная / частичная / длительная с сигналом `completed` по ACTIONS п. 2, подпункт 6), метательное оружие. Стыки — `actions.mjs`, `jams.mjs`, `burst-hits.mjs`, `penetration.mjs`, `quality-area.mjs`, `two-weapon.mjs`, `suppression.mjs`. QUALITY-USE (draft, без кода) — его входы бери как данные вызывающей стороны и опиши в отчёте. Выход должен годиться для AMMO-SPECIAL (поле магазина `special`, C-026) и INDIRECT (`shotsFired`, C-025).
 
-## C-025 · открыта
+## C-025 · закрыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-INDIRECT.md`
 - Снимок: `71cfdeb`
 - Модуль: `system/module/data/quality-indirect.mjs`, тесты `tests/rules/quality-indirect.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-quality-indirect-C-025.md`
+- Итог: `arena/b2e1a170-only-war@7073bde`. `quality-indirect.mjs`, 23 блока тестов, карточка `implemented`. Ревью кода — Q-176.
 
 ### Задание
 Реализовать карточку `OW-COMBAT-QUALITY-INDIRECT` (`verified`) целиком по «Формализации» и всем тест-кейсам: «Непрямое (X)», точки падения, осечка (`impacts = []`, ревью Q-108), схема направлений (D-119 «б»), корректировщик (`comradeAssist` требует `inContact` — `contact.mjs`, D-103 «в»). Стыки — `actions.mjs`, `burst-hits.mjs`, `quality-area.mjs` (`scatterMissPoint` и др.), `doubles-comrade.mjs`, `jams.mjs`, `evasion.mjs`. `shotsFired` — вход (от AMMO, C-024, ещё без кода); QUALITY-USE / ONHIT (draft) — входы вызывающей стороны, опиши в отчёте. Направление паники FIRE (`directionD10`) — тот же сектор, проверь совместимость с `fire.mjs`.
@@ -396,20 +398,30 @@
 ## C-026 · открыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO-SPECIAL.md`
-- Снимок: `71cfdeb`
-- Ждёт: C-024
+- Снимок: `15ea19a`
 - Модуль: `system/module/data/ammo-special.mjs`, тесты `tests/rules/ammo-special.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-ammo-special-C-026.md`
 
 ### Задание
-Реализовать карточку `OW-COMBAT-AMMO-SPECIAL` (`verified`) целиком по «Формализации» и всем тест-кейсам: допустимость типа для оружия, один тип на магазин (`special`), изменения профиля (урон, тип, ББ — `penetration.mjs` `adds`/`floors`, особенности), «Дум-дум» → `hit.doubleAP: true` (ARMOUR п. 0, D-051, кейс 14a), трассеры, «Вспышка» (`magSize 1`). Стыки — `ammo.mjs` (C-024), `armour.mjs`, `damage.mjs`, `quality-damage.mjs`, `quality-area.mjs`, `fire.mjs`, `conditions.mjs`, `circumstances.mjs`, `jams.mjs`. ONHIT (draft) — выход особенностей опиши как данные для него.
+Реализовать карточку `OW-COMBAT-AMMO-SPECIAL` (`verified`) целиком по «Формализации» и всем тест-кейсам: допустимость типа для оружия, один тип на магазин (`special`), изменения профиля (урон, тип, ББ — `penetration.mjs` `adds`/`floors`, особенности), «Дум-дум» → `hit.doubleAP: true` (ARMOUR п. 0, D-051, кейс 14a), трассеры, «Вспышка» (`magSize 1`). Стыки — `ammo.mjs` (C-024, уже в ветке аналитика; поле магазина `special`), `armour.mjs`, `damage.mjs`, `quality-damage.mjs`, `quality-area.mjs`, `fire.mjs`, `conditions.mjs`, `circumstances.mjs`, `jams.mjs`. ONHIT (draft) — выход особенностей опиши как данные для него.
 
-## C-027 · открыта
+## C-027 · закрыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-UNARMED-GRAPPLE.md`
 - Снимок: `71cfdeb`
 - Модуль: `system/module/data/unarmed-grapple.mjs`, тесты `tests/rules/unarmed-grapple.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q162-grapple-C-027.md`
+- Итог: `arena/b2e1a170-only-war@7073bde`. Тест 21g, код не менялся. Ревью — Q-176 п. 2.
 
 ### Задание
 **Только тест** по уточнению п. 4.4 (ревью Q-162, отчёт `rules-spec/digests/2026-12-06-q157-159-card-fix-review-5711117.md`): кейс 21g — `controllerAction({kind:'use', vsComrade:true, …})` → `{ result: 'use', attackModifier: 0 }` (без `resolveVsComrade` и без `comradeHit`; попадание считает стандартная атака). Если код уже так работает — код не менять, только тест и запись «Код» карточки.
+
+## C-028 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-USE.md`
+- Снимок: `15ea19a`
+- Модуль: `system/module/data/quality-use.mjs`, тесты `tests/rules/quality-use.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-quality-use-C-028.md`
+
+### Задание
+Реализовать карточку `OW-COMBAT-QUALITY-USE` (`verified`) целиком по «Формализации» и всем тест-кейсам. Ссылки: расход и окончание длительного действия — ACTIONS п. 2, подпункт 6; парирование и `meleeWeapons[].canWield` — EVASION пп. 0–1 (кейсы EVASION 26a, USE 10a); спаренное + распыление — только удвоение перезарядки (допущение карточки). Стыки — `actions.mjs`, `evasion.mjs`, `burst-hits.mjs`, `quality-damage.mjs`, `jams.mjs`, `quality-area.mjs`, `ammo.mjs` (перезарядка спаренного — проверь, что не дублируешь уже реализованное в `ammo.mjs`, а используешь его). Открытые ❓ — в «Не реализовано».
