@@ -146,9 +146,7 @@ test("OW-COMBAT-INITIATIVE #16: засада — Б захвачен: без х�
   const r = surpriseRoundActors({ actors: [{ id: "A", surprised: false }, { id: "Б", surprised: true }] });
   assert.deepEqual([r.acts, r.skip], [["A"], ["Б"]], "16: захваченный пропускается");
   assert.deepEqual(r.surpriseBonusApplied, true, "16: флаг для CIRCUMSTANCES (D-080 «в»)");
-  const normal = surpriseRoundActors({ actors: [{ id: "A", surprised: false }, { id: "Б", surprised: true }] });
-  // со второго раунда surpriseRoundActors не вызывается — ходы по инициативе
-  assert.deepEqual(normal.acts.includes("Б"), false, "16: только в раунде внезапности");
+  // со второго раунда surpriseRoundActors не вызывается — ходы по инициативе (Q-182: повторный вызов и тривиальный ассерт убраны)
 });
 
 test("OW-COMBAT-INITIATIVE #16a: «Мгновенная реакция» — неограниченный surpriseExempt даёт ход; scope 'meleeReactions' — нет (Q-098)", () => {
@@ -227,4 +225,27 @@ test("OW-COMBAT-INITIATIVE #20: эффект «до конца раунда» н
   assert.deepEqual(r.effects, [{ id: "untilNextTurn" }], "20: остальные остаются");
   assert.deepEqual(r.expired, [{ id: "aim", expire: "endOfRound" }, { id: "brace", expire: "endOfRound" }], "20: снятые по expire");
   assert.throws(() => endOfRound({ effects: "нет" }), RangeError, "effects не массив");
+});
+
+/* ───────────── ревью Q-182 (C-035) ───────────── */
+
+test("OW-COMBAT-INITIATIVE Q-182 O1: adjustInitiative/initiativeOrder не мутируют входные объекты участников", () => {
+  const actors = [{ id: "A", init: 20, agBInit: 2 }, { id: "Б", init: 20, agBInit: 2 }];
+  const snap = JSON.stringify(actors);
+  let n = 0;
+  const r = adjustInitiative({ actors, id: "A", delta: -5, rng: () => (n += 0.01) }); // ничьей нет — rng не нужен
+  assert.equal(JSON.stringify(actors), snap, "вход adjustInitiative не изменился (−dos не трогает исходник)");
+  assert.notEqual(r.order[0], actors[0], "элементы порядка — копии входных объектов");
+  const o = initiativeOrder({ actors, rng: () => (n += 0.1) }); // ничья: перебросы 2 и 3 — различны
+  assert.notEqual(o.order[0], actors[0], "initiativeOrder: элементы порядка — копии");
+  o.order[0].init = 999; // мутация копии не бьёт по входу
+  assert.equal(JSON.stringify(actors), snap, "мутация выхода не меняет вход");
+  assert.notEqual(o.order[0], r.order[0], "два вызова — независимые копии");
+});
+
+test("OW-COMBAT-INITIATIVE Q-182 O3: endOfRound — элемент effects не объект → RangeError", () => {
+  assert.throws(() => endOfRound({ effects: [{ expire: "endOfRound" }, 5] }), RangeError, "число — RangeError");
+  assert.throws(() => endOfRound({ effects: [null] }), RangeError, "null — RangeError");
+  const r = endOfRound({ effects: [{ expire: "endOfRound" }, { expire: "startOfRound" }] });
+  assert.deepEqual([r.expired.length, r.effects.length], [1, 1], "объекты обрабатываются как раньше (кейс 20)");
 });

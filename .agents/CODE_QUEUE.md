@@ -489,13 +489,12 @@
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO-SPECIAL.md`
 - Снимок: `a6569c0b`
-- Ждёт: Q-183
 - Модуль: `system/module/data/ammo-special.mjs`, тесты `tests/rules/ammo-special.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q178-ammo-special-C-033.md`
 
 ### Задание
 **Исправления по Q-178** (отчёт `rules-spec/digests/2026-12-06-ammo-special-code-review1-bb38c24a.md`) по уточнённой карточке. К каждому пункту — тест.
-- **B1**: `fits` каталога — строго по нормативной таблице п. 0 (в т. ч. `handCrossbow`, `lowTechRanged`, `stub`, без `bolt` у взрывных стрел); кейсы 26a, 26b, 26c, 26d (уточнение Q-180: «Буря» и «Вспышки» — узкие теги); кейс 26 (флотский пистолет `stub`+`autopistol`) — зелёный.
+- **B1**: `fits` каталога — строго по нормативной таблице п. 0 (в т. ч. `handCrossbow`, `lowTechRanged`, `stub`, без `bolt` у взрывных стрел); кейсы 26a, 26b, 26c, 26d, 26e (дробовик «Потрошитель» без запрета, Q-183) (уточнение Q-180: «Буря» и «Вспышки» — узкие теги); кейс 26 (флотский пистолет `stub`+`autopistol`) — зелёный.
 - **O1**: удалить неиспользуемый `weaponTraits` в `applyAmmoProfile`.
 - **O3**: id бронебойных пуль `telescopic` → `manStopper` (все ссылки и тесты).
 - Запись «Код» карточки — дописать.
@@ -507,7 +506,6 @@
 - Тип: исправления по сценариям
 - Карточка: `rules-spec/08-combat/OW-COMBAT-UNARMED-GRAPPLE.md`
 - Снимок: `a6569c0b`
-- Ждёт: Q-183
 - Модуль: `system/module/data/unarmed-grapple.mjs`, тесты `tests/rules/unarmed-grapple.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-t002-grapple-C-034.md`
 
@@ -520,12 +518,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## C-035 · открыта
+## C-035 · закрыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-INITIATIVE.md`
 - Снимок: `a6569c0b`
 - Модуль: `system/module/data/initiative.mjs`, тесты `tests/rules/initiative.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q182-initiative-C-035.md`
+- Итог: Принято (`b2e1a170@ccce657`): O1 — копирование участников, вход не мутируется; O3 — `RangeError` на не-объект в `endOfRound`; O2 — JSDoc; косметика #16. Ревью кода — Q-186.
 
 ### Задание
 **Исправления по Q-182** (отчёт `rules-spec/digests/2026-12-06-initiative-code-review1-d8e96637.md`, наблюдения). К каждому пункту — тест.

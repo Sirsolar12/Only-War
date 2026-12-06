@@ -127,12 +127,12 @@ function tieOrder(group, rng) {
  * `adjustInitiative` (шеф [Ц24]) и `gmReinitiative` (D-121); новые участники — `addParticipant`.
  * @rule OW-COMBAT-INITIATIVE
  * @param {object} p `{ actors, rng? }` — `actors` — `{ id, init, agBInit }[]`; `rng` — для переброса ничьей
- * @returns {{order: Array<{id: string, init: number, agBInit: number, tieBreak?: number}>, ids: string[]}}
+ * @returns {{order: Array<{id: string, init: number, agBInit: number, tieBreak?: number}>, ids: string[]}} элементы `order` — копии входных объектов (Q-182 O1)
  * @throws {RangeError} неверные участники; ничья с равным `agBInit` без `rng`
  */
 export function initiativeOrder(p = {}) {
   if (!Array.isArray(p.actors)) fail(`actors должен быть массивом: ${p.actors}`);
-  const actors = p.actors.map(assertActor);
+  const actors = p.actors.map((a) => ({ ...assertActor(a) })); // копии — входные объекты не мутируются (Q-182 O1)
   const sorted = [...actors].sort((a, b) => b.init - a.init || b.agBInit - a.agBInit);
   const out = [];
   let i = 0;
@@ -156,7 +156,7 @@ export function initiativeOrder(p = {}) {
  */
 export function adjustInitiative(p = {}) {
   if (!Array.isArray(p.actors)) fail(`actors должен быть массивом: ${p.actors}`);
-  const actors = p.actors.map(assertActor);
+  const actors = p.actors.map((a) => ({ ...assertActor(a) })); // копии — входные объекты не мутируются (Q-182 O1)
   intGE(p.delta, "delta", -10000);
   const me = actors.find((a) => a.id === p.id);
   if (!me) fail(`adjustInitiative: нет участника ${p.id}`);
@@ -222,7 +222,9 @@ export function gmReinitiative(p = {}) {
  * 'meleeReactions'`, «Два бойца») — нет, только разрешённые им реакции. Атаки незахваченных по
  * захваченным — +30 (выход ACTIONS п. 4.6 `attackTestModifiers`); флаг `surpriseBonusApplied: true`
  * передаётся в `OW-COMBAT-CIRCUMSTANCES`, чтобы +30 беззаботной цели не начислялся второй раз
- * (D-080 «в», ревью Q-161). Действует в раунде 1 и в дополнительном раунде после `gmReinitiative`.
+ * (D-080 «в», ревью Q-161). Флаг возвращается **безусловно** — сам вызов означает раунд внезапности
+ * (в т.ч. дополнительный после `gmReinitiative`), «обычный» раунд флага не имеет (Q-182 O2).
+ * Действует в раунде 1 и в дополнительном раунде после `gmReinitiative`.
  * @rule OW-COMBAT-INITIATIVE
  * @param {object} p `{ actors }` — `{ id, surprised, grants? }[]` в порядке ходов
  * @returns {{acts: string[], skip: string[], surpriseBonusApplied: boolean}}
@@ -272,12 +274,13 @@ function assertActor2(e, i) {
  * снимаются; прочие остаются. @rule OW-COMBAT-INITIATIVE
  * @param {object} p `{ effects }` — список эффектов (`{ expire?: string, … }`)
  * @returns {{effects: Array, expired: Array}} оставшиеся и снятые
- * @throws {RangeError} `effects` не массив
+ * @throws {RangeError} `effects` не массив; элемент `effects` — не объект (Q-182 O3, как в остальном модуле)
  */
 export function endOfRound(p = {}) {
   if (!Array.isArray(p.effects)) fail(`effects должен быть массивом: ${p.effects}`);
-  const expired = p.effects.filter((e) => isObj(e) && e.expire === "endOfRound");
-  return { effects: p.effects.filter((e) => !(isObj(e) && e.expire === "endOfRound")), expired };
+  p.effects.forEach((e, i) => { if (!isObj(e)) fail(`effects[${i}] должен быть объектом { expire?: string, … }`); });
+  const expired = p.effects.filter((e) => e.expire === "endOfRound");
+  return { effects: p.effects.filter((e) => e.expire !== "endOfRound"), expired };
 }
 
 /**
