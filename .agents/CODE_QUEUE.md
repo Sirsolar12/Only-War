@@ -225,24 +225,26 @@
 ### Задание
 Реализовать карточку `OW-COMBAT-TWO-WEAPON` целиком по «Порядку для исполнителя». Пара в ходе и прицел пары — `actions.mjs` (п. 3a, протокол `aimAfter` после C-006). Модификаторы условий боя (CIRCUMSTANCES) — вход от вызывающей стороны: эта карточка их не считает.
 
-## C-013 · открыта
+## C-013 · закрыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CIRCUMSTANCES.md`
 - Снимок: `1ce5b7a`
 - Ждёт: C-010, C-012
 - Модуль: `system/module/data/circumstances.mjs`, тесты `tests/rules/circumstances.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-circumstances-C-013.md`
+- Итог: `arena/ed34ac10-only-war@0f40250` (старая база; взяты только файлы задачи). 48 тестов, карточка `implemented`. Ревью кода — Q-163.
 
 ### Задание
 Реализовать карточку `OW-COMBAT-CIRCUMSTANCES` целиком по «Порядку для исполнителя». Бонус внезапности — вход `surpriseBonusApplied` (п. 4.2, ACTIONS п. 4.6). Открытые ❓ карточки («Плечом к плечу», Полутьма, Тень) не реализуй: перечисли в «Не реализовано».
 
-## C-014 · открыта
+## C-014 · закрыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-JAMS.md`
 - Снимок: `1fe6af4`
 - Ждёт: Q-153
 - Модуль: `system/module/data/jams.mjs`, тесты `tests/rules/jams.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q147-jams-C-014.md`
+- Итог: `arena/ed34ac10-only-war@cd4800e` (взяты только файлы задачи). Кейсы 73, 74, 74a. Повторное ревью кода — Q-164.
 
 ### Задание
 **Исправления по Q-147** (отчёт `rules-spec/digests/2026-12-06-jams-code-review1-1ce5b7a.md`, раздел 6), по уточнённой карточке JAMS:
@@ -267,15 +269,49 @@
 - Если код не даёт ожидаемого — **не** меняй ожидание: исправь код только в пределах формализации карточки или, если формализации недостаточно, опиши в «Вопросах к карточке».
 - Кейсы, чьё ожидание целиком лежит у другой карточки (опасная зона / «лужа крови» — владелец `area`/`hazard`; доп. атака — ACTIONS), проверяй на выходе этой карточки (эффект строки с параметрами), а не на чужом механизме. Перечисли такие кейсы в отчёте.
 
-## C-016 · открыта
+## C-016 · закрыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-MANOEUVRES.md`
 - Снимок: `62e02cb`
 - Модуль: `system/module/data/manoeuvres.mjs`, тесты `tests/rules/manoeuvres.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q154-manoeuvres-C-016.md`
+- Итог: `arena/b2e1a170-only-war@855f2cf`. B1, B2 исправлены, +2 теста. Повторное ревью кода — Q-165.
 
 ### Задание
 **Исправления по Q-154** (отчёт `rules-spec/digests/2026-12-06-manoeuvres-code-review1-475f56f.md`). К каждому пункту — тест, который ловит прежнюю ошибку.
 - **B1** `knockDownTargets`: `external.attacker` / `external.defender` — целые **любого знака** (усталость −10 и т. п., п. 0). Тест: `attackerStrength 40, via 'half', external.attacker −10` → цель 30; то же для защитника.
 - **B2** `knockDownTargets`: сумма модификаторов каждой стороны — через `testTarget` / `sumModifiers` с пределом ±60 (D-016, п. 0), как в `stunAttack`. Тест: `40, via 'charge', aimBonus 20, external.attacker 40` → цель 100.
 - Запись «Код» карточки — дописать.
+
+## C-017 · открыта
+- Тип: исправления по ревью
+- Карточка: `rules-spec/08-combat/OW-COMBAT-UNARMED-GRAPPLE.md`
+- Снимок: `5711117`
+- Модуль: `system/module/data/unarmed-grapple.mjs`, тесты `tests/rules/unarmed-grapple.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-q157-unarmed-grapple-C-017.md`
+
+### Задание
+**Исправления по Q-157** (отчёт `rules-spec/digests/2026-12-06-unarmed-grapple-code-review1-62e02cb.md`), по уточнённой карточке (п. 4.4, кейсы 21d–21f). К каждому пункту — тест.
+- **B1** `controllerAction` с `vsComrade: true`: исход теста — `resolveVsComrade`, дальше по виду действия: `damage` → `comradeHit` (как сейчас); `throw` → `victimProneByThrow: true` (и +10 +10 к следующим тестам контролирующего, кейс 21d); `push` → `pushMeters = min(1 + winnerDos, halfMove)` (21e); `lift` → `bothStand`, `victimProneByThrow: false` (21f). Попадания по товарищу у `throw`/`push`/`lift` нет.
+- O2: уточни в записи «Код» формулировку допущения 6 (размерный бонус в ветви товарища применяется, если передан `other.size`).
+- Запись «Код» карточки — дописать; строку «Код отстаёт до задачи исполнителя (C-017)» не трогай.
+
+## C-018 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-AREA.md`
+- Снимок: `5711117`
+- Модуль: `system/module/data/quality-area.mjs`, тесты `tests/rules/quality-area.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-quality-area-C-018.md`
+
+### Задание
+Реализовать карточку `OW-COMBAT-QUALITY-AREA` целиком по «Порядку для исполнителя»: общее для атак по площади (п. 0: порядок «попадания → JAMS → маршрут товарища», бросок урона на каждое взрывное попадание, одна замена ступенями на атаку D-032, безуронное попадание), «Взрыв (X)», «Распыляющее», «Дымовое», «Электромагнитное», «Разброс», подрывной заряд. Стыки — реализованные `armour.mjs` (`blast`, `inBlastCentre`, `ignoreCover`), `evasion.mjs`, `jams.mjs` (`sprayDice`, `noDamage`, `detonationRaw`), `damage.mjs`, `quality-damage.mjs`, `doubles-comrade.mjs`, `circumstances.mjs`. Входы от ещё не реализованных карточек (ONHIT, INDIRECT, ORDERS) — входы вызывающей стороны, перечисли в «Допущениях». Открытые ❓ карточки — в «Не реализовано».
+
+## C-019 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CONDITIONS.md`
+- Снимок: `5711117`
+- Модуль: `system/module/data/conditions.mjs`, тесты `tests/rules/conditions.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-conditions-C-019.md`
+
+### Задание
+Реализовать карточку `OW-COMBAT-CONDITIONS` целиком по «Порядку для исполнителя»: кровотечение (п. 1, в т. ч. недублирование по `origin.applicationId` — п. 4.1, D-125 «б»: крит и гнев одного попадания — два применения), слепота и глухота, бесполезная конечность и риск потери, ампутация (хирургическая и прямая), падение, удушье, вакуум, сводка п. 8. Стыки — `critical.mjs` / `critical-effects.mjs` (`critRowEffects`, `applicationId`), `fatigue.mjs`, `armour.mjs`, `hit-location.mjs`, `circumstances.mjs`, `actions.mjs`, `wounds.mjs`. Огонь — карточка FIRE (ещё `draft`): нужное от неё — вход вызывающей стороны, перечисли в «Допущениях». Открытые ❓ (таймер смерти при удушье и др.) — в «Не реализовано».
