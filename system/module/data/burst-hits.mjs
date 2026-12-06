@@ -4,7 +4,7 @@
  * Расход боеприпасов, «Распыляющее», «Навесное» и сам эффект осечки — карточки особенностей / JAMS.
  */
 import table82 from "./tables/table-8-2.mjs";
-import { computeDegrees } from "../dice/degrees.mjs";
+import { resolveRolledTest } from "../dice/auto.mjs";
 
 const MODES = { semi: 0, full: -10 };
 const ROW_KIND = { "Голова": "head", "Рука": "arm", "Торс": "body", "Нога": "leg" };
@@ -53,8 +53,10 @@ export function burstJammed(roll, { reliable = false, unreliable = false } = {})
 }
 
 /**
- * Число попаданий очереди. Осечка — автоматический промах (0, D-014). Короткая: `1 + floor((dos − 1) / 2)`;
- * длинная: `dos`; «Штурмовое» — ×2; всё — не больше RoF режима. `extraHitDos` — ступени только для подсчёта.
+ * Число попаданий очереди. Осечка — автоматический промах (0, D-014) и имеет приоритет над исходом теста.
+ * Исход теста — общий разрешитель `resolveRolledTest` (01 — успех с 1 СУ, 100 — провал при любой цели, D-014).
+ * Короткая: `1 + floor((dos − 1) / 2)`; длинная: `dos`; «Штурмовое» — ×2; всё — не больше RoF режима.
+ * `extraHitDos` — ступени только для подсчёта.
  * @rule OW-COMBAT-BURST-HITS
  * @see Only War — Книга правил/08 Бой/Действия/Короткая очередь (Semi-Auto Burst).md — с. 237: доп. попадание за каждые две доп. ступени
  * @see Only War — Книга правил/08 Бой/Действия/Длинная очередь (Full Auto Burst).md — с. 237: доп. попадание за каждую доп. ступень
@@ -78,7 +80,7 @@ export function burstHits({ mode: m, rof, roll, target, dosBonus = 0, extraHitDo
   int(extraHitDos, "extraHitDos", 0);
   if (!Number.isFinite(target)) throw new RangeError(`цель: ${target}`);
   const jammed = burstJammed(roll, { reliable, unreliable });
-  const deg = computeDegrees(roll, target);
+  const deg = resolveRolledTest(roll, target);
   const success = deg.success && !jammed;
   const dos = success ? deg.dos + dosBonus : 0;
   if (!success) return { success: false, dos: 0, jammed, hits: 0, rof, storm };
@@ -90,7 +92,8 @@ export function burstHits({ mode: m, rof, roll, target, dosBonus = 0, extraHitDo
 /**
  * Зоны попаданий очереди в изначальную цель: первое — зона `OW-COMBAT-HIT-LOCATION`, n-е — колонка `(n − 1) mod 6`
  * строки Таблицы 8-2 по типу первой зоны (D-016). «Рука» / «Нога» после первого — сторона 50/50: `sideOverride[n]`
- * (решение ГМ, n с 1) или `rng()` ∈ [0, 1): < 0.5 — левая, иначе правая.
+ * (решение ГМ, n с 1) или `rng()` ∈ [0, 1): < 0.5 — левая, иначе правая. `rng()` — конечное число, иначе
+ * `RangeError`; `first` — только собственный ключ таблицы зон, иначе `RangeError`.
  * @rule OW-COMBAT-BURST-HITS
  * @see Only War — Книга правил/08 Бой/Действия/Длинная очередь (Full Auto Burst).md — Таблица 8-2 «Множественные попадания»
  * @param {object} p
@@ -102,8 +105,8 @@ export function burstHits({ mode: m, rof, roll, target, dosBonus = 0, extraHitDo
  */
 export function burstZones({ hits, first, rng, sideOverride = {} }) {
   int(hits, "hits", 0);
+  if (!Object.hasOwn(ZONE_KIND, first)) throw new RangeError(`зона первого попадания: ${first}`);
   const kind = ZONE_KIND[first];
-  if (!kind) throw new RangeError(`зона первого попадания: ${first}`);
   const out = [];
   for (let n = 1; n <= hits; n++) {
     if (n === 1) { out.push(first); continue; }
@@ -113,7 +116,7 @@ export function burstZones({ hits, first, rng, sideOverride = {} }) {
     if (side === undefined) {
       if (typeof rng !== "function") throw new RangeError(`попадание ${n}: нужна сторона (rng или sideOverride)`);
       const v = rng();
-      if (typeof v !== "number" || v < 0 || v >= 1) throw new RangeError(`rng вне [0, 1): ${v}`);
+      if (!Number.isFinite(v) || v < 0 || v >= 1) throw new RangeError(`rng вне [0, 1): ${v}`);
       side = v < 0.5 ? "left" : "right";
     }
     if (side !== "left" && side !== "right") throw new RangeError(`sideOverride[${n}]: ${side}`);

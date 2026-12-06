@@ -152,6 +152,36 @@ test("OW-COMBAT-ACTIONS: кейсы 21–30, 46–49, 62, 63, 67–71a, 53h0, 53
   assert.equal(actionHits("charge", { mode: "melee", success: true, dos: 2, wsBonus: 3, hitMultiplier: 1 }), 1, "53q");
 });
 
+test("OW-COMBAT-ACTIONS (Q-143 B2): оглушение — ровно одно попадание при успехе независимо от hitMultiplier (MANOEUVRES п. 4.3, кейс 33, D-069)", () => {
+  // MANOEUVRES кейс 33: Ветеран в перчатке гидры («Молотящее»), успех 3 СУ → одно попадание, один бросок оглушения
+  assert.equal(actionHits("stun", { mode: "melee", wsBonus: 4, success: true, dos: 3, hitMultiplier: 2 }), 1, "кейс 33: «Молотящее» не удваивает");
+  assert.equal(actionHits("stun", { mode: "melee", wsBonus: 4, success: true, dos: 1, hitMultiplier: 1 }), 1);
+  assert.equal(actionHits("stun", { mode: "melee", wsBonus: 0, success: true, dos: 2, hitMultiplier: 2 }), 1);
+  assert.equal(actionHits("stun", { mode: "melee", wsBonus: 4, success: false, hitMultiplier: 2 }), 0, "провал — 0");
+  assert.throws(() => actionHits("stun", { mode: "melee", wsBonus: 4, success: true, dos: 0, hitMultiplier: 2 }), RangeError);
+});
+
+test("OW-COMBAT-ACTIONS (Q-143 замечание): при ok:false эффектов хода нет (evasionBonus, allOut, defensiveStance — как delayedHalf)", () => {
+  const rb = turn([{ id: "allOut" }, { id: "guarded", mode: "melee" }]);
+  assert.equal(rb.ok, false, "отказ: полное + частичное");
+  assert.deepEqual({ evasionBonus: rb.evasionBonus, allOut: rb.allOut, defensiveStance: rb.defensiveStance },
+    { evasionBonus: 0, allOut: false, defensiveStance: false }, "эффекты ошибочного хода не выдаются");
+  const rd = turn([{ id: "defensiveStance" }, H("move")]);
+  assert.equal(rd.ok, false, "отказ: стойка + частичное");
+  assert.deepEqual({ evasionBonus: rd.evasionBonus, allOut: rd.allOut, defensiveStance: rd.defensiveStance },
+    { evasionBonus: 0, allOut: false, defensiveStance: false });
+  const re = turn([SA()], { surprisedThisRound: true });
+  assert.equal(re.ok, false, "отказ: внезапность");
+  assert.deepEqual({ evasionBonus: re.evasionBonus, allOut: re.allOut, defensiveStance: re.defensiveStance },
+    { evasionBonus: 0, allOut: false, defensiveStance: false });
+  // контраст: при ok:true эффекты выдаются
+  const r10 = turn([{ id: "guarded", mode: "melee" }, SA("melee")]);
+  ok(r10);
+  assert.deepEqual([r10.evasionBonus, r10.allOut, r10.defensiveStance], [10, false, false], "успешный ход — эффекты есть");
+  assert.equal(turn([{ id: "allOut" }]).allOut, true);
+  assert.equal(turn([{ id: "defensiveStance" }]).defensiveStance, true);
+});
+
 test("OW-COMBAT-ACTIONS: кейсы 35–39, 53l, 53t, 53u, 53x, 55–58b (реакции и «Выжидание»)", () => {
   const ev = (attackId, extra = {}) => ({ kind: "evasion", skill: "dodge", attackId, ...extra });
   let s = spendReaction({}, ev("A"));

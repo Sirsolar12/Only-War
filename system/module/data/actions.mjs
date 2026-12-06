@@ -209,7 +209,8 @@ export function effectiveSurprised(state, attackMode) {
 /**
  * Проверка хода (п. 2): бюджет «полное или два частичных», ограничения состояний, разные частичные, пара оружий,
  * лимит подтипов, длительные действия, «Выжидание», «Осторожная атака», «Вихрь смерти», поля приёмов.
- * Сверх контракта карточки выход несёт эффекты хода для п. 3 / п. 4: `delayedHalf`, `evasionBonus`, `allOut`, `defensiveStance`.
+ * Сверх контракта карточки выход несёт эффекты хода для п. 3 / п. 4: `delayedHalf`, `evasionBonus`, `allOut`, `defensiveStance` —
+ * только при `ok: true` (эффекты ошибочного хода не выдаются, применять можно после проверки `ok`).
  * @rule OW-COMBAT-ACTIONS
  * @see Only War — Книга правил/08 Бой/05 Использование действий.md — полное или два разных частичных; один подтип атаки и концентрации
  * @see Only War — Книга правил/08 Бой/04 Как проходит бой.md — внезапность; действие целиком в своём ходу
@@ -355,9 +356,9 @@ export function validateTurn(turn) {
     extended: ok ? extended : t.extended,
     completed: ok ? completed : null,
     delayedHalf: ok && di >= 0,
-    evasionBonus: acts.some((x) => x.a.id === "guarded") ? 10 : 0,
-    allOut: acts.some((x) => x.a.id === "allOut"),
-    defensiveStance: acts.some((x) => x.a.id === "defensiveStance"),
+    evasionBonus: ok && acts.some((x) => x.a.id === "guarded") ? 10 : 0,
+    allOut: ok && acts.some((x) => x.a.id === "allOut"),
+    defensiveStance: ok && acts.some((x) => x.a.id === "defensiveStance"),
   };
 }
 
@@ -674,11 +675,14 @@ const HITS_TABLE = {
 
 /**
  * Число попаданий одиночных атак, стремительной / молниеносной и огня на подавление (п. 6). Очереди — `burstHits`.
+ * Оглушение — ровно одно попадание при успехе, независимо от `hitMultiplier` («Молотящее» не удваивает;
+ * бросок оглушения один — MANOEUVRES п. 4.3, кейс 33, D-069).
  * @rule OW-COMBAT-ACTIONS
  * @see Only War — Книга правил/08 Бой/Действия/Стандартная атака (Standard Attack).md — одно попадание
  * @see Only War — Книга правил/08 Бой/Действия/Стремительная атака (Swift Attack).md — доп. попадание за каждые две доп. ступени, не больше бонуса ББ
  * @see Only War — Книга правил/08 Бой/Действия/Молниеносная атака (Lightening Attack).md — попадание за каждую ступень, не больше бонуса ББ
  * @see Only War — Книга правил/08 Бой/Действия/Огонь на подавление (Suppressing Fire).md — доп. попадание за каждые две ступени, не больше режима
+ * @see Only War — Книга правил/08 Бой/Действия/Оглушение (Stun).md — одно попадание, один бросок оглушения (D-069)
  * @param {string} id
  * @param {{mode: 'melee'|'ranged', success: boolean, dos?: number, wsBonus?: number, rof?: number, hitMultiplier: 1|2,
  *   whirlwind?: boolean, replaceAttack?: string}} ctx
@@ -710,6 +714,7 @@ export function actionHits(id, ctx) {
     case "swift": return Math.max(1, Math.min(ctx.wsBonus, m * (1 + Math.floor((ctx.dos - 1) / 2))));
     case "lightning": return Math.max(1, Math.min(ctx.wsBonus, m * ctx.dos));
     case "suppressingFire": return Math.min(ctx.rof, m * (1 + Math.floor(ctx.dos / 2)));
+    case "stun": return 1;
     default:
       if (m === 1) return 1;
       return ctx.mode === "melee" ? Math.max(1, Math.min(ctx.wsBonus, 2)) : Math.min(ctx.rof, 2);
