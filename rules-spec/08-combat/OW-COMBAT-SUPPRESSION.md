@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-SUPPRESSION
 title: Подавление огнём и контроль сектора — тест подавления, состояние «подавлен огнём», огонь на подавление, контроль сектора
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-051 / ревью 5, PASS на a4336b9, 2026-12-05"
-code: []
-tests: []
+code: [system/module/data/suppression.mjs]
+tests: [tests/rules/suppression.test.mjs]
 depends: [OW-CORE-DIFFICULTY, OW-CORE-AUTO-SUCCESS-FAILURE, OW-CORE-OPPOSED, OW-CHAR-FATE, OW-COMBAT-ACTIONS, OW-COMBAT-JAMS, OW-COMBAT-BURST-HITS, OW-COMBAT-ARMOUR, OW-COMBAT-EVASION, OW-COMBAT-DOUBLES-COMRADE]
 keywords: [подавлени, "подавлен огн", подавленн, подавлены, "контроль сектора", "контроля сектора", "контроле сектора", "контролю сектора", "контролем сектора"]
 reviewed:
@@ -380,3 +380,4 @@ reviewed:
 - Товарищ своего теста не бросает; «Железная дисциплина» — провал только на **дубле**; снятие — вместе с персонажем или приказом.
 - Контроль сектора: равная Ловкость → состязательный тест; «Неусыпный страж» — Восприятие.
 - **Ревью Q-132**: п. 5.4 — ссылка на `moveGoal` исправлена на п. 2.3.
+- **Код** (фаза 4): `suppression.mjs` — `pinningTest` (п. 1: сложность по источнику 1.1, криганцы п. 0 / D-074 «в», предел ±60 `OW-CORE-DIFFICULTY`, один бросок персонажа с перебросом `rerollPinning`, исходы `self` 1.4 и `comrade` 1.5 с «Железной дисциплиной» — дубль по `isDouble` D-013, `followsController` 1.6, `pinned { since, byId }` при `self: 'fail'`), `pinningRecovery` (п. 2.4: +30 за `inCover` **или** `notFiredUpon` — одно облегчение, окно D-076 «б»; выход `removed`), `pinnedState` (п. 2.1, 2.3, 5.4: `constraint` `stayInCover`/`seekCover`/`withdraw`, `actionCaps` для `validateTurn` ACTIONS п. 2.2a, `moveGoal` D-118 «в»; у товарища в укрытии — `cap: 'none'`), `pinnedDbModifiers` (п. 2.2: `{ source: 'pinned', value: −20 }`), `pinnedMove` (п. 2.5: `PINNED_ENGAGE`), `overwatchOrder` (п. 3.4: сравнение Ловкости / Восприятия «Неусыпного стража», «Аккатран» +10 к состязательному тесту, `OW-CORE-OPPOSED`; «оба провалились» → переброс обоими вызывающей стороной), `declareAreaAction` (п. 3.1, 4.1: `arcDeg` 45/90, действие контроля, условие), `suppressionBurstMode` (п. 1.1, 4.3, 3.6: признак осечки — событие `jam` `source: 'attack'` из `OW-COMBAT-JAMS`; режим для сложности из выстреливших без осечки, D-076 «в»). Кейсы — `tests/rules/suppression.test.mjs`. Отмена контроля, срок и однократность — `aimAfter` (`OW-COMBAT-ACTIONS` п. 4.2) и учёт вызывающей стороны; состояния `pinned` и снятие приказами/психосилами — вызывающая сторона.
