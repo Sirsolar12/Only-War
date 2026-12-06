@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-RIGHTEOUS-FURY
 title: Праведный гнев
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
-code: []
-tests: []
+code: [system/module/data/righteous-fury.mjs]
+tests: [tests/rules/righteous-fury.test.mjs]
 keywords: [праведный гнев, праведного гнева, праведным гневом, праведном гневе, праведному гневу]
 reviewed:
   - Only War — Книга правил/03 Создание персонажа/15 Священник Министорума.md   # улучшение «Викарий» срабатывает от гнева — карточка улучшения
@@ -194,3 +194,4 @@ depends: [OW-COMBAT-DAMAGE]
 - Подтверждающего броска попадания в тексте **нет** [Ц1]. Если память подсказывает «подтверждение», это не Only War.
 - Эффект гнева не добавляет критического урона [Ц2], но обычный урон того же попадания идёт в раны/крит. урон по общим правилам — нельзя «обнулять» его из-за гнева. Если не пробил — 1 урон и без таблицы [Ц4].
 - **D-114 «в»** (2026-12-05, без смены статуса): ❓ о сочетании двух источников «двух бросков» закрыт — длина `critRolls` не больше 2, как и было.
+- **Код** (фаза 4): `righteous-fury.mjs` — `furyThreshold` (минимум порогов, D-034), `furyTriggered` (грани, D-031/D-036), `furyAllowedFor` (`righteousFuryScope`, D-035), `furyCritRoll` (D-037), `resolveFury` (сводка попадания: `write` — сколько записать в раны; `ignoreArmourAndTB` при 1 уроне [Ц4]; `critRoll` — итог для CRITICAL/crit-rows; `minionDies`). Применение эффекта строки к персонажу — фаза 5. Кейсы — `tests/rules/righteous-fury.test.mjs` (в связке с `damage.mjs`, `crit-rows.mjs`, `critical.mjs`, `wounds.mjs`).
