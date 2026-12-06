@@ -1,0 +1,102 @@
+{
+  "id": "only-war",
+  "title": "Only War",
+  "description": "Неофициальная система для Only War (Warhammer 40,000 Roleplay) на Foundry VTT v14. Русский перевод правил; полная автоматизация.",
+  "version": "0.1.0",
+  "compatibility": {
+    "minimum": "14",
+    "verified": "14.369"
+  },
+  "authors": [
+    {
+      "name": "Sirsolar12",
+      "url": "https://github.com/Sirsolar12"
+    }
+  ],
+  "url": "https://github.com/Sirsolar12/Only-War",
+  "manifest": "https://github.com/Sirsolar12/Only-War/releases/latest/download/system.json",
+  "download": "https://github.com/Sirsolar12/Only-War/releases/latest/download/only-war.zip",
+  "esmodules": [
+    "only-war.mjs"
+  ],
+  "styles": [
+    {
+      "src": "styles/only-war.css",
+      "layer": "system"
+    }
+  ],
+  "languages": [
+    {
+      "lang": "ru",
+      "name": "Русский",
+      "path": "lang/ru.json"
+    },
+    {
+      "lang": "en",
+      "name": "English",
+      "path": "lang/en.json"
+    }
+  ],
+  "documentTypes": {
+    "Actor": {
+      "character": {
+        "htmlFields": [
+          "biography",
+          "notes"
+        ]
+      },
+      "npc": {
+        "htmlFields": [
+          "description",
+          "notes"
+        ]
+      }
+    },
+    "Item": {
+      "weapon": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "armour": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "gear": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "talent": {
+        "htmlFields": [
+          "description"
+        ]
+      },
+      "trait": {
+        "htmlFields": [
+          "description"
+        ]
+      }
+    }
+  },
+  "socket": true,
+  "grid": {
+    "distance": 1,
+    "units": "м"
+  },
+  "flags": {
+    "hotReload": {
+      "extensions": [
+        "css",
+        "hbs",
+        "json"
+      ],
+      "paths": [
+        "styles",
+        "templates",
+        "lang"
+      ]
+    }
+  }
+}

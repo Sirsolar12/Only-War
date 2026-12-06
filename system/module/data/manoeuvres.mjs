@@ -1,0 +1,428 @@
+/**
+ * OW-COMBAT-MANOEUVRES — исходы приёмов ближнего боя: финт, манёвр (толчок), сбивание с ног,
+ * оглушение, талант «Нокдаун» (карточка `rules-spec/08-combat/OW-COMBAT-MANOEUVRES.md`, снимок 1ce5b7a).
+ * Маршрутизация приёмов в ходе (допустимость, бюджет) — `actions.mjs`; порядок состязательного теста —
+ * `dice/opposed.mjs`; урон и броня — `armour.mjs` / `damage.mjs`; гнев — `righteous-fury.mjs`;
+ * дубль при товарище — `doubles-comrade.mjs`. Здесь — только исходы. Все функции чистые;
+ * ошибки данных — `RangeError` (карточка «Ошибки данных»).
+ */
+import { resolveArmourHit, zoneArmour } from "./armour.mjs";
+import { rawDamage } from "./damage.mjs";
+import { furyTriggered } from "./righteous-fury.mjs";
+import { resolveDouble } from "./doubles-comrade.mjs";
+import { reverseRoll, zoneForNumber } from "./hit-location.mjs";
+import { resolveRolledTest } from "../dice/auto.mjs";
+import { testTarget } from "../dice/modifiers.mjs";
+
+const intGE = (v, name, min = 0) => {
+  if (!Number.isInteger(v) || v < min) throw new RangeError(`${name}: ${v} — целое ≥ ${min}`);
+  return v;
+};
+const intAny = (v, name) => {
+  if (!Number.isInteger(v)) throw new RangeError(`${name}: ${v} — целое`);
+  return v;
+};
+const bool = (v, name) => {
+  if (typeof v !== "boolean") throw new RangeError(`${name}: ${v} — требуется boolean`);
+  return v;
+};
+
+/** Грань к10 из rng в [0, 1). */
+function rollFace(rng, name = "rng") {
+  if (typeof rng !== "function") throw new RangeError(`${name}: требуется функция`);
+  const v = rng();
+  if (typeof v !== "number" || v < 0 || v >= 1) throw new RangeError(`${name} вне [0, 1): ${v}`);
+  return 1 + Math.floor(v * 10);
+}
+
+/** Значение кости урона профиля из грани к10: «Примитивное (Х)» ограничивает грань; к5 — половина с округлением вверх (D-014). */
+function dieFromFace(profile, faceValue) {
+  intGE(faceValue, "face", 1);
+  const capped = profile.primitive !== undefined ? Math.min(faceValue, intGE(profile.primitive, "primitive", 1)) : faceValue;
+  const sides = profile.sides ?? 10;
+  intGE(sides, "profile.sides", 1);
+  return Math.ceil((capped * sides) / 10);
+}
+
+/**
+ * Адаптер `opposed` (п. 0) → `{result, winnerDos}`. Вход — выход `resolveOpposed` (OW-CORE-OPPOSED;
+ * сторона a — атакующий): `{winner: 'a'|'b'|null, outcome: 'win'|'bothFailed'|'reroll', dos}`.
+ * `result` — attackerWon|defenderWon|bothFailed|reroll; `winnerDos` — ступени победителя (при
+ * bothFailed/reroll победителя нет). `gmDecision` не принимается (ревью 10, кейс 7a).
+ * @rule OW-COMBAT-MANOEUVRES
+ * @param {{winner: 'a'|'b'|null, outcome: 'win'|'bothFailed'|'reroll', dos?: number}} opposed
+ * @returns {{result: string, winnerDos: number|undefined}}
+ * @throws {RangeError} `opposed` не по контракту
+ */
+export function opposedResult(opposed) {
+  if (!opposed || typeof opposed !== "object") throw new RangeError("opposed: требуется объект");
+  const { winner, outcome, dos } = opposed;
+  if (outcome !== "win" && outcome !== "bothFailed" && outcome !== "reroll") {
+    throw new RangeError(`opposed.outcome "${outcome}" вне win|bothFailed|reroll`);
+  }
+  if (winner !== "a" && winner !== "b" && winner !== null && winner !== undefined) {
+    throw new RangeError(`opposed.winner "${winner}" вне a|b|null`);
+  }
+  if (outcome === "reroll" || outcome === "bothFailed") {
+    if (winner !== null && winner !== undefined) throw new RangeError(`opposed: winner при outcome "${outcome}" запрещён`);
+    return { result: outcome, winnerDos: undefined };
+  }
+  if (winner !== "a" && winner !== "b") throw new RangeError("opposed: outcome \"win\" требует winner a|b");
+  if (!Number.isInteger(dos) || dos < 1) throw new RangeError(`opposed: dos ${dos} — целое ≥ 1 при outcome "win"`);
+  return { result: winner === "a" ? "attackerWon" : "defenderWon", winnerDos: dos };
+}
+
+/**
+ * Метка финта (п. 1). `opposed` — состязательный тест Ближнего боя (п. 0); при победе атакующего
+ * создаётся метка: `scope: 'nextStandard'` (по умолчанию) — первая стандартная атака этого хода по той
+ * же цели; `scope: 'combined'` («Боксёр») — попутный финт с атакой `attackId`. «Отвлекающий удар»
+ * (`via`) — штраф −10 к самому тесту (модификатор подаёт вызывающая сторона), на метку не влияет.
+ * Метки нет при победе защитника / bothFailed / reroll.
+ * @rule OW-COMBAT-MANOEUVRES
+ * @param {{opposed: object, attackerId: string, targetId: string, turnId: string, scope?: string, attackId?: string, via?: string}} ctx
+ * @returns {{result: string, winnerDos?: number, mark?: object}}
+ * @throws {RangeError} метка без attackerId/targetId/turnId; scope вне nextStandard|combined; combined без attackId
+ */
+export function feint(ctx) {
+  if (!ctx || typeof ctx !== "object") throw new RangeError("feint: требуется объект ctx");
+  for (const k of ["attackerId", "targetId", "turnId"]) {
+    if (typeof ctx[k] !== "string" || ctx[k].length === 0) throw new RangeError(`feint.${k}: требуется непустая строка`);
+  }
+  const { result, winnerDos } = opposedResult(ctx.opposed);
+  if (result !== "attackerWon") return { result, winnerDos, mark: undefined };
+  const scope = ctx.scope ?? "nextStandard";
+  if (scope !== "nextStandard" && scope !== "combined") throw new RangeError(`feint.scope "${scope}" вне nextStandard|combined`);
+  if (scope === "combined" && (typeof ctx.attackId !== "string" || ctx.attackId.length === 0)) {
+    throw new RangeError("feint: метка scope 'combined' требует attackId");
+  }
+  const mark = { attackerId: ctx.attackerId, targetId: ctx.targetId, turnId: ctx.turnId, scope, used: false };
+  if (scope === "combined") mark.attackId = ctx.attackId;
+  return { result, winnerDos, mark };
+}
+
+/**
+ * Расход метки финта при атаке (п. 1.3): `nextStandard` защищает первый бросок standardAttack этого хода
+ * этого атакующего по той же цели (в т. ч. дистанционный; бой двумя руками — только первая атака:
+ * `attackIndex: 1` уже не защищён); `combined` — атаку с данным `attackId`. Защищённая атака не может
+ * быть отражена избеганием: `noDodge`/`noParry` получают источник `'feint'` (OW-COMBAT-EVASION п.
+ * «нельзя избежать»). Метка израсходована (`used: true`), только когда атака была защищена, — промах
+ * не важен (D-069); в другом ходу / другим атакующим / по другой цели метка не действует.
+ * @rule OW-COMBAT-MANOEUVRES
+ * @param {object} mark метка из `feint`
+ * @param {{id: string, attackerId?: string, targetId?: string, turnId: string, attackId?: string, attackIndex?: number}} attack
+ * @returns {{protected: boolean, noDodge: string[], noParry: string[], mark: object}}
+ * @throws {RangeError} `mark`/`attack.id` не по контракту
+ */
+export function consumeFeintMark(mark, attack) {
+  if (!mark || typeof mark !== "object") throw new RangeError("mark: требуется объект");
+  if (typeof attack?.id !== "string" || attack.id.length === 0) throw new RangeError("attack.id: требуется непустая строка");
+  const idle = { protected: false, noDodge: [], noParry: [], mark };
+  if (mark.used === true || attack.turnId !== mark.turnId || attack.attackerId !== mark.attackerId) return idle;
+  let match;
+  if (mark.scope === "nextStandard") {
+    match = attack.id === "standardAttack" && attack.targetId === mark.targetId && attack.attackIndex !== 1;
+  } else if (mark.scope === "combined") {
+    match = attack.attackId === mark.attackId;
+  } else {
+    throw new RangeError(`mark.scope "${mark.scope}" вне nextStandard|combined`);
+  }
+  if (!match) return idle;
+  return { protected: true, noDodge: ["feint"], noParry: ["feint"], mark: { ...mark, used: true } };
+}
+
+/**
+ * Манёвр (п. 2): при победе атакующего цель сдвигается на 1 м в направлении, выбранном атакующим
+ * (`direction: 'attackerChoice'`); атакующий может пройти этот же метр (`attackerMayFollow: true`).
+ * Направление и проходимость (стена, другой противник, обрыв) — решение Мастера.
+ * @rule OW-COMBAT-MANOEUVRES
+ * @param {{opposed: object}} ctx
+ * @returns {{result: string, winnerDos?: number, push?: object}}
+ * @throws {RangeError} `opposed` не по контракту
+ */
+export function manoeuvre(ctx) {
+  const { result, winnerDos } = opposedResult(ctx?.opposed);
+  return {
+    result,
+    winnerDos,
+    push: result === "attackerWon" ? { meters: 1, direction: "attackerChoice", attackerMayFollow: true } : undefined,
+  };
+}
+
+/**
+ * Цели состязательного теста Силы сбивания (пп. 2–3): атакующий `Сила + (via ≠ 'half' ? 10 : 0) +
+ * aimBonus + external.attacker` (+20 натиска НЕ входит — он к тесту Ближнего боя, D-066 [Ц11]);
+ * защитник `Сила + (defenderSturdy ? 20) + external.defender` («Коренастое» +20 и против сбивания, кейс 21).
+ * Внешние модификаторы — целые любого знака (усталость −10, «сбит с ног», условия боя — п. 0,
+ * D-080 «г»); сумма модификаторов каждой стороны — с пределом ±60 через `testTarget` (D-016, п. 0),
+ * как в `stunAttack`.
+ * @rule OW-COMBAT-MANOEUVRES
+ * @param {{attackerStrength: number, defenderStrength?: number, via?: string, aimBonus?: number, defenderSturdy?: boolean, external?: {attacker?: number, defender?: number}}} ctx
+ * @returns {{attackerTarget: number, defenderTarget: number|undefined}}
+ * @throws {RangeError} `via` вне half|afterMove|charge; `aimBonus` вне {0, 10, 20}; характеристика не целое ≥ 0; `external` — не целое
+ */
+export function knockDownTargets(ctx) {
+  if (!ctx || typeof ctx !== "object") throw new RangeError("knockDownTargets: требуется объект ctx");
+  const via = ctx.via ?? "half";
+  if (via !== "half" && via !== "afterMove" && via !== "charge") throw new RangeError(`via "${via}" вне half|afterMove|charge`);
+  const aim = ctx.aimBonus ?? 0;
+  if (aim !== 0 && aim !== 10 && aim !== 20) throw new RangeError(`aimBonus ${aim} вне {0, 10, 20}`);
+  const ext = ctx.external ?? {};
+  const attackerTarget = testTarget(intGE(ctx.attackerStrength, "attackerStrength"), [
+    via === "half" ? 0 : 10,
+    aim,
+    intAny(ext.attacker ?? 0, "external.attacker"), // любого знака — усталость −10 и т. п. (п. 0, D-080 «г»)
+  ]).target; // предел суммы модификаторов ±60 — D-016
+  const defenderTarget = ctx.defenderStrength === undefined
+    ? undefined
+    : testTarget(intGE(ctx.defenderStrength, "defenderStrength"), [
+      ctx.defenderSturdy === true ? 20 : 0,
+      intAny(ext.defender ?? 0, "external.defender"),
+    ]).target;
+  return { attackerTarget, defenderTarget };
+}
+
+/**
+ * Исход сбивания (п. 4): `attackerWon` → `targetProne: true`, при `winnerDos ≥ 2` — `damageOption: true`
+ * (п. 5, по выбору атакующего — тогда `damage` из `knockDownDamage`); `defenderWon` → при `winnerDos ≥ 2` —
+ * `attackerProne: true`; `bothFailed` / `reroll` — ничего не меняется. Избегания и дубля нет (п. 0).
+ * @rule OW-COMBAT-MANOEUVRES
+ * @param {{opposed: object, via?: string, aimBonus?: number, damageChosen?: boolean, profile?: object, sb?: number, tb?: number, pieces?: object[], faces?: number[], unarmedFatigue?: boolean, threshold?: number, extraDamage?: number, rng?: Function}} ctx
+ * @returns {{result: string, winnerDos?: number, targetProne: boolean, attackerProne: boolean, damageOption: boolean, damage?: object}}
+ * @throws {RangeError} `via`/`aimBonus` вне множеств; `opposed` не по контракту
+ */
+export function knockDown(ctx) {
+  if (!ctx || typeof ctx !== "object") throw new RangeError("knockDown: требуется объект ctx");
+  const via = ctx.via ?? "half";
+  if (via !== "half" && via !== "afterMove" && via !== "charge") throw new RangeError(`via "${via}" вне half|afterMove|charge`);
+  if (ctx.aimBonus !== undefined && ctx.aimBonus !== 0 && ctx.aimBonus !== 10 && ctx.aimBonus !== 20) {
+    throw new RangeError(`aimBonus ${ctx.aimBonus} вне {0, 10, 20}`);
+  }
+  const { result, winnerDos } = opposedResult(ctx.opposed);
+  if (result === "attackerWon") {
+    const out = { result, winnerDos, targetProne: true, attackerProne: false, damageOption: winnerDos >= 2 };
+    if (ctx.damageChosen === true) out.damage = knockDownDamage(ctx);
+    return out;
+  }
+  if (result === "defenderWon") {
+    return { result, winnerDos, targetProne: false, attackerProne: winnerDos >= 2, damageOption: false };
+  }
+  return { result, winnerDos, targetProne: false, attackerProne: false, damageOption: false };
+}
+
+/**
+ * Урон сбивания (п. 5): одно попадание `{zone: 'body'}` с полным профилем безоружного удара атакующего
+ * (`profile` из OW-COMBAT-UNARMED-GRAPPLE: `1к5−3+БС`, `unarmedRules: true`, или природное `1к10+БС`,
+ * `unarmedRules: false`); урон и броня — ARMOUR/DAMAGE; «десятки = пятёрки» — только при
+ * `profile.unarmedRules: true` (кейсы 21a/21b); значение грани в сумме ограничивает «Примитивное (Х)»
+ * (кейс 21c); праведный гнев — по исходной грани против `threshold` (кейс 21d); изменение брони этой
+ * карточкой не выполняется (ARMOUR не вызывается с коррозией). `unarmedFatigue` передаёт карточка
+ * безоружного боя, здесь не пересчитывается: `fatigue = 1 + (unarmedFatigue ? 1 : 0)` (D-069).
+ * @rule OW-COMBAT-MANOEUVRES
+ * @param {{profile: object, sb: number, tb: number, pieces?: object[], faces?: number[], unarmedFatigue?: boolean, threshold?: number, extraDamage?: number, rng?: Function}} ctx
+ * @returns {{face: number, raw: number, dealt: number, dealtTotal: number, fury: boolean, fatigue: number, pieces: object[]}}
+ * @throws {RangeError} профиль/sb/tb не по контракту; `unarmedFatigue` не boolean; `faces` не одна грань
+ */
+export function knockDownDamage(ctx) {
+  if (!ctx || typeof ctx !== "object") throw new RangeError("knockDownDamage: требуется объект ctx");
+  const { profile, sb, tb } = ctx;
+  if (!profile || typeof profile !== "object") throw new RangeError("profile: требуется полный профиль безоружного удара");
+  intGE(sb, "sb");
+  intGE(tb, "tb");
+  const unarmedFatigue = ctx.unarmedFatigue ?? false;
+  bool(unarmedFatigue, "unarmedFatigue");
+  const faces = ctx.faces ?? [];
+  if (!Array.isArray(faces) || faces.length !== 1) {
+    throw new RangeError(`faces: урон сбивания — одно попадание, получено ${Array.isArray(faces) ? faces.length : "не массив"}`);
+  }
+  const faceValue = faces[0] ?? rollFace(ctx.rng, "rng");
+  intGE(faceValue, "faces[0]", 1);
+  const die = dieFromFace(profile, faceValue);
+  const raw = rawDamage({ dice: [die], flat: (profile.flat ?? 0) + (ctx.extraDamage ?? 0), addSb: true, sb });
+  const arm = resolveArmourHit({
+    zone: "body",
+    raw: raw.raw,
+    tb,
+    hit: { penCover: 0, penArmour: 0, penArmourNoViscous: 0 },
+    pieces: ctx.pieces ?? [],
+  });
+  const fury = furyTriggered({ success: true, faces: [{ face: faceValue, origin: "rolled", furyEligible: true }], threshold: ctx.threshold ?? 10 });
+  return {
+    face: faceValue,
+    raw: raw.raw,
+    dealt: arm.dealt,
+    dealtTotal: arm.dealtTotal,
+    fury,
+    fatigue: 1 + (unarmedFatigue ? 1 : 0),
+    pieces: arm.pieces,
+  };
+}
+
+/**
+ * `via` сбивания в ходе (п. 3.1): `{id: 'charge', replaceAttack: 'knockDown'}` → `'charge'` (D-066);
+ * `knockDown` после каталожного «Движения» частичным действием (`{id: 'move', type: 'half'}`, только до
+ * сбивания) → `'afterMove'` (D-069: «Прыжок», «Манёвр», «Подъём на ноги» бонуса не дают); иначе `'half'`.
+ * @rule OW-COMBAT-MANOEUVRES
+ * @param {object[]} turnActions действия своего хода, уже принятые `validateTurn`
+ * @param {number} i индекс сбивания
+ * @returns {'charge'|'afterMove'|'half'}
+ * @throws {RangeError} `i` вне `turnActions`; действие не `knockDown` и не `charge` с `replaceAttack: 'knockDown'`
+ */
+export function knockDownVia(turnActions, i) {
+  if (!Array.isArray(turnActions)) throw new RangeError("turnActions: требуется массив");
+  intGE(i, "i");
+  const a = turnActions[i];
+  if (!a || typeof a !== "object") throw new RangeError(`turnActions[${i}]: действия нет`);
+  if (a.id === "charge" && a.replaceAttack === "knockDown") return "charge";
+  if (a.id !== "knockDown") {
+    throw new RangeError(`turnActions[${i}]: сбивание — knockDown или charge с replaceAttack: 'knockDown'`);
+  }
+  for (let j = 0; j < i; j += 1) {
+    if (turnActions[j]?.id === "move" && turnActions[j]?.type === "half") return "afterMove";
+  }
+  return "half";
+}
+
+/**
+ * Оглушение (п. 4). Цель теста: `ББ + модификаторы + external`, предел ±60; `attackMods` — выход
+ * `attackTestModifiers({id: 'stun'})` (модификатор действия −20 уже в нём); `takedownTalent` (вторая
+ * часть «Нокдауна») — −20 действия не применяется. Успех → ровно одно попадание («Молотящее» и прочие
+ * умножители не действуют, D-069); дубль при товарище — `resolveDouble` (DOUBLES-COMRADE):
+ * перенаправленное попадание последствий не имеет (D-069: товарищ не ранен, ARMOUR п. 7 не вызывается,
+ * укрытие не изнашивается); оставшееся в цели (защищённый выбран, D-036, или все недосягаемы, D-039) —
+ * обычная ветка. Бросок оглушения: `к10 + БС` против `БВ + headAP`; `headAP = max(0, zoneAP0(head) − penA)`
+ * — текущая броня (коррозия, стёртый, качество по флагам попадания), без укрытия и apMul (D-069 «б»);
+ * к10 оглушения — не бросок урона, гнева нет. `stunRoll ≥ resist` → `stunRounds = max(1, разница)`,
+ * `fatigue = 1`; иначе `stunRounds = 0`, `fatigue = 0` (D-066).
+ * @rule OW-COMBAT-MANOEUVRES
+ * @param {{weapon: string, ws: number, roll: number, sb: number, tb: number, penA?: number, attackMods?: object[], external?: number, takedownTalent?: boolean, pieces?: object[], hit?: object, evaded?: boolean, comrades?: object[], rng?: Function}} ctx
+ * @returns {{target: number, hit: boolean, comradeHit?: boolean, code?: string, stun?: object|null, pieces?: object[]}}
+ * @throws {RangeError} характеристика/`penA`/`roll` не по контракту
+ */
+export function stunAttack(ctx) {
+  if (!ctx || typeof ctx !== "object") throw new RangeError("stunAttack: требуется объект ctx");
+  if (ctx.weapon !== "melee" && ctx.weapon !== "unarmed") return { target: undefined, hit: false, code: "REQUIREMENT" };
+  const ws = intGE(ctx.ws, "ws");
+  const sb = intGE(ctx.sb, "sb");
+  const tb = intGE(ctx.tb, "tb");
+  const penA = intGE(ctx.penA ?? 0, "penA");
+  const roll = intGE(ctx.roll, "roll", 1);
+  const mods = ctx.attackMods ?? [];
+  if (!Array.isArray(mods)) throw new RangeError("attackMods: требуется массив выходов attackTestModifiers");
+  const values = mods.map((m, i) => intGE(m?.value, `attackMods[${i}].value`, -1000));
+  if (ctx.external !== undefined) values.push(intGE(ctx.external, "external", -1000));
+  if (ctx.takedownTalent === true) values.push(20); // вторая часть «Нокдауна»: модификатор действия −20 не применяется
+  const target = testTarget(ws, values).target;
+  const test = resolveRolledTest(roll, target);
+  if (!test.success) return { target, hit: false, comradeHit: false, stun: null };
+  if (ctx.evaded === true) return { target, hit: false, comradeHit: false, stun: null }; // снятое попадание — оглушения нет
+  const dbl = resolveDouble({ roll, target, comrades: ctx.comrades ?? [], totalHits: 1, rng: ctx.rng });
+  if (dbl.comradeHits === 1) return { target, hit: false, comradeHit: true, stun: null }; // D-069: последствий нет
+  // обычная ветка: бросок оглушения
+  const zoneAP0 = zoneArmour({ zone: "head", pieces: ctx.pieces ?? [], hit: ctx.hit ?? {} }).zoneAP0;
+  const headAP = Math.max(0, zoneAP0 - penA);
+  const faceValue = rollFace(ctx.rng ?? Math.random, "rng");
+  const stunRoll = faceValue + sb;
+  const resist = tb + headAP;
+  const stunned = stunRoll >= resist;
+  return {
+    target,
+    hit: true,
+    comradeHit: false,
+    pieces: ctx.pieces ?? [], // текущая броня цели без изменений (коррозия этого попадания не считается)
+    stun: {
+      face: faceValue,
+      stunRoll,
+      resist,
+      stunRounds: stunned ? Math.max(1, stunRoll - resist) : 0,
+      fatigue: stunned ? 1 : 0,
+    },
+  };
+}
+
+/**
+ * Талант «Нокдаун» (п. 5). Объявление — только у melee `standardAttack` или `charge`; `replaceAttack`
+ * несовместим (ACTIONS п. 2.11, кейс 36b). Попадания по цели проходят ARMOUR как обычно (урон, броня,
+ * БВ, коррозия); порог — итоговый урон попадания `dealtTotal = dealt + excess`. Если хотя бы одно
+ * попадание дало `dealtTotal ≥ 1`: весь урон атаки не засчитывается (`hitsDiscarded: true`),
+ * RIGHTEOUS-FURY не вызывается — ран, крита и гнева нет; счётчики коррозии и стёртая броня сохраняются
+ * (D-073 «в»); цель делает ОДИН средний (+0) тест Выносливости `+ (sturdy ? 20) + external` (D-069),
+ * провал → `prone: true`, `stunRounds: 1`. Ни одного `dealtTotal ≥ 1` — ничего. Попадание, остановленное
+ * укрытием, коррозии не вызывает (ARMOUR п. 0.2, кейс 41d). Без явных `zones` зона одиночного попадания —
+ * по перевёрнутому броску атаки (D-033).
+ * @rule OW-COMBAT-MANOEUVRES
+ * @param {{action: string, replaceAttack?: string, ws: number, attackMods: number, roll: number, weapon?: object, sb?: number, tb: number, pieces?: object[], zones?: string[], hits?: number, faces?: number[], corrosionRoll?: number, cover?: object|null, hit?: object, defender: object, toughRoll?: number, external?: number}} ctx
+ * @returns {{target: number, hit: boolean, hits: number, hitsDiscarded: boolean, prone: boolean, stunRounds: number, damage: object[], pieces?: object[], cover?: object, toughness?: object}}
+ * @throws {RangeError} `action` не standardAttack/charge; `replaceAttack`; `attackMods` не целое; зоны/грани не по контракту; `defender`/`toughRoll` при пробитии
+ */
+export function takedown(ctx) {
+  if (!ctx || typeof ctx !== "object") throw new RangeError("takedown: требуется объект ctx");
+  const { action } = ctx;
+  if (action !== "standardAttack" && action !== "charge") {
+    throw new RangeError(`takedown: action "${action}" — только melee standardAttack или charge (D-069)`);
+  }
+  if (ctx.replaceAttack !== undefined) throw new RangeError("takedown: replaceAttack несовместим с «Нокдауном» (ACTIONS п. 2.11)");
+  const ws = intGE(ctx.ws, "ws");
+  const attackMods = ctx.attackMods;
+  if (!Number.isInteger(attackMods)) throw new RangeError(`attackMods: ${attackMods} — требуется целое`);
+  const roll = intGE(ctx.roll, "roll", 1);
+  const target = ws + attackMods;
+  const test = resolveRolledTest(roll, target);
+  const hitCount = intGE(ctx.hits ?? 1, "hits", 1);
+  const out = { target, hit: test.success, hits: hitCount, hitsDiscarded: false, prone: false, stunRounds: 0, damage: [] };
+  if (!test.success) return out;
+  const weapon = ctx.weapon ?? {};
+  if (typeof weapon !== "object") throw new RangeError("weapon: требуется профиль оружия");
+  const tb = intGE(ctx.tb, "tb");
+  const zones = ctx.zones ?? [];
+  if (zones.length === 0) {
+    if (hitCount !== 1) throw new RangeError("zones: у нескольких попаданий — зона каждого (серию D-033 задаёт вызывающая цепочка атаки)");
+  } else if (zones.length !== hitCount) {
+    throw new RangeError("zones: по зоне на попадание");
+  }
+  const faces = ctx.faces ?? [];
+  if (faces.length !== 0 && faces.length !== hitCount) throw new RangeError("faces: по грани на попадание или пусто");
+  let pieces = ctx.pieces ?? [];
+  let cover = ctx.cover ?? null;
+  const damage = [];
+  for (let h = 0; h < hitCount; h += 1) {
+    const faceValue = faces.length !== 0 ? intGE(faces[h], `faces[${h}]`, 1) : rollFace(ctx.rng ?? Math.random, "rng");
+    const die = dieFromFace(weapon, faceValue);
+    const raw = rawDamage({ dice: [die], flat: weapon.flat ?? 0 });
+    const arm = resolveArmourHit({
+      zone: zones.length !== 0 ? zones[h] : zoneForNumber(reverseRoll(roll)),
+      raw: raw.raw,
+      tb,
+      hit: { penCover: 0, penArmour: 0, penArmourNoViscous: 0, ...(ctx.hit ?? {}), ...(weapon.corrosive === true ? { corrosive: true } : {}) },
+      pieces,
+      cover,
+      corrosionRoll: ctx.corrosionRoll,
+    });
+    pieces = arm.pieces;
+    cover = arm.cover;
+    damage.push({
+      zone: zones.length !== 0 ? zones[h] : zoneForNumber(reverseRoll(roll)),
+      face: faceValue,
+      raw: raw.raw,
+      dealt: arm.dealt,
+      dealtTotal: arm.dealtTotal,
+      stoppedByCover: arm.stoppedByCover === true,
+    });
+  }
+  out.pieces = pieces;
+  out.cover = cover;
+  out.damage = damage;
+  if (!damage.some((d) => d.dealtTotal >= 1)) return out; // ни одно попадание не дало dealtTotal ≥ 1 — ничего (п. 5.3)
+  out.hitsDiscarded = true; // весь урон атаки не засчитывается; коррозия/стёртая броня сохраняются (D-073 «в»)
+  const def = ctx.defender;
+  if (!def || typeof def !== "object" || !Number.isInteger(def.t)) throw new RangeError("defender: требуется {t, sturdy}");
+  const toughModifiers = [def.sturdy === true ? 20 : 0, ctx.external ?? 0];
+  const toughTarget = def.t + toughModifiers.reduce((a, b) => a + b, 0);
+  const toughRoll = intGE(ctx.toughRoll, "toughRoll", 1);
+  const toughness = resolveRolledTest(toughRoll, toughTarget);
+  out.toughness = { target: toughTarget, roll: toughRoll, success: toughness.success };
+  if (!toughness.success) {
+    out.prone = true;
+    out.stunRounds = 1;
+  }
+  return out;
+}

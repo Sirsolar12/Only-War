@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+.cache/
+
+# Node
+node_modules/
+
+# Скомпилированные компендиумы (LevelDB) — собираются из system/packs/_source
+system/packs/*
+!system/packs/_source/
+
+# Релизные сборки
+dist/
+*.zip
+
+# Редакторы и ОС
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
