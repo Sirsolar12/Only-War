@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-HIT-LOCATION
 title: Зона попадания (первое попадание)
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
-code: []
-tests: []
+code: [system/module/data/hit-location.mjs]
+tests: [tests/rules/hit-location.test.mjs]
 keywords: [поменять местами, зоны попадания, зону попадания]
 reviewed:
   - Only War — Книга правил/05 Таланты и особенности/Особенности/Природная броня (Х) (Natural Armour (X)).md   # очки брони на все зоны — карточка брони
@@ -112,3 +112,4 @@ depends: []
 ## Ловушки памяти
 - Таблица зон выглядит «общеизвестной», но в хранилище она была повреждена. Единственные основания — пример [Ц2] и подтверждение пользователя по PDF. Знание таблицы «из других игр» основанием не считается.
 - Последующие попадания очереди определяются не перестановкой, а Таблицей 8-2 (`OW-COMBAT-BURST-HITS`).
+- **Код** (фаза 4): `hit-location.mjs` — `reverseRoll`, `zoneForNumber` (Таблица 8-3 из сгенерированных данных), `hitLocation` (ровно один вход `roll` / `locationNumber` / `spray`; `calledZone` — объявленный выстрел). Кейсы 1–21 — `tests/rules/hit-location.test.mjs`.

@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-DAMAGE
 title: Бросок урона и его применение (броня, бронебойность, БВ)
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-087, PASS на 6563d78, 2026-12-05"
-code: []
-tests: []
+code: [system/module/data/damage.mjs]
+tests: [tests/rules/damage.test.mjs]
 keywords: [бронебойност, заменить количество урона, вычитает свой бонус выносливости]
 reviewed:
   - Only War — Книга правил/05 Таланты и особенности/02 Приобретение талантов.md   # сводная таблица талантов — карточки талантов
@@ -175,3 +175,4 @@ depends: [OW-COMBAT-HIT-LOCATION, OW-COMBAT-RIGHTEOUS-FURY]
 - **Verified** (Q-087, PASS на `6563d78`).
 - **Стык D-112 «а»** (2026-12-05, без смены статуса): пул `orderBonus` — к5 приказа священника (`OW-COMBAT-QUALITY-ONHIT` п. 4); проверяется в Q-099.
 - **Ревью Q-099** (стык D-112 «а», без смены статуса): шаг 1 — при `dicePools[replaceIndex] = 'orderBonus'` замена без `primitive`/`proven`; проверка длины `dicePools`; кейсы 18o–18p.
+- **Код** (фаза 4): `damage.mjs` — `replacedDieValue` (шаг 1), `rawDamage` (шаги 1–2, грани `faces` для гнева), `dealtDamage` (шаги 3–4), `attackDamage` (D-032: одна замена на атаку). Все кейсы — `tests/rules/damage.test.mjs`. Полная броня (покрытие, укрытие, коррозия, варп) — `OW-COMBAT-ARMOUR`.
