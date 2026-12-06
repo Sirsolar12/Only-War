@@ -381,10 +381,27 @@ test("OW-COMBAT-AMMO #29: мультимельта ПД → 2 full / пушка 
 
 test("OW-COMBAT-AMMO п. 3: reloadAdjust без шага — RangeError; с шагом применяется в порядке D-117", () => {
   assert.throws(() => reloadHalf({ weapon: lasgun, reloadAdjust: [{ add: 1 }] }), RangeError, "без шага");
+  assert.throws(() => reloadHalf({ weapon: lasgun, reloadAdjust: [null] }), RangeError, "Q-175 O2: null-элемент — RangeError, не TypeError");
   const r = reloadHalf({ weapon: lasgun, carefulCare: true, reloadAdjust: [{ step: "careful", add: -1, source: "modelX" }] });
   assert.deepEqual([r.type, r.halfActions], ["full", 2], "3 → 2 (после ухода)");
-  assert.deepEqual(r.grant, null, "итог равен профилю — гранта нет");
+  assert.deepEqual(r.grant, { kind: "typeOverride", id: "reload", item: "лазган М36", type: "full", source: "modelX" },
+    "Q-175 B1: скомпенсированный пример — шаг изменил n → грант с source");
   const r2 = reloadHalf({ weapon: laspistol, reloadAdjust: [{ step: "profile", add: 2, source: "modelY" }] });
   assert.deepEqual([r2.type, r2.halfActions], ["extended", 3], "1 → 3");
   assert.deepEqual(r2.grant, { kind: "typeOverride", id: "reload", item: "лазпистолет", type: "extended", halfActions: 3, source: "modelY" }, "грант от корректировки");
+});
+
+test("OW-COMBAT-AMMO Q-175 B1: компенсация уходом и «Ускорением» (лазган М36: 2 → 3 → 2) — грант выдаётся, source — последний изменивший шаг", () => {
+  const m36 = { id: "лазган М36", reload: "full" };
+  const r = reloadHalf({ weapon: m36, carefulCare: true, accelerated: true });
+  assert.deepEqual([r.halfActions, r.type], [2, "full"], "итог равен профилю");
+  assert.deepEqual(r.grant, { kind: "typeOverride", id: "reload", item: "лазган М36", type: "full", source: "accelerated" },
+    "B1: грант от последнего изменившего шага («Ускорение»), не null");
+  // без изменивших шагов гранта нет
+  assert.deepEqual(reloadHalf({ weapon: m36 }).grant, null, "B1: ни один шаг не менял — гранта нет");
+  const half = { id: "лазпистолет", reload: "half" };
+  assert.deepEqual(reloadHalf({ weapon: half, accelerated: true }).grant, null, "B1: «Ускорение» при n=1 не изменило (n>1 ? n−1 : n) — гранта нет");
+  // шаг 4 тоже ставит source
+  const rr = reloadHalf({ weapon: { id: "штурмовой", reload: "full" }, rapidReload: true });
+  assert.deepEqual(rr.grant, { kind: "typeOverride", id: "reload", item: "штурмовой", type: "half", source: "rapidReload" }, "B1: шаг 4 — источник «Быстрая»");
 });
