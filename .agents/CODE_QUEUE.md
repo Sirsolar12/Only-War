@@ -12,7 +12,7 @@
 **Пакет мелких правок из `.agents/BACKLOG.md`** (пункты «в работе»). Поведение, не названное ниже, не менять. К каждому пункту — тест или поправка теста.
 - **B-030** `fire.mjs`: `exposureDamage` — необязательный `ctx.burning` (состояние или `null`); непустое → `{ raw: 0, burnAP: 0, n: 0, burning: true }` (кейс 21g). JSDoc: `ignite` на провале при уже горящем — слияние без нового состояния (O3, поведение не меняется); `since` — необязательное поле (O4).
 - **B-032** `fire.mjs`: `directionD10` паники принимает `0` = 10, как `scatterDirection` (лучше — через неё; кейс 21h); грани урона к10 — по-прежнему 1–10. `quality-indirect.mjs`: `gmPenalties` попадают в `testModifiers` только при ¬`seesTarget` (O1, карточка п. 3).
-- **B-028** `conditions.mjs`: `startVacuum` — валидация `mode` до проверки `suitAir` (O5); JSDoc `breathHoldTick` — −10 усталости добавляет вызывающая сторона через `modifiers` (O3); тест: единицы `deathAt` фиксируются при запуске (O2, карточка п. 2).
+- **B-028** `conditions.mjs`: `startVacuum` — валидация `mode` до проверки `suitAir` (O5); JSDoc `breathHoldTick` — −10 усталости добавляет вызывающая сторона через `modifiers` (O3); тест: единицы `deathAt` фиксируются при запуске (O2, карточка п. 6, кейс 25d).
 - **B-025** `evasion.mjs`: дубликат `id` в `meleeWeapons` → `RangeError`; нецелая цель `evasionTest` → `RangeError`; JSDoc `defender.evasionBonus` — число.
 - **B-026** `manoeuvres.mjs` `knockDownTargets`: валидировать обе стороны `external` до ветвления.
 - **B-014** `tests/rules/manoeuvres.test.mjs`: тест «Финт» против беспомощной цели — заголовок `#7b`.
