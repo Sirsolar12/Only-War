@@ -1,20 +1,22 @@
 
 
-## T-005 · открыта
+## T-006 · открыта
 - Тип: сценарии
-- Карточка: `rules-spec/08-combat/OW-COMBAT-INITIATIVE.md` (сценарии полного раунда; модули ниже)
-- Снимок: `20a14330`
-- Ждёт: C-036, C-037
-- Файл тестов: `tests/scenarios/round.test.mjs`
-- Отчёт: `rules-spec/digests/2026-12-06-scenarios-round-T-005.md`
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CIRCUMSTANCES.md` (сценарии решений D-127/D-129; модули ниже)
+- Снимок: `75bda39b`
+- Ждёт: C-038, C-039
+- Файл тестов: `tests/scenarios/decisions.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-scenarios-decisions-T-006.md`
 
 ### Задание
-Сценарии **раунда боя целиком** — новые модули в связке со старыми.
-1. **Засада:** внезапность и раунд внезапности (INITIATIVE `surpriseRoundActors`, ACTIONS `effectiveSurprised`, +30 по захваченным п. 4.6, CIRCUMSTANCES `surpriseBonusApplied`), затем инициатива всех и порядок с ничьей (INITIATIVE `rollInitiative`, `initiativeOrder`).
-2. **Приказ «Огонь!»:** сержант отдаёт приказ товарищу (ORDERS `giveOrder`, CONTACT), выстрел с бонусом `fireOrder` (лучший, D-123 «а»; трассеры AMMO-SPECIAL), кость приказа в урон (`ceil(raw/2)`), укрытие и броня (ARMOUR).
-3. **Эффекты при попадании:** «Огненное» после урона с критом (ONHIT п. 1 — усталость крита до теста, `ignite` → FIRE), «Оглушающее» или «Опутывающее» по цели в стрелковой ячейке (отмена ямой по зоне, ONHIT п. 0).
-4. **Конец раунда:** снятие эффектов «до конца раунда» (INITIATIVE `endOfRound`), новый участник посреди раунда (`addParticipant`).
-- Модули: `initiative`, `actions`, `circumstances`, `orders`, `contact`, `ammo-special`, `quality-onhit`, `armour`, `damage`, `wounds`, `critical`, `fire`, `fatigue`, `conditions`.
+Сценарии **новых решений в связке модулей** (после кода C-038, C-039).
+1. **Беспомощная цель и приём:** финт против беспомощной — полная ничья, автоуспех у одной стороны → победа в MANOEUVRES; у обеих — до решения Мастера приём не вызывается (CIRCUMSTANCES п. 5, D-127 «г»).
+2. **Крит 8-17/10+** в серии «Вихря смерти» и на контроле сектора вне своего хода (ACTIONS, CRIT-IMPACT, AMMO — патрон доп. выстрела; D-129 «а»).
+3. **Раненый товарищ:** попадание по товарищу → `wounded` (DOUBLES-COMRADE), затем персонаж бежит — `COMRADE_WOUNDED`, контакт рвётся при уходе дальше радиуса; при «Движении» — следует (CONTACT, ORDERS; D-129 «б»).
+4. **Осечка и «Знаток стаб-оружия»:** тяжёлый стаббер, осечка, «Символ святости», свободная перезарядка `extended` сразу (JAMS, AMMO; D-129 «в»).
+5. **Навесной огонь по невидимой цели:** «Аккатран Mk III» — подавление −10, полное действие, расход очереди; смещение промахов (QUALITY-INDIRECT, ACTIONS, AMMO, SUPPRESSION; D-127 «л»).
+- Модули: `circumstances`, `manoeuvres`, `actions`, `crit-rows`, `ammo`, `jams`, `contact`, `orders`, `doubles-comrade`, `quality-indirect`, `suppression`.
 - **Решения:** D-013…D-129 — правила.
 
 Отчёт пиши строго в указанный файл.
+
