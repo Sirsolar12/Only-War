@@ -2829,11 +2829,12 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-166 · открыта
+## Q-166 · закрыта
 - Тип: короткая проверка правок карточек
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-ONHIT.md` (и ещё 1 карточка: `OW-COMBAT-QUALITY-USE`)
 - Снимок: `56419242`
 - Отчёт: `rules-spec/digests/2026-12-06-q160-card-fix-review-56419242.md`
+- Итог: rB `4f699e72@4665947`. По карточкам: QUALITY-USE — PASS → `verified`; QUALITY-ONHIT — замечания (цикл: `hit` после укрытия, а кость приказа п. 4 нужна до укрытия) → исправлено: два уровня `landed`/`hit`, кейсы 28j, 28k; проверка — Q-174.
 
 ### Задание
 **Повторное ревью (объём: только правки аналитика по Q-160)** — `git show 56419242 -- rules-spec/08-combat/OW-COMBAT-QUALITY-ONHIT.md rules-spec/08-combat/OW-COMBAT-QUALITY-USE.md`; отчёт Q-160 — `rules-spec/digests/2026-12-06-closing-review-use-onhit-fire-ebe543d.md`.
@@ -2932,12 +2933,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-172 · открыта
+## Q-172 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-AREA.md` (и ещё 1 карточка: `OW-COMBAT-CONDITIONS`)
 - Снимок: `71cfdeb`
 - Исполнитель: `arena/b2e1a170-only-war@3cdc71d (C-021)`, `arena/ed34ac10-only-war@76181cf (C-022)`
 - Отчёт: `rules-spec/digests/2026-12-06-area-conditions-code-review2-71cfdeb.md`
+- Итог: `bbf9a74a@40848b8`. По карточкам: QUALITY-AREA — PASS; CONDITIONS — PASS. O-A1, O-A2, O-C1 — косметика, без действий.
 
 ### Задание
 **Повторное ревью кода (объём: только исправления)** — по разделу «Ревью кода» этого файла.
@@ -2949,12 +2951,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-173 · открыта
+## Q-173 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CONTACT.md`
 - Снимок: `71cfdeb`
 - Исполнитель: `arena/b2e1a170-only-war@3cdc71d (C-023)`
 - Отчёт: `rules-spec/digests/2026-12-06-contact-code-review1-71cfdeb.md`
+- Итог: `bbf9a74a@40848b8`. PASS. O5 (ссылка INDIRECT на владельца контакта) — исправлено в карточке; O1–O4 — косметика, без действий.
 
 ### Задание
 **Ревью кода** — по разделу «Ревью кода» этого файла.
@@ -2962,6 +2965,54 @@
 2. Стыки: `actions.mjs` (бюджет товарища, `SAME_HALF`), `doubles-comrade.mjs` (`resolveDouble`, вход `comrades[].inContact`), `suppression.mjs`.
 3. Тесты `tests/rules/contact.test.mjs`: кейсы 1–26, 10a–10c, без подгонки.
 4. Допущения и формы выхода для ORDERS/INDIRECT — отчёт `rules-spec/digests/2026-12-06-code-contact-C-023.md`; согласуются ли они с карточками ORDERS (draft) и QUALITY-INDIRECT (`comradeAssist`, D-103 «в»).
+- **Решения:** D-013…D-125 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-174 · открыта
+- Тип: короткая проверка правок карточек
+- Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-ONHIT.md`
+- Снимок: `15ea19a`
+- Отчёт: `rules-spec/digests/2026-12-06-q166-card-fix-review-15ea19a.md`
+
+### Задание
+**Повторное ревью (объём: только правки аналитика)** — `git show 15ea19a -- rules-spec/08-combat/OW-COMBAT-QUALITY-ONHIT.md`. Блокер Q-166 (отчёт `rules-spec/digests/2026-12-06-q160-card-fix-review-56419242.md`): цикл «`hit` определяется после укрытия, а кость приказа п. 4 входит в `raw` до укрытия».
+1. П. 0: два уровня — `landed` (после уклонения и поля, до укрытия: кость приказа п. 4 и «Освященное» п. 9) и `hit` (после укрытия по итоговому `raw`: пп. 2–8). Нет ли нового цикла или расхождения с ARMOUR п. 0, шаг 2, D-043, D-047, D-112 «а», AREA пп. 0–1 (безуронные попадания, распыление без укрытия) и п. 1.4 (`holy` до шага 1).
+2. П. 4: условие кости приказа — `landed`. Кейсы 28j (кость пробивает укрытие, `dealt = 0`, тест возгорания есть) и 28k (итог ≤ `coverAP`, теста нет) — пересчитать.
+3. По 1 своему граничному примеру (например, распыление с приказом за укрытием — укрытие игнорируется). При PASS — `verified`.
+- **Решения:** D-013…D-125 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-175 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO.md`
+- Снимок: `15ea19a`
+- Исполнитель: `arena/ed34ac10-only-war@94a0287 (C-024)`
+- Отчёт: `rules-spec/digests/2026-12-06-ammo-code-review1-15ea19a.md`
+
+### Задание
+**Ревью кода** — по разделу «Ревью кода» этого файла.
+1. `system/module/data/ammo.mjs` против «Формализации» AMMO: расход по режимам (`ammoCost`, `MODE`), магазины и классы, `NO_AMMO`, `AMMO_TYPE`, перезарядка (полная / частичная / длительная, сигнал `completed` по ACTIONS п. 2, подпункт 6), «Быстрая перезарядка», «Ускорение перезарядки», спаренное, «Максимальный режим», «Регулировка мощности», «Перезарядка», ранцы, интегрированное, метательное.
+2. Стыки: `actions.mjs`, `jams.mjs`, `burst-hits.mjs`, `penetration.mjs`, `quality-area.mjs`, `two-weapon.mjs`, `suppression.mjs`; выход для `quality-indirect.mjs` (`shotsFired`) и для AMMO-SPECIAL (поле `special`, C-026).
+3. Тесты `tests/rules/ammo.test.mjs`: все кейсы карточки, без подгонки.
+4. Допущения и «Вопросы к карточке» — отчёт `rules-spec/digests/2026-12-06-code-ammo-C-024.md` (вопросы — уже B-031, оцени только, не сделано ли в коде решение там, где карточка молчит).
+- **Решения:** D-013…D-125 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-176 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-INDIRECT.md` (и ещё 1 карточка: `OW-COMBAT-UNARMED-GRAPPLE`)
+- Снимок: `15ea19a`
+- Исполнитель: `arena/b2e1a170-only-war@7073bde (C-025, C-027)`
+- Отчёт: `rules-spec/digests/2026-12-06-indirect-code-review1-15ea19a.md`
+
+### Задание
+**Ревью кода** — по разделу «Ревью кода» этого файла.
+1. **QUALITY-INDIRECT** (C-025, отчёт `rules-spec/digests/2026-12-06-code-quality-indirect-C-025.md`): `system/module/data/quality-indirect.mjs` против «Формализации»: рейтинг (D-103 «а», D-113), атака без известного положения, модификаторы теста (`testModifiers`, `gmPenalties`, ревью Q-117), точки падения и промахи (схема направлений D-119 «б», `Xк10` / `Xк5` с `comradeAssist`), «Бомбардир», осечка (`impacts = []`, ревью Q-108). Стыки: `quality-area.mjs`, `burst-hits.mjs`, `actions.mjs`, `jams.mjs`, `contact.mjs` (`inContact` для `comradeAssist`), `fire.mjs` (`directionD10`), `ammo.mjs` (`shotsFired`). Тесты — все кейсы.
+2. **UNARMED-GRAPPLE** (C-027, отчёт `rules-spec/digests/2026-12-06-code-q162-grapple-C-027.md`): тест кейса 21g — `use` по товарищу без `resolveVsComrade`/`comradeHit`; код не менялся.
+- **Вердикт — по каждой карточке отдельно.**
 - **Решения:** D-013…D-125 — правила.
 
 Отчёт пиши строго в указанный файл.
