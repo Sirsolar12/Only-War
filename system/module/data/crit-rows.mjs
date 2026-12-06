@@ -1,0 +1,126 @@
+/**
+ * Строки таблиц критического урона 8-7…8-22: выборка, «происходит описанное выше», привязка конечности,
+ * броски костей эффектов при наложении (OW-COMBAT-CRITICAL пп. 4–5; данные — карточки CRIT-*).
+ */
+import { ENERGY_ROWS } from "./crit-rows/energy.mjs";
+import { EXPLOSIVE_ROWS } from "./crit-rows/explosive.mjs";
+import { IMPACT_ROWS } from "./crit-rows/impact.mjs";
+import { RENDING_ROWS } from "./crit-rows/rending.mjs";
+
+const ROWS = { ...ENERGY_ROWS, ...EXPLOSIVE_ROWS, ...IMPACT_ROWS, ...RENDING_ROWS };
+const LIMB_TABLES = new Set(["table-8-7", "table-8-10", "table-8-11", "table-8-14", "table-8-15", "table-8-18", "table-8-19", "table-8-22"]);
+const ARM_TABLES = new Set(["table-8-7", "table-8-11", "table-8-15", "table-8-19"]);
+const ZONES = { arm: ["rightArm", "leftArm"], leg: ["rightLeg", "leftLeg"] };
+const NESTED = ["onFail", "onSuccess", "onTrue", "onFalse", "effects"];
+
+function expand(tableId, row) {
+  const data = ROWS[tableId];
+  if (!data) throw new RangeError(`нет построчных данных для ${tableId}`);
+  const list = data[row];
+  if (!list) throw new RangeError(`${tableId}: строка ${row} вне 1–10`);
+  const out = [];
+  for (const e of list) {
+    if (e.kind === "includesPrevious") {
+      if (row === 1) throw new RangeError(`${tableId}/1: «описанное выше» без предыдущей строки`);
+      out.push(...expand(tableId, row - 1));
+    } else out.push(e);
+  }
+  return out;
+}
+
+function bind(e, ctx) {
+  if (e.kind === "area" || e.kind === "hazard") return { ...e, source: "crit", origin: ctx.origin };
+  const o = { ...e, source: "crit", origin: ctx.origin };
+  if (o.limb === "hit") o.limb = ctx.zone;
+  if (o.hand === "hit") o.hand = ctx.zone;
+  for (const k of NESTED) if (Array.isArray(o[k])) o[k] = o[k].map((x) => bind(x, ctx));
+  if (Array.isArray(o.bands)) o.bands = o.bands.map((b) => ({ ...b, effects: b.effects.map((x) => bind(x, ctx)) }));
+  return o;
+}
+
+/**
+ * Эффекты строки таблицы (п. 5): упорядоченный список в порядке текста, `includesPrevious` раскрыт
+ * (эффекты предыдущей строки, затем новые), `limb: 'hit'` заменён зоной попадания, у каждого эффекта
+ * `source: 'crit'` и `origin: { tableId, row }`. Эффекты `area`/`hazard` касаются других — внутрь не заходит.
+ * @rule OW-COMBAT-CRITICAL
+ * @param {{tableId: string, row: number}} pick результат `critTable`
+ * @param {{zone?: string}} [opts] зона попадания (`rightArm` …) — обязательна для таблиц рук и ног
+ * @returns {object[]}
+ * @throws {RangeError} нет данных таблицы; строка вне 1–10; зона не подходит таблице
+ */
+export function critRowEffects({ tableId, row }, { zone } = {}) {
+  if (!Number.isInteger(row) || row < 1 || row > 10) throw new RangeError(`строка ${row} вне 1–10`);
+  let z = null;
+  if (LIMB_TABLES.has(tableId)) {
+    const allowed = ARM_TABLES.has(tableId) ? ZONES.arm : ZONES.leg;
+    if (!allowed.includes(zone)) throw new RangeError(`${tableId}: зона ${zone} — ожидается ${allowed.join(" / ")}`);
+    z = zone;
+  }
+  return expand(tableId, row).map((e) => bind(e, { zone: z, origin: { tableId, row } }));
+}
+
+const DICE = /^(\d+)к(5|10)(?:([+\-−])(\d+))?$/;
+
+/**
+ * Значение с костями (п. 4: бросается при наложении; к5 = к10 / 2 вверх, D-014).
+ * @rule OW-COMBAT-CRITICAL
+ * @param {number|string} amount число или «NкF±M» (F — 5 или 10)
+ * @param {() => number} d10 натуральный бросок к10 (1–10)
+ * @returns {number}
+ */
+export function rollAmount(amount, d10) {
+  if (Number.isInteger(amount)) return amount;
+  const m = typeof amount === "string" ? DICE.exec(amount) : null;
+  if (!m) throw new RangeError(`не кости: ${amount}`);
+  let sum = 0;
+  for (let i = 0; i < Number(m[1]); i++) {
+    const v = d10();
+    if (!Number.isInteger(v) || v < 1 || v > 10) throw new RangeError(`к10 вне 1–10: ${v}`);
+    sum += m[2] === "5" ? Math.ceil(v / 2) : v;
+  }
+  if (m[3]) sum += (m[3] === "+" ? 1 : -1) * Number(m[4]);
+  return sum;
+}
+
+const TIME_KEYS = ["rounds", "minutes", "hours", "days", "weeks"];
+
+function rollDuration(d, d10) {
+  if (d === undefined || typeof d === "string") return d;
+  if (Array.isArray(d?.firstOf)) return { firstOf: d.firstOf.map((x) => rollDuration(x, d10)) };
+  const key = TIME_KEYS.find((k) => Object.hasOwn(d, k));
+  if (key) return { [key]: rollAmount(d[key], d10) };
+  return d;
+}
+
+const CONDITIONAL = new Set(["testOrElse", "chance", "roll", "limbLossTest", "when"]);
+
+/**
+ * Бросить кости наложенного эффекта (`amount`, `value`, `metres`, `duration`), в порядке: amount/value/metres,
+ * затем срок. `fatigue.amount = 'knockbackCeil'` (8-12/2) остаётся — см. `knockbackFatigue`.
+ * `area`/`hazard` не трогает (их кости — у Мастера / карты). Условные эффекты сначала разрешить (`settleCritEffects`).
+ * @rule OW-COMBAT-CRITICAL
+ * @param {object} effect
+ * @param {() => number} d10
+ * @returns {object}
+ * @throws {RangeError} условный эффект; неверные кости
+ */
+export function rollEffectDice(effect, d10) {
+  if (CONDITIONAL.has(effect.kind)) throw new RangeError(`${effect.kind}: сначала разрешить ветви`);
+  if (effect.kind === "area" || effect.kind === "hazard") return effect;
+  const o = { ...effect };
+  for (const k of ["amount", "value", "metres"]) {
+    if (o[k] !== undefined && o[k] !== "knockbackCeil") o[k] = rollAmount(o[k], d10);
+  }
+  if (o.duration !== undefined) o.duration = rollDuration(o.duration, d10);
+  return o;
+}
+
+/**
+ * 8-12/2: уровни усталости за каждый **начатый** фактически пролетенный метр (D-123 «в»).
+ * @rule OW-COMBAT-CRIT-EXPLOSIVE
+ * @param {number} flown фактическая дистанция полёта, м (≥ 0, может быть дробной)
+ */
+export function knockbackFatigue(flown) {
+  if (typeof flown !== "number" || !Number.isFinite(flown) || flown < 0) throw new RangeError(`дистанция полёта: ${flown}`);
+  return Math.ceil(flown);
+}

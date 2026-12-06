@@ -4,8 +4,8 @@ title: Критические эффекты ударного урона — п�
 status: verified
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-084, PASS на d820e4b, 2026-12-05"
-code: []
-tests: []
+code: [system/module/data/crit-rows/impact.mjs, system/module/data/crit-rows.mjs]
+tests: [tests/rules/crit-rows.test.mjs]
 depends: [OW-COMBAT-CRITICAL, OW-COMBAT-FATIGUE, OW-CORE-DIFFICULTY, OW-CORE-MOVEMENT, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-DAMAGE, OW-COMBAT-HIT-LOCATION]
 keywords: [ударный критический, ударного критического, ударному критическому, ударным критическим]
 reviewed:
@@ -200,3 +200,4 @@ reviewed:
 - **Ревью 3** (Q-077): кейс 6 — явная потеря правой руки. Замечание 1 (ключ гранта с `instance`) исправлено в `OW-COMBAT-ACTIONS` (кейс 53m), замечание 2 (пример 8-15/8 в фильтре «Долга») — в `OW-COMBAT-CRITICAL` п. 6 «б» (Q-081).
 - **Verified** (Q-084, PASS на `d820e4b`).
 - **D-118** (после ревью): 8-17/9 — штраф на 1 раунд (D-118 «а»); направление «от атакующего» в 8-15/6, 8-17/5, 8-17/6 задано текстом, D-118 «б» его не меняет.
+- **Код** (Q-139): строки — `system/module/data/crit-rows/impact.mjs` (данные по словарю CRITICAL п. 5; условия строк — `when`), выборка и кости — `crit-rows.mjs`; тесты — `tests/rules/crit-rows.test.mjs`. Статус остаётся `verified` до применения эффектов к персонажу.

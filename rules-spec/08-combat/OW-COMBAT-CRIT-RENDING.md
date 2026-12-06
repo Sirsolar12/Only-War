@@ -4,8 +4,8 @@ title: Критические эффекты режущего урона — п�
 status: verified
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-083, PASS на d820e4b, 2026-12-05"
-code: []
-tests: []
+code: [system/module/data/crit-rows/rending.mjs, system/module/data/crit-rows.mjs]
+tests: [tests/rules/crit-rows.test.mjs]
 depends: [OW-COMBAT-CRITICAL, OW-COMBAT-FATIGUE, OW-CORE-DIFFICULTY, OW-CORE-MOVEMENT, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-DAMAGE, OW-COMBAT-ARMOUR]
 keywords: [резаного критического, режущего критического, резаный критический, режущий критический]
 reviewed:
@@ -204,3 +204,4 @@ reviewed:
 - **Ревью 2** (Q-076, два отчёта): кейс 20 — явная потеря левой ноги. Блокирующее замечание (пример 8-22/8 в фильтре «Долга» ядра) исправлено в `OW-COMBAT-CRITICAL` п. 6 «б» (Q-081).
 - **Verified** (Q-083, PASS на `d820e4b`).
 - **D-118** (после ревью): 8-19/10+ — случайная цель равновероятно из персонажей в радиусе 2к10 м (кейс 4d).
+- **Код** (Q-139): строки — `system/module/data/crit-rows/rending.mjs` (данные по словарю CRITICAL п. 5; условия строк — `when`), выборка и кости — `crit-rows.mjs`; тесты — `tests/rules/crit-rows.test.mjs`. Статус остаётся `verified` до применения эффектов к персонажу.

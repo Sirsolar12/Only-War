@@ -9,7 +9,7 @@ const CATEGORY = {
   stun: "stun",
   prone: "condition", blind: "condition", deaf: "condition", bleeding: "condition", unconscious: "condition",
   ignite: "ignite",
-  limbUseless: "limb", limbBroken: "limb",
+  limbUseless: "limb", limbBroken: "limb", handOccupied: "limb",
   amputation: "limbLoss",
   charDamage: "char", charLoss: "char", charHalve: "char", charSet: "char",
   testPenalty: "penalty",
@@ -21,7 +21,7 @@ const CATEGORY = {
   area: "area", hazard: "area",
   narrative: null,
 };
-const CONDITIONAL = new Set(["testOrElse", "chance", "roll", "limbLossTest"]);
+const CONDITIONAL = new Set(["testOrElse", "chance", "roll", "limbLossTest", "when"]);
 
 /**
  * Категория эффекта словаря п. 5 (для фильтров п. 6). Условные эффекты категории не имеют — фильтруются по ветвям.
@@ -41,13 +41,20 @@ export function effectCategory(effect) {
  * `limbLossTest`: провал — `amputation { part }`, успех — процедура «Бесполезных конечностей» (`limbUseless`) и `onSuccess`.
  * `chance`: выпал — `effects`, не выпал — ничего. `roll`: одна ветвь на полосу.
  */
+function carry(e) {
+  const o = {};
+  for (const k of ["limb", "source", "origin"]) if (e[k] !== undefined) o[k] = e[k];
+  return o;
+}
+
 function branchesOf(e) {
   switch (e.kind) {
     case "testOrElse": return { onFail: e.onFail ?? [], onSuccess: e.onSuccess ?? [] };
+    case "when": return { onTrue: e.onTrue ?? [], onFalse: e.onFalse ?? [] };
     case "limbLossTest":
       return {
-        onFail: e.onFail ?? [{ kind: "amputation", part: e.part }],
-        onSuccess: e.expanded ? (e.onSuccess ?? []) : [{ kind: "limbUseless", part: e.part, source: "limbLossTest" }, ...(e.onSuccess ?? [])],
+        onFail: e.onFail ?? [{ kind: "amputation", part: e.part, ...carry(e) }],
+        onSuccess: e.expanded ? (e.onSuccess ?? []) : [{ kind: "limbUseless", part: e.part, ...carry(e), via: "limbLossTest" }, ...(e.onSuccess ?? [])],
       };
     case "chance": return { effects: e.effects ?? [] };
     case "roll": return Object.fromEntries((e.bands ?? []).map((b, i) => [`band${i}`, b.effects ?? []]));
@@ -58,6 +65,7 @@ function branchesOf(e) {
 function rebuild(e, br) {
   switch (e.kind) {
     case "testOrElse": return { ...e, onFail: br.onFail, onSuccess: br.onSuccess };
+    case "when": return { ...e, onTrue: br.onTrue, onFalse: br.onFalse };
     case "limbLossTest": return { ...e, onFail: br.onFail, onSuccess: br.onSuccess, expanded: true };
     case "chance": return { ...e, effects: br.effects };
     case "roll": return { ...e, bands: e.bands.map((b, i) => ({ ...b, effects: br[`band${i}`] })) };
@@ -107,7 +115,7 @@ export function filterCritEffects(effects, f = {}) {
 
 /**
  * Разрешить условные эффекты: `decide(effect)` возвращает исход (`testOrElse`/`limbLossTest` — `{ success }`,
- * `chance` — `{ hit }`, `roll` — `{ value }`); остаётся плоский список наложенных эффектов в порядке строки.
+ * `chance` — `{ hit }`, `roll` — `{ value }`, `when` — `{ holds }`); остаётся плоский список наложенных эффектов в порядке строки.
  * Применять к результату `filterCritEffects` — тогда условные эффекты без содержимого не бросаются.
  * @rule OW-COMBAT-CRITICAL
  * @param {object[]} effects
@@ -125,6 +133,9 @@ export function settleCritEffects(effects, decide) {
     if (e.kind === "testOrElse" || e.kind === "limbLossTest") {
       if (typeof r?.success !== "boolean") throw new RangeError(`${e.kind}: нужен исход { success }`);
       chosen = r.success ? br.onSuccess : br.onFail;
+    } else if (e.kind === "when") {
+      if (typeof r?.holds !== "boolean") throw new RangeError(`when(${e.cond}): нужен исход { holds }`);
+      chosen = r.holds ? br.onTrue : br.onFalse;
     } else if (e.kind === "chance") {
       if (typeof r?.hit !== "boolean") throw new RangeError("chance: нужен исход { hit }");
       chosen = r.hit ? br.effects : [];
@@ -255,4 +266,20 @@ export function effectiveInstances(instances, clock) {
     const g = exclusiveGroup(i);
     return !g || lastOfGroup.get(g) === i;
   });
+}
+
+/**
+ * Смерть от строки (п. 7): есть ли среди наложенных (уже разрешённых) эффектов `death`; источник — `origin`
+ * первого такого эффекта. Спасение (очко судьбы и т. п.) — вне этой функции.
+ * @rule OW-COMBAT-CRITICAL
+ * @param {object[]} settled результат `settleCritEffects`
+ * @returns {{died: boolean, source: object|null}}
+ * @throws {RangeError} в списке остался условный эффект
+ */
+export function critDeath(settled) {
+  for (const e of settled) {
+    if (CONDITIONAL.has(e.kind)) throw new RangeError(`${e.kind}: сначала разрешить ветви`);
+    if (e.kind === "death") return { died: true, source: e.origin ?? null };
+  }
+  return { died: false, source: null };
 }

@@ -4,8 +4,8 @@ title: Критические эффекты взрывного урона — �
 status: verified
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-080, PASS на 55ca930, 2026-12-05"
-code: []
-tests: []
+code: [system/module/data/crit-rows/explosive.mjs, system/module/data/crit-rows.mjs]
+tests: [tests/rules/crit-rows.test.mjs]
 depends: [OW-COMBAT-CRITICAL, OW-COMBAT-FATIGUE, OW-CORE-DIFFICULTY, OW-CORE-MOVEMENT, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-DAMAGE]
 keywords: [взрывной критический, взрывного критического, взрывному критическому, взрывным критическим]
 reviewed:
@@ -202,3 +202,4 @@ reviewed:
 - **D-119**: ориентация схемы для `knockback { random }` — «2» — куда обращён отбрасываемый.
 - **Ревью Q-119**: 8-12/2 — усталость за фактически пролетенные метры (стена обрывает полёт).
 - **Ревью Q-132**: 8-12/2 — усталость `ceil(flown)` (D-123 «в»), ловушка памяти согласована, кейсы 7a, 7b.
+- **Код** (Q-139): строки — `system/module/data/crit-rows/explosive.mjs` (данные по словарю CRITICAL п. 5; условия строк — `when`), выборка и кости — `crit-rows.mjs`; тесты — `tests/rules/crit-rows.test.mjs`. Статус остаётся `verified` до применения эффектов к персонажу.

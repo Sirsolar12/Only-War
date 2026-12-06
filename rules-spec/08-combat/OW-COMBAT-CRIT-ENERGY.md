@@ -4,8 +4,8 @@ title: Критические эффекты энергетического ур
 status: verified
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-064 / ревью 2, PASS на c1121b9, 2026-12-05"
-code: []
-tests: []
+code: [system/module/data/crit-rows/energy.mjs, system/module/data/crit-rows.mjs]
+tests: [tests/rules/crit-rows.test.mjs]
 depends: [OW-COMBAT-CRITICAL, OW-COMBAT-FATIGUE, OW-CORE-DIFFICULTY, OW-CORE-MOVEMENT, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES]
 keywords: [энергетический критический, энергетического критического, энергетическому критическому, энергетическим критическим]
 reviewed:
@@ -184,3 +184,4 @@ reviewed:
 - **После снимка Q-064** (D-094 «а», ревью Q-070 RENDING): потеря конечности, описанная текстом как уже случившаяся, записывается при любом исходе и вместе со смертью — 8-7/10+, 8-10/9, 8-10/10+; кейс 15. Повторная проверка — Q-074.
 - **Verified** (Q-074, PASS на `456f7c5`).
 - **D-119**: 8-9/10+ — ориентация схемы направлений, «2» — куда был обращён персонаж.
+- **Код** (Q-139): строки — `system/module/data/crit-rows/energy.mjs` (данные по словарю CRITICAL п. 5; условия строк — `when`), выборка и кости — `crit-rows.mjs`; тесты — `tests/rules/crit-rows.test.mjs`. Статус остаётся `verified` до применения эффектов к персонажу.
