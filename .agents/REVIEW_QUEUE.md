@@ -2543,12 +2543,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-149 · открыта
+## Q-149 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-SUPPRESSION.md`
 - Снимок: `1fe6af4`
 - Исполнитель: `arena/b2e1a170-only-war@a69fe2c (C-004)`
 - Отчёт: `rules-spec/digests/2026-12-06-suppression-code-review1-1fe6af4.md`
+- Итог: `bbf9a74a@a63aa6e`. PASS; 12 допущений C-004 приняты.
 
 ### Задание
 **Ревью кода** — по разделу «Ревью кода» этого файла.
@@ -2559,12 +2560,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-150 · открыта
+## Q-150 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-BURST-HITS.md`
 - Снимок: `1fe6af4`
 - Исполнитель: `arena/b2e1a170-only-war@a69fe2c (C-005)`
 - Отчёт: `rules-spec/digests/2026-12-06-q143-fix-code-review2-1fe6af4.md`
+- Итог: `bbf9a74a@a63aa6e`. PASS: B1, B2, B5 и эффекты хода при `ok:false` исправлены, тесты — настоящие регрессии.
 
 ### Задание
 **Повторное ревью кода** (объём — только исправления): блокеры Q-143 B1, B2, B5 и замечание про эффекты хода при `ok: false`. Отчёт исполнителя — `rules-spec/digests/2026-12-06-code-q143-burst-stun-C-005.md`; исходный отчёт — `rules-spec/digests/2026-12-06-actions-burst-code-review1-9da250d.md`.
@@ -2575,12 +2577,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-151 · открыта
+## Q-151 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md`
 - Снимок: `1fe6af4`
 - Исполнитель: `arena/ed34ac10-only-war@5c83b24 (C-007, C-008)`
 - Отчёт: `rules-spec/digests/2026-12-06-q140-142-fix-code-review-1fe6af4.md`
+- Итог: `bbf9a74a@a63aa6e`. PASS: CRITICAL пп. 4–5, ARMOUR п. 5, заметки Q-142; перевод CRITICAL и CRIT-EXPLOSIVE в `implemented` подтверждён.
 
 ### Задание
 **Повторное ревью кода** (объём — исправления C-007, C-008). Карточки: CRITICAL, CRIT-EXPLOSIVE, ARMOUR. Отчёты исполнителя — `rules-spec/digests/2026-12-06-code-q140-crit-effects-C-007.md`, `rules-spec/digests/2026-12-06-code-q141-armour-corrosion-C-008.md`.
@@ -2591,14 +2594,75 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-152 · открыта
+## Q-152 · закрыта
 - Тип: короткая проверка правки verified-карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-JAMS.md`
 - Снимок: `1fe6af4`
 - Отчёт: `rules-spec/digests/2026-12-06-q147-card-fix-review-1fe6af4.md`
+- Итог: rB `4f699e72@4f64161`. Замечание: у приказа «Чти оружие своё» товарищ слышит отдающего приказ, а не владельца оружия → JAMS п. 4, кейс 74a. Повтор — Q-153.
 
 ### Задание
 Проверить только правки JAMS по Q-147 (`git show 1fe6af4 -- rules-spec/08-combat/OW-COMBAT-JAMS.md`): п. 1 — шаги качества пропускаются для оружия ББ (`weapon.melee`), [Ц6]–[Ц8]; п. 4 — обязательный `sameSquad` у метода `order`, [Ц20]; кейсы 73, 74. Статус карточки не менять.
+- **Решения:** D-013…D-125 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-153 · открыта
+- Тип: короткая проверка правки verified-карточки
+- Карточка: `rules-spec/08-combat/OW-COMBAT-JAMS.md`
+- Снимок: `475f56f`
+- Отчёт: `rules-spec/digests/2026-12-06-q152-card-fix-review-475f56f.md`
+
+### Задание
+Проверить только правку JAMS п. 4 `order` по Q-152 (`git show 475f56f -- rules-spec/08-combat/OW-COMBAT-JAMS.md`): расстояние — до владельца оружия, слышимость — отдающего приказ, `sameSquad` — своё оружие или бойца своего отделения; кейс 74a; ЩЧ с. 89–90. Статус карточки не менять.
+- **Решения:** D-013…D-125 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-154 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-MANOEUVRES.md`
+- Снимок: `475f56f`
+- Исполнитель: `arena/ed34ac10-only-war@f0eea7c (C-009)`
+- Отчёт: `rules-spec/digests/2026-12-06-manoeuvres-code-review1-475f56f.md`
+
+### Задание
+**Ревью кода** — по разделу «Ревью кода» этого файла.
+1. `system/module/data/manoeuvres.mjs` против «Формализации» MANOEUVRES: адаптер состязательного теста (п. 0), «Финт» (D-066, D-069), «Манёвр», «Сбивание с ног» (цели, урон безоружного удара, гнев), «Оглушение» (одно попадание, D-069; дубль — `resolveDouble`), «Нокдаун».
+2. Стыки: `actions.mjs` (`attackTestModifiers('stun')`, `validateTurn`), `armour.mjs`, `damage.mjs`, `doubles-comrade.mjs`.
+3. Тесты `tests/rules/manoeuvres.test.mjs`: кейсы 1–42 с подкейсами, нет подгонки.
+4. Допущения исполнителя — отчёт `rules-spec/digests/2026-12-06-code-manoeuvres-C-009.md` (8 пунктов); особо — №2 (компенсация −20 при «Нокдауне» внутри модуля) и №1 (профиль безоружного удара входом до UNARMED-GRAPPLE).
+- **Решения:** D-013…D-125 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-155 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-DAMAGE.md`
+- Снимок: `475f56f`
+- Исполнитель: `arena/b2e1a170-only-war@497157d (C-011)`
+- Отчёт: `rules-spec/digests/2026-12-06-quality-damage-code-review1-475f56f.md`
+
+### Задание
+**Ревью кода** — по разделу «Ревью кода» этого файла.
+1. `system/module/data/quality-damage.mjs` против «Формализации» QUALITY-DAMAGE (пп. 0–6): броски и отбрасывание костей, замена кости (п. 4), «Точное» (п. 5), «Разящее», стыки с `damage.mjs`, `righteous-fury.mjs`, `critical.mjs`.
+2. Тесты `tests/rules/quality-damage.test.mjs`: кейсы 1–28h, нет подгонки; кейс 28c (замена не проверяется — отчёт исполнителя) — достаточно ли.
+3. Допущения исполнителя — отчёт `rules-spec/digests/2026-12-06-code-quality-damage-C-011.md` (6 пунктов); особо №3 (сумма костей «Точного» через `flat`).
+- **Решения:** D-013…D-125 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-156 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-ACTIONS.md`
+- Снимок: `475f56f`
+- Исполнитель: `arena/b2e1a170-only-war@497157d (C-006); arena/ed34ac10-only-war@f0eea7c (C-015)`
+- Отчёт: `rules-spec/digests/2026-12-06-q143-b3b4-crit-tests-code-review-475f56f.md`
+
+### Задание
+**Повторное ревью кода** (объём — только исправления и новые тесты).
+1. C-006 — блокеры Q-143 B3, B4: протокол `aimAfter` для пары (ACTIONS п. 4.2, кейс 53z), подтипы `evasion` по умению (`subtypesBySkill`, `catalogSubtypes`, кейс 53z2), учтены ли все потребители каталога. Отчёт — `rules-spec/digests/2026-12-06-code-q143-aim-parry-C-006.md`.
+2. C-015 — новые тесты CRIT-ENERGY 3, 16; CRIT-IMPACT 14b; CRIT-RENDING 4b, 4d, 7, 10 (`tests/rules/crit-rows.test.mjs`): ожидания из карточек; оправдан ли перевод трёх карточек в `implemented` и правка их поля `code`. Отчёт — `rules-spec/digests/2026-12-06-code-crit-rows-coverage-C-015.md`.
 - **Решения:** D-013…D-125 — правила.
 
 Отчёт пиши строго в указанный файл.

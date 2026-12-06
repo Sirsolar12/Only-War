@@ -129,13 +129,14 @@
 - **B5** `burstZones`: `rng()` не конечное или вне [0, 1) → `RangeError`; `first` — только собственный ключ таблицы зон (`Object.hasOwn`), иначе `RangeError`. Тесты: `NaN`, границы 0 / 0.5 / 1, `first: 'toString'`.
 - Замечание: `validateTurn` при `ok: false` не выдаёт эффектов хода (`evasionBonus`, `allOut`, `defensiveStance`) — как уже сделано для `delayedHalf`; тест отказа.
 
-## C-006 · открыта
+## C-006 · закрыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-ACTIONS.md`
 - Снимок: `d86f5b0`
 - Ждёт: Q-145, C-005
 - Модуль: `system/module/data/actions.mjs`, тесты `tests/rules/actions.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q143-aim-parry-C-006.md`
+- Итог: импортировано из `arena/b2e1a170-only-war@497157d` в `475f56f`; повторное ревью — Q-156.
 
 ### Задание
 **Исправления по Q-143**, блокеры B3 и B4, по контрактам, которые аналитик дописал в ACTIONS (D-125 «в»).
@@ -175,12 +176,13 @@
 - Q-142 №1: автономный `coverAt` без `hit.penCover` → `RangeError` (как в `resolveArmourHit`, D-054, кейс 68d).
 - Q-142 №2: тест неизменяемости входа `resolveArmourHit` (снимок `pieces`/`cover` до и после коррозийного попадания с износом).
 
-## C-009 · открыта
+## C-009 · закрыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-MANOEUVRES.md`
 - Снимок: `1ce5b7a`
 - Модуль: `system/module/data/manoeuvres.mjs`, тесты `tests/rules/manoeuvres.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-manoeuvres-C-009.md`
+- Итог: импортировано из `arena/ed34ac10-only-war@f0eea7c` (без PDF из корня); ревью кода — Q-154.
 
 ### Задание
 Реализовать карточку `OW-COMBAT-MANOEUVRES` целиком (все пункты «Формализации», все кейсы) по «Порядку для исполнителя». Маршрутизация приёмов в ходе уже есть в `validateTurn` (`actions.mjs`); здесь — исходы приёмов. «Оглушение» — ровно одно попадание (п. 4.3, D-069).
@@ -196,13 +198,14 @@
 ### Задание
 Реализовать карточку `OW-COMBAT-UNARMED-GRAPPLE` целиком по «Порядку для исполнителя». Исходы приёмов — из `manoeuvres.mjs` (C-009), состязательные тесты — `dice/opposed.mjs`.
 
-## C-011 · открыта
+## C-011 · закрыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-DAMAGE.md`
 - Снимок: `1ce5b7a`
 - Ждёт: C-007
 - Модуль: `system/module/data/quality-damage.mjs`, тесты `tests/rules/quality-damage.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-quality-damage-C-011.md`
+- Итог: импортировано из `arena/b2e1a170-only-war@497157d`; ревью кода — Q-155.
 
 ### Задание
 Реализовать карточку `OW-COMBAT-QUALITY-DAMAGE` целиком по «Порядку для исполнителя». Стыки — `damage.mjs`, `righteous-fury.mjs`, `critical*.mjs` (после C-007 — с обязательными `apply` и `applicationId`).
@@ -233,7 +236,7 @@
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-JAMS.md`
 - Снимок: `1fe6af4`
-- Ждёт: Q-152
+- Ждёт: Q-153
 - Модуль: `system/module/data/jams.mjs`, тесты `tests/rules/jams.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q147-jams-C-014.md`
 
@@ -241,15 +244,17 @@
 **Исправления по Q-147** (отчёт `rules-spec/digests/2026-12-06-jams-code-review1-1ce5b7a.md`, раздел 6), по уточнённой карточке JAMS:
 - п. 1: для оружия ББ (`weapon.melee: true`; `resolveJam` с `kind: 'melee'` передаёт признак сам) шаги качества 1–3 пропускаются — кейс 73;
 - п. 4: метод `order` требует `sameSquad` (bool, обязателен; `false` → `REQUIREMENT`; отсутствует → `RangeError`) — кейс 74;
+- п. 4 (уточнено по Q-152): `comradeDistance` — до владельца оружия, `comradeHears` — товарищ слышит отдающего приказ; кейс 74a;
 - опечатка в тексте ошибки `sprayJamFaces` («чёрный прометий»).
 Запись «Код» карточки — дописать.
 
-## C-015 · открыта
+## C-015 · закрыта
 - Тип: тесты по карточкам
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRIT-ENERGY.md`
 - Снимок: `1fe6af4`
 - Модуль: `tests/rules/crit-rows.test.mjs` (и при необходимости `system/module/data/crit-rows/*.mjs`)
 - Отчёт: `rules-spec/digests/2026-12-06-code-crit-rows-coverage-C-015.md`
+- Итог: импортировано из `arena/ed34ac10-only-war@f0eea7c`; CRIT-ENERGY/IMPACT/RENDING → `implemented`; ревью — Q-156.
 
 ### Задание
 **Покрыть тестами непокрытые кейсы строк критов** (аудит C-007): CRIT-ENERGY 3, 16; CRIT-IMPACT 14b; CRIT-RENDING 4b, 4d, 7, 10. Ожидания — дословно из таблиц карточек.
