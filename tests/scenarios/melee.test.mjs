@@ -123,7 +123,7 @@ test("SCN-T-002-3: парное оружие, уклонение от перво
   assert.deepEqual(applyDamage(wounds(), d.armour.dealtTotal), wounds(1));
 });
 
-test("SCN-T-002-4: захват, урон и освобождение усталой жертвы", { todo: "T-002/4: стык усталости — цель 35 и 3 СУ вместо 25 и 2 СУ, см. отчёт" }, () => {
+test("SCN-T-002-4: захват, урон и освобождение усталой жертвы", () => {
   assert.equal(meeting(), true);
   const actions = [{ id: "standardAttack", mode: "melee", grapple: true }];
   assert.equal(validateTurn({ actions }).ok, true);

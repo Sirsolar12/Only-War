@@ -751,3 +751,36 @@ test("OW-COMBAT-UNARMED-GRAPPLE ошибки данных (п. 4.0, п. 4.1, п.
   assert.deepEqual(resolveVsComrade({ success: false, dos: 0, bonus: 3, roll: 50 }),
     { winner: null, outcome: "bothFailed" }, "resolveVsComrade: провал — bothFailed, ничьей не бывает");
 });
+
+/* ───────────── сценарии T-002 №4 (C-034): external сторон теста захвата (п. 0) ───────────── */
+
+test("OW-COMBAT-UNARMED-GRAPPLE #50a (T-002): escape усталой жертвы — self.external −10 → цель 25, 2 СУ; контролирующий 60, 1 СУ; захват прекращён, грант", () => {
+  const g = { controllerId: "vet", victimId: "guard", victimProneByThrow: false };
+  const escaped = victimAction({ kind: "escape", grapple: g,
+    self: { char: 35, roll: 12, size: 4, external: -10 }, // гвардеец — жертва, усталость 2 (−10)
+    other: { char: 60, roll: 55, size: 4, external: 0 }, chosen: { id: "move" } });
+  assert.deepEqual([escaped.selfTarget, escaped.otherTarget], [25, 60], "50a: цель жертвы 35 − 10 = 25, контролирующего 60");
+  assert.deepEqual([escaped.result, escaped.winnerDos, escaped.ended], ["attackerWon", 2, "escaped"], "50a: 2 СУ против 1 СУ — жертва освободилась");
+  assert.deepEqual(escaped.grant, { kind: "extraAction", source: "grappleEscape", id: "move", type: "half", subtypes: ["move"], outsideBudget: true }, "50a: грант частичного действия");
+});
+
+test("OW-COMBAT-UNARMED-GRAPPLE T-002: external — по умолчанию 0, в обеих сторонах controllerAction и slip; нецелое — RangeError; предел ±60 (D-016)", () => {
+  const g = { controllerId: "vet", victimId: "guard", victimProneByThrow: false };
+  const noExt = victimAction({ kind: "escape", grapple: g,
+    self: { char: 35, roll: 12, size: 4 }, other: { char: 60, roll: 55, size: 4 }, chosen: { id: "move" } });
+  assert.deepEqual([noExt.selfTarget, noExt.otherTarget], [35, 60], "external по умолчанию 0 — цели чистые");
+  const ctrl = controllerAction({ kind: "throw", grapple: g,
+    self: { char: 60, roll: 20, size: 4, external: 10 }, other: { char: 35, roll: 45, size: 4, external: -20 } });
+  assert.deepEqual([ctrl.selfTarget, ctrl.otherTarget], [70, 15], "controllerAction: external обеих сторон — в том числе сопротивление жертвы");
+  const slip = victimAction({ kind: "slip", grapple: g,
+    self: { ag: 35, rank: 1, roll: 8, external: -10 }, chosen: { id: "move" } });
+  assert.deepEqual([slip.target, slip.result, slip.ended], [25, "win", "escaped"], "slip: self.external −10 → цель 25, успех");
+  assert.throws(() => victimAction({ kind: "escape", grapple: g,
+    self: { char: 35, roll: 12, size: 4, external: -10.5 }, other: { char: 60, roll: 55, size: 4 } }), RangeError, "нецелое self.external — RangeError");
+  assert.throws(() => controllerAction({ kind: "damage", grapple: g,
+    self: { char: 60, roll: 20, size: 4 }, other: { char: 35, roll: 45, size: 4, external: "устал" } }), RangeError, "other.external не число — RangeError");
+  assert.throws(() => victimAction({ kind: "slip", grapple: g, self: { ag: 35, rank: 0, roll: 8, external: 1.5 } }), RangeError, "slip: нецелое external — RangeError");
+  const capped = victimAction({ kind: "escape", grapple: g,
+    self: { char: 35, roll: 50, size: 4, external: -70 }, other: { char: 60, roll: 55, size: 4 }, chosen: { id: "move" } });
+  assert.deepEqual(capped.selfTarget, -25, "предел ±60 (D-016): сумма −70 → −60, цель 35 − 60 = −25");
+});
