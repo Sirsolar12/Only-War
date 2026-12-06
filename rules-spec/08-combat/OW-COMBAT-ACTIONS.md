@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-ACTIONS
 title: Боевые действия — типы, подтипы, экономия хода, модификаторы теста атаки, число попаданий
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-090 / ревью 18, PASS на 273c784, 2026-12-05"
-code: []
-tests: []
+code: [system/module/data/actions.mjs]
+tests: [tests/rules/actions.test.mjs]
 depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-CORE-MOVEMENT, OW-COMBAT-BURST-HITS, OW-COMBAT-HIT-LOCATION, OW-COMBAT-ARMOUR]
 keywords: [действие подтипа, одно действие реакции, разных частичных действия, Действия в бою]
 reviewed:
@@ -742,3 +742,8 @@ reviewed:
 - **Ревью 18** (Q-090): PASS на `273c784` без замечаний; `verified_by` обновлён.
 - **Уточнение** (Q-121): п. 4.6 — бонус внезапности только незахваченному атакующему; согласовано с INITIATIVE п. 1, кейс 16.
 - **Ревью Q-136**: п. 4.6 — элемент `{ source: 'surprise' }` передаётся в CIRCUMSTANCES как `surpriseBonusApplied` (беззаботность при отсутствии бонуса внезапности действует).
+- **Код** (фаза 4): `actions.mjs` — `ACTION_CATALOG` (п. 1), `validateTurn` (п. 2: ошибки правил — `{ code, index? }`, ошибки данных — `RangeError`), `useDelayedAction` (п. 8), `effectiveSurprised`, `canReact` / `spendReaction` / `reactionRoundStart` / `reactionOwnTurnStart` (п. 3), `attackTestModifiers` и `aimAfter` (п. 4, п. 4.2 / п. 5 — прицел и контроль сектора), `canUseAction` (п. 5), `actionHits` (п. 6). Все кейсы — `tests/rules/actions.test.mjs`. Допущения кода (не противоречат карточке, но ею не названы — на ревью):
+  - выход `validateTurn` дополнен эффектами хода: `delayedHalf`, `evasionBonus` (+10 «Осторожной атаки»), `allOut`, `defensiveStance` — входы состояния `canReact`;
+  - состояние реакций: `{ normalUsed, usedExtra[], evadedAttacks[], defensiveStance, allOut, ownTurn, ownTurnDone, … }`; права `extraEvasion` различаются по `source` (два гранта `extraEvasion` с одним `source` — `RangeError`); «первым — сгорающее раньше»: если свой ход в этом раунде прошёл (`ownTurnDone`), раньше сгорает `round`, иначе `nextTurn`;
+  - «только избегание» в стойке и запрет избегания после `allOut` — код `REQUIREMENT` (`reason: stanceEvasionOnly` / `allOutNoEvasion`); у отложенного действия без права или не `half` — `REQUIREMENT` (`noDelayedRight` / `delayedHalfOnly`);
+  - режим второй атаки пары (`offhand`) без `mode` — режим первой; `furiousAssault` в `attackTestModifiers` — копия `originalModifiers` первоначальной атаки.

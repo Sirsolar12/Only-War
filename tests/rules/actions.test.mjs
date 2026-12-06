@@ -1,0 +1,478 @@
+/**
+ * Тест-кейсы карточки OW-COMBAT-ACTIONS. Ожидания — из таблицы «Тест-кейсы» карточки (не подгонять под код).
+ * Фикстуры по соглашению карточки: grants [], extended null, sustain null, не внезапно, hitMultiplier 1.
+ */
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import {
+  validateTurn, useDelayedAction, effectiveSurprised, canReact, spendReaction, reactionRoundStart, reactionOwnTurnStart,
+  attackTestModifiers, aimAfter, canUseAction, actionHits,
+} from "../../system/module/data/actions.mjs";
+
+const turn = (actions, o = {}) => validateTurn({ actions, ...o });
+const codes = (r) => r.errors.map((e) => e.code);
+const ok = (r, msg) => assert.deepEqual(codes(r), [], msg);
+const has = (r, code, msg) => assert.ok(codes(r).includes(code), `${msg}: ждали ${code}, есть ${codes(r).join(",") || "—"}`);
+const sum = (mods) => mods.reduce((s, m) => s + m.value, 0);
+const SA = (mode = "ranged", extra = {}) => ({ id: "standardAttack", mode, ...extra });
+const H = (id, extra = {}) => ({ id, type: "half", ...extra });
+const mods = (ctx) => sum(attackTestModifiers(ctx));
+
+test("OW-COMBAT-ACTIONS: кейсы 1–14, 40–42, 44 (бюджет, разные частичные, лимиты)", () => {
+  ok(turn([H("aim"), SA()]), "1");
+  assert.equal(mods({ id: "standardAttack", mode: "ranged", aim: 10 }), 20, "1: +10 +10");
+  ok(turn([{ id: "charge" }]), "2");
+  assert.equal(mods({ id: "charge" }), 20, "2");
+  has(turn([{ id: "charge" }, H("aim")]), "FULL_PLUS_HALF", "3");
+  const r4 = turn([SA(), SA()]);
+  has(r4, "SAME_HALF", "4"); has(r4, "ATTACK_LIMIT", "4");
+  has(turn([H("move"), H("move")]), "SAME_HALF", "5");
+  ok(turn([{ id: "ready", item: "lasgun" }, { id: "ready", item: "grenade" }]), "6");
+  has(turn([{ id: "ready", item: "lasgun" }, { id: "ready", item: "lasgun" }]), "SAME_HALF", "7");
+  has(turn([SA("melee"), { id: "knockDown" }]), "ATTACK_LIMIT", "8");
+  has(turn([H("aim"), { id: "guarded", mode: "melee" }]), "CONCENTRATION_LIMIT", "9");
+  const r10 = turn([{ id: "guarded", mode: "melee" }, SA("melee")]);
+  ok(r10, "10");
+  assert.equal(r10.evasionBonus, 10, "10: +10 к избеганию");
+  assert.equal(mods({ id: "standardAttack", mode: "melee", guardedThisTurn: true }), 0, "10: +10 −10");
+  has(turn([SA(), { id: "guarded", mode: "ranged" }]), "GUARDED_AFTER_ATTACK", "11");
+  ok(turn([{ id: "semiAuto" }, H("move")]), "12");
+  assert.equal(mods({ id: "semiAuto" }), 0, "12");
+  ok(turn([{ id: "fullAuto" }]), "13");
+  assert.equal(mods({ id: "fullAuto" }), -10, "13");
+  ok(turn([{ id: "calledShot", mode: "ranged" }]), "14");
+  assert.deepEqual(attackTestModifiers({ id: "calledShot", mode: "ranged" }), [{ source: "action", value: -20 }], "14: только −20");
+  const r40 = turn([{ id: "delay" }, H("aim")]);
+  has(r40, "FULL_PLUS_HALF", "40");
+  ok(turn([{ id: "jump" }, SA()]), "41");
+  ok(turn([H("useSkill"), H("aim")]), "42");
+  has(turn([H("useSkill", { concentration: true }), H("aim")]), "CONCENTRATION_LIMIT", "42");
+  has(turn([{ id: "overwatch" }, H("aim")]), "FULL_PLUS_HALF", "44");
+});
+
+test("OW-COMBAT-ACTIONS: кейсы 15–20, 31–34, 43, 59–61 (модификаторы и прицел)", () => {
+  assert.equal(mods({ id: "allOut", aim: 20 }), 30, "15: прицел без бонуса");
+  assert.deepEqual(aimAfter({ aim: 20 }, { kind: "action", id: "allOut", attack: true }), { aim: null, overwatch: false, aimApplied: 0 }, "15: расходуется");
+  assert.equal(turn([{ id: "allOut" }]).allOut, true);
+  assert.equal(canReact({ allOut: true }, { kind: "evasion", skill: "dodge", attackId: "X" }).ok, false, "15: уклонение запрещено");
+  assert.equal(mods({ id: "standardAttack", mode: "melee", aim: 20 }), 30, "16");
+  let st = aimAfter({ aim: null }, { kind: "aim", value: 10 });
+  st = aimAfter(st, { kind: "action", id: "move" });
+  assert.equal(st.aim, null, "17: движение сбило прицел");
+  assert.equal(mods({ id: "standardAttack", mode: "ranged", aim: st.aim }), 10, "17");
+  st = aimAfter(aimAfter({ aim: null }, { kind: "aim", value: 20 }), { kind: "reaction", skill: "dodge" });
+  assert.equal(mods({ id: "standardAttack", mode: "ranged", aim: st.aim }), 10, "18: реакция сбила");
+  st = aimAfter(aimAfter({ aim: null }, { kind: "aim", value: 10 }), { kind: "action", id: "other", free: true });
+  assert.equal(mods({ id: "standardAttack", mode: "ranged", aim: st.aim }), 20, "19: свободное не сбивает");
+  ok(turn([H("aim"), { id: "other", type: "free" }, SA()]), "19");
+  assert.equal(mods({ id: "suppressingFire", aim: 10 }), -10, "20");
+  assert.equal(mods({ id: "standardAttack", mode: "ranged", heavy: true, braced: false }), -20, "31");
+  assert.equal(mods({ id: "standardAttack", mode: "ranged", target: { running: true } }), -10, "32: дальний −20");
+  assert.equal(mods({ id: "standardAttack", mode: "melee", target: { running: true } }), 30, "32: ближний +20");
+  assert.equal(mods({ id: "standardAttack", mode: "melee", target: { defensiveStance: true } }), -10, "33");
+  const m34 = attackTestModifiers({ id: "standardAttack", mode: "melee", target: { surprised: true }, attackerSurprised: false });
+  assert.deepEqual([sum(m34), m34.some((m) => m.source === "surprise")], [40, true], "34");
+  assert.equal(mods({ id: "standardAttack", mode: "melee", target: { surprised: true }, attackerSurprised: true }), 10, "34: захваченный не получает");
+  has(turn([SA()], { surprisedThisRound: true }), "SURPRISED", "34: захваченный — действия");
+  assert.equal(canReact({ surprisedThisRound: true }, { kind: "evasion", skill: "dodge", attackId: "A", attackMode: "melee" }).code, "SURPRISED", "34: реакции");
+  assert.equal(mods({ id: "overwatch", overwatchAction: "fullAuto" }), -10, "43");
+  let ow = aimAfter({ aim: null }, { kind: "action", id: "overwatch" });
+  assert.equal(aimAfter(ow, { kind: "action", id: "other", free: true }).overwatch, true, "43: разговор не снимает");
+  assert.equal(aimAfter(ow, { kind: "reaction", skill: "dodge" }).overwatch, false, "43: реакция снимает");
+  ow = aimAfter({ aim: 20 }, { kind: "action", id: "overwatch" });
+  assert.deepEqual([ow.aim, ow.overwatch], [20, true], "59: объявление не расходует прицел");
+  const fired = aimAfter(ow, { kind: "overwatchFire" });
+  assert.equal(mods({ id: "overwatch", overwatchAction: "fullAuto", aim: 20 }), 10, "59: −10 + 20");
+  assert.deepEqual([fired.aimApplied, fired.aim, fired.overwatch], [20, null, false], "59");
+  assert.deepEqual(aimAfter(ow, { kind: "reaction", skill: "dodge" }), { aim: null, overwatch: false, aimApplied: 0 }, "60: уклонение");
+  assert.deepEqual(aimAfter(ow, { kind: "reaction", skill: "dodge" }, { lockOn: true }), { aim: 20, overwatch: true, aimApplied: 0 }, "60: lockOn");
+  assert.deepEqual(aimAfter(ow, { kind: "reaction", skill: "parry" }, { lockOn: true }).overwatch, false, "60: lockOn, парирование");
+  assert.equal(mods({ id: "standardAttack", mode: "ranged", aim: 10, aimBonusSuppressed: true }), 10, "61: «Неточное»");
+  assert.equal(aimAfter({ aim: 10 }, { kind: "action", id: "standardAttack", attack: true }, { aimBonusSuppressed: true }).aim, null, "61: израсходован");
+});
+
+test("OW-COMBAT-ACTIONS: кейсы 21–30, 46–49, 62, 63, 67–71a, 53h0, 53q (попадания и требования)", () => {
+  assert.equal(actionHits("suppressingFire", { mode: "ranged", rof: 3, success: true, dos: 3, hitMultiplier: 1 }), 2, "21: цель 40, бросок 15");
+  assert.deepEqual([1, 2, 4, 8].map((dos) => actionHits("suppressingFire", { mode: "ranged", rof: 3, success: true, dos, hitMultiplier: 1 })), [1, 2, 3, 3], "22");
+  assert.equal(actionHits("suppressingFire", { mode: "ranged", rof: 3, success: false, hitMultiplier: 1 }), 0, "23: осечка → forcedMiss → 0");
+  assert.deepEqual([1, 3, 5, 9].map((dos) => actionHits("swift", { mode: "melee", wsBonus: 4, success: true, dos, hitMultiplier: 1 })), [1, 2, 3, 4], "24");
+  assert.deepEqual([2, 5].map((dos) => actionHits("lightning", { mode: "melee", wsBonus: 3, success: true, dos, hitMultiplier: 1 })), [2, 3], "25");
+  const chain = { melee: true, unbalanced: true };
+  assert.equal(canUseAction("lightning", { weapon: chain, talents: ["lightningAttack"] }).code, "REQUIREMENT", "26");
+  assert.equal(canUseAction("swift", { weapon: { melee: true }, talents: [] }).code, "REQUIREMENT", "27");
+  assert.equal(canUseAction("semiAuto", { weapon: { rof: { single: 1, semi: 0, full: 0 } } }).code, "REQUIREMENT", "28");
+  assert.equal(canUseAction("suppressingFire", { weapon: { rof: { single: 1, semi: 0, full: 10 } } }).ok, true, "29");
+  const ch = (distance) => canUseAction("charge", { weapon: { melee: true }, distance, chargeMax: 12 }).ok;
+  assert.deepEqual([ch(3), ch(4), ch(13)], [false, true, false], "30");
+  assert.throws(() => actionHits("swift", { mode: "melee", wsBonus: 4, success: true, dos: 0, hitMultiplier: 1 }), RangeError, "46: dos 0");
+  assert.throws(() => attackTestModifiers({ id: "standardAttack", mode: "ranged", aim: 15 }), RangeError, "46: aim 15");
+  assert.throws(() => actionHits("suppressingFire", { mode: "ranged", rof: -1, success: true, dos: 1, hitMultiplier: 1 }), RangeError, "46: rof −1");
+  const stubber = { rof: { single: 0, semi: 0, full: 8 }, heavy: true, braced: false };
+  assert.equal(canUseAction("fullAuto", { weapon: stubber }).code, "REQUIREMENT", "47");
+  const bb = [{ kind: "heavyBurstUnbraced", source: "bulgingBiceps" }];
+  assert.equal(canUseAction("fullAuto", { weapon: stubber, grants: bb }).ok, true, "47: с грантом");
+  assert.equal(mods({ id: "fullAuto", heavy: true, braced: false, grants: bb }), -10, "47: без −30");
+  const m34 = { rof: { single: 1, semi: 3, full: 0 }, heavy: true, braced: false };
+  assert.deepEqual([
+    mods({ id: "semiAuto", heavy: true, braced: false, grants: bb }),
+    mods({ id: "standardAttack", mode: "ranged", heavy: true, braced: false, grants: bb }),
+    mods({ id: "suppressingFire", heavy: true, braced: false, grants: bb }),
+  ], [0, -20, -20], "48");
+  assert.equal(canUseAction("overwatch", { weapon: m34, overwatchAction: "semiAuto" }).code, "REQUIREMENT", "49");
+  assert.equal(canUseAction("suppressingFire", { weapon: m34 }).code, "REQUIREMENT", "49");
+  const sw = (dos) => actionHits("swift", { mode: "melee", wsBonus: 4, success: true, dos, hitMultiplier: 2 });
+  assert.deepEqual([sw(1), sw(3), sw(5)], [2, 4, 4], "62");
+  const sf = (dos) => actionHits("suppressingFire", { mode: "ranged", rof: 4, success: true, dos, hitMultiplier: 2 });
+  assert.deepEqual([sf(1), sf(2), sf(4)], [2, 4, 4], "63");
+  assert.throws(() => actionHits("swift", { mode: "melee", wsBonus: 4, success: true, dos: 1 }), RangeError, "67");
+  const hydra = { mode: "melee", wsBonus: 4, hitMultiplier: 2 };
+  assert.deepEqual([
+    actionHits("standardAttack", { ...hydra, success: true, dos: 1 }),
+    actionHits("charge", { ...hydra, success: true, dos: 1 }),
+    actionHits("allOut", { ...hydra, success: false }),
+  ], [2, 2, 0], "68");
+  assert.equal(actionHits("calledShot", { ...hydra, success: true, dos: 1 }), 2, "69");
+  assert.equal(actionHits("standardAttack", { mode: "melee", wsBonus: 1, success: true, dos: 1, hitMultiplier: 2 }), 1, "70");
+  const z = { mode: "melee", wsBonus: 0, hitMultiplier: 2, success: true };
+  assert.deepEqual([actionHits("standardAttack", { ...z, dos: 2 }), actionHits("swift", { ...z, dos: 3 }), actionHits("lightning", { ...z, dos: 2 })], [1, 1, 1], "70a");
+  assert.equal(actionHits("standardAttack", { mode: "ranged", rof: 1, success: true, dos: 3, hitMultiplier: 2 }), 1, "71");
+  const n = { wsBonus: 4, dos: 1, hitMultiplier: 2, success: true };
+  assert.equal(actionHits("standardAttack", { ...n, mode: "melee" }), 2, "71a");
+  assert.equal(actionHits("standardAttack", { ...n, mode: "ranged", rof: 1, wsBonus: undefined }), 1, "71a");
+  assert.throws(() => actionHits("standardAttack", { ...n, mode: "melee", rof: 1 }), RangeError, "71a: rof при melee");
+  assert.throws(() => actionHits("standardAttack", { ...n, mode: "ranged" }), RangeError, "71a: без rof");
+  assert.throws(() => actionHits("standardAttack", { ...n }), RangeError, "71a: без mode");
+  assert.throws(() => actionHits("swift", { ...n, mode: "ranged", rof: 1 }), RangeError, "71a: swift ranged");
+  assert.throws(() => actionHits("semiAuto", { ...n, mode: "ranged", rof: 2 }), RangeError, "71a: очереди — BURST-HITS");
+  assert.equal(actionHits("standardAttack", { ...hydra, whirlwind: true, success: true, dos: 3 }), 1, "53h0");
+  assert.equal(actionHits("standardAttack", { ...hydra, success: true, dos: 3 }), 2, "53h0");
+  assert.throws(() => actionHits("calledShot", { ...hydra, whirlwind: true, success: true, dos: 3 }), RangeError, "53h0");
+  assert.throws(() => attackTestModifiers({ id: "charge", replaceAttack: "knockDown" }), RangeError, "53q");
+  assert.throws(() => actionHits("charge", { replaceAttack: "knockDown", mode: "melee", success: true, dos: 2, wsBonus: 3, hitMultiplier: 1 }), RangeError, "53q");
+  assert.equal(actionHits("charge", { mode: "melee", success: true, dos: 2, wsBonus: 3, hitMultiplier: 1 }), 1, "53q");
+});
+
+test("OW-COMBAT-ACTIONS: кейсы 35–39, 53l, 53t, 53u, 53x, 55–58b (реакции и «Выжидание»)", () => {
+  const ev = (attackId, extra = {}) => ({ kind: "evasion", skill: "dodge", attackId, ...extra });
+  let s = spendReaction({}, ev("A"));
+  assert.equal(canReact(s, ev("B")).code, "REACTION_SPENT", "35");
+  s = { defensiveStance: true };
+  s = spendReaction(s, ev("A")); s = spendReaction(s, ev("B"));
+  assert.equal(canReact(s, { ...ev("C"), skill: "parry" }).code, "REACTION_SPENT", "36: третья — нет");
+  s = spendReaction({ defensiveStance: true, ownTurnDone: true }, ev("A"));
+  s = reactionRoundStart(s);
+  s = spendReaction(s, ev("B"));
+  assert.equal(canReact(s, ev("C")).ok, true, "37: в раунде 2 — 2 реакции");
+  assert.equal(canReact({ defensiveStance: true, grants: [{ kind: "extraAction", id: "servoArmAttack", type: "reaction", subtypes: ["attack", "melee"], source: "servoArm" }] },
+    { kind: "servoArmAttack" }).ok, false, "38: только избегание");
+  const r39 = turn([{ id: "delay" }]);
+  assert.equal(r39.delayedHalf, true, "39");
+  const d1 = useDelayedAction({ delayedHalf: true, turnActions: [{ id: "delay" }], action: SA() });
+  assert.equal(d1.ok, true, "39: в чужом ходу");
+  assert.equal(useDelayedAction({ delayedHalf: d1.delayedHalf, turnActions: [{ id: "delay" }], action: H("move") }).ok, false, "39: второе — нет");
+  has(turn([{ id: "delay" }, { id: "other", type: "free" }]), "AFTER_DELAY", "п. 8");
+  // 53l
+  let b = { reactionBans: [{ source: "grapple", until: "state" }, { source: "mobileMount" }] };
+  b = reactionRoundStart(b);
+  assert.deepEqual([b.reactionBans.map((x) => x.source), canReact(b, ev("A")).code], [["grapple"], "REACTION_BANNED"], "53l");
+  b = { ...b, reactionBans: b.reactionBans.filter((x) => x.source !== "grapple") };
+  assert.equal(canReact(b, ev("A")).ok, true, "53l: захват окончен");
+  assert.throws(() => canReact({ reactionBans: [{ source: "x", until: "turn" }] }, ev("A")), RangeError, "53l");
+  // 53t
+  const two = { surprisedThisRound: true, grants: [{ kind: "surpriseExempt", scope: "meleeReactions", source: "twoAgainstTheOdds" }] };
+  assert.equal(canReact(two, ev("A", { attackMode: "melee" })).ok, true, "53t: ближняя");
+  assert.equal(effectiveSurprised(two, "melee"), false);
+  assert.equal(canReact(two, ev("A", { attackMode: "ranged" })).code, "SURPRISED", "53t: дальняя");
+  assert.throws(() => canReact(two, ev("A")), RangeError, "53t: без attackMode");
+  has(turn([SA()], two), "SURPRISED", "53t: ход");
+  // 53u
+  const cover = { kind: "extraEvasion", until: "nextTurn", source: "watchMyBack" };
+  let u = { grants: [cover], ownTurnDone: true };
+  u = spendReaction(u, ev("A1"));
+  assert.equal(canReact(u, ev("A2")).right, "extra:watchMyBack", "53u (1)");
+  const u1 = spendReaction(u, ev("A2"));
+  let u2 = reactionRoundStart({ grants: [cover], ownTurnDone: true });
+  u2 = spendReaction(u2, ev("B1"));
+  assert.equal(canReact(u2, ev("B2")).ok, true, "53u (2)");
+  let u3 = reactionRoundStart(u1);
+  u3 = spendReaction(u3, ev("B1"));
+  assert.equal(canReact(u3, ev("B2")).code, "REACTION_SPENT", "53u (3)");
+  assert.throws(() => canReact({ grants: [{ ...cover, until: "turn" }] }, ev("A")), RangeError, "53u (4)");
+  assert.equal(reactionOwnTurnStart(u).grants.length, 0, "nextTurn сгорает в начале хода");
+  // 53x
+  const servo = { kind: "extraAction", id: "servoArmAttack", type: "reaction", subtypes: ["attack", "melee"], source: "servoArm" };
+  assert.equal(canReact({ ...two, grants: [...two.grants, servo] }, { kind: "servoArmAttack" }).ok, true, "53x");
+  assert.equal(canReact({ ...two, grants: [...two.grants, { ...servo, subtypes: ["attack", "ranged"] }] }, { kind: "servoArmAttack" }).code, "SURPRISED", "53x: ranged");
+  assert.equal(canReact({ surprisedThisRound: true, grants: [servo] }, { kind: "servoArmAttack" }).code, "SURPRISED", "53x: без «Двух бойцов»");
+  assert.equal(mods({ id: "standardAttack", mode: "melee" }) + 35, 45, "53x: 35 + 10");
+  // 55
+  const step = { grants: [{ kind: "extraEvasion", source: "stepAside" }] };
+  let s55 = spendReaction(step, ev("A"));
+  assert.equal(canReact(s55, { ...ev("B"), skill: "parry" }).ok, true, "55");
+  assert.equal(canReact(s55, { ...ev("A"), skill: "parry" }).code, "SAME_ATTACK", "55");
+  s55 = spendReaction(s55, { ...ev("B"), skill: "parry" });
+  assert.equal(canReact(s55, ev("C")).code, "REACTION_SPENT", "55: третья");
+  // 56, 56a
+  const fa = { kind: "furiousAssault", attackId: "A" };
+  const st56 = { ownTurn: true, grants: [{ kind: "furiousAssault", source: "furiousAssault" }], lastAttack: { attackId: "A", id: "allOut", success: true }, actionsSinceAttack: 0, allOut: true };
+  assert.deepEqual(canReact(st56, fa), { ok: true, right: "normal" }, "56");
+  const orig = attackTestModifiers({ id: "allOut" });
+  assert.equal(sum(attackTestModifiers({ id: "furiousAssault", originalModifiers: orig })) + 40, 70, "56: +30, цель 70");
+  assert.equal(actionHits("furiousAssault", { mode: "melee", wsBonus: 4, success: true, dos: 1, hitMultiplier: 1 }), 1, "56");
+  assert.equal(spendReaction(st56, fa).normalUsed, true, "56: обычное право");
+  assert.throws(() => canReact({ ...st56, grants: [] }, fa), RangeError, "56a: без гранта");
+  assert.equal(canReact({ ...st56, lastAttack: { ...st56.lastAttack, success: false } }, fa).code, "REQUIREMENT", "56a: провал");
+  assert.equal(canReact({ ...st56, actionsSinceAttack: 1 }, fa).code, "REQUIREMENT", "56a: move между");
+  assert.equal(canReact({ ...st56, normalUsed: true }, fa).code, "REACTION_SPENT", "56a");
+  assert.equal(canReact({ ...st56, lastAttack: { ...st56.lastAttack, id: "standardAttack" } }, fa).code, "REQUIREMENT", "56a");
+  // 57, 58, 58a, 58b
+  ok(turn([SA()], { surprisedThisRound: true, grants: [{ kind: "surpriseExempt", source: "lightningReflexes" }] }), "57");
+  has(turn([SA()], { surprisedThisRound: true }), "SURPRISED", "57");
+  assert.equal(canReact({ isComrade: true }, ev("A")).code, "NO_REACTION", "58");
+  const lafet = { reactionBans: [{ source: "mobileMount" }] };
+  assert.equal(canReact(lafet, ev("A")).code, "REACTION_BANNED", "58a");
+  assert.equal(canReact(reactionRoundStart(lafet), ev("A")).ok, true, "58a: следующий раунд");
+  assert.deepEqual([
+    effectiveSurprised({ surprisedThisRound: true }),
+    effectiveSurprised({ surprisedThisRound: true, grants: [{ kind: "surpriseExempt" }] }),
+    effectiveSurprised({ surprisedThisRound: false }),
+  ], [true, false, false], "58b");
+  assert.equal(canReact({ ownTurn: true }, ev("A")).code, "OWN_TURN");
+});
+
+test("OW-COMBAT-ACTIONS: кейсы 45, 64, 65–65h (длительные действия, поддержание)", () => {
+  const exA = { id: "reload", instance: "lascannonA", subtypes: ["misc"], halfActionsLeft: 2 };
+  has(turn([SA()], { extended: exA }), "BUSY_EXTENDED", "45");
+  has(turn([{ id: "charge" }], { sustain: "half" }), "FULL_PLUS_HALF", "64");
+  ok(turn([H("aim")], { sustain: "half" }), "64");
+  has(turn([H("aim"), SA()], { sustain: "half" }), "TOO_MANY", "64");
+  const start = { id: "reload", type: "extended", halfActions: 4, instance: "lascannonA" };
+  const r1 = turn([start]);
+  ok(r1, "65: ход 1"); assert.deepEqual(r1.extended, exA, "65: ход 1");
+  const r2 = turn([{ id: "reload", instance: "lascannonA", continue: true }], { extended: r1.extended });
+  assert.deepEqual([r2.extended, r2.completed], [null, { id: "reload", instance: "lascannonA" }], "65: ход 2");
+  has(turn([SA()], { extended: r1.extended }), "BUSY_EXTENDED", "65");
+  const r2b = turn([H("move")], { extended: r1.extended, abandonExtended: true });
+  assert.deepEqual([r2b.ok, r2b.extended, r2b.completed], [true, null, null], "65: прерывание");
+  // 65a
+  const gate = { id: "focusPower", type: "extended", halfActions: 6, subtypes: ["concentration"], instance: "gateOfInfinity" };
+  const g1 = turn([gate]);
+  assert.equal(g1.extended.halfActionsLeft, 4, "65a");
+  const gc = { id: "focusPower", instance: "gateOfInfinity", continue: true };
+  const g2 = turn([gc], { extended: g1.extended });
+  assert.equal(g2.extended.halfActionsLeft, 2, "65a");
+  has(turn([gc, { id: "other", type: "free", subtypes: ["concentration"] }], { extended: g1.extended }), "CONCENTRATION_LIMIT", "65a");
+  const g3 = turn([gc], { extended: g2.extended });
+  assert.deepEqual([g3.extended, g3.completed], [null, { id: "focusPower", instance: "gateOfInfinity" }], "65a");
+  // 65b
+  assert.throws(() => turn([{ id: "reload", instance: "lascannonA", continue: true, type: "extended" }], { extended: exA }), RangeError, "65b");
+  has(turn([start], { extended: exA }), "BUSY_EXTENDED", "65b: повторное начало");
+  assert.throws(() => turn([{ id: "useSkill", instance: "lascannonA", continue: true }], { extended: exA }), RangeError, "65b");
+  assert.throws(() => turn([{ id: "reload", type: "extended", halfActions: 4 }]), RangeError, "65b: без instance");
+  assert.throws(() => turn([{ ...start, halfActions: 2 }]), RangeError, "65b: 2");
+  assert.throws(() => turn([{ ...start, halfActions: 2.5 }]), RangeError, "65b: 2.5");
+  // 65c
+  const exG = { id: "focusPower", instance: "gateOfInfinity", subtypes: ["concentration"], halfActionsLeft: 2 };
+  assert.deepEqual(turn([gc], { extended: exG }).completed, { id: "focusPower", instance: "gateOfInfinity" }, "65c");
+  assert.throws(() => turn([{ id: "focusPower", instance: "groundShake", continue: true }], { extended: exG }), RangeError, "65c");
+  const shake = { id: "focusPower", type: "extended", halfActions: 4, subtypes: ["concentration"], instance: "groundShake" };
+  has(turn([shake], { extended: exG }), "BUSY_EXTENDED", "65c");
+  const c4 = turn([shake], { extended: exG, abandonExtended: true });
+  assert.deepEqual([c4.ok, c4.extended, c4.completed], [true, { id: "focusPower", instance: "groundShake", subtypes: ["concentration"], halfActionsLeft: 2 }, null], "65c");
+  // 65d
+  assert.throws(() => turn([{ id: "reload", instance: "lascannonB", continue: true }], { extended: exA }), RangeError, "65d");
+  assert.deepEqual(turn([{ id: "reload", instance: "lascannonA", continue: true }], { extended: exA }).completed, { id: "reload", instance: "lascannonA" }, "65d");
+  // 65e
+  const e1 = turn([{ ...start, halfActions: 3 }]);
+  assert.equal(e1.extended.halfActionsLeft, 1, "65e: ход 1");
+  const cA = { id: "reload", instance: "lascannonA", continue: true };
+  const e2 = turn([cA, H("aim")], { extended: e1.extended });
+  assert.deepEqual([e2.ok, e2.extended, e2.completed], [true, null, { id: "reload", instance: "lascannonA" }], "65e: продолжение + aim");
+  ok(turn([cA, SA()], { extended: e1.extended }), "65e: + атака");
+  has(turn([H("aim"), cA], { extended: e1.extended }), "BUSY_EXTENDED", "65e: продолжение не первым");
+  has(turn([cA, { id: "aim", type: "full" }], { extended: e1.extended }), "FULL_PLUS_HALF", "65e");
+  has(turn([H("aim"), { ...start, halfActions: 3 }]), "FULL_PLUS_HALF", "65e: начало занимает весь ход");
+  // 65f
+  const f = turn([H("move"), SA()], { extended: { ...exA, halfActionsLeft: 1 }, abandonExtended: true });
+  assert.deepEqual([f.ok, f.extended, f.completed], [true, null, null], "65f");
+  // 65g
+  const rr = [{ kind: "typeOverride", id: "reload", item: "A", type: "extended", source: "rapidReload" }];
+  const g65 = turn([{ id: "reload", item: "A", grant: "rapidReload", halfActions: 3, instance: "A" }], { grants: rr });
+  assert.deepEqual(g65.extended, { id: "reload", instance: "A", subtypes: ["misc"], halfActionsLeft: 1 }, "65g");
+  assert.deepEqual(turn([{ id: "reload", instance: "A", continue: true }, SA()], { extended: g65.extended }).completed, { id: "reload", instance: "A" }, "65g: ход 2");
+  assert.throws(() => turn([{ id: "reload", item: "A", grant: "rapidReload", halfActions: 3, instance: "B" }], { grants: rr }), RangeError, "65g: instance ≠ item");
+  // 65h
+  assert.equal(turn([{ id: "reload", item: "lance", type: "extended", halfActions: 4, instance: "lance" }]).extended.halfActionsLeft, 2, "65h");
+  assert.throws(() => turn([{ id: "reload", item: "lance", type: "extended", halfActions: 4, instance: "lance", grant: "rapidReload" }], { grants: rr }), RangeError, "65h: гранта на копьё нет");
+});
+
+test("OW-COMBAT-ACTIONS: кейсы 50–54b, 53a–53e, 53i, 53m, 53n, 53r, 66 (гранты)", () => {
+  const boxer = [{ kind: "typeOverride", id: "calledShot", type: "half", source: "boxer" }];
+  ok(turn([{ id: "calledShot", mode: "melee", grant: "boxer" }, H("move")], { grants: boxer }), "50");
+  assert.equal(40 + mods({ id: "calledShot", mode: "melee" }), 20, "50: цель 20");
+  assert.throws(() => turn([{ id: "calledShot", type: "half" }]), RangeError, "51");
+  assert.throws(() => turn([{ id: "aim", type: "reaction" }]), RangeError, "51");
+  assert.throws(() => turn([{ id: "aim", type: "extended" }]), RangeError, "51");
+  ok(turn([{ id: "disengage", grant: "acrobatics" }, SA()], { grants: [{ kind: "typeOverride", id: "disengage", type: "half", source: "acrobatics" }] }), "52");
+  const holy = [{ kind: "extraAction", id: "clearJam", type: "free", subtypes: ["misc"], source: "holySymbol" }];
+  ok(turn([SA(), { id: "clearJam", grant: "holySymbol" }, H("move")], { grants: holy }), "53");
+  for (const [a, m] of [
+    [[{ id: "clearJam" }], "без ссылки"],
+    [[{ id: "clearJam", grant: "holySymbol", type: "half" }], "тип"],
+    [[{ id: "clearJam", grant: "holySymbol", subtypes: ["attack"] }], "подтипы"],
+    [[{ id: "clearJam", grant: "otherSource" }], "невыданный"],
+    [[{ id: "standardAttack", mode: "ranged", grant: "holySymbol" }], "другой id"],
+    [[{ id: "clearJam", grant: "holySymbol" }, { id: "clearJam", grant: "holySymbol" }], "повтор"],
+  ]) assert.throws(() => turn([SA(), ...a], { grants: holy }), RangeError, `53a: ${m}`);
+  assert.throws(() => turn([{ id: "clearJam", grant: "holySymbol" }]), RangeError, "53b");
+  assert.throws(() => turn([{ id: "clearJam", grant: "holySymbol" }], { grants: [...holy, ...holy] }), RangeError, "53b: дубликат");
+  assert.throws(() => turn([{ id: "clearJam", grant: "holySymbol" }], { grants: [{ kind: "lockOn", source: "holySymbol" }] }), RangeError, "53b: не того вида");
+  assert.throws(() => turn([{ id: "clearJam", grant: "holySymbol" }]), RangeError, "53n: осечки нет — гранта нет");
+  const x = [{ kind: "extraAction", id: "x", type: "free", subtypes: ["attack"], source: "s" }];
+  has(turn([{ id: "x", grant: "s" }, SA()], { grants: x }), "ATTACK_LIMIT", "53c");
+  ok(turn([{ id: "x", grant: "s" }, H("aim")], { grants: x }), "53c");
+  const rd = [{ kind: "extraAction", id: "ready", type: "free", subtypes: ["misc"], source: "s" }];
+  ok(turn([{ id: "ready", item: "grenade", grant: "s" }, SA(), H("move")], { grants: rd }), "53d");
+  ok(turn([{ id: "ready", item: "grenade", grant: "s", type: "free" }, SA(), H("move")], { grants: rd }), "53d");
+  assert.throws(() => turn([{ id: "ready", grant: "s", type: "half" }], { grants: rd }), RangeError, "53d");
+  assert.throws(() => turn([{ id: "ready", grant: "s", subtypes: ["move"] }], { grants: rd }), RangeError, "53d");
+  assert.throws(() => turn([{ id: "ready", type: "free" }], { grants: rd }), RangeError, "53d: без grant");
+  const g1 = [{ ...rd[0], item: "G1" }];
+  ok(turn([{ id: "ready", item: "G1", grant: "s" }, SA(), H("move")], { grants: rd }), "53d2: общий");
+  ok(turn([{ id: "ready", item: "G1", grant: "s" }, SA(), H("move")], { grants: g1 }), "53d2: точный");
+  assert.throws(() => turn([{ id: "ready", item: "G2", grant: "s" }], { grants: g1 }), RangeError, "53d2: чужой предмет");
+  assert.throws(() => turn([{ id: "ready", item: "G1", grant: "s" }, { id: "ready", item: "G1", grant: "s" }], { grants: g1 }), RangeError, "53d2: повтор");
+  ok(turn([{ id: "ready", item: "G1", grant: "s" }, { id: "ready", item: "G2", grant: "s" }], { grants: [...rd, ...g1] }), "53d2: точный + общий");
+  const rr = ["laspistolA", "laspistolB"].map((item) => ({ kind: "typeOverride", id: "reload", item, type: "free", source: "rapidReload" }));
+  const rl = (item) => ({ id: "reload", item, grant: "rapidReload" });
+  ok(turn([rl("laspistolA"), rl("laspistolB"), SA(), H("move")], { grants: rr }), "53e");
+  assert.throws(() => turn([rl("laspistolA"), rl("laspistolA")], { grants: rr }), RangeError, "53e: дважды");
+  assert.throws(() => turn([rl("laspistolC")], { grants: rr }), RangeError, "53e: C");
+  assert.throws(() => turn([rl("laspistolA")], { grants: [rr[0], rr[0]] }), RangeError, "53e: дубликат тройки");
+  const esc = { kind: "extraAction", id: "move", type: "half", subtypes: ["move"], source: "grappleEscape", outsideBudget: true };
+  const grapple = { id: "grapple", type: "full" };
+  ok(turn([grapple, { id: "move", grant: "grappleEscape" }], { grants: [esc] }), "53i");
+  has(turn([grapple, { id: "move", grant: "grappleEscape" }], { grants: [{ ...esc, outsideBudget: undefined }] }), "FULL_PLUS_HALF", "53i");
+  has(turn([grapple, { id: "standardAttack", grant: "grappleEscape" }], { grants: [{ ...esc, id: "standardAttack", subtypes: ["attack", "melee"] }] }), "ATTACK_LIMIT", "53i");
+  assert.throws(() => turn([grapple], { grants: [{ ...esc, outsideBudget: "yes" }] }), RangeError, "53i");
+  const crit = (instance) => ({ kind: "extraAction", id: "standardAttack", type: "half", subtypes: ["attack", "melee"], item: "ripper", source: "crit-8-17", instance, outsideBudget: true, outsideLimit: true });
+  const ca = (instance) => ({ id: "standardAttack", item: "ripper", grant: "crit-8-17", instance });
+  const rip = SA("melee", { item: "ripper" });
+  ok(turn([rip, ca("c1")], { grants: [crit("c1")] }), "53m");
+  ok(turn([rip, ca("c1"), ca("c2")], { grants: [crit("c1"), crit("c2")] }), "53m: c1, c2");
+  assert.throws(() => turn([rip, ca("c1"), ca("c1")], { grants: [crit("c1")] }), RangeError, "53m: повтор c1");
+  assert.throws(() => turn([rip], { grants: [{ ...crit("c1"), source: "other" }] }), RangeError, "53m: outsideLimit не у crit");
+  assert.throws(() => turn([rip], { grants: [{ ...crit("c1"), outsideBudget: undefined }] }), RangeError, "53m: без outsideBudget");
+  assert.throws(() => turn([rip], { grants: [{ ...crit("c1"), instance: undefined }] }), RangeError, "53m: без instance");
+  assert.throws(() => turn([rip], { grants: [crit("c1"), crit("c1")] }), RangeError, "53m: одинаковый ключ");
+  ok(turn([rip, ca("c1")], { grants: [crit("c1"), crit("c2")] }), "53m: c2 не использован");
+  const gu = { kind: "extraAction", id: "move", type: "half", subtypes: ["move"], source: "guerrilla", outsideBudget: true };
+  ok(turn([{ id: "move", grant: "guerrilla" }, H("move"), H("aim")], { grants: [gu] }), "53r");
+  has(turn([{ id: "move", grant: "guerrilla" }, H("move")], { grants: [{ ...gu, outsideBudget: undefined }] }), "SAME_HALF", "53r");
+  const sniper = [{ kind: "typeOverride", id: "aim", type: "free", source: "deadeye" }];
+  ok(turn([{ id: "aim", grant: "deadeye" }, { id: "fullAuto" }], { grants: sniper }), "54");
+  assert.equal(mods({ id: "fullAuto", aim: 10 }), 0, "54: −10 + 10");
+  has(turn([{ id: "aim", grant: "deadeye" }, { id: "guarded", mode: "ranged" }, SA()], { grants: sniper }), "CONCENTRATION_LIMIT", "54");
+  ok(turn([{ id: "aim", type: "free", grant: "deadeye" }, { id: "semiAuto" }], { grants: sniper }), "54a");
+  assert.equal(mods({ id: "semiAuto", aim: 10, heavy: true, braced: true }), 10, "54a: +10 + 0");
+  assert.throws(() => turn([{ id: "aim", type: "free" }]), RangeError, "54b");
+  assert.throws(() => turn([{ id: "aim", type: "free", grant: "boxer" }], { grants: boxer }), RangeError, "54b");
+  assert.throws(() => turn([{ id: "aim", type: "half", grant: "deadeye" }], { grants: sniper }), RangeError, "54b");
+  assert.throws(() => turn([{ id: "aim", type: "free", grant: "nobody" }], { grants: sniper }), RangeError, "54b");
+  ok(turn([{ id: "guarded", mode: "ranged" }, SA()]), "66");
+  assert.equal(40 + mods({ id: "standardAttack", mode: "ranged", guardedThisTurn: true }), 40, "66");
+});
+
+test("OW-COMBAT-ACTIONS: кейсы 53f–53h, 53j, 53k, 53o, 53p, 53s, 53v–53z1 («Вихрь», приёмы, ограничения, пары)", () => {
+  const ww = { kind: "whirlwind", source: "whirlwindOfDeath", maxAttacks: 3, engaged: ["E1", "E2", "E3"] };
+  const W = (target, extra = {}) => SA("melee", { whirlwind: true, target, targetEngaged: true, ...extra });
+  const F = (target, extra = {}) => W(target, { type: "free", ...extra });
+  const wt = (actions, grants = [ww]) => turn(actions, { grants });
+  ok(wt([W("E1"), F("E2"), F("E3"), H("move")]), "53f");
+  assert.equal(46 + mods({ id: "standardAttack", mode: "melee" }), 56, "53f: цель 56");
+  has(wt([F("E2"), W("E1")]), "WHIRLWIND", "53g: дополнительная до первой");
+  has(wt([W("E1"), F("E1")]), "WHIRLWIND", "53g: вторая по E1");
+  has(wt([W("E1"), F("E2"), F("E3"), F("E1")]), "WHIRLWIND", "53g: четвёртая");
+  const r = wt([W("E1"), { id: "swift" }]);
+  has(r, "WHIRLWIND", "53g: swift"); has(r, "ATTACK_LIMIT", "53g: swift");
+  assert.throws(() => wt([W("E1")], []), RangeError, "53g: без гранта");
+  assert.throws(() => wt([W(undefined)]), RangeError, "53g: без target");
+  assert.throws(() => wt([{ id: "swift", whirlwind: true, target: "E1", targetEngaged: true }]), RangeError, "53g: swift");
+  assert.throws(() => wt([W("E1", { type: "full" })]), RangeError, "53g: full");
+  has(wt([W("E1"), F("E2"), F("E4")]), "WHIRLWIND", "53g2: E4");
+  assert.throws(() => wt([W("E1")], [{ ...ww, maxAttacks: 4 }]), RangeError, "53g2");
+  assert.throws(() => wt([W("E1")], [{ ...ww, engaged: undefined }]), RangeError, "53g2");
+  assert.throws(() => wt([W("E1")], [{ ...ww, engaged: [] }]), RangeError, "53g2");
+  has(wt([W("E1"), H("move"), F("E4")]), "WHIRLWIND", "53h");
+  has(wt([W("E1"), H("move"), F("E2")]), "WHIRLWIND", "53h");
+  ok(wt([H("move"), W("E1"), F("E2")]), "53h: движение до");
+  ok(wt([W("E1"), F("E2"), H("move")]), "53h: движение после");
+  has(wt([W("E1"), F("E2", { targetEngaged: false })]), "WHIRLWIND", "53p");
+  ok(wt([W("E1"), F("E3")]), "53p: перенаправлена");
+  has(wt([W("E1"), F("E3"), F("E2", { targetEngaged: false })]), "WHIRLWIND", "53p");
+  assert.throws(() => wt([W("E1", { targetEngaged: undefined })]), RangeError, "53p");
+  // 53j, 53k
+  ok(turn([{ id: "charge", replaceAttack: "knockDown" }]), "53j");
+  assert.throws(() => turn([{ id: "charge", replaceAttack: "knockDown", takedown: true }]), RangeError, "53j");
+  ok(turn([{ id: "charge", takedown: true }]), "53j");
+  assert.equal(35 + mods({ id: "charge" }), 55, "53j: ББ 55");
+  assert.throws(() => turn([SA("melee", { replaceAttack: "knockDown" })]), RangeError, "53j");
+  assert.throws(() => turn([{ id: "charge", replaceAttack: "stun" }]), RangeError, "53j");
+  assert.throws(() => turn([{ id: "swift", mode: "melee", takedown: true }]), RangeError, "53j");
+  assert.throws(() => turn([SA("ranged", { takedown: true })]), RangeError, "53j");
+  ok(turn([{ id: "charge", grapple: true }]), "53k");
+  assert.throws(() => turn([SA("melee", { grapple: true, takedown: true })]), RangeError, "53k");
+  assert.throws(() => turn([{ id: "charge", replaceAttack: "knockDown", grapple: true }]), RangeError, "53k");
+  assert.throws(() => wt([W("E1", { grapple: true })]), RangeError, "53k");
+  // 53o, 53s
+  const pin = [{ source: "pinned", cap: "oneHalf" }];
+  const capped = (actions, actionCaps, grants = []) => turn(actions, { actionCaps, grants });
+  ok(capped([SA()], pin), "53o");
+  has(capped([SA(), H("aim")], pin), "CAPPED", "53o");
+  has(capped([{ id: "suppressingFire" }], pin), "CAPPED", "53o");
+  ok(capped([SA(), { id: "other", type: "free" }], pin), "53o: разговор");
+  const onlyMove = [{ source: "pinned", cap: "oneHalf", only: ["move"] }];
+  has(capped([SA()], onlyMove), "CAPPED", "53o");
+  ok(capped([H("move")], onlyMove), "53o");
+  has(capped([H("move")], [{ source: "pinned", cap: "none" }]), "CAPPED", "53o");
+  assert.throws(() => capped([H("move")], [{ source: "pinned", cap: "twoHalf" }]), RangeError, "53o");
+  const gu = { kind: "extraAction", id: "move", type: "half", subtypes: ["move"], source: "guerrilla", outsideBudget: true };
+  assert.equal(35 + mods({ id: "standardAttack", mode: "ranged", target: { running: false } }) - 20 + 30, 55, "53s: 35 + 10 − 20 + 30");
+  ok(capped([SA(), { id: "move", grant: "guerrilla" }], pin, [gu]), "53s");
+  has(capped([{ id: "move", grant: "guerrilla" }], [{ source: "pinned", cap: "none" }], [gu]), "CAPPED", "53s");
+  const gu2 = { kind: "extraAction", id: "aim", type: "half", subtypes: ["concentration"], source: "guerrilla2", outsideBudget: true };
+  has(capped([{ id: "aim", grant: "guerrilla2" }], onlyMove, [gu2]), "CAPPED", "53s");
+  // 53v, 53w
+  const tw = (items, modes = ["ranged"]) => ({ kind: "twoWeapon", modes, items, source: "twoWeaponWielder" });
+  const off = (item, extra = {}) => ({ id: "standardAttack", item, offhand: true, ...extra });
+  ok(turn([SA("ranged", { item: "P1" }), off("P2"), H("move")], { grants: [tw(["P1", "P2"])] }), "53v");
+  has(turn([SA("ranged", { item: "P1" }), off("P2")]), "TWO_WEAPON", "53v: без гранта");
+  has(turn([H("move"), off("P2")], { grants: [tw(["P1", "P2"])] }), "TWO_WEAPON", "53v: после move");
+  has(turn([SA("ranged", { item: "P1" }), off("P1")], { grants: [tw(["P1", "P2"])] }), "TWO_WEAPON", "53v: тот же P1");
+  has(turn([SA("ranged", { item: "P1" }), off("P2")], { grants: [tw(["P1", "P2"], ["melee"])] }), "TWO_WEAPON", "53v: modes melee");
+  has(turn([SA("ranged", { item: "L1" }), off("L2")], { grants: [tw(["P1", "P2"])] }), "TWO_WEAPON", "53v: лазганы");
+  const kk = tw(["K1", "K2"], ["melee"]);
+  has(turn([W("E1", { item: "K1" }), off("K2", { target: "E1" })], { grants: [ww, kk] }), "WHIRLWIND", "53w");
+  ok(turn([SA("melee", { item: "K1" }), off("K2")], { grants: [kk] }), "53w: пара без «Вихря»");
+  has(turn([{ id: "knockDown", item: "K1" }, off("K2")], { grants: [kk] }), "TWO_WEAPON", "53w: knockDown");
+  // 53y
+  const ss = tw(["S1", "S2"]);
+  const sup = { id: "suppressingFire", item: "S1", pairItem: "S2" };
+  ok(turn([sup], { grants: [ss] }), "53y");
+  has(turn([sup, H("move")], { grants: [ss] }), "FULL_PLUS_HALF", "53y");
+  has(turn([sup]), "TWO_WEAPON", "53y: без гранта");
+  assert.throws(() => turn([{ id: "standardAttack", item: "S1", pairItem: "S2" }], { grants: [ss] }), RangeError, "53y");
+  has(turn([{ id: "suppressingFire", item: "S1" }, off("S2")], { grants: [ss] }), "TWO_WEAPON", "53y");
+  // 53z — прицел к обоим атакам пары, сброс после пары
+  ok(turn([SA("ranged", { item: "P1" }), off("P2")], { grants: [tw(["P1", "P2"])] }), "53z");
+  assert.equal(35 + mods({ id: "standardAttack", mode: "ranged", aim: 10 }) - 10, 45, "53z: 35 + 10 + 10 − 10 (пара — внешняя)");
+  assert.equal(aimAfter({ aim: 10 }, { kind: "action", id: "standardAttack", attack: true }).aim, null, "53z: сброшен после пары");
+  // 53z1
+  const S1 = { rof: { single: 1, semi: 3, full: 5 } }, S2 = { rof: { single: 1, semi: 2, full: 0 } };
+  ok(turn([{ id: "overwatch", item: "S1", pairItem: "S2" }], { grants: [ss] }), "53z1");
+  assert.equal(canUseAction("overwatch", { weapon: S1, pairWeapon: S2, overwatchAction: "fullAuto" }).ok, true, "53z1");
+  assert.equal(canUseAction("overwatch", { weapon: S2, overwatchAction: "fullAuto" }).code, "REQUIREMENT", "53z1: у S1 нет длинной");
+  ok(turn([{ id: "overwatch", item: "S1", pairItem: "K" }], { grants: [tw(["S1", "K"], ["melee", "ranged"])] }), "53z1: смешанная пара");
+  assert.equal(canUseAction("suppressingFire", { weapon: S1, pairWeapon: { rof: { single: 1, semi: 0, full: 0 } } }).code, "REQUIREMENT", "53z1");
+  assert.equal(canUseAction("overwatch", { weapon: { rof: { single: 0, semi: 0, full: 8 }, heavy: true, braced: false }, overwatchAction: "fullAuto" }).code, "REQUIREMENT", "53z1: H");
+});
