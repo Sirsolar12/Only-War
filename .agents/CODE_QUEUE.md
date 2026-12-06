@@ -485,12 +485,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## C-033 · открыта
+## C-033 · закрыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO-SPECIAL.md`
 - Снимок: `30c8c8e1`
 - Модуль: `system/module/data/ammo-special.mjs`, тесты `tests/rules/ammo-special.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q178-ammo-special-C-033.md`
+- Итог: Принято (`b2e1a170@9cf8468`): `fits` по нормативной таблице п. 0 (узкие теги «Бури»/«Вспышек»), O1, O3 `manStopper`, кейсы 26a–26e. Ревью кода — Q-187.
 
 ### Задание
 **Исправления по Q-178** (отчёт `rules-spec/digests/2026-12-06-ammo-special-code-review1-bb38c24a.md`) по уточнённой карточке. К каждому пункту — тест.
@@ -502,12 +503,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## C-034 · открыта
+## C-034 · закрыта
 - Тип: исправления по сценариям
 - Карточка: `rules-spec/08-combat/OW-COMBAT-UNARMED-GRAPPLE.md`
 - Снимок: `a6569c0b`
 - Модуль: `system/module/data/unarmed-grapple.mjs`, тесты `tests/rules/unarmed-grapple.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-t002-grapple-C-034.md`
+- Итог: Принято (`b2e1a170@c59f5c8`): `external` сторон в `sideOf` (кейс 50a); `todo` у SCN-T-002-4 снят, сценарий зелёный (795 тестов, 0 todo). Ревью кода — Q-187.
 
 ### Задание
 **Исправления по T-002** (отчёт `rules-spec/digests/2026-12-06-scenarios-melee-T-002.md`, расхождение №4) по п. 0 карточки. К каждому пункту — тест.

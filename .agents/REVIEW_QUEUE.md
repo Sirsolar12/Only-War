@@ -1,32 +1,18 @@
 
 
-## Q-185 · открыта
-- Тип: короткая проверка правок карточек
-- Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO-SPECIAL.md`
-- Снимок: `30c8c8e1`
-- Отчёт: `rules-spec/digests/2026-12-06-q183-card-fix-review-30c8c8e1.md`
-
-### Задание
-**Повторное ревью (объём: только правка аналитика)** — `git show 30c8c8e1 -- rules-spec/08-combat/OW-COMBAT-AMMO-SPECIAL.md`.
-1. П. 0 (Q-183 B1, отчёт `rules-spec/digests/2026-12-06-q180-t002-card-fix-review-a6569c0b.md`): запрет [Ц23] — только пистолет «Потрошитель»; дробовик «Потрошитель» несёт `shotgun`; «дробовики» [Ц7] = все виды — явная трактовка ❓ (оцени, допустима ли); кейс 26e согласован с п. 1 и кейсом 25a.
-2. 1 свой граничный пример.
-- Статус не менять (`implemented`, код — C-033).
-- **Решения:** D-013…D-126 — правила.
-
-Отчёт пиши строго в указанный файл.
-
-## Q-186 · открыта
+## Q-187 · открыта
 - Тип: ревью кода
-- Карточка: `rules-spec/08-combat/OW-COMBAT-INITIATIVE.md`
-- Снимок: `30c8c8e1`
-- Исполнитель: `arena/b2e1a170-only-war@ccce657 (C-035)`
-- Отчёт: `rules-spec/digests/2026-12-06-initiative-code-review2-30c8c8e1.md`
+- Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO-SPECIAL.md` (и ещё 1 карточка: `OW-COMBAT-UNARMED-GRAPPLE`)
+- Снимок: `2fb880b8`
+- Исполнитель: `arena/b2e1a170-only-war@c59f5c8 (C-033, C-034)`
+- Отчёт: `rules-spec/digests/2026-12-06-ammo-special-grapple-code-review-2fb880b8.md`
 
 ### Задание
-**Ревью кода (повторное, объём — исправления C-035)** — по разделу «Ревью кода» этого файла.
-1. `system/module/data/initiative.mjs`: O1 Q-182 — `initiativeOrder`/`adjustInitiative` не мутируют вход (проба: объекты входа до/после), порядок и ничьи не изменились; O3 — `endOfRound` с не-объектом → `RangeError`; O2 — JSDoc.
-2. Тесты `tests/rules/initiative.test.mjs`: правка #16 и новые тесты — без ослабления кейсов 1–23.
-3. Отчёт исполнителя `rules-spec/digests/2026-12-06-code-q182-initiative-C-035.md`.
+**Ревью кода (объём — исправления C-033 и C-034)** — по разделу «Ревью кода» этого файла.
+1. `system/module/data/ammo-special.mjs` (C-033, Q-178 B1 + Q-180/Q-183): `fits` каталога дословно по нормативной таблице п. 0; O1 (удалён `weaponTraits`); O3 (id `manStopper`, нет остатков `telescopic`); кейсы 26a–26e.
+2. `system/module/data/unarmed-grapple.mjs` (C-034, T-002): `self.external`/`other.external` во всех сторонах тестов захвата (`controllerAction`, `victimAction` с `escape`/`reverse`/`slip`, сопротивление), до предела ±60; кейс 50a; `tests/scenarios/melee.test.mjs` — изменён только флаг `todo`.
+3. Тесты `tests/rules/ammo-special.test.mjs`, `tests/rules/unarmed-grapple.test.mjs` — без подгонки.
+4. Отчёты исполнителя `rules-spec/digests/2026-12-06-code-q178-ammo-special-C-033.md`, `rules-spec/digests/2026-12-06-code-t002-grapple-C-034.md`.
 - **Решения:** D-013…D-126 — правила.
 
 Отчёт пиши строго в указанный файл.
