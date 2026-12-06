@@ -371,7 +371,9 @@ export function validateGrappleTurn(turn = {}, role) {
  * @rule OW-COMBAT-UNARMED-GRAPPLE
  * @internal
  * @param {{char: number, roll: number, unnaturalX?: number, size?: number, assistants?: number,
- *   gmAllowsAssist?: boolean, athleteRank?: number, sturdy?: boolean, wrestler?: boolean}} s
+ *   gmAllowsAssist?: boolean, athleteRank?: number, sturdy?: boolean, wrestler?: boolean,
+ *   external?: number}} s сторона: `external` — внешние модификаторы этой стороны (усталость,
+ *   таланты, условия; целое, по умолчанию 0 — T-002), входит в сумму модификаторов до предела ±60 (D-016)
  * @param {object[]} extraMods модификаторы цели (`{source, value}`)
  * @param {number} otherSize размер противоположной стороны
  * @param {string} name имя стороны для ошибок
@@ -392,6 +394,9 @@ function sideOf(s, extraMods, otherSize, name) {
     fail(`${name}.athleteRank: ${s.athleteRank} — целое 0…4`);
   }
   const mods = [...extraMods];
+  const external = s.external ?? 0; // T-002: внешние модификаторы стороны (усталость, таланты, условия)
+  intAny(external, `${name}.external`);
+  mods.push({ source: "external", value: external });
   for (let i = 0; i < assistants; i += 1) mods.push({ source: "assist", value: 10 });
   const values = mods.map((m) => m.value);
   const target = s.athleteRank !== undefined
@@ -474,9 +479,10 @@ function damageHit(ctx, winnerDos, grapple) {
  * @param {{kind: 'damage'|'throw'|'push'|'ready'|'lift'|'use',
  *   grapple: {controllerId: string, victimId: string, victimProneByThrow?: boolean},
  *   self?: {char: number, roll: number, unnaturalX?: number, size?: number, assistants?: number,
- *     gmAllowsAssist?: boolean, athleteRank?: number, sturdy?: boolean, wrestler?: boolean},
+ *     gmAllowsAssist?: boolean, athleteRank?: number, sturdy?: boolean, wrestler?: boolean,
+ *     external?: number},
  *   other?: {char: number, roll: number, unnaturalX?: number, size?: number, assistants?: number,
- *     gmAllowsAssist?: boolean, athleteRank?: number, sturdy?: boolean},
+ *     gmAllowsAssist?: boolean, athleteRank?: number, sturdy?: boolean, external?: number},
  *   profile?: object, tb?: number, pieces?: object[], face?: number, rng?: Function,
  *   halfMove?: number, item?: string, victimItem?: string, gmAllowsVictimItem?: boolean,
  *   bothProne?: boolean, vsComrade?: boolean}} ctx
@@ -574,11 +580,13 @@ function escapeGrant(chosen) {
  * @param {{kind: 'escape'|'slip'|'reverse',
  *   grapple: {controllerId: string, victimId: string, victimProneByThrow?: boolean},
  *   self?: {char?: number, ag?: number, rank?: number, roll: number, unnaturalX?: number, size?: number,
- *     assistants?: number, gmAllowsAssist?: boolean, athleteRank?: number, sturdy?: boolean},
+ *     assistants?: number, gmAllowsAssist?: boolean, athleteRank?: number, sturdy?: boolean,
+ *     external?: number},
  *   other?: {char: number, roll: number, unnaturalX?: number, size?: number, assistants?: number,
- *     gmAllowsAssist?: boolean, athleteRank?: number, sturdy?: boolean},
+ *     gmAllowsAssist?: boolean, athleteRank?: number, sturdy?: boolean, external?: number},
  *   skill?: string, chosen?: {id: string, mode?: string, subtypes?: string[]},
- *   immediate?: object, isComrade?: boolean}} ctx
+ *   immediate?: object, isComrade?: boolean}} ctx `external` сторон (T-002) — во всех действиях
+ *   жертвы, включая `slip` (self.external); целое, по умолчанию 0, предел ±60 (D-016)
  * @returns {{result: string, winnerDos?: number, target?: number, ended?: 'escaped',
  *   grant?: object, grapple: object, immediate?: object}}
  * @throws {RangeError} `kind`/стороны/«Акробатика» в escape — не по контракту
@@ -595,7 +603,9 @@ export function victimAction(ctx = {}) {
     const s = ctx.self ?? {};
     const ag = intGE(s.ag, "self.ag");
     const rank = intGE(s.rank ?? 0, "self.rank");
-    const target = skillTestTarget(ag, rank, sturdyMods(s).map((m) => m.value)).target;
+    const ext = s.external ?? 0; // T-002: external и в slip
+    intAny(ext, "self.external");
+    const target = skillTestTarget(ag, rank, [...sturdyMods(s).map((m) => m.value), ext]).target;
     const t = resolveRolledTest(s.roll ?? 0, target);
     return t.success
       ? { result: "win", target, ended: "escaped", grant: escapeGrant(ctx.chosen), grapple }

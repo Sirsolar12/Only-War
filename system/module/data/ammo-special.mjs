@@ -60,18 +60,18 @@ const ammoDef = (id, kind, fits, rest = {}) => Object.freeze({ id, kind, fits, .
  * @see Only War — Книга правил/06 Арсенал/25 Боеприпасы.md — Таблица 6-15 «Особые боеприпасы»
  */
 export const AMMO_CATALOG = Object.freeze({
-  "stormBolts": ammoDef("stormBolts", "modifier", ["bolt"], { mods: { vsMachine: 3, damageType: "energy", add: { shocking: true } } }), // [Ц2]
-  "telescopic": ammoDef("telescopic", "modifier", ["autogun", "sniperRifle", "handCannon", "stubPistol", "stubRevolver"], { mods: { penAdds: [3] } }), // [Ц3]
-  "explosiveArrows": ammoDef("explosiveArrows", "modifier", ["bow", "crossbow", "bolt"], { mods: { damageType: "explosive", remove: ["primitive"], attackMod: -10 } }), // [Ц4]
-  "flash": ammoDef("flash", "modifier", ["las"], { mods: { damageFlat: 1, penFloors: [4], add: { tearing: true }, remove: ["reliable"], magSize: 1 } }), // [Ц5]
-  "amputator": ammoDef("amputator", "modifier", ["autogun", "sniperRifle", "handCannon", "stubPistol", "stubRevolver", "navyPistol"], { mods: { damageFlat: 2 } }), // [Ц6]
-  "inferno": ammoDef("inferno", "modifier", ["bolt"], { mods: { add: { flame: true } } }), // [Ц7]
-  "bloodletter": ammoDef("bloodletter", "modifier", ["autogun", "sniperRifle", "handCannon", "stubPistol", "stubRevolver"], { mods: { onDamage: "bloodletter" } }), // [Ц8]
-  "dumDum": ammoDef("dumDum", "modifier", ["stubPistol", "stubRevolver"], { mods: { damageFlat: 2, hitFlags: ["doubleAP"] } }), // [Ц9], Q-159
-  "hollowPoint": ammoDef("hollowPoint", "modifier", ["autogun", "sniperRifle", "handCannon", "stubPistol", "stubRevolver", "navyPistol"], { mods: { damageFlat: 1, penAdds: [1] } }), // [Ц10]
-  "poisoned": ammoDef("poisoned", "modifier", ["bow", "crossbow"], { mods: { add: { toxic: 2 } } }), // [Ц11]
+  "stormBolts": ammoDef("stormBolts", "modifier", ["boltPistol", "boltgun", "heavyBolter"], { mods: { vsMachine: 3, damageType: "energy", add: { shocking: true } } }), // [Ц2], узкие теги — Q-178 B1/Q-180
+  "manStopper": ammoDef("manStopper", "modifier", ["stubRevolver", "stubPistol", "sniperRifle", "handCannon", "autopistol", "autogun"], { mods: { penAdds: [3] } }), // [Ц3], id manStopper — Q-178 O3
+  "explosiveArrows": ammoDef("explosiveArrows", "modifier", ["bow", "crossbow", "handCrossbow"], { mods: { damageType: "explosive", remove: ["primitive"], attackMod: -10 } }), // [Ц4]: «болты» — арбалетные, bolt нет — Q-178 B1
+  "flash": ammoDef("flash", "modifier", ["lasPistol", "lasCarbine", "lasgun", "longLas"], { mods: { damageFlat: 1, penFloors: [4], add: { tearing: true }, remove: ["reliable"], magSize: 1 } }), // [Ц5], узкие теги — Q-180
+  "amputator": ammoDef("amputator", "modifier", ["stubRevolver", "stubPistol", "shotgun", "sniperRifle", "handCannon", "autopistol", "autogun"], { mods: { damageFlat: 2 } }), // [Ц6] — Q-178 B1
+  "inferno": ammoDef("inferno", "modifier", ["shotgun", "bolt"], { mods: { add: { flame: true } } }), // [Ц7]: все дробовики + болтерное — Q-178 B1
+  "bloodletter": ammoDef("bloodletter", "modifier", ["stubRevolver", "stubPistol", "handCannon", "autopistol", "autogun"], { mods: { onDamage: "bloodletter" } }), // [Ц8] — Q-178 B1
+  "dumDum": ammoDef("dumDum", "modifier", ["stubRevolver", "stubPistol", "sniperRifle", "handCannon"], { mods: { damageFlat: 2, hitFlags: ["doubleAP"] } }), // [Ц9], Q-159/Q-178 B1
+  "hollowPoint": ammoDef("hollowPoint", "modifier", ["stubRevolver", "stubPistol", "sniperRifle", "autopistol", "autogun"], { mods: { damageFlat: 1, penAdds: [1] } }), // [Ц10] — Q-178 B1
+  "poisoned": ammoDef("poisoned", "modifier", ["lowTechRanged"], { mods: { add: { toxic: 2 } } }), // [Ц11]: всё низкотехнологичное дистанционное — Q-178 B1
   "shotgunShells": ammoDef("shotgunShells", "modifier", ["shotgun"], { mods: { damageFlat: 1, penAdds: [2], remove: ["spray"] } }), // [Ц12]
-  "tracer": ammoDef("tracer", "modifier", ["autogun", "stubPistol", "stubRevolver", "handCannon"], { mods: { pointBlankFlame: true } }), // [Ц13], D-108 «в»
+  "tracer": ammoDef("tracer", "modifier", ["stub"], { mods: { pointBlankFlame: true } }), // [Ц13]: всё стаб-оружие — Q-178 B1, D-108 «в»
   "alchemicalPromethium": ammoDef("alchemicalPromethium", "modifier", ["flamer"], { mods: { penAdds: [1], igniteMod: -10, burningWpMod: -20 } }), // [Ц14]
   "blackPromethium": ammoDef("blackPromethium", "modifier", ["flamer"], { mods: { add: { smoke: 1 }, sprayJamFaces: [8, 9] } }), // [Ц15], D-070
   "mk16-telescopic": ammoDef("mk16-telescopic", "profile", ["sniperRifle"], {
@@ -207,8 +207,6 @@ export function applyAmmoProfile(profile, ammo) {
   const a = ammoById(ammo);
   if (a.kind !== "profile") fail(`applyAmmoProfile: боеприпас ${a.id} — тип 'modifier' (applyAmmo)`);
   if (!("damage" in a) || !isObj(a.pen)) fail(`ammo ${a.id}: тип 'profile' обязан нести damage и pen`);
-  const weaponTraits = {};
-  for (const k of TRAIT_KEYS) if (profile[k] !== undefined) weaponTraits[k] = profile[k];
   const p = { ...profile, damage: a.damage, pen: { ...a.pen }, ...a.traits }; // особенности боеприпаса поверх оружия
   if (a.accurateOff === true) delete p.accurate; // [Ц18]: «Точное» не действует
   if (typeof profile.range !== "number" || !Number.isFinite(profile.range) || profile.range <= 0) {
