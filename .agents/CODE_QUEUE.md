@@ -44,6 +44,7 @@
 7. **В карточке можно менять только:**
    - `status: implemented`, `code: […]`, `tests: […]`;
    - короткую запись «**Код** (фаза N): …» в конце файла: экспорты, допущения, что не реализовано.
+   **Сценарии `tests/scenarios/` (D-126) не трогай.** Исключение — задача «исправления по T-NNN»: сними пометку `todo` только с тестов, названных в задаче, ожидания внутри не меняй; если тест и после исправления не проходит, опиши это в отчёте.
    Формализацию, кейсы, цитаты, другие карточки, `DECISIONS`, `HANDOFFS`, `DATA_MODEL`, очереди и чужие модули **не трогай**. Если без правки существующего модуля не обойтись, опиши её в отчёте, но не делай (исключение — задача прямо это поручает).
 8. **Проверки:** `npm ci --silent` (если нет `node_modules`), `npm run -s check`, `npm test` — всё зелёное. В отчёте укажи фактические результаты.
 9. **Отчёт.** Перезапиши файл отчёта (путь в задаче) без строки-метки. Отчёт содержит:
@@ -395,12 +396,13 @@
 ### Задание
 Реализовать карточку `OW-COMBAT-QUALITY-INDIRECT` (`verified`) целиком по «Формализации» и всем тест-кейсам: «Непрямое (X)», точки падения, осечка (`impacts = []`, ревью Q-108), схема направлений (D-119 «б»), корректировщик (`comradeAssist` требует `inContact` — `contact.mjs`, D-103 «в»). Стыки — `actions.mjs`, `burst-hits.mjs`, `quality-area.mjs` (`scatterMissPoint` и др.), `doubles-comrade.mjs`, `jams.mjs`, `evasion.mjs`. `shotsFired` — вход (от AMMO, C-024, ещё без кода); QUALITY-USE / ONHIT (draft) — входы вызывающей стороны, опиши в отчёте. Направление паники FIRE (`directionD10`) — тот же сектор, проверь совместимость с `fire.mjs`.
 
-## C-026 · открыта
+## C-026 · закрыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO-SPECIAL.md`
 - Снимок: `15ea19a`
 - Модуль: `system/module/data/ammo-special.mjs`, тесты `tests/rules/ammo-special.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-ammo-special-C-026.md`
+- Итог: `arena/b2e1a170-only-war@2da7bbc`. `ammo-special.mjs` (13 экспортов), 27 блоков тестов, карточка `implemented`. Ревью кода — Q-178.
 
 ### Задание
 Реализовать карточку `OW-COMBAT-AMMO-SPECIAL` (`verified`) целиком по «Формализации» и всем тест-кейсам: допустимость типа для оружия, один тип на магазин (`special`), изменения профиля (урон, тип, ББ — `penetration.mjs` `adds`/`floors`, особенности), «Дум-дум» → `hit.doubleAP: true` (ARMOUR п. 0, D-051, кейс 14a), трассеры, «Вспышка» (`magSize 1`). Стыки — `ammo.mjs` (C-024, уже в ветке аналитика; поле магазина `special`), `armour.mjs`, `damage.mjs`, `quality-damage.mjs`, `quality-area.mjs`, `fire.mjs`, `conditions.mjs`, `circumstances.mjs`, `jams.mjs`. ONHIT (draft) — выход особенностей опиши как данные для него.
@@ -416,12 +418,50 @@
 ### Задание
 **Только тест** по уточнению п. 4.4 (ревью Q-162, отчёт `rules-spec/digests/2026-12-06-q157-159-card-fix-review-5711117.md`): кейс 21g — `controllerAction({kind:'use', vsComrade:true, …})` → `{ result: 'use', attackModifier: 0 }` (без `resolveVsComrade` и без `comradeHit`; попадание считает стандартная атака). Если код уже так работает — код не менять, только тест и запись «Код» карточки.
 
-## C-028 · открыта
+## C-028 · закрыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-USE.md`
 - Снимок: `15ea19a`
 - Модуль: `system/module/data/quality-use.mjs`, тесты `tests/rules/quality-use.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-quality-use-C-028.md`
+- Итог: `arena/ed34ac10-only-war@6a2d71e`. `quality-use.mjs`, 23 теста, карточка `implemented`. Вопрос о нейтральных `reliable`/`unreliable` — Q-179 п. 2.
 
 ### Задание
 Реализовать карточку `OW-COMBAT-QUALITY-USE` (`verified`) целиком по «Формализации» и всем тест-кейсам. Ссылки: расход и окончание длительного действия — ACTIONS п. 2, подпункт 6; парирование и `meleeWeapons[].canWield` — EVASION пп. 0–1 (кейсы EVASION 26a, USE 10a); спаренное + распыление — только удвоение перезарядки (допущение карточки). Стыки — `actions.mjs`, `evasion.mjs`, `burst-hits.mjs`, `quality-damage.mjs`, `jams.mjs`, `quality-area.mjs`, `ammo.mjs` (перезарядка спаренного — проверь, что не дублируешь уже реализованное в `ammo.mjs`, а используешь его). Открытые ❓ — в «Не реализовано».
+
+## C-029 · открыта
+- Тип: исправления по ревью
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CONDITIONS.md`
+- Снимок: `bb38c24a`
+- Ждёт: Q-177
+- Модуль: `system/module/data/conditions.mjs`, тесты `tests/rules/conditions.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-q170-conditions-C-029.md`
+
+### Задание
+**Исправления по Q-170** (отчёт `rules-spec/digests/2026-12-06-q161-q162-q168-card-fix-review-71cfdeb.md`, блокер CONDITIONS) по уточнённой карточке (п. 3, шаги 2–3; п. 4). К каждому пункту — тест.
+- `limbLossProcedure`: выход `amputation { part, side, surgical: true }`, `side` — из `limb` эффекта (`right*` → `right`, `left*` → `left`), при немедленной и отложенной операции; кейс 29c (стороны) и 29i (обе ветви).
+- Прямые ампутации строк крита (`amputation(part, limb)`): если где-то в `conditions.mjs` / `critical-effects.mjs` зона превращается в запись списка потерянных частей — `side` из зоны попадания; `origin.applicationId` и порядок кровотечения не менять.
+- Запись «Код» карточки — дописать; строку «Код отстаёт до задачи исполнителя (C-029)» не трогай.
+
+## C-030 · открыта
+- Тип: исправления по ревью
+- Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO.md`
+- Снимок: `bb38c24a`
+- Модуль: `system/module/data/ammo.mjs`, тесты `tests/rules/ammo.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-q175-ammo-C-030.md`
+
+### Задание
+**Исправления по Q-175** (отчёт `rules-spec/digests/2026-12-06-ammo-code-review1-15ea19a.md`). К каждому пункту — тест.
+- **B1** `reloadHalf`: грант `typeOverride` выдаётся, если **хотя бы один шаг** 2–4 изменил `n` (в том числе при компенсации, итог равен профилю), а не только при `n !== n0`; `source` — шаг, изменивший `n` последним (D-117). Исправь ожидание мини-теста п. 3 (скомпенсированный пример — грант с `source`) и добавь пример ревьюера (лазган М36: уход +1, «Ускорение» −1 → грант `source: 'accelerated'`).
+- **O2**: валидация `reloadAdjust` (каждая корректировка — объект со `step`) — **до** `map`/`filter`; `[null]` → `RangeError`, не `TypeError`.
+- Запись «Код» карточки — дописать.
+
+## C-031 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/08-combat/OW-COMBAT-INITIATIVE.md`
+- Снимок: `bb38c24a`
+- Модуль: `system/module/data/initiative.mjs`, тесты `tests/rules/initiative.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-initiative-C-031.md`
+
+### Задание
+Реализовать карточку `OW-COMBAT-INITIATIVE` (`verified`) целиком по «Формализации» и всем тест-кейсам (в т. ч. 15a, 16–16d): бросок инициативы (к10 + бонус Ловкости, модификаторы среды — к броску; ничья — по `agBInit`), порядок хода, группы NPC с общим броском, внезапность (`surprised`, `effectiveSurprised` — ACTIONS; +30 по захваченным — выход ACTIONS п. 4.6, в CIRCUMSTANCES — `surpriseBonusApplied`, D-080 «в»), `gmReinitiative` и дополнительный раунд внезапности (D-121), позднее вступление в бой. Стыки — `actions.mjs`, `circumstances.mjs`, `fate.mjs` (очко судьбы на инициативу), `characteristics.mjs`. Открытые ❓ — в «Не реализовано».

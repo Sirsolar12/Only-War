@@ -42,6 +42,7 @@
    - каждый кейс карточки есть в тестах, и его ожидание совпадает с таблицей карточки (не подогнано под код);
    - нет ли тестов, которые проходят при неверном коде (слабые проверки, подставленные исходы вместо вычисленных);
    - **воспроизвести 3+ своих граничных примера** отдельным вызовом Node.
+   - сценарии `tests/scenarios/` (D-126) исполнитель не меняет; в задаче «исправления по T-NNN» — только снята пометка `todo` с названных тестов, ожидания те же (`git diff` по `tests/scenarios/`).
 5. Контракты и стыки:
    - форма входа и выхода совпадает с тем, чего ждут соседние карточки и модули;
    - вход не мутируется;
@@ -2897,11 +2898,12 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-170 · открыта
+## Q-170 · закрыта
 - Тип: короткая проверка правок карточек
 - Карточка: `rules-spec/08-combat/OW-COMBAT-INITIATIVE.md` (и ещё 3 карточки: `OW-COMBAT-ORDERS`, `OW-COMBAT-CONDITIONS`, `OW-COMBAT-UNARMED-GRAPPLE`)
 - Снимок: `71cfdeb`
 - Отчёт: `rules-spec/digests/2026-12-06-q161-q162-q168-card-fix-review-71cfdeb.md`
+- Итог: rB `4f699e72@dc81a30`. По карточкам: INITIATIVE — PASS_WITH_NOTES (два кейса 16a) → новый переименован в 16d, `verified`; ORDERS — замечания (старая формула `max(bonus)` рядом с новой) → устаревшая формула убрана; CONDITIONS — замечания (хирургическая ампутация теряла `side`) → `side` из `limb` операции, кейсы 29c, 29i, код — C-029; UNARMED-GRAPPLE — PASS. ORDERS и CONDITIONS — Q-177.
 
 ### Задание
 **Повторное ревью (объём: только правки аналитика)** — `git show bc068015 -- rules-spec/08-combat/OW-COMBAT-{INITIATIVE,ORDERS,CONDITIONS}.md` и `git show 71cfdeb -- rules-spec/08-combat/OW-COMBAT-UNARMED-GRAPPLE.md`; читать на снимке `71cfdeb`.
@@ -2969,11 +2971,12 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-174 · открыта
+## Q-174 · закрыта
 - Тип: короткая проверка правок карточек
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-ONHIT.md`
 - Снимок: `15ea19a`
 - Отчёт: `rules-spec/digests/2026-12-06-q166-card-fix-review-15ea19a.md`
+- Итог: rA `70d061ed@d580dba`. QUALITY-ONHIT — замечания: `hit` не учитывал отмену попадания полевым укреплением (ARMOUR п. 0, выбор маршрута, D-053) → исправлено, кейсы 28l, 28m; «Освященное» — признак, не кость. Проверка — Q-177.
 
 ### Задание
 **Повторное ревью (объём: только правки аналитика)** — `git show 15ea19a -- rules-spec/08-combat/OW-COMBAT-QUALITY-ONHIT.md`. Блокер Q-166 (отчёт `rules-spec/digests/2026-12-06-q160-card-fix-review-56419242.md`): цикл «`hit` определяется после укрытия, а кость приказа п. 4 входит в `raw` до укрытия».
@@ -2984,12 +2987,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-175 · открыта
+## Q-175 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO.md`
 - Снимок: `15ea19a`
 - Исполнитель: `arena/ed34ac10-only-war@94a0287 (C-024)`
 - Отчёт: `rules-spec/digests/2026-12-06-ammo-code-review1-15ea19a.md`
+- Итог: `bbf9a74a@42d0e47`. BLOCK: B1 — грант `typeOverride` не выдаётся при компенсации шагов перезарядки (п. 3) → C-030; O2 (`reloadAdjust: [null]` → `TypeError`) — туда же; O1 (свободная перезарядка extended из JAMS и `completed`) → B-031 п. 5.
 
 ### Задание
 **Ревью кода** — по разделу «Ревью кода» этого файла.
@@ -3001,12 +3005,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-176 · открыта
+## Q-176 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-INDIRECT.md` (и ещё 1 карточка: `OW-COMBAT-UNARMED-GRAPPLE`)
 - Снимок: `15ea19a`
 - Исполнитель: `arena/b2e1a170-only-war@7073bde (C-025, C-027)`
 - Отчёт: `rules-spec/digests/2026-12-06-indirect-code-review1-15ea19a.md`
+- Итог: `bbf9a74a@42d0e47`. По карточкам: QUALITY-INDIRECT — PASS; UNARMED-GRAPPLE (21g) — PASS. O1, O2 → B-032.
 
 ### Задание
 **Ревью кода** — по разделу «Ревью кода» этого файла.
@@ -3014,5 +3019,56 @@
 2. **UNARMED-GRAPPLE** (C-027, отчёт `rules-spec/digests/2026-12-06-code-q162-grapple-C-027.md`): тест кейса 21g — `use` по товарищу без `resolveVsComrade`/`comradeHit`; код не менялся.
 - **Вердикт — по каждой карточке отдельно.**
 - **Решения:** D-013…D-125 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-177 · открыта
+- Тип: короткая проверка правок карточек
+- Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-ONHIT.md` (и ещё 2 карточки: `OW-COMBAT-ORDERS`, `OW-COMBAT-CONDITIONS`)
+- Снимок: `bb38c24a`
+- Отчёт: `rules-spec/digests/2026-12-06-q170-q174-card-fix-review-bb38c24a.md`
+
+### Задание
+**Повторное ревью (объём: только правки аналитика)** — `git show bb38c24a -- rules-spec/08-combat/OW-COMBAT-{QUALITY-ONHIT,ORDERS,CONDITIONS}.md`.
+1. **QUALITY-ONHIT** (Q-174, отчёт `rules-spec/digests/2026-12-06-q166-card-fix-review-15ea19a.md`): `hit` = `landed` ∧ не отменено полевым укреплением (ARMOUR п. 0, выбор маршрута, D-053, D-120 «а») ∧ не остановлено укрытием (шаг 2, D-043); «Освященное» — признак для БВ и CRITICAL, не кость; кейсы 28l, 28m. При PASS — `verified`.
+2. **ORDERS** (Q-170, отчёт `rules-spec/digests/2026-12-06-q161-q162-q168-card-fix-review-71cfdeb.md`): п. 2 — один выход `fireOrder` со значением `max(bonus) + tracer`, устаревшей формулы нет; кейсы 6, 6a. При PASS — `verified`.
+3. **CONDITIONS** (`implemented`, Q-170): п. 3, шаги 2–3 — `amputation { part, side, surgical: true }`, `side` из `limb` операции (немедленной и отложенной); п. 4 — преобразование зоны в сторону; кейсы 29c, 29i. Статус не менять (код — C-029).
+4. По 1 своему граничному примеру на пункт.
+- **Вердикт — по каждой карточке отдельно.**
+- **Решения:** D-013…D-126 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-178 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO-SPECIAL.md`
+- Снимок: `bb38c24a`
+- Исполнитель: `arena/b2e1a170-only-war@2da7bbc (C-026)`
+- Отчёт: `rules-spec/digests/2026-12-06-ammo-special-code-review1-bb38c24a.md`
+
+### Задание
+**Ревью кода** — по разделу «Ревью кода» этого файла.
+1. `system/module/data/ammo-special.mjs` против «Формализации» AMMO-SPECIAL: допуск (`canLoad`, `noSpecialAmmo`, Q-110/Q-124), один тип на магазин, каталог и модификаторы Таблицы 6-15 и Таблицы 3-17 МИ (урон, тип, ББ `adds`/`floors`, особенности), «Вспышка» (Маг 1), «Дум-дум» → `hit.doubleAP` (кейс 14a, D-051), прометий и чёрный прометий, токсичные (дальность), ослепляющие, «Кровопийца» (D-108), трассеры (D-108 «в»).
+2. Стыки: `ammo.mjs` (поле `special`), `penetration.mjs`, `armour.mjs`, `damage.mjs`, `quality-damage.mjs`, `quality-area.mjs`, `fire.mjs`, `conditions.mjs`, `circumstances.mjs`, `jams.mjs`; выход особенностей для ONHIT (draft).
+3. Тесты `tests/rules/ammo-special.test.mjs`: кейсы 1–29 и подкейсы, без подгонки.
+4. Отчёт исполнителя `rules-spec/digests/2026-12-06-code-ammo-special-C-026.md` — формы выхода и «Не реализовано».
+- **Решения:** D-013…D-126 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-179 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-USE.md`
+- Снимок: `bb38c24a`
+- Исполнитель: `arena/ed34ac10-only-war@6a2d71e (C-028)`
+- Отчёт: `rules-spec/digests/2026-12-06-quality-use-code-review1-bb38c24a.md`
+
+### Задание
+**Ревью кода** — по разделу «Ревью кода» этого файла.
+1. `system/module/data/quality-use.mjs` против «Формализации» QUALITY-USE: «Спаренное» (модификаторы, стволы, распыление — только удвоение перезарядки), «Надёжное»/«Ненадёжное», «Неуклюжее» (`canWield`, гранты `clumsyExempt`), прочие пункты карточки.
+2. Отдельно оцени вопрос исполнителя (отчёт `rules-spec/digests/2026-12-06-code-quality-use-C-028.md`, «Вопросы к карточке»): «нейтральные `reliable`/`unreliable`» п. 2 реализованы как подавление собственной осечки BURST-HITS (`reliable: true`) — соответствует ли это карточке и кейсу 5a или это логика без основания.
+3. Стыки: `actions.mjs` (ACTIONS п. 2, подпункт 6), `evasion.mjs` (`meleeWeapons[].canWield`, EVASION 26a, USE 10a), `burst-hits.mjs`, `jams.mjs`, `quality-damage.mjs`, `quality-area.mjs`, `ammo.mjs` (перезарядка спаренного — нет ли дублирования).
+4. Тесты `tests/rules/quality-use.test.mjs`: все кейсы, без подгонки.
+- **Решения:** D-013…D-126 — правила.
 
 Отчёт пиши строго в указанный файл.
