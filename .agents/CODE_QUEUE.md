@@ -76,24 +76,26 @@
 - Внезапность защищающегося на входе — выход `effectiveSurprised` из `actions.mjs` (передаётся как `defender.surprised`).
 - Права реакций считает `canReact` (`actions.mjs`); EVASION их не дублирует.
 
-## C-002 · открыта
+## C-002 · закрыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-JAMS.md`
 - Снимок: `2f11e4a`
 - Модуль: `system/module/data/jams.mjs`, тесты `tests/rules/jams.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-jams-C-002.md`
+- Итог: импортировано из `arena/ed34ac10-only-war@d51d778`; вопросов нет (❓ `unseize` — карточка ремонта); ревью кода — Q-147.
 
 ### Задание
 Реализовать карточку `OW-COMBAT-JAMS` целиком (все пункты, все 106 кейсов) по «Порядку для исполнителя».
 - `burst-hits.mjs` уже содержит `burstJammed` (только порог осечки очередей по BURST-HITS). JAMS — единственный владелец исхода осечки (`resolveJam`).
 - Если для согласования нужна правка `burst-hits.mjs`, опиши её в отчёте, а не делай.
 
-## C-003 · открыта
+## C-003 · закрыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-DOUBLES-COMRADE.md`
 - Снимок: `2f11e4a`
 - Модуль: `system/module/data/doubles-comrade.mjs`, тесты `tests/rules/doubles-comrade.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-doubles-comrade-C-003.md`
+- Итог: импортировано из `arena/ed34ac10-only-war@d51d778`; вопросов нет; ревью кода — Q-148.
 
 ### Задание
 Реализовать карточку `OW-COMBAT-DOUBLES-COMRADE` целиком (все 26 кейсов) по «Порядку для исполнителя».
@@ -153,6 +155,7 @@
 - `critTestPenalties(instances, char, ctx?)`: `allExceptT`, ключи через `+`, `all`, `limbTests` по `ctx.limb`; неизвестный `scope` — `RangeError` (кейс 41, с пределом ±60 там, где суммируешь).
 - `critRowEffects({ …, applicationId })`: обязательный непустой `applicationId` → `origin = { tableId, row, applicationId }` во всех эффектах, вложенных и отложенных (`limbLossProcedure`, `recurringChance`); кейсы 43, 43a. Применение — один вызов `critRowEffects` (крит и праведный гнев одного попадания — разные `applicationId`, ревью Q-145). Все вызовы `critRowEffects` в коде и тестах — передать `applicationId`.
 - Недублирование `bleeding` (CONDITIONS п. 4.1) **не** реализуй: карточка CONDITIONS — `draft`.
+- Статусы: у CRITICAL и CRIT-ENERGY/EXPLOSIVE/IMPACT/RENDING код уже есть, но статус `verified`. Сверь кейсы этих карточек с тестами. Если покрыто всё — поставь `implemented` (поля `code`/`tests` уже заполнены) с записью «Код». Если нет — перечисли в отчёте непокрытые кейсы и пункты, статус не меняй.
 
 ## C-008 · открыта
 - Тип: исправления по ревью
@@ -167,3 +170,57 @@
 - Выбор ветки коррозии при варпе — по новому п. 5 (D-125 «а»): источники ОБ зоны (доспехи, щиты и имплантаты по покрытию п. 3, `natural`/`machine`/`synthskin`), порядок A → участвующий источник → B → только исключённые → нет → ничего → B. Кейсы 69l, 69m; 69b, 69i–69k остаются зелёными.
 - Q-142 №1: автономный `coverAt` без `hit.penCover` → `RangeError` (как в `resolveArmourHit`, D-054, кейс 68d).
 - Q-142 №2: тест неизменяемости входа `resolveArmourHit` (снимок `pieces`/`cover` до и после коррозийного попадания с износом).
+
+## C-009 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/08-combat/OW-COMBAT-MANOEUVRES.md`
+- Снимок: `1ce5b7a`
+- Модуль: `system/module/data/manoeuvres.mjs`, тесты `tests/rules/manoeuvres.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-manoeuvres-C-009.md`
+
+### Задание
+Реализовать карточку `OW-COMBAT-MANOEUVRES` целиком (все пункты «Формализации», все кейсы) по «Порядку для исполнителя». Маршрутизация приёмов в ходе уже есть в `validateTurn` (`actions.mjs`); здесь — исходы приёмов. «Оглушение» — ровно одно попадание (п. 4.3, D-069).
+
+## C-010 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/08-combat/OW-COMBAT-UNARMED-GRAPPLE.md`
+- Снимок: `1ce5b7a`
+- Ждёт: C-009
+- Модуль: `system/module/data/unarmed-grapple.mjs`, тесты `tests/rules/unarmed-grapple.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-unarmed-grapple-C-010.md`
+
+### Задание
+Реализовать карточку `OW-COMBAT-UNARMED-GRAPPLE` целиком по «Порядку для исполнителя». Исходы приёмов — из `manoeuvres.mjs` (C-009), состязательные тесты — `dice/opposed.mjs`.
+
+## C-011 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-DAMAGE.md`
+- Снимок: `1ce5b7a`
+- Ждёт: C-007
+- Модуль: `system/module/data/quality-damage.mjs`, тесты `tests/rules/quality-damage.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-quality-damage-C-011.md`
+
+### Задание
+Реализовать карточку `OW-COMBAT-QUALITY-DAMAGE` целиком по «Порядку для исполнителя». Стыки — `damage.mjs`, `righteous-fury.mjs`, `critical*.mjs` (после C-007 — с обязательными `apply` и `applicationId`).
+
+## C-012 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/08-combat/OW-COMBAT-TWO-WEAPON.md`
+- Снимок: `1ce5b7a`
+- Ждёт: C-004, C-006
+- Модуль: `system/module/data/two-weapon.mjs`, тесты `tests/rules/two-weapon.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-two-weapon-C-012.md`
+
+### Задание
+Реализовать карточку `OW-COMBAT-TWO-WEAPON` целиком по «Порядку для исполнителя». Пара в ходе и прицел пары — `actions.mjs` (п. 3a, протокол `aimAfter` после C-006). Модификаторы условий боя (CIRCUMSTANCES) — вход от вызывающей стороны: эта карточка их не считает.
+
+## C-013 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CIRCUMSTANCES.md`
+- Снимок: `1ce5b7a`
+- Ждёт: C-010, C-012
+- Модуль: `system/module/data/circumstances.mjs`, тесты `tests/rules/circumstances.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-circumstances-C-013.md`
+
+### Задание
+Реализовать карточку `OW-COMBAT-CIRCUMSTANCES` целиком по «Порядку для исполнителя». Бонус внезапности — вход `surpriseBonusApplied` (п. 4.2, ACTIONS п. 4.6). Открытые ❓ карточки («Плечом к плечу», Полутьма, Тень) не реализуй: перечисли в «Не реализовано».
