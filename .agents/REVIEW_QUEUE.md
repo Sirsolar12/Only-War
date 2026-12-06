@@ -2381,12 +2381,13 @@
 
 ## Q-142 · открыта
 - Тип: ревью кода
-- Карточка: `rules-spec/08-combat/OW-COMBAT-ARMOUR.md` (и ещё 3 карточки: `OW-COMBAT-HIT-LOCATION`, `OW-COMBAT-DAMAGE`, `OW-COMBAT-PENETRATION`)
+- Карточка: `rules-spec/08-combat/OW-COMBAT-ARMOUR.md` (и ещё 4 карточки: `OW-COMBAT-HIT-LOCATION`, `OW-COMBAT-DAMAGE`, `OW-COMBAT-PENETRATION`, `OW-COMBAT-RIGHTEOUS-FURY`)
 - Снимок: `db5525d`
 - Отчёт: `rules-spec/digests/2026-12-05-attack-chain-code-review1-db5525d.md`
 
 ### Задание
 **Ревью кода (объём: четыре модуля цепочки атаки)** — по `.agents/PROMPTS.md` и разделу «Объём ревью» в начале этого файла.
+0. Дополнительно — `righteous-fury.mjs` и `tests/rules/righteous-fury.test.mjs` (D-031, D-034…D-037; стык `dealtTotal` → `resolveFury.dealt`). Снимок для него — последний коммит ветки.
 1. `system/module/data/hit-location.mjs` (перестановка, Таблица 8-3 из `tables/table-8-3.mjs`, ровно один вход, `calledZone`, D-038); `damage.mjs` (замена кости D-097 «в», D-112 «а», D-032, грани D-031); `penetration.mjs` (пп. 1–7, `coverOnly`, D-045, D-046, D-048, D-050, D-054); `armour.mjs` (пп. 0–9: маршруты, яма D-053, горение, товарищ D-047/D-049, укрытие и износ D-042…D-044, коррозия D-041…D-043, D-047, D-049, `syncErased`, «Вязкая» D-054, «Дум-дум» D-051, варп D-114 «л», D-120, ревью Q-137).
 2. Тесты `tests/rules/{hit-location,damage,penetration,armour}.test.mjs`: ожидания из кейсов карточек, не подогнаны; пропущенные кейсы; ошибки данных; неизменяемость входного состояния (`pieces`, `cover`).
 3. Стыки: `rawDamage` → `resolveArmourHit.raw`; `hitPenetration` → `hit.penCover/penArmour/penArmourNoViscous`; `dealtTotal` → RIGHTEOUS-FURY / CRITICAL п. 0; `@see` на всех экспортах.
