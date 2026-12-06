@@ -128,7 +128,7 @@ test("SCN-T-004-4: следование на границе и бюджет то
   assert.equal(validateTurn({ actions: [{ id: "move", type: "half" }] }).ok, true);
   assert.equal(inContact({ distance: 3 }), true);
   const free = { actions: [] };
-  const first = followMove({ distance: 3, endDistance: 5, comrade: { turn: free } });
+  const first = followMove({ moveId: "move", distance: 3, endDistance: 5, comrade: { turn: free } });
   assert.deepEqual(first, { ok: true, action: { id: "followMove", type: "half" } });
   // СТЫК: грант «Партизанская война» задаёт владелец полка после успешной атаки по беззаботной цели.
   const grant = { kind: "extraAction", id: "move", type: "half", subtypes: ["move"], source: "guerrilla", outsideBudget: true };
@@ -137,13 +137,13 @@ test("SCN-T-004-4: следование на границе и бюджет то
   assert.equal(validateTurn({ actions: [{ id: "move", type: "half" }, { id: "standardAttack", mode: "ranged" }, { id: "move", grant: "guerrilla" }], grants: [grant] }).ok, true);
   const spent = { actions: [first.action] };
   assert.equal(validateTurn({ actions: [...spent.actions, { id: "move", type: "half" }] }).ok, true);
-  assert.deepEqual(followMove({ distance: 5, endDistance: 5, comrade: { turn: spent } }), { ok: false, code: "SAME_HALF" });
-  const far = followMove({ distance: 3, endDistance: 6, comrade: { turn: free } });
+  assert.deepEqual(followMove({ moveId: "move", distance: 5, endDistance: 5, comrade: { turn: spent } }), { ok: false, code: "SAME_HALF" });
+  const far = followMove({ moveId: "move", distance: 3, endDistance: 6, comrade: { turn: free } });
   assert.deepEqual(far, { ok: false, code: "FOLLOW_END_OUT_OF_RANGE" });
   assert.deepEqual(free.actions, []);
   const full = { actions: [{ id: "move", type: "full" }] };
   assert.equal(validateTurn(full).ok, true);
-  assert.deepEqual(followMove({ distance: 3, endDistance: 5, comrade: { turn: full } }), { ok: false, code: "COMRADE_NO_ACTIONS" });
+  assert.deepEqual(followMove({ moveId: "move", distance: 3, endDistance: 5, comrade: { turn: full } }), { ok: false, code: "COMRADE_NO_ACTIONS" });
 });
 
 test("SCN-T-004-5: накопление ран и критов, ампутация и сожжённая судьба", () => {

@@ -72,6 +72,22 @@ test("OW-COMBAT-TWO-WEAPON кейсы 1, 12, 15: грант пары и отка
   assert.equal(r15c.reason, "NOT_TWO_ITEMS", "15: кулак + нож — безоружная рука не предмет (D-079 «в»), рука без предмета — null");
 });
 
+test("OW-COMBAT-TWO-WEAPON кейс 15a: unarmed-предмет — полноправное оружие пары (D-127 «м»)", () => {
+  const UL = { id: "unarmed:left", mode: "melee", unarmed: true, oneHanded: true, weaponClass: null, traits: { balanced: false } };
+  const UR = { id: "unarmed:right", mode: "melee", unarmed: true, oneHanded: true, weaponClass: null, traits: { balanced: false } };
+  const fister = { dominantHand: "right", talents: { twoWeaponMelee: true } };
+  const rA = twoWeaponGrant(fister, { left: UL, right: UR });
+  assert.deepEqual(rA.grant, { kind: "twoWeapon", modes: ["melee"], items: ["unarmed:left", "unarmed:right"], source: "twoWeaponWielder" },
+    "15a: две руки unarmed — пара «Парное оружие (Рукопашная)»");
+  const rB = twoWeaponGrant(fister, { left: K, right: UR });
+  assert.deepEqual(rB.grant, { kind: "twoWeapon", modes: ["melee"], items: ["K", "unarmed:right"], source: "twoWeaponWielder" },
+    "15a: нож + рука unarmed — тоже пара (природное оружие/«Кулачный боец», D-079 «в»)");
+  const rC = twoWeaponGrant({ dominantHand: "right" }, { left: UL, right: UR });
+  assert.deepEqual(rC, { grant: null, reason: "NO_TALENT" }, "15a: без таланта — NO_TALENT");
+  const rD = twoWeaponGrant(fister, { left: UL, right: null });
+  assert.deepEqual(rD, { grant: null, reason: "NOT_TWO_ITEMS" }, "15a: null (пустая рука) — NOT_TWO_ITEMS (D-127 «м»)");
+});
+
 /* ───────────── п. 2: модификаторы руки и пары (кейсы 2–4, 7) ───────────── */
 
 test("OW-COMBAT-TWO-WEAPON кейсы 2–3: пара −20/−40; одиночная −20/0", () => {

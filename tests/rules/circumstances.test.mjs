@@ -389,14 +389,36 @@ test("OW-COMBAT-CIRCUMSTANCES #32b: адаптер п. 5: B провал → A d
   assert.deepEqual(resolveOpposedVsHelpless({ auto, other: { success: true, dos: 3, bonus: 4, roll: 15 } }),
     { winner: "b", outcome: "win", dos: 3 }, "32b: равные dos — больше bonus у B (dos — собственные ступени победителя, п. 5)");
   assert.deepEqual(resolveOpposedVsHelpless({ auto, other: { success: true, dos: 3, bonus: 3, roll: 10 } }),
-    { winner: null, outcome: "gmDecision" }, "32b: полная ничья — бросок B не сравнивается (❓ Пробелы, OW-UI)");
+    { winner: "a", outcome: "win", dos: 3 }, "32b: полная ничья dos и bonus — побеждает сторона с автоуспехом (шаг 4, D-127 «г»; бросок B не сравнивается)");
+  assert.deepEqual(resolveOpposedVsHelpless({ auto: { dos: 2, bonus: 2 }, other: { success: true, dos: 2, bonus: 2, roll: 55 } }),
+    { winner: "a", outcome: "win", dos: 2 }, "32b: ничья — автоуспех у A, даже при меньших dos (шаг 4, D-127 «г»)");
+});
+
+test("OW-COMBAT-CIRCUMSTANCES #32d: ничья dos и bonus — победа автоуспеха; обе стороны с автоуспехом — gmDecision (D-127 «г»)", () => {
+  assert.deepEqual(resolveOpposedVsHelpless({ auto: { dos: 3, bonus: 3 }, other: { success: true, dos: 3, bonus: 3, roll: 20 } }),
+    { winner: "a", outcome: "win", dos: 3 }, "32d: автоуспех у A — побеждает Гвардеец");
+  assert.deepEqual(resolveOpposedVsHelpless({ auto: { dos: 3, bonus: 3 }, other: { auto: true, success: true, dos: 3, bonus: 3 } }),
+    { winner: null, outcome: "gmDecision" }, "32d: обе стороны с автоуспехом, равные dos и bonus — Мастер");
+  assert.deepEqual(resolveOpposedVsHelpless({ auto: { dos: 2, bonus: 3 }, other: { auto: true, success: true, dos: 3, bonus: 3 } }),
+    { winner: "b", outcome: "win", dos: 3 }, "32d: обе авто — dos решает как обычно");
+  assert.throws(() => resolveOpposedVsHelpless({ auto: { dos: 3 }, other: { auto: true, success: false, dos: 3 } }), RangeError, "32d: auto — только с success: true");
+  assert.throws(() => resolveOpposedVsHelpless({ auto: { dos: 3 }, other: { auto: true, success: true, dos: 0 } }), RangeError, "32d: dos автоуспеха ≥ 1");
+});
+
+test("OW-COMBAT-CIRCUMSTANCES #32e: тень (dim) — −20, ignoreDim снимает; дым (obscured) — −20 и с ignoreDim (D-127 «д»)", () => {
+  const dim = circumstanceModifiers({ test: "rangedAttack", range: RANGE("normal"), target: T({ dim: true }) });
+  assert.deepEqual(val(dim.modifiers, "targetObscured"), -20, "32e: тень/полутьма — −20");
+  const dimIgnored = circumstanceModifiers({ test: "rangedAttack", range: RANGE("normal"), target: T({ dim: true }), grants: [{ kind: "ignoreDim", source: "darkSight" }] });
+  assert.deepEqual(dimIgnored.modifiers, [], "32e: «Ночное зрение» снимает тень");
+  const smoke = circumstanceModifiers({ test: "rangedAttack", range: RANGE("normal"), target: T({ obscured: true }), grants: [{ kind: "ignoreDim", source: "darkSight" }] });
+  assert.deepEqual(val(smoke.modifiers, "targetObscured"), -20, "32e: дым — туман/дымка/дым, ignoreDim не снимает (D-127 «д»)");
 });
 
 test("OW-COMBAT-CIRCUMSTANCES #32c: передача в MANOEUVRES: B dos 2 → {winner a, win, dos 3}; ничья — до решения Мастера не передаётся", () => {
   const win = resolveOpposedVsHelpless({ auto: { dos: 3, bonus: 3 }, other: { success: true, dos: 2, bonus: 3, roll: 20 } });
   assert.deepEqual(win, { winner: "a", outcome: "win", dos: 3 }, "32c: форма resolveOpposed → attackerWon у MANOEUVRES");
-  const gm = resolveOpposedVsHelpless({ auto: { dos: 3, bonus: 3 }, other: { success: true, dos: 3, bonus: 3, roll: 10 } });
-  assert.deepEqual(gm, { winner: null, outcome: "gmDecision" }, "32c: gmDecision владельцу приёма не передаётся; выбор Мастера → {winner, win, dos}");
+  const gm = resolveOpposedVsHelpless({ auto: { dos: 3, bonus: 3 }, other: { auto: true, success: true, dos: 3, bonus: 3 } });
+  assert.deepEqual(gm, { winner: null, outcome: "gmDecision" }, "32c: gmDecision владельцу приёма не передаётся; выбор Мастера → {winner, win, dos} (обе с автоуспехом, D-127 «г»)");
 });
 
 test("OW-COMBAT-CIRCUMSTANCES #33: оглушённая (не беспомощная) К: +20; forced null, damageRolls 1", () => {

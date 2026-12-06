@@ -31,6 +31,8 @@ const face10 = (v, name) => {
  * @rule OW-COMBAT-QUALITY-INDIRECT
  */
 export const INDIRECT_ACTIONS = Object.freeze(new Set(["standardAttack", "semiAuto", "fullAuto"]));
+/** Действия, разрешённые по невидимой цели с тем же штрафом −10 (D-127 «л»): тип и так полный. @internal */
+const INDIRECT_SHOT_ACTIONS = Object.freeze(new Set(["suppressingFire", "calledShot"]));
 
 /**
  * Схема направлений (п. 5, с. 247; D-119): 8 секторов к10 («0» = 10); «назад-влево» и «назад-вправо»
@@ -87,12 +89,16 @@ export function indirectRating({ profile } = {}) {
  * Это **не** вход `attackTestModifiers` ACTIONS п. 4 — вызывающая сторона кладёт список рядом. Тип
  * действия — `full` (грант `typeOverride` для ACTIONS) [Ц2]; «Бомбардир» — `half` [Ц8]; помощь
  * товарища меняет только штраф, не тип. Видимая цель — обычный тест и тип (смещение п. 2–3 всё равно
- * действует, D-103 «б»). Действия вне `INDIRECT_ACTIONS` («Огонь на подавление», «Прицельный выстрел»)
- * — `outsideScope`: штраф и полное действие не применяются, видимость — карточка действия (❓ п. 1).
+ * действует, D-103 «б»).
+ * `suppressingFire` и `calledShot` — разрешены по невидимой цели (D-127 «л», вход `action` п. 0
+ * расширен, ревью Q-190 B3) с тем же штрафом −10 (снимается `comradeAssist`); их тип и так полный —
+ * `actionType`/`grant` — `null`, «Бомбардир» не действует. Прочие действия вне
+ * `INDIRECT_ACTIONS`/`INDIRECT_SHOT_ACTIONS` — `outsideScope`: штраф и полное действие не
+ * применяются, видимость — карточка действия (❓ п. 1).
  * @rule OW-COMBAT-QUALITY-INDIRECT
  * @see Only War — Книга правил/06 Арсенал/Особенности оружия/Навесное (Х) (Indirect (X)).md — с. 176–177
  * @param {object} p `{ action, seesTarget, knownLocation, comradeAssist?, bombardier?, targeter?, gmPenalties? }`
- * @param {string} p.action действие атаки (каталог ACTIONS)
+ * @param {string} p.action действие атаки (`standardAttack | semiAuto | fullAuto | suppressingFire | calledShot`)
  * @param {boolean} p.seesTarget видит ли стрелок цель
  * @param {boolean} p.knownLocation знает ли стрелок, где цель (корректировщик, ауспик, союзник [Ц1])
  * @param {boolean} [p.comradeAssist=false] товарищ стрелка в контакте, готовый помочь (D-103 «в»)
@@ -113,11 +119,12 @@ export function indirectAttack(p = {}) {
   isBool(p.targeter ?? false, "targeter");
   if (!Array.isArray(gmPenalties)) fail(`gmPenalties должен быть массивом: ${gmPenalties}`);
   const mods = [];
-  if (!INDIRECT_ACTIONS.has(action)) {
+  const isShot = INDIRECT_SHOT_ACTIONS.has(action); // suppressingFire/calledShot — D-127 «л»
+  if (!INDIRECT_ACTIONS.has(action) && !isShot) {
     return { ok: true, outsideScope: true, testModifiers: mods, actionType: null, grant: null }; // ❓ п. 1 — карточка действия
   }
   if (!seesTarget && p.knownLocation !== true) return { ok: false, code: "NO_TARGET_LOCATION" }; // [Ц2]
-  if (!seesTarget && !p.comradeAssist) mods.push({ source: "indirect", value: -10 }); // [Ц2][Ц5]
+  if (!seesTarget && !p.comradeAssist) mods.push({ source: "indirect", value: -10 }); // [Ц2][Ц5], D-127 «л» — и для suppressingFire/calledShot
   if (p.targeter === true) mods.push({ source: "targeter", value: 20 }); // [Ц7]
   gmPenalties.forEach((m, i) => {
     if (!isObj(m) || !isStr(m.source) || typeof m.value !== "number" || !Number.isFinite(m.value)) {
@@ -126,7 +133,8 @@ export function indirectAttack(p = {}) {
     if (seesTarget) return; // B-032 O1: штрафы Мастера — только при невидимой цели (п. 3, Q-176); валидация — всегда
     mods.push({ source: m.source, value: m.value }); // ревью Q-117: отдельные элементы того же списка
   });
-  const actionType = seesTarget ? null : p.bombardier ? "half" : "full"; // [Ц2], [Ц8]; D-103 «б»
+  // suppressingFire/calledShot: тип каталожный полный — typeOverride не выдаётся, «Бомбардир» не уменьшает (D-127 «л»)
+  const actionType = isShot ? null : seesTarget ? null : p.bombardier ? "half" : "full"; // [Ц2], [Ц8]; D-103 «б»
   const grant = actionType ? { kind: "typeOverride", source: "indirect", id: action, type: actionType } : null;
   return { ok: true, testModifiers: mods, actionType, grant };
 }

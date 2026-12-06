@@ -106,11 +106,27 @@ test("OW-COMBAT-QUALITY-INDIRECT #11: целеуказатель +20 и −10 �
 });
 
 test("OW-COMBAT-QUALITY-INDIRECT #14: действия вне [Ц2] — outsideScope (штраф и full не применяются, ❓ — карточка действия); валидация", () => {
-  const r = indirectAttack({ action: "suppressingFire", seesTarget: false });
-  assert.deepEqual([r.outsideScope, r.testModifiers, r.actionType], [true, [], null], "п. 1: не названы в [Ц2]");
+  const r = indirectAttack({ action: "charge", seesTarget: false });
+  assert.deepEqual([r.outsideScope, r.testModifiers, r.actionType], [true, [], null], "п. 1: не названы в [Ц2] (suppressingFire/calledShot разрешены — 13z, D-127 «л»)");
   assert.throws(() => indirectAttack({ action: "standardAttack", seesTarget: "да", knownLocation: true }), RangeError, "seesTarget не boolean");
   assert.throws(() => indirectAttack({ action: 42, seesTarget: true }), RangeError, "action не строка");
   assert.throws(() => indirectAttack({ action: "standardAttack", seesTarget: false, knownLocation: true, gmPenalties: [{ source: "x" }] }), RangeError, "gmPenalties без value");
+});
+
+test("OW-COMBAT-QUALITY-INDIRECT #13z: «Огонь на подавление»/«Прицельный выстрел» по невидимой цели — разрешены, −10, тип null (D-127 «л»)", () => {
+  const sf = indirectAttack({ action: "suppressingFire", seesTarget: false, knownLocation: true });
+  assert.deepEqual(sf.testModifiers, [{ source: "indirect", value: -10 }], "13z: тот же штраф −10 [Ц2][Ц5]");
+  assert.deepEqual([sf.ok, sf.outsideScope, sf.actionType, sf.grant], [true, undefined, null, null],
+    "13z: не outsideScope; тип действия каталожный полный — typeOverride не выдаётся");
+  const sfA = indirectAttack({ action: "suppressingFire", seesTarget: false, knownLocation: true, comradeAssist: true });
+  assert.deepEqual(sfA.testModifiers, [], "13z: помощь товарища в контакте снимает −10 (D-103 «в»)");
+  const cs = indirectAttack({ action: "calledShot", seesTarget: false, knownLocation: true, comradeAssist: true });
+  assert.deepEqual([cs.testModifiers, cs.actionType, cs.grant], [[], null, null], "13z: «Прицельный выстрел» — разрешён, typeOverride нет");
+  const bomb = indirectAttack({ action: "suppressingFire", seesTarget: false, knownLocation: true, bombardier: true });
+  assert.deepEqual([bomb.testModifiers, bomb.actionType], [[{ source: "indirect", value: -10 }], null],
+    "13z: «Бомбардир» не действует — тип и так полный, штраф прежний");
+  const vis = indirectAttack({ action: "suppressingFire", seesTarget: true });
+  assert.deepEqual([vis.testModifiers, vis.actionType, vis.grant], [[], null, null], "13z: видимая цель — обычный тест, без гранта");
 });
 
 /* ───────────── п. 5 схема направлений (кейс 7b) ───────────── */

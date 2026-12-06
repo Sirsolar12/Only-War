@@ -275,6 +275,17 @@ test("OW-COMBAT-AMMO #17a: лазпушка extended 4: ход 1 (completed null
     { ok: true, loadedMag: "m", previousId: null }, "17a: completed { id: 'reload', instance } — сменён");
 });
 
+test("OW-COMBAT-AMMO #27h: jamFreeReload при extended меняет магазин сразу, без completed (D-129 «в»)", () => {
+  const weapon = { id: "лазпушка", accepts: ["lasHeavy"], loadedMag: null };
+  const m = mag("m", "lasHeavy", 20, 20);
+  assert.deepEqual(reload({ weapon, mag: m, type: "extended", signal: { kind: "jamFreeReload" } }),
+    { ok: true, loadedMag: "m", previousId: null }, "27h: jamFreeReload — extended не требует completed (D-129 «в»)");
+  const weapon2 = { id: "автоган", accepts: ["autogun"], loadedMag: "old" };
+  const m2 = mag("B", "autogun", 30, 30);
+  assert.deepEqual(reload({ weapon: weapon2, mag: m2, type: "extended", signal: { kind: "jamFreeReload" } }),
+    { ok: true, loadedMag: "B", previousId: "old" }, "27h: прежний магазин снимается как обычно");
+});
+
 test("OW-COMBAT-AMMO #18: магазин болтера → AMMO_TYPE / пустая батарея → отказ", () => {
   const bolt = mag("bolt", "boltMag", 30, 30);
   assert.deepEqual(reload({ weapon: { id: "лазган", accepts: ["lasBasic"], loadedMag: null }, mag: bolt, type: "full", signal: { kind: "actionResolved", item: "лазган" } }).code,

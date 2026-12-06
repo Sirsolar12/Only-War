@@ -83,27 +83,46 @@ test("OW-COMBAT-CONTACT: contactRange валидация (п. 0)", () => {
 /* ───────────── п. 3 следование «след в след» (кейсы 7–12, 10a, 10b) ───────────── */
 
 test("OW-COMBAT-CONTACT #7: персонаж «Движение» 8 м, товарищ в 3 м следует — частичное, конец в 4 м; остаток бюджета — 1 частичное [Ц2]", () => {
-  const r = followMove({ distance: 3, endDistance: 4, comrade: { turn: free } });
+  const r = followMove({ moveId: "move", distance: 3, endDistance: 4, comrade: { turn: free } });
   assert.deepEqual(r.ok, true, "7: следование допустимо");
   assert.deepEqual(r.action, { id: "followMove", type: "half" }, "7: частичное действие followMove");
   assert.deepEqual(validateTurn({ actions: [r.action] }).ok, true, "7: остаток бюджета — ещё одно частичное");
 });
 
-test("OW-COMBAT-CONTACT #8: «Бег» персонажа на 30 м — товарищ следует за частичное (то же перемещение) [Ц2]", () => {
-  assert.deepEqual(followMove({ distance: 3, endDistance: 5, comrade: { turn: free } }),
-    { ok: true, action: { id: "followMove", type: "half" } }, "8: расстояние персонажа не важно");
+test("OW-COMBAT-CONTACT #8: «Бег» персонажа на 30 м — здоровый товарищ следует за частичное (то же перемещение) [Ц2]", () => {
+  assert.deepEqual(followMove({ moveId: "run", distance: 3, endDistance: 5, comrade: { state: "healthy", turn: free } }),
+    { ok: true, action: { id: "followMove", type: "half" } }, "8: расстояние персонажа не важно; здоровый за «Бегом» следует");
+});
+
+test("OW-COMBAT-CONTACT #8a: раненый товарищ за «Бегом» не следует — COMRADE_WOUNDED; без state — RangeError (D-129 «б»)", () => {
+  assert.deepEqual(followMove({ moveId: "run", distance: 3, endDistance: 5, comrade: { state: "wounded", turn: free } }),
+    { ok: false, code: "COMRADE_WOUNDED" }, "8a: раненый отстаёт");
+  assert.deepEqual(followMove({ moveId: "run", distance: 3, endDistance: 5, comrade: { state: "heavilyWounded", turn: free } }),
+    { ok: false, code: "COMRADE_WOUNDED" }, "8a: тяжело раненый тоже");
+  assert.deepEqual(followMove({ moveId: "run", distance: 3, endDistance: 5, comrade: { state: "lightlyWounded", turn: free } }).ok, true,
+    "8a: огрин/преторианец lightlyWounded — без ограничений (п. 7 запрет — wounded/heavilyWounded)");
+  assert.deepEqual(followMove({ moveId: "run", distance: 3, endDistance: 5, comrade: { state: "lightlyWounded", turn: free } }).ok, true,
+    "8a: легко раненый следует");
+  assert.deepEqual(followMove({ moveId: "run", distance: 3, endDistance: 5, comrade: { state: "healthy", turn: free } }).ok, true,
+    "8a: здоровый следует");
+  assert.deepEqual(followMove({ moveId: "move", distance: 3, endDistance: 5, comrade: { turn: free } }).ok, true,
+    "8a: обычное перемещение — state не нужен");
+  assert.throws(() => followMove({ moveId: "run", distance: 3, endDistance: 5, comrade: { turn: free } }), RangeError,
+    "8a: state обязателен при run (Q-190 B5 — пропуск данных не обходит запрет)");
+  assert.throws(() => followMove({ moveId: "", distance: 3, endDistance: 5, comrade: { state: "healthy", turn: free } }), RangeError,
+    "8a: moveId обязателен (D-129 «б»)");
 });
 
 test("OW-COMBAT-CONTACT #9: конец следования в 6 м — FOLLOW_END_OUT_OF_RANGE; буквально 5 м даже при радиусе 15 (Q-161)", () => {
-  assert.deepEqual(followMove({ distance: 3, endDistance: 6, comrade: { turn: free } }),
+  assert.deepEqual(followMove({ moveId: "move", distance: 3, endDistance: 6, comrade: { turn: free } }),
     { ok: false, code: "FOLLOW_END_OUT_OF_RANGE" }, "9: 6 м > 5 м");
-  assert.deepEqual(followMove({ distance: 12, endDistance: 6, rangeMods: frontier, comrade: { turn: free } }),
+  assert.deepEqual(followMove({ moveId: "move", distance: 12, endDistance: 6, rangeMods: frontier, comrade: { turn: free } }),
     { ok: false, code: "FOLLOW_END_OUT_OF_RANGE" }, "9: 12 м в контакте (15), но конец — только 5 м");
-  assert.deepEqual(followMove({ distance: 3, endDistance: 5, comrade: { turn: free } }).ok, true, "9: ровно 5 м — ок");
+  assert.deepEqual(followMove({ moveId: "move", distance: 3, endDistance: 5, comrade: { turn: free } }).ok, true, "9: ровно 5 м — ок");
 });
 
 test("OW-COMBAT-CONTACT #10: полное «Движение» 6 м — одно следование, одно частичное действие [Ц2]", () => {
-  const r = followMove({ distance: 2, endDistance: 2, comrade: { turn: free } });
+  const r = followMove({ moveId: "move", distance: 2, endDistance: 2, comrade: { turn: free } });
   assert.deepEqual(r, { ok: true, action: { id: "followMove", type: "half" } }, "10: частичное, не полное");
 });
 
@@ -115,38 +134,38 @@ test("OW-COMBAT-CONTACT #10a: два частичных «Движения» п�
 
 test("OW-COMBAT-CONTACT #10b: второе followMove в ходу — SAME_HALF (Q-100); грант «Партизанской войны» не переносится; вместо него — приказ «Движение»", () => {
   const spent = { actions: [{ id: "followMove" }] };
-  assert.deepEqual(followMove({ distance: 3, endDistance: 4, comrade: { turn: spent } }),
+  assert.deepEqual(followMove({ moveId: "move", distance: 3, endDistance: 4, comrade: { turn: spent } }),
     { ok: false, code: "SAME_HALF" }, "10b: второе followMove — SAME_HALF");
   // грант вне бюджета ПЕРСОНАЖА в бюджет товарища не переносится: в turn товарища его нет —
   // проверка бюджета товарища отдаёт SAME_HALF и при «внебюджетном» перемещении персонажа
   const withGrant = { actions: spent.actions, grants: [{ kind: "extraAction", source: "partizanWar", id: "partizan", type: "half", subtypes: ["move"], outsideBudget: true }] };
-  assert.deepEqual(followMove({ distance: 3, endDistance: 4, comrade: { turn: withGrant } }),
+  assert.deepEqual(followMove({ moveId: "move", distance: 3, endDistance: 4, comrade: { turn: withGrant } }),
     { ok: false, code: "SAME_HALF" }, "10b: грант персонажа не спасает");
   // вместо второго следования — приказ «Движение»: другой id частичного — бюджет позволяет
   assert.deepEqual(validateTurn({ actions: [...spent.actions, { id: "move", type: "half" }] }).ok, true,
     "10b: followMove + move — разные частичные");
   // а если приказ «Движение» уже потрачен — бюджета нет
-  assert.deepEqual(followMove({ distance: 3, endDistance: 4, comrade: { turn: { actions: [...spent.actions, { id: "move", type: "half" }] } } }),
+  assert.deepEqual(followMove({ moveId: "move", distance: 3, endDistance: 4, comrade: { turn: { actions: [...spent.actions, { id: "move", type: "half" }] } } }),
     { ok: false, code: "COMRADE_NO_ACTIONS" }, "10b: два частичных потрачены — COMRADE_NO_ACTIONS");
 });
 
 test("OW-COMBAT-CONTACT #11: товарищ уже потратил полное действие — COMRADE_NO_ACTIONS; ушёл дальше 5 м — контакт разорван", () => {
-  assert.deepEqual(followMove({ distance: 3, endDistance: 3, comrade: { turn: { actions: [{ id: "move", type: "full" }] } } }),
+  assert.deepEqual(followMove({ moveId: "move", distance: 3, endDistance: 3, comrade: { turn: { actions: [{ id: "move", type: "full" }] } } }),
     { ok: false, code: "COMRADE_NO_ACTIONS" }, "11: полное + частичное не сочетаются");
   assert.deepEqual(inContact({ distance: 7 }), false, "11: разрыв контакта — предикат");
 });
 
 test("OW-COMBAT-CONTACT #12: товарищ в 7 м (вне контакта), «следует» — NOT_IN_CONTACT [Ц5]", () => {
-  assert.deepEqual(followMove({ distance: 7, endDistance: 5, comrade: { turn: free } }),
+  assert.deepEqual(followMove({ moveId: "move", distance: 7, endDistance: 5, comrade: { turn: free } }),
     { ok: false, code: "NOT_IN_CONTACT" }, "12: следование только в контакте");
 });
 
 test("OW-COMBAT-CONTACT: followMove валидация входов (п. 0)", () => {
-  assert.throws(() => followMove({ distance: 3, endDistance: -1, comrade: { turn: free } }), RangeError, "endDistance −1");
-  assert.throws(() => followMove({ distance: 3, endDistance: Number.NaN, comrade: { turn: free } }), RangeError, "endDistance NaN");
-  assert.throws(() => followMove({ distance: 3, endDistance: 3, comrade: { turn: { actions: "нет" } } }), RangeError, "turn.actions не массив");
-  assert.throws(() => followMove({ distance: 3, endDistance: 3, comrade: "он" }), RangeError, "comrade не объект");
-  assert.throws(() => followMove({ distance: 3, endDistance: 3, gmControlled: "нет", comrade: { turn: free } }), RangeError, "gmControlled не boolean");
+  assert.throws(() => followMove({ moveId: "move", distance: 3, endDistance: -1, comrade: { turn: free } }), RangeError, "endDistance −1");
+  assert.throws(() => followMove({ moveId: "move", distance: 3, endDistance: Number.NaN, comrade: { turn: free } }), RangeError, "endDistance NaN");
+  assert.throws(() => followMove({ moveId: "move", distance: 3, endDistance: 3, comrade: { turn: { actions: "нет" } } }), RangeError, "turn.actions не массив");
+  assert.throws(() => followMove({ moveId: "move", distance: 3, endDistance: 3, comrade: "он" }), RangeError, "comrade не объект");
+  assert.throws(() => followMove({ moveId: "move", distance: 3, endDistance: 3, gmControlled: "нет", comrade: { turn: free } }), RangeError, "gmControlled не boolean");
 });
 
 /* ───────────── п. 2 приказы, видпередатчик, защита (кейсы 10c, 13–21) ───────────── */
@@ -170,7 +189,7 @@ test("OW-COMBAT-CONTACT #14: вне контакта (9 м) приказ «Дв�
   assert.deepEqual(isMoveOrder("move"), true, "14: «Движение» — передвижение по приказу");
   assert.deepEqual(orderContact({ inContact: false, requiresContact: false }), { ok: true }, "14: передвижение — исключение из [Ц6]");
   assert.deepEqual(inContact({ distance: 4 }), true, "14: восстановление контакта без действия и теста");
-  assert.deepEqual(followMove({ distance: 4, endDistance: 5, comrade: { turn: free } }).ok, true,
+  assert.deepEqual(followMove({ moveId: "move", distance: 4, endDistance: 5, comrade: { turn: free } }).ok, true,
     "14: следующее передвижение можно сопровождать");
 });
 
@@ -206,9 +225,9 @@ test("OW-COMBAT-CONTACT #20: вне контакта приказ «Отступ
 
 test("OW-COMBAT-CONTACT #21: gmControlled — приказы GM_CONTROLLED [Ц9], следование и автоследование отклоняются (п. 5)", () => {
   assert.deepEqual(orderContact({ gmControlled: true, inContact: true }), { ok: false, code: "GM_CONTROLLED" }, "21: любой приказ");
-  assert.deepEqual(followMove({ distance: 2, endDistance: 2, gmControlled: true, comrade: { turn: free } }),
+  assert.deepEqual(followMove({ moveId: "move", distance: 2, endDistance: 2, gmControlled: true, comrade: { turn: free } }),
     { ok: false, code: "GM_CONTROLLED" }, "21: следование — действия определяет Мастер");
-  assert.deepEqual(autoFollow({ distance: 2, endDistance: 2, gmControlled: true, comrade: { turn: free } }),
+  assert.deepEqual(autoFollow({ moveId: "move", distance: 2, endDistance: 2, gmControlled: true, comrade: { turn: free } }),
     { ok: false, code: "GM_CONTROLLED" }, "21: автоследование тоже");
 });
 
@@ -222,9 +241,9 @@ test("OW-COMBAT-CONTACT: orderContact валидация входов (п. 0)", 
 /* ───────────── п. 4 автоследование сервитора (кейсы 23–24), каталог ───────────── */
 
 test("OW-COMBAT-CONTACT #23: сервитор без приказа — autoFollow: частичное действие, конец ≤ 5 м [Ц14]", () => {
-  assert.deepEqual(autoFollow({ distance: 3, endDistance: 5, comrade: { turn: free } }),
+  assert.deepEqual(autoFollow({ moveId: "move", distance: 3, endDistance: 5, comrade: { turn: free } }),
     { ok: true, action: { id: "followMove", type: "half" } }, "23: то же частичное действие без приказа");
-  assert.deepEqual(autoFollow({ distance: 3, endDistance: 6, comrade: { turn: free } }),
+  assert.deepEqual(autoFollow({ moveId: "move", distance: 3, endDistance: 6, comrade: { turn: free } }),
     { ok: false, code: "FOLLOW_END_OUT_OF_RANGE" }, "23: предел тот же");
 });
 
