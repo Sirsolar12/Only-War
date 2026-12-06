@@ -22,17 +22,24 @@ import { resolveRolledTest } from "../../system/module/dice/auto.mjs";
 /* ───────────── фикстуры ───────────── */
 
 const autogun = { id: "автоган", tags: ["autogun"], damage: { dice: { count: 1, sides: 10 }, flat: 3, type: "impact" }, pen: 0, magSize: 30, rof: { single: true, semi: 3, full: 10 } };
-const lasgun = { id: "лазган", tags: ["las"], damage: { dice: { count: 1, sides: 10 }, flat: 3, type: "energy" }, reliable: true, magSize: 60, rof: { single: true, semi: 1, full: null } };
-const longLas = { id: "длиннолаз", tags: ["las"], damage: { dice: { count: 1, sides: 10 }, flat: 3, type: "energy" }, pen: 1, accurate: true, reliable: true, range: 150, rof: { single: true, semi: 1, full: null } };
-const boltgun = { id: "болтер", tags: ["bolt"], damage: { dice: { count: 1, sides: 10 }, flat: 5, type: "impact" }, pen: 4, tearing: true, rof: { single: true, semi: 2, full: 4 } };
+const lasgun = { id: "лазган", tags: ["las", "lasgun"], damage: { dice: { count: 1, sides: 10 }, flat: 3, type: "energy" }, reliable: true, magSize: 60, rof: { single: true, semi: 1, full: null } };
+const longLas = { id: "длиннолаз", tags: ["las", "longLas"], damage: { dice: { count: 1, sides: 10 }, flat: 3, type: "energy" }, pen: 1, accurate: true, reliable: true, range: 150, rof: { single: true, semi: 1, full: null } };
+const boltgun = { id: "болтер", tags: ["bolt", "boltgun"], damage: { dice: { count: 1, sides: 10 }, flat: 5, type: "impact" }, pen: 4, tearing: true, rof: { single: true, semi: 2, full: 4 } };
 const shotgun = { id: "дробовик", tags: ["shotgun"], damage: { dice: { count: 1, sides: 10 }, flat: 4, type: "impact" }, spray: true, rof: { single: true, semi: 2, full: null } };
 const stubPistol = { id: "стаб-пистолет", tags: ["stubPistol"], damage: { dice: { count: 1, sides: 10 }, flat: 3, type: "impact" }, pen: 0, rof: { single: true, semi: null, full: null } };
-const bow = { id: "лук", tags: ["bow"], damage: { dice: { count: 1, sides: 10 }, flat: 0, type: "rending" }, primitive: 6, reliable: true, rof: { single: true, semi: null, full: null } };
+const bow = { id: "лук", tags: ["bow", "lowTechRanged"], damage: { dice: { count: 1, sides: 10 }, flat: 0, type: "rending" }, primitive: 6, reliable: true, rof: { single: true, semi: null, full: null } };
 const ripperPistol = { id: "ripperPistol", tags: ["ripperPistol"], noSpecialAmmo: "all", rof: { single: true, semi: null, full: null } };
 const ripperShotgun = { id: "дробовик «Потрошитель»", tags: ["shotgun"], damage: { dice: { count: 1, sides: 10 }, flat: 8, type: "impact" }, spray: true, rof: { single: true, semi: 2, full: null } };
-const navyPistol = { id: "флотский пистолет", tags: ["navyPistol"], damage: { dice: { count: 1, sides: 10 }, flat: 2, type: "impact" }, tearing: true, loseTearingForeign: true, nativeAmmo: "navyStandard", rof: { single: true, semi: null, full: null } };
+const navyPistol = { id: "флотский пистолет", tags: ["stub", "autopistol"], damage: { dice: { count: 1, sides: 10 }, flat: 2, type: "impact" }, tearing: true, loseTearingForeign: true, nativeAmmo: "navyStandard", rof: { single: true, semi: null, full: null } }; // теги [Ц24] — Q-178 B1, кейс 26
 const hellstrike = { id: "hellstrike", tags: ["hellstrikeLauncher"], noSpecialAmmo: "all", rof: { single: true, semi: null, full: null } };
 const mole = { id: "mole", tags: ["sniperRifle"], noSpecialAmmo: "exceptMadeFor", rof: { single: true, semi: null, full: null } };
+const autopistol = { id: "автопистолет", tags: ["autopistol", "stub"], damage: { dice: { count: 1, sides: 10 }, flat: 1, type: "impact" }, pen: 0, rof: { single: true, semi: null, full: null } };
+const sniperRifle = { id: "снайперская винтовка", tags: ["sniperRifle"], damage: { dice: { count: 1, sides: 10 }, flat: 3, type: "impact" }, pen: 1, accurate: true, range: 350, rof: { single: true, semi: null, full: null } };
+const handCannon = { id: "ручная пушка", tags: ["handCannon"], damage: { dice: { count: 2, sides: 10 }, flat: 4, type: "impact" }, pen: 4, rof: { single: true, semi: null, full: null } };
+const handCrossbow = { id: "ручной арбалет", tags: ["handCrossbow", "lowTechRanged"], damage: { dice: { count: 1, sides: 10 }, flat: 0, type: "rending" }, primitive: 6, rof: { single: true, semi: null, full: null } };
+const sling = { id: "праща", tags: ["sling", "lowTechRanged"], damage: { dice: { count: 1, sides: 10 }, flat: 0, type: "impact" }, primitive: 6, rof: { single: true, semi: null, full: null } };
+const assaultBolter = { id: "штурмовой болтер", tags: ["bolt"], damage: { dice: { count: 1, sides: 10 }, flat: 5, type: "impact" }, pen: 4, tearing: true, rof: { single: true, semi: 2, full: 4 } }; // узкий тег boltgun не несёт (Q-180)
+const lascannon = { id: "лазпушка", tags: ["las"], damage: { dice: { count: 5, sides: 10 }, flat: 0, type: "energy" }, pen: 6, rof: { single: true, semi: null, full: null } }; // общий las — «Вспышкам» не тег (Q-180)
 const mk16 = { id: "Mk XVI", tags: ["sniperRifle"], damage: { dice: { count: 1, sides: 10 }, flat: 3, type: "impact" }, pen: 1, accurate: true, range: 350, rof: { single: true, semi: null, full: null } };
 const flakVest = [{ ap: 3, zones: ["body"], type: "flak", quality: "common", layer: 0 }]; // флак-жилет ОБ 3 (14a)
 const hit = (over = {}) => ({ penCover: 0, penArmour: 0, penArmourNoViscous: 0, ...over });
@@ -52,10 +59,10 @@ test("OW-COMBAT-AMMO-SPECIAL #1–2: болтер + «Буря» по серви
 });
 
 test("OW-COMBAT-AMMO-SPECIAL #3: автоган + бронебойные — ББ 3 [Ц3]; #27: лазган + бронебойные — AMMO_TYPE", () => {
-  assert.deepEqual(canLoad({ weapon: autogun, ammo: "telescopic" }), { ok: true }, "3: автоган в списке");
-  const { profile } = applyAmmo(autogun, "telescopic");
+  assert.deepEqual(canLoad({ weapon: autogun, ammo: "manStopper" }), { ok: true }, "3: автоган в списке (id manStopper — Q-178 O3)");
+  const { profile } = applyAmmo(autogun, "manStopper");
   assert.deepEqual(pen({ table: profile.pen ?? 0, adds: profile.adds, floors: profile.floors }), 3, "3: ББ 3 (adds +3)");
-  assert.deepEqual(canLoad({ weapon: lasgun, ammo: "telescopic" }), { ok: false, code: "AMMO_TYPE" }, "27: лаза в списке нет");
+  assert.deepEqual(canLoad({ weapon: lasgun, ammo: "manStopper" }), { ok: false, code: "AMMO_TYPE" }, "27: лаза в списке нет");
 });
 
 test("OW-COMBAT-AMMO-SPECIAL #4: лук + взрывные стрелы — 1к10 В, без «Примитивного», «Надёжное» остаётся, атака −10 [Ц4]", () => {
@@ -109,7 +116,7 @@ test("OW-COMBAT-AMMO-SPECIAL #25a: дробовик «Потрошитель» (
 test("OW-COMBAT-AMMO-SPECIAL #26: флотский пистолет + «Ампутатор» — +2, без «Разрывного» [Ц24]; свой боеприпас — «Разрывное» остаётся", () => {
   const foreign = applyAmmo(navyPistol, "amputator").profile;
   assert.deepEqual([foreign.damage.flat, foreign.tearing], [4, undefined], "26: чужой боеприпас — «Разрывное» потеряно");
-  const own = applyAmmo(navyPistol, { id: "navyStandard", kind: "modifier", fits: ["navyPistol"] }).profile; // свой боеприпас
+  const own = applyAmmo(navyPistol, { id: "navyStandard", kind: "modifier", fits: ["stub"] }).profile; // свой боеприпас (теги [Ц24])
   assert.deepEqual(own.tearing, true, "26: свои боеприпасы — «Разрывное» сохраняется");
 });
 
@@ -146,7 +153,7 @@ test("OW-COMBAT-AMMO-SPECIAL #25b: 'all' игнорирует madeFor; «Кро�
   assert.deepEqual(canLoad({ weapon: hellstrike, ammo: forHellstrike }), { ok: false, code: "AMMO_SPECIAL_FORBIDDEN" }, "25b: 'all' — и для своих ракет");
   const forMole = { ...AMMO_CATALOG.amputator, madeFor: "mole", fits: ["sniperRifle"] };
   assert.deepEqual(canLoad({ weapon: mole, ammo: forMole }), { ok: true }, "25b: «Крот» + madeFor 'mole' — допускается");
-  assert.deepEqual(canLoad({ weapon: mole, ammo: "telescopic" }), { ok: false, code: "AMMO_SPECIAL_FORBIDDEN" }, "25b: «Крот» + чужой — запрет");
+  assert.deepEqual(canLoad({ weapon: mole, ammo: "manStopper" }), { ok: false, code: "AMMO_SPECIAL_FORBIDDEN" }, "25b: «Крот» + чужой — запрет");
 });
 
 test("OW-COMBAT-AMMO-SPECIAL: canLoad валидация входов; ammoById", () => {
@@ -268,4 +275,41 @@ test("OW-COMBAT-AMMO-SPECIAL #23: огнемёт + чёрный прометий
   assert.deepEqual([jam.jammed, jam.forcedMiss], [true, false], "23: осечка на 8 — sprayJamFaces [8, 9], «Надёжное» не спасает");
   const ok = resolveJam({ kind: "spray", weapon: flamer, sprayDice: [8, 2], rng: rng10 });
   assert.deepEqual(ok.jammed, false, "23: без прометия — 8 живая (JAMS, D-070)");
+});
+
+/* ───────────── ревью Q-178 B1: fits по нормативной таблице п. 0 (кейсы 26a–26e) ───────────── */
+
+test("OW-COMBAT-AMMO-SPECIAL #26a (Q-178 B1): совместимости по таблице п. 0 — все ok", () => {
+  assert.deepEqual(canLoad({ weapon: autopistol, ammo: "manStopper" }), { ok: true }, "26a: автопистолет + бронебойные");
+  assert.deepEqual(canLoad({ weapon: shotgun, ammo: "amputator" }), { ok: true }, "26a: дробовик + «Ампутатор»");
+  assert.deepEqual(canLoad({ weapon: shotgun, ammo: "inferno" }), { ok: true }, "26a: дробовик + «Инферно»");
+  assert.deepEqual(canLoad({ weapon: sniperRifle, ammo: "dumDum" }), { ok: true }, "26a: снайперская + «Дум-дум»");
+  assert.deepEqual(canLoad({ weapon: handCannon, ammo: "dumDum" }), { ok: true }, "26a: ручная пушка + «Дум-дум»");
+  assert.deepEqual(canLoad({ weapon: handCrossbow, ammo: "explosiveArrows" }), { ok: true }, "26a: ручной арбалет + взрывные стрелы");
+  assert.deepEqual(canLoad({ weapon: sling, ammo: "poisoned" }), { ok: true }, "26a: праща (lowTechRanged) + отравленные");
+  assert.deepEqual(canLoad({ weapon: autopistol, ammo: "tracer" }), { ok: true }, "26a: автопистолет (stub) + трассеры");
+});
+
+test("OW-COMBAT-AMMO-SPECIAL #26b (Q-178 B1): несовместимости по таблице п. 0 — все AMMO_TYPE", () => {
+  assert.deepEqual(canLoad({ weapon: boltgun, ammo: "explosiveArrows" }), { ok: false, code: "AMMO_TYPE" }, "26b: болтер + взрывные стрелы (bolt не в fits — «болты» арбалетные)");
+  assert.deepEqual(canLoad({ weapon: sniperRifle, ammo: "bloodletter" }), { ok: false, code: "AMMO_TYPE" }, "26b: снайперская + «Кровопийца»");
+  assert.deepEqual(canLoad({ weapon: handCannon, ammo: "hollowPoint" }), { ok: false, code: "AMMO_TYPE" }, "26b: ручная пушка + разрывные");
+  assert.deepEqual(canLoad({ weapon: shotgun, ammo: "dumDum" }), { ok: false, code: "AMMO_TYPE" }, "26b: дробовик + «Дум-дум»");
+});
+
+test("OW-COMBAT-AMMO-SPECIAL #26c (Q-180): узкие теги «Бури» и «Вспышек» — совместимости ok", () => {
+  assert.deepEqual(canLoad({ weapon: boltgun, ammo: "stormBolts" }), { ok: true }, "26c: болтер (bolt, boltgun) + «Буря»");
+  assert.deepEqual(canLoad({ weapon: assaultBolter, ammo: "inferno" }), { ok: true }, "26c: штурмовой болтер (bolt) + «Инферно» — всё болтерное");
+  assert.deepEqual(canLoad({ weapon: longLas, ammo: "flash" }), { ok: true }, "26c: длиннолаз + «Вспышки»");
+});
+
+test("OW-COMBAT-AMMO-SPECIAL #26d (Q-180): узкие теги — несовместимости AMMO_TYPE", () => {
+  assert.deepEqual(canLoad({ weapon: assaultBolter, ammo: "stormBolts" }), { ok: false, code: "AMMO_TYPE" }, "26d: штурмовой болтер (bolt) + «Буря» — нет узкого boltgun-тега");
+  assert.deepEqual(canLoad({ weapon: lascannon, ammo: "flash" }), { ok: false, code: "AMMO_TYPE" }, "26d: лазпушка (общий las) + «Вспышки» — типы [Ц5] узкие");
+});
+
+test("OW-COMBAT-AMMO-SPECIAL #26e (Q-183): дробовик «Потрошитель» без запрета; пистолет «Потрошитель» — 'all' до тегов", () => {
+  assert.deepEqual(canLoad({ weapon: ripperShotgun, ammo: "inferno" }), { ok: true }, "26e: дробовик «Потрошитель» (shotgun) + «Инферно» — запрета нет");
+  assert.deepEqual(canLoad({ weapon: ripperShotgun, ammo: "shotgunShells" }), { ok: true }, "26e: дробовик «Потрошитель» + пули для дробовика");
+  assert.deepEqual(canLoad({ weapon: ripperPistol, ammo: "inferno" }), { ok: false, code: "AMMO_SPECIAL_FORBIDDEN" }, "26e: пистолет «Потрошитель» + любой необычный — запрет [Ц23]");
 });
