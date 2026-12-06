@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-QUALITY-USE
 title: Особенности оружия — «Спаренное» (бонус, доп. попадание, перезарядка) и «Огриноустойчивое» («Неуклюжий»)
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-160 / закрывающее ревью ebe543d + Q-166 / проверка правок, PASS на 56419242, 2026-12-06"
-code: []
-tests: []
+code: [system/module/data/quality-use.mjs]
+tests: [tests/rules/quality-use.test.mjs]
 depends: [OW-COMBAT-BURST-HITS, OW-COMBAT-ACTIONS, OW-COMBAT-EVASION, OW-COMBAT-QUALITY-DAMAGE, OW-CORE-DIFFICULTY, OW-COMBAT-JAMS, OW-COMBAT-QUALITY-AREA]
 keywords: [«Спаренное», «Огриноустойчивое», «Неуклюжий»]
 reviewed:
@@ -133,3 +133,4 @@ reviewed:
 - **Ревью 3** (Q-127): огонь на подавление — базовые попадания по ACTIONS п. 6, а не BURST-HITS; кейс 6c.
 - **Ревью Q-137**: п. 2 — огонь на подавление с фактическим `hitMultiplier` оружия (2 со «Штурмовым»), база здесь не удваивается повторно; кейс 6d.
 - **Ревью Q-160** (закрывающее, PASS_WITH_NOTES): ссылки — длительная перезарядка в ACTIONS п. 2, подпункт 6 (было «п. 6» — это `actionHits`); отбор `weapons` по `canWield` — EVASION пп. 0–1 (было «п. 10»). Вычисления не менялись.
+- **Код** (фаза 4, C-028): `system/module/data/quality-use.mjs` — п. 1: `twinLinkedModifiers` (`{weapon, barrelsFiring, spray?}` → `testModifiers` +20 при `twinLinked ∧ barrelsFiring ≥ 2 ∧ ¬spray` [Ц1]; один ствол или выведенный из строя — нет (вывод из [Ц1]); «Распыляющее» — пусто, ревью Q-105), выход кладётся рядом с `attackTestModifiers` (ACTIONS п. 4), сумма — `OW-CORE-DIFFICULTY`); п. 2: `twinLinkedHits` (`{weapon, barrelsFiring, hits, dos, jam?}` → `{hits, extra}`: при `dos ≥ 2` → +1, со «Штурмовым» +2 (D-098 «д»), сверх потолка режима (D-096 «г»); `jam` — исход `resolveJam` (JAMS п. 7): `forcedMiss` → `{hits: 0, extra: 0}`, база не считается (ревью Q-114, кейс 5a — не 1 из нейтрализованного BURST-HITS); база — `actionHits` (ACTIONS п. 6, с фактическим `hitMultiplier`, ревью Q-127/Q-137) или `burstHits` с нейтрализованной осечкой (`reliable: true` — владелец осечки `resolveJam`)); п. 3: `twinLinkedReload` (удвоение профиля **до** талантов (D-098 «е») — расчёт через `ammo.mjs` `reloadHalf({twinLinked: true})` (OW-COMBAT-AMMO п. 3), не дублируется; свободная (0) → `{halfActions: 0, type: 'free', grant: null}`; грант `typeOverride` D-068 при изменении; кейс 15: 2 ПД + «Ускорение» → 7 extended, ACTIONS п. 2, подпункт 6 — старт длительного `{type: 'extended', halfActions: 7, instance}`); п. 4: `canWield(actor, weapon, grants?)` → `{ok: true}` / `{ok: false, code: 'CLUMSY'}`: «Неуклюжий» ∧ ¬«Огриноустойчивое» ∧ ¬грант `clumsyExempt {classes[]}` на класс оружия → запрет, не штраф [Ц3]; гранты владельцев — «Хваткие пальцы» `basic/thrown/melee`, «Бешеный стрелок» `heavy`; парирование — результат в EVASION как `meleeWeapons[i].canWield` (руки заняты — безоружное парирование не открывается, D-063, кейс 10a = EVASION 26a). Чистые функции, Foundry не используется; ошибки данных — `RangeError`; JSDoc `@rule OW-COMBAT-QUALITY-USE` на экспортах. Тесты `tests/rules/quality-use.test.mjs` — кейсы 1–15 таблицы дословно (6a покрыт двумя тестами — модификатор п. 1 и попадания п. 2), 23 теста; стыки сверены с `actions.mjs`, `burst-hits.mjs`, `jams.mjs`, `quality-damage.mjs`, `quality-area.mjs`, `evasion.mjs`, `ammo.mjs`; npm test 711/711, check OK.
