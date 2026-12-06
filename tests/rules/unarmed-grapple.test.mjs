@@ -25,6 +25,7 @@ import { resolveArmourHit } from "../../system/module/data/armour.mjs";
 import { furyTriggered, resolveFury } from "../../system/module/data/righteous-fury.mjs";
 import { knockDownDamage } from "../../system/module/data/manoeuvres.mjs";
 import { testTarget } from "../../system/module/dice/modifiers.mjs";
+import { resolveRolledTest } from "../../system/module/dice/auto.mjs";
 import { applyComradeHit } from "../../system/module/data/doubles-comrade.mjs";
 
 /* ───────────── фикстуры ───────────── */
@@ -313,6 +314,19 @@ test("OW-COMBAT-UNARMED-GRAPPLE кейс 21f: lift против товарища
   const notProne = controllerAction({ kind: "lift", grapple: COMRADE_GRAPPLE, vsComrade: true,
     self: { char: 35, roll: 15, size: 4 } });
   assert.deepEqual(notProne, { result: "REQUIREMENT" }, "21f: без bothProne — REQUIREMENT (как у обычной жертвы)");
+});
+
+test("OW-COMBAT-UNARMED-GRAPPLE кейс 21g (ревью Q-162): use ножа по товарищу-жертве — ветвь vsComrade не вызывается, попадание даёт стандартная атака", () => {
+  // п. 4.4 в редакции Q-162: throw/push/lift/ready сами попаданий не дают, use — обычная атака по п. 4.2
+  const r = controllerAction({ kind: "use", grapple: COMRADE_GRAPPLE, vsComrade: true, self: { char: 35, roll: 21, size: 4 } });
+  assert.deepEqual(r, { result: "use", attackModifier: 0 }, "21g: без resolveVsComrade и без comradeHit (D-118 «д» — +20 нет)");
+  assert.equal("comradeHit" in r, false, "21g: попадание считает стандартная атака, не controllerAction");
+  // атака по C вне контакта — по общим правилам: ББ 35 + 10 (стандартная, ACTIONS п. 4) = 45
+  const success = resolveRolledTest(21, 45);
+  assert.equal(success.success, true, "21g: бросок 21 — атака успешна");
+  assert.equal(applyComradeHit("healthy"), "wounded", "21g: одно попадание по C — здоров → ранен (DOUBLES-COMRADE)");
+  assert.equal(resolveRolledTest(60, 45).success, false, "21g: бросок 60 — промах, попадания нет");
+  assert.equal(grappleState(COMRADE_GRAPPLE).ended, null, "21g: захват продолжается; bothFailed не возникает — это не состязательный тест");
 });
 
 /* ───────────── п. 4.1: состояние захвата (кейсы 22–24c) ───────────── */
