@@ -95,12 +95,13 @@
 4. **Сбивание с ног и добивание:** манёвр (MANOEUVRES) → цель `prone` (CONDITIONS) → бонус следующей атаки по лежащей цели (CIRCUMSTANCES) → урон.
 - Модули: `actions`, `circumstances`, `evasion`, `quality-damage`, `damage`, `penetration`, `armour`, `wounds`, `two-weapon`, `unarmed-grapple`, `fatigue`, `manoeuvres`, `conditions`, `dice/opposed`.
 
-## T-003 · открыта
+## T-003 · закрыта
 - Тип: сценарии
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-AREA.md` (сценарии площади и огня; модули ниже)
 - Снимок: `17557f5`
 - Файл тестов: `tests/scenarios/area-fire.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-scenarios-area-fire-T-003.md`
+- Итог: Принято (`10f98f70@03a9b56`): 5 сценариев, все совпали, расчёт `73854a1` до тестов; аналитик пересчитал сц. 1–3, 5 (13−4−3=6; вне центра флак +1 → 13−5−3=5; огнемёт 9−2−3=4, горение 8−3=5, СВ 25−10=15; миномёт 12−2−3=7 и 12−1−3=8). Стыки: ONHIT п. 4 без кода — событие `ignite` задано данными (снимется кодом ONHIT, C-036); геометрия точки падения — карта/Мастер по AREA/INDIRECT (слой интеграции).
 
 ### Задание
 Сценарии **атак по площади и огня**.

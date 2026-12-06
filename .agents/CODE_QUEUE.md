@@ -488,14 +488,13 @@
 ## C-033 · открыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO-SPECIAL.md`
-- Снимок: `a6569c0b`
-- Ждёт: Q-183
+- Снимок: `30c8c8e1`
 - Модуль: `system/module/data/ammo-special.mjs`, тесты `tests/rules/ammo-special.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q178-ammo-special-C-033.md`
 
 ### Задание
 **Исправления по Q-178** (отчёт `rules-spec/digests/2026-12-06-ammo-special-code-review1-bb38c24a.md`) по уточнённой карточке. К каждому пункту — тест.
-- **B1**: `fits` каталога — строго по нормативной таблице п. 0 (в т. ч. `handCrossbow`, `lowTechRanged`, `stub`, без `bolt` у взрывных стрел); кейсы 26a, 26b, 26c, 26d (уточнение Q-180: «Буря» и «Вспышки» — узкие теги); кейс 26 (флотский пистолет `stub`+`autopistol`) — зелёный.
+- **B1**: `fits` каталога — строго по нормативной таблице п. 0 (в т. ч. `handCrossbow`, `lowTechRanged`, `stub`, без `bolt` у взрывных стрел); кейсы 26a, 26b, 26c, 26d, 26e (дробовик «Потрошитель» без запрета, Q-183) (уточнение Q-180: «Буря» и «Вспышки» — узкие теги); кейс 26 (флотский пистолет `stub`+`autopistol`) — зелёный.
 - **O1**: удалить неиспользуемый `weaponTraits` в `applyAmmoProfile`.
 - **O3**: id бронебойных пуль `telescopic` → `manStopper` (все ссылки и тесты).
 - Запись «Код» карточки — дописать.
@@ -507,7 +506,6 @@
 - Тип: исправления по сценариям
 - Карточка: `rules-spec/08-combat/OW-COMBAT-UNARMED-GRAPPLE.md`
 - Снимок: `a6569c0b`
-- Ждёт: Q-183
 - Модуль: `system/module/data/unarmed-grapple.mjs`, тесты `tests/rules/unarmed-grapple.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-t002-grapple-C-034.md`
 
@@ -520,12 +518,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## C-035 · открыта
+## C-035 · закрыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-INITIATIVE.md`
 - Снимок: `a6569c0b`
 - Модуль: `system/module/data/initiative.mjs`, тесты `tests/rules/initiative.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q182-initiative-C-035.md`
+- Итог: Принято (`b2e1a170@ccce657`): O1 — копирование участников, вход не мутируется; O3 — `RangeError` на не-объект в `endOfRound`; O2 — JSDoc; косметика #16. Ревью кода — Q-186.
 
 ### Задание
 **Исправления по Q-182** (отчёт `rules-spec/digests/2026-12-06-initiative-code-review1-d8e96637.md`, наблюдения). К каждому пункту — тест.
@@ -534,6 +533,42 @@
 - **O2**: только JSDoc `surpriseRoundActors` — `surpriseBonusApplied: true` означает «раунд внезапности» и выдаётся безусловно.
 - Косметика теста #16: убрать повторный вызов и тривиальный ассерт.
 - Запись «Код» карточки — дописать.
+- **Решения:** D-013…D-126 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## C-036 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-ONHIT.md`
+- Снимок: `30c8c8e1`
+- Модуль: `system/module/data/quality-onhit.mjs`, тесты `tests/rules/quality-onhit.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-quality-onhit-C-036.md`
+
+### Задание
+Реализовать карточку `OW-COMBAT-QUALITY-ONHIT` (`verified`) целиком по «Формализации» пп. 0–9 и всем тест-кейсам (в т. ч. 28j–28o).
+- П. 0: вход на одно попадание; `hit = landed ∧ ¬cancelled ∧ ¬stoppedByCover` по выходу `resolveArmourHit` (ARMOUR п. 0, шаг 5 — флаги всегда `boolean`, C-032); безуронное прямое попадание — отмена ямой по зоне и `blast`/`spray` без `raw`; безуронный площадной «Взрыв» — без отмены (D-053).
+- П. 1: порядок — урон и критический эффект записаны **до** тестов особенностей (усталость крита влияет на цель теста, кейс 28m).
+- Пп. 2–9: «Калечащее», «Токсичное», «Огненное» (событие `ignite` → `fire.mjs`), «Галлюциногенное», «Оглушающее», «Шоковое», «Опутывающее», «Освященное» (признак для БВ и CRITICAL, не кость приказа).
+- Стыки — только живыми импортами существующих модулей (`armour`, `damage`, `wounds`, `critical`, `fire`, `fatigue`, `conditions`, `circumstances`, `dice/*`); не дублировать их формулы.
+- Запись «Код» карточки и `code:`/`tests:`/`status: implemented` — по процедуре.
+- **Решения:** D-013…D-126 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## C-037 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/08-combat/OW-COMBAT-ORDERS.md`
+- Снимок: `30c8c8e1`
+- Модуль: `system/module/data/orders.mjs`, тесты `tests/rules/orders.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-orders-C-037.md`
+
+### Задание
+Реализовать карточку `OW-COMBAT-ORDERS` (`verified`) целиком по «Формализации» пп. 0–7 и всем тест-кейсам.
+- П. 1 `giveOrder`: требования `sameSquad` (C-014), контакт — через `contact.mjs` (C-023: `inContact`, `orderContact`, `MOVE_ORDER_IDS`), без собственной геометрии.
+- П. 2 «Огонь!»: один выход `fireOrder = max(bonus) + tracer` (Q-170; D-123 «а» — только лучший), трассеры — `ammo-special.mjs`; кость приказа — `orderDie` `ceil(raw/2)` (C-018), один раз на атаку.
+- П. 3 «В бой!», п. 4 «В укрытие!», п. 5 обстоятельства (`circumstances.mjs`), п. 6 `comradeTask`, п. 7 состояния и исцеление (`doubles-comrade.mjs`).
+- Стыки — только живыми импортами (`contact`, `actions`, `armour`, `circumstances`, `suppression`, `doubles-comrade`, `ammo-special`); не дублировать формулы.
+- Запись «Код» карточки и `code:`/`tests:`/`status: implemented` — по процедуре.
 - **Решения:** D-013…D-126 — правила.
 
 Отчёт пиши строго в указанный файл.
