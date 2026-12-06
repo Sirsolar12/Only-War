@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-QUALITY-INDIRECT
 title: Особенность оружия «Навесное (X)» — стрельба без видимости, смещение попаданий и промахов, корректировка
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-130 / ревью 3, PASS на 4370e86, 2026-12-05"
 code: []
 tests: []
 depends: [OW-COMBAT-ACTIONS, OW-COMBAT-BURST-HITS, OW-COMBAT-QUALITY-AREA, OW-COMBAT-AMMO, OW-COMBAT-DOUBLES-COMRADE, OW-CORE-DIFFICULTY]
@@ -185,3 +185,4 @@ reviewed:
 - **Ревью 1** (Q-108, `a0c2dcb`): осечка — исход JAMS целиком, точек падения нет (кейсы 10, 10a); вход `hitList[]` с точкой каждого попадания вместо скаляра `hits` (9); контракт центра с AREA — по фактической точке (13a); фикстура — ДБ 40 / БДБ 4 (7a).
 - **D-119** (после ревью 1): п. 5 — данные `scatterDiagram` и ориентация; кейс 7 с направлениями, кейс 7b.
 - **Ревью 2** (Q-117, `1f4fd45`): штраф −10 и `gmPenalties` — собственный выход `testModifiers`, не вход ACTIONS п. 4 (кейс 1a); кейс 13a — ББ фраг-мины 3 (7 / 8).
+- **Ревью 3** (Q-130): PASS — статус `verified`. Открытые ❓ (стрельба без видимости и др.) остаются в «Пробелах» и не блокируют.

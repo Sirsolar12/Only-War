@@ -91,11 +91,14 @@ test("OW-COMBAT-CRITICAL: кейсы 21, 33 («Несгораемый»), «По
 });
 
 test("OW-COMBAT-CRITICAL: кейсы 28, 40 (стимм — подавление; полосы roll)", () => {
-  assert.equal(isSuppressed({ kind: "charDamage", char: "t", amount: 7 }, { stimm: true }), true, "28: урон записан, в тестах не учитывается");
-  assert.equal(isSuppressed({ kind: "stun" }, { stimm: true }), true, "28: оглушения нет");
+  assert.equal(isSuppressed({ kind: "charDamage", char: "t", amount: 7, source: "crit" }, { stimm: true }), true, "28: урон записан, в тестах не учитывается");
+  assert.equal(isSuppressed({ kind: "stun", source: "crit" }, { stimm: true }), true, "28: оглушение не действует во время дозы");
+  assert.equal(isSuppressed({ kind: "stun", source: "crit" }, { stimm: false }), false, "28, D-123 «б»: доза кончилась — остаток срока действует");
+  assert.equal(isSuppressed({ kind: "stun", source: "onHit", duration: { linked: "h" } }, { stimm: true }), true, "ONHIT 16c: привязанное оглушение тоже подавлено");
   assert.equal(isSuppressed({ kind: "bleeding" }, { stimm: true }), false);
   assert.equal(isSuppressed({ kind: "stun" }, {}), false);
-  assert.equal(isSuppressed({ kind: "bleeding" }, { ignoreCritEffects: true }), true, "«Полевая казнь»: ранее наложенные не действуют");
+  assert.equal(isSuppressed({ kind: "bleeding", source: "crit" }, { ignoreCritEffects: true }), true, "«Полевая казнь»: ранее наложенные не действуют");
+  assert.equal(isSuppressed({ kind: "stun", source: "onHit" }, { ignoreCritEffects: true }), false, "Q-126: некритическое оглушение «Полевая казнь» не снимает");
 
   const roll = { kind: "roll", die: "к10", bands: [
     { range: [1, 3], effects: [{ kind: "narrative", text: "A" }] },

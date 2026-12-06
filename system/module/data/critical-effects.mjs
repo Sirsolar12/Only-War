@@ -81,6 +81,7 @@ function filterTree(effects, keep) {
 
 /**
  * Фильтры п. 6 — до наложения, рекурсивно по ветвям; условный эффект с пустыми ветвями отбрасывается без броска.
+ * Только для строк таблиц крит. урона (область фильтров, ревью Q-126); стимм — не здесь, а `isSuppressed` (D-123 «б»).
  * @rule OW-COMBAT-CRITICAL
  * @param {object[]} effects упорядоченный список эффектов строки (п. 5)
  * @param {object} [f]
@@ -138,15 +139,16 @@ export function settleCritEffects(effects, decide) {
 }
 
 /**
- * Подавлен ли действующий экземпляр сейчас (п. 6): стимм — `char` и `stun` на время дозы;
- * «Полевая казнь» — все эффекты крит. урона до конца боя. Экземпляр при этом живёт по своему сроку.
+ * Подавлен ли действующий экземпляр сейчас (п. 6): стимм — `char` и `stun` любого источника на время дозы
+ * (D-123 «б»); «Полевая казнь» — только эффекты крит. урона (`source: 'crit'`, ревью Q-126) до конца боя.
+ * Экземпляр при этом живёт по своему сроку, таймер идёт.
  * @rule OW-COMBAT-CRITICAL
- * @param {{kind: string}} instance
+ * @param {{kind: string, source?: string}} instance
  * @param {{stimm?: boolean, ignoreCritEffects?: boolean}} [ctx]
  * @returns {boolean}
  */
 export function isSuppressed(instance, ctx = {}) {
-  if (ctx.ignoreCritEffects) return true;
+  if (ctx.ignoreCritEffects && instance.source === "crit") return true;
   const cat = effectCategory(instance);
   return Boolean(ctx.stimm && (cat === "char" || cat === "stun"));
 }
