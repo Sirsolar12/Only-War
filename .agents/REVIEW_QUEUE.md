@@ -2763,11 +2763,12 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-162 · открыта
+## Q-162 · закрыта
 - Тип: короткая проверка правок карточек
 - Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO-SPECIAL.md` (и ещё 3 карточки: `OW-COMBAT-AMMO`, `OW-COMBAT-UNARMED-GRAPPLE`, `OW-COMBAT-TWO-WEAPON`)
 - Снимок: `5711117`
 - Отчёт: `rules-spec/digests/2026-12-06-q157-159-card-fix-review-5711117.md`
+- Итог: rB `4f699e72@6dd8a6f`. По карточкам: AMMO-SPECIAL — PASS → `verified`; AMMO — PASS → `verified`; TWO-WEAPON — PASS; UNARMED-GRAPPLE — замечание (п. 4.4 запрещал попадание по товарищу и для `use`) → исправлено: `use` — обычная атака с попаданием при успехе, кейс 21g; проверка — Q-170 п. 4, тест — C-027.
 
 ### Задание
 **Повторное ревью (объём: только правки аналитика)** — `git show 5711117 -- rules-spec/08-combat/OW-COMBAT-{AMMO-SPECIAL,AMMO,UNARMED-GRAPPLE,TWO-WEAPON}.md`.
@@ -2897,27 +2898,29 @@
 
 ## Q-170 · открыта
 - Тип: короткая проверка правок карточек
-- Карточка: `rules-spec/08-combat/OW-COMBAT-INITIATIVE.md` (и ещё 2 карточки: `OW-COMBAT-ORDERS`, `OW-COMBAT-CONDITIONS`)
-- Снимок: `bc068015`
-- Отчёт: `rules-spec/digests/2026-12-06-q161-q168-card-fix-review-bc068015.md`
+- Карточка: `rules-spec/08-combat/OW-COMBAT-INITIATIVE.md` (и ещё 3 карточки: `OW-COMBAT-ORDERS`, `OW-COMBAT-CONDITIONS`, `OW-COMBAT-UNARMED-GRAPPLE`)
+- Снимок: `71cfdeb`
+- Отчёт: `rules-spec/digests/2026-12-06-q161-q162-q168-card-fix-review-71cfdeb.md`
 
 ### Задание
-**Повторное ревью (объём: только правки аналитика)** — `git show bc068015 -- rules-spec/08-combat/OW-COMBAT-{INITIATIVE,ORDERS,CONDITIONS}.md`.
+**Повторное ревью (объём: только правки аналитика)** — `git show bc068015 -- rules-spec/08-combat/OW-COMBAT-{INITIATIVE,ORDERS,CONDITIONS}.md` и `git show 71cfdeb -- rules-spec/08-combat/OW-COMBAT-UNARMED-GRAPPLE.md`; читать на снимке `71cfdeb`.
 1. **INITIATIVE** (Q-161, отчёт `rules-spec/digests/2026-12-06-closing-review-initiative-orders-contact-ebe543d.md`): +30 по захваченным — выход ACTIONS п. 4.6, в CIRCUMSTANCES передаётся `surpriseBonusApplied`; кейс 16a. При PASS — `verified`.
 2. **ORDERS** (Q-161): трассеры [Ц31] — +5 стрелку, если этот тест ведётся трассирующими боеприпасами, проверка в момент теста, вне `bonus` гранта; кейсы 6, 6a (с D-123 «а», D-112 «б»); «В бой!» — `outnumberFloor` только в тесты против `opponent` (B-027). При PASS — `verified`.
-3. **CONDITIONS** (`implemented`, ревью кода Q-168, отчёт `rules-spec/digests/2026-12-06-conditions-code-review1-56419242.md`, O1, O4): `amputation { part, side }`, поглощение только на той же стороне, кейс 29h; `gmMod` падения любого знака, кейс 19a. Не противоречит ли CRITICAL (`amputation(part, limb)`) и кейсам 29a–29g. Статус не менять (код — C-022).
-4. По 1 своему граничному примеру на пункт.
+3. **CONDITIONS** (`implemented`, ревью кода Q-168, отчёт `rules-spec/digests/2026-12-06-conditions-code-review1-56419242.md`, O1, O4): `amputation { part, side }`, поглощение только на той же стороне, кейс 29h; `gmMod` падения любого знака, кейс 19a. Не противоречит ли CRITICAL (`amputation(part, limb)`) и кейсам 29a–29g. Статус не менять (код догнан C-022, его ревью — Q-172).
+4. **UNARMED-GRAPPLE** (`implemented`, Q-162, отчёт `rules-spec/digests/2026-12-06-q157-159-card-fix-review-5711117.md`): п. 4.4 — `throw`/`push`/`lift`/`ready` сами попаданий по товарищу не дают; `use` — стандартная атака по товарищу (без `resolveVsComrade`), успех — попадание (DOUBLES-COMRADE); кейс 21g. Статус не менять.
+5. По 1 своему граничному примеру на пункт.
 - **Вердикт — по каждой карточке отдельно.**
 - **Решения:** D-013…D-125 — правила.
 
 Отчёт пиши строго в указанный файл.
 
-## Q-171 · открыта
+## Q-171 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-FIRE.md`
 - Снимок: `bc068015`
 - Исполнитель: `arena/b2e1a170-only-war@0c3b64b (C-020)`
 - Отчёт: `rules-spec/digests/2026-12-06-fire-code-review1-bc068015.md`
+- Итог: `bbf9a74a@f75ddd1`. PASS. O1 (`exposureDamage` не гейтирует D-120 «д»), O3, O4 → B-030; O2 — без действий.
 
 ### Задание
 **Ревью кода** — по разделу «Ревью кода» этого файла.
@@ -2925,6 +2928,40 @@
 2. Стыки: `armour.mjs`, `damage.mjs`, `wounds.mjs`, `critical.mjs`, `fatigue.mjs`, `actions.mjs` (`canReact`, баны реакций), `conditions.mjs`.
 3. Тесты `tests/rules/fire.test.mjs`: все кейсы карточки, нет подгонки.
 4. Допущения — отчёт `rules-spec/digests/2026-12-06-code-fire-C-020.md` (8 пунктов) и «Не реализовано».
+- **Решения:** D-013…D-125 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-172 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-AREA.md` (и ещё 1 карточка: `OW-COMBAT-CONDITIONS`)
+- Снимок: `71cfdeb`
+- Исполнитель: `arena/b2e1a170-only-war@3cdc71d (C-021)`, `arena/ed34ac10-only-war@76181cf (C-022)`
+- Отчёт: `rules-spec/digests/2026-12-06-area-conditions-code-review2-71cfdeb.md`
+
+### Задание
+**Повторное ревью кода (объём: только исправления)** — по разделу «Ревью кода» этого файла.
+1. **QUALITY-AREA** (C-021, отчёт исполнителя `rules-spec/digests/2026-12-06-code-q167-quality-area-C-021.md`): B1 Q-167 — `resolveSprayDamage` принимает `replaceIndex`/`dos`/`alreadyReplaced` (D-032): общая кость — всем, к5 приказа — одному задетому, вторая замена — `RangeError`, порядок п. 0 / 2.3–2.4 (`sprayDice` по натуральным граням, затем `resolveJam`) не нарушен; O1 — `sprayHits` через `resolveRolledTest` (01/100). Отчёт Q-167: `rules-spec/digests/2026-12-06-quality-area-code-review1-56419242.md`.
+2. **CONDITIONS** (C-022, отчёт `rules-spec/digests/2026-12-06-code-q168-conditions-C-022.md`): `mergeAmputations` по `[{ part, side }]` (кейс 29h), `gmMod` любого знака (кейс 19a); не сломаны ли вызовы и кейсы 29a–29g. Отчёт Q-168: `rules-spec/digests/2026-12-06-conditions-code-review1-56419242.md`.
+3. Тесты новых ветвей — нет подгонки; `git diff 7aba2e1f 71cfdeb -- system/ tests/`.
+- **Вердикт — по каждой карточке отдельно.**
+- **Решения:** D-013…D-125 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-173 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CONTACT.md`
+- Снимок: `71cfdeb`
+- Исполнитель: `arena/b2e1a170-only-war@3cdc71d (C-023)`
+- Отчёт: `rules-spec/digests/2026-12-06-contact-code-review1-71cfdeb.md`
+
+### Задание
+**Ревью кода** — по разделу «Ревью кода» этого файла.
+1. `system/module/data/contact.mjs` против «Формализации» CONTACT пп. 0–5: `inContact`/`contactRange` (наибольший радиус, ≤ включительно, `solidBarrier`, без состояния — D-109 «б»), `orderContact` (`NOT_IN_CONTACT`, `GM_CONTROLLED`, видпередатчик — только отдача, D-114 «д»), `directTarget` (`COMRADE_PROTECTED`, [Ц10]), `followMove` (условие на момент траты, частичное действие в бюджете товарища, конец ≤ 5 м буквально), `autoFollow` сервитора, `countInContact`, `MOVE_ORDER_IDS`.
+2. Стыки: `actions.mjs` (бюджет товарища, `SAME_HALF`), `doubles-comrade.mjs` (`resolveDouble`, вход `comrades[].inContact`), `suppression.mjs`.
+3. Тесты `tests/rules/contact.test.mjs`: кейсы 1–26, 10a–10c, без подгонки.
+4. Допущения и формы выхода для ORDERS/INDIRECT — отчёт `rules-spec/digests/2026-12-06-code-contact-C-023.md`; согласуются ли они с карточками ORDERS (draft) и QUALITY-INDIRECT (`comradeAssist`, D-103 «в»).
 - **Решения:** D-013…D-125 — правила.
 
 Отчёт пиши строго в указанный файл.
