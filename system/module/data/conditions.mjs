@@ -326,7 +326,7 @@ export function limbLossProcedure(ctx = {}) {
   if (rank > 4) fail(`medic.rank: ${rank} — целое 0–4`);
   const target = skillTestTarget(medic.characteristic, rank, [-10, ...(medic.modifiers ?? [])]).target; // [Ц6]
   const test = resolveRolledTest(ctx.roll, target);
-  const amputation = { part, surgical: true };
+  const amputation = { part, side: amputationSide(effect), surgical: true }; // сторона — из limb эффекта (ревью Q-170)
   if (test.success) {
     // шаг 4: пациент жив (урона нет) → один раз bleeding (п. 4.1)
     const { instances, applied } = applyBleeding({
@@ -444,6 +444,34 @@ export function mergeAmputations(existing, entry) {
 
 /** Стороны конечностей (`side` ∈ {left, right}, ревью Q-168 O1). */
 const SIDES = new Set(["left", "right"]);
+
+/**
+ * Сторона ампутации (п. 4, ревью Q-170): из сохранённой `limb` эффекта (`limbLossProcedure` — шаги 2–3)
+ * или из зоны попадания строки крита (`limb: 'hit'` → `zone` `rightArm`/`leftArm`/`rightLeg`/`leftLeg`);
+ * преобразование зоны в сторону — `right*` → `right`, `left*` → `left`. Для частей головы (`eye`/`ear`,
+ * `limb: null` и без зоны) — `undefined` (важно только число потерянных). `origin.applicationId` и
+ * порядок кровотечения не меняются.
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {object} effect эффект ампутации (`{ limb, zone? }`)
+ * @param {string} [zone] зона попадания строки (если не в самом эффекте)
+ * @returns {'left'|'right'|undefined}
+ * @throws {RangeError} конечность/зона без стороны у limb-части, `limb: 'hit'` без зоны
+ */
+export function amputationSide(effect, zone) {
+  const limb = effect?.limb;
+  const z = limb === undefined || limb === null ? zone : limb; // limb — источник; без limb — зона строки
+  if (z === undefined || z === null) return undefined; // head-части (eye/ear) — сторона не важна (п. 4)
+  if (typeof z !== "string") fail(`limb/zone: ${z} (строка)`);
+  if (SIDES.has(z)) return z; // уже нормализованная сторона
+  if (z === "hit") {
+    const hitZone = zone ?? effect.zone; // зона попадания строки крита
+    if (hitZone === undefined) fail("amputation строки крита: limb 'hit' требует зоны попадания (п. 4, ревью Q-170)");
+    return amputationSide({ limb: hitZone });
+  }
+  if (z.startsWith("right")) return "right";
+  if (z.startsWith("left")) return "left";
+  fail(`сторона ампутации: конечность ${z} без стороны (right* | left*, п. 4)`);
+}
 
 /** Валидация записи `[{part, side}]`: `side` обязателен для hand/arm/foot/leg, для eye — нет (кейс 29h). @internal */
 function ampEntry(e, name) {

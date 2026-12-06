@@ -429,12 +429,13 @@
 ### Задание
 Реализовать карточку `OW-COMBAT-QUALITY-USE` (`verified`) целиком по «Формализации» и всем тест-кейсам. Ссылки: расход и окончание длительного действия — ACTIONS п. 2, подпункт 6; парирование и `meleeWeapons[].canWield` — EVASION пп. 0–1 (кейсы EVASION 26a, USE 10a); спаренное + распыление — только удвоение перезарядки (допущение карточки). Стыки — `actions.mjs`, `evasion.mjs`, `burst-hits.mjs`, `quality-damage.mjs`, `jams.mjs`, `quality-area.mjs`, `ammo.mjs` (перезарядка спаренного — проверь, что не дублируешь уже реализованное в `ammo.mjs`, а используешь его). Открытые ❓ — в «Не реализовано».
 
-## C-029 · открыта
+## C-029 · закрыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CONDITIONS.md`
 - Снимок: `bb38c24a`
 - Модуль: `system/module/data/conditions.mjs`, тесты `tests/rules/conditions.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q170-conditions-C-029.md`
+- Итог: Принято (`b2e1a170@8be3745`): `limbLossProcedure` → `amputation {part, side, surgical:true}`, `side` из `limb` (29c, 29i), экспорт `amputationSide`. Ревью кода — Q-184.
 
 ### Задание
 **Исправления по Q-170** (отчёт `rules-spec/digests/2026-12-06-q161-q162-q168-card-fix-review-71cfdeb.md`, блокер CONDITIONS) по уточнённой карточке (п. 3, шаги 2–3; п. 4). К каждому пункту — тест.
@@ -467,12 +468,13 @@
 ### Задание
 Реализовать карточку `OW-COMBAT-INITIATIVE` (`verified`) целиком по «Формализации» и всем тест-кейсам (в т. ч. 15a, 16–16d): бросок инициативы (к10 + бонус Ловкости, модификаторы среды — к броску; ничья — по `agBInit`), порядок хода, группы NPC с общим броском, внезапность (`surprised`, `effectiveSurprised` — ACTIONS; +30 по захваченным — выход ACTIONS п. 4.6, в CIRCUMSTANCES — `surpriseBonusApplied`, D-080 «в»), `gmReinitiative` и дополнительный раунд внезапности (D-121), позднее вступление в бой. Стыки — `actions.mjs`, `circumstances.mjs`, `fate.mjs` (очко судьбы на инициативу), `characteristics.mjs`. Открытые ❓ — в «Не реализовано».
 
-## C-032 · открыта
+## C-032 · закрыта
 - Тип: исправления по сценариям
 - Карточка: `rules-spec/08-combat/OW-COMBAT-ARMOUR.md`
 - Снимок: `d8e96637`
 - Модуль: `system/module/data/armour.mjs`, тесты `tests/rules/armour.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-t001-armour-C-032.md`
+- Итог: Принято (`b2e1a170@ed2b241`): маршрут `general` всегда с `cancelled`/`stoppedByCover` (`boolean`). Ревью кода — Q-184.
 
 ### Задание
 **Исправления по T-001** (отчёт `rules-spec/digests/2026-12-06-scenarios-ranged-T-001.md`, стык) по ARMOUR п. 0, шаг 5. К каждому пункту — тест.

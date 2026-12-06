@@ -8,6 +8,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
+  amputationSide,
   bleedingHelp, bleedingDeathRoll, applyBleeding, stopAllBleeding, bleedingOfEffect,
   blindnessTest, deafnessTest,
   limbLossResolve, uselessLimbPenalties, limbLossProcedure, stumpCare,
@@ -113,7 +114,7 @@ test("OW-COMBAT-CONDITIONS кейс 10: провал теста → операц
   assert.equal(f.outcome, "limbLossProcedure", "10: провал → операция");
   const op = limbLossProcedure({ effect: f.procedure, medic: { characteristic: 40, rank: 1 }, roll: 25, instances: [] });
   assert.equal(op.target, 30, "10: «Медика» 40 − 10 = 30 [Ц6][Ц7]");
-  assert.deepEqual(op.amputation, { part: "arm", surgical: true }, "10: ампутация руки (шаг 2)");
+  assert.deepEqual(op.amputation, { part: "arm", side: "right", surgical: true }, "10: ампутация правой руки (шаг 2, Q-170)");
   assert.equal(op.bleedingApplied, true, "10: шаг 4 — жив → кровотечение [Ц6][Ц8]");
   assert.deepEqual(op.instances.map((i) => i.origin.applicationId), ["r1"], "10: bleeding с origin строки операции");
 });
@@ -125,7 +126,7 @@ test("OW-COMBAT-CONDITIONS кейс 11: провал операции — 1к10 
     wounds: { max: 10, damage: 9, crit: 0 }, instances: [], applicationId: "op1",
   });
   assert.equal(op.target, 30, "11: тест «Медики» −10");
-  assert.deepEqual(op.amputation, { part: "arm", surgical: true }, "11: ампутация всё равно удаётся [Ц6]");
+  assert.deepEqual(op.amputation, { part: "arm", side: "right", surgical: true }, "11: ампутация всё равно удаётся [Ц6] (side — Q-170)");
   assert.deepEqual([op.normal, op.overflow, op.critTotal], [1, 6, 6], "11: урон 7 → 1 обычный + 6 крит. (без брони и БВ, D-106 «ж»)");
   assert.equal(op.tableId, "table-8-19", "11: Таблица режущих критов, рука");
   assert.equal(op.row, 6, "11: крит 6");
@@ -204,7 +205,7 @@ test("OW-COMBAT-CONDITIONS кейс 29b: отложенная операция �
     damageD10: 4, wounds: { max: 10, damage: 8, crit: 0 }, applicationId: "op1",
   });
   assert.equal(op.target, 30, "29b: Медика 40 − 10 = 30, бросок 35 — провал");
-  assert.deepEqual(op.amputation, { part: "leg", surgical: true }, "29b: ампутация");
+  assert.deepEqual(op.amputation, { part: "leg", side: "right", surgical: true }, "29b: ампутация (side — Q-170)");
   assert.deepEqual([op.normal, op.overflow, op.critTotal], [2, 2, 2], "29b: 4 режущего → 2 обычных + крит. 2");
   assert.equal(op.tableId, "table-8-22", "29b: 8-22");
   assert.equal(op.row, 2, "29b: строка 2 — не смертельно");
@@ -232,7 +233,7 @@ test("OW-COMBAT-CONDITIONS кейс 29c: провал операции по 8-22
     effect: first.procedure, instances: [], medic: { characteristic: 40, rank: 1 }, roll: 35,
     damageD10: 4, wounds: { max: 10, damage: 10, crit: 6 }, applicationId: "op2",
   });
-  assert.deepEqual(op.amputation, { part: "foot", surgical: true }, "29c: хирургическая ампутация стопы (без немедленных последствий)");
+  assert.deepEqual(op.amputation, { part: "foot", side: "right", surgical: true }, "29c: хирургическая ампутация правой стопы (side — Q-170)");
   assert.deepEqual([op.normal, op.overflow, op.critTotal], [0, 4, 10], "29c: крит 6 + 4 = 10");
   assert.equal(op.tableId, "table-8-22", "29c: 8-22 «10+»");
   assert.equal(op.row, 10, "29c: строка 10 (includesPrevious строки 9)");
@@ -549,6 +550,45 @@ test("OW-COMBAT-CONDITIONS кейс 29h (Q-168 O1): поглощение тол�
   assert.throws(() => mergeAmputations([], { part: "hand" }), RangeError, "29h: side обязателен для hand/arm/foot/leg (из зоны попадания)");
   assert.throws(() => mergeAmputations([], { part: "arm", side: "both" }), RangeError, "29h: side вне left|right — RangeError");
   assert.deepEqual(mergeAmputations([], { part: "eye" }), [{ part: "eye" }], "29h: для eye side необязателен");
+});
+
+test("OW-COMBAT-CONDITIONS кейс 29i (Q-170): отложенная операция несёт side из limb — обе ветви (правая стопа сохраняется, левая поглощена)", () => {
+  const lost = [{ part: "leg", side: "left" }]; // ранее потеряна левая нога
+  // правая стопа: side из limb 'rightLeg' — операция допустима и после отложения (untilSurgery)
+  const right = limbLossProcedure({ effect: { kind: "limbLossProcedure", limb: "rightLeg", part: "foot" }, medic: { characteristic: 40, rank: 1 }, roll: 20, instances: [] });
+  assert.deepEqual(right.amputation, { part: "foot", side: "right", surgical: true }, "29i: шаг 2 — amputation с side из limb (отложенная операция)");
+  assert.deepEqual(mergeAmputations(lost, { part: right.amputation.part, side: right.amputation.side }),
+    [{ part: "leg", side: "left" }, { part: "foot", side: "right" }], "29i: обе записи — правая стопа и левая нога");
+  // левая стопа: поглощена уже отсутствующей левой ногой
+  const left = limbLossProcedure({ effect: { kind: "limbLossProcedure", limb: "leftLeg", part: "foot" }, medic: { characteristic: 40, rank: 1 }, roll: 20, instances: [] });
+  assert.deepEqual(left.amputation, { part: "foot", side: "left", surgical: true }, "29i: side left из limb leftLeg");
+  assert.deepEqual(mergeAmputations(lost, { part: left.amputation.part, side: left.amputation.side }),
+    [{ part: "leg", side: "left" }], "29i: [{leg, left}] без изменений (стопа поглощена ногой той же стороны)");
+});
+
+test("OW-COMBAT-CONDITIONS amputationSide (Q-170, п. 4): зона → сторона; limb 'hit' — из зоны строки; head — undefined", () => {
+  assert.deepEqual(amputationSide({ limb: "rightLeg" }), "right", "из limb эффекта limbLossProcedure");
+  assert.deepEqual(amputationSide({ limb: "leftArm" }), "left");
+  assert.deepEqual(amputationSide({ limb: "hit" }, "leftLeg"), "left", "limb 'hit' → зона попадания строки");
+  assert.deepEqual(amputationSide({ limb: "hit", zone: "rightArm" }), "right", "зона, привязанная в эффекте");
+  assert.deepEqual(amputationSide({ limb: null }), undefined, "eye/ear — сторона не важна (п. 4)");
+  assert.deepEqual(amputationSide({ limb: "right" }), "right", "уже нормализованная сторона");
+  assert.throws(() => amputationSide({ limb: "hit" }), RangeError, "limb 'hit' без зоны — RangeError");
+  assert.throws(() => amputationSide({ limb: "head" }), RangeError, "конечность без стороны — RangeError");
+  assert.throws(() => amputationSide({ limb: "midLeg" }), RangeError, "не right*/left* — RangeError");
+});
+
+test("OW-COMBAT-CONDITIONS: прямая ампутация строки крита → запись [{part, side}] из зоны; origin не меняется (Q-170)", () => {
+  const amp = critRowEffects({ tableId: "table-8-22", row: 10, applicationId: "op2" }, { zone: "rightLeg" }).find((e) => e.kind === "amputation");
+  assert.deepEqual(amputationSide(amp), "right", "side из зоны попадания строки (limb 'hit', zone rightLeg)");
+  assert.deepEqual(mergeAmputations([], { part: amp.part, side: amputationSide(amp) }), [{ part: "leg", side: "right" }],
+    "зона превращается в запись списка потерянных частей");
+  assert.deepEqual(amp.origin.applicationId, "op2", "origin.applicationId не меняется (п. 4, Q-170)");
+  const bleeding = applyBleeding({ instances: [], effect: bleedingOfEffect(amp), immune: [] });
+  assert.equal(bleeding.applied, true, "порядок кровотечения не меняется — bleeding ампутации по п. 4.1");
+  assert.deepEqual(bleeding.instances[0].origin.applicationId, "op2", "bleeding несёт тот же origin");
+  const leftAmp = critRowEffects({ tableId: "table-8-19", row: 10, applicationId: "h3" }, { zone: "leftArm" }).find((e) => e.kind === "amputation");
+  assert.deepEqual(amputationSide(leftAmp), "left", "левая рука — side left");
 });
 
 test("OW-COMBAT-CONDITIONS кейс 19a (Q-168 O4): gmMod любого знака — падение 6 м, gmMod −4, 1к10 = 4: raw 6, n 3", () => {

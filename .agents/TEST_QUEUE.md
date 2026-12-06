@@ -79,12 +79,13 @@
 4. **Осечка и перезарядка:** выстрел с броском осечки (JAMS), устранение осечки, перезарядка как длительное действие (ACTIONS п. 2, подпункт 6; AMMO — сигнал `completed`), следующий выстрел из нового магазина.
 - Модули: `actions`, `circumstances`, `dice/degrees`, `hit-location`, `burst-hits`, `damage`, `penetration`, `armour`, `wounds`, `righteous-fury`, `critical`, `crit-rows`, `critical-effects`, `conditions`, `jams`, `ammo`.
 
-## T-002 · открыта
+## T-002 · закрыта
 - Тип: сценарии
 - Карточка: `rules-spec/08-combat/OW-COMBAT-EVASION.md` (сценарии ближнего боя; модули ниже)
 - Снимок: `17557f5`
 - Файл тестов: `tests/scenarios/melee.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-scenarios-melee-T-002.md`
+- Итог: Принято (`10f98f70@d9420b0`): 5 сценариев, 4 совпали, 1 `todo`; расчёт `a619676` до тестов; аналитик пересчитал сц. 2 (14−2−3=9), 4 (4−3+6+5=12 → 5), 5 (13−2−3=8). Расхождения: (1) №4 `стык`/`код` — UNARMED-GRAPPLE п. 0 требует `external` (усталость) в тестах захвата, но форма не задана и код сторон его не принимает (цель 35 вместо 25) → карточка: `self.external`/`other.external`, кейс 50a; код — C-034 (с правом снять `todo` у SCN-T-002-4); (2) №5 `стык` — перенос `prone` между ходами: MANOEUVRES п. 0 — выходы-сигналы, хранение — слой актёра, вход CIRCUMSTANCES `target.prone`; кода не требует.
 
 ### Задание
 Сценарии **ближнего боя**.

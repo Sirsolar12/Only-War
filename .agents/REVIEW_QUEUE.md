@@ -3076,11 +3076,12 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-180 · открыта
+## Q-180 · закрыта
 - Тип: короткая проверка правок карточек
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-ONHIT.md` (и ещё 3 карточки: `OW-COMBAT-ARMOUR`, `OW-COMBAT-AMMO`, `OW-COMBAT-AMMO-SPECIAL`)
 - Снимок: `d8e96637`
 - Отчёт: `rules-spec/digests/2026-12-06-q177-q178-t001-card-fix-review-d8e96637.md`
+- Итог: ONHIT **PASS** → `verified`; ARMOUR **PASS**; AMMO **PASS**; AMMO-SPECIAL **замечания** — B1 «Буря» по общему `bolt` пропускала штурмовой болтер → узкие `boltPistol`/`boltgun`/`heavyBolter`; B2 область `las` не задана → четыре типа [Ц5] (`lasPistol`/`lasCarbine`/`lasgun`/`longLas`); «дробовики» [Ц7] = все виды; кейсы 26c, 26d. Допущение про флотский пистолет признано обоснованным (❓ сохраняется). Проверка — Q-183, код — C-033.
 
 ### Задание
 **Повторное ревью (объём: только правки аналитика)** — `git show d8e96637 -- rules-spec/08-combat/OW-COMBAT-{QUALITY-ONHIT,ARMOUR,AMMO,AMMO-SPECIAL}.md`.
@@ -3094,12 +3095,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-181 · открыта
+## Q-181 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO.md`
 - Снимок: `d8e96637`
 - Исполнитель: `arena/b2e1a170-only-war@687791d (C-030)`
 - Отчёт: `rules-spec/digests/2026-12-06-ammo-code-review2-d8e96637.md`
+- Итог: **PASS** — B1 и O2 Q-175 устранены, регрессии нет.
 
 ### Задание
 **Ревью кода (повторное, объём — исправления C-030)** — по разделу «Ревью кода» этого файла.
@@ -3110,12 +3112,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-182 · открыта
+## Q-182 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-INITIATIVE.md`
 - Снимок: `d8e96637`
 - Исполнитель: `arena/b2e1a170-only-war@577a150 (C-031)`
 - Отчёт: `rules-spec/digests/2026-12-06-initiative-code-review1-d8e96637.md`
+- Итог: **PASS**. O1 (`adjustInitiative` мутирует вход вопреки JSDoc), O3 (`endOfRound` не валидирует элементы) → C-035; O2 (`surpriseBonusApplied` безусловно) — оставить, дописать JSDoc в C-035.
 
 ### Задание
 **Ревью кода** — по разделу «Ревью кода» этого файла.
