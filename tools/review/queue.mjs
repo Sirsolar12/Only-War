@@ -75,7 +75,7 @@ function scanReports(paths) {
   for (const b of remote) {
     for (const p of paths) {
       const content = tryGit('show', `refs/review-scan/${b.branch}:${p}`);
-      if (content !== null) found.get(p).push({ branch: b.branch, sha: b.sha.slice(0, 7), stub: content.includes(STUB_MARKER) });
+      if (content !== null) found.get(p).push({ branch: b.branch, sha: b.sha.slice(0, 7), stub: content.includes(STUB_MARKER), calcOnly: TEST && !/^## Расхождения/m.test(content) });
     }
   }
   return found;
@@ -123,7 +123,7 @@ if (cmd === 'next') {
   const found = scanReports(open.map((t) => t.report));
   for (const t of open) {
     const f = found.get(t.report);
-    const state = !f.length ? 'не взята' : f.map((x) => `${x.stub ? 'в работе' : 'ГОТОВ'} — ${x.branch}@${x.sha}`).join('; ');
+    const state = !f.length ? 'не взята' : f.map((x) => `${x.stub ? 'в работе' : x.calcOnly ? 'в работе (только расчёт)' : 'ГОТОВ'} — ${x.branch}@${x.sha}`).join('; ');
     console.log(`${t.id} [${t.card}] снимок ${t.snapshot}${t.waits.some((w) => openIds.has(w)) ? ` (ждёт ${t.waits.filter((w) => openIds.has(w)).join(', ')})` : ''}\n  отчёт ${t.report}\n  ${state}`);
   }
 } else {
