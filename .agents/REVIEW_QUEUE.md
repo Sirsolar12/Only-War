@@ -2326,3 +2326,19 @@
 - **Решения:** D-013…D-123 — правила. Нет блокирующих замечаний — PASS.
 
 Отчёт пиши строго в указанный файл.
+
+## Q-139 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md` (и ещё 4 карточки: `OW-COMBAT-CRIT-ENERGY`, `OW-COMBAT-CRIT-EXPLOSIVE`, `OW-COMBAT-CRIT-IMPACT`, `OW-COMBAT-CRIT-RENDING`)
+- Снимок: `ce2c177`
+- Отчёт: `rules-spec/digests/2026-12-05-crit-rows-code-review1-ce2c177.md`
+
+### Задание
+**Ревью кода (объём: строки таблиц 8-7…8-22 и п. 7)** — по `.agents/PROMPTS.md` и разделу «Объём ревью» в начале этого файла.
+1. `system/module/data/crit-rows/{energy,explosive,impact,rending}.mjs`: каждая из 160 строк против раздела «Формализация» своей карточки — виды, параметры, порядок эффектов (D-086 «б»), что внутри теста / вне его (D-089 «б», D-094 «а»), `includesPrevious`, `mod` тестов, длительности, кости.
+2. `system/module/data/crit-rows.mjs`: `critRowEffects` (раскрытие, привязка зоны, `source: 'crit'`, `origin`), `rollAmount` (к5 = к10 / 2 вверх, D-014), `rollEffectDice`, `knockbackFatigue` (D-123 «в»).
+3. Изменения словаря CRITICAL п. 5 — `when` (условия строк) и `handOccupied` (8-20/7); `critical-effects.mjs`: `when` в фильтрах и разрешении, перенос `limb`/`source` в ветви `limbLossTest`, `critDeath` (п. 7).
+4. `tests/rules/crit-rows.test.mjs`: ожидания из кейсов карточек, не подогнаны; пропущенные кейсы.
+- **Решения:** D-013…D-123 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
+
+Отчёт пиши строго в указанный файл.
