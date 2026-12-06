@@ -95,6 +95,7 @@ function rollDuration(d, d10) {
 }
 
 const CONDITIONAL = new Set(["testOrElse", "chance", "roll", "limbLossTest", "when"]);
+const SET_CONDITIONS = { ">": (a, b) => a > b, ">=": (a, b) => a >= b, "<": (a, b) => a < b, "<=": (a, b) => a <= b };
 
 /**
  * Бросить кости наложенного эффекта (`amount`, `value`, `metres`, `duration`), в порядке: amount/value/metres,
@@ -104,14 +105,23 @@ const CONDITIONAL = new Set(["testOrElse", "chance", "roll", "limbLossTest", "wh
  * @rule OW-COMBAT-CRITICAL
  * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250–256: кости в эффектах строк
  * @see Only War — Книга правил/08 Бой/Состояния/Потеря сознания.md — без указанной длительности — 10 минут
+ * `charSet` с `condition` (8-9/7, D-086 «а», ревью Q-139): условие проверяется по **текущему** значению
+ * (`opts.current`, с временными эффектами) **до** броска; не выполнено — кость не бросается, возврат `{ …, skipped: true }`.
  * @param {object} effect
  * @param {() => number} d10
+ * @param {{current?: number}} [opts] текущее значение характеристики — обязательно для `charSet` с `condition`
  * @returns {object}
- * @throws {RangeError} условный эффект; неверные кости
+ * @throws {RangeError} условный эффект; неверные кости; нет `current` для условного `charSet`
  */
-export function rollEffectDice(effect, d10) {
+export function rollEffectDice(effect, d10, opts = {}) {
   if (CONDITIONAL.has(effect.kind)) throw new RangeError(`${effect.kind}: сначала разрешить ветви`);
   if (effect.kind === "area" || effect.kind === "hazard") return effect;
+  if (effect.kind === "charSet" && effect.condition) {
+    const test = SET_CONDITIONS[effect.condition.op];
+    if (!test) throw new RangeError(`условие charSet: ${effect.condition.op}`);
+    if (!Number.isFinite(opts.current)) throw new RangeError("charSet с условием: нужно текущее значение (opts.current)");
+    if (!test(opts.current, effect.condition.value)) return { ...effect, skipped: true };
+  }
   const o = { ...effect };
   for (const k of ["amount", "value", "metres"]) {
     if (o[k] !== undefined && o[k] !== "knockbackCeil") o[k] = rollAmount(o[k], d10);

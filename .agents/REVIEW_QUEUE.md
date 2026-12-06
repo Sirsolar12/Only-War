@@ -2333,7 +2333,7 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-139 · открыта
+## Q-139 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md` (и ещё 4 карточки: `OW-COMBAT-CRIT-ENERGY`, `OW-COMBAT-CRIT-EXPLOSIVE`, `OW-COMBAT-CRIT-IMPACT`, `OW-COMBAT-CRIT-RENDING`)
 - Снимок: `ce2c177`

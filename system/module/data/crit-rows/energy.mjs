@@ -15,7 +15,7 @@ import {
  */
 export const ENERGY_ROWS = Object.freeze({
   "table-8-7": {
-    1: [testPenalty("limbTests", -30, r("1к5"))],
+    1: [testPenalty("limbTests", -30, r("1к5"), { limb: "hit" })],
     2: [limbUseless(r("1к5")), fatigue(1)],
     3: [singleHalf(), fatigue("1к5")],
     4: [stun(r(1)), prone(), limbUseless(r("1к10"))],

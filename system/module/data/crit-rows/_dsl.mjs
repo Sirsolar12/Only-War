@@ -26,7 +26,7 @@
 /** @internal */ export const charDamage = (char, amount) => ({ kind: "charDamage", char, amount });
 /** @internal */ export const charLoss = (char, amount) => ({ kind: "charLoss", char, amount });
 /** @internal */ export const charHalve = (chars, duration) => ({ kind: "charHalve", chars, duration });
-/** @internal */ export const testPenalty = (scope, value, duration) => ({ kind: "testPenalty", scope, value, duration });
+/** @internal */ export const testPenalty = (scope, value, duration, extra = {}) => ({ kind: "testPenalty", scope, value, duration, ...extra });
 /** @internal */ export const singleHalf = () => ({ kind: "actionLimit", limit: "singleHalf", duration: "nextTurn" });
 /** @internal */ export const move = (mode, duration) => ({ kind: "move", mode, duration });
 /** @internal */ export const knockback = (metres, direction) => ({ kind: "knockback", metres, direction });

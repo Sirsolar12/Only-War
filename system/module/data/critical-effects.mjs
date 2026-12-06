@@ -19,6 +19,7 @@ const CATEGORY = {
   death: "death",
   woundsDamage: "wounds",
   area: "area", hazard: "area",
+  recurringChance: "risk",
   narrative: null,
 };
 const CONDITIONAL = new Set(["testOrElse", "chance", "roll", "limbLossTest", "when"]);
@@ -42,7 +43,8 @@ export function effectCategory(effect) {
  * `limbLossTest` (ревью Q-135): провал — `limbLossProcedure { part, limb }` (операция или отложенная `limbUseless`
  * до операции — CONDITIONS п. 3, D-114 «е»; категория `limbLoss`), успех — `limbUseless { part, limb, weeks(1к5+1) }`
  * и `onSuccess`.
- * `chance`: выпал — `effects`, не выпал — ничего. `roll`: одна ветвь на полосу.
+ * `chance` (`per: 'once'`): выпал — `effects`, не выпал — ничего. `roll`: одна ветвь на полосу.
+ * Повторный `chance` (`per: 'round' | 'turnEnd'`) при наложении не бросается (ревью Q-139).
  */
 function carry(e) {
   const o = {};
@@ -121,9 +123,20 @@ export function filterCritEffects(effects, f = {}) {
   return filterTree(effects, (e) => allowed(effectCategory(e)));
 }
 
+const RISK_PER = new Set(["round", "turnEnd"]);
+
+function recurringInstance(e) {
+  if (!RISK_PER.has(e.per)) throw new RangeError(`chance.per: ${e.per}`);
+  const { kind, ...rest } = e;
+  void kind;
+  return { ...rest, kind: "recurringChance", effects: e.effects ?? [] };
+}
+
 /**
  * Разрешить условные эффекты: `decide(effect)` возвращает исход (`testOrElse`/`limbLossTest` — `{ success }`,
  * `chance` — `{ hit }`, `roll` — `{ value }`, `when` — `{ holds }`); остаётся плоский список наложенных эффектов в порядке строки.
+ * Повторный `chance` (`per` ≠ `once`: 8-16/7, 8-20/7) **не** бросается — накладывается экземпляр риска
+ * `recurringChance` (те же `pct`, `per`, `condition`, `duration`, `endsOnHit`, отфильтрованные `effects`), броски — `recurringRiskStep` (ревью Q-139).
  * Применять к результату `filterCritEffects` — тогда условные эффекты без содержимого не бросаются.
  * Пошагово (D-086 «б», ревью Q-135): `apply(effect)` вызывается для каждого наложенного эффекта **сразу**, до следующего
  * `decide`, в том числе внутри ветвей — тест строки видит уже применённую усталость и т. п.
@@ -138,6 +151,11 @@ export function filterCritEffects(effects, f = {}) {
 export function settleCritEffects(effects, decide, apply) {
   const out = [];
   for (const e of effects) {
+    if (e.kind === "chance" && (e.per ?? "once") !== "once") {
+      const inst = recurringInstance(e);
+      out.push(apply ? (apply(inst) ?? inst) : inst);
+      continue;
+    }
     if (!CONDITIONAL.has(e.kind)) { out.push(apply ? (apply(e) ?? e) : e); continue; }
     const br = branchesOf(e);
     const r = decide(e);
@@ -314,14 +332,42 @@ export function critTestPenalties(instances, char, ctx = {}) {
  * @rule OW-COMBAT-CRITICAL
  * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250–256: строки со смертью
  * @see Only War — Книга правил/01 Игровой процесс/14 Сжигание очков судьбы.md — спасение — вне функции
+ * Сначала проверяется **весь** список на неразрешённые условные эффекты (ревью Q-139), затем ищется первая смерть.
  * @param {object[]} settled результат `settleCritEffects`
  * @returns {{died: boolean, source: object|null}}
- * @throws {RangeError} в списке остался условный эффект
+ * @throws {RangeError} в списке остался условный эффект (в любом месте)
  */
 export function critDeath(settled) {
-  for (const e of settled) {
-    if (CONDITIONAL.has(e.kind)) throw new RangeError(`${e.kind}: сначала разрешить ветви`);
-    if (e.kind === "death") return { died: true, source: e.origin ?? null };
-  }
-  return { died: false, source: null };
+  const open = settled.find((e) => CONDITIONAL.has(e.kind));
+  if (open) throw new RangeError(`${open.kind}: сначала разрешить ветви`);
+  const d = settled.find((e) => e.kind === "death");
+  return d ? { died: true, source: d.origin ?? null } : { died: false, source: null };
+}
+
+/**
+ * Шаг экземпляра повторного риска `recurringChance` (ревью Q-139).
+ * - `per: 'round'` (8-16/7, D-089 «а», D-092 «б»): бросок, если в этом раунде персонаж совершил любое действие
+ *   (в т. ч. реакцию, передвижение), — в конце его хода (`event: 'turnEnd'`) или сразу после реакции **после** его хода
+ *   (`event: 'reaction'`, `afterOwnTurn`); не больше одного броска за раунд (`rolledThisRound`).
+ * - `per: 'turnEnd'` (8-20/7, D-091 «б»): бросок в конце каждого своего хода; `endsOnHit` — после выпадения риск снят.
+ * Срок (`untilMedical`) и снятие медпомощью — `isEffectActive` / вызывающая сторона. Выпавшие `effects` разрешать
+ * `settleCritEffects` (могут содержать условные).
+ * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — Таблица 8-16/7: 20 % каждый раунд, если действует; Таблица 8-20/7: 20 % в конце каждого хода
+ * @param {{kind: 'recurringChance', per: 'round'|'turnEnd', pct: number, effects: object[], endsOnHit?: boolean}} instance
+ * @param {{event: 'turnEnd'|'reaction', acted?: boolean, afterOwnTurn?: boolean, rolledThisRound?: boolean}} ctx
+ * @param {(instance: object) => {hit: boolean}} decide бросок к100 ≤ `pct`
+ * @returns {{due: boolean, hit: boolean, effects: object[], ends: boolean}}
+ * @throws {RangeError} не экземпляр риска; неизвестное событие; неверный исход
+ */
+export function recurringRiskStep(instance, ctx, decide) {
+  if (instance?.kind !== "recurringChance" || !RISK_PER.has(instance.per)) throw new RangeError("нужен экземпляр recurringChance");
+  if (!["turnEnd", "reaction"].includes(ctx?.event)) throw new RangeError(`событие: ${ctx?.event}`);
+  const due = instance.per === "turnEnd"
+    ? ctx.event === "turnEnd"
+    : Boolean(ctx.acted) && !ctx.rolledThisRound && (ctx.event === "turnEnd" || Boolean(ctx.afterOwnTurn));
+  if (!due) return { due: false, hit: false, effects: [], ends: false };
+  const r = decide(instance);
+  if (typeof r?.hit !== "boolean") throw new RangeError("recurringChance: нужен исход { hit }");
+  return { due: true, hit: r.hit, effects: r.hit ? instance.effects : [], ends: r.hit && Boolean(instance.endsOnHit) };
 }
