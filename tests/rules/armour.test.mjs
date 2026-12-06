@@ -114,7 +114,7 @@ test("OW-COMBAT-ARMOUR: кейсы 22–26a, 39–43, 52, 55–55b, 57–57b, 60
   const r57 = run({ raw: 0, hit: pen(4), cover: bags(4) });
   assert.deepEqual([r57.stoppedByCover, r57.cover.main.wear], [true, 0], "57");
   const r57a = run({ raw: 0, hit: pen(4) });
-  assert.deepEqual([r57a.stoppedByCover, r57a.dealtTotal], [undefined, 0], "57a: дальше — гнев (1 урон)");
+  assert.deepEqual([r57a.stoppedByCover, r57a.cancelled, r57a.dealtTotal], [false, false, 0], "57a: дальше — гнев (1 урон)");
   assert.equal(run({ raw: 0, cover: bags(4) }).stoppedByCover, true, "57b");
   const voidArmour = (corrosion) => piece(6, ALL, { quality: "best", corrosion });
   const h60 = { penCover: 7, penArmour: 4, penArmourNoViscous: 4 };
@@ -246,9 +246,9 @@ test("OW-COMBAT-ARMOUR: кейсы 33, 33a, 34, 64–68b (горение, Саб
   const r65 = run({ raw: 10, hit: { spray: true, ignoreCover: true }, cover: bags() });
   assert.deepEqual([r65.dealtTotal, r65.cover.main.wear], [10, 0], "65");
   const r65a = run({ raw: 6, hit: { ignoreCover: true }, cover: bags() });
-  assert.deepEqual([r65a.dealtTotal, r65a.stoppedByCover, r65a.cover.main.wear], [6, undefined, 0], "65a");
+  assert.deepEqual([r65a.dealtTotal, r65a.stoppedByCover, r65a.cancelled, r65a.cover.main.wear], [6, false, false, 0], "65a");
   const r65c = run({ raw: 0, tb: 2, hit: { ignoreCover: true }, cover: bags() });
-  assert.deepEqual([r65c.stoppedByCover, r65c.dealtTotal, r65c.cover.main.wear], [undefined, 0, 0], "65c");
+  assert.deepEqual([r65c.stoppedByCover, r65c.cancelled, r65c.dealtTotal, r65c.cover.main.wear], [false, false, 0, 0], "65c");
   assert.equal(run({ raw: 6, tb: 2, hit: { ignoreCover: true }, cover: bags() }).dealtTotal, 4, "65d");
   const r66 = run({ raw: 9, hit: { suppressing: true }, cover: bags() });
   assert.deepEqual([r66.rawAfterCover, r66.cover.main.wear], [1, 0], "66");
@@ -256,7 +256,10 @@ test("OW-COMBAT-ARMOUR: кейсы 33, 33a, 34, 64–68b (горение, Саб
   assert.deepEqual([r66a.pieces[0].corrosion, r66a.excess, r66a.dealtTotal], [undefined, 0, 3], "66a");
   const pit = { inFieldPit: true };
   const r67 = run({ raw: 20, hit: { corrosive: true }, wearer: pit, pieces: [vest()] });
-  assert.deepEqual([r67.cancelled, r67.dealtTotal, r67.pieces[0].corrosion], [true, 0, undefined], "67");
+  assert.deepEqual([r67.cancelled, r67.stoppedByCover, r67.dealtTotal, r67.pieces[0].corrosion], [true, false, 0, undefined], "67");
+  assert.deepEqual([run({ raw: 4, cover: bags(4) }).stoppedByCover, run({ raw: 4, cover: bags(4) }).cancelled], [true, false], "67-flag: остановка укрытием (raw ≤ ОБ укрытия) — stoppedByCover true, cancelled false");
+  assert.deepEqual([run({ raw: 20, tb: 3, pieces: [vest()] }).stoppedByCover, run({ raw: 20, tb: 3, pieces: [vest()] }).cancelled], [false, false], "67-flag: дошло до шагов 3–4 — оба false (в т.ч. dealtTotal = 0)");
+  assert.deepEqual([run({ raw: 0, tb: 3, pieces: [vest()] }).stoppedByCover, run({ raw: 0, tb: 3, pieces: [vest()] }).cancelled, run({ raw: 0, tb: 3, pieces: [vest()] }).dealtTotal], [false, false, 0], "67-flag: dealtTotal = 0 после вычетов — оба false");
   assert.equal(run({ zone: "head", raw: 20, tb: 3, wearer: pit, pieces: [piece(2, ["head"], { type: "flak" })] }).dealtTotal, 15, "67a");
   assert.equal(run({ raw: 12, tb: 3, hit: { blast: true }, wearer: pit, pieces: [vest()] }).dealtTotal, 5, "67b");
   assert.equal(run({ zone: "rightLeg", raw: 9, tb: 3, hit: { spray: true, ignoreCover: true }, wearer: pit }).dealtTotal, 6, "67c");
@@ -267,7 +270,7 @@ test("OW-COMBAT-ARMOUR: кейсы 33, 33a, 34, 64–68b (горение, Саб
   const r68a = run({ raw: 10, hit: h68, pieces: [visc], wearer: { machine: 4 }, corrosionRoll: 2 });
   assert.deepEqual([r68a.zoneAP, r68a.penA, r68a.dealtTotal], [5, 2, 7], "68a");
   const r68b = run({ raw: 4, hit: h68, pieces: [visc], wearer: { machine: 4 }, cover: bags(), corrosionRoll: 3 });
-  assert.deepEqual([r68b.stoppedByCover, r68b.pieces[0].corrosion, r68b.cover.main.wear], [true, undefined, 0], "68b");
+  assert.deepEqual([r68b.stoppedByCover, r68b.cancelled, r68b.pieces[0].corrosion, r68b.cover.main.wear], [true, false, undefined, 0], "68b");
 });
 
 test("OW-COMBAT-ARMOUR: кейсы 69–69k (варп-оружие, п. 5)", () => {

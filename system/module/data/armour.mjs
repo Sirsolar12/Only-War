@@ -372,7 +372,7 @@ export function resolveArmourHit({ zone, raw, tb, hit = {}, pieces = [], wearer 
   checkCover(cover, true);
 
   if (wearer.inFieldPit && PIT_ZONES.has(zone) && !hit.blast && !hit.spray) {
-    return { route: "general", cancelled: true, dealtTotal: 0, pieces, cover };
+    return { route: "general", cancelled: true, stoppedByCover: false, dealtTotal: 0, pieces, cover }; // T-001: флаги всегда явные
   }
 
   const f = hit.warp ? warpFilter({ pieces, wearer, cover }) : { pieces, wearer, cover, excludedOnZone: () => false };
@@ -383,7 +383,7 @@ export function resolveArmourHit({ zone, raw, tb, hit = {}, pieces = [], wearer 
   let rawAfter = raw, newCover = cover;
   if (cv.active) {
     if (raw <= cv.coverAP || raw <= 0) {
-      return { route: "general", stoppedByCover: true, coverAP: cv.coverAP, dealtTotal: 0, pieces, cover };
+      return { route: "general", cancelled: false, stoppedByCover: true, coverAP: cv.coverAP, dealtTotal: 0, pieces, cover }; // T-001
     }
     rawAfter = raw - cv.coverAP;
     if (!hit.suppressing) {
@@ -445,9 +445,9 @@ export function resolveArmourHit({ zone, raw, tb, hit = {}, pieces = [], wearer 
     return j >= 0 ? fp[j] : p;
   });
   return {
-    route: "general", coverAP: cv.coverAP, rawAfterCover: rawAfter, zoneAP, excess, penA, dealt,
-    dealtTotal: dealt + excess, corrosion, pieces: newPieces, cover: newCover,
-  };
+    route: "general", cancelled: false, stoppedByCover: false, coverAP: cv.coverAP, rawAfterCover: rawAfter,
+    zoneAP, excess, penA, dealt, dealtTotal: dealt + excess, corrosion, pieces: newPieces, cover: newCover,
+  }; // T-001: флаги всегда явные — дошло до шагов 3–4 (даже при dealtTotal = 0), укрытие не остановило
 }
 
 /* ───────────── пп. 8–9 ───────────── */
