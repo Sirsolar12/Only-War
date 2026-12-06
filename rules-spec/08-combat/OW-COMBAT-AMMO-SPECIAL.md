@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-AMMO-SPECIAL
 title: Необычные боеприпасы — совместимость и изменение профиля оружия
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-159 / закрывающее ревью ebe543d + Q-162 / проверка правок, PASS на 5711117, 2026-12-06"
-code: []
-tests: []
+code: [system/module/data/ammo-special.mjs]
+tests: [tests/rules/ammo-special.test.mjs]
 depends: [OW-COMBAT-AMMO, OW-COMBAT-PENETRATION, OW-COMBAT-DAMAGE, OW-COMBAT-ARMOUR, OW-COMBAT-QUALITY-ONHIT, OW-COMBAT-QUALITY-DAMAGE, OW-COMBAT-QUALITY-AREA, OW-COMBAT-BURST-HITS, OW-COMBAT-JAMS, OW-COMBAT-FIRE, OW-COMBAT-CONDITIONS, OW-COMBAT-CIRCUMSTANCES]
 keywords: [кровопийц, ампутатор, дум-дум, трассирующ, трассер, алхимический прометий, черный прометий, пули для дробовика, отравленные стрелы, взрывные стрелы, бронебойные пули, разрывные пули, необычные боеприпасы, необычными боеприпасами, патроны "инферно", Mk XVI]
 reviewed:
@@ -185,6 +185,8 @@ reviewed:
 ### Стыки
 - Магазины, расход, `NO_AMMO`, `AMMO_TYPE` — `OW-COMBAT-AMMO`; ББ — `OW-COMBAT-PENETRATION` (`adds`, `floors`); «Дум-дум» — `OW-COMBAT-ARMOUR` (D-051); особенности — `OW-COMBAT-QUALITY-*`; осечка чёрного прометия — `OW-COMBAT-JAMS`; горение — `OW-COMBAT-FIRE`; кровотечение и слепота — `OW-COMBAT-CONDITIONS`; ступени очереди — `OW-COMBAT-BURST-HITS`.
 
+**Код** (фаза 4, C-026): `system/module/data/ammo-special.mjs` — `canLoad` (п. 1: запрет `noSpecialAmmo` **до** тегов — `'all'` любой необычный с игнорированием `madeFor` [Ц21][Ц23], `'exceptMadeFor'` — кроме `madeFor` = id профиля [Ц22]; теги `fits ∩ tags` иначе `AMMO_TYPE`; Q-110/Q-124), `loadSpecialAmmo` (п. 0, [Ц1]: поле магазина `special: ammoId|null`, второй тип — `ONE_SPECIAL_PER_MAG`, тот же — no-op), `AMMO_CATALOG`/`ammoById` (п. 2–3: 14 боеприпасов-модификаторов Таблицы 6-15 + 4 профиля Mk XVI [Ц16]), `applyAmmo` (п. 2, тип `modifier`, D-045 — изменения профиля: `damageFlat`/`damageType`/`vsMachine`, ББ — `adds[]`/`floors[]` PENETRATION, особенности — плоские флаги (уже есть — без изменений, теряет отсутствующую — без изменений), `attackMod` −10, «Вспышка» `magSize 1` [Ц5]/D-101 «а», `onDamage 'bloodletter'`, `hitFlags ['doubleAP']` для ARMOUR (Q-159), `sprayJamFaces [8,9]` для JAMS (D-070), `igniteMod −10`/`burningWpMod −20` для FIRE [Ц14], `pointBlankFlame` для трассеров [Ц13]; флотский пистолет `loseTearingForeign` — чужой боеприпас теряет «Разрывное» [Ц24]), `applyAmmoProfile` (п. 3, тип `profile`: урон/ББ/особенности боеприпаса поверх оружия, «Точное» сохраняется; токсичные — дальность ÷ 2 вверх (D-045: 87,5 → 88, Q-124) и `accurateOff` [Ц18]; ослепляющие — `damage: null`, «Взрыв (5)», `blind: true` [Ц17][Ц19]), `blindRounds(dof) = 1 + ⌊dof/10⌋` (кейс 29), `bloodletterHit`/`bloodletterRaw` (п. 4, D-108 «а»/«б»: `dealt > 0` и не «Демоническое»/«Машина» → кровотечение + метка; `raw + 2` каждому попаданию любой атаки, не огню/падению; метка логическая — не копится [Ц8]), `tracerDos(dos0, longBurst) = dos₀ + ⌈dos₀/2⌉` (п. 5, только длинная очередь, прочие прибавки сверху), `tracerFlame` (в упор — «Огненное», [Ц13]), `vsMachineRaw` ([Ц2]), `fireMods` (igniteMod/wpMods). Выход особенностей — данные для `OW-COMBAT-QUALITY-ONHIT` (draft): `onDamage`, `hitFlags`, `igniteMod`, `burningWpMod`, `pointBlankFlame`.
+
 ## Тест-кейсы
 Оружие: автоган 1к10+3 У, ББ 0, РО 1/3/10, Маг 30; лазган 1к10+3 Э, ББ 0, «Надёжное», Маг 60; длиннолаз 1к10+3 Э, ББ 1, «Точное», «Надёжное»; болтер 1к10+5 В, ББ 4, «Разрывное»; дробовик 1к10+4 У, ББ 0, «Разброс»; стаб-пистолет 1к10+3 У, ББ 0 (с. 170–172); лук 1к10 Р, ББ 0, «Примитивное (6)», «Надёжное» (с. 176–177); пистолет «Потрошитель» 1к10+3 У, ББ 5, Маг 8, `noSpecialAmmo` (МИ с. 101–102); дробовик «Потрошитель» 1к10+8 У, «Разброс» (с. 170–172) (для кейсов профили взяты как вход).
 
@@ -240,3 +242,4 @@ reviewed:
 - **Ревью 1** (Q-110, `a0c2dcb`): «Дум-дум» — стаб-пистолет вместо автогана (14); кейс 29 — 3 ступени; фикстура лука по с. 176–177 (4, 16); запрет — флаг пистолета «Потрошитель», проверяется до тегов (25, 25a).
 - **Ревью 2** (Q-124): `noSpecialAmmo` — `'all'` / `'exceptMadeFor'`, `madeFor` открывает только «Кротов» (кейс 25b); дальность токсичных — D-045, 88 м (кейс 25c).
 - **Ревью Q-159** (закрывающее): «Дум-дум» — флаг попадания `hit.doubleAP` (имя входа ARMOUR п. 0), а не `hit.dumDum`; кейс 14a.
+- **Код** (C-026): модуль `ammo-special.mjs` (13 экспортов) + 27 тест-блоков (кейсы 1–29: ББ — через `hitPenetration`, `doubleAP` — через `resolveArmourHit` ARMOUR п. 0, `NO_AMMO` очереди «Вспышки» — через `resolveAmmoDraw` AMMO, осечка чёрного прометия — через `resolveJam` с `sprayJamFaces`, слепота — через `resolveRolledTest` + `blindRounds`).
