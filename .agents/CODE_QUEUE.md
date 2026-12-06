@@ -100,25 +100,27 @@
 ### Задание
 Реализовать карточку `OW-COMBAT-DOUBLES-COMRADE` целиком (все 26 кейсов) по «Порядку для исполнителя».
 
-## C-004 · открыта
+## C-004 · закрыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-SUPPRESSION.md`
 - Снимок: `2f11e4a`
 - Ждёт: C-002
 - Модуль: `system/module/data/suppression.mjs`, тесты `tests/rules/suppression.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-suppression-C-004.md`
+- Итог: импортировано из `arena/b2e1a170-only-war@a69fe2c` в `1fe6af4`; вопросов нет; ревью кода — Q-149.
 
 ### Задание
 Реализовать карточку `OW-COMBAT-SUPPRESSION` целиком (все 47 кейсов) по «Порядку для исполнителя».
 - Ограничения хода выдаются как `actionCaps` для `validateTurn` (`actions.mjs`, п. 2a).
 - Осечки — через `jams.mjs` (задача C-002): бери его версию из ветки аналитика после импорта.
 
-## C-005 · открыта
+## C-005 · закрыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-BURST-HITS.md`
 - Снимок: `d86f5b0`
 - Модуль: `system/module/data/burst-hits.mjs`, `system/module/data/actions.mjs`; тесты в `tests/rules/burst-hits.test.mjs`, `tests/rules/actions.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q143-burst-stun-C-005.md`
+- Итог: импортировано из `arena/b2e1a170-only-war@a69fe2c`; повторное ревью — Q-150.
 
 ### Задание
 **Исправления по Q-143** (отчёт `rules-spec/digests/2026-12-06-actions-burst-code-review1-9da250d.md`), блокеры B1, B2, B5 и одно замечание. Только эти пункты; к каждому — тест, который ловит прежнюю ошибку.
@@ -141,13 +143,14 @@
 - **B4** подтип `evasion` по умению: `dodge` → `move`, `parry` → `melee`, без умения → `RangeError` (кейс 53z2). Форму (каталог с вариантами или функция) выбери сам и опиши в отчёте; все потребители каталога в `actions.mjs` — учесть.
 - Поле карточки «Код» — дописать, что изменено.
 
-## C-007 · открыта
+## C-007 · закрыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md`
 - Снимок: `d712006`
 - Ждёт: Q-146
 - Модуль: `system/module/data/critical-effects.mjs`, `system/module/data/crit-rows.mjs` (и вызовы в `critical.mjs`); тесты `tests/rules/critical*.test.mjs`, `tests/rules/crit-rows*.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q140-crit-effects-C-007.md`
+- Итог: импортировано из `arena/ed34ac10-only-war@5c83b24`; CRITICAL и CRIT-EXPLOSIVE → `implemented`; непокрытые кейсы ENERGY 3, 16, IMPACT 14b, RENDING 4b, 4d, 7, 10 → C-015; повторное ревью — Q-151.
 
 ### Задание
 **Исправления по Q-140 и происхождение по Q-141** — по CRITICAL п. 4 «Происхождение», п. 5 (D-125 «б», «в»), кейсы 41–43.
@@ -157,13 +160,14 @@
 - Недублирование `bleeding` (CONDITIONS п. 4.1) **не** реализуй: карточка CONDITIONS — `draft`.
 - Статусы: у CRITICAL и CRIT-ENERGY/EXPLOSIVE/IMPACT/RENDING код уже есть, но статус `verified`. Сверь кейсы этих карточек с тестами. Если покрыто всё — поставь `implemented` (поля `code`/`tests` уже заполнены) с записью «Код». Если нет — перечисли в отчёте непокрытые кейсы и пункты, статус не меняй.
 
-## C-008 · открыта
+## C-008 · закрыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-ARMOUR.md`
 - Снимок: `d86f5b0`
 - Ждёт: Q-145
 - Модуль: `system/module/data/armour.mjs`, тесты `tests/rules/armour.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q141-armour-corrosion-C-008.md`
+- Итог: импортировано из `arena/ed34ac10-only-war@5c83b24`; повторное ревью — Q-151.
 
 ### Задание
 **Исправления по Q-141 (ARMOUR п. 5) и заметки Q-142.**
@@ -224,3 +228,31 @@
 
 ### Задание
 Реализовать карточку `OW-COMBAT-CIRCUMSTANCES` целиком по «Порядку для исполнителя». Бонус внезапности — вход `surpriseBonusApplied` (п. 4.2, ACTIONS п. 4.6). Открытые ❓ карточки («Плечом к плечу», Полутьма, Тень) не реализуй: перечисли в «Не реализовано».
+
+## C-014 · открыта
+- Тип: исправления по ревью
+- Карточка: `rules-spec/08-combat/OW-COMBAT-JAMS.md`
+- Снимок: `1fe6af4`
+- Ждёт: Q-152
+- Модуль: `system/module/data/jams.mjs`, тесты `tests/rules/jams.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-q147-jams-C-014.md`
+
+### Задание
+**Исправления по Q-147** (отчёт `rules-spec/digests/2026-12-06-jams-code-review1-1ce5b7a.md`, раздел 6), по уточнённой карточке JAMS:
+- п. 1: для оружия ББ (`weapon.melee: true`; `resolveJam` с `kind: 'melee'` передаёт признак сам) шаги качества 1–3 пропускаются — кейс 73;
+- п. 4: метод `order` требует `sameSquad` (bool, обязателен; `false` → `REQUIREMENT`; отсутствует → `RangeError`) — кейс 74;
+- опечатка в тексте ошибки `sprayJamFaces` («чёрный прометий»).
+Запись «Код» карточки — дописать.
+
+## C-015 · открыта
+- Тип: тесты по карточкам
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CRIT-ENERGY.md`
+- Снимок: `1fe6af4`
+- Модуль: `tests/rules/crit-rows.test.mjs` (и при необходимости `system/module/data/crit-rows/*.mjs`)
+- Отчёт: `rules-spec/digests/2026-12-06-code-crit-rows-coverage-C-015.md`
+
+### Задание
+**Покрыть тестами непокрытые кейсы строк критов** (аудит C-007): CRIT-ENERGY 3, 16; CRIT-IMPACT 14b; CRIT-RENDING 4b, 4d, 7, 10. Ожидания — дословно из таблиц карточек.
+- Если кейс проходит на текущем коде — после покрытия всех кейсов карточки поставь ей `implemented` с записью «Код».
+- Если код не даёт ожидаемого — **не** меняй ожидание: исправь код только в пределах формализации карточки или, если формализации недостаточно, опиши в «Вопросах к карточке».
+- Кейсы, чьё ожидание целиком лежит у другой карточки (опасная зона / «лужа крови» — владелец `area`/`hazard`; доп. атака — ACTIONS), проверяй на выходе этой карточки (эффект строки с параметрами), а не на чужом механизме. Перечисли такие кейсы в отчёте.
