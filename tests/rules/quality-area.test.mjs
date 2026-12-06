@@ -415,3 +415,57 @@ test("OW-COMBAT-QUALITY-AREA #37: подрывной заряд kg 0 / 1,5 — R
   assert.throws(() => demolitionCharge({ kg: 0 }), RangeError, "37: kg 0");
   assert.throws(() => demolitionCharge({ kg: 1.5 }), RangeError, "37: kg 1,5");
 });
+
+/* ───────────── ревью Q-167 (C-021) ───────────── */
+
+test("OW-COMBAT-QUALITY-AREA #Q167-B1: замена ступенями в распылении (D-032) — общая кость всем, к5 приказа одному", () => {
+  // замена общей кости — для всех задетых
+  const r1 = resolveSprayDamage({ hits: [{ id: "A" }, { id: "B" }], baseDice: [6], flat: 4, weapon: flamer, grants: {}, dos: 5, replaceIndex: 0 });
+  assert.deepEqual(r1.raws.map((x) => [x.id, x.raw]), [["A", 9], ["B", 9]], "B1: общая кость 6 → 5 у всех: 5 + 4 = 9");
+  assert.deepEqual(r1.raws.map((x) => x.faces), [[6], [6]], "B1: грани для гнева не меняются (D-031)");
+  assert.deepEqual(r1.sprayDice, [6], "B1: sprayDice — натуральные грани до замены");
+  // замена к5 приказа одного задетого — только его raw
+  const r2 = resolveSprayDamage({
+    hits: [{ id: "A", orderDie: { raw: 6 } }, { id: "B" }], baseDice: [6], flat: 4, weapon: flamer, grants: {}, dos: 5, replaceIndex: 1,
+  });
+  assert.deepEqual(r2.raws.map((x) => [x.id, x.raw]), [["A", 15], ["B", 10]],
+    "B1: A: 6 + 5 + 4 = 15 (к5 3 → dos 5, пул orderBonus — без «Примитивного»); B: 6 + 4 = 10 (без замены)");
+  assert.deepEqual(r2.raws[0].faces, [6, 6], "B1: грань к10 приказа сохраняется (D-112 «а»)");
+  assert.deepEqual(r2.sprayDice, [6, 6], "B1: sprayDice — натуральные грани (к10 приказа), не к5");
+  // вторая замена за атаку — RangeError
+  assert.throws(() => resolveSprayDamage({
+    hits: [{ id: "A" }], baseDice: [6], flat: 4, weapon: flamer, grants: {}, dos: 5, replaceIndex: 0, alreadyReplaced: true,
+  }), RangeError, "B1: вторая замена за атаку (D-032)");
+  assert.throws(() => resolveSprayDamage({
+    hits: [{ id: "A" }, { id: "B" }], baseDice: [6], flat: 4, weapon: flamer, grants: {}, dos: 5, replaceIndex: 2,
+  }), RangeError, "B1: replaceIndex вне костей выстрела");
+  // несколько костей приказа — неоднозначно без replaceHitId; с ним — только названный
+  const both = [{ id: "A", orderDie: { raw: 6 } }, { id: "B", orderDie: { raw: 4 } }];
+  assert.throws(() => resolveSprayDamage({ hits: both, baseDice: [6], flat: 4, weapon: flamer, grants: {}, dos: 5, replaceIndex: 1 }),
+    RangeError, "B1: две кости приказа — нужен replaceHitId");
+  const r3 = resolveSprayDamage({ hits: both, baseDice: [6], flat: 4, weapon: flamer, grants: {}, dos: 5, replaceIndex: 1, replaceHitId: "B" });
+  assert.deepEqual(r3.raws.map((x) => [x.id, x.raw]), [["A", 13], ["B", 15]],
+    "B1: только B: его к5 2 → 5 → 15; A: 6 + 3 + 4 = 13");
+  assert.throws(() => resolveSprayDamage({
+    hits: both, baseDice: [6], flat: 4, weapon: flamer, grants: {}, dos: 5, replaceIndex: 1, replaceHitId: "C",
+  }), RangeError, "B1: нет такого задетого / у него нет кости приказа");
+  assert.throws(() => resolveSprayDamage({
+    hits: both, baseDice: [6], flat: 4, weapon: flamer, grants: {}, dos: 5, replaceIndex: 0, replaceHitId: "B",
+  }), RangeError, "B1: replaceHitId только для к5 приказа");
+  assert.throws(() => resolveSprayDamage({
+    hits: both, baseDice: [6], flat: 4, weapon: flamer, grants: {}, dos: 5, replaceHitId: "B",
+  }), RangeError, "B1: replaceHitId без replaceIndex");
+  // порядок п. 0 сохранён: осечка (noDamage) — урона нет, замена неприменима
+  const r4 = resolveSprayDamage({ hits: [{ id: "A" }], baseDice: [9], flat: 4, weapon: flamer, grants: {}, dos: 5, replaceIndex: 0 });
+  assert.deepEqual(r4.raws, null, "B1: осечка до замены — raws null");
+});
+
+test("OW-COMBAT-QUALITY-AREA #Q167-O1: тест Ловкости распыления через resolveRolledTest — 01 автоуспех, 100 автопровал (D-014)", () => {
+  const r = sprayHits({ length: 10, targets: [{ id: "A", distance: 3, roll: 1, ag: 0 }] });
+  assert.deepEqual(r.passed, ["A"], "O1: 01 — автоуспех даже при цели 0 (прежде «01 > 0» — попадание)");
+  assert.deepEqual(r.hits, [], "O1: не задет");
+  const r2 = sprayHits({ length: 10, targets: [{ id: "B", distance: 3, roll: 100, ag: 100 }] });
+  assert.deepEqual(r2.hits.map((h) => h.id), ["B"], "O1: 100 — автопровал даже при цели ≥ 100");
+  const r3 = sprayHits({ length: 10, targets: [{ id: "C", distance: 3, roll: 35, ag: 35 }, { id: "D", distance: 3, roll: 36, ag: 35 }] });
+  assert.deepEqual(r3.passed, ["C"], "O1: 35 ≤ 35 — не задет; 36 — задет (без изменений на обычных входах)");
+});

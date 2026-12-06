@@ -11,6 +11,7 @@
 import { rawDamage } from "./damage.mjs";
 import { resolveJam, detonationRaw } from "./jams.mjs";
 import { evasionTest } from "./evasion.mjs";
+import { resolveRolledTest } from "../dice/auto.mjs";
 
 const fail = (m) => { throw new RangeError(`${m} (OW-COMBAT-QUALITY-AREA)`); };
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -188,7 +189,7 @@ export function sprayHits({ length, targets } = {}) {
     const roll = intGE(t.roll, `targets[${i}].roll`, 1); // средний (+0): успех — не задет, провал — попадание [Ц2]
     const ag = numGE(t.ag, `targets[${i}].ag`, 0);
     tested.push(id);
-    if (roll > ag) hits.push({ id, zone: "body" });
+    if (!resolveRolledTest(roll, ag).success) hits.push({ id, zone: "body" }); // D-014: 01 — автоуспех, 100 — автопровал (ревью Q-167 O1)
     else passed.push(id);
   });
   return { hits, tested, excluded, outOfRange, passed };
@@ -202,13 +203,23 @@ export function sprayHits({ length, targets } = {}) {
  * задетого — свой `raw`: общая база + его кость приказа (если условия выполнены — вход от вызывающей стороны).
  * @rule OW-COMBAT-QUALITY-AREA
  * @see Only War — Дополнения/Молот Императора/03 Правила войны/09 Зажигательное оружие.md — «Аид Mk III» [Ц23]
- * @param {object} p `{ hits, baseDice, flat, weapon, grants, addSb?, sb?, dos? }` — `hits` — задетые после
- *   тестов Ловкости и уклонений `{id, orderDie?}`; `grants` — объект (форма JAMS)
+ * Замена кости ступенями (п. 0, D-032; ревью Q-167 B1): одна на атаку — на общую кость
+ * (`replaceIndex < baseDice.length`, действует на **всех** задетых) или на к5 приказа
+ * **одного** задетого (`replaceIndex = baseDice.length`, только его `raw`; при нескольких костях
+ * приказа — `replaceHitId`). `sprayDice` — натуральные грани **до** замены, затем `resolveJam` —
+ * порядок п. 0 / 2.3–2.4 сохранён.
+ * @rule OW-COMBAT-QUALITY-AREA
+ * @see Only War — Дополнения/Молот Императора/03 Правила войны/09 Зажигательное оружие.md — «Аид Mk III» [Ц23]
+ * @param {object} p `{ hits, baseDice, flat, weapon, grants, addSb?, sb?, dos?, replaceIndex?, replaceHitId?,
+ *   alreadyReplaced? }` — `hits` — задетые после тестов Ловкости и уклонений `{id, orderDie?}`;
+ *   `grants` — объект (форма JAMS); `replaceIndex` — номер кости для замены (слот к5 приказа —
+ *   `baseDice.length`); `replaceHitId` — задетый, чья к5 заменяется; `alreadyReplaced` — замена уже
+ *   израсходована этой атакой (D-032)
  * @returns {{sprayDice: number[], jam: object|null, raws: Array<{id, raw, values, faces, replaced}>|null,
  *   reason: 'noHits'|'noDamage'|null}}
- * @throws {RangeError} неверные входы костей/оружия
+ * @throws {RangeError} неверные входы костей/оружия; вторая замена за атаку (D-032); неоднозначная к5 приказа
  */
-export function resolveSprayDamage({ hits, baseDice, flat = 0, weapon, grants = {}, addSb = false, sb = 0, dos = 0 } = {}) {
+export function resolveSprayDamage({ hits, baseDice, flat = 0, weapon, grants = {}, addSb = false, sb = 0, dos = 0, replaceIndex = null, replaceHitId, alreadyReplaced = false } = {}) {
   if (!Array.isArray(hits)) fail("hits — массив задетых");
   if (!Array.isArray(baseDice)) fail("baseDice — массив натуральных граней общей кости/костей урона (к10)");
   baseDice.forEach((d, i) => face10(d, `baseDice[${i}]`));
@@ -224,7 +235,31 @@ export function resolveSprayDamage({ hits, baseDice, flat = 0, weapon, grants = 
   const sprayDice = [...baseDice, ...orderFaces]; // грани всех костей выстрела — до урона (ONHIT п. 4)
   const jam = resolveJam({ kind: "spray", sprayDice, weapon, grants });
   if (jam.noDamage === true) return { sprayDice, jam, raws: null, reason: "noDamage" }; // урона нет никому
-  const raws = hits.map((h) => ({ id: h.id, ...areaDamageBase({ dice: baseDice, flat, orderDie: h.orderDie ?? null, addSb, sb, dos }) }));
+  // замена ступенями (D-032): общая кость — всем; к5 приказа — одному задетому
+  const ri = replaceIndex;
+  if (ri !== null && ri !== undefined) {
+    intGE(ri, "replaceIndex", 0);
+    if (ri > baseDice.length) fail(`replaceIndex вне костей выстрела (общие 0…${baseDice.length - 1}, к5 приказа — ${baseDice.length}): ${ri}`);
+  }
+  if (ri !== null && ri !== undefined && ri < baseDice.length && replaceHitId !== undefined) {
+    fail("replaceHitId — только для замены к5 приказа одного задетого (общая кость действует на всех, D-032)");
+  }
+  if (replaceHitId !== undefined && (ri === null || ri === undefined)) fail("replaceHitId без replaceIndex — замена не объявлена");
+  let targetId;
+  if (ri === baseDice.length) {
+    const orderHits = hits.filter((h) => h.orderDie !== undefined);
+    if (replaceHitId === undefined) {
+      if (orderHits.length > 1) fail("replaceHitId: укажи задетого, чья к5 приказа заменяется (несколько костей приказа, D-032)");
+      targetId = orderHits.length === 1 ? orderHits[0].id : undefined;
+    } else targetId = replaceHitId;
+    if (targetId === undefined || !hits.some((h) => h.id === targetId && h.orderDie !== undefined)) {
+      fail(`replaceHitId: ${replaceHitId} — у этого задетого нет кости приказа`);
+    }
+  }
+  const raws = hits.map((h) => {
+    const index = ri === baseDice.length ? (h.id === targetId ? ri : null) : ri ?? null; // к5 — только его raw
+    return { id: h.id, ...areaDamageBase({ dice: baseDice, flat, orderDie: h.orderDie ?? null, addSb, sb, dos, replaceIndex: index, alreadyReplaced }) };
+  });
   return { sprayDice, jam, raws, reason: null };
 }
 
