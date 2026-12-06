@@ -18,6 +18,10 @@ const intGE = (v, name, min = 0) => {
   if (!Number.isInteger(v) || v < min) throw new RangeError(`${name}: ${v} — целое ≥ ${min}`);
   return v;
 };
+const intAny = (v, name) => {
+  if (!Number.isInteger(v)) throw new RangeError(`${name}: ${v} — целое`);
+  return v;
+};
 const bool = (v, name) => {
   if (typeof v !== "boolean") throw new RangeError(`${name}: ${v} — требуется boolean`);
   return v;
@@ -148,10 +152,13 @@ export function manoeuvre(ctx) {
  * Цели состязательного теста Силы сбивания (пп. 2–3): атакующий `Сила + (via ≠ 'half' ? 10 : 0) +
  * aimBonus + external.attacker` (+20 натиска НЕ входит — он к тесту Ближнего боя, D-066 [Ц11]);
  * защитник `Сила + (defenderSturdy ? 20) + external.defender` («Коренастое» +20 и против сбивания, кейс 21).
+ * Внешние модификаторы — целые любого знака (усталость −10, «сбит с ног», условия боя — п. 0,
+ * D-080 «г»); сумма модификаторов каждой стороны — с пределом ±60 через `testTarget` (D-016, п. 0),
+ * как в `stunAttack`.
  * @rule OW-COMBAT-MANOEUVRES
  * @param {{attackerStrength: number, defenderStrength?: number, via?: string, aimBonus?: number, defenderSturdy?: boolean, external?: {attacker?: number, defender?: number}}} ctx
  * @returns {{attackerTarget: number, defenderTarget: number|undefined}}
- * @throws {RangeError} `via` вне half|afterMove|charge; `aimBonus` вне {0, 10, 20}; характеристика не целое ≥ 0
+ * @throws {RangeError} `via` вне half|afterMove|charge; `aimBonus` вне {0, 10, 20}; характеристика не целое ≥ 0; `external` — не целое
  */
 export function knockDownTargets(ctx) {
   if (!ctx || typeof ctx !== "object") throw new RangeError("knockDownTargets: требуется объект ctx");
@@ -160,10 +167,17 @@ export function knockDownTargets(ctx) {
   const aim = ctx.aimBonus ?? 0;
   if (aim !== 0 && aim !== 10 && aim !== 20) throw new RangeError(`aimBonus ${aim} вне {0, 10, 20}`);
   const ext = ctx.external ?? {};
-  const attackerTarget = intGE(ctx.attackerStrength, "attackerStrength") + (via === "half" ? 0 : 10) + aim + intGE(ext.attacker ?? 0, "external.attacker");
+  const attackerTarget = testTarget(intGE(ctx.attackerStrength, "attackerStrength"), [
+    via === "half" ? 0 : 10,
+    aim,
+    intAny(ext.attacker ?? 0, "external.attacker"), // любого знака — усталость −10 и т. п. (п. 0, D-080 «г»)
+  ]).target; // предел суммы модификаторов ±60 — D-016
   const defenderTarget = ctx.defenderStrength === undefined
     ? undefined
-    : intGE(ctx.defenderStrength, "defenderStrength") + (ctx.defenderSturdy === true ? 20 : 0) + intGE(ext.defender ?? 0, "external.defender");
+    : testTarget(intGE(ctx.defenderStrength, "defenderStrength"), [
+      ctx.defenderSturdy === true ? 20 : 0,
+      intAny(ext.defender ?? 0, "external.defender"),
+    ]).target;
   return { attackerTarget, defenderTarget };
 }
 
