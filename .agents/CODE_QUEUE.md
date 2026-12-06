@@ -142,8 +142,8 @@
 ## C-007 · открыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md`
-- Снимок: `d86f5b0`
-- Ждёт: Q-145
+- Снимок: `d712006`
+- Ждёт: Q-146
 - Модуль: `system/module/data/critical-effects.mjs`, `system/module/data/crit-rows.mjs` (и вызовы в `critical.mjs`); тесты `tests/rules/critical*.test.mjs`, `tests/rules/crit-rows*.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q140-crit-effects-C-007.md`
 
@@ -151,7 +151,7 @@
 **Исправления по Q-140 и происхождение по Q-141** — по CRITICAL п. 4 «Происхождение», п. 5 (D-125 «б», «в»), кейсы 41–43.
 - `settleCritEffects(effects, decide, apply)`: `apply` обязателен (функция), иначе `RangeError`; существующие вызовы в тестах и модулях привести к новому контракту (кейс 42 — обе ветки).
 - `critTestPenalties(instances, char, ctx?)`: `allExceptT`, ключи через `+`, `all`, `limbTests` по `ctx.limb`; неизвестный `scope` — `RangeError` (кейс 41, с пределом ±60 там, где суммируешь).
-- `critRowEffects({ …, applicationId })`: обязательный непустой `applicationId` → `origin = { tableId, row, applicationId }` во всех эффектах, вложенных и отложенных (`limbLossProcedure`, `recurringChance`); кейс 43. Все вызовы `critRowEffects` в коде и тестах — передать `applicationId`.
+- `critRowEffects({ …, applicationId })`: обязательный непустой `applicationId` → `origin = { tableId, row, applicationId }` во всех эффектах, вложенных и отложенных (`limbLossProcedure`, `recurringChance`); кейсы 43, 43a. Применение — один вызов `critRowEffects` (крит и праведный гнев одного попадания — разные `applicationId`, ревью Q-145). Все вызовы `critRowEffects` в коде и тестах — передать `applicationId`.
 - Недублирование `bleeding` (CONDITIONS п. 4.1) **не** реализуй: карточка CONDITIONS — `draft`.
 
 ## C-008 · открыта
