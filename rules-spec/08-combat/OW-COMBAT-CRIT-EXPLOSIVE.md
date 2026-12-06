@@ -1,7 +1,7 @@
 ---
 id: OW-COMBAT-CRIT-EXPLOSIVE
 title: Критические эффекты взрывного урона — построчный разбор Таблиц 8-11…8-14 (рука, торс, голова, нога)
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-080, PASS на 55ca930, 2026-12-05"
 code: [system/module/data/crit-rows/explosive.mjs, system/module/data/crit-rows.mjs]
@@ -203,3 +203,4 @@ reviewed:
 - **Ревью Q-119**: 8-12/2 — усталость за фактически пролетенные метры (стена обрывает полёт).
 - **Ревью Q-132**: 8-12/2 — усталость `ceil(flown)` (D-123 «в»), ловушка памяти согласована, кейсы 7a, 7b.
 - **Код** (Q-139): строки — `system/module/data/crit-rows/explosive.mjs` (данные по словарю CRITICAL п. 5; условия строк — `when`), выборка и кости — `crit-rows.mjs`; тесты — `tests/rules/crit-rows.test.mjs`. Статус остаётся `verified` до применения эффектов к персонажу.
+- **Код** (фаза 4, задача C-007): кейсы 1–20, 7a, 7b сверены с `tests/rules/crit-rows.test.mjs` — покрыты полностью; статус `implemented` (поля `code`/`tests` заполнены ранее, правки модулей C-007 — `crit-rows.mjs`/`critical-effects.mjs`).

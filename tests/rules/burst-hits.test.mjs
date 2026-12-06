@@ -45,6 +45,17 @@ test("OW-COMBAT-BURST-HITS: кейсы 6, 8, 9, 15, 18, 19, 21 (осечки)", 
   assert.throws(() => burstJammed(0), RangeError);
 });
 
+test("OW-COMBAT-BURST-HITS (Q-143 B1): 01 при цели ниже 1 — автоуспех с 1 СУ (D-014), 1 попадание, без осечки; 100 — осечка", () => {
+  const full = burstHits({ mode: "full", rof: 5, roll: 1, target: 0 });
+  assert.deepEqual([full.success, full.dos, full.jammed, full.hits], [true, 1, false, 1], "01 при цели 0");
+  const semi = burstHits({ mode: "semi", rof: 3, roll: 1, target: 0 });
+  assert.deepEqual([semi.success, semi.dos, semi.jammed, semi.hits], [true, 1, false, 1], "01 при цели 0, короткая");
+  const j = burstHits({ mode: "semi", rof: 3, roll: 100, target: 110 });
+  assert.deepEqual([j.success, j.jammed, j.hits], [false, true, 0], "100 — осечка (94–00), приоритет осечки");
+  const jr = burstHits({ mode: "semi", rof: 3, roll: 100, target: 110, reliable: true });
+  assert.deepEqual([jr.success, jr.jammed, jr.hits], [false, true, 0], "100 — осечка и у «Надёжного» (D-034)");
+});
+
 test("OW-COMBAT-BURST-HITS: кейсы 7, 10, 11, 22 (зоны по Таблице 8-2)", () => {
   assert.deepEqual(burstZones({ hits: 3, first: "body", rng: () => R }), ["body", "body", "rightArm"], "7");
   assert.deepEqual(burstZones({ hits: 8, first: "head", rng: () => L }),
@@ -57,6 +68,14 @@ test("OW-COMBAT-BURST-HITS: кейсы 7, 10, 11, 22 (зоны по Таблиц
   assert.deepEqual(burstZones({ hits: 0, first: "body" }), []);
   assert.throws(() => burstZones({ hits: 2, first: "leg" }), RangeError);
   assert.throws(() => burstZones({ hits: 3, first: "body" }), RangeError, "нужна сторона");
+});
+
+test("OW-COMBAT-BURST-HITS (Q-143 B5): rng() — конечное число в [0, 1), иначе RangeError; first — только собственный ключ таблицы зон", () => {
+  assert.throws(() => burstZones({ hits: 3, first: "body", rng: () => NaN }), RangeError, "NaN — не конечное");
+  assert.deepEqual(burstZones({ hits: 3, first: "head", rng: () => 0 }), ["head", "head", "leftArm"], "граница 0 — левая");
+  assert.deepEqual(burstZones({ hits: 3, first: "head", rng: () => 0.5 }), ["head", "head", "rightArm"], "граница 0.5 — правая");
+  assert.throws(() => burstZones({ hits: 3, first: "head", rng: () => 1 }), RangeError, "граница 1 — вне [0, 1)");
+  assert.throws(() => burstZones({ hits: 2, first: "toString" }), RangeError, "first — не собственный ключ");
 });
 
 test("OW-COMBAT-BURST-HITS: распределение попаданий (2 м / 5 м, не сложнее)", () => {

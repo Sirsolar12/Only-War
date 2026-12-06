@@ -1,7 +1,7 @@
 ---
 id: OW-COMBAT-CRITICAL
 title: Критический урон — таланты, меняющие крит. урон, выбор таблицы и строки (8-7…8-22), накопление и длительность эффектов, словарь эффектов, урон характеристикам и Таблица 8-6
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-081, PASS на 55ca930, 2026-12-05"
 code: [system/module/data/critical.mjs, system/module/data/critical-effects.mjs, system/module/data/char-damage.mjs, system/module/data/crit-rows.mjs]
@@ -406,3 +406,4 @@ reviewed:
 - **Ревью кода Q-139** (`ce2c177`): повторный `chance` → экземпляр `recurringChance` + `recurringRiskStep` (п. 5, словарь); `critDeath` сначала проверяет весь список на неразрешённые условные эффекты (п. 7); порядок «эффект до следующего теста» уже закрыт `apply` (Q-135).
 - **Ревью Q-140/Q-141** (2026-12-06, аналитик): `apply` в `settleCritEffects` обязателен; `critTestPenalties` — `allExceptT`, `limbTests` по `ctx.limb`, неизвестный `scope` — ошибка; `origin.applicationId` — идентификатор конкретного применения строки (п. 4); кейсы 41–43. **Код отстаёт до задачи исполнителя** (CODE_QUEUE).
 - **Ревью Q-145**: п. 4 — применение = вызов `critRowEffects` (крит и гнев одного попадания — два применения); кейс 43 исправлен (8-19/8 без `limbLossProcedure`, процедура — на 8-22/6), кейс 43a.
+- **Код** (фаза 4, исправления C-007 по Q-140/Q-141/Q-145): `critical.mjs` — `critIncrement` (п. 1, порядок D-083 «б»), `critTable` (п. 2, «10+», своя таблица источника), `resolveHitDamage` (п. 0 шаги 2–5, «Долг превыше рассудка» D-088); `critical-effects.mjs` — словарь/фильтры пп. 5–6 (`filterCritEffects` рекурсивно, `settleCritEffects` — `apply` **обязателен** и вызывается до следующего `decide`, D-086 «б»; повторный `chance` → `recurringChance` + `recurringRiskStep`), п. 4 (`isEffectActive`, `roundEndPoint`, `exclusiveGroup`, `effectiveInstances`), `critTestPenalties` (scopes: `all`, `allExceptT`, ключи через «+», `limbTests` по `ctx.limb`; неизвестный — `RangeError`), `critDeath` (п. 7), `isSuppressed`; `crit-rows.mjs` — `critRowEffects` (`applicationId` обязателен → `origin {tableId, row, applicationId}` во всех, включая вложенные и `limbLossProcedure`/`recurringChance`), `rollAmount`/`rollEffectDice` (к5 = к10/2 вверх, условный `charSet`), `knockbackFatigue` (8-12/2, D-123 «в»); `char-damage.mjs` — п. 8 (Таблица 8-6, D-085, D-086 «а»). Все кейсы 1–43a — `tests/rules/critical.test.mjs`, `tests/rules/critical-effects.test.mjs`, `tests/rules/char-damage.test.mjs`, `tests/rules/crit-rows.test.mjs` (41–43a — по задачам C-007).

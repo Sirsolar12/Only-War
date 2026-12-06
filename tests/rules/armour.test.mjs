@@ -99,14 +99,14 @@ test("OW-COMBAT-ARMOUR: кейсы 22–26a, 39–43, 52, 55–55b, 57–57b, 60
   assert.deepEqual(seq, [[7, 3], [6, 4], [5, 5]], "41: укрытие 7 / 6 / 5");
   assert.deepEqual([c41.main.wear, c41.gunShield.wear], [8, 2], "41: мешки 0, щит 2");
   const c42 = { main: { ap: 8, wear: 8, zones: ["body"] }, gunShield: { ap: 4, wear: 4, zones: ["body"] }, heroPosition: true };
-  assert.equal(coverAt({ zone: "body", cover: c42, wearer: { isPC: true } }).active, false, "42");
+  assert.equal(coverAt({ zone: "body", cover: c42, wearer: { isPC: true }, hit: { penCover: 0 } }).active, false, "42");
   const r43 = run({ raw: 10, cover: bags(12) });
   assert.deepEqual([r43.stoppedByCover, r43.cover.main.wear], [true, 0], "43: гнев не проверяется");
   const r52 = run({ raw: 9, tb: 2, hit: pen(7), pieces: [piece(5, ["body"])], cover: bags(4) });
   assert.deepEqual([r52.coverAP, r52.dealtTotal, r52.cover.main.wear], [0, 7, 1], "52");
   const c55 = { main: { ap: 8, wear: 0, zones: ["body", "rightLeg", "leftLeg"] }, gunShield: { ap: 4, wear: 0, zones: ["head", "body"] } };
-  assert.deepEqual(["body", "rightLeg", "head"].map((zone) => coverAt({ zone, cover: c55 }).coverAP), [12, 8, 4], "55");
-  assert.equal(coverAt({ zone: "rightArm", cover: c55 }).active, false, "55: рука — укрытия нет");
+  assert.deepEqual(["body", "rightLeg", "head"].map((zone) => coverAt({ zone, cover: c55, hit: { penCover: 0 } }).coverAP), [12, 8, 4], "55");
+  assert.equal(coverAt({ zone: "rightArm", cover: c55, hit: { penCover: 0 } }).active, false, "55: рука — укрытия нет");
   const r55a = run({ zone: "head", raw: 6, cover: c55 });
   assert.deepEqual([r55a.rawAfterCover, r55a.cover.gunShield.wear, r55a.cover.main.wear], [2, 1, 0], "55a");
   const r55b = run({ zone: "rightLeg", raw: 10, cover: c55 });
@@ -323,4 +323,35 @@ test("OW-COMBAT-ARMOUR: кейсы 36, 68c, 68d (ошибки данных)", ()
   assert.throws(() => resolveArmourHit({ raw: 10, comrade: { takeCover: true, K: 3 }, cover: bags() }), RangeError, "68d: товарищ без penCover");
   assert.throws(() => run({ raw: 10, hit: { corrosive: true }, pieces: [vest()] }), RangeError, "коррозия без броска к10");
   assert.throws(() => run({ raw: 10.5 }), RangeError, "нецелый raw");
+});
+
+test("OW-COMBAT-ARMOUR: кейсы 69l, 69m (ревью Q-141, D-125 «а»); Q-142: coverAt без penCover, неизменяемость входа", () => {
+  const wc = { warp: true, corrosive: true, ...pen(4) };
+  // 69l: гвардеец БВ 3 без доспехов и прочей брони, в правой руке неосвящённый щит ОБ 2; c = 3
+  const shWearer = { shields: [{ ap: 2, arm: "rightArm" }] };
+  const r69l1 = run({ raw: 10, tb: 3, hit: wc, wearer: shWearer, corrosionRoll: 3 });
+  assert.deepEqual([r69l1.corrosion.branch, r69l1.excess, r69l1.dealtTotal], [null, 0, 7], "69l: торс — щит исключён → п. 5.3, коррозии нет");
+  const r69l2 = run({ zone: "leftLeg", raw: 10, tb: 3, hit: wc, wearer: shWearer, corrosionRoll: 3 });
+  assert.deepEqual([r69l2.corrosion.branch, r69l2.excess, r69l2.dealtTotal], ["B", 3, 10], "69l: нога — щит её не закрывает, источников нет → ветка B, excess 3");
+  const r69l3 = run({ raw: 10, tb: 3, hit: wc, wearer: { implants: [{ amount: 2, zones: ["body"] }] }, corrosionRoll: 3 });
+  assert.deepEqual([r69l3.corrosion.branch, r69l3.excess, r69l3.dealtTotal], [null, 0, 7], "69l: вместо щита неосвящённая подкожная броня +2 на торсе → 7");
+  // 69m: сервитор БВ 4, «Машина» 4 освящена (machineWarded), доспехов и укрытия нет; c = 6
+  const r69m1 = run({ raw: 10, tb: 4, hit: wc, wearer: { machine: 4, machineWarded: true }, corrosionRoll: 6 });
+  assert.deepEqual([r69m1.corrosion.branch, r69m1.zoneAP, r69m1.excess, r69m1.dealtTotal], ["B", 0, 2, 8], "69m: машина участвует, covering пуст → ветка B, Z = 4");
+  const r69m2 = run({ raw: 10, tb: 4, hit: wc, wearer: { machine: 4, machineWarded: true }, pieces: [vest()], corrosionRoll: 6 });
+  assert.deepEqual([r69m2.corrosion.branch, r69m2.excess, r69m2.dealtTotal, r69m2.pieces[0].corrosion],
+    ["B", 2, 8, undefined], "69m: жилет исключён, машина участвует → то же 8 (не 6); счётчики жилета не меняются");
+  // Q-142 №1: автономный coverAt без hit.penCover → RangeError (как в resolveArmourHit, D-054, кейс 68d)
+  assert.throws(() => coverAt({ zone: "body", cover: bags() }), RangeError, "coverAt без penCover");
+  // Q-142 №2: вход resolveArmourHit не изменяется (коррозийное попадание с износом укрытия)
+  const input = {
+    zone: "body", raw: 15, tb: 3,
+    hit: { corrosive: true, penCover: 2, penArmour: 2, penArmourNoViscous: 2 },
+    pieces: [guardFlakBody()], wearer: {}, cover: bags(), corrosionRoll: 3,
+  };
+  const snapshot = JSON.stringify({ pieces: input.pieces, cover: input.cover });
+  const rIm = resolveArmourHit(input);
+  assert.deepEqual([rIm.corrosion.branch, rIm.pieces[0].corrosion.body, rIm.cover.main.wear], ["A", 3, 1],
+    "неизменяемость: коррозия ветки A и износ укрытия состоялись в результате");
+  assert.equal(JSON.stringify({ pieces: input.pieces, cover: input.cover }), snapshot, "неизменяемость: вход не изменён");
 });

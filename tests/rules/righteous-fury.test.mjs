@@ -19,7 +19,7 @@ test("OW-COMBAT-RIGHTEOUS-FURY: кейсы 1–4, 1a, 1b (dealt > 0 / ≤ 0, п�
   assert.deepEqual(critTable({ damageType: "energy", zone: "body", total: r1.critRoll }), { tableId: "table-8-8", row: 3 }, "1: таблица 8-8");
   const r1a = resolveFury({ success: true, faces: [F(10)], dealt: 3, critRolls: [2] });
   assert.deepEqual(splitDamage({ max: 10, damage: 9, crit: 0 }, r1a.write), { normal: 1, overflow: 2 }, "1a: 1 в раны, 2 крит.");
-  assert.deepEqual(critRowEffects({ tableId: "table-8-8", row: 3 }).map((e) => [e.kind, e.char ?? e.amount]), [["fatigue", 2], ["charDamage", "t"]], "1b");
+  assert.deepEqual(critRowEffects({ tableId: "table-8-8", row: 3, applicationId: "t" }).map((e) => [e.kind, e.char ?? e.amount]), [["fatigue", 2], ["charDamage", "t"]], "1b");
   const r2 = resolveFury({ success: true, faces: [F(10)], dealt: 0 });
   assert.deepEqual([r2.write, r2.ignoreArmourAndTB, r2.critRoll], [1, true, null], "2: 1 урон без таблицы");
   assert.equal(resolveFury({ success: true, faces: [F(9)], dealt: 6 }).fury, false, "3");

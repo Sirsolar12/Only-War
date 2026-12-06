@@ -140,23 +140,28 @@ function recurringInstance(e) {
  * Применять к результату `filterCritEffects` — тогда условные эффекты без содержимого не бросаются.
  * Пошагово (D-086 «б», ревью Q-135): `apply(effect)` вызывается для каждого наложенного эффекта **сразу**, до следующего
  * `decide`, в том числе внутри ветвей — тест строки видит уже применённую усталость и т. п.
+ * `apply` — **обязательный** аргумент-функция (ревью Q-140): без него `RangeError`, даже если в списке нет условных эффектов.
  * @rule OW-COMBAT-CRITICAL
  * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250–256: эффекты строк по порядку текста
  * @param {object[]} effects
  * @param {(effect: object) => object} decide
- * @param {(effect: object) => (object|void)} [apply] применить эффект; может вернуть заменённый эффект (например, с брошенными костями)
+ * @param {(effect: object) => (object|void)} apply обязателен; применяет эффект к состоянию до следующего `decide`,
+ *   может вернуть заменённый эффект (например, с брошенными костями)
  * @returns {object[]}
- * @throws {RangeError} неверный исход; значение `roll` вне полос
+ * @throws {RangeError} `apply` не функция; неверный исход; значение `roll` вне полос
  */
 export function settleCritEffects(effects, decide, apply) {
+  if (typeof apply !== "function") {
+    throw new RangeError(`settleCritEffects: apply — обязательный аргумент-функция (порядок применения, ревью Q-140): ${typeof apply}`);
+  }
   const out = [];
   for (const e of effects) {
     if (e.kind === "chance" && (e.per ?? "once") !== "once") {
       const inst = recurringInstance(e);
-      out.push(apply ? (apply(inst) ?? inst) : inst);
+      out.push(apply(inst) ?? inst);
       continue;
     }
-    if (!CONDITIONAL.has(e.kind)) { out.push(apply ? (apply(e) ?? e) : e); continue; }
+    if (!CONDITIONAL.has(e.kind)) { out.push(apply(e) ?? e); continue; }
     const br = branchesOf(e);
     const r = decide(e);
     let chosen;
@@ -309,21 +314,34 @@ export function effectiveInstances(instances, clock) {
 /**
  * Модификаторы теста от действующих экземпляров `testPenalty` для характеристики `char` (кейс 17, D-083 «к»):
  * экземпляры складываются; предел ±60 — общий для всех модификаторов теста (`sumModifiers`, D-016) у вызывающей стороны.
- * `scope` — ключи через «+» (`per+int`), `all` — любой тест. Подавленные (`ignoreCritEffects`) не учитываются.
+ * `scope` (ревью Q-140, кейс 41): `'all'` — любой тест; `'allExceptT'` — любой, кроме `char = 't'`; ключи через «+»
+ * (`ws+bs`, `per+int`) — тест одной из характеристик; `'limbTests'` — только при `ctx.limb` = `limb` экземпляра
+ * (связь теста с конечностью определяет вызывающая сторона), без `ctx.limb` не применяется; неизвестный `scope` —
+ * `RangeError`. Подавленные (`ignoreCritEffects`) не учитываются.
  * @rule OW-COMBAT-CRITICAL
  * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250–256: штрафы к тестам из строк, накапливаются
  * @see Only War — Книга правил/01 Игровой процесс/11 Сложность тестов.md — предел модификаторов ±60
  * @param {object[]} instances действующие экземпляры (`effectiveInstances`)
  * @param {string} char ключ характеристики (`per`, `ws` …)
- * @param {{ignoreCritEffects?: boolean, stimm?: boolean}} [ctx]
+ * @param {{ignoreCritEffects?: boolean, stimm?: boolean, limb?: string}} [ctx] `limb` — конечность, к которой относится тест
  * @returns {number[]}
+ * @throws {RangeError} неизвестный `scope` у неподавленного экземпляра
  */
 export function critTestPenalties(instances, char, ctx = {}) {
   if (typeof char !== "string" || !char) throw new RangeError(`характеристика: ${char}`);
-  return instances
-    .filter((i) => i.kind === "testPenalty" && !isSuppressed(i, ctx))
-    .filter((i) => i.scope === "all" || String(i.scope).split("+").includes(char))
-    .map((i) => i.value);
+  const CHARS = new Set(["ws", "bs", "s", "t", "ag", "int", "per", "wp", "fel"]);
+  const out = [];
+  for (const i of instances) {
+    if (i.kind !== "testPenalty" || isSuppressed(i, ctx)) continue;
+    const scope = i.scope;
+    if (scope === "all") out.push(i.value);
+    else if (scope === "allExceptT") { if (char !== "t") out.push(i.value); }
+    else if (scope === "limbTests") { if (ctx.limb !== undefined && ctx.limb === i.limb) out.push(i.value); }
+    else if (typeof scope === "string" && scope.length > 0 && scope.split("+").every((k) => CHARS.has(k))) {
+      if (scope.split("+").includes(char)) out.push(i.value); // ключи через «+» (per+int) — тест одной из характеристик
+    } else throw new RangeError(`неизвестный scope testPenalty: ${JSON.stringify(scope)}`);
+  }
+  return out;
 }
 
 /**

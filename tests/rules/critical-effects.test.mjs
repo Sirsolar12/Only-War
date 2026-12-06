@@ -32,8 +32,8 @@ test("OW-COMBAT-CRITICAL: кейс 19 («Порождение кошмаров»
   assert.deepEqual(kinds(filterCritEffects([{ kind: "bleeding" }, { kind: "death" }], f)), ["death"], "строка с death");
   const testOrDeath = [{ kind: "prone" }, { kind: "testOrElse", test: T, onFail: [{ kind: "death" }], onSuccess: [{ kind: "stun", duration: { rounds: 1 } }] }];
   const filtered = filterCritEffects(testOrDeath, f);
-  assert.deepEqual(kinds(settleCritEffects(filtered, decideAll({ success: false }))), ["death"], "провал — смерть");
-  assert.deepEqual(settleCritEffects(filtered, decideAll({ success: true })), [], "успех — вся строка игнорируется");
+  assert.deepEqual(kinds(settleCritEffects(filtered, decideAll({ success: false }), () => {})), ["death"], "провал — смерть");
+  assert.deepEqual(settleCritEffects(filtered, decideAll({ success: true }), () => {}), [], "успех — вся строка игнорируется");
   assert.deepEqual(filterCritEffects([{ kind: "stun" }, { kind: "fatigue", amount: 1 }], f), [], "строка без смерти");
   const row = [{ kind: "stun" }, { kind: "fatigue", amount: 1 }];
   assert.deepEqual(filterCritEffects(row, { ...f, attack: { forceWeapon: true } }), row, "психосиловое оружие — применяется");
@@ -50,27 +50,27 @@ test("OW-COMBAT-CRITICAL: кейсы 20, 32, 33, 38 («Долг превыше �
       onSuccess: [{ kind: "stun", duration: { rounds: 4 } }, { kind: "fatigue", amount: 3 }, { kind: "bleeding" }] },
   ];
   const f20 = filterCritEffects(row20, duty);
-  assert.deepEqual(kinds(settleCritEffects(f20, decideAll({ success: false }))), ["amputation", "death"], "20: бросок 36");
-  assert.deepEqual(kinds(settleCritEffects(f20, decideAll({ success: true }))), ["amputation"], "20: бросок 35");
+  assert.deepEqual(kinds(settleCritEffects(f20, decideAll({ success: false }), () => {})), ["amputation", "death"], "20: бросок 36");
+  assert.deepEqual(kinds(settleCritEffects(f20, decideAll({ success: true }), () => {})), ["amputation"], "20: бросок 35");
 
   const row32 = [{ kind: "limbLossTest", part: "arm", mod: 0, onSuccess: [{ kind: "charLoss", char: "bs", amount: 1 }] }];
   const f32 = filterCritEffects(row32, duty);
-  assert.deepEqual(settleCritEffects(f32, decideAll({ success: false })), [{ kind: "limbLossProcedure", part: "arm" }], "32: провал — процедура ампутации (CONDITIONS п. 3)");
-  assert.deepEqual(settleCritEffects(f32, decideAll({ success: true })), [], "32: успех — ничего");
+  assert.deepEqual(settleCritEffects(f32, decideAll({ success: false }), () => {}), [{ kind: "limbLossProcedure", part: "arm" }], "32: провал — процедура ампутации (CONDITIONS п. 3)");
+  assert.deepEqual(settleCritEffects(f32, decideAll({ success: true }), () => {}), [], "32: успех — ничего");
   // без фильтров успех — «Бесполезные конечности» и onSuccess
-  assert.deepEqual(kinds(settleCritEffects(row32, decideAll({ success: true }))), ["limbUseless", "charLoss"]);
+  assert.deepEqual(kinds(settleCritEffects(row32, decideAll({ success: true }), () => {})), ["limbUseless", "charLoss"]);
 
   const row33 = [{ kind: "limbLossTest", part: "hand", mod: 10, onSuccess: [{ kind: "charLoss", char: "ws", amount: 1 }, { kind: "charLoss", char: "bs", amount: 1 }] }];
   const f33 = filterCritEffects(row33, duty);
-  assert.deepEqual(settleCritEffects(f33, decideAll({ success: false })), [{ kind: "limbLossProcedure", part: "hand" }], "33: потеря кисти");
-  assert.deepEqual(settleCritEffects(f33, decideAll({ success: true })), [], "33: успех — ничего");
+  assert.deepEqual(settleCritEffects(f33, decideAll({ success: false }), () => {}), [{ kind: "limbLossProcedure", part: "hand" }], "33: потеря кисти");
+  assert.deepEqual(settleCritEffects(f33, decideAll({ success: true }), () => {}), [], "33: успех — ничего");
 
   // 8-14/7: потеря ноги только в ветви успеха
   const row38 = [{ kind: "testOrElse", test: T, onFail: [{ kind: "death" }],
     onSuccess: [{ kind: "stun" }, { kind: "fatigue", amount: 2 }, { kind: "bleeding" }, { kind: "amputation", part: "leg" }] }];
   const f38 = filterCritEffects(row38, duty);
-  assert.deepEqual(kinds(settleCritEffects(f38, decideAll({ success: false }))), ["death"], "38: бросок 36");
-  assert.deepEqual(settleCritEffects(f38, decideAll({ success: true })), [{ kind: "amputation", part: "leg" }], "38: бросок 35");
+  assert.deepEqual(kinds(settleCritEffects(f38, decideAll({ success: false }), () => {})), ["death"], "38: бросок 36");
+  assert.deepEqual(settleCritEffects(f38, decideAll({ success: true }), () => {}), [{ kind: "amputation", part: "leg" }], "38: бросок 35");
 
   // ignite остаётся при «Долге превыше рассудка»
   assert.deepEqual(kinds(filterCritEffects([{ kind: "ignite" }, { kind: "prone" }], duty)), ["ignite"]);
@@ -88,7 +88,7 @@ test("OW-COMBAT-CRITICAL: кейсы 21, 33 («Несгораемый»), «По
   let calls = 0;
   const onlyIgnite = filterCritEffects([{ kind: "chance", pct: 50, per: "once", effects: [{ kind: "ignite" }] }], { fireproof: true });
   assert.deepEqual(onlyIgnite, []);
-  settleCritEffects(onlyIgnite, () => { calls++; return { hit: true }; });
+  settleCritEffects(onlyIgnite, () => { calls++; return { hit: true }; }, () => {});
   assert.equal(calls, 0, "условный эффект с пустыми ветвями не бросается");
 
   assert.deepEqual(filterCritEffects(row21, { ignoreCritEffects: true }), [], "«Полевая казнь»");
@@ -109,9 +109,9 @@ test("OW-COMBAT-CRITICAL: кейсы 28, 40 (стимм — подавление
     { range: [4, 7], effects: [{ kind: "narrative", text: "B" }] },
     { range: [8, 10], effects: [{ kind: "narrative", text: "C" }] },
   ] };
-  assert.deepEqual(settleCritEffects([roll], decideAll({ value: 7 })).map((e) => e.text), ["B"], "40: только B");
-  assert.throws(() => settleCritEffects([roll], decideAll({ value: 11 })), RangeError);
-  assert.throws(() => settleCritEffects([{ kind: "testOrElse", onFail: [], onSuccess: [{ kind: "stun" }] }], decideAll({})), RangeError);
+  assert.deepEqual(settleCritEffects([roll], decideAll({ value: 7 }), () => {}).map((e) => e.text), ["B"], "40: только B");
+  assert.throws(() => settleCritEffects([roll], decideAll({ value: 11 }), () => {}), RangeError);
+  assert.throws(() => settleCritEffects([{ kind: "testOrElse", onFail: [], onSuccess: [{ kind: "stun" }] }], decideAll({}), () => {}), RangeError);
 });
 
 test("OW-COMBAT-CRITICAL: кейсы 15, 16, 29 (длительность, D-083 «д»)", () => {
@@ -182,7 +182,7 @@ test("OW-COMBAT-CRITICAL: кейс 18 (взаимоисключение: пос�
 
 test("OW-COMBAT-CRITICAL: пошаговое разрешение — тест видит уже применённые эффекты (ревью Q-135, 8-13/3)", () => {
   // Гвардеец Вын 35; 8-13/3: усталость 2, затем тест Вын; усталость даёт −10 ко всем тестам → цель 25; бросок 30 — провал
-  const row = critRowEffects({ tableId: "table-8-13", row: 3 });
+  const row = critRowEffects({ tableId: "table-8-13", row: 3, applicationId: "t" });
   let fatigue = 0;
   const seen = [];
   const settled = settleCritEffects(row, (e) => {
@@ -217,17 +217,17 @@ test("OW-COMBAT-CRITICAL: isSuppressed — «Полевая казнь» тол�
 });
 
 test("OW-COMBAT-CRITICAL: limbLossTest — успех даёт limbUseless с конечностью и сроком 1к5+1 недель (CONDITIONS п. 3)", () => {
-  const row = critRowEffects({ tableId: "table-8-11", row: 5 }, { zone: "leftArm" });
-  const ok = settleCritEffects(row, () => ({ success: true }));
+  const row = critRowEffects({ tableId: "table-8-11", row: 5, applicationId: "t" }, { zone: "leftArm" });
+  const ok = settleCritEffects(row, () => ({ success: true }), () => {});
   assert.deepEqual([ok[0].kind, ok[0].part, ok[0].limb, ok[0].duration], ["limbUseless", "hand", "leftArm", { weeks: "1к5+1" }]);
   assert.deepEqual(rollEffectDice(ok[0], () => 5).duration, { weeks: 4 }, "к5 = 3 → 4 недели");
-  const fail = settleCritEffects(row, () => ({ success: false }));
+  const fail = settleCritEffects(row, () => ({ success: false }), () => {});
   assert.deepEqual([fail[0].kind, fail[0].part, fail[0].limb], ["limbLossProcedure", "hand", "leftArm"]);
   assert.equal(effectCategory(fail[0]), "limbLoss", "фильтры «Долга» сохраняют процедуру");
 });
 
 test("OW-COMBAT-CRITICAL: кейс 17 (штрафы складываются, предел ±60 общий)", () => {
-  const row = critRowEffects({ tableId: "table-8-17", row: 2 });
+  const row = critRowEffects({ tableId: "table-8-17", row: 2, applicationId: "t" });
   const inst = [...row, ...row].map((e) => rollEffectDice(e, () => 5));
   assert.deepEqual(critTestPenalties(inst, "per"), [-10, -10]);
   assert.equal(sumModifiers(critTestPenalties(inst, "int")).total, -20, "17: −20");
@@ -244,10 +244,10 @@ test("OW-COMBAT-CRITICAL: кейс 29 (потеря сознания без ср
 test("OW-COMBAT-CRITICAL: кейс 40 (roll по полосам; woundsDamage во вложенной ветви → конвейер п. 0)", () => {
   const roll = { kind: "roll", die: "1к10", bands: [{ range: [1, 3], effects: [{ kind: "narrative", what: "A" }] },
     { range: [4, 7], effects: [{ kind: "narrative", what: "B" }] }, { range: [8, 10], effects: [{ kind: "narrative", what: "C" }] }] };
-  assert.deepEqual(settleCritEffects([roll], () => ({ value: 7 })).map((e) => e.what), ["B"]);
+  assert.deepEqual(settleCritEffects([roll], () => ({ value: 7 }), () => {}).map((e) => e.what), ["B"]);
   const nested = { kind: "testOrElse", test: T, onSuccess: [],
     onFail: [{ kind: "woundsDamage", amount: "2к10", ignoreArmour: true, ignoreTB: true, damageType: "rending", zone: "body" }] };
-  const [wd] = settleCritEffects([nested], () => ({ success: false }));
+  const [wd] = settleCritEffects([nested], () => ({ success: false }), () => {});
   assert.equal(wd.kind, "woundsDamage");
   const r = resolveHitDamage({ wounds: { max: 10, damage: 8, crit: 0 }, n: 9, attack: { kind: "other", damageType: wd.damageType, zone: wd.zone } });
   assert.deepEqual([r.normal, r.overflow, r.wounds.crit, r.effect.tableId, r.effect.row], [2, 7, 7, "table-8-20", 7]);
@@ -262,4 +262,34 @@ test("OW-COMBAT-CRITICAL: временные модификаторы в усл�
   assert.equal(applyPermanentCharSet(c2, 6, { op: ">", value: 10 }, { halved: true }).applied, false, "ceil(19/2) = 10 — не > 10");
   assert.equal(applyPermanentCharSet(c, 6, { op: ">", value: 10 }, { setValue: 10 }).applied, false, "временный charSet 10");
   assert.equal(applyPermanentCharSet(c, 6, { op: ">", value: 10 }, { setValue: 11 }).applied, true, "временный charSet 11");
+});
+
+test("OW-COMBAT-CRITICAL: кейс 41 (critTestPenalties: allExceptT, ключи через +, limbTests по ctx.limb, неизвестный scope)", () => {
+  const instances = [
+    { kind: "testPenalty", scope: "allExceptT", value: -10, source: "crit", origin: { tableId: "table-8-9", row: 1, applicationId: "x" } },
+    { kind: "testPenalty", scope: "per+int", value: -10, source: "crit", origin: { tableId: "table-8-17", row: 2, applicationId: "x" } },
+  ];
+  assert.deepEqual(critTestPenalties(instances, "ws"), [-10], "41: ws — только allExceptT");
+  assert.deepEqual(critTestPenalties(instances, "per"), [-10, -10], "41: per — оба складываются");
+  assert.deepEqual(critTestPenalties(instances, "t"), [], "41: t — allExceptT не применяется");
+  const limb = [{ kind: "testPenalty", scope: "limbTests", value: -30, limb: "rightArm", source: "crit", origin: { tableId: "table-8-7", row: 1, applicationId: "x" } }];
+  assert.deepEqual(critTestPenalties(limb, "ws", { limb: "rightArm" }), [-30], "41: limbTests — та же рука");
+  assert.deepEqual(critTestPenalties(limb, "ws", { limb: "leftArm" }), [], "41: limbTests — другая рука");
+  assert.deepEqual(critTestPenalties(limb, "ws"), [], "41: limbTests — без ctx.limb не применяется");
+  assert.throws(() => critTestPenalties([{ ...limb[0], scope: "tail" }], "ws"), RangeError, "41: неизвестный scope — RangeError");
+});
+
+test("OW-COMBAT-CRITICAL: кейс 42 (settleCritEffects: apply обязателен, даже без условных эффектов; порядок 8-13/3)", () => {
+  const row = () => critRowEffects({ tableId: "table-8-13", row: 3, applicationId: "x" });
+  assert.throws(() => settleCritEffects(row(), () => ({ success: false })), RangeError, "42: без apply — RangeError");
+  assert.throws(() => settleCritEffects(row(), () => ({ success: false }), "не функция"), RangeError, "42: apply не функция — RangeError");
+  assert.throws(() => settleCritEffects([{ kind: "stun", duration: { rounds: 1 } }], () => ({})), RangeError, "42: RangeError и без условных эффектов в списке");
+  const applied = [];
+  const out = settleCritEffects(row(), (e) => {
+    const target = 35 - 10 * applied.filter((a) => a.kind === "fatigue").length + (e.test?.mod ?? 0);
+    return { success: 30 <= target };
+  }, (e) => { applied.push(e); });
+  assert.deepEqual(applied.map((e) => e.kind), ["fatigue", "charDamage", "charDamage"], "42: усталость применена до теста (D-086 «б»)");
+  assert.deepEqual(out.map((e) => [e.kind, e.char ?? e.amount]), [["fatigue", 2], ["charDamage", "per"], ["charDamage", "fel"]],
+    "42: цель 35 − 10 = 25, бросок 30 — провал → оба charDamage (Вос, Тов)");
 });

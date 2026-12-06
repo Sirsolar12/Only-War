@@ -41,15 +41,21 @@ function bind(e, ctx) {
 /**
  * Эффекты строки таблицы (п. 5): упорядоченный список в порядке текста, `includesPrevious` раскрыт
  * (эффекты предыдущей строки, затем новые), `limb: 'hit'` заменён зоной попадания, у каждого эффекта
- * `source: 'crit'` и `origin: { tableId, row }`. Эффекты `area`/`hazard` касаются других — внутрь не заходит.
+ * `source: 'crit'` и `origin: { tableId, row, applicationId }` (п. 4 «Происхождение», ревью Q-141/Q-145:
+ * `applicationId` — непустой идентификатор конкретного применения строки, выдаёт вызывающая сторона;
+ * применение = один вызов `critRowEffects`). Эффекты `area`/`hazard` касаются других — внутрь не заходит.
  * @rule OW-COMBAT-CRITICAL
  * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250–256: Таблицы 8-7…8-22, «происходит описанное выше»
- * @param {{tableId: string, row: number}} pick результат `critTable`
+ * @param {{tableId: string, row: number, applicationId: string}} pick результат `critTable` + идентификатор применения
  * @param {{zone?: string}} [opts] зона попадания (`rightArm` …) — обязательна для таблиц рук и ног
  * @returns {object[]}
- * @throws {RangeError} нет данных таблицы; строка вне 1–10; зона не подходит таблице
+ * @throws {RangeError} нет данных таблицы; строка вне 1–10; зона не подходит таблице;
+ *   `applicationId` отсутствует или пустая строка
  */
-export function critRowEffects({ tableId, row }, { zone } = {}) {
+export function critRowEffects({ tableId, row, applicationId }, { zone } = {}) {
+  if (typeof applicationId !== "string" || applicationId.length === 0) {
+    throw new RangeError(`applicationId — непустая строка (идентификатор конкретного применения строки, п. 4): ${JSON.stringify(applicationId)}`);
+  }
   if (!Number.isInteger(row) || row < 1 || row > 10) throw new RangeError(`строка ${row} вне 1–10`);
   let z = null;
   if (LIMB_TABLES.has(tableId)) {
@@ -57,7 +63,7 @@ export function critRowEffects({ tableId, row }, { zone } = {}) {
     if (!allowed.includes(zone)) throw new RangeError(`${tableId}: зона ${zone} — ожидается ${allowed.join(" / ")}`);
     z = zone;
   }
-  return expand(tableId, row).map((e) => bind(e, { zone: z, origin: { tableId, row } }));
+  return expand(tableId, row).map((e) => bind(e, { zone: z, origin: { tableId, row, applicationId } }));
 }
 
 const DICE = /^(\d+)к(5|10)(?:([+\-−])(\d+))?$/;
