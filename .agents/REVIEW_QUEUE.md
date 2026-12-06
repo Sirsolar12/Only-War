@@ -2396,3 +2396,19 @@
 - **Решения:** D-013…D-123 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
 
 Отчёт пиши строго в указанный файл.
+
+## Q-143 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-ACTIONS.md` (и ещё 1 карточка: `OW-COMBAT-BURST-HITS`)
+- Снимок: `9da250d`
+- Отчёт: `rules-spec/digests/2026-12-06-actions-burst-code-review1-9da250d.md`
+
+### Задание
+**Ревью кода (объём: два модуля)** — по `.agents/PROMPTS.md` и разделу «Объём ревью» в начале этого файла.
+1. `system/module/data/actions.mjs` против «Формализации» ACTIONS: каталог (D-055), `validateTurn` пп. 0–11 (порядок ветвей грантов и ключи, `outsideBudget`/`outsideLimit`, D-068, D-072, D-075, D-077, D-079, D-092, D-094), `canReact` и функции состояния реакций (D-055), `attackTestModifiers` / `aimAfter` (D-056), `canUseAction`, `actionHits` (D-062, D-064). Отдельно оценить допущения кода, перечисленные в записи «Код» карточки (дополнительные выходы, модель состояния реакций, коды `REQUIREMENT` с `reason`).
+2. `system/module/data/burst-hits.mjs` против BURST-HITS: осечки (D-034), формулы попаданий, «Штурмовое», `extraHitDos`, Таблица 8-2 и сторона (D-016), `validateSpread`.
+3. Тесты `tests/rules/actions.test.mjs`, `tests/rules/burst-hits.test.mjs`: ожидания из кейсов, не подогнаны; пропущенные кейсы.
+4. Статус `implemented` обеих карточек остаётся, если нет блокирующих замечаний.
+- **Решения:** D-013…D-123 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
+
+Отчёт пиши строго в указанный файл.
