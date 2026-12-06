@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-QUALITY-ONHIT
 title: Особенности оружия с эффектом попадания — «Калечащее (X)», «Токсичное (X)», «Огненное», «Галлюциногенное (X)», «Оглушающее (X)», «Шоковое», «Опутывающее (X)», «Освященное»
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-174 / Q-177 / Q-180 — проверка правок, PASS на d8e96637, 2026-12-06"
-code: []
-tests: []
+code: [system/module/data/quality-onhit.mjs]
+tests: [tests/rules/quality-onhit.test.mjs]
 depends: [OW-COMBAT-DAMAGE, OW-COMBAT-CRITICAL, OW-CHAR-WOUNDS, OW-CORE-DEGREES, OW-CORE-DIFFICULTY, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-QUALITY-DAMAGE]
 keywords: [«Калечащее, «Токсичное, «Огненное», «Галлюциногенное, «Оглушающее, «Шоковое», «Опутывающее, «Освященное»]
 reviewed:
@@ -318,3 +318,5 @@ reviewed:
 - **Ревью Q-166** (2026-12-06, аналитик): п. 0 — цикл «`hit` после укрытия ↔ кость приказа до укрытия» снят: два уровня `landed` (после уклонения — предуронные добавки п. 4 и п. 9) и `hit` (после укрытия по итоговому `raw` — пп. 2–8); п. 4 — условие кости приказа `landed`; кейсы 28j (кость пробивает укрытие), 28k (укрытие останавливает).
 - **Ревью Q-174** (2026-12-06, аналитик): п. 0 — `hit` учитывает и отмену попадания полевым укреплением (ARMOUR п. 0, выбор маршрута, D-053), не только укрытие; «Освященное» — не кость, а признак для БВ и CRITICAL; кейсы 28l (яма, торс — нет `hit`), 28m (яма, рука — `hit`).
 - **Ревью Q-177** (2026-12-06, аналитик): п. 0 — отмена ямой применяется и к безуронным прямым попаданиям (зона и вид, без `raw`), кейсы 28n, 28o; кейс 28m — грань 6 (без крита), чтобы цель теста осталась 35, с пояснением про крит при грани 9; `hit` выражен через `cancelled`/`stoppedByCover` ARMOUR (сценарии T-001).
+
+- **Код** (C-036): `system/module/data/quality-onhit.mjs` — `hitFlag` (п. 0: прямое попадание — `landed ∧ ¬cancelled ∧ ¬stoppedByCover` по флагам ARMOUR п. 0, шаг 5, C-032; безуронное — укрытие не проверяется, отмена ямой по зоне/виду D-053, кейсы 28n/28o), `applyCrippled` + `crippleTrigger` (п. 2: одно состояние D-096 «в» — больший X, равный — zone последнего, меньший без изменений; срабатывание в начале действия с превышением одного частичного: half 1 / full 2 / free и реакция 0, кейсы 1–7), `applyWoundsDamage` (пп. 2–3: `resolveHitDamage` CRITICAL п. 0, kind 'other' — гнева нет), `toxicHit` (п. 3: hit ∧ dealt ≥ 1 ∧ ¬toxin → тест Вын −10·X; провал → к10 без брони/БВ в зону попадания; `toxicOverride`; кейсы 8–11, 27), `orderDie` + `flameIgnite` + `vehicleFireTest` (п. 4: кость приказа — landed/source 'weapon'/flame/горит до попадания/приказ, D-107 «б»; тест возгорания «Средний (+0)», горящая — слияние D-107 «а» через `fire.ignite`; `autoIgnite` без теста; техника — `vehicleFireTest {bonus}`, кейсы 12–13, 26, 28–31), «Галлюциногенное» `hallucinogenicHit` + `hallucProtection` (п. 5: респиратор +30/+10 good с перебросом, костюм/негазовый +20 без; к10 Табл. 6-7 «0»=10; повторное — продление оставшегося срока D-098 «б»; строки 1–2 — `stun {linked}` (immune stun — без него, Q-113), 2 — dropItem, 3/4/6/0 — `compulsion`, 7 — helpless, 8 — «Неистовство», 9 — Страх(3); кейсы 14–16c), `concussiveHit` (п. 6: тест −10·X, immune — без теста; dealt > sb → prone независимо; кейсы 17–18, 27a), `shockingHit` (п. 7: hit ∧ dealt ≥ 1 ∧ ¬stun; кейсы 19–21), `snareHit` + `snareEscape` + `snareTurnAction` (п. 8: тест Лов −10·X без урона; уже обездвижена — x = max D-100 «е»; попытка — полное действие раз за ход, только попытки; кейсы 22–24), `holyTb` (п. 9: sanctified → БВ без «Демонического», флаг до шага 4; `attack.sanctified` — фильтры CRITICAL; кейсы 25, 25a), `applyOnHit` (п. 1: запись урона и крит. эффекта строки до тестов — fatigue корректирует t, кейс 28m; «Токсичное» до пп. 4–7; смерть останавливает). Кость приказа — п. 5а `OW-COMBAT-QUALITY-DAMAGE` (`resolveHit orderDie`, sprayDice JAMS п. 2.2): кейсы 28–28h. Тесты — `tests/rules/quality-onhit.test.mjs` (кейсы 1–31 с 14a/16a–16c/17a/22a/25a/27a/28a–28o), 44/44.
