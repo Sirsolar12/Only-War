@@ -266,6 +266,28 @@ test("OW-COMBAT-MANOEUVRES #20b: натиск со сбиванием — valida
   assert.deepEqual([r.result, r.winnerDos, r.targetProne, r.damageOption], ["attackerWon", 2, true, true], "2 СУ против провала");
 });
 
+test("OW-COMBAT-MANOEUVRES #Q154-B1: external сбивания — целые любого знака (усталость −10, п. 0, D-080 «г»)", () => {
+  assert.equal(knockDownTargets({ attackerStrength: 40, via: "half", external: { attacker: -10 } }).attackerTarget, 30,
+    "атакующий: 40 + 0 − 10 = 30 (прежде — RangeError)");
+  assert.equal(knockDownTargets({ attackerStrength: 40, defenderStrength: 35, external: { defender: -10 } }).defenderTarget, 25,
+    "защитник: 35 − 10 = 25 (прежде — RangeError)");
+  assert.equal(knockDownTargets({ attackerStrength: 40, via: "charge", external: { attacker: -10 } }).attackerTarget, 40,
+    "40 + 10 (натиск) − 10 = 40");
+  assert.throws(() => knockDownTargets({ attackerStrength: 40, external: { attacker: -10.5 } }), RangeError,
+    "не целое — RangeError");
+});
+
+test("OW-COMBAT-MANOEUVRES #Q154-B2: предел суммы модификаторов каждой стороны ±60 (D-016), как в stunAttack", () => {
+  assert.equal(knockDownTargets({ attackerStrength: 40, via: "charge", aimBonus: 20, external: { attacker: 40 } }).attackerTarget, 100,
+    "сумма 70 → min(70, 60) → 40 + 60 = 100 (прежде — 110)");
+  assert.equal(knockDownTargets({ attackerStrength: 40, defenderStrength: 30, defenderSturdy: true, external: { defender: 45 } }).defenderTarget, 90,
+    "защитник: 30 + min(65, 60) = 90");
+  assert.equal(knockDownTargets({ attackerStrength: 40, via: "half", external: { attacker: -80 } }).attackerTarget, -20,
+    "отрицательный предел: min(−80, −60) = −60 → 40 − 60 = −20");
+  const stun = stunAttack({ ws: 42, sb: 4, tb: 3, penA: 0, roll: 50, weapon: "melee", attackMods: [{ source: "stun", value: -20 }], external: 90 });
+  assert.equal(stun.target, 102, "контраст: оглушение применяет предел (42 + 60)");
+});
+
 test("OW-COMBAT-MANOEUVRES #21: «Коренастый» +20; ничья ступеней и бонусов — меньший бросок роняет", () => {
   const t = knockDownTargets({ attackerStrength: 40, via: "half", defenderStrength: 46, defenderSturdy: true });
   assert.equal(t.defenderTarget, 66, "46 + 20 = 66");
