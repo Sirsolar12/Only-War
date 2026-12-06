@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-DOUBLES-COMRADE
 title: Дубль при атаке — попадание в товарища цели
-status: verified
+status: implemented
 phase: 8
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
-code: []
-tests: []
+code: [system/module/data/doubles-comrade.mjs]
+tests: [tests/rules/doubles-comrade.test.mjs]
 keywords: [дубль]
 reviewed:
   - Only War — Книга правил/02 Создание полка/26 Доктрины специального снаряжения.md   # дубль в тесте снабжения — карточка снабжения/полка
@@ -121,3 +121,5 @@ depends: [OW-CORE-DEGREES]
 ## Ловушки памяти
 - Механика товарищей есть только в Only War: всё берётся из цитат, аналогий из других игр нет.
 - Дубль работает **только при успешной атаке** [Ц1].
+
+**Код** (фаза 8): `doubles-comrade.mjs` — `isDouble` (11, 22, …, 99; 01–09 и 100 не дубли, D-013), `resolveDouble` (успех через `resolveRolledTest` 01/100, D-014; дубль только при успехе; порядок фильтрации D-036/D-039: `inContact` → `reachable` → равновероятный выбор `rng` среди досягаемых, включая защищённых → `protected` → попадание в персонажа; пустой пул — персонаж, rng не вызывается; все три поля элемента `comrades[]` обязательны — false не подставляется; несколько попаданий: товарищу первое D-015, по цели `totalHits − 1`; новая серия зон D-033 — первое `zoneForNumber(reverseRoll(roll))`, далее `burstZones` со rng стороны), `applyComradeHit` (healthy → wounded → dead [Ц6]; `gmInstantKill` → dead [Ц7]), `blastComrades` (площадная: задеты все не защищённые [Ц4], защищённые — не задеты, их попадания в персонажа [Ц9]; расчёт площади — владелец). Реакции и обращающие правила — карточки умений/приказов. Кейсы — `tests/rules/doubles-comrade.test.mjs` (все строки таблицы, выход сравнивается целиком).

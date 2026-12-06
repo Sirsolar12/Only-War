@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-JAMS
 title: Осечки, перегрев, неразорвавшиеся снаряды, отказ цепного и силового оружия, снятие осечки
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-042 / ревью 8, PASS на e289aa2, 2026-12-05"
-code: []
-tests: []
+code: [system/module/data/jams.mjs]
+tests: [tests/rules/jams.test.mjs]
 depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-COMBAT-BURST-HITS, OW-COMBAT-ACTIONS, OW-COMBAT-DAMAGE, OW-COMBAT-ARMOUR, OW-COMBAT-HIT-LOCATION, OW-COMBAT-FATIGUE]
 keywords: [осечк, перегрева]
 reviewed:
@@ -602,4 +602,6 @@ reviewed:
 - Урон перегрева идёт **без** праведного гнева и **без** бонуса Силы, но ОБ руки и БВ его уменьшают. Обмотки вычитают 1к10 до брони.
 - Интегрированное подключённое оружие: осечка — промах и усталость, но **не** заклинивание.
 - Боезапас теряется при **успешном** снятии осечки, а не в момент осечки.
+
+**Код** (фаза 4): `jams.mjs` — `effectiveJamTraits` (п. 1: шаги 0–5 по порядку — профиль режима и выданное до качества, «А ну работай!» до качества D-064, качество poor/good/best, `traitChanges` после качества (батарея из огня), «осечка при каждом промахе» от грантов; оба флага после п. 1 — `RangeError`), `resolveJam` (п. 2: сырые пороги 96/94/91/«Надёжное» 100 + техник 100 + jamOnMiss при провале теста; «Распыляющее» — «живая» 9, чёрный прометий [8, 9] даже у «Надёжного» (D-070); защита высшим качеством и маслом — `forcedMiss`, у распыляющего урон как обычно; последствия п. 2.4 через `jamConsequences` (подключённое интегрированное — усталость, отключённое — весь боезапас, «Чувствительное» — к10 на `seized`); п. 2.5 — к10 неразорвавшегося снаряда, граната → `dud`/`detonate` + `itemLost`, гранатомёт → заклинивание или `barrel` + `destroyed` + `detonation.halve`, «Железоточец» 7–10 и в гранатомёте (D-064); п. 2.6 — перегрев 91, сужение «Знатоком плазменного» (96 или осечка) и «Посвящённым техником» (96), независим от теста/осечки (D-058); масло списывается `max(0, −ammoSpent)` после атаки; melee — только перегрев и отказ питания п. 5, порог 96/техник 100), `detonationRaw` (п. 2.5: `ceil(rolled/2)` при `halve`, `RangeError` при `damage: null`), `overheatEffect` (п. 3: бросок оружия — урона нет, подключённое интегрированное — `INTEGRATED_CONNECTED` и урон наносится; зона руки (one — `holdingArm`, two — rng 50/50); урон профиля с модификаторами режима без СБ, обмотки 1к10 до брони; маршрут `resolveArmourHit` с `ignoreCover`, гнев не проверяется; `cannotAttackUntilRound = round + 2`), `canAttackWith` (остывание — `OVERHEATED` при `round <`), `clearJam` (п. 4: `NOT_JAMMED`/`SEIZED`; `standard` — полное+тест+`ALREADY_TRIED`, `ritual` — частичное+технический «Приём»+`ONCE_PER_ROUND`+`canTouch`, `symbol` — свободное в момент осечки+первая за сессию, `order` — приказ ≤ 5 м и слышит, без теста, `oil` — полное+без теста+защита заканчивается; потеря боезапаса при успехе по `jam.ammoLossOnClear`, «Знаток стаб-оружия» — 1 патрон + `freeReload`), `applyJam` (п. 6: внешняя осечка без броска, `protection` обязателен, `neverJam`/масло защищают — пустой выход без события). События — `{ type: 'jam', weaponId, source }` (+ `overheat`/`dud`/`poweredFailure`), форма — допущение А1 отчёта. Права и действия — вызывающая сторона (`actions.mjs`, `canReact`). Кейсы — `tests/rules/jams.test.mjs` (все 72a строк таблицы; п. 7 — BURST-HITS с `reliable: true, unreliable: false` из `burst-hits.mjs`).
 
