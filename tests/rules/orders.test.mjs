@@ -1,0 +1,414 @@
+/**
+ * Тесты карточки OW-COMBAT-ORDERS (кейсы 1–29a + п. 0/п. 1): отдача приказа и ограничения,
+ * «Огонь!» (гранты, фильтрация по контакту исполнителя D-112 «б», лучший грант D-123 «а»,
+ * трассеры Q-161), «В бой!» (outnumberFloor против opponent, B-027), «В укрытие!» (ARMOUR п. 7,
+ * D-110 «а»), обстоятельства ([Ц5]–[Ц7], D-110 «в»), задачи ([Ц13][Ц14]), состояния и исцеление
+ * ([Ц15][Ц16], D-110 «г»).
+ * @rule OW-COMBAT-ORDERS
+ */
+import test from "node:test";
+import assert from "node:assert/strict";
+
+import {
+  giveOrder, applicableOrders, fireOrderCount, takeCoverNow, endCoverByMove,
+  ratlingHiding, comradeFear, comradeResolveRound, comradeTask, canRun, healWound,
+  FIRE_ORDER_BONUS, TRACER_BONUS, HEAL_DAYS, MEDICAE_MOD,
+} from "../../system/module/data/orders.mjs";
+import { inContact, followMove } from "../../system/module/data/contact.mjs";
+import { attackTestModifiers } from "../../system/module/data/actions.mjs";
+import { circumstanceModifiers } from "../../system/module/data/circumstances.mjs";
+import { resolveArmourHit } from "../../system/module/data/armour.mjs";
+import { applyComradeHit } from "../../system/module/data/doubles-comrade.mjs";
+import { loadSpecialAmmo } from "../../system/module/data/ammo-special.mjs";
+import { testTarget } from "../../system/module/dice/modifiers.mjs";
+
+/* Фикстуры: гвардеец ДБ/ББ 35, «Командование» 40; обычный товарищ в контакте, бюджет нетронут. */
+const comrade = (over = {}) => ({ id: "c1", type: "common", temporary: false, state: "healthy", turn: { actions: [] }, ...over });
+const other = (id, over = {}) => ({ id, type: "common", temporary: false, state: "healthy", turn: { actions: [] }, ...over });
+const FIRE = { id: "fire", kind: "common" };
+const FRAY = { id: "intoTheFray", kind: "common" };
+const takeCover = (p) => giveOrder({ ...p, order: { id: "takeCover", kind: "common" }, coverReachable: true, round: p.round ?? 1 });
+const bsAttackMods = () => attackTestModifiers({ id: "standardAttack", mode: "ranged" });
+const bsTarget = (grants, contacts, testIndex, extra = {}) => {
+  const { testModifiers } = applicableOrders({ grants, contacts, testKind: "ranged", testIndex, ...extra });
+  return testTarget(35, [...bsAttackMods().map((m) => m.value), ...testModifiers.map((m) => m.value)]).target;
+};
+
+test("п. 0: inContact — контакт пары через contact.mjs (5 м включительно)", () => {
+  assert.equal(inContact({ distance: 5 }), true);
+  assert.equal(inContact({ distance: 6 }), false);
+});
+
+test("п. 1.1: gmControlled / недоставляемость / смерть / скрытый ратлинг", () => {
+  const c = comrade();
+  assert.equal(giveOrder({ order: FIRE, comrade: c, contact: { distance: 2, gmControlled: true }, canDeliver: true }).code, "GM_CONTROLLED"); // CONTACT п. 5
+  assert.equal(giveOrder({ order: FIRE, comrade: c, contact: { distance: 2 }, canDeliver: false }).code, "CANNOT_DELIVER"); // [Ц1]
+  assert.equal(giveOrder({ order: FIRE, comrade: { ...c, state: "dead" }, contact: { distance: 2 }, canDeliver: true }).code, "COMRADE_DEAD");
+  const hiding = { ...c, hiding: "scene" };
+  assert.equal(giveOrder({ order: FIRE, comrade: hiding, contact: { distance: 2 }, canDeliver: true }).code, "RATLING_HIDING"); // [Ц23]
+});
+
+test("п. 1.2: обычный приказ требует контакта [Ц6]; передвижение — нет (CONTACT п. 4); видпередатчик [Ц15]", () => {
+  const c = comrade();
+  assert.equal(giveOrder({ order: FIRE, comrade: c, contact: { distance: 8 }, canDeliver: true }).code, "NOT_IN_CONTACT");
+  const mv = giveOrder({ order: { id: "move", kind: "common" }, comrade: c, contact: { distance: 8 }, canDeliver: true, round: 1 });
+  assert.equal(mv.ok, true); // передвижение по приказу — без требования контакта
+  const vox = giveOrder({ order: FIRE, comrade: c, contact: { distance: 8, deliverOutOfContact: true }, canDeliver: true, turnIndex: 0 });
+  assert.equal(vox.ok, true);
+  assert.equal(vox.outOfContact, true); // донесён видпередатчиком — выгоды только при контакте исполнителя
+  assert.equal(vox.grant.bonus, FIRE_ORDER_BONUS);
+});
+
+test("п. 1.7: общие приказы действий не требуют [Ц3]", () => {
+  const r = giveOrder({ order: { id: "squadFire", kind: "general" }, comrade: comrade(), contact: { distance: 8 }, canDeliver: true });
+  assert.equal(r.ok, true);
+  assert.equal(r.general, true);
+});
+
+test("кейс 1: «Огонь!» до атаки — цель 35 + 10 + 5 = 50 [Ц9], ACTIONS", () => {
+  const r = giveOrder({ order: FIRE, comrade: comrade(), contact: { distance: 2 }, canDeliver: true, turnIndex: 0 });
+  assert.equal(r.ok, true);
+  assert.deepEqual(r.grant, { kind: "fireOrder", bonus: 5, afterIndex: 0, executor: "c1", until: "endOfTurn" });
+  assert.deepEqual(r.ordersThisTurn, [{ comrade: "c1", order: "fire", kind: "common" }]);
+  assert.equal(bsTarget([r.grant], { c1: { distance: 2 } }, 0), 50);
+});
+
+test("кейс 2: атака до приказа — без бонуса (D-110 «б»); грант не используется", () => {
+  const r = giveOrder({ order: FIRE, comrade: comrade(), contact: { distance: 2 }, canDeliver: true, turnIndex: 1 });
+  assert.equal(r.ok, true);
+  assert.equal(bsTarget([r.grant], { c1: { distance: 2 } }, 0), 45); // тест-слот 0 < afterIndex 1
+  const out = applicableOrders({ grants: [r.grant], contacts: { c1: { distance: 2 } }, testKind: "ranged", testIndex: 0 });
+  assert.deepEqual(out.testModifiers, []);
+});
+
+test("кейс 2a: исполнитель вне контакта — 45 (D-112 «б»); следование на 8 м не удаётся", () => {
+  const c = comrade();
+  const r = giveOrder({ order: FIRE, comrade: c, contact: { distance: 2 }, canDeliver: true, turnIndex: 0 });
+  assert.equal(followMove({ distance: 8, endDistance: 8, comrade: { turn: { actions: [] } } }).code, "NOT_IN_CONTACT"); // [Ц5]
+  assert.equal(bsTarget([r.grant], { c1: { distance: 8 } }, 1), 45);
+});
+
+test("кейс 2b: товарищ вернулся в контакт («Движение» к персонажу) — 50 (D-112 «б», CONTACT D-109 «б»)", () => {
+  const c = comrade();
+  const r = giveOrder({ order: FIRE, comrade: c, contact: { distance: 2 }, canDeliver: true, turnIndex: 0 });
+  const f = followMove({ distance: 2, endDistance: 2, comrade: { turn: { actions: [] } } }); // следование п. 3 CONTACT
+  assert.equal(f.ok, true);
+  assert.equal(bsTarget([r.grant], { c1: { distance: 2 } }, 1), 50);
+});
+
+test("кейс 2c: «В бой!» — грант хранится, но не передаётся вне контакта; вернулся — 45 (D-112 «б», Q-101)", () => {
+  const c = comrade();
+  const r = giveOrder({ order: FRAY, opponent: "К", comrade: c, contact: { distance: 2 }, canDeliver: true });
+  assert.equal(r.ok, true);
+  const grant = r.grant;
+  // парирование атаки К в другом раунде, товарищ в 6 м — грант есть, но не применим
+  const far = applicableOrders({ grants: [grant], contacts: { c1: { distance: 6 } }, testKind: "melee", opponent: "К" });
+  assert.deepEqual(far.grants, []);
+  assert.deepEqual(far.testModifiers, []);
+  const t1 = testTarget(35, circumstanceModifiers({ test: "parry", grants: far.grants, numbers: { own: 1, enemy: 1 } }).modifiers.map((m) => m.value)).target;
+  assert.equal(t1, 35);
+  // вернулся в 5 м до другой атаки К в срок гранта — передан в CIRCUMSTANCES
+  const near = applicableOrders({ grants: [grant], contacts: { c1: { distance: 5 } }, testKind: "melee", opponent: "К" });
+  assert.deepEqual(near.grants, [grant]);
+  const t2 = testTarget(35, circumstanceModifiers({ test: "parry", grants: near.grants, numbers: { own: 1, enemy: 1 } }).modifiers.map((m) => m.value)).target;
+  assert.equal(t2, 45);
+});
+
+test("кейс 2d: ACTIONS п. 4 +10 и ORDERS testModifiers +5 → 50; вне контакта — 45 (Q-103)", () => {
+  const r = giveOrder({ order: FIRE, comrade: comrade(), contact: { distance: 2 }, canDeliver: true, turnIndex: 0 });
+  assert.equal(bsTarget([r.grant], { c1: { distance: 2 } }, 0), 50);
+  assert.equal(bsTarget([r.grant], { c1: { distance: 8 } }, 0), 45);
+  // testModifiers — не вход attackTestModifiers ACTIONS п. 4: отдельный список
+  const { testModifiers } = applicableOrders({ grants: [r.grant], contacts: { c1: { distance: 2 } }, testKind: "ranged", testIndex: 0 });
+  assert.deepEqual(testModifiers, [{ source: "fireOrder", value: 5 }]);
+});
+
+test("кейсы 3, 3b, 4: лимит D-114 «а» — один «Огонь!» или «В бой!» на товарища; разным — можно (Q-111)", () => {
+  const c = comrade();
+  const b = other("c2");
+  const rA = giveOrder({ order: FIRE, comrade: c, contact: { distance: 2 }, canDeliver: true }); // «Огонь!» A [кейс 4]
+  assert.equal(rA.ok, true);
+  const rB = giveOrder({ order: FRAY, opponent: "К", comrade: b, ordersThisTurn: rA.ordersThisTurn, contact: { distance: 2 }, canDeliver: true });
+  assert.equal(rB.ok, true); // «В бой!» B — разным товарищам оба допустимы (кейс 4, D-114 «а», Q-111)
+  assert.equal(giveOrder({ order: FIRE, comrade: c, ordersThisTurn: rB.ordersThisTurn, contact: { distance: 2 }, canDeliver: true }).code, "ORDER_LIMIT"); // кейс 3
+  assert.equal(giveOrder({ order: FRAY, opponent: "К", comrade: c, ordersThisTurn: rB.ordersThisTurn, contact: { distance: 2 }, canDeliver: true }).code, "ORDER_LIMIT"); // кейс 3b
+});
+
+test("кейс 3a: «Огонь!» трём товарищам — бонус +5 (не +15); «Залп лазганов» — 3 исполнителя [Ц18][Ц30]", () => {
+  let ot = [];
+  const grants = [];
+  for (const id of ["c1", "c2", "c3"]) {
+    const r = giveOrder({ order: FIRE, comrade: other(id), ordersThisTurn: ot, contact: { distance: 2 }, canDeliver: true });
+    assert.equal(r.ok, true);
+    ot = r.ordersThisTurn;
+    grants.push(r.grant);
+  }
+  const out = applicableOrders({ grants, contacts: { c1: { distance: 2 }, c2: { distance: 2 }, c3: { distance: 2 } }, testKind: "ranged", testIndex: 1 });
+  assert.deepEqual(out.testModifiers, [{ source: "fireOrder", value: 5 }]); // D-123 «а» — лучший, без сложения
+  assert.equal(fireOrderCount(grants), 3); // +3 урона лазерного [Ц30] — данные таланта
+});
+
+test("кейс 5: «Огонь!» ветерана — +10 [Ц20]", () => {
+  const r = giveOrder({ order: FIRE, comrade: comrade({ type: "veteran" }), contact: { distance: 2 }, canDeliver: true });
+  assert.equal(r.grant.bonus, 10);
+});
+
+test("кейс 5a: лучший применимый грант целиком — 55 / 50 / 55 / 55 / 60 (D-123 «а», D-112 «б») [Ц20][Ц27]", () => {
+  const vet = other("A", { type: "veteran" });
+  const common = other("B");
+  const gunner = other("S", { type: "servitor", servitorKind: "gunner" });
+  const give = (c, ot) => giveOrder({ order: FIRE, comrade: c, ordersThisTurn: ot, contact: { distance: 2 }, canDeliver: true });
+  const rA = give(vet, []);
+  const rB = give(common, rA.ordersThisTurn);
+  const grants = [rA.grant, rB.grant];
+  assert.equal(bsTarget(grants, { A: { distance: 2 }, B: { distance: 2 } }, 1), 55); // оба в контакте: max(10, 5)
+  assert.equal(bsTarget(grants, { A: { distance: 8 }, B: { distance: 2 } }, 1), 50); // A вышел — грант B
+  assert.equal(bsTarget(grants, { A: { distance: 2 }, B: { distance: 2 } }, 1), 55); // A вернулся
+  const rA2 = give(other("A2", { type: "veteran" }), []);
+  const rA3 = give(other("A3", { type: "veteran" }), rA2.ordersThisTurn);
+  assert.equal(bsTarget([rA2.grant, rA3.grant], { A2: { distance: 2 }, A3: { distance: 2 } }, 1), 55); // два ветерана
+  const rS = give(gunner, []);
+  assert.equal(bsTarget([rA2.grant, rS.grant], { A2: { distance: 2 }, S: { distance: 2 } }, 1), 60); // ветеран + стрелковый сервитор: max(10, 15)
+});
+
+test("кейс 6: трассеры в заряженном магазине +10 → 55; в снаряжении — +5 → 50 (Q-161) [Ц31]", () => {
+  const r = giveOrder({ order: FIRE, comrade: comrade(), contact: { distance: 2 }, canDeliver: true, turnIndex: 0 });
+  const mag = loadSpecialAmmo({ special: null }, "tracer").mag; // магазин с трассерами
+  assert.equal(bsTarget([r.grant], { c1: { distance: 2 } }, 0, { mag }), 55);
+  assert.equal(bsTarget([r.grant], { c1: { distance: 2 } }, 0, { mag: { special: null } }), 50); // запасной не считается
+  const out = applicableOrders({ grants: [r.grant], contacts: { c1: { distance: 2 } }, testKind: "ranged", testIndex: 0, mag });
+  assert.deepEqual(out.testModifiers, [{ source: "fireOrder", value: FIRE_ORDER_BONUS + TRACER_BONUS }]);
+});
+
+test("кейс 6a: ветеран + трассеры → +15 (60); ветеран вне контакта — грант B + трассеры → +10 (55) [Ц31][Ц20]", () => {
+  const rA = giveOrder({ order: FIRE, comrade: other("A", { type: "veteran" }), contact: { distance: 2 }, canDeliver: true });
+  const rB = giveOrder({ order: FIRE, comrade: other("B"), ordersThisTurn: rA.ordersThisTurn, contact: { distance: 2 }, canDeliver: true });
+  const grants = [rA.grant, rB.grant];
+  const mag = { special: "tracer" };
+  assert.equal(bsTarget(grants, { A: { distance: 2 }, B: { distance: 2 } }, 1, { mag }), 60); // 10 + 5
+  assert.equal(bsTarget(grants, { A: { distance: 8 }, B: { distance: 2 } }, 1, { mag }), 55); // 5 + 5
+});
+
+test("кейс 7: «Огонь!» «Пугнису» / рабочему сервитору — ORDER_NOT_ALLOWED [Ц25][Ц28]", () => {
+  assert.equal(giveOrder({ order: FIRE, comrade: comrade({ type: "servitor", servitorKind: "pugnis" }), contact: { distance: 2 }, canDeliver: true }).code, "ORDER_NOT_ALLOWED");
+  assert.equal(giveOrder({ order: FIRE, comrade: comrade({ type: "servitor", servitorKind: "labour" }), contact: { distance: 2 }, canDeliver: true }).code, "ORDER_NOT_ALLOWED");
+});
+
+test("кейс 8: бюджет исчерпан («В укрытие!» полное) — COMRADE_NO_ACTIONS [Ц2]", () => {
+  const c = comrade();
+  const tc = takeCover({ comrade: c, contact: { distance: 2 }, canDeliver: true, round: 1 });
+  assert.equal(tc.ok, true);
+  assert.deepEqual(tc.comrade.turn.actions, [{ id: "move", type: "full" }]); // полное действие потрачено
+  const r = giveOrder({ order: FIRE, comrade: tc.comrade, ordersThisTurn: tc.ordersThisTurn, contact: { distance: 2 }, canDeliver: true });
+  assert.equal(r.code, "COMRADE_NO_ACTIONS"); // FULL_PLUS_HALF по ACTIONS
+});
+
+test("кейс 9: «В бой!» против К (1:1) — грант outnumberFloor → +10 к ББ против К [Ц10], CIRCUMSTANCES", () => {
+  const r = giveOrder({ order: FRAY, opponent: "К", comrade: comrade(), contact: { distance: 2 }, canDeliver: true });
+  assert.deepEqual(r.grant, { kind: "outnumberFloor", opponent: "К", executor: "c1", source: "intoTheFray", meleeBonus: 0 });
+  const { grants } = applicableOrders({ grants: [r.grant], contacts: { c1: { distance: 2 } }, testKind: "melee", opponent: "К" });
+  const cm = circumstanceModifiers({ test: "meleeAttack", grants, numbers: { own: 1, enemy: 1 }, target: {} });
+  assert.deepEqual(cm.modifiers, [{ id: "outnumber", value: 10, source: "численное превосходство" }]);
+  // тест против другого врага Е — гранта нет (B-027)
+  const otherEnemy = applicableOrders({ grants: [r.grant], contacts: { c1: { distance: 2 } }, testKind: "melee", opponent: "Е" });
+  assert.deepEqual(otherEnemy.grants, []);
+});
+
+test("кейс 10: «В бой!» огрина — +10 (outnumberFloor) и ещё +10 огрина [Ц22]", () => {
+  const r = giveOrder({ order: FRAY, opponent: "К", comrade: comrade({ type: "ogryn", state: "healthy" }), contact: { distance: 2 }, canDeliver: true });
+  assert.equal(r.ok, true);
+  const { grants, testModifiers } = applicableOrders({ grants: [r.grant], contacts: { c1: { distance: 2 } }, testKind: "melee", opponent: "К" });
+  const cm = circumstanceModifiers({ test: "meleeAttack", grants, numbers: { own: 1, enemy: 1 }, target: {} });
+  const values = [...cm.modifiers.map((m) => m.value), ...testModifiers.map((m) => m.value)];
+  assert.deepEqual(values.sort((a, b) => a - b), [10, 10]);
+  assert.equal(testTarget(35, values).target, 55);
+});
+
+test("кейс 11: «В укрытие!» в раунде 1 — ещё без защиты, попадание переводит в wounded [Ц11]", () => {
+  const c = comrade();
+  const tc = takeCover({ comrade: c, contact: { distance: 2 }, canDeliver: true, round: 1 });
+  assert.equal(tc.ok, true);
+  assert.equal(tc.comrade.inCover, true);
+  assert.equal(tc.comrade.takeCover, false);
+  assert.equal(tc.comrade.takeCoverFrom, 2); // со следующего раунда
+  const hit = resolveArmourHit({ raw: 8, comrade: { takeCover: takeCoverNow(tc.comrade, 1), K: 3 }, cover: { main: { ap: 8 } }, hit: { penCover: 0 } });
+  assert.equal(hit.route, "comrade");
+  assert.equal(hit.comradeHit, true); // ARMOUR п. 7 не применяется в раунде приказа
+  assert.equal(applyComradeHit("healthy"), "wounded");
+});
+
+test("кейс 12: раунд 2, свежее укрытие ОБ 8 — raw 11 не ранит, raw 12 ранит (ARMOUR п. 7)", () => {
+  const c = comrade();
+  const tc = takeCover({ comrade: c, contact: { distance: 2 }, canDeliver: true, round: 1 });
+  assert.equal(takeCoverNow(tc.comrade, 2), true);
+  const hit11 = resolveArmourHit({ raw: 11, comrade: { takeCover: true, K: 3 }, cover: { main: { ap: 8 } }, hit: { penCover: 0 } });
+  assert.equal(hit11.comradeHit, false);
+  const hit12 = resolveArmourHit({ raw: 12, comrade: { takeCover: true, K: 3 }, cover: { main: { ap: 8 } }, hit: { penCover: 0 } });
+  assert.equal(hit12.comradeHit, true);
+  assert.equal(hit12.cover.main.wear, 1); // износ укрытия
+});
+
+test("кейс 12a: «Разрывное» ББ 4 → coverAP 8 − 4 = 4; raw 9 > 3 + 4 → ранен (D-041, Q-096)", () => {
+  // penCover — готовый вход PENETRATION (route coverOnly); «В укрытие!» только подставляет состояние
+  const hit = resolveArmourHit({ raw: 9, comrade: { takeCover: true, K: 3 }, cover: { main: { ap: 8 } }, hit: { penCover: 4 } });
+  assert.equal(hit.coverAP, 4);
+  assert.equal(hit.comradeHit, true);
+});
+
+test("кейс 13: «Огонь!» из укрытия — защита сохранена (D-110 «а»)", () => {
+  const c = comrade();
+  const tc = takeCover({ comrade: c, contact: { distance: 2 }, canDeliver: true, round: 1 });
+  const fire = giveOrder({ order: FIRE, comrade: { ...tc.comrade, turn: { actions: [] } }, ordersThisTurn: tc.ordersThisTurn, contact: { distance: 2 }, canDeliver: true, round: 3 });
+  assert.equal(fire.ok, true); // раунд 3 — ход товарища новый, бюджет не при чём
+  assert.equal(fire.comrade.inCover, true); // приказ без перемещения защиту сохраняет
+  assert.equal(fire.comrade.takeCoverFrom, 2);
+  const hit = resolveArmourHit({ raw: 10, comrade: { takeCover: takeCoverNow(fire.comrade, 3), K: 3 }, cover: { main: { ap: 8 } }, hit: { penCover: 0 } });
+  assert.equal(hit.comradeHit, false); // 10 ≤ 3 + 8
+});
+
+test("кейс 14: перемещение товарища (следование / приказ) — защита снята; новое попадание — wounded (D-110 «а»)", () => {
+  const c = comrade({ inCover: true, takeCover: true, takeCoverFrom: 2 });
+  const mv = giveOrder({ order: { id: "move", kind: "common" }, comrade: c, contact: { distance: 2 }, canDeliver: true, round: 3 });
+  assert.equal(mv.ok, true);
+  assert.equal(mv.comrade.inCover, false); // передвижение по приказу снимает
+  assert.equal(mv.comrade.takeCover, false);
+  const cleared = endCoverByMove({ inCover: true, takeCover: true, takeCoverFrom: 2 }); // следование CONTACT п. 3
+  assert.equal(cleared.inCover, false);
+  const hit = resolveArmourHit({ raw: 5, comrade: { takeCover: false, K: 3 }, cover: { main: { ap: 8 } }, hit: { penCover: 0 } });
+  assert.equal(hit.comradeHit, true);
+  assert.equal(applyComradeHit("wounded"), "dead"); // второе попадание обычного товарища
+});
+
+test("кейс 15: укрытия в досягаемости нет — NO_COVER, действие не потрачено (п. 4)", () => {
+  const c = comrade();
+  const r = giveOrder({ order: { id: "takeCover", kind: "common" }, comrade: c, contact: { distance: 2 }, canDeliver: true, coverReachable: false, round: 1 });
+  assert.equal(r.code, "NO_COVER");
+  assert.deepEqual(r.comrade?.turn?.actions ?? c.turn.actions, []); // действие не потрачено
+});
+
+test("кейс 16: «В укрытие!» огрину — Простой (+10) «Командования»: 55 не отдан, 45 отдан [Ц21]", () => {
+  const ogryn = () => comrade({ type: "ogryn", state: "healthy" });
+  const fail = giveOrder({ order: { id: "takeCover", kind: "common" }, comrade: ogryn(), contact: { distance: 2 }, canDeliver: true, coverReachable: true, commandRoll: 55, commandValue: 40, round: 1 });
+  assert.equal(fail.code, "COMMAND_FAILED"); // цель 50 — провал, приказ не отдан
+  assert.deepEqual(fail.test, { target: 50, roll: 55, dos: 0, dof: 1 });
+  const ok = giveOrder({ order: { id: "takeCover", kind: "common" }, comrade: ogryn(), contact: { distance: 2 }, canDeliver: true, coverReachable: true, commandRoll: 45, commandValue: 40, round: 1 });
+  assert.equal(ok.ok, true);
+  assert.equal(ok.comrade.inCover, true);
+  assert.deepEqual(ok.comrade.turn.actions, [{ id: "move", type: "full" }]);
+});
+
+test("кейс 17: раненый ратлинг, «Командование» +10 провалено — hiding 'scene', иные приказы — отказ [Ц23]", () => {
+  const r = ratlingHiding({ comrade: { id: "r", type: "ratling", temporary: false, state: "wounded" }, commandRoll: 55, commandValue: 40, round: 2 });
+  assert.equal(r.hiding, "scene");
+  assert.equal(r.inCover, true); // как под «В укрытие!»
+  assert.equal(r.takeCoverFrom, 3);
+  assert.equal(giveOrder({ order: FIRE, comrade: r, contact: { distance: 2 }, canDeliver: true }).code, "RATLING_HIDING");
+  const ok = ratlingHiding({ comrade: { id: "r", type: "ratling", state: "wounded" }, commandRoll: 45, commandValue: 40, round: 2 });
+  assert.equal(ok.hiding, undefined); // тест пройден — без состояния
+  const healthy = ratlingHiding({ comrade: { id: "r", type: "ratling", state: "healthy" }, commandRoll: 55, commandValue: 40, round: 2 });
+  assert.equal(healthy.hiding, undefined); // только раненый
+});
+
+test("кейс 18: страх — товарищ разделяет результат персонажа; «Шок» всегда 81–00 [Ц5]", () => {
+  assert.deepEqual(comradeFear({ pcPassed: true }), { acts: true, panic: false, shockRow: null });
+  assert.deepEqual(comradeFear({ pcPassed: false }), { acts: false, panic: true, shockRow: "81-00" });
+});
+
+test("кейс 19: невосприимчивый к страху товарищ действует [Ц6]", () => {
+  assert.deepEqual(comradeFear({ pcPassed: false, fearImmune: true }), { acts: true, panic: false, shockRow: null });
+});
+
+test("кейс 20: 6 безумия + 6 порчи — жив; 10 безумия — мёртв (D-110 «в») [Ц7]", () => {
+  assert.deepEqual(comradeResolveRound({ insanity: 6, corruption: 6 }), { dead: false });
+  assert.deepEqual(comradeResolveRound({ insanity: 10, corruption: 0 }), { dead: true });
+  assert.deepEqual(comradeResolveRound({ insanity: 0, corruption: 10 }), { dead: true }); // раздельно
+});
+
+test("кейс 21: задача на 4 раунда, 2 помощника → 2 раунда; 5 → 1 (min 1) [Ц13]; занятость [Ц2]", () => {
+  assert.deepEqual(comradeTask({ rounds: 4, helpers: 2 }), { ok: true, rounds: 2 });
+  assert.deepEqual(comradeTask({ rounds: 4, helpers: 5 }), { ok: true, rounds: 1 });
+  const c = comrade();
+  const t = giveOrder({ order: { id: "task", kind: "common" }, comrade: c, contact: { distance: 2 }, canDeliver: true, task: { rounds: 4, helpers: 2 }, round: 2 });
+  assert.equal(t.ok, true);
+  assert.deepEqual(t.comrade.task, { rounds: 2, startedAt: 2 });
+  assert.equal(giveOrder({ order: FIRE, comrade: t.comrade, contact: { distance: 2 }, canDeliver: true, round: 2 }).code, "COMRADE_NO_ACTIONS"); // занят задачей
+  assert.equal(giveOrder({ order: FIRE, comrade: { ...t.comrade, turn: { actions: [] } }, contact: { distance: 2 }, canDeliver: true, round: 4 }).ok, true); // по истечении
+});
+
+test("кейс 22: задача требует Среднего (+0) теста — TASK_TOO_HARD [Ц14]", () => {
+  assert.equal(comradeTask({ rounds: 4, testMod: 0 }).code, "TASK_TOO_HARD");
+  assert.equal(comradeTask({ rounds: 4, testMod: -10 }).code, "TASK_TOO_HARD");
+  assert.equal(comradeTask({ rounds: 4, testMod: 10 }).ok, true); // легче Средней — допустимо
+  assert.equal(giveOrder({ order: { id: "task", kind: "common" }, comrade: comrade(), contact: { distance: 2 }, canDeliver: true, task: { rounds: 4, testMod: 0 }, round: 1 }).code, "TASK_TOO_HARD");
+});
+
+test("кейс 23: раненый товарищ, приказ «Бег» — COMRADE_WOUNDED [Ц15]", () => {
+  assert.equal(giveOrder({ order: { id: "run", kind: "common" }, comrade: comrade({ state: "wounded" }), contact: { distance: 2 }, canDeliver: true, round: 1 }).code, "COMRADE_WOUNDED");
+  assert.equal(canRun({ state: "healthy" }), true);
+  assert.equal(canRun({ state: "wounded" }), false);
+});
+
+test("кейс 23a: огрин lightlyWounded бежит; heavilyWounded — COMRADE_WOUNDED (ЩЧ с. 97–98, Q-096)", () => {
+  const run = { id: "run", kind: "common" };
+  const light = giveOrder({ order: run, comrade: comrade({ type: "ogryn", state: "lightlyWounded" }), contact: { distance: 2 }, canDeliver: true, round: 1 });
+  assert.equal(light.ok, true);
+  assert.deepEqual(light.comrade.turn.actions, [{ id: "run" }]);
+  assert.equal(giveOrder({ order: run, comrade: comrade({ type: "ogryn", state: "heavilyWounded" }), contact: { distance: 2 }, canDeliver: true, round: 1 }).code, "COMRADE_WOUNDED");
+});
+
+test("кейсы 24–26: «Медики» −10 — один тест на ранение [Ц16], D-110 «г»", () => {
+  assert.equal(HEAL_DAYS, 7);
+  assert.equal(MEDICAE_MOD, -10);
+  const a = healWound({ healDays: 7, dos: 3 });
+  assert.equal(a.healDays, 4); // кейс 24
+  assert.equal(a.healthy, false);
+  const b = healWound({ healDays: 7, dos: 8 });
+  assert.equal(b.healthy, true); // кейс 25 — здоров сразу
+  assert.equal(b.healDays, 0);
+  const fail1 = healWound({ healDays: 7, dos: 0 });
+  assert.equal(fail1.healDays, 7); // провал — без изменений
+  assert.equal(healWound({ healDays: 7, dos: 2, treated: true }).code, "ALREADY_TREATED"); // кейс 26
+  assert.equal(healWound({ healDays: 4, dos: 2, treated: true }).code, "ALREADY_TREATED");
+});
+
+test("кейс 27: временному товарищу — только обычные приказы → ORDER_NOT_ALLOWED [Ц19]", () => {
+  const r = giveOrder({ order: { id: "flameOfFaith", kind: "specialty" }, comrade: comrade({ temporary: true }), contact: { distance: 2 }, canDeliver: true });
+  assert.equal(r.code, "ORDER_NOT_ALLOWED");
+  const ok = giveOrder({ order: FIRE, comrade: comrade({ temporary: true }), contact: { distance: 2 }, canDeliver: true });
+  assert.equal(ok.ok, true); // обычный — можно
+});
+
+test("кейс 28: два приказа специальности за ход — второй ORDER_LIMIT [Ц19]", () => {
+  const c = comrade();
+  const r1 = giveOrder({ order: { id: "flameOfFaith", kind: "specialty" }, comrade: c, contact: { distance: 2 }, canDeliver: true });
+  assert.equal(r1.ok, true); // исполнение и действие — карточка приказа специальности
+  assert.deepEqual(r1.ordersThisTurn, [{ comrade: "c1", order: "flameOfFaith", kind: "specialty" }]);
+  const r2 = giveOrder({ order: { id: "wordsOfInspiration", kind: "specialty" }, comrade: c, ordersThisTurn: r1.ordersThisTurn, contact: { distance: 2 }, canDeliver: true });
+  assert.equal(r2.code, "ORDER_LIMIT");
+});
+
+test("кейс 29: товарищ не слышит — CANNOT_DELIVER [Ц1]", () => {
+  assert.equal(giveOrder({ order: FIRE, comrade: comrade(), contact: { distance: 2 }, canDeliver: false }).code, "CANNOT_DELIVER");
+});
+
+test("п. 2: «Огонь!» не применяется к тестам ББ; «В бой!» — meleeBonus только в ББ против opponent", () => {
+  const g = { kind: "fireOrder", bonus: 5, afterIndex: 0, executor: "c1", until: "endOfTurn" };
+  const f = { kind: "outnumberFloor", opponent: "К", executor: "c2", source: "intoTheFray", meleeBonus: 5 };
+  const melee = applicableOrders({ grants: [g, f], contacts: { c1: { distance: 2 }, c2: { distance: 2 } }, testKind: "melee", opponent: "К" });
+  assert.deepEqual(melee.testModifiers, [{ source: "intoTheFray", value: 5 }]); // «Огонь!» — только ДБ
+  assert.deepEqual(melee.grants, [f]);
+  const ranged = applicableOrders({ grants: [g, f], contacts: { c1: { distance: 2 }, c2: { distance: 2 } }, testKind: "ranged", testIndex: 1, opponent: "К" });
+  assert.deepEqual(ranged.testModifiers, [{ source: "fireOrder", value: 5 }]);
+  assert.deepEqual(ranged.grants, [f]); // для CIRCUMSTANCES (в ДБ п. 4.4 игнорирует)
+  const none = applicableOrders({ grants: [g, f], contacts: { c1: { distance: 2 }, c2: { distance: 2 } }, opponent: "К" });
+  assert.deepEqual(none.testModifiers, []); // прочие тесты — без модификаторов
+});
+
+test("п. 4: ратлинг hiding не снимается перемещением [Ц23]; K ратлинга = 6 (Q-096)", () => {
+  const r = ratlingHiding({ comrade: { id: "r", type: "ratling", temporary: false, state: "wounded" }, commandRoll: 55, commandValue: 40, round: 1 });
+  const moved = endCoverByMove(r);
+  assert.equal(moved.hiding, "scene"); // состояние держит владелец
+  assert.equal(moved.inCover, true);
+  const hit = resolveArmourHit({ raw: 8, comrade: { takeCover: takeCoverNow(r, 2), K: 6 }, cover: { main: { ap: 4 } }, hit: { penCover: 0 } });
+  assert.equal(hit.comradeHit, false); // 8 ≤ 6 + 4
+});
