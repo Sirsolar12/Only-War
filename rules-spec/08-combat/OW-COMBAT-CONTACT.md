@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-CONTACT
 title: Контакт с товарищем — радиус, следование «след в след», разрыв и восстановление
-status: draft
+status: verified
 phase: 8
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-161 / закрывающее ревью, PASS на ebe543d, 2026-12-06"
 code: []
 tests: []
 depends: [OW-COMBAT-ACTIONS, OW-COMBAT-DOUBLES-COMRADE, OW-COMBAT-QUALITY-INDIRECT, OW-COMBAT-SUPPRESSION]
