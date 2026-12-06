@@ -418,23 +418,44 @@ const GROUPS = { hand: "armSide", arm: "armSide", foot: "legSide", leg: "legSide
 const SIZE = { hand: 0, arm: 1, foot: 0, leg: 1 };
 
 /**
- * Потеря части, включённой в уже потерянную (кисть, затем рука той же стороны), заменяет прежнюю,
+ * Потеря части, включённой в уже потерянную **той же стороны** (кисть, затем рука той же стороны), заменяет прежнюю,
  * не складывается (п. 4.4, вывод); обратное — прежняя (большая) сохраняется. Прочие части
  * добавляются; обе кисти/стопы — решает Мастер [Ц9][Ц12] (здесь не проверяется).
+ * Список потерянных частей — `[{ part, side }]` (ревью Q-168 O1, кейс 29h): `side` ∈ {left, right} обязателен
+ * для `hand`/`arm`/`foot`/`leg` (из зоны попадания строки крита или явно названной конечности), для `eye`
+ * необязателен (важно только число потерянных глаз). Поглощение меньшей части — только на той же стороне:
+ * перекрёстная потеря (правая кисть, затем левая рука) сохраняет обе записи.
  * @rule OW-COMBAT-CONDITIONS
- * @param {string[]} existing потерянные части
- * @param {string} part новая потерянная часть
- * @returns {string[]} обновлённый список
- * @throws {RangeError} список/часть не по контракту
+ * @param {Array<{part: string, side?: string}>} existing потерянные части
+ * @param {{part: string, side?: string}} entry новая потерянная часть
+ * @returns {Array<{part: string, side?: string}>} обновлённый список
+ * @throws {RangeError} список/часть/сторона не по контракту
  */
-export function mergeAmputations(existing, part) {
-  if (!Array.isArray(existing)) fail("existing: требуется массив потерянных частей");
-  if (!Object.hasOwn(SIZE, part) && part !== "eye") fail(`part: ${part} вне hand|arm|foot|leg|eye`);
-  const group = GROUPS[part];
-  if (!group) return existing.includes(part) ? [...existing] : [...existing, part];
-  const same = existing.filter((p) => GROUPS[p] === group);
-  if (same.some((p) => SIZE[p] >= SIZE[part])) return [...existing]; // уже потеряно не меньше
-  return [...existing.filter((p) => GROUPS[p] !== group), part];
+export function mergeAmputations(existing, entry) {
+  if (!Array.isArray(existing)) fail("existing: требуется массив потерянных частей [{part, side}]");
+  const list = existing.map((e, i) => ampEntry(e, `existing[${i}]`));
+  const add = ampEntry(entry, "entry");
+  const group = GROUPS[add.part];
+  if (!group) return list.some((p) => p.part === "eye") ? list : [...list, add];
+  const same = list.filter((p) => GROUPS[p.part] === group && p.side === add.side);
+  if (same.some((p) => SIZE[p.part] >= SIZE[add.part])) return list; // уже потеряно не меньше на той же стороне
+  return [...list.filter((p) => !(GROUPS[p.part] === group && p.side === add.side)), add];
+}
+
+/** Стороны конечностей (`side` ∈ {left, right}, ревью Q-168 O1). */
+const SIDES = new Set(["left", "right"]);
+
+/** Валидация записи `[{part, side}]`: `side` обязателен для hand/arm/foot/leg, для eye — нет (кейс 29h). @internal */
+function ampEntry(e, name) {
+  if (!e || typeof e !== "object" || Array.isArray(e)) fail(`${name}: требуется {part, side?}`);
+  const { part } = e;
+  if (!Object.hasOwn(SIZE, part) && part !== "eye") fail(`${name}.part: ${part} вне hand|arm|foot|leg|eye`);
+  if (part === "eye") {
+    if (e.side !== undefined && !SIDES.has(e.side)) fail(`${name}.side: ${e.side} (left | right)`);
+    return e.side !== undefined ? { part, side: e.side } : { part };
+  }
+  if (!SIDES.has(e.side)) fail(`${name}.side обязателен для ${part} (из зоны попадания, left | right): ${e.side}`);
+  return { part, side: e.side };
 }
 
 /**
@@ -484,7 +505,9 @@ export function fallDamage(ctx = {}) {
   const agB = catfall ? intGE(ctx.agB, "agB") : 0;
   const reduce = ctx.fallReduce ?? [];
   if (!Array.isArray(reduce)) fail("fallReduce: массив вычтенных бросков");
-  let raw = d10 + Math.max(0, Math.floor(metres) - agB) + numGE(ctx.gmMod ?? 0, "gmMod");
+  const gmMod = ctx.gmMod ?? 0;
+  if (!Number.isInteger(gmMod)) fail(`gmMod должен быть целым любого знака [Ц14] (ревью Q-168 O4, кейс 19a): ${gmMod}`);
+  let raw = d10 + Math.max(0, Math.floor(metres) - agB) + gmMod;
   const h = Math.max(0, Math.floor(metres) - agB);
   raw = Math.max(0, raw - reduce.reduce((a, b) => a + numGE(b, "fallReduce[]"), 0));
   if (ctx.fallCap !== undefined) raw = Math.min(raw, intGE(ctx.fallCap, "fallCap"));
