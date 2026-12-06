@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-QUALITY-ONHIT
 title: Особенности оружия с эффектом попадания — «Калечащее (X)», «Токсичное (X)», «Огненное», «Галлюциногенное (X)», «Оглушающее (X)», «Шоковое», «Опутывающее (X)», «Освященное»
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-174 / Q-177 / Q-180 — проверка правок, PASS на d8e96637, 2026-12-06"
 code: []
 tests: []
 depends: [OW-COMBAT-DAMAGE, OW-COMBAT-CRITICAL, OW-CHAR-WOUNDS, OW-CORE-DEGREES, OW-CORE-DIFFICULTY, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-QUALITY-DAMAGE]

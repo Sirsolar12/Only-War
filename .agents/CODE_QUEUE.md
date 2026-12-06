@@ -429,12 +429,13 @@
 ### Задание
 Реализовать карточку `OW-COMBAT-QUALITY-USE` (`verified`) целиком по «Формализации» и всем тест-кейсам. Ссылки: расход и окончание длительного действия — ACTIONS п. 2, подпункт 6; парирование и `meleeWeapons[].canWield` — EVASION пп. 0–1 (кейсы EVASION 26a, USE 10a); спаренное + распыление — только удвоение перезарядки (допущение карточки). Стыки — `actions.mjs`, `evasion.mjs`, `burst-hits.mjs`, `quality-damage.mjs`, `jams.mjs`, `quality-area.mjs`, `ammo.mjs` (перезарядка спаренного — проверь, что не дублируешь уже реализованное в `ammo.mjs`, а используешь его). Открытые ❓ — в «Не реализовано».
 
-## C-029 · открыта
+## C-029 · закрыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CONDITIONS.md`
 - Снимок: `bb38c24a`
 - Модуль: `system/module/data/conditions.mjs`, тесты `tests/rules/conditions.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q170-conditions-C-029.md`
+- Итог: Принято (`b2e1a170@8be3745`): `limbLossProcedure` → `amputation {part, side, surgical:true}`, `side` из `limb` (29c, 29i), экспорт `amputationSide`. Ревью кода — Q-184.
 
 ### Задание
 **Исправления по Q-170** (отчёт `rules-spec/digests/2026-12-06-q161-q162-q168-card-fix-review-71cfdeb.md`, блокер CONDITIONS) по уточнённой карточке (п. 3, шаги 2–3; п. 4). К каждому пункту — тест.
@@ -467,12 +468,13 @@
 ### Задание
 Реализовать карточку `OW-COMBAT-INITIATIVE` (`verified`) целиком по «Формализации» и всем тест-кейсам (в т. ч. 15a, 16–16d): бросок инициативы (к10 + бонус Ловкости, модификаторы среды — к броску; ничья — по `agBInit`), порядок хода, группы NPC с общим броском, внезапность (`surprised`, `effectiveSurprised` — ACTIONS; +30 по захваченным — выход ACTIONS п. 4.6, в CIRCUMSTANCES — `surpriseBonusApplied`, D-080 «в»), `gmReinitiative` и дополнительный раунд внезапности (D-121), позднее вступление в бой. Стыки — `actions.mjs`, `circumstances.mjs`, `fate.mjs` (очко судьбы на инициативу), `characteristics.mjs`. Открытые ❓ — в «Не реализовано».
 
-## C-032 · открыта
+## C-032 · закрыта
 - Тип: исправления по сценариям
 - Карточка: `rules-spec/08-combat/OW-COMBAT-ARMOUR.md`
 - Снимок: `d8e96637`
 - Модуль: `system/module/data/armour.mjs`, тесты `tests/rules/armour.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-t001-armour-C-032.md`
+- Итог: Принято (`b2e1a170@ed2b241`): маршрут `general` всегда с `cancelled`/`stoppedByCover` (`boolean`). Ревью кода — Q-184.
 
 ### Задание
 **Исправления по T-001** (отчёт `rules-spec/digests/2026-12-06-scenarios-ranged-T-001.md`, стык) по ARMOUR п. 0, шаг 5. К каждому пункту — тест.
@@ -486,16 +488,51 @@
 ## C-033 · открыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO-SPECIAL.md`
-- Снимок: `d8e96637`
-- Ждёт: Q-180
+- Снимок: `a6569c0b`
+- Ждёт: Q-183
 - Модуль: `system/module/data/ammo-special.mjs`, тесты `tests/rules/ammo-special.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q178-ammo-special-C-033.md`
 
 ### Задание
 **Исправления по Q-178** (отчёт `rules-spec/digests/2026-12-06-ammo-special-code-review1-bb38c24a.md`) по уточнённой карточке. К каждому пункту — тест.
-- **B1**: `fits` каталога — строго по нормативной таблице п. 0 (в т. ч. `handCrossbow`, `lowTechRanged`, `stub`, без `bolt` у взрывных стрел); кейсы 26a, 26b; кейс 26 (флотский пистолет `stub`+`autopistol`) — зелёный.
+- **B1**: `fits` каталога — строго по нормативной таблице п. 0 (в т. ч. `handCrossbow`, `lowTechRanged`, `stub`, без `bolt` у взрывных стрел); кейсы 26a, 26b, 26c, 26d (уточнение Q-180: «Буря» и «Вспышки» — узкие теги); кейс 26 (флотский пистолет `stub`+`autopistol`) — зелёный.
 - **O1**: удалить неиспользуемый `weaponTraits` в `applyAmmoProfile`.
 - **O3**: id бронебойных пуль `telescopic` → `manStopper` (все ссылки и тесты).
+- Запись «Код» карточки — дописать.
+- **Решения:** D-013…D-126 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## C-034 · открыта
+- Тип: исправления по сценариям
+- Карточка: `rules-spec/08-combat/OW-COMBAT-UNARMED-GRAPPLE.md`
+- Снимок: `a6569c0b`
+- Ждёт: Q-183
+- Модуль: `system/module/data/unarmed-grapple.mjs`, тесты `tests/rules/unarmed-grapple.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-t002-grapple-C-034.md`
+
+### Задание
+**Исправления по T-002** (отчёт `rules-spec/digests/2026-12-06-scenarios-melee-T-002.md`, расхождение №4) по п. 0 карточки. К каждому пункту — тест.
+- Стороны тестов захвата (`controllerAction`, `victimAction` — `escape`/`reverse`/`slip`, сопротивление): вход `self.external` / `other.external` (целое, по умолчанию 0, `RangeError` на нецелое) входит в сумму модификаторов стороны до предела ±60 (D-016); JSDoc обновить. Кейс 50a.
+- **Разрешено исключение из D-126:** в `tests/scenarios/melee.test.mjs` только снять `todo` у `SCN-T-002-4` (ожидания тестировщика не менять); тест должен пройти.
+- Запись «Код» карточки — дописать.
+- **Решения:** D-013…D-126 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## C-035 · открыта
+- Тип: исправления по ревью
+- Карточка: `rules-spec/08-combat/OW-COMBAT-INITIATIVE.md`
+- Снимок: `a6569c0b`
+- Модуль: `system/module/data/initiative.mjs`, тесты `tests/rules/initiative.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-q182-initiative-C-035.md`
+
+### Задание
+**Исправления по Q-182** (отчёт `rules-spec/digests/2026-12-06-initiative-code-review1-d8e96637.md`, наблюдения). К каждому пункту — тест.
+- **O1**: `adjustInitiative` и `initiativeOrder` не мутируют входные объекты участников (копировать перед изменением), как обещает JSDoc.
+- **O3**: `endOfRound` — элемент `effects`, не являющийся объектом, → `RangeError`, как в остальном модуле.
+- **O2**: только JSDoc `surpriseRoundActors` — `surpriseBonusApplied: true` означает «раунд внезапности» и выдаётся безусловно.
+- Косметика теста #16: убрать повторный вызов и тривиальный ассерт.
 - Запись «Код» карточки — дописать.
 - **Решения:** D-013…D-126 — правила.
 
