@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-QUALITY-INDIRECT
 title: Особенность оружия «Навесное (X)» — стрельба без видимости, смещение попаданий и промахов, корректировка
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-130 / ревью 3, PASS на 4370e86, 2026-12-05"
-code: []
-tests: []
+code: [system/module/data/quality-indirect.mjs]
+tests: [tests/rules/quality-indirect.test.mjs]
 depends: [OW-COMBAT-ACTIONS, OW-COMBAT-BURST-HITS, OW-COMBAT-QUALITY-AREA, OW-COMBAT-AMMO, OW-COMBAT-DOUBLES-COMRADE, OW-CORE-DIFFICULTY]
 keywords: [Навесное]
 reviewed:
@@ -138,6 +138,8 @@ reviewed:
 - Тип действия и модификаторы — `OW-COMBAT-ACTIONS`; распределение попаданий — `OW-COMBAT-BURST-HITS` / `OW-COMBAT-ACTIONS` п. 6 / `OW-COMBAT-QUALITY-USE` п. 2; исход осечки — `OW-COMBAT-JAMS`; число выстрелов — `OW-COMBAT-AMMO`; взрыв в точке — `OW-COMBAT-QUALITY-AREA`; контакт товарища — `OW-COMBAT-DOUBLES-COMRADE`.
 - Другие владельцы: «Рассчитанный артобстрел» (подавление от близкого падения) — `OW-COMBAT-SUPPRESSION` и карточка таланта; приказы мастера-артиллериста — карточка специалиста; авиабомбы с «Навесным» — карточка воздушного боя; техника — фаза 12.
 
+**Код** (фаза 4, C-025): `system/module/data/quality-indirect.mjs` — `indirectRating` (п. 0: число профиля; без числа D-113 — «Сотрясатель»/«Василиск» 5, «Аккатран» 2, иначе 1 (D-103 «а»); особенность снята/нет [Ц9] → `null` — обычная стрельба), `indirectAttack` (п. 1: ¬`knownLocation` → `NO_TARGET_LOCATION` [Ц2]; собственный выход `testModifiers`: `indirect` −10 без `comradeAssist` [Ц2][Ц5], `targeter` +20 [Ц7], `gmPenalties` отдельными элементами (Q-117); тип `full` грантом `typeOverride`, «Бомбардир» `half` [Ц8]; действия вне [Ц2] — `outsideScope`, ❓ — карточка действия), `scatterDirection`/`SCATTER_DIAGRAM` (п. 5: 8 секторов к10, «0» = 10, «назад-влево»/«назад-вправо» по две грани; тот же сектор у паники `fire.mjs` `directionD10`, D-119), `shiftHits` (п. 2: по каждому `hitList[]` — к10: направление + `max(0, к10 − bsBonus)` м от его `aimPoint`; 0 — в цель; «Бомбардир» — пара бросков и выбор игрока `chosen`/`options` [Ц8]), `missImpacts` (п. 3: направление к10, расстояние Xк10 / Xк5 с `comradeAssist`, от `primaryAim`), `scatterImpacts` (п. 2–3 вместе: осечка `jam.jammed` ∨ `jam.dud` → `impacts = []` (Q-108, D-101 «г» — исход снаряда у JAMS); иначе попадания + `misses = max(0, shotsFired − hitList.length)`). Взрыв в фактической точке — `OW-COMBAT-QUALITY-AREA` п. 1 (`blastTargets` считает `inBlastCentre` по расстоянию 0 — контракт центра Q-106/Q-108, кейс 13a).
+
 ## Тест-кейсы
 Миномёт — «Навесное (2)», Маг 1, ПД (с. 177–178); стрелок — **ДБ 40, бонус Дальнего боя 4** (`bsBonus` 4; ревью Q-108: прежнее «БС 40» смешивало бонус Силы).
 
@@ -186,3 +188,4 @@ reviewed:
 - **D-119** (после ревью 1): п. 5 — данные `scatterDiagram` и ориентация; кейс 7 с направлениями, кейс 7b.
 - **Ревью 2** (Q-117, `1f4fd45`): штраф −10 и `gmPenalties` — собственный выход `testModifiers`, не вход ACTIONS п. 4 (кейс 1a); кейс 13a — ББ фраг-мины 3 (7 / 8).
 - **Ревью 3** (Q-130): PASS — статус `verified`. Открытые ❓ (стрельба без видимости и др.) остаются в «Пробелах» и не блокируют.
+- **Код** (C-025): модуль `quality-indirect.mjs` + 23 тест-блока (кейсы 1–15, 1a, 7a, 7b, 10a, 10b, 13a; осечки — через `resolveJam`, взрыв точки — через `blastTargets`/`resolveArmourHit`).
