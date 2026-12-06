@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-QUALITY-USE
 title: Особенности оружия — «Спаренное» (бонус, доп. попадание, перезарядка) и «Огриноустойчивое» («Неуклюжий»)
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-160 / закрывающее ревью ebe543d + Q-166 / проверка правок, PASS на 56419242, 2026-12-06"
 code: []
 tests: []
 depends: [OW-COMBAT-BURST-HITS, OW-COMBAT-ACTIONS, OW-COMBAT-EVASION, OW-COMBAT-QUALITY-DAMAGE, OW-CORE-DIFFICULTY, OW-COMBAT-JAMS, OW-COMBAT-QUALITY-AREA]
