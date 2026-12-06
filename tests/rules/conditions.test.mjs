@@ -524,10 +524,37 @@ test("OW-COMBAT-CONDITIONS кейс 29: потеря сознания без у�
 
 /* ───────────── п. 4.4: замена частей (вывод) ───────────── */
 
-test("OW-COMBAT-CONDITIONS п. 4.4: потеря части заменяет включённую, не складывается", () => {
-  assert.deepEqual(mergeAmputations(["hand"], "arm"), ["arm"], "кисть, затем рука — остаётся рука");
-  assert.deepEqual(mergeAmputations(["arm"], "hand"), ["arm"], "рука уже потеряна — кисть не добавляется");
-  assert.deepEqual(mergeAmputations(["foot"], "leg"), ["leg"], "стопа, затем нога");
-  assert.deepEqual(mergeAmputations(["leg", "arm"], "foot"), ["leg", "arm"], "нога уже потеряна — стопа не добавляется");
-  assert.deepEqual(mergeAmputations(["arm"], "eye"), ["arm", "eye"], "разные части добавляются");
+test("OW-COMBAT-CONDITIONS п. 4.4: потеря части заменяет включённую той же стороны, не складывается (Q-168 O1)", () => {
+  assert.deepEqual(mergeAmputations([{ part: "hand", side: "right" }], { part: "arm", side: "right" }), [{ part: "arm", side: "right" }],
+    "кисть, затем рука той же стороны — остаётся рука");
+  assert.deepEqual(mergeAmputations([{ part: "arm", side: "left" }], { part: "hand", side: "left" }), [{ part: "arm", side: "left" }],
+    "рука уже потеряна — кисть не добавляется");
+  assert.deepEqual(mergeAmputations([{ part: "foot", side: "left" }], { part: "leg", side: "left" }), [{ part: "leg", side: "left" }],
+    "стопа, затем нога");
+  assert.deepEqual(mergeAmputations([{ part: "leg", side: "right" }, { part: "arm", side: "left" }], { part: "foot", side: "right" }),
+    [{ part: "leg", side: "right" }, { part: "arm", side: "left" }], "нога уже потеряна — стопа не добавляется");
+  assert.deepEqual(mergeAmputations([{ part: "arm", side: "right" }], { part: "eye" }), [{ part: "arm", side: "right" }, { part: "eye" }],
+    "разные части добавляются");
+});
+
+test("OW-COMBAT-CONDITIONS кейс 29h (Q-168 O1): поглощение только на той же стороне; перекрёстные — обе записи", () => {
+  assert.deepEqual(mergeAmputations([{ part: "hand", side: "right" }], { part: "arm", side: "left" }),
+    [{ part: "hand", side: "right" }, { part: "arm", side: "left" }], "29h: правая кисть, затем левая рука — обе записи");
+  assert.deepEqual(mergeAmputations([{ part: "hand", side: "right" }], { part: "arm", side: "right" }),
+    [{ part: "arm", side: "right" }], "29h: правая кисть, затем правая рука — [{arm, right}]");
+  assert.deepEqual(mergeAmputations([{ part: "arm", side: "right" }], { part: "hand", side: "right" }),
+    [{ part: "arm", side: "right" }], "29h: правая рука, затем правая кисть — [{arm, right}] без изменений");
+  assert.deepEqual(mergeAmputations([{ part: "foot", side: "left" }], { part: "leg", side: "right" }),
+    [{ part: "foot", side: "left" }, { part: "leg", side: "right" }], "29h: левая стопа и правая нога — обе записи");
+  assert.throws(() => mergeAmputations([], { part: "hand" }), RangeError, "29h: side обязателен для hand/arm/foot/leg (из зоны попадания)");
+  assert.throws(() => mergeAmputations([], { part: "arm", side: "both" }), RangeError, "29h: side вне left|right — RangeError");
+  assert.deepEqual(mergeAmputations([], { part: "eye" }), [{ part: "eye" }], "29h: для eye side необязателен");
+});
+
+test("OW-COMBAT-CONDITIONS кейс 19a (Q-168 O4): gmMod любого знака — падение 6 м, gmMod −4, 1к10 = 4: raw 6, n 3", () => {
+  const r = fallDamage({ metres: 6, gmMod: -4, d10: 4, zoneRoll: 45, tb: 3, wounds: GUARD.wounds });
+  assert.equal(r.raw, 6, "19a: raw = 4 + 6 − 4 = 6 [Ц14]");
+  assert.equal(r.n, 3, "19a: n = 6 − 3 = 3");
+  assert.throws(() => fallDamage({ metres: 6, gmMod: -1.5, d10: 4, zoneRoll: 45, tb: 3, wounds: GUARD.wounds }), RangeError,
+    "19a: нецелое gmMod — ошибка данных");
 });

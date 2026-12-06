@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-CONTACT
 title: Контакт с товарищем — радиус, следование «след в след», разрыв и восстановление
-status: verified
+status: implemented
 phase: 8
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-161 / закрывающее ревью, PASS на ebe543d, 2026-12-06"
-code: []
-tests: []
+code: [system/module/data/contact.mjs]
+tests: [tests/rules/contact.test.mjs]
 depends: [OW-COMBAT-ACTIONS, OW-COMBAT-DOUBLES-COMRADE, OW-COMBAT-QUALITY-INDIRECT, OW-COMBAT-SUPPRESSION]
 keywords: [контакт]
 reviewed:
@@ -179,6 +179,8 @@ reviewed:
 - `OW-COMBAT-ACTIONS` — бюджет товарища и действия передвижения; `OW-COMBAT-SUPPRESSION` — подавленный товарищ (приказ снимает).
 - Карточки приказов и специальностей (фаза 8) — условия `inContact` / `¬inContact`, общие приказы Сержанта.
 
+**Код** (фаза 8, C-023): `system/module/data/contact.mjs` — `inContact` (п. 1: `range = max(5, …rangeMods)` — `contactRange`, наибольший радиус, источники ≥ 5; `distance ≤ range ∧ ¬solidBarrier`, включительно; `distance` −1/NaN — `RangeError`; без хранимого состояния — предикат в момент проверки, D-109 «б»), `orderContact` (п. 2: `gmControlled` → `GM_CONTROLLED`; обычный приказ без оговорки `requiresContact: false` → `NOT_IN_CONTACT`; видпередатчик `deliverOutOfContact` — отдача вне контакта с меткой `outOfContact`, выгоды — у ORDERS по контакту исполнителя, D-114 «д»/D-112 «б»), `directTarget` (п. 2: в контакте — `COMRADE_PROTECTED`, вне — можно; особые перенаправления — владельцы, Q-095), `followMove` (п. 3: контакт в момент траты → не `gmControlled` → бюджет товарища `validateTurn` ACTIONS — второе `followMove` `SAME_HALF`, исчерпан `COMRADE_NO_ACTIONS` — приоритет бюджета над `SAME_HALF`, гранты персонажа не переносятся, Q-100 → конец **буквально ≤ 5 м** даже при радиусе 15, иначе `FOLLOW_END_OUT_OF_RANGE`; возвращает потраченное `{ id: 'followMove', type: 'half' }`), `autoFollow` (п. 4: сервитор — п. 3 без приказа; приказ «иначе» → `AUTO_FOLLOW_OFF` до отмены), `countInContact` (п. 1, кейс 22 — «Герой»), `MOVE_ORDER_IDS`/`isMoveOrder` (п. 4: disengage/move/run/standUp/tacticalAdvance). Формы выхода для владельцев — в отчёте C-023.
+
 ## Тест-кейсы
 Если не сказано иное: персонаж и один товарищ, `rangeMods = []`, преграды нет, `gmControlled = false`, бюджет товарища нетронут.
 
@@ -232,3 +234,4 @@ reviewed:
 - **Ревью 2** (Q-100, `3db05e7`): кейс 10b противоречил ACTIONS — второе `followMove` в ходу теперь `SAME_HALF`; внебюджетные гранты персонажа на товарища не переносятся (п. 3); догнать можно приказом «Движение».
 - **D-114 «д»** (сводка фазы 4): видпередатчик — только отдача приказа.
 - **Ревью 3** (Q-103, `b848c22`): `followMove` — действие каталога ACTIONS п. 1 (проходит п. 2.0; два за ход — `SAME_HALF`, вместе с отдельным `move` — разные частичные; `run` после следования — нет, это полное); кейс 16 — выгоды по D-114 «д».
+- **Код** (C-023): модуль `contact.mjs` + 31 тест-блок; кейс 10c — дубль/не-дубль через `resolveDouble` DOUBLES-COMRADE, перенаправления особых приказов — владельцы (без кода, фаза 8).

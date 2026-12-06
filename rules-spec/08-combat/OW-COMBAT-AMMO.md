@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-AMMO
 title: Боеприпасы — расход по режимам, магазины, перезарядка, «Максимальный режим», «Регулировка мощности», «Перезарядка» (особенность), ранцы
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-159 / закрывающее ревью ebe543d + Q-162 / проверка правок, PASS на 5711117, 2026-12-06"
 code: []
 tests: []
 depends: [OW-COMBAT-ACTIONS, OW-COMBAT-BURST-HITS, OW-COMBAT-JAMS, OW-COMBAT-QUALITY-USE, OW-COMBAT-PENETRATION, OW-COMBAT-QUALITY-AREA, OW-COMBAT-SUPPRESSION]

@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-AMMO-SPECIAL
 title: Необычные боеприпасы — совместимость и изменение профиля оружия
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-159 / закрывающее ревью ebe543d + Q-162 / проверка правок, PASS на 5711117, 2026-12-06"
 code: []
 tests: []
 depends: [OW-COMBAT-AMMO, OW-COMBAT-PENETRATION, OW-COMBAT-DAMAGE, OW-COMBAT-ARMOUR, OW-COMBAT-QUALITY-ONHIT, OW-COMBAT-QUALITY-DAMAGE, OW-COMBAT-QUALITY-AREA, OW-COMBAT-BURST-HITS, OW-COMBAT-JAMS, OW-COMBAT-FIRE, OW-COMBAT-CONDITIONS, OW-COMBAT-CIRCUMSTANCES]
