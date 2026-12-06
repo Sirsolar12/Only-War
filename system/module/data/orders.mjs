@@ -1,0 +1,488 @@
+/**
+ * Приказы товарищу (OW-COMBAT-ORDERS, пп. 0–7): отдача приказа и ограничения (п. 1), «Огонь!»
+ * с хранением и фильтрацией грантов (п. 2), «В бой!» (п. 3), «В укрытие!» (п. 4), обстоятельства
+ * (п. 5), задачи (п. 6), состояния и исцеление (п. 7).
+ * Стыки — только живыми импортами: `contact` (контакт, передвижение по приказу), `actions`
+ * (бюджет товарища — validateTurn), `ammo-special` (трассирующий магазин), `dice/auto`
+ * (брошенный тест 01/100), `dice/modifiers` (цель теста, предел ±60). Формулы соседей
+ * не дублируются: кость приказа священника — `quality-damage.mjs` п. 5а (C-018) и
+ * `quality-onhit.mjs` п. 4 (C-036), один бросок на атаку; подавление — `suppression.mjs`.
+ * @rule OW-COMBAT-ORDERS
+ */
+import { inContact, orderContact, isMoveOrder } from "./contact.mjs";
+import { validateTurn } from "./actions.mjs";
+import { magIsTracer } from "./ammo-special.mjs";
+import { resolveRolledTest } from "../dice/auto.mjs";
+import { DIFFICULTIES, testTarget } from "../dice/modifiers.mjs";
+
+const fail = (m) => { throw new RangeError(`${m} (OW-COMBAT-ORDERS)`); };
+const isBool = (v, name) => { if (typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`); return v; };
+const isInt = (v, name, min = 0, max = Infinity) => {
+  if (!Number.isInteger(v) || v < min || v > max) fail(`${name} должен быть целым ${min}…${max === Infinity ? "∞" : max}: ${v}`);
+  return v;
+};
+const isStr = (v, name) => { if (typeof v !== "string" || v.length === 0) fail(`${name} должен быть непустой строкой: ${v}`); return v; };
+
+/** Базовый бонус «Огня!» [Ц9]. @rule OW-COMBAT-ORDERS */
+export const FIRE_ORDER_BONUS = 5;
+/** Прибавка трассеров к лучшему гранту «Огня!» [Ц31], ревью Q-161. @rule OW-COMBAT-ORDERS */
+export const TRACER_BONUS = 5;
+/** Срок исцеления раненого товарища [Ц16]. @rule OW-COMBAT-ORDERS */
+export const HEAL_DAYS = 7;
+/** «Трудный (−10) тест „Медики“» — модификатор исцеления [Ц16], D-110 «г». @rule OW-COMBAT-ORDERS */
+export const MEDICAE_MOD = -10;
+/** «Простой (+10)» — модификатор теста «Командования» (Таблица 1-3, Ordinary) [Ц21][Ц23]. @rule OW-COMBAT-ORDERS */
+export const COMMAND_TEST_MOD = DIFFICULTIES.ordinary;
+
+const COMRADE_TYPES = new Set(["common", "ogryn", "ratling", "servitor", "veteran"]);
+const STATES_COMMON = new Set(["healthy", "wounded", "dead"]);
+const STATES_MONSTROUS = new Set(["healthy", "lightlyWounded", "heavilyWounded", "dead"]); // огрин, сервитор-преторианец (ЩЧ с. 97–102)
+const SERVITOR_KINDS = new Set(["combat", "gunner", "labour", "pugnis"]);
+
+/** Исполнение приказа — действие товарища из каталога ACTIONS (п. 1.4, [Ц2]). */
+const EXEC_ACTIONS = {
+  fire: () => ({ id: "standardAttack", mode: "ranged" }), // частичное [Ц9]
+  intoTheFray: () => ({ id: "standardAttack", mode: "melee" }), // частичное [Ц10]
+  takeCover: () => ({ id: "move", type: "full" }), // полное [Ц11]
+  task: () => ({ id: "useSkill", type: "full" }), // задача занимает все действия раунда (п. 6, вывод)
+};
+/** Передвижение по приказу (CONTACT п. 4, `MOVE_ORDER_IDS`) — тип из каталога ACTIONS. */
+const MOVE_EXEC = {
+  move: () => ({ id: "move", type: "half" }),
+  run: () => ({ id: "run" }),
+  disengage: () => ({ id: "disengage" }),
+  standUp: () => ({ id: "standUp" }),
+  tacticalAdvance: () => ({ id: "tacticalAdvance" }),
+};
+
+/** Прибавки владельцев к `bonus` «Огня!» (п. 2, складываются с +5): ветеран [Ц20], стрелковый сервитор [Ц27]. */
+function fireAdds(comrade) {
+  let b = 0;
+  if (comrade.type === "veteran") b += 5;
+  if (comrade.type === "servitor" && comrade.servitorKind === "gunner") b += 10;
+  return b;
+}
+
+/** Прибавки к тестам Ближнего боя «В бой!» (п. 3): ветеран [Ц20], огрин [Ц22], боевой сервитор [Ц26]. */
+function frayAdds(comrade) {
+  let b = 0;
+  if (comrade.type === "veteran") b += 5;
+  if (comrade.type === "ogryn") b += 10;
+  if (comrade.type === "servitor" && comrade.servitorKind === "combat") b += 10;
+  return b;
+}
+
+function checkComrade(c) {
+  if (!c || typeof c !== "object" || Array.isArray(c)) fail("comrade должен быть объектом");
+  isStr(c.id, "comrade.id");
+  if (!COMRADE_TYPES.has(c.type)) fail(`comrade.type: ${c.type} (common | ogryn | ratling | servitor | veteran)`);
+  if (typeof c.temporary !== "boolean") fail(`comrade.temporary должен быть boolean: ${c.temporary}`);
+  const st = c.type === "ogryn" || c.type === "servitor" ? STATES_MONSTROUS : STATES_COMMON;
+  // огрин и сервитор-преторианец — четыре стадии (ЩЧ с. 97–102); прочие — как обычные
+  if (!st.has(c.state)) fail(`comrade.state: ${c.state} (${[...st].join(" | ")})`);
+  if (c.type === "servitor" && c.servitorKind !== undefined && !SERVITOR_KINDS.has(c.servitorKind)) {
+    fail(`comrade.servitorKind: ${c.servitorKind} (combat | gunner | labour | pugnis)`);
+  }
+  if (c.turn !== undefined) {
+    if (!c.turn || typeof c.turn !== "object" || !Array.isArray(c.turn.actions)) fail("comrade.turn.actions — массив");
+  }
+  return c;
+}
+
+/* ───────────── п. 1: отдача приказа ───────────── */
+
+/**
+ * Отдача приказа (п. 1): проверки [Ц1]–[Ц2] и лимитов хода [Ц18][Ц19]; исполнение — действие
+ * товарища по бюджету ACTIONS (п. 1.4, [Ц2]); выходы — гранты «Огня!» (п. 2) и «В бой!» (п. 3),
+ * состояние «В укрытия!» (п. 4), задача (п. 6). Общие приказы (п. 1.7) действий не требуют —
+ * бонусы на весь раунд считают карточки специальностей [Ц3]. Приказ специальности или общие
+ * приказы — данные владельцев (фаза 8): `kind` проверяется, содержимое — нет.
+ * @rule OW-COMBAT-ORDERS
+ * @see Only War — Книга правил/08 Бой/19 Исполнение приказов.md — с. 260–261
+ * @param {object} p `{ order: {id, kind}, comrade, ordersThisTurn?, contact, canDeliver, turnIndex?, round?,
+ *   opponent?, coverReachable?, commandRoll?, commandValue?, task? }`
+ * @param {{id: string, kind: 'common'|'specialty'|'general'}} p.order id приказа
+ *   (`fire` | `intoTheFray` | `takeCover` | `task` | члены `MOVE_ORDER_IDS`) и вид
+ * @param {object} p.comrade `{ id, type, servitorKind?, temporary, state, turn?, inCover?, takeCover?,
+ *   takeCoverFrom?, hiding?, task? }`
+ * @param {Array<{comrade: string, order: string, kind: string}>} [p.ordersThisTurn=[]] приказы этого хода
+ * @param {object} p.contact вход `inContact` (contact.mjs п. 1): `{ distance, solidBarrier?, rangeMods?,
+ *   gmControlled?, deliverOutOfContact? }`
+ * @param {boolean} p.canDeliver приказ можно донести (слышит, жесты, вокс) [Ц1]
+ * @param {number} [p.turnIndex=0] число несвободных действий, завершённых персонажем к моменту
+ *   приказа; `afterIndex` гранта «Огня!» (п. 2, D-110 «б»)
+ * @param {number} [p.round] текущий раунд (для `takeCoverFrom` п. 4 и задач п. 6)
+ * @param {string} [p.opponent] противник для «В бой!» (п. 3)
+ * @param {boolean} [p.coverReachable] подходящее укрытие в прямой досягаемости (решает Мастер, п. 4)
+ * @param {number} [p.commandRoll] к100 персонажа для теста «Командования» (огрин «В укрытие!» [Ц21])
+ * @param {number} [p.commandValue] значение «Командования» персонажа
+ * @param {{rounds: number, helpers?: number, testMod?: number}} [p.task] задача (п. 6): раунды Мастера,
+ *   помощники [Ц13], модификатор требуемого теста (`testMod ≤ 0` — слишком трудна [Ц14])
+ * @param {{id: string, type?: string, mode?: string}} [p.exec] действие исполнения приказа
+ *   специальности (п. 1.4 — его карточка тратит указанное действие товарища); обычные приказы
+ *   исполняются сами (частичное — «Огонь!», «В бой!»; полное — «В укрытие!», задача, «Бег»)
+ * @returns {{ok: boolean, code?: string, comrade?: object, grant?: object, ordersThisTurn?: Array,
+ *   outOfContact?: boolean, test?: object, general?: boolean}} гранты и обновлённое состояние товарища
+ * @throws {RangeError} невалидные `order`, `comrade`, `contact`, `canDeliver`, `task`
+ */
+export function giveOrder(p = {}) {
+  const order = p.order ?? {};
+  isStr(order.id, "order.id");
+  if (!["common", "specialty", "general"].includes(order.kind)) fail(`order.kind: ${order.kind} (common | specialty | general)`);
+  const comrade = checkComrade(p.comrade);
+  const contact = p.contact ?? {};
+  isBool(p.canDeliver, "canDeliver");
+  const ordersThisTurn = p.ordersThisTurn ?? [];
+  if (!Array.isArray(ordersThisTurn)) fail("ordersThisTurn — массив");
+  const id = order.id;
+
+  // п. 1.7: общие приказы — действий товарищей не требуют, бонусы на весь раунд [Ц3] — карточки специальностей
+  if (order.kind === "general") return { ok: true, general: true };
+
+  // п. 1.1: управление Мастера, доставка [Ц1], смерть
+  if (contact.gmControlled === true) return { ok: false, code: "GM_CONTROLLED" }; // CONTACT п. 5
+  if (p.canDeliver !== true) return { ok: false, code: "CANNOT_DELIVER" }; // [Ц1]
+  if (comrade.state === "dead") return { ok: false, code: "COMRADE_DEAD" };
+  // [Ц23]: ратлинг вжался в землю — не исполняет никаких других приказов
+  if (comrade.hiding === "scene") return { ok: false, code: "RATLING_HIDING" };
+
+  // п. 1.2: контакт — через contact.mjs (п. 2; передвижение по приказу — там же п. 4)
+  const ct = orderContact({
+    gmControlled: false,
+    inContact: inContact(contact),
+    requiresContact: !isMoveOrder(id),
+    deliverOutOfContact: contact.deliverOutOfContact === true,
+  });
+  if (!ct.ok) return { ok: false, code: ct.code }; // NOT_IN_CONTACT [Ц6]
+
+  // п. 1.5: временным товарищам — только обычные приказы [Ц19]
+  if (comrade.temporary === true && order.kind !== "common") return { ok: false, code: "ORDER_NOT_ALLOWED" };
+  // п. 1.6: сервиторы — только обычные приказы [Ц24]; «Пугнис» не исполняет «Огонь!» [Ц25];
+  // рабочие сервиторы — ни «Огонь!», ни «В бой!» [Ц28]
+  if (comrade.type === "servitor") {
+    if (order.kind !== "common") return { ok: false, code: "ORDER_NOT_ALLOWED" };
+    if (id === "fire" && (comrade.servitorKind === "pugnis" || comrade.servitorKind === "labour")) return { ok: false, code: "ORDER_NOT_ALLOWED" };
+    if (id === "intoTheFray" && comrade.servitorKind === "labour") return { ok: false, code: "ORDER_NOT_ALLOWED" };
+  }
+  // п. 1.5 (D-114 «а»): одному товарищу — не больше одного «Огня!» ИЛИ «В бой!» за ход [Ц18]
+  if ((id === "fire" || id === "intoTheFray")
+    && ordersThisTurn.some((e) => e.comrade === comrade.id && (e.order === "fire" || e.order === "intoTheFray"))) {
+    return { ok: false, code: "ORDER_LIMIT" };
+  }
+  // п. 1.5 [Ц19]: не больше одного приказа специальности одному товарищу за ход
+  if (order.kind === "specialty" && ordersThisTurn.some((e) => e.comrade === comrade.id && e.kind === "specialty")) {
+    return { ok: false, code: "ORDER_LIMIT" };
+  }
+
+  // п. 1.3: стоимость — свободное действие без теста [Ц2]; огрину «В укрытие!» — Простой (+10) «Командования» [Ц21]
+  if (id === "takeCover" && comrade.type === "ogryn") {
+    if (typeof p.commandValue !== "number" || !Number.isFinite(p.commandValue)) fail("commandValue обязателен для «В укрытия!» огрину [Ц21]");
+    const target = testTarget(p.commandValue, [COMMAND_TEST_MOD]).target;
+    const t = resolveRolledTest(isInt(p.commandRoll, "commandRoll", 1, 100), target);
+    if (!t.success) return { ok: false, code: "COMMAND_FAILED", test: { target, roll: p.commandRoll, dos: 0, dof: t.dof } }; // приказ не отдан
+  }
+  // п. 6: задача — только простая [Ц14]; длительность с помощниками [Ц13]
+  let taskRounds;
+  if (id === "task") {
+    const t = p.task ?? {};
+    const res = comradeTask({ rounds: t.rounds, helpers: t.helpers, testMod: t.testMod });
+    if (!res.ok) return { ok: false, code: res.code };
+    taskRounds = res.rounds;
+  }
+  // п. 4: укрытия в прямой досягаемости нет — NO_COVER, действие не тратится (вывод)
+  if (id === "takeCover" && p.coverReachable !== true) return { ok: false, code: "NO_COVER" };
+  // п. 7 [Ц15]: раненый не бегает
+  if (id === "run" && !canRun(comrade)) return { ok: false, code: "COMRADE_WOUNDED" };
+  // п. 6 (вывод): занятый задачей тратит все действия — новые приказы не исполняются [Ц2]
+  if (id !== "task" && comrade.task && p.round !== undefined && p.round < comrade.task.startedAt + comrade.task.rounds) {
+    return { ok: false, code: "COMRADE_NO_ACTIONS" };
+  }
+
+  // п. 1.4: товарищ немедленно исполняет, тратя указанное действие [Ц2]; бюджета не хватает — приказ не отдаётся
+  const exec = p.exec ?? (EXEC_ACTIONS[id] ?? MOVE_EXEC[id])?.();
+  if (!exec && order.kind === "common") fail(`неизвестный обычный приказ: ${id} (fire | intoTheFray | takeCover | task | ${[...Object.keys(MOVE_EXEC)].join(" | ")})`);
+  if (p.exec !== undefined && (!p.exec || typeof p.exec !== "object" || Array.isArray(p.exec) || typeof p.exec.id !== "string")) {
+    fail("exec — объект { id, ... } из каталога ACTIONS (действие приказа специальности)");
+  }
+  if (id === "intoTheFray" && p.opponent === undefined) fail("opponent обязателен для «В бой!» (п. 3)");
+  const turn = comrade.turn ?? { actions: [] };
+  let turn2 = turn;
+  if (exec) {
+    const res = validateTurn({ ...turn, actions: [...turn.actions, exec] }); // бюджет товарища по ACTIONS
+    if (!res.ok) {
+      const budget = res.errors.some((e) => ["FULL_PLUS_HALF", "TOO_MANY", "CAPPED"].includes(e.code));
+      const same = res.errors.some((e) => e.code === "SAME_HALF");
+      return { ok: false, code: budget || !same ? "COMRADE_NO_ACTIONS" : "SAME_HALF" };
+    }
+    turn2 = { ...turn, actions: [...turn.actions, exec] };
+  }
+
+  const turnIndex = p.turnIndex ?? 0;
+  const round = p.round;
+  const updated = { ...comrade, turn: turn2 };
+  const out = { ok: true, comrade: updated, ordersThisTurn: [...ordersThisTurn, { comrade: comrade.id, order: id, kind: order.kind }] };
+  if (ct.outOfContact === true) out.outOfContact = true; // видпередатчик [Ц15]: выгоды — только при контакте исполнителя
+  if (id === "fire") {
+    out.grant = { kind: "fireOrder", bonus: FIRE_ORDER_BONUS + fireAdds(comrade), afterIndex: turnIndex, executor: comrade.id, until: "endOfTurn" };
+  } else if (id === "intoTheFray") {
+    // п. 3 [Ц10]: грант для CIRCUMSTANCES п. 4.4; прибавки владельцев — meleeBonus (п. 3)
+    out.grant = { kind: "outnumberFloor", opponent: p.opponent, executor: comrade.id, source: "intoTheFray", meleeBonus: frayAdds(comrade) };
+  } else if (id === "takeCover") {
+    // п. 4 [Ц11]: ныряет сейчас; защита — со следующего раунда (ARMOUR п. 7)
+    if (round === undefined) fail("round обязателен для «В укрытия!» (п. 4)");
+    isInt(round, "round", 1);
+    out.comrade = { ...updated, inCover: true, takeCover: false, takeCoverFrom: round + 1 };
+  } else if (id === "task") {
+    // п. 6: занят задачей назначенное число раундов (все его действия)
+    if (round === undefined) fail("round обязателен для задачи (п. 6)");
+    isInt(round, "round", 1);
+    out.comrade = { ...updated, task: { rounds: taskRounds, startedAt: round } };
+  } else if (isMoveOrder(id)) {
+    // D-110 «а»: любое перемещение товарища снимает укрытие
+    out.comrade = endCoverByMove(updated);
+  }
+  return out;
+}
+
+/* ───────────── п. 2–3: хранение и фильтрация грантов ───────────── */
+
+/**
+ * Отбор применимых грантов перед каждым тестом (п. 2, ревью Q-101/Q-103/Q-170): из хранимых
+ * грантов ORDERS отбираются только применимые — у исполнителя контакт **в момент теста**
+ * (D-112 «б»; разрыв контакта грант не удаляет, вернулся — действует снова). «Огонь!» →
+ * собственный выход `testModifiers: [{ source: 'fireOrder', value }]` — единственный элемент,
+ * `value = max(bonus) + tracer` (D-123 «а» — только лучший применимый грант целиком; трассеры
+ * [Ц31] — прибавка стрелка, проверяется в момент теста по заряженному магазину
+ * `ammo-special.mjs`); это не вход `attackTestModifiers` ACTIONS п. 4 — вызывающая сторона
+ * кладёт список рядом, сумму и предел ±60 считает один раз `OW-CORE-DIFFICULTY` (D-016).
+ * «В бой!» → `grants` для входа CIRCUMSTANCES п. 4.4 — только тесты против `opponent` (B-027);
+ * прибавка владельца (`meleeBonus` п. 3) — модификатор `{ source: 'intoTheFray', value }`,
+ * лучший из применимых (по аналогии с D-123 «а»), к тестам Ближнего боя против `opponent`.
+ * @rule OW-COMBAT-ORDERS
+ * @param {object} p `{ grants, contacts, testKind?, testIndex?, opponent?, mag?, tracer? }`
+ * @param {Array<object>} p.grants хранимые гранты (`fireOrder`, `outnumberFloor`)
+ * @param {Object<string, {distance: number, solidBarrier?: boolean, rangeMods?: Array}>} p.contacts
+ *   исполнитель → вход `inContact` на момент теста
+ * @param {'ranged'|'melee'} [p.testKind] вид теста: ДБ («Огонь!») или ББ («В бой!»); прочие — гранты без модификаторов
+ * @param {number} [p.testIndex] номер слота действия теста в ходе персонажа; «Огонь!» применяется
+ *   к тестам, начатым после `afterIndex` (D-110 «б», не только атака)
+ * @param {string} [p.opponent] противник теста (цель атаки или состязательного; атакующий — для «Парирования»)
+ * @param {object|null} [p.mag] заряженный магазин оружия теста (`special` — OW-COMBAT-AMMO п. 0)
+ * @param {boolean} [p.tracer] готовый признак трассирующих боеприпасов этого теста [Ц31]
+ * @returns {{testModifiers: Array<{source: string, value: number}>, grants: Array<object>}}
+ * @throws {RangeError} невалидные гранты, `testIndex`, `bonus`/`meleeBonus`
+ */
+export function applicableOrders(p = {}) {
+  const grants = p.grants ?? [];
+  if (!Array.isArray(grants)) fail("grants — массив");
+  if (p.testIndex !== undefined) isInt(p.testIndex, "testIndex", 0); // номер слота действия теста
+  const contacts = p.contacts ?? {};
+  if (!contacts || typeof contacts !== "object" || Array.isArray(contacts)) fail("contacts — объект {executor: вход inContact}");
+  const inContactNow = (executorId) => {
+    const c = contacts[executorId];
+    return c !== undefined ? inContact(c) : false; // D-112 «б»: контакт в момент теста
+  };
+  const fires = [];
+  const frays = [];
+  for (const g of grants) {
+    if (!g || typeof g !== "object" || typeof g.kind !== "string") fail("grants: каждый грант — объект со строковым kind");
+    if (g.kind === "fireOrder") {
+      if (p.testKind !== "ranged") continue; // [Ц9]: ко всем тестам Дальнего боя
+      isInt(g.afterIndex, "grant.afterIndex", 0);
+      if ((p.testIndex ?? 0) < g.afterIndex) continue; // D-110 «б»: начатым после приказа
+      if (!inContactNow(g.executor)) continue; // D-112 «б»
+      fires.push(g);
+    } else if (g.kind === "outnumberFloor") {
+      isStr(g.opponent, "grant.opponent");
+      if (g.opponent !== p.opponent) continue; // B-027: только против назначенного противника
+      if (!inContactNow(g.executor)) continue; // D-112 «б»
+      frays.push(g);
+    }
+  }
+  const out = { testModifiers: [], grants: frays };
+  if (fires.length > 0) {
+    const best = Math.max(...fires.map((g) => isInt(g.bonus, "grant.bonus", 0))); // D-123 «а»
+    const tracer = (p.tracer === true || magIsTracer(p.mag ?? null)) ? TRACER_BONUS : 0; // [Ц31], Q-161
+    out.testModifiers.push({ source: "fireOrder", value: best + tracer });
+  }
+  if (p.testKind === "melee" && frays.length > 0) {
+    const best = Math.max(...frays.map((g) => isInt(g.meleeBonus ?? 0, "grant.meleeBonus", 0)));
+    if (best > 0) out.testModifiers.push({ source: "intoTheFray", value: best }); // п. 3 [Ц20][Ц22][Ц26]
+  }
+  return out;
+}
+
+/**
+ * Число исполнителей «Огня!» этого хода — вход таланта «Залп лазганов» (+1 за товарища, макс. +3)
+ * [Ц30] и данных владельцев; считают вызывающие карточки.
+ * @rule OW-COMBAT-ORDERS
+ * @param {Array<object>} grants гранты ORDERS
+ * @returns {number}
+ * @throws {RangeError} `grants` не массив
+ */
+export function fireOrderCount(grants) {
+  if (!Array.isArray(grants)) fail("grants — массив");
+  return grants.filter((g) => g?.kind === "fireOrder").length;
+}
+
+/* ───────────── п. 4: «В укрытие!» ───────────── */
+
+/**
+ * Защита товарища в момент попадания (п. 4 [Ц11]): приказ «В укрытие!» защищает **со следующего
+ * раунда** (`takeCoverFrom`), ратлинг под `hiding: 'scene'` — с раунда после того, как вжался
+ * [Ц23]. Выход — вход `comrade` маршрута `OW-COMBAT-ARMOUR` п. 7 (`resolveArmourHit`: не ранен
+ * при `raw ≤ K + coverAP`, `coverAP` — текущие ОБ укрытия, D-041/D-047/D-053); K = 3, у ратлинга 6
+ * (ревью Q-096) — данные товарища, проверяет `armour.mjs`. Без приказа — `takeCover: false` [Ц17].
+ * @rule OW-COMBAT-ORDERS
+ * @param {object} comrade `{ inCover?, takeCover?, takeCoverFrom?, hiding? }`
+ * @param {number} round текущий раунд
+ * @returns {boolean} идёт ли попадание по маршруту укрытия п. 7
+ * @throws {RangeError} `round` не целое ≥ 1
+ */
+export function takeCoverNow(comrade, round) {
+  isInt(round, "round", 1);
+  if (!comrade || typeof comrade !== "object") fail("comrade должен быть объектом");
+  if (comrade.takeCover === true) return true; // уже действует (со следующего раунда приказа)
+  if (comrade.inCover === true && comrade.takeCoverFrom !== undefined && round >= comrade.takeCoverFrom) return true;
+  return false;
+}
+
+/**
+ * Конец защиты при перемещении (п. 4, D-110 «а»): любое перемещение товарища (следование
+ * CONTACT п. 3, «Движение», «Бег» и т. п.) снимает `inCover` и `takeCover`; приказы без
+ * перемещения защиту сохраняют; повтор — новым приказом. Ратлинг под `hiding: 'scene'`
+ * не снимается — состояние держит владелец [Ц23].
+ * @rule OW-COMBAT-ORDERS
+ * @param {object} comrade состояние товарища
+ * @returns {object} обновлённое состояние (новый объект)
+ * @throws {RangeError} `comrade` не объект
+ */
+export function endCoverByMove(comrade) {
+  if (!comrade || typeof comrade !== "object" || Array.isArray(comrade)) fail("comrade должен быть объектом");
+  if (comrade.hiding === "scene") return { ...comrade }; // [Ц23] перемещением не снимается
+  return { ...comrade, inCover: false, takeCover: false, takeCoverFrom: undefined };
+}
+
+/**
+ * Ратлинг вжался в землю (п. 4, [Ц23]): раненый ратлинг + провал Простой (+10) теста
+ * «Командования» персонажа — как под «В укрытие!» (`inCover`, защита с проверки —
+ * `takeCoverFrom = round + 1`) и `hiding: 'scene'` до конца сцены: иные приказы — отказ,
+ * перемещением не снимается. Успех теста или не-ратлинг — без изменений.
+ * @rule OW-COMBAT-ORDERS
+ * @param {object} p `{ comrade, commandRoll, commandValue, round }`
+ * @param {object} p.comrade состояние товарища-ратлинга (`type: 'ratling'`, `state`)
+ * @param {number} p.commandRoll к100 персонажа
+ * @param {number} p.commandValue значение «Командования» персонажа
+ * @param {number} p.round текущий раунд
+ * @returns {object} обновлённое состояние товарища (новый объект)
+ * @throws {RangeError} невалидный бросок, «Командование» или раунд
+ */
+export function ratlingHiding(p = {}) {
+  const c = p.comrade;
+  if (!c || typeof c !== "object" || Array.isArray(c)) fail("comrade должен быть объектом");
+  if (c.type !== "ratling" || c.state !== "wounded") return { ...c }; // [Ц23]: только раненый ратлинг
+  const target = testTarget(isInt(p.commandValue, "commandValue", 0, 100), [COMMAND_TEST_MOD]).target;
+  const t = resolveRolledTest(isInt(p.commandRoll, "commandRoll", 1, 100), target);
+  if (t.success) return { ...c };
+  isInt(p.round, "round", 1);
+  return { ...c, hiding: "scene", inCover: true, takeCover: false, takeCoverFrom: p.round + 1 };
+}
+
+/* ───────────── п. 5: обстоятельства ───────────── */
+
+/**
+ * Страх товарища (п. 5, [Ц5]–[Ц6]): товарищ не проходит тестов страха — результат как у
+ * персонажа; по Таблице 9-5 «Шок» товарищ всегда получает 81–00 (паника, бегство) до конца
+ * боя или приказа, снимающего страх (снимающий приказ — карточки специальностей, п. 2.6/5.5
+ * OW-COMBAT-SUPPRESSION). Невосприимчивый к страху товарищ не проваливает и действует, даже
+ * если персонаж под страхом [Ц6].
+ * @rule OW-COMBAT-ORDERS
+ * @param {object} p `{ pcPassed, fearImmune? }`
+ * @param {boolean} p.pcPassed прошёл ли тест страха персонаж
+ * @param {boolean} [p.fearImmune=false] у товарища невосприимчивость к страху [Ц6]
+ * @returns {{acts: boolean, panic: boolean, shockRow: string|null}} `shockRow: '81-00'` — при панике
+ * @throws {RangeError} флаги не boolean
+ */
+export function comradeFear(p = {}) {
+  isBool(p.pcPassed, "pcPassed");
+  const fearImmune = isBool(p.fearImmune ?? false, "fearImmune");
+  if (fearImmune) return { acts: true, panic: false, shockRow: null }; // [Ц6]
+  return { acts: p.pcPassed, panic: !p.pcPassed, shockRow: p.pcPassed ? null : "81-00" }; // [Ц5]
+}
+
+/**
+ * Безумие и порча товарища за раунд (п. 5, [Ц7], D-110 «в»): очки не учитываются; получившие
+ * **за один раунд** ≥ 10 безумия **или** ≥ 10 порчи (раздельно) умирают; меньше — без эффекта.
+ * @rule OW-COMBAT-ORDERS
+ * @param {object} p `{ insanity, corruption }` — очки, полученные за один раунд (не накопленные)
+ * @returns {{dead: boolean}}
+ * @throws {RangeError} очки не целые ≥ 0
+ */
+export function comradeResolveRound(p = {}) {
+  const insanity = isInt(p.insanity ?? 0, "insanity", 0);
+  const corruption = isInt(p.corruption ?? 0, "corruption", 0);
+  return { dead: insanity >= 10 || corruption >= 10 }; // D-110 «в», раздельно
+}
+
+/* ───────────── п. 6: задачи ───────────── */
+
+/**
+ * Задача товарища (п. 6, [Ц12]–[Ц14]): раунды назначает Мастер; каждый дополнительный товарищ
+ * (в т. ч. чужой) сокращает на один раунд — `max(1, N − helpers)` [Ц13]; только простые задачи:
+ * требующая теста Средней (+0) или труднее (`testMod ≤ 0`) — `TASK_TOO_HARD` [Ц14].
+ * @rule OW-COMBAT-ORDERS
+ * @param {object} p `{ rounds, helpers?, testMod? }`
+ * @param {number} p.rounds раунды, назначенные Мастером (≥ 1)
+ * @param {number} [p.helpers=0] дополнительные товарищи-помощники
+ * @param {number} [p.testMod] модификатор сложности требуемого задачей теста; отсутствие — теста нет
+ * @returns {{ok: boolean, code?: 'TASK_TOO_HARD', rounds?: number}}
+ * @throws {RangeError} невалидные `rounds`, `helpers`, `testMod`
+ */
+export function comradeTask(p = {}) {
+  const rounds = isInt(p.rounds, "rounds", 1);
+  const helpers = isInt(p.helpers ?? 0, "helpers", 0);
+  if (p.testMod !== undefined) {
+    if (typeof p.testMod !== "number" || !Number.isFinite(p.testMod)) fail(`testMod должен быть числом: ${p.testMod}`);
+    if (p.testMod <= 0) return { ok: false, code: "TASK_TOO_HARD" }; // [Ц14]
+  }
+  return { ok: true, rounds: Math.max(1, rounds - helpers) }; // [Ц13]
+}
+
+/* ───────────── п. 7: состояния и исцеление ───────────── */
+
+/**
+ * Может ли товарищ бежать (п. 7, [Ц15]): раненый обычный (`wounded`) и тяжело раненый огрин или
+ * сервитор-преторианец (`heavilyWounded`) не могут бежать; `lightlyWounded` — без ограничений
+ * (ЩЧ с. 97–98). Переходы состояний ведут владельцы через `OW-COMBAT-DOUBLES-COMRADE`.
+ * @rule OW-COMBAT-ORDERS
+ * @param {object} comrade `{ state }`
+ * @returns {boolean}
+ * @throws {RangeError} `comrade` не объект
+ */
+export function canRun(comrade) {
+  if (!comrade || typeof comrade !== "object" || Array.isArray(comrade)) fail("comrade должен быть объектом");
+  return comrade.state !== "wounded" && comrade.state !== "heavilyWounded"; // [Ц15]
+}
+
+/**
+ * Исцеление раненого товарища (п. 7, [Ц16], D-110 «г»): здоров через `HEAL_DAYS` = 7 дней после
+ * ранения; **один** трудный (−10) тест «Медики» на ранение (модификатор `MEDICAE_MOD`): успех
+ * сокращает срок на ступени (`dos`), 0 или меньше — здоров сразу; провал — без изменений;
+ * повторный тест на то же ранение — `ALREADY_TREATED`. Попадания по товарищу и переходы
+ * состояний — `doubles-comrade.mjs` (`applyComradeHit`).
+ * @rule OW-COMBAT-ORDERS
+ * @param {object} p `{ healDays?, dos, treated? }`
+ * @param {number} [p.healDays=7] остаток дней с момента ранения
+ * @param {number} p.dos ступени успеха теста «Медики» (0 — провал)
+ * @param {boolean} [p.treated=false] на это ранение тест уже был
+ * @returns {{ok: boolean, code?: 'ALREADY_TREATED', healDays: number, healthy: boolean, treated: boolean}}
+ * @throws {RangeError} невалидные `healDays`, `dos`
+ */
+export function healWound(p = {}) {
+  const healDays = isInt(p.healDays ?? HEAL_DAYS, "healDays", 0);
+  const dos = isInt(p.dos, "dos", 0);
+  if (p.treated === true) return { ok: false, code: "ALREADY_TREATED", healDays, healthy: false, treated: true }; // D-110 «г»
+  if (dos < 1) return { ok: true, healDays, healthy: false, treated: true }; // провал — без изменений
+  const left = Math.max(0, healDays - dos); // успех: − ступени [Ц16]
+  return { ok: true, healDays: left, healthy: left <= 0, treated: true }; // ≤ 0 — здоров сразу
+}

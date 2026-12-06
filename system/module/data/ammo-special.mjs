@@ -317,6 +317,23 @@ export function vsMachineRaw(raw, p = {}) {
 }
 
 /**
+ * Заряжен ли трассирующий магазин (п. 0, [Ц13]; ORDERS п. 2, ревью Q-161): магазин с примесью
+ * трассеров считается трассирующим (вывод) — поле `special` = 'tracer'. Проверяется в момент
+ * теста и только для **заряженного** магазина: запасной магазин трассеров в снаряжении не
+ * считается (ORDERS п. 2).
+ * @rule OW-COMBAT-AMMO-SPECIAL
+ * @rule OW-COMBAT-ORDERS
+ * @param {object|null} [mag] заряженный магазин оружия (OW-COMBAT-AMMO п. 0, поле `special`)
+ * @returns {boolean}
+ * @throws {RangeError} `mag` не объект и не null/undefined
+ */
+export function magIsTracer(mag) {
+  if (mag === undefined || mag === null) return false;
+  if (!isObj(mag)) fail(`mag должен быть объектом магазина или null: ${mag}`);
+  return mag.special === "tracer";
+}
+
+/**
  * Моды тестов `OW-COMBAT-FIRE` от боеприпаса (п. 2, [Ц14]): `igniteMod` — к тесту на возгорание
  * (алхимический прометий −10); `wpMods` — список к тесту Силы Воли горящего (алхимический прометий
  * −20 — `burningTurn` вход `wpMods`). Без боеприпасных модов — нули/пустой список.
