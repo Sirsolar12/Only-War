@@ -435,6 +435,7 @@ test("OW-COMBAT-JAMS #48–53: стаб-оружие, «Символ свято�
     turnState: {},
     comradeDistance: 4,
     comradeHears: true,
+    sameSquad: true, // п. 4 (Q-147): входы order обязательны
   });
   chk(c51, { ok: true, jammed: false, loaded: 0, needsReload: true }, "51: приказ — без теста");
   const c52 = clearJam({
@@ -444,6 +445,7 @@ test("OW-COMBAT-JAMS #48–53: стаб-оружие, «Символ свято�
     turnState: {},
     comradeDistance: 6,
     comradeHears: true,
+    sameSquad: true, // п. 4 (Q-147): входы order обязательны
   });
   assert.deepEqual(c52, { ok: false, code: "REQUIREMENT" }, "52: товарищ дальше 5 м");
   const c53 = clearJam({
@@ -668,4 +670,40 @@ test("OW-COMBAT-JAMS #72–72a: техника с нейтральными вх�
     { forcedMiss: true, jammed: false }, "72a (best): защищённый результат — 0 попаданий, BURST-HITS не вызывается");
   chk(R({ kind: "burst", roll: 94, testSuccess: ok(120, 94), weapon: autogun, grants: { holyOilShotsLeft: 30 }, ammoSpent: 3 }),
     { forcedMiss: true, jammed: false, holyOilShotsLeft: 27 }, "72a (масло)");
+});
+
+/* ───────────── ревью Q-147/Q-152: качество ББ, снятие приказом (кейсы 73, 74, 74a) ───────────── */
+
+test("OW-COMBAT-JAMS #73: качество (шаги 1–3) — только дистанционное; факел ББ best перегревается, плазменный пистолет best — нет [Ц8], п. 1", () => {
+  // факел: ББ («Перегревающееся») высшего качества, атака ББ, бросок 92 → перегрев (шаги 1–3 пропущены)
+  chk(R({ kind: "melee", roll: 92, weapon: { ...torch, quality: "best" } }),
+    { overheat: true, jammed: false, poweredFailure: false }, "73: перегрев (качество к ББ не применяется, шаги 1–3 пропущены)");
+  assert.deepEqual(effectiveJamTraits({ overheats: true, quality: "best", melee: true }).neverOverheat, false,
+    "73: neverOverheat у ББ не ставится (resolveJam с kind: melee передаёт признак сам)");
+  // то же дистанционное оружие с «Перегревающимся» высшего качества (плазменный пистолет), бросок 92 → перегрева нет
+  chk(R({ kind: "single", roll: 92, testSuccess: ok(120, 92), weapon: { id: "плазменный пистолет", overheats: true, quality: "best" } }),
+    { overheat: false, jammed: false, forcedMiss: false }, "73: перегрева нет (neverOverheat)");
+});
+
+test("OW-COMBAT-JAMS #74: снятие приказом — sameSquad обязателен: true → ok, false → REQUIREMENT, отсутствует → RangeError [Ц20], п. 4", () => {
+  const jammedM36 = { id: "лазган М36", jammed: true, jam: jamAttack("лазган М36"), seized: false, loaded: 30 };
+  chk(clearJam({ method: "order", weapon: { ...jammedM36 }, comradeDistance: 4, comradeHears: true, sameSquad: true }),
+    { ok: true, jammed: false, jam: null, loaded: 0, needsReload: true }, "74: sameSquad true — ok");
+  assert.deepEqual(clearJam({ method: "order", weapon: { ...jammedM36 }, comradeDistance: 4, comradeHears: true, sameSquad: false }).code,
+    "REQUIREMENT", "74: sameSquad false — REQUIREMENT");
+  assert.throws(() => clearJam({ method: "order", weapon: { ...jammedM36 }, comradeDistance: 4, comradeHears: true }), RangeError,
+    "74: без sameSquad — RangeError");
+});
+
+test("OW-COMBAT-JAMS #74a: order — расстояние до владельца оружия, слышимость отдающего приказ [Ц20] (ЩЧ с. 89–90), п. 4", () => {
+  const jammedM36 = { id: "лазган М36", jammed: true, jam: jamAttack("лазган М36"), seized: false, loaded: 30 };
+  // товарищ машиноведа в 4 м от гвардейца, слышит машиноведа, но не гвардейца → ok, без теста
+  chk(clearJam({ method: "order", weapon: { ...jammedM36 }, comradeDistance: 4, comradeHears: true, sameSquad: true }),
+    { ok: true, jammed: false }, "74a: слышит машиноведа (не владельца) — ok, без теста");
+  assert.deepEqual(clearJam({ method: "order", weapon: { ...jammedM36 }, comradeDistance: 4, comradeHears: false, sameSquad: true }).code,
+    "REQUIREMENT", "74a: слышит гвардейца, но не машиноведа — REQUIREMENT");
+  assert.deepEqual(clearJam({ method: "order", weapon: { ...jammedM36 }, comradeDistance: 5, comradeHears: true, sameSquad: true }).ok,
+    true, "74a: владелец ровно в 5 м — ok");
+  assert.deepEqual(clearJam({ method: "order", weapon: { ...jammedM36 }, comradeDistance: 5.01, comradeHears: true, sameSquad: true }).code,
+    "REQUIREMENT", "74a: 5,01 м — REQUIREMENT");
 });

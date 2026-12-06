@@ -93,7 +93,7 @@ function assertWeapon(w) {
   if (w.acid === true && !EXPLOSIVE.includes(w.explosive)) fail("acid без explosive — ошибка данных («Железоточец» — тип снаряда)");
   if (w.sprayJamFaces !== undefined && w.sprayJamFaces !== null
     && !(Array.isArray(w.sprayJamFaces) && w.sprayJamFaces.length === 2 && w.sprayJamFaces[0] === 8 && w.sprayJamFaces[1] === 9)) {
-    fail("weapon.sprayJamFaces — null (по умолчанию) или [8, 9] (чёрное прометий)");
+    fail("weapon.sprayJamFaces — null (по умолчанию) или [8, 9] (чёрный прометий)");
   }
   if (w.explosive != null) {
     if (w.ammoProfile === undefined || w.ammoProfile === null) fail("explosive: нужен ammoProfile — полный профиль заряженного снаряда (п. 2.5)");
@@ -137,13 +137,13 @@ function assertTraitChanges(list) {
 /**
  * Действующие флаги осечки (п. 1). Особенность у оружия только одна [Ц34]: шаги строго по порядку —
  * профиль режима и выданное до качества (шаги 0–0а, «А ну работай!» до качества, D-064 [Ц36]) →
- * качество poor/good/best [Ц6][Ц7][Ц8] → изменения после качества (`traitChanges`, батарея из огня
+ * качество poor/good/best [Ц6][Ц7][Ц8] — только у дистанционного оружия (`weapon.melee: true` — шаги 1–3 пропускаются, Q-147/кейс 73) → изменения после качества (`traitChanges`, батарея из огня
  * [Ц35]; снятое качеством не восстанавливается) → «осечка при каждом промахе» от грантов [Ц15].
  * Одновременно reliable и unreliable после шагов 0–5 — ошибка данных.
  * @rule OW-COMBAT-JAMS
  * @see Only War — Книга правил/06 Арсенал/05 Качество снаряжения.md — с. 162–163: низкое/хорошее/высшее качество
  * @see Only War — Книга правил/14 Часто задаваемые вопросы/Часто задаваемые вопросы.md — с. 397: особенность всегда одна
- * @param {object} weapon `{ reliable, unreliable, quality, ... }` — профиль режима и итоговое качество
+ * @param {object} weapon `{ reliable, unreliable, quality, melee, ... }` — профиль режима и итоговое качество
  * @param {object} [grants] `{ makeItWork, jamOnMiss, ... }`
  * @param {Array<{op: 'remove'|'add'|'degrade', trait?: 'reliable'|'unreliable', source?: string}>} [traitChanges]
  * @returns {{reliable: boolean, unreliable: boolean, jamOnMiss: boolean, neverJam: boolean, neverOverheat: boolean}}
@@ -154,6 +154,7 @@ export function effectiveJamTraits(weapon, grants = {}, traitChanges = []) {
   const g = assertGrants(grants);
   assertTraitChanges(traitChanges);
   for (const k of ["reliable", "unreliable"]) optBool(weapon[k], `weapon.${k}`);
+  optBool(weapon.melee, "weapon.melee"); // признак оружия ББ; resolveJam с kind: 'melee' передаёт его сам
   if (weapon.quality !== undefined && !QUALITIES.includes(weapon.quality)) fail(`weapon.quality: ${weapon.quality}`);
   let reliable = weapon.reliable ?? false; // шаг 0: профиль режима и выданное до качества
   let unreliable = weapon.unreliable ?? false;
@@ -162,7 +163,10 @@ export function effectiveJamTraits(weapon, grants = {}, traitChanges = []) {
   let neverOverheat = false;
   if (g.makeItWork === true) unreliable = false; // шаг 0а: «А ну работай!» до качества (D-064)
   const quality = weapon.quality ?? "common";
-  if (quality === "poor") { // шаг 1
+  if (weapon.melee === true) {
+    // шаги 1–3 пропускаются: у оружия ближнего боя качество на осечки не влияет
+    // (у силового или огненного оружия ББ высшего качества перегрев действует как обычно; Q-147, кейс 73)
+  } else if (quality === "poor") { // шаг 1
     if (unreliable) jamOnMiss = true;
     else if (reliable) { reliable = false; unreliable = true; } // D-061
     else unreliable = true;
@@ -278,7 +282,7 @@ export function resolveJam(ctx) {
   const ammoSpent = ctx.ammoSpent ?? (kind === "melee" ? 0 : 1);
   intGte(ammoSpent, "ammoSpent", 0);
   const oilStart = grants.holyOilShotsLeft ?? 0; // остаток защиты маслом на начало атаки (п. 2.3)
-  const traits = effectiveJamTraits(weapon, grants, ctx.traitChanges ?? []);
+  const traits = effectiveJamTraits(kind === "melee" ? { ...weapon, melee: true } : weapon, grants, ctx.traitChanges ?? []);
   const out = {
     jammed: false, jam: null, forcedMiss: false, noDamage: false, overheat: false, fatigue: 0,
     ammoLostNow: null, dud: null, detonation: null, itemLost: false, destroyed: false, seized: false,
@@ -297,7 +301,7 @@ export function resolveJam(ctx) {
   // п. 2.2: сырая осечка
   let jamRaw;
   if (kind === "spray") {
-    const faces = weapon.sprayJamFaces ?? [9]; // «живая» 9; чёрное прометий — 8 и 9 даже у «Надёжного» (D-070) [Ц38]
+    const faces = weapon.sprayJamFaces ?? [9]; // «живая» 9; чёрный прометий — 8 и 9 даже у «Надёжного» (D-070) [Ц38]
     jamRaw = (weapon.sprayJamFaces != null || traits.reliable !== true) && ctx.sprayDice.some((x) => faces.includes(x));
   } else {
     let threshold = traits.reliable ? RELIABLE_JAM : traits.unreliable ? UNRELIABLE_JAM : kind === "burst" ? BURST_JAM : SINGLE_JAM;
@@ -456,7 +460,7 @@ export function canAttackWith(weapon, round) {
  * `jammed: true` без сохранённой осечки `jam` — ошибка данных. Методы: `standard` (полное, тест, после
  * провала — `ALREADY_TRIED`) [Ц1], `ritual` («Ритуал освобождения», частичное, тест, раз в раунд, `canTouch`)
  * [Ц16], `symbol` («Символ святости», свободное в момент осечки, тест, первая за сессию) [Ц21],
- * `order` (приказ «Чти оружие своё», без теста, товарищ ≤ 5 м и слышит) [Ц20], `oil` (масло, полное,
+ * `order` (приказ «Чти оружие своё», без теста, `sameSquad` обязателен, товарищ ≤ 5 м от владельца оружия и слышит отдающего приказ) [Ц20] (Q-147/Q-152), `oil` (масло, полное,
  * без теста, защита заканчивается) [Ц22]. Успех: осечка снята; боезапас по `jam.ammoLossOnClear`
  * (`all` — магазин в негодность, `none` — остаётся); «Знаток стаб-оружия» — один патрон и перезарядка
  * свободным [Ц17]. Провал теста — оружие остаётся заклинившим [Ц1].
@@ -465,7 +469,7 @@ export function canAttackWith(weapon, round) {
  * @see Only War — Книга правил/05 Таланты и особенности/Таланты/Ритуал освобождения (Technical Khock).md — частичное действие
  * @see Only War — Дополнения/Молот Императора/03 Правила войны/19 Улучшения оружия.md — «Символ святости»
  * @see Only War — Дополнения/Щит Человечества/03 Пламя битвы/04 Приказы машиноведов.md — приказ «Чти оружие своё»
- * @param {object} ctx `{ method, weapon: { id, jammed, jam, seized, loaded, stub }, grants?, turnState?, testSuccess?, canTouch?, atJamMoment?, comradeDistance?, comradeHears? }`
+ * @param {object} ctx `{ method, weapon: { id, jammed, jam, seized, loaded, stub }, grants?, turnState?, testSuccess?, canTouch?, atJamMoment?, comradeDistance?, comradeHears?, sameSquad? }`
  * @returns {{ok: boolean, code?: string, jammed?: boolean, jam?: object|null, loaded?: number, needsReload?: boolean,
  *   freeReload?: boolean, holyOilShotsLeft?: number|null, symbolUsedThisSession?: true, action?: {type: string, subtypes: string[]}|null}}
  * @throws {RangeError} ошибки данных (`jammed: true` без `jam` и др.)
@@ -487,6 +491,9 @@ export function clearJam(ctx) {
   for (const k of ["standardTriedThisTurn", "ritualUsedThisRound", "symbolUsedThisSession"]) optBool(turnState[k], `turnState.${k}`);
   const needsTest = method === "standard" || method === "ritual" || method === "symbol";
   if (needsTest && typeof ctx.testSuccess !== "boolean") fail(`testSuccess (boolean) обязателен для метода ${method}`);
+  if (method === "order" && typeof ctx.sameSquad !== "boolean") {
+    fail("sameSquad (boolean) обязателен для метода order — оружие своё или бойца своего отделения (Q-147, кейс 74)");
+  }
 
   if (weapon.jammed !== true) return { ok: false, code: "NOT_JAMMED" };
   if (weapon.seized === true) return { ok: false, code: "SEIZED" }; // снятие осечки недоступно [Ц23]
@@ -505,8 +512,8 @@ export function clearJam(ctx) {
       return { ok: false, code: "REQUIREMENT" }; // символ на оружии, момент осечки, первая за сессию [Ц21]
     }
   } else if (method === "order") {
-    if (!Number.isFinite(ctx.comradeDistance) || ctx.comradeDistance > ORDER_RANGE || ctx.comradeHears !== true) {
-      return { ok: false, code: "REQUIREMENT" }; // товарищ не дальше 5 м и слышит [Ц20]
+    if (ctx.sameSquad !== true || !Number.isFinite(ctx.comradeDistance) || ctx.comradeDistance > ORDER_RANGE || ctx.comradeHears !== true) {
+      return { ok: false, code: "REQUIREMENT" }; // своё отделение [Ц20]; товарищ не дальше 5 м от владельца оружия и слышит отдающего приказ (Q-152, кейс 74a)
     }
   } else if (method === "oil") {
     action = { type: "full", subtypes: ["misc"] }; // нанесение масла — полное действие [Ц22]

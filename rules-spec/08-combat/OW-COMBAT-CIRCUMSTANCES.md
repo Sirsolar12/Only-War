@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-CIRCUMSTANCES
 title: Боевые условия — полосы дистанции, допустимость атаки, вовлечённость, модификаторы условий к тестам ББ/ДБ/избегания, беспомощная цель
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-062 / ревью 4, PASS на c180a75, 2026-12-05"
-code: []
-tests: []
+code: [system/module/data/circumstances.mjs]
+tests: [tests/rules/circumstances.test.mjs]
 depends: [OW-CORE-DIFFICULTY, OW-CORE-AUTO-SUCCESS-FAILURE, OW-COMBAT-ACTIONS, OW-COMBAT-DAMAGE, OW-COMBAT-EVASION, OW-COMBAT-MANOEUVRES, OW-COMBAT-UNARMED-GRAPPLE, OW-COMBAT-SUPPRESSION, OW-COMBAT-TWO-WEAPON, OW-COMBAT-ARMOUR]
 keywords: [в упор, короткой дистанции, дальней дистанции, дальнюю дистанцию, сверхдальн, беззаботн, беспомощн, господствующ, численного превосходства, численное превосходство, численным превосходством, численном превосходстве, вовлечен в ближний бой, вовлечены в ближний бой, вовлеченным в ближний бой, вовлеченной в ближний бой, находящиеся в ближнем бою, в темноте, полностью скрыт, размер цели, дымк]
 reviewed:
@@ -492,3 +492,5 @@ reviewed:
 - Беспомощность — автоуспех **только ББ**, ступени = бонус ББ [Ц17].
 - Темнота: ББ −20, ДБ **−30**; туман: только ДБ −20 [Ц28][Ц29].
 - Численное превосходство: вдвое +10, **втрое +20** [Ц21].
+
+**Код** (фаза 4, C-013): `system/module/data/circumstances.mjs` — `rangeBand` (п. 1: геометрия полос с границами «менее половины»/«более чем», `pbLimit = range/2 < 3 ? 1 : 2`, грант `rangeShift` ратлингов, `pistolInMelee`/`traitBand` («Разброс» пистолета в ближнем бою — в упор для особенности) / `shortRange` для PEN «Мельты»), `attackPermission` (п. 2: `NOT_ENGAGED` / `canMeleeTarget` с целью без сознания рядом (ревью Q-119, D-118 «г») / `ENGAGED_RANGED` с грантом «Бич Божий» / `OUT_OF_RANGE`), `engaged`/`isEngaged`/`meleeParticipants` (п. 3: враждебность+смежность+оба в сознании, выходы для других карточек), `circumstanceModifiers` (п. 4: дистанция без `pistolInMelee` и `pointBlank` −30/+30 не +40, беззаботность +30 с подавлением по `surpriseBonusApplied` (Q-136, D-080 «в»), оглушённая +20, сбитая с ног ±10 кроме `traitBand = pointBlank`, размер по Таблице 5-6 только атакам (D-080 «б»), −20 стрельба в ближний бой с отменами (D-080 «д»), туман/полутьма −20 одним условием, полностью скрыта −30, темнота −20/−30 с грантами видимости (Ночное зрение [Ц40], тепловизор [Ц41], «Бой вслепую» — только meleeAttack [Ц39]), погода `weatherValue` по умолчанию −20, местность −10/−30 на ББ и уклонение (одно условие), высота +10, сбит сам −10/−20, «Скрытность» +20/+10, численное превосходство +10/+20 с `outnumberFloor` («В бой!») и отменой `denyOutnumber` («Мастер рукопашной», «Два бойца»), признак `outnumbered` (D-082 «а»); п. 5: беспомощная цель — `forced = {success, degrees: max(1, wsBonus)}` (D-082 «б»), `damageRolls: 2` для попаданий (D-080 «е»)), `resolveOpposedVsHelpless` (п. 5, адаптер ревью 2: без вызова `resolveOpposed`, полная ничья → `gmDecision`; форма передачи в MANOEUVRES — ревью 3). Тесты `tests/rules/circumstances.test.mjs` — кейсы 1–35 (включая 5/5a/5b, 10a/b, 13a, 21a, 32a/b/c) дословно, 48 тестов; npm test 386/386.

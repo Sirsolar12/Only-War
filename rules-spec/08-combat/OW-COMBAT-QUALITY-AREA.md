@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-QUALITY-AREA
 title: Особенности оружия по площади и дистанции — «Взрыв (X)», «Распыляющее», «Дымовое (X)», «Электромагнитное (X)», «Разброс»
-status: draft
+status: verified
 phase: 4
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-159 / закрывающее ревью, PASS на ebe543d, 2026-12-06"
 code: []
 tests: []
 depends: [OW-COMBAT-DAMAGE, OW-COMBAT-QUALITY-DAMAGE, OW-COMBAT-HIT-LOCATION, OW-COMBAT-ARMOUR, OW-COMBAT-EVASION, OW-COMBAT-RIGHTEOUS-FURY, OW-COMBAT-JAMS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-ACTIONS, OW-COMBAT-FATIGUE, OW-CORE-DIFFICULTY, OW-CORE-MOVEMENT]
