@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-INITIATIVE
 title: Структура боя — раунды, инициатива, порядок ходов, внезапность
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-161 / закрывающее ревью ebe543d + Q-170 / проверка правок, PASS_WITH_NOTES на 71cfdeb (номер кейса исправлен аналитиком), 2026-12-06"
-code: []
-tests: []
+code: [system/module/data/initiative.mjs]
+tests: [tests/rules/initiative.test.mjs]
 depends: [OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-CHAR-FATE, OW-CORE-CHAR-BONUS]
 keywords: [инициатив]
 reviewed:
@@ -157,6 +157,8 @@ reviewed:
 - `OW-COMBAT-ACTIONS` — бюджет действий, `surprisedThisRound`, `surpriseExempt`; `OW-COMBAT-ACTIONS` п. 4.6 — +30 по захваченным; `OW-COMBAT-CIRCUMSTANCES` — `surpriseBonusApplied` (без второго +30 за беззаботность); `OW-CHAR-FATE` — `roll = 10`; `OW-CORE-CHAR-BONUS` — бонусы характеристик.
 - Эффекты со сроком «до конца раунда» в других карточках — снимаются по п. 0.
 
+**Код** (фаза 8, C-031): `system/module/data/initiative.mjs` — `rollInitiative` (п. 2: к10, «Молниеносные рефлексы» — два броска наибольший [Ц13], очко судьбы `roll = 10` [Ц12]; `bonus`: `agBInit` = `agB` + среда — перегруз −2 [Ц17], низкая гравитация +2 [Ц18], высокая −2 не ниже 1 [Ц19] — **только** к бонусу Ловкости, замены `perB` [Ц14]/`intB` [Ц15] без поправок (вывод, кейс 8); `choose` игрока, по умолчанию наибольший (вывод); `mods[] {source, value}` — разные складываются, один источник один раз; один раз за бой — предикат без состояния, переброс только `gmReinitiative` D-121), `initiativeOrder` (п. 3: убывание `init`; ничья — больший `agBInit` (всегда Ловкость, D-111 «б») → переброс к10 до различия, `rng` обязателен; фиксировано на весь бой D-111 «в»), `adjustInitiative` (п. 3, [Ц24]: шеф −dos → пересортировка), `addParticipant` (п. 3, [Ц10]: вставка на место; место пройдено — со следующего раунда, кейс 21), `gmReinitiative` (п. 1, D-121: все перебрасывают по п. 2, новый порядок; `surprised` не пуст → `surpriseRoundNext` — дополнительный раунд внезапности, кейс 16b), `surpriseRoundActors` (п. 1, [Ц11]: пропуск по `effectiveSurprised` ACTIONS п. 2.1 — неограниченный `surpriseExempt` возвращает ход, `scope: 'meleeReactions'` — нет (Q-098, кейс 16a); `surpriseBonusApplied: true` для CIRCUMSTANCES — D-080 «в», Q-161, кейс 16d), `roomBreach` (п. 1, [Ц22][Ц23]: «Штурм помещения» — враги ниже персонажа захвачены, после броска `ORDER_NOT_ALLOWED`, кейсы 18–19), `endOfRound` (п. 0, [Ц7]: снятие `expire: 'endOfRound'`, кейс 20), `riderAndMount` (п. 2, [Ц25]). Группа NPC — общий бросок: один `roll` каждому ([Ц9], Q-098, кейсы 15/15a).
+
 ## Тест-кейсы
 Если не сказано иное: гвардеец Лов 35 (`agB` 3), без талантов, обычная гравитация.
 
@@ -208,3 +210,4 @@ reviewed:
 - **Ревью 1** (Q-098, `631ec85`): пропуск хода — по `effectiveSurprised` ACTIONS (кейс 16a); у группы NPC общий бросок, а не значение (15a); D-121 — `gmReinitiative` Мастера и дополнительный раунд внезапности (16b, 16c).
 - **Ревью 2** (Q-121): п. 2 и ловушка — исключение `gmReinitiative` (D-121); ACTIONS п. 4.6 — +30 только незахваченному атакующему.
 - **Ревью Q-161** (закрывающее, замечания): владелец +30 по захваченным — ACTIONS п. 4.6, а не CIRCUMSTANCES; CIRCUMSTANCES получает `surpriseBonusApplied`; кейс 16d (вначале ошибочно 16a — номер был занят, ревью Q-170).
+- **Код** (C-031): модуль `initiative.mjs` (9 экспортов) + 23 тест-блока (кейсы 1–23 с 15a и 16–16d; +30 проверено через `attackTestModifiers` ACTIONS п. 4.6 и `circumstanceModifiers` с `surpriseBonusApplied`, эффективная внезапность — `effectiveSurprised` ACTIONS п. 2.1).
