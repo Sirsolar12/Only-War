@@ -1,10 +1,10 @@
 ---
 id: OW-COMBAT-CRIT-RENDING
 title: Критические эффекты режущего урона — построчный разбор Таблиц 8-19…8-22 (рука, торс, голова, нога)
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-083, PASS на d820e4b, 2026-12-05"
-code: [system/module/data/crit-rows/rending.mjs, system/module/data/crit-rows.mjs]
+code: [system/module/data/crit-rows/rending.mjs]
 tests: [tests/rules/crit-rows.test.mjs]
 depends: [OW-COMBAT-CRITICAL, OW-COMBAT-FATIGUE, OW-CORE-DIFFICULTY, OW-CORE-MOVEMENT, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-DAMAGE, OW-COMBAT-ARMOUR]
 keywords: [резаного критического, режущего критического, резаный критический, режущий критический]
@@ -205,3 +205,4 @@ reviewed:
 - **Verified** (Q-083, PASS на `d820e4b`).
 - **D-118** (после ревью): 8-19/10+ — случайная цель равновероятно из персонажей в радиусе 2к10 м (кейс 4d).
 - **Код** (Q-139): строки — `system/module/data/crit-rows/rending.mjs` (данные по словарю CRITICAL п. 5; условия строк — `when`), выборка и кости — `crit-rows.mjs`; тесты — `tests/rules/crit-rows.test.mjs`. Статус остаётся `verified` до применения эффектов к персонажу.
+- **Код** (фаза 4, C-015): кейсы 4b, 4d, 7, 10 покрыты в `tests/rules/crit-rows.test.mjs` — 8-19/8 (ампутация до теста при любом исходе: провал → смерть, успех → оглушение 1к10 + кровотечение), 8-19/10+ (area `strayShot {radius: '2к10', who: 'randomInRadius', hits: 1}` — параметры цели D-118 «б»), 8-20/5 (hazard `bloodPools` `endOfCombat`, проходящий — Ag → провал: prone; Вын 35 → 32; кровотечение) и 8-20/10+ (смерть + hazard `gore` радиус 4 м, передвигающиеся — Ag → провал: prone). Розыгрыш цели выстрела и проходов по лужам — у владельца `area`/`hazard` (Мастер/карта). Все кейсы 1–22, 4a–4d покрыты — статус `implemented`.

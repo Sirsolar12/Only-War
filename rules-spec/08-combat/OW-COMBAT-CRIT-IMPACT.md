@@ -1,10 +1,10 @@
 ---
 id: OW-COMBAT-CRIT-IMPACT
 title: Критические эффекты ударного урона — построчный разбор Таблиц 8-15…8-18 (рука, торс, голова, нога)
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-084, PASS на d820e4b, 2026-12-05"
-code: [system/module/data/crit-rows/impact.mjs, system/module/data/crit-rows.mjs]
+code: [system/module/data/crit-rows/impact.mjs]
 tests: [tests/rules/crit-rows.test.mjs]
 depends: [OW-COMBAT-CRITICAL, OW-COMBAT-FATIGUE, OW-CORE-DIFFICULTY, OW-CORE-MOVEMENT, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-DAMAGE, OW-COMBAT-HIT-LOCATION]
 keywords: [ударный критический, ударного критического, ударному критическому, ударным критическим]
@@ -201,3 +201,4 @@ reviewed:
 - **Verified** (Q-084, PASS на `d820e4b`).
 - **D-118** (после ревью): 8-17/9 — штраф на 1 раунд (D-118 «а»); направление «от атакующего» в 8-15/6, 8-17/5, 8-17/6 задано текстом, D-118 «б» его не меняет.
 - **Код** (Q-139): строки — `system/module/data/crit-rows/impact.mjs` (данные по словарю CRITICAL п. 5; условия строк — `when`), выборка и кости — `crit-rows.mjs`; тесты — `tests/rules/crit-rows.test.mjs`. Статус остаётся `verified` до применения эффектов к персонажу.
+- **Код** (фаза 4, C-015): кейс 14b покрыт в `tests/rules/crit-rows.test.mjs` — три применения 8-17/10+ дают три отдельных гранта `extraAttack` (`id: 'standardAttack'`, `rangedMode: 'single'`, `outsideBudget`/`outsideLimit`, `grantSource: 'crit-8-17'`) с различными `origin.applicationId` (instance) — цепочка не ограничена (D-094 «в»). Разрешение атак по грантам — ACTIONS 53m (уже покрыто в `tests/rules/actions.test.mjs`). Все кейсы 1–20, 7a/7b, 14a, 14b покрыты — статус `implemented`.
