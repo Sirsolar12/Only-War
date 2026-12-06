@@ -84,14 +84,14 @@ test("кейс 2: атака до приказа — без бонуса (D-110 
 test("кейс 2a: исполнитель вне контакта — 45 (D-112 «б»); следование на 8 м не удаётся", () => {
   const c = comrade();
   const r = giveOrder({ order: FIRE, comrade: c, contact: { distance: 2 }, canDeliver: true, turnIndex: 0 });
-  assert.equal(followMove({ distance: 8, endDistance: 8, comrade: { turn: { actions: [] } } }).code, "NOT_IN_CONTACT"); // [Ц5]
+  assert.equal(followMove({ moveId: "move", distance: 8, endDistance: 8, comrade: { turn: { actions: [] } } }).code, "NOT_IN_CONTACT"); // [Ц5]
   assert.equal(bsTarget([r.grant], { c1: { distance: 8 } }, 1), 45);
 });
 
 test("кейс 2b: товарищ вернулся в контакт («Движение» к персонажу) — 50 (D-112 «б», CONTACT D-109 «б»)", () => {
   const c = comrade();
   const r = giveOrder({ order: FIRE, comrade: c, contact: { distance: 2 }, canDeliver: true, turnIndex: 0 });
-  const f = followMove({ distance: 2, endDistance: 2, comrade: { turn: { actions: [] } } }); // следование п. 3 CONTACT
+  const f = followMove({ moveId: "move", distance: 2, endDistance: 2, comrade: { turn: { actions: [] } } }); // следование п. 3 CONTACT
   assert.equal(f.ok, true);
   assert.equal(bsTarget([r.grant], { c1: { distance: 2 } }, 1), 50);
 });
@@ -333,6 +333,20 @@ test("кейс 21: задача на 4 раунда, 2 помощника → 2 
   assert.deepEqual(t.comrade.task, { rounds: 2, startedAt: 2 });
   assert.equal(giveOrder({ order: FIRE, comrade: t.comrade, contact: { distance: 2 }, canDeliver: true, round: 2 }).code, "COMRADE_NO_ACTIONS"); // занят задачей
   assert.equal(giveOrder({ order: FIRE, comrade: { ...t.comrade, turn: { actions: [] } }, contact: { distance: 2 }, canDeliver: true, round: 4 }).ok, true); // по истечении
+});
+
+test("кейс 21a: занятый задачей — замена задачи тем же приказом «задача», бюджет решает (Q-191)", () => {
+  const busy = { ...comrade(), task: { rounds: 4, startedAt: 3 } }; // занят задачей до раунда 6 включительно
+  // приказ «задача» не считается «иным приказом» (п. 1): прежняя задача прерывается, новая начинается сейчас
+  const t = giveOrder({ order: { id: "task", kind: "common" }, comrade: busy, contact: { distance: 2 }, canDeliver: true, task: { rounds: 4, helpers: 2 }, round: 4 });
+  assert.equal(t.ok, true, "21a: «задача» в раунде 4 при прежней задаче — ok");
+  assert.deepEqual(t.comrade.task, { rounds: 2, startedAt: 4 }, "21a: новая задача { rounds: 2, startedAt: 4 } (N = 4, 2 помощника)");
+  // тот же приказ, но ход прежней задачи уже потрачен (useSkill — полное) — бюджета нет, приказ не отдаётся
+  const noBudget = giveOrder({ order: { id: "task", kind: "common" }, comrade: { ...busy, turn: { actions: [{ id: "useSkill", type: "full" }] } },
+    contact: { distance: 2 }, canDeliver: true, task: { rounds: 4, helpers: 2 }, round: 4 });
+  assert.equal(noBudget.code, "COMRADE_NO_ACTIONS", "21a: в turn уже useSkill (full) — замена только с действиями в раунде 5");
+  const fire = giveOrder({ order: FIRE, comrade: busy, contact: { distance: 2 }, canDeliver: true, round: 4 });
+  assert.equal(fire.code, "COMRADE_NO_ACTIONS", "21a: «Огонь!» при занятости задачей — COMRADE_NO_ACTIONS [Ц2]");
 });
 
 test("кейс 22: задача требует Среднего (+0) теста — TASK_TOO_HARD [Ц14]", () => {

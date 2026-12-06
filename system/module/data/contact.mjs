@@ -145,24 +145,38 @@ export function directTarget(p = {}) {
  * Догнать персонажа товарищ может другим действием — приказом «Движение»/«Бег» (п. 4), это другое `id`.
  * @rule OW-COMBAT-CONTACT
  * @see Only War — Книга правил/08 Бой/18 Контакт.md — с. 260: «тратит частичное действие… на то же перемещение»
- * @param {object} p `{ distance, endDistance, solidBarrier?, rangeMods?, gmControlled?, comrade }`
+ * @param {object} p `{ moveId, distance, endDistance, solidBarrier?, rangeMods?, gmControlled?, comrade }`
+ * @param {string} p.moveId `id` действия передвижения персонажа (`run` и прочие) — **обязателен**
+ *   (D-129 «б»): при `run` раненый товарищ (`wounded`/`heavilyWounded`) не следует
  * @param {number} p.distance расстояние до товарища **до** перемещения персонажа, м (в момент траты)
  * @param {number} p.endDistance расстояние товарища от персонажа в конце его перемещения, м
  * @param {boolean} [p.solidBarrier=false] твёрдая преграда (п. 1)
  * @param {Array<{source: string, range: number}>} [p.rangeMods=[]] радиусы владельцев (п. 1)
  * @param {boolean} [p.gmControlled=false] Мастер управляет товарищем (п. 5)
- * @param {{turn?: object}} p.comrade товарищ; `turn` — уже потраченные им действия этого хода
+ * @param {{state?: string, turn?: object}} p.comrade товарищ; `state` — обязателен при
+ *   `moveId === 'run'` (Q-190 B5); `turn` — уже потраченные им действия этого хода
  *   (`{ actions, grants?, sustain?, actionCaps? }`, вход `validateTurn` `OW-COMBAT-ACTIONS`)
- * @returns {{ok: boolean, code?: "NOT_IN_CONTACT"|"GM_CONTROLLED"|"SAME_HALF"|"COMRADE_NO_ACTIONS"|"FOLLOW_END_OUT_OF_RANGE",
- *   action?: {id: "followMove", type: "half"}}} при `ok` — потраченное действие товарища (добавить в `comrade.turn.actions`)
- * @throws {RangeError} `distance`/`endDistance` не числа ≥ 0, `gmControlled` не boolean, `comrade.turn` невалиден
+ * @returns {{ok: boolean, code?: "NOT_IN_CONTACT"|"GM_CONTROLLED"|"COMRADE_WOUNDED"|"SAME_HALF"|"COMRADE_NO_ACTIONS"|"FOLLOW_END_OUT_OF_RANGE",
+ *   action?: {id: "followMove", type: "half"}}} при `ok` — потраченное действие товарища (добавить в `comrade.turn.actions`);
+ *   `COMRADE_WOUNDED` — раненый за «Бегом» не следует (отстаёт, D-129 «б»)
+ * @throws {RangeError} `moveId` отсутствует, `distance`/`endDistance` не числа ≥ 0, `gmControlled` не boolean,
+ *   `comrade.state` отсутствует при `run`, `comrade.turn` невалиден
  */
 export function followMove(p = {}) {
   const { endDistance, gmControlled = false, comrade } = p;
+  if (typeof p.moveId !== "string" || p.moveId.length === 0) fail(`moveId: ${p.moveId} — id действия передвижения персонажа обязателен (D-129 «б»)`);
   if (!inContact(p)) return { ok: false, code: "NOT_IN_CONTACT" }; // контакт в момент траты (до перемещения), [Ц5]
   if (typeof gmControlled !== "boolean") fail(`gmControlled должен быть boolean: ${gmControlled}`);
   if (gmControlled) return { ok: false, code: "GM_CONTROLLED" }; // действия товарища определяет Мастер (п. 5)
   if (!comrade || typeof comrade !== "object" || Array.isArray(comrade)) fail(`comrade должен быть объектом { turn? }: ${comrade}`);
+  // D-129 «б» (бэклог B-029): раненый (не может бегать — canRun, ORDERS п. 7) за «Бегом» персонажа не следует;
+  // проверка после NOT_IN_CONTACT/GM_CONTROLLED, до бюджета. state обязателен при run (Q-190 B5: пропуск
+  // данных не должен обходить запрет); набор состояний — копия ORDERS п. 7 (импорт orders.mjs в contact.mjs
+  // недопустим — цикл зависимостей)
+  if (p.moveId === "run") {
+    if (typeof comrade.state !== "string" || comrade.state.length === 0) fail("comrade.state обязателен при moveId 'run' (D-129 «б», Q-190 B5)");
+    if (comrade.state === "wounded" || comrade.state === "heavilyWounded") return { ok: false, code: "COMRADE_WOUNDED" }; // отстаёт
+  }
   const turn = comrade.turn ?? { actions: [] };
   if (!Array.isArray(turn.actions)) fail(`comrade.turn.actions — массив: ${turn.actions}`);
   const action = { id: "followMove", type: "half" };

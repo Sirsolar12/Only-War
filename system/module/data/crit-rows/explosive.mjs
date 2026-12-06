@@ -38,7 +38,9 @@ export const EXPLOSIVE_ROWS = Object.freeze({
     7: [prone(), bleeding(), stun(r("1к10")), test(T(), [unconscious()])],
     8: [death()],
     9: [death(), ammoBlast("1к10+5", "1к10"), grenadesBlast()],
-    10: [PREV, area({ what: "shockwave", radius: "1к10", who: "everyoneInRadius",
+    // D-127 «в»: радиус волны = радиус детонации боеприпасов строки 9 (`ammoBlast` — тот же бросок радиуса,
+    // если детонация была); иначе — собственный 1к10 м. Выбирает вызывающая сторона по факту детонации.
+    10: [PREV, area({ what: "shockwave", radius: { detonation: "ammoBlast", else: "1к10" }, who: "everyoneInRadius",
       effects: [test(AG(), [testPenalty("ws+bs", -10, r(1))])] })],
   },
   "table-8-13": {

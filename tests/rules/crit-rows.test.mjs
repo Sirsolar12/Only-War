@@ -203,6 +203,9 @@ test("OW-COMBAT-CRIT-EXPLOSIVE: кейсы 1–9, 11, 12", () => {
 test("OW-COMBAT-CRIT-EXPLOSIVE: кейсы 10, 13–20", () => {
   const e10 = critRowEffects({ tableId: "table-8-12", row: 10, applicationId: "t" });
   assert.deepEqual(settleCritEffects(e10, (e) => (e.cond ? no : null), () => {}).map(fmt), ["death", "area shockwave"], "10: боеприпасов нет");
+  const shock = e10.flatMap((e) => (e.kind === "when" ? e.onTrue : [e])).find((e) => e.kind === "area" && e.what === "shockwave");
+  assert.deepEqual(shock.radius, { detonation: "ammoBlast", else: "1к10" },
+    "10: радиус волны = радиус детонации строки 9, иначе собственный 1к10 м (D-127 «в»); выбор за вызывающей");
   assert.deepEqual(play("table-8-13", 8), ["death", "hazard remains"], "13");
   const panic = critRowEffects({ tableId: "table-8-13", row: 10, applicationId: "t" }).at(-1);
   assert.equal(panic.who, "alliesOfVictim");

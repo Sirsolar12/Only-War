@@ -396,6 +396,16 @@ test("OW-COMBAT-ACTIONS: кейсы 50–54b, 53a–53e, 53i, 53m, 53n, 53r, 66 
   assert.throws(() => turn([rip], { grants: [{ ...crit("c1"), instance: undefined }] }), RangeError, "53m: без instance");
   assert.throws(() => turn([rip], { grants: [crit("c1"), crit("c1")] }), RangeError, "53m: одинаковый ключ");
   ok(turn([rip, ca("c1")], { grants: [crit("c1"), crit("c2")] }), "53m: c2 не использован");
+  // 53n2 (D-129 «а»): доп. атака «Крит. урона» (8-17) внутри серии «Вихря» — только после конца серии
+  const wwG = { kind: "whirlwind", source: "whirlwindOfDeath", maxAttacks: 3, engaged: ["E1", "E2", "E3"] };
+  const WE = (target) => SA("melee", { whirlwind: true, target, targetEngaged: true });
+  const WF = (target) => SA("melee", { whirlwind: true, type: "free", target, targetEngaged: true });
+  has(turn([WE("E1"), ca("c1"), WF("E2")], { grants: [wwG, crit("c1")] }), "WHIRLWIND",
+    "53n2: крит-атака между атаками серии — WHIRLWIND (вставка в серию запрещена, D-072/D-129 «а»)");
+  ok(turn([WE("E1"), WF("E2"), ca("c1")], { grants: [wwG, crit("c1")] }),
+    "53n2: крит-атака сразу после конца серии — ok (D-129 «а», серия не расширена)");
+  ok(turn([ca("c1"), WE("E1"), WF("E2")], { grants: [wwG, crit("c1")] }),
+    "53n2: крит-атака до серии — ok («если серия прервана — сразу», серия сама не нарушена)");
   const gu = { kind: "extraAction", id: "move", type: "half", subtypes: ["move"], source: "guerrilla", outsideBudget: true };
   ok(turn([{ id: "move", grant: "guerrilla" }, H("move"), H("aim")], { grants: [gu] }), "53r");
   has(turn([{ id: "move", grant: "guerrilla" }, H("move")], { grants: [{ ...gu, outsideBudget: undefined }] }), "SAME_HALF", "53r");

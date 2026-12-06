@@ -205,7 +205,8 @@ export function reload({ weapon, mag: newMag, type, signal } = {}) {
   const resolved = type !== "extended" && kind === "actionResolved" && signal.item === weapon.id;
   const completed = type === "extended" && kind === "completed" && signal.instance === weapon.id;
   const jamFree = kind === "jamFreeReload"; // свободная перезарядка из JAMS — сразу, без validateTurn
-  if (type === "extended" && !completed) return { ok: false, code: "NOT_COMPLETED" }; // п. 4 (б), кейс 17a/19
+  // D-129 «в» (бэклог B-031): jamFreeReload при любом типе, в том числе extended — магазин меняется сразу
+  if (type === "extended" && !completed && !jamFree) return { ok: false, code: "NOT_COMPLETED" }; // п. 4 (б), кейс 17a/19
   if (!resolved && !completed && !jamFree) return { ok: false, code: "NO_SIGNAL" }; // п. 4 (а)
   if (!weapon.accepts.includes(newMag.ammoId)) return { ok: false, code: "AMMO_TYPE" }; // [Ц22]
   if (newMag.rounds <= 0) return { ok: false, code: "EMPTY" }; // пустой магазин не даёт выстрелов (вывод)

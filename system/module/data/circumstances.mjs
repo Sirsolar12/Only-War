@@ -148,27 +148,34 @@ export function meleeParticipants(target, enemies) {
  * поэтому `resolveOpposed` (`OW-CORE-OPPOSED`) не вызывается. Шаги по `OW-CORE-OPPOSED` без броска: провал другой
  * стороны → победа стороны с автоуспехом; иначе больше `dos` → победа; равные `dos` — больше `bonus`; равны —
  * внутренний исход `gmDecision` (решает Мастер; число за несуществующий бросок не придумывается) (❓ Пробелы).
- * Исходы шагов 2–3 передаются в `OW-COMBAT-MANOEUVRES` как `opposed` формы `resolveOpposed`;
+ * Исходы шагов 2–4 передаются в `OW-COMBAT-MANOEUVRES` как `opposed` формы `resolveOpposed`;
  * `gmDecision` владельцу приёма не передаётся (ревью 3). `bothFailed` невозможен, `reroll` не применяется.
  * @rule OW-COMBAT-CIRCUMSTANCES
  * @see Only War — Книга правил/08 Бой/Боевые условия/Беспомощность.md — с. 246
- * @param {object} p `{ auto: {dos, bonus?}, other: {success, dos?, bonus?, roll?} }` — `roll` другой стороны принимается, но не сравнивается
- * @returns {{winner: 'a'|'b', outcome: 'win', dos: number}|{winner: null, outcome: 'gmDecision'}}
+ * @param {object} p `{ auto: {dos, bonus?}, other: {success, auto?, dos?, bonus?, roll?} }` — `roll` другой стороны
+ *   принимается, но не сравнивается; `other.auto: true` — автоуспех и у другой стороны (форма п. 5: «то же без
+ *   броска у обеих», тогда `other.success` обязателен и истинен, `other.dos` ≥ 1)
+ * @returns {{winner: 'a'|'b', outcome: 'win', dos: number}|{winner: null, outcome: 'gmDecision'}} — `winner` — победитель,
+ *   `dos` — собственные ступени победителя (у стороны с автоуспехом — `degrees`)
  * @throws {RangeError} неверная форма сторон
  */
 export function resolveOpposedVsHelpless({ auto, other } = {}) {
   if (!isObj(auto) || !isObj(other)) fail("нужны { auto: {dos, bonus}, other: {success, dos, bonus} }");
   intGte(auto.dos, "auto.dos", 1);
   if (auto.bonus !== undefined) intGte(auto.bonus, "auto.bonus", 0);
-  if (typeof other.success !== "boolean") fail("other.success должен быть boolean");
+  const bAuto = other.auto === true; // D-127 «г»: автоуспех у обеих сторон (п. 5, «то же без броска у обеих»)
+  if (bAuto && other.success !== true) fail("other.auto: true — только при other.success: true (п. 5)");
+  if (bAuto) intGte(other.dos, "other.dos", 1); // ступени автоуспеха другой стороны — её degrees ≥ 1
+  if (!bAuto && typeof other.success !== "boolean") fail("other.success должен быть boolean");
   intGte(other.dos ?? 0, "other.dos", 0);
   intGte(other.bonus ?? 0, "other.bonus", 0);
-  if (!other.success) return { winner: "a", outcome: "win", dos: auto.dos }; // шаг 2
+  if (!bAuto && !other.success) return { winner: "a", outcome: "win", dos: auto.dos }; // шаг 2
   if (other.dos > auto.dos) return { winner: "b", outcome: "win", dos: other.dos }; // шаг 3
   if (other.dos < auto.dos) return { winner: "a", outcome: "win", dos: auto.dos };
   if ((other.bonus ?? 0) > (auto.bonus ?? 0)) return { winner: "b", outcome: "win", dos: other.dos }; // шаг 3, bonus
   if ((auto.bonus ?? 0) > (other.bonus ?? 0)) return { winner: "a", outcome: "win", dos: auto.dos };
-  return { winner: null, outcome: "gmDecision" }; // шаг 4: полная ничья — Мастер
+  if (bAuto) return { winner: null, outcome: "gmDecision" }; // шаг 4, D-127 «г»: автоуспех у обеих — полная ничья, Мастер
+  return { winner: "a", outcome: "win", dos: auto.dos }; // шаг 4, D-127 «г»: полная ничья dos и bonus — побеждает сторона с автоуспехом
 }
 
 /**
@@ -281,7 +288,9 @@ export function circumstanceModifiers(input = {}) {
       push("shootingIntoMelee", -20, "стрельба по участнику ближнего боя [Ц11], D-080 «д»");
     }
     if (test === "rangedAttack" && (target.obscured === true || (target.dim === true && !hasGrant(gs, "ignoreDim")))) {
-      push("targetObscured", -20, "туман, дымка, тень, дым или полутьма [Ц29][Ц30], D-081 «а»"); // одно условие
+      // D-127 «д»: тень = полутьма (`target.dim`, снимается `ignoreDim` — «Ночное зрение», тепловизор);
+      // `target.obscured` — туман, дымка, дым. Одно условие −20 (оба флага — по-прежнему один штраф)
+      push("targetObscured", -20, target.obscured ? "туман, дымка или дым [Ц29], D-081 «а»" : "тень или полутьма [Ц30], D-081 «а»"); // одно условие
     }
     if (test === "rangedAttack" && target.fullyConcealed === true) push("fullyConcealed", -30, "цель полностью скрыта [Ц31]");
   }

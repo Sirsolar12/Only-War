@@ -103,6 +103,10 @@ function handOf(wielder, hands, itemId) {
  * предметов в руках.
  * @rule OW-COMBAT-TWO-WEAPON
  * @see Only War — Книга правил/05 Таланты и особенности/Таланты/Парное оружие (Two Weapon Wielder).md — с. 144: две специализации
+ *
+ * Синтетический предмет безоружной руки `unarmed:left|right` (подаётся вызывающей только при природном
+ * оружии или «Кулачном бойце», D-079 «в») — полноправный предмет пары (D-127 «м»); `null` (пустая рука)
+ * — `NOT_TWO_ITEMS`.
  * @param {{dominantHand?: 'left'|'right', talents?: object}} wielder
  * @param {{left: object|null, right: object|null}} hands
  * @returns {{grant: {kind: 'twoWeapon', modes: string[], items: string[], source: 'twoWeaponWielder'}|null,
