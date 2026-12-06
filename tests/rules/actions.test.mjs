@@ -6,7 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   validateTurn, useDelayedAction, effectiveSurprised, canReact, spendReaction, reactionRoundStart, reactionOwnTurnStart,
-  attackTestModifiers, aimAfter, canUseAction, actionHits,
+  attackTestModifiers, aimAfter, canUseAction, actionHits, ACTION_CATALOG, catalogSubtypes,
 } from "../../system/module/data/actions.mjs";
 
 const turn = (actions, o = {}) => validateTurn({ actions, ...o });
@@ -493,10 +493,20 @@ test("OW-COMBAT-ACTIONS: кейсы 53f–53h, 53j, 53k, 53o, 53p, 53s, 53v–53
   has(turn([sup]), "TWO_WEAPON", "53y: без гранта");
   assert.throws(() => turn([{ id: "standardAttack", item: "S1", pairItem: "S2" }], { grants: [ss] }), RangeError, "53y");
   has(turn([{ id: "suppressingFire", item: "S1" }, off("S2")], { grants: [ss] }), "TWO_WEAPON", "53y");
-  // 53z — прицел к обоим атакам пары, сброс после пары
-  ok(turn([SA("ranged", { item: "P1" }), off("P2")], { grants: [tw(["P1", "P2"])] }), "53z");
-  assert.equal(35 + mods({ id: "standardAttack", mode: "ranged", aim: 10 }) - 10, 45, "53z: 35 + 10 + 10 − 10 (пара — внешняя)");
-  assert.equal(aimAfter({ aim: 10 }, { kind: "action", id: "standardAttack", attack: true }).aim, null, "53z: сброшен после пары");
+  // 53z — прицел к обеим атакам пары (исполняемо, протокол п. 4.2: пара — одно событие)
+  ok(turn([SA("ranged", { item: "P1" }), off("P2")], { grants: [tw(["P1", "P2"])] }), "53z: пара с грантом");
+  has(turn([SA("ranged", { item: "P1" }), off("P2")]), "TWO_WEAPON", "53z: без гранта — вторая атака TWO_WEAPON");
+  const aimState = aimAfter({ aim: null }, { kind: "aim", value: 10 });
+  const pairEv = aimAfter(aimState, { kind: "action", id: "standardAttack", attack: true, pair: true });
+  assert.equal(pairEv.aimApplied, 10, "53z: бонус прицела выдан событию пары (aimApplied 10)");
+  assert.equal(pairEv.aim, null, "53z: прицел сброшен после пары");
+  // модификаторы пары — по TWO-WEAPON (пара + «Амбидекстрия» → { source: 'twoWeapon', value: −10 } каждой руке); в тесте как входы
+  const pairMod = -10;
+  const targets = ["P1", "P2"].map(() =>
+    35 + mods({ id: "standardAttack", mode: "ranged", aim: pairEv.aimApplied }) + pairMod);
+  assert.deepEqual(targets, [45, 45], "53z: каждая цель 35 + 10 + 10 − 10 = 45");
+  const owPair = aimAfter({ aim: 20, overwatch: true }, { kind: "overwatchFire", pair: true });
+  assert.deepEqual([owPair.aimApplied, owPair.aim, owPair.overwatch], [20, null, false], "53z: контроль сектора с pairItem — одно событие, прицел обеим атакам");
   // 53z1
   const S1 = { rof: { single: 1, semi: 3, full: 5 } }, S2 = { rof: { single: 1, semi: 2, full: 0 } };
   ok(turn([{ id: "overwatch", item: "S1", pairItem: "S2" }], { grants: [ss] }), "53z1");
@@ -505,4 +515,17 @@ test("OW-COMBAT-ACTIONS: кейсы 53f–53h, 53j, 53k, 53o, 53p, 53s, 53v–53
   ok(turn([{ id: "overwatch", item: "S1", pairItem: "K" }], { grants: [tw(["S1", "K"], ["melee", "ranged"])] }), "53z1: смешанная пара");
   assert.equal(canUseAction("suppressingFire", { weapon: S1, pairWeapon: { rof: { single: 1, semi: 0, full: 0 } } }).code, "REQUIREMENT", "53z1");
   assert.equal(canUseAction("overwatch", { weapon: { rof: { single: 0, semi: 0, full: 8 }, heavy: true, braced: false }, overwatchAction: "fullAuto" }).code, "REQUIREMENT", "53z1: H");
+});
+
+test("OW-COMBAT-ACTIONS (Q-143 B4): подтип evasion по умению — dodge → move, parry → melee, без умения — RangeError (кейс 53z2)", () => {
+  assert.deepEqual(ACTION_CATALOG.evasion.type, "reaction", "53z2: реакция в каталоге");
+  assert.deepEqual(catalogSubtypes("evasion", { skill: "dodge" }), ["move"], "53z2: уклонение — move");
+  assert.deepEqual(catalogSubtypes("evasion", { skill: "parry" }), ["melee"], "53z2: парирование — melee");
+  assert.throws(() => catalogSubtypes("evasion", {}), RangeError, "53z2: без умения — RangeError");
+  assert.throws(() => catalogSubtypes("evasion", { skill: "acrobatics" }), RangeError, "53z2: неизвестное умение — RangeError");
+  assert.deepEqual(catalogSubtypes("move", {}), ["move"], "прочие действия — как были");
+  assert.deepEqual(catalogSubtypes("standardAttack", { mode: "melee" }), ["attack", "melee"], "«по способу атаки» — как были");
+  assert.deepEqual(catalogSubtypes("useSkill", {}), ["misc"], "«по входу» без subtypes — как были");
+  ok(turn([{ id: "evasion", type: "reaction", skill: "dodge" }]), "53z2: реакция хода с умением — ok");
+  assert.throws(() => turn([{ id: "evasion", type: "reaction" }]), RangeError, "53z2: реакция хода без умения — RangeError");
 });

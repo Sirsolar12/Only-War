@@ -1,10 +1,10 @@
 ---
 id: OW-COMBAT-CRIT-ENERGY
 title: Критические эффекты энергетического урона — построчный разбор Таблиц 8-7…8-10 (рука, торс, голова, нога)
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-064 / ревью 2, PASS на c1121b9, 2026-12-05"
-code: [system/module/data/crit-rows/energy.mjs, system/module/data/crit-rows.mjs]
+code: [system/module/data/crit-rows/energy.mjs]
 tests: [tests/rules/crit-rows.test.mjs]
 depends: [OW-COMBAT-CRITICAL, OW-COMBAT-FATIGUE, OW-CORE-DIFFICULTY, OW-CORE-MOVEMENT, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES]
 keywords: [энергетический критический, энергетического критического, энергетическому критическому, энергетическим критическим]
@@ -186,3 +186,4 @@ reviewed:
 - **D-119**: 8-9/10+ — ориентация схемы направлений, «2» — куда был обращён персонаж.
 - **Код** (Q-139): строки — `system/module/data/crit-rows/energy.mjs` (данные по словарю CRITICAL п. 5; условия строк — `when`), выборка и кости — `crit-rows.mjs`; тесты — `tests/rules/crit-rows.test.mjs`. Статус остаётся `verified` до применения эффектов к персонажу.
 - **Ревью кода Q-139** (`ce2c177`): 8-7/1 — штраф несёт `limb` задетой руки (две руки различимы); 8-9/7 — условие «текущее > 10» до броска, при Тов ≤ 10 кость не бросается (кейс 11, границы 10/11).
+- **Код** (фаза 4, C-015): кейсы 3 и 16 покрыты в `tests/rules/crit-rows.test.mjs` — 8-7/7 (`limbBroken @leftArm untilMedical` + оглушение 1 + 1к5 усталости; `isEffectActive` до/после медпомощи — рука снова считается) и стык 8-10/4 → 8-10/5 (два экземпляра `move half` → одно значение через `effectiveInstances`, группа взаимоисключения п. 4; `noRunCharge untilMedical` до медпомощи и после неё `half r2к10` снова действует, D-083 «в»). Все кейсы 1–17 покрыты — статус `implemented`.

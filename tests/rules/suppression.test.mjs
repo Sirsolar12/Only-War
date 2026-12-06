@@ -156,7 +156,7 @@ test("OW-COMBAT-SUPPRESSION: кейсы 13, 13a, 14 (состояние пода
   ok(turn([SA("ranged")], { actionCaps: st13.actionCaps }), "13: standardAttack — ok");
   has(turn([SA("ranged"), H("aim")], { actionCaps: st13.actionCaps }), "CAPPED", "13: второе частичное — CAPPED");
   has(turn([{ id: "suppressingFire" }], { actionCaps: st13.actionCaps }), "CAPPED", "13: огонь на подавление (полное) — CAPPED");
-  ok(turn([{ id: "evasion", type: "reaction" }], { actionCaps: st13.actionCaps }), "13: реакции — как обычно (вне бюджета)");
+  ok(turn([{ id: "evasion", type: "reaction", skill: "dodge" }], { actionCaps: st13.actionCaps }), "13: реакции — как обычно (вне бюджета)");
   assert.equal(canReact({ ownTurnDone: true }, { kind: "evasion", skill: "dodge", attackId: "A" }).ok, true, "13: уклонение в чужой ход разрешено");
   assert.equal(mods({ id: "standardAttack", mode: "ranged" }) + sum(pinnedDbModifiers()), -10, "13: модификатор +10 − 20 = −10");
   assert.equal(mods({ id: "semiAuto" }) + sum(pinnedDbModifiers()), -20, "13a: +0 − 20 = −20");
