@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-BURST-HITS
 title: Очереди — число попаданий, осечки, распределение
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
-code: []
-tests: []
+code: [system/module/data/burst-hits.mjs]
+tests: [tests/rules/burst-hits.test.mjs]
 keywords: [короткой очередью, длинной очередью, множественные попадания, 94-00]
 reviewed:
   - Only War — Книга правил/03 Создание персонажа/09 Специалист по тяжелому вооружению.md   # улучшение товарища: +10 вместо модификатора очереди — карточка улучшения (меняет вход теста, не формулу попаданий)
@@ -137,3 +137,4 @@ depends: [OW-CORE-DEGREES, OW-COMBAT-HIT-LOCATION]
 - Модификаторы: короткая очередь **+0** [Ц1], длинная **−10** [Ц2]. Любые другие числа «по памяти» — ошибка.
 - Осечка у очередей начинается с **94** [Ц1][Ц2], у одиночного выстрела — с 96 («Осечки»).
 - Короткая очередь: доп. попадание за каждые **две** доп. ступени; длинная — за **каждую** ступень.
+- **Код** (фаза 4): `burst-hits.mjs` — `burstModifier` (+0 / −10), `burstJammed` (94 / 91 / только 100, D-034), `burstHits` (ступени из `computeDegrees` + `dosBonus`, `extraHitDos` только для числа попаданий, «Штурмовое», RoF; осечка — 0 попаданий, D-014; выход `hits`, `jammed`, `rof`, `storm`), `burstZones` (Таблица 8-2 из `tables/table-8-2.mjs`, колонка `(n − 1) mod 6`, сторона: `sideOverride[n]` или `rng()` < 0.5 — левая, D-016), `validateSpread` (первое — в изначальную; прочие — в радиусе `spreadRadius`, не сложнее). Кейсы — `tests/rules/burst-hits.test.mjs`.
