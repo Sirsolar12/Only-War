@@ -287,12 +287,13 @@
 - **B2** `knockDownTargets`: сумма модификаторов каждой стороны — через `testTarget` / `sumModifiers` с пределом ±60 (D-016, п. 0), как в `stunAttack`. Тест: `40, via 'charge', aimBonus 20, external.attacker 40` → цель 100.
 - Запись «Код» карточки — дописать.
 
-## C-017 · открыта
+## C-017 · закрыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-UNARMED-GRAPPLE.md`
 - Снимок: `5711117`
 - Модуль: `system/module/data/unarmed-grapple.mjs`, тесты `tests/rules/unarmed-grapple.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q157-unarmed-grapple-C-017.md`
+- Итог: `arena/b2e1a170-only-war@b8dc30c`. B1 и O2 исправлены, кейсы 21d–21f. Повторное ревью кода — Q-169.
 
 ### Задание
 **Исправления по Q-157** (отчёт `rules-spec/digests/2026-12-06-unarmed-grapple-code-review1-62e02cb.md`), по уточнённой карточке (п. 4.4, кейсы 21d–21f). К каждому пункту — тест.
@@ -300,22 +301,34 @@
 - O2: уточни в записи «Код» формулировку допущения 6 (размерный бонус в ветви товарища применяется, если передан `other.size`).
 - Запись «Код» карточки — дописать; строку «Код отстаёт до задачи исполнителя (C-017)» не трогай.
 
-## C-018 · открыта
+## C-018 · закрыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-AREA.md`
 - Снимок: `5711117`
 - Модуль: `system/module/data/quality-area.mjs`, тесты `tests/rules/quality-area.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-quality-area-C-018.md`
+- Итог: `arena/ed34ac10-only-war@22ccb31` — ветка чистая (новый шаг 1 соблюдён). 50 тестов, карточка `implemented`. Ревью кода — Q-167.
 
 ### Задание
 Реализовать карточку `OW-COMBAT-QUALITY-AREA` целиком по «Порядку для исполнителя»: общее для атак по площади (п. 0: порядок «попадания → JAMS → маршрут товарища», бросок урона на каждое взрывное попадание, одна замена ступенями на атаку D-032, безуронное попадание), «Взрыв (X)», «Распыляющее», «Дымовое», «Электромагнитное», «Разброс», подрывной заряд. Стыки — реализованные `armour.mjs` (`blast`, `inBlastCentre`, `ignoreCover`), `evasion.mjs`, `jams.mjs` (`sprayDice`, `noDamage`, `detonationRaw`), `damage.mjs`, `quality-damage.mjs`, `doubles-comrade.mjs`, `circumstances.mjs`. Входы от ещё не реализованных карточек (ONHIT, INDIRECT, ORDERS) — входы вызывающей стороны, перечисли в «Допущениях». Открытые ❓ карточки — в «Не реализовано».
 
-## C-019 · открыта
+## C-019 · закрыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CONDITIONS.md`
 - Снимок: `5711117`
 - Модуль: `system/module/data/conditions.mjs`, тесты `tests/rules/conditions.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-conditions-C-019.md`
+- Итог: `arena/b2e1a170-only-war@8d2b13c`. 45 тест-блоков, карточка `implemented`. Ревью кода — Q-168.
 
 ### Задание
 Реализовать карточку `OW-COMBAT-CONDITIONS` целиком по «Порядку для исполнителя»: кровотечение (п. 1, в т. ч. недублирование по `origin.applicationId` — п. 4.1, D-125 «б»: крит и гнев одного попадания — два применения), слепота и глухота, бесполезная конечность и риск потери, ампутация (хирургическая и прямая), падение, удушье, вакуум, сводка п. 8. Стыки — `critical.mjs` / `critical-effects.mjs` (`critRowEffects`, `applicationId`), `fatigue.mjs`, `armour.mjs`, `hit-location.mjs`, `circumstances.mjs`, `actions.mjs`, `wounds.mjs`. Огонь — карточка FIRE (ещё `draft`): нужное от неё — вход вызывающей стороны, перечисли в «Допущениях». Открытые ❓ (таймер смерти при удушье и др.) — в «Не реализовано».
+
+## C-020 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/08-combat/OW-COMBAT-FIRE.md`
+- Снимок: `56419242`
+- Модуль: `system/module/data/fire.mjs`, тесты `tests/rules/fire.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-fire-C-020.md`
+
+### Задание
+Реализовать карточку `OW-COMBAT-FIRE` целиком по «Порядку для исполнителя»: горение (урон в начале хода, усталость, тест СВ и паника, тушение), пребывание в огне (D-120 «д»), защита `burnAP` (ARMOUR п. 5), иммунитет. Стыки — реализованные `armour.mjs`, `damage.mjs`, `wounds.mjs`, `critical.mjs`, `fatigue.mjs`, `actions.mjs`, `conditions.mjs`. Поджог `ignite` приходит от ONHIT (ещё `draft`) и критов — вход вызывающей стороны; направление паники — D-119 (вход). Открытые ❓ — в «Не реализовано».
