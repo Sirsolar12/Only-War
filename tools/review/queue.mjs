@@ -32,12 +32,12 @@ function fetchAnalyst() {
   return `refs/remotes/origin/${ANALYST_BRANCH}`;
 }
 
-function parseQueue(text) {
+function parseQueue(text, prefix = PREFIX) {
   const tasks = [];
-  const parts = text.split(new RegExp(`^## (?=${PREFIX}-\\d+)`, 'm')).slice(1);
+  const parts = text.split(new RegExp(`^## (?=${prefix}-\\d+)`, 'm')).slice(1);
   for (const part of parts) {
     const head = part.split('\n', 1)[0];
-    const m = head.match(new RegExp(`^(${PREFIX}-\\d+)\\s*·\\s*(открыта|закрыта)`));
+    const m = head.match(new RegExp(`^(${prefix}-\\d+)\\s*·\\s*(открыта|закрыта)`));
     if (!m) continue;
     const field = (name) => (part.match(new RegExp(`^- ${name}:\\s*\`?([^\`\\n]+)\`?`, 'm')) || [])[1]?.trim() ?? null;
     const waits = (field('Ждёт') ?? '').split(/[,\s]+/).filter((x) => /^[CQ]-\d+$/.test(x));
@@ -46,8 +46,12 @@ function parseQueue(text) {
   return tasks;
 }
 
+let otherOpen = [];
 function readQueue() {
   const ref = fetchAnalyst();
+  // «Ждёт:» может ссылаться на задачу другой очереди (C ждёт Q и наоборот).
+  const other = tryGit('show', `${ref}:${CODE ? '.agents/REVIEW_QUEUE.md' : '.agents/CODE_QUEUE.md'}`);
+  if (other) otherOpen = parseQueue(other, CODE ? 'Q' : 'C').filter((t) => t.open).map((t) => t.id);
   return parseQueue(git('show', `${ref}:${QUEUE_PATH}`));
 }
 
@@ -74,9 +78,9 @@ function currentBranch() { return git('rev-parse', '--abbrev-ref', 'HEAD'); }
 
 const [cmd, arg] = argv.filter((a) => a !== '--code');
 const tasks = readQueue();
-const openIds = new Set(tasks.filter((t) => t.open).map((t) => t.id));
+const openIds = new Set([...tasks.filter((t) => t.open).map((t) => t.id), ...otherOpen]);
 const ready = (t) => t.waits.every((w) => !openIds.has(w));
-const kindOk = (t) => !arg || cmd !== 'next' || (arg === 'code' ? /ревью кода/.test(t.type) : arg === 'card' ? /ревью карточки/.test(t.type) : true);
+const kindOk = (t) => !arg || cmd !== 'next' || (arg === 'code' ? /ревью кода/.test(t.type) : arg === 'card' ? !/ревью кода/.test(t.type) : true);
 if (cmd === 'next' && arg && !['card', 'code'].includes(arg)) { console.error('Фильтр next: card | code'); process.exit(1); }
 const open = tasks.filter((t) => t.open && (cmd !== 'next' || (ready(t) && kindOk(t))));
 const QNAME = CODE ? 'Очередь кода' : 'Очередь ревью';
