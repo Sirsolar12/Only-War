@@ -2,9 +2,9 @@
 
 ## Q-190 · открыта
 - Тип: короткая проверка правок карточек
-- Карточка: `rules-spec/08-combat/OW-COMBAT-CIRCUMSTANCES.md` (и ещё 8 карточек: `CRIT-ENERGY`, `CRIT-EXPLOSIVE`, `CRIT-IMPACT`, `AMMO`, `JAMS`, `QUALITY-INDIRECT`, `TWO-WEAPON`, `UNARMED-GRAPPLE`)
-- Снимок: `aef50c35`
-- Отчёт: `rules-spec/digests/2026-12-06-d127-card-fix-review-aef50c35.md`
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CIRCUMSTANCES.md` (и ещё: `CRIT-ENERGY`, `CRIT-EXPLOSIVE`, `CRIT-IMPACT`, `AMMO`, `JAMS`, `QUALITY-INDIRECT`, `TWO-WEAPON`, `UNARMED-GRAPPLE`, `ACTIONS`, `CONTACT`, `ORDERS`, `MANOEUVRES`, `CRITICAL`, `FIRE`, `CONDITIONS`)
+- Снимок: `ba6d3e32`
+- Отчёт: `rules-spec/digests/2026-12-06-d127-d129-card-fix-review-ba6d3e32.md`
 
 ### Задание
 **Повторное ревью (объём: перенос решения D-127 в карточки)** — `git show aef50c35 -- rules-spec/08-combat/`. Само решение пользователя не оспаривается; проверяется точность переноса и согласованность.
@@ -12,7 +12,9 @@
 2. Уточнения аналитика внутри D-127 (помечены в решении): «в» — без детонации строки 9 свой 1к10; «г» — автоуспех у обеих → Мастер; «л» — тип действия полный без гранта, «Бомбардир» не уменьшает; «м» — форма предмета `unarmed:left|right`. Оцени, не противоречат ли они источникам и соседним карточкам (D-079 «в», EVASION, CRITICAL, AREA).
 3. Новые кейсы: CRIT-EXPLOSIVE 10a, CIRCUMSTANCES 32b, 32c, QUALITY-INDIRECT 13z, TWO-WEAPON 15a — пересчитать.
 4. По 1 своему граничному примеру на изменённое поведение («в», «г», «д», «л», «м»).
+5. **D-129** (бэклог; `git show ba6d3e32 -- rules-spec/08-combat/`): «а» — CRIT-IMPACT 8-17/10+ и кейс 14c, ACTIONS п. 2.0 (грант `crit-8-17` вне своего хода — вне `validateTurn`), п. 10 и кейс 53n2 (доп. атака после конца серии «Вихря»); «б» — CONTACT п. 3 и кейс 8a (`COMRADE_WOUNDED`, входы `moveId`, `comrade.state`), ORDERS п. 7; «в» — AMMO п. 4, кейс 27h (`jamFreeReload` снимает `extended`), JAMS п. 4. Проверить, что старый текст не противоречит (в т. ч. AMMO 17a/19, CONTACT кейс 8).
+6. **Правки по бэклогу** (тот же коммит): B-008 GRAPPLE 21c; B-014 MANOEUVRES 7a → 7b; B-018 CRITICAL п. 6 «б» + кейс 20a; B-030/B-032 FIRE — вход `burning` у `exposureDamage` (21g), `since` необязательно, грань паники `0` = 10 (21h); B-028 CONDITIONS — единицы `deathAt` при запуске.
 - **Вердикт — по каждой карточке отдельно.** Статусы не менять (код — C-038).
-- **Решения:** D-013…D-127 — правила.
+- **Решения:** D-013…D-129 — правила.
 
 Отчёт пиши строго в указанный файл.
