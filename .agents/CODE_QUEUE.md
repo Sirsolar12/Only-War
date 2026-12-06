@@ -323,12 +323,49 @@
 ### Задание
 Реализовать карточку `OW-COMBAT-CONDITIONS` целиком по «Порядку для исполнителя»: кровотечение (п. 1, в т. ч. недублирование по `origin.applicationId` — п. 4.1, D-125 «б»: крит и гнев одного попадания — два применения), слепота и глухота, бесполезная конечность и риск потери, ампутация (хирургическая и прямая), падение, удушье, вакуум, сводка п. 8. Стыки — `critical.mjs` / `critical-effects.mjs` (`critRowEffects`, `applicationId`), `fatigue.mjs`, `armour.mjs`, `hit-location.mjs`, `circumstances.mjs`, `actions.mjs`, `wounds.mjs`. Огонь — карточка FIRE (ещё `draft`): нужное от неё — вход вызывающей стороны, перечисли в «Допущениях». Открытые ❓ (таймер смерти при удушье и др.) — в «Не реализовано».
 
-## C-020 · открыта
+## C-020 · закрыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-FIRE.md`
 - Снимок: `56419242`
 - Модуль: `system/module/data/fire.mjs`, тесты `tests/rules/fire.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-fire-C-020.md`
+- Итог: `arena/b2e1a170-only-war@0c3b64b`. 29 блоков тестов, карточка `implemented`. Ревью кода — Q-171.
 
 ### Задание
 Реализовать карточку `OW-COMBAT-FIRE` целиком по «Порядку для исполнителя»: горение (урон в начале хода, усталость, тест СВ и паника, тушение), пребывание в огне (D-120 «д»), защита `burnAP` (ARMOUR п. 5), иммунитет. Стыки — реализованные `armour.mjs`, `damage.mjs`, `wounds.mjs`, `critical.mjs`, `fatigue.mjs`, `actions.mjs`, `conditions.mjs`. Поджог `ignite` приходит от ONHIT (ещё `draft`) и критов — вход вызывающей стороны; направление паники — D-119 (вход). Открытые ❓ — в «Не реализовано».
+
+## C-021 · открыта
+- Тип: исправления по ревью
+- Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-AREA.md`
+- Снимок: `bc068015`
+- Модуль: `system/module/data/quality-area.mjs`, тесты `tests/rules/quality-area.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-q167-quality-area-C-021.md`
+
+### Задание
+**Исправления по Q-167** (отчёт `rules-spec/digests/2026-12-06-quality-area-code-review1-56419242.md`). К каждому пункту — тест.
+- **B1** `resolveSprayDamage`: принять `replaceIndex` / `dos` / `alreadyReplaced` и передать в `areaDamageBase` (D-032, п. 0): замена общей кости — для всех задетых; замена к5 приказа одного задетого — только его `raw`; вторая замена за атаку — `RangeError`. Порядок п. 0 / 2.3–2.4 (`sprayDice` — натуральные грани до замены, затем `resolveJam`) сохранить.
+- **O1** `sprayHits`: тест Ловкости — через `resolveRolledTest` (01 — успех, 100 — провал, D-014), как `areaEvasion`.
+- Запись «Код» карточки — дописать.
+
+## C-022 · открыта
+- Тип: исправления по ревью
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CONDITIONS.md`
+- Снимок: `bc068015`
+- Модуль: `system/module/data/conditions.mjs`, тесты `tests/rules/conditions.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-q168-conditions-C-022.md`
+
+### Задание
+**Исправления по Q-168** (отчёт `rules-spec/digests/2026-12-06-conditions-code-review1-56419242.md`, O1, O4) по уточнённой карточке. К каждому пункту — тест.
+- **O1** (п. 4, кейс 29h): потерянные части — `[{ part, side }]`; `side` обязателен для `hand`/`arm`/`foot`/`leg` (из зоны попадания), необязателен для `eye`; `mergeAmputations` поглощает меньшую часть только на той же стороне. Обнови вызовы и тесты, где список строк.
+- **O4** (п. 5, кейс 19a): `fallDamage` — `gmMod` целое любого знака (`n = max(0, raw − tb)` уже страхует).
+- Запись «Код» карточки — дописать; строку «Код отстаёт до задачи исполнителя (C-022)» не трогай.
+
+## C-023 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CONTACT.md`
+- Снимок: `bc068015`
+- Модуль: `system/module/data/contact.mjs`, тесты `tests/rules/contact.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-contact-C-023.md`
+
+### Задание
+Реализовать карточку `OW-COMBAT-CONTACT` (фаза 8, чистые правила) по «Формализации» пп. 0–5 и всем тест-кейсам: предикат `inContact` (п. 1: `range = max(5, …rangeMods)`, ≤ включительно, `solidBarrier`, без хранимого состояния, D-109 «б»); проверка требования контакта приказа (п. 2: `NOT_IN_CONTACT`, флаг `deliverOutOfContact` — только отдача); `followMove` (п. 3: условие на момент траты, частичное действие в бюджете товарища, конец ≤ 5 м иначе `FOLLOW_END_OUT_OF_RANGE`; сервитор `autoFollow` — п. 4); `gmControlled` → `GM_CONTROLLED` (п. 5, D-109 «в»). Стыки — `actions.mjs` (бюджет товарища, `followMove`), `doubles-comrade.mjs` (вход `comrades[].inContact`), `suppression.mjs`. Карточки приказов (ORDERS) и INDIRECT ещё без кода — форму выхода опиши в отчёте. Открытые ❓ и B-029 — в «Не реализовано».
