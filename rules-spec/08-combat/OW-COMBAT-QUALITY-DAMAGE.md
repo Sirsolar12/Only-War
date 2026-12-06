@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-QUALITY-DAMAGE
 title: Особенности оружия, меняющие бросок урона — «Разрывное», «Проверенное (X)», «Примитивное (X)», «Разящее (X)», «Точное»
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-091 / ревью 5, PASS на 8b8f46b, 2026-12-05"
-code: []
-tests: []
+code: [system/module/data/quality-damage.mjs]
+tests: [tests/rules/quality-damage.test.mjs]
 depends: [OW-COMBAT-DAMAGE, OW-COMBAT-RIGHTEOUS-FURY, OW-COMBAT-ACTIONS, OW-CORE-UNNATURAL, OW-CORE-DIFFICULTY, OW-COMBAT-CRITICAL]
 keywords: [«Разрывное», «Разрывающее», «Проверенное (, «Примитивное (, «Разящее (, «Точное»]
 reviewed:
@@ -217,3 +217,4 @@ reviewed:
 - **Стык D-112 «а»** (2026-12-05, без смены статуса): пул `orderBonus` — к5 приказа священника (`OW-COMBAT-QUALITY-ONHIT` п. 4); проверяется в Q-099.
 - **Ревью Q-099** (стык D-112 «а», без смены статуса): вход `orderDie`; п. 4 — замена ступенями кости приказа без ограничений; новый п. 5а — обработка кости приказа, `sourceSet.pool = 'orderBonus'`, выход в `dice[]`/`dicePools[]`/`faces[]`; кейсы 22o–22p.
 - **Ревью Q-102** (FIRE 6): `sourceSet` кости приказа — `{ pool: 'orderBonus', index: 0 }` (22o, ошибка ввода при ином индексе); пояснение кейса 20; п. 5а при площади — над общей базой каждого задетого.
+- **Код** (фаза 4): `quality-damage.mjs` — `resolveHit` (п. 0–3, 5.2, 5а, 6: бросок `k = n + 1(+1)` костей профиля по исходным к10 `rolls`, замена источником до отбрасывания (D-099 «а»; `face = s`, `furyFace = 10`, `raw` = 1), порядок отбрасывания по тройке `(face, furyFace, originRank)` — D-097 «а», D-102, кости остаются в порядке броска; значения `min(primitive)` → `max(proven)` (D-093 «г»), `furyFace` не меняется; кость приказа — в конец `dice[]` с `dicePools[i] = 'orderBonus'`; доп. кости «Точного» — отдельно (`accurateDice`), `furyEligible: false`, без особенностей и замены ступенями; `tb = floor(t/10) + max(0, ut − felling)`, `felling` отсутствует → 0), `accurateTestModifiers` (п. 5.1: `{ source: 'accurate', value: 10 }` при `aimApplied`), `accurateBonusCount` (п. 5.2: `min(2, floor(dos/2))`, условия basic/`accurateAsBasic`/`single`/`hit`), `replacementTarget(hit, index)` (п. 4, кейс 20: пул и индекс кости для шага 1 `OW-COMBAT-DAMAGE`; кости «Точного» — `RangeError`), `reduceQualities` (п. 1, D-093 «в»: наибольший proven/felling, наименьший primitive), `clampRating` (п. 1, D-097 «б»: итог выражения в 1–10). Выходы — входы `OW-COMBAT-DAMAGE` (`rawDamage` c `dicePools`/`primitive`/`proven`, сумма `accurateDice` — в `flat`) и `OW-COMBAT-RIGHTEOUS-FURY` (`faces[]`), «Каменная стена» — `critIncrement` c `target.tb` (после «Разящего»). Кейсы — `tests/rules/quality-damage.test.mjs`.
