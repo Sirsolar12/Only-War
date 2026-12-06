@@ -147,11 +147,12 @@ export function reloadHalf({ weapon, twinLinked = false, carefulCare = false, ac
   else fail(`weapon.reload: ${profile} (half | full | N | '-')`);
   optBool(twinLinked, "twinLinked"); optBool(carefulCare, "carefulCare"); optBool(accelerated, "accelerated"); optBool(rapidReload, "rapidReload");
   if (!Array.isArray(reloadAdjust)) fail("reloadAdjust — массив корректировок");
-  const adjusts = RELOAD_STEPS.concat("profile").map((step) => reloadAdjust.filter((a) => a.step === step));
   if (reloadAdjust.some((a) => !isObj(a) || !["profile", ...RELOAD_STEPS].includes(a.step))) {
-    fail("reloadAdjust: каждая корректировка — {step, add, source?} с шагом D-117"); // без шага — порядок не угадывается
+    fail("reloadAdjust: каждая корректировка — {step, add, source?} с шагом D-117"); // без шага — порядок не угадывается (до map/filter, Q-175 O2)
   }
+  const adjusts = RELOAD_STEPS.concat("profile").map((step) => reloadAdjust.filter((a) => a.step === step));
   let source = null;
+  let changed = false; // хотя бы один шаг изменил n — грант выдаётся и при компенсации (ревью Q-175 B1)
   const adjustAt = (step, value) => {
     let v = value;
     for (const a of adjusts.find((list) => list[0]?.step === step) ?? []) {
@@ -159,20 +160,20 @@ export function reloadHalf({ weapon, twinLinked = false, carefulCare = false, ac
       if (a.add !== 0) {
         if (typeof a.source !== "string") fail("reloadAdjust: изменившая время корректировка требует source (грант D-068)");
         source = a.source;
+        changed = true;
       }
       v += a.add;
     }
     return v;
   };
-  const mark = (label, before, after) => { if (after !== before) source = label; };
-  const n0 = n;
+  const mark = (label, before, after) => { if (after !== before) { source = label; changed = true; } };
   n = adjustAt("profile", n); // корректировка профиля
   if (twinLinked === true) { const b = n; n = adjustAt("twin", n * 2); mark("twin", b, n); } // шаг 2
   if (carefulCare === true) { const b = n; n = adjustAt("careful", n + 1); mark("careful", b, n); } // шаг 2а, D-117
   if (accelerated === true) { const b = n; n = adjustAt("accelerated", n > 1 ? n - 1 : n); mark("accelerated", b, n); } // шаг 3
   if (rapidReload === true) { const b = n; n = adjustAt("rapidReload", Math.floor(n / 2)); mark("rapidReload", b, n); } // шаг 4
   const type = n === 0 ? "free" : n === 1 ? "half" : n === 2 ? "full" : "extended";
-  const grant = n !== n0 ? { kind: "typeOverride", id: "reload", item: weapon.id, type, ...(type === "extended" ? { halfActions: n } : {}), source: source ?? "twin" } : null;
+  const grant = changed ? { kind: "typeOverride", id: "reload", item: weapon.id, type, ...(type === "extended" ? { halfActions: n } : {}), source: source ?? "twin" } : null;
   return { halfActions: n, type, grant };
 }
 
