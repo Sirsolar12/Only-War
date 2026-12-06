@@ -108,3 +108,16 @@ test("OW-COMBAT-CRITICAL: кейсы 36, 37 («Долг превыше расс�
   assert.deepEqual(r37.effect, { tableId: "table-8-11", row: 5 }, "37: строка 5, не total 0");
   assert.deepEqual(r37.wounds, W(10));
 });
+
+test("OW-COMBAT-CRITICAL: кейс 39 (событие critDamageReceived только при записи); ошибки данных — собственные ключи", () => {
+  const atk = { kind: "melee", damageType: "impact", zone: "body" };
+  const duty = resolveHitDamage({ wounds: W(26, 0, 26), n: 2, attack: atk, dutyBeyondReason: true });
+  assert.deepEqual([duty.wounds.crit, duty.effect.row, duty.critDamageReceived], [0, 2, false], "39: с психосилой");
+  const plain = resolveHitDamage({ wounds: W(26, 0, 26), n: 2, attack: atk });
+  assert.deepEqual([plain.wounds.crit, plain.effect.row, plain.critDamageReceived], [2, 2, true], "39: без психосилы");
+  for (const bad of ["constructor", "toString", "__proto__", "hasOwnProperty"]) {
+    assert.throws(() => critTable({ damageType: "energy", zone: bad, total: 2 }), RangeError, `зона ${bad}`);
+    assert.throws(() => critTable({ damageType: bad, zone: "body", total: 2 }), RangeError, `тип ${bad}`);
+    assert.throws(() => resolveHitDamage({ wounds: W(8), n: 4, attack: { kind: "ranged", damageType: "energy", zone: bad } }), RangeError);
+  }
+});

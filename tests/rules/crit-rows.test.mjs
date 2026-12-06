@@ -96,9 +96,9 @@ test("OW-COMBAT-CRIT-ENERGY: кейсы 1, 2, 4–6, 8", () => {
   assert.deepEqual(play("table-8-8", 1), ["actionLimit singleHalf nextTurn"], "1");
   // 2: 1к5 = 3 (ББ), 5 (ДБ), 2 (усталость); тест кисти провален / успех
   assert.deepEqual(play("table-8-7", 6, { zone: "rightArm", outcomes: [fail], dice: [6, 10, 3] }),
-    ["charDamage ws 3", "charDamage bs 5", "fatigue 2", "amputation hand@rightArm"], "2: провал");
-  assert.deepEqual(play("table-8-7", 6, { zone: "rightArm", outcomes: [ok], dice: [6, 10, 3] }),
-    ["charDamage ws 3", "charDamage bs 5", "fatigue 2", "limbUseless hand@rightArm"], "2: успех — кисть цела");
+    ["charDamage ws 3", "charDamage bs 5", "fatigue 2", "limbLossProcedure hand@rightArm"], "2: провал");
+  assert.deepEqual(play("table-8-7", 6, { zone: "rightArm", outcomes: [ok], dice: [6, 10, 3, 5] }),
+    ["charDamage ws 3", "charDamage bs 5", "fatigue 2", "limbUseless hand@rightArm w4"], "2: успех — кисть цела");
   assert.deepEqual(play("table-8-7", 9, { zone: "leftArm", outcomes: [fail] }), ["death"], "4: бросок 31");
   assert.deepEqual(play("table-8-7", 9, { zone: "leftArm", outcomes: [ok], dice: [7] }),
     ["fatigue 7", "stun r1", "amputation arm@leftArm"], "4: бросок 30");
@@ -142,8 +142,8 @@ test("OW-COMBAT-CRIT-ENERGY: кейсы 7, 9–15, 17", () => {
 
   assert.deepEqual(play("table-8-10", 4, { zone: "leftLeg", dice: [3, 4] }), ["prone", "fatigue 1", "move half r7"], "13: строка 4");
   assert.deepEqual(play("table-8-10", 5, { zone: "leftLeg" }), ["move noRunCharge untilMedical", "move half untilMedical"], "13: строка 5");
-  assert.deepEqual(play("table-8-10", 6, { zone: "rightLeg", outcomes: [ok], dice: [5, 7] }),
-    ["limbUseless foot@rightLeg", "move half firstOf(r12|untilMedical)", "fatigue 2"], "14");
+  assert.deepEqual(play("table-8-10", 6, { zone: "rightLeg", outcomes: [ok], dice: [5, 5, 7] }),
+    ["limbUseless foot@rightLeg w4", "move half firstOf(r12|untilMedical)", "fatigue 2"], "14");
   assert.deepEqual(play("table-8-10", 9, { zone: "leftLeg", outcomes: [fail] }), ["amputation leg@leftLeg", "death"], "15: провал");
   assert.deepEqual(play("table-8-10", 9, { zone: "leftLeg", outcomes: [ok] }), ["amputation leg@leftLeg"], "15: успех");
   assert.deepEqual(play("table-8-9", 9, { filters: { nightmare: true } }), ["death"], "17");
@@ -154,9 +154,9 @@ test("OW-COMBAT-CRIT-EXPLOSIVE: кейсы 1–9, 11, 12", () => {
   assert.deepEqual(play("table-8-11", 2, { zone: "rightArm", outcomes: [ok] }), ["dropItem @rightArm"], "1: бросок 20");
   assert.deepEqual(play("table-8-11", 3, { zone: "leftArm", outcomes: [yes], dice: [4, 7] }),
     ["charDamage ws 4", "charDamage bs 7", "itemDestroyed @leftArm", "area grenadesBlast"], "2: граната в задетой руке");
-  assert.deepEqual(play("table-8-11", 5, { zone: "rightArm", outcomes: [ok] }),
-    ["limbUseless hand@rightArm", "charLoss ws 1", "charLoss bs 1"], "4: успех");
-  assert.deepEqual(play("table-8-11", 5, { zone: "rightArm", outcomes: [fail] }), ["amputation hand@rightArm"], "4: провал");
+  assert.deepEqual(play("table-8-11", 5, { zone: "rightArm", outcomes: [ok], dice: [5] }),
+    ["limbUseless hand@rightArm w4", "charLoss ws 1", "charLoss bs 1"], "4: успех");
+  assert.deepEqual(play("table-8-11", 5, { zone: "rightArm", outcomes: [fail] }), ["limbLossProcedure hand@rightArm"], "4: провал");
   assert.equal(critRowEffects({ tableId: "table-8-11", row: 5 }, { zone: "rightArm" })[0].mod, 10, "4: простой (+10)");
   assert.deepEqual(play("table-8-11", 9, { zone: "leftArm", outcomes: [yes] }),
     ["amputation arm@leftArm", "death", "area weaponBlast 1к10+5"], "5: цепной меч в левой");
@@ -192,7 +192,7 @@ test("OW-COMBAT-CRIT-EXPLOSIVE: кейсы 10, 13–20", () => {
   assert.deepEqual(play("table-8-14", 5, { zone: "rightLeg", outcomes: [fail], dice: [5, 3] }),
     ["amputation foot@rightLeg", "charLoss ag 3", "fatigue 2"], "16");
   assert.deepEqual(play("table-8-14", 6, { zone: "rightLeg", outcomes: [fail], dice: [4] }),
-    ["fatigue 4", "limbBroken @rightLeg untilHealed", "amputation foot@rightLeg"], "17");
+    ["fatigue 4", "limbBroken @rightLeg untilHealed", "limbLossProcedure foot@rightLeg"], "17");
   assert.deepEqual(play("table-8-14", 9, { zone: "leftLeg" }), ["amputation leg@leftLeg", "death", "area legBlast 1к10+2"], "18");
   const r19 = play("table-8-14", 3, { zone: "leftLeg", dice: [6, 7] });
   assert.deepEqual(r19[0], "charDamage ag 13", "19");
@@ -224,8 +224,8 @@ test("OW-COMBAT-CRIT-IMPACT: кейсы 1–8, 10, 12, 13, 15–20", () => {
   assert.deepEqual(play("table-8-17", 7, { dice: [4, 3] }), ["stun r4", "move half h3"], "13");
   assert.deepEqual(play("table-8-18", 2, { zone: "leftLeg", outcomes: [fail] }), ["move half r1", "stun r1", "prone"], "15");
   assert.deepEqual(play("table-8-18", 5, { zone: "rightLeg" }), ["stun r1", "move fixed1m untilMedical", "prone", "narrative"], "16");
-  assert.deepEqual(play("table-8-18", 6, { zone: "rightLeg", outcomes: [ok] }), ["limbUseless foot@rightLeg", "move half untilMedical"], "17: 30");
-  assert.deepEqual(play("table-8-18", 6, { zone: "rightLeg", outcomes: [fail] }), ["amputation foot@rightLeg", "move half untilMedical"], "17: 40");
+  assert.deepEqual(play("table-8-18", 6, { zone: "rightLeg", outcomes: [ok], dice: [5] }), ["limbUseless foot@rightLeg w4", "move half untilMedical"], "17: 30");
+  assert.deepEqual(play("table-8-18", 6, { zone: "rightLeg", outcomes: [fail] }), ["limbLossProcedure foot@rightLeg", "move half untilMedical"], "17: 40");
   assert.deepEqual(play("table-8-18", 8, { zone: "leftLeg", outcomes: [ok], dice: [8] }),
     ["charLoss ag 4", "amputation leg@leftLeg", "bleeding"], "18: T 30");
   assert.deepEqual(play("table-8-18", 8, { zone: "leftLeg", outcomes: [fail], dice: [8] }).slice(0, 1), ["death"], "18: T 40");
@@ -246,8 +246,8 @@ test("OW-COMBAT-CRIT-IMPACT: кейсы 11, 14 (штрафы складываю�
 
 test("OW-COMBAT-CRIT-RENDING: кейсы 1–4a, 5, 6, 8, 9, 11–22", () => {
   assert.deepEqual(play("table-8-19", 4, { zone: "rightArm", dice: [6] }), ["prone", "fatigue 2", "limbUseless @rightArm r6"], "1");
-  assert.deepEqual(play("table-8-19", 6, { zone: "leftArm", outcomes: [fail] }).slice(0, 2), ["stun r1", "amputation hand@leftArm"], "2: 40");
-  assert.deepEqual(play("table-8-19", 6, { zone: "leftArm", outcomes: [ok] }).slice(0, 2), ["stun r1", "limbUseless hand@leftArm"], "2: 30");
+  assert.deepEqual(play("table-8-19", 6, { zone: "leftArm", outcomes: [fail] }).slice(0, 2), ["stun r1", "limbLossProcedure hand@leftArm"], "2: 40");
+  assert.deepEqual(play("table-8-19", 6, { zone: "leftArm", outcomes: [ok], dice: [5] }).slice(0, 2), ["stun r1", "limbUseless hand@leftArm w4"], "2: 30");
   assert.deepEqual(play("table-8-19", 7, { zone: "rightArm", dice: [4] }), ["charDamage s 4", "limbBroken @rightArm untilHealed", "bleeding"], "3");
   assert.deepEqual(play("table-8-19", 10, { zone: "leftArm", outcomes: [yes, { hit: true }] }),
     ["amputation arm@leftArm", "death", "area strayShot"], "4: 04");
@@ -277,8 +277,8 @@ test("OW-COMBAT-CRIT-RENDING: кейсы 1–4a, 5, 6, 8, 9, 11–22", () => {
   assert.deepEqual(play("table-8-21", 7, { dice: [8] }), ["blind permanent", "charLoss fel 8", "narrative", "bleeding", "stun r1"], "16");
   assert.deepEqual(play("table-8-22", 2, { zone: "leftLeg", outcomes: [fail] }), ["prone", "bleeding", "narrative"], "18: 36");
   assert.deepEqual(play("table-8-22", 2, { zone: "leftLeg", outcomes: [ok] }), ["narrative"], "18: 30");
-  assert.deepEqual(play("table-8-22", 6, { zone: "rightLeg", outcomes: [ok] }), ["limbUseless foot@rightLeg", "move half untilMedical", "bleeding"], "19: T 30");
-  assert.deepEqual(play("table-8-22", 6, { zone: "rightLeg", outcomes: [fail] }), ["amputation foot@rightLeg", "bleeding"], "19: T 40");
+  assert.deepEqual(play("table-8-22", 6, { zone: "rightLeg", outcomes: [ok], dice: [5] }), ["limbUseless foot@rightLeg w4", "move half untilMedical", "bleeding"], "19: T 30");
+  assert.deepEqual(play("table-8-22", 6, { zone: "rightLeg", outcomes: [fail] }), ["limbLossProcedure foot@rightLeg", "bleeding"], "19: T 40");
   assert.deepEqual(play("table-8-22", 10, { zone: "leftLeg" }).slice(0, 2), ["amputation leg@leftLeg", "death"], "20");
   assert.deepEqual(play("table-8-22", 5, { zone: "rightLeg", outcomes: [fail] }), ["bleeding", "charLoss ag 1"], "21");
   const duty = { dutyBeyondReason: true };

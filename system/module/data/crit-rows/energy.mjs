@@ -11,6 +11,7 @@ import {
 /**
  * Строки Таблиц 8-7…8-10: `{ 'table-8-N': { 1: [...], …, 10: [...] } }`.
  * @rule OW-COMBAT-CRIT-ENERGY
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — Таблицы 8-7…8-10, энергетический крит. урон
  */
 export const ENERGY_ROWS = Object.freeze({
   "table-8-7": {

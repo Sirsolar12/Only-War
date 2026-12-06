@@ -2230,11 +2230,12 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-133 · открыта
+## Q-133 · закрыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/03-character/OW-CHAR-WOUNDS.md` (и ещё 1 карточка: `OW-COMBAT-UNARMED-GRAPPLE`)
 - Снимок: `8e20396`
 - Отчёт: `rules-spec/digests/2026-12-05-wounds-commit-review1-8e20396.md`
+- Итог: PASS.
 
 ### Задание
 **Проверка diff (объём: код конвейера и D-122)** — по разделу «Объём ревью» в начале этого файла.
@@ -2245,11 +2246,12 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-134 · открыта
+## Q-134 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md`
 - Снимок: `738e1be`
 - Отчёт: `rules-spec/digests/2026-12-05-critical-code-review1-738e1be.md`
+- Итог: PASS_WITH_NOTES с блокерами: ключи-прототипы в `TABLES`/`LIMB` (→ `Object.hasOwn`, тесты через `critTable` и `resolveHitDamage`); нет `@see` (→ добавлены во все модули данных урона и критов); кейс 39 — тест. Повтор — Q-140.
 
 ### Задание
 **Ревью кода (объём: CRITICAL пп. 0–2)** — по `.agents/PROMPTS.md` и разделу «Объём ревью» в начале этого файла.
@@ -2261,11 +2263,12 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-135 · открыта
+## Q-135 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md`
 - Снимок: `d0b3c91`
 - Отчёт: `rules-spec/digests/2026-12-05-critical-code-review2-d0b3c91.md`
+- Итог: замечания: пошаговое `settleCritEffects(…, apply)`; `isSuppressed` — тесты обеих ветвей (исправлено ранее в `a828ab6`); провал `limbLossTest` → `limbLossProcedure` (CONDITIONS п. 3), успех → `limbUseless` 1к5+1 недель; условие `applyPermanentCharSet` с временными модификаторами; кейсы 17, 29, 40 — тесты (`critTestPenalties`). Повтор — Q-140.
 
 ### Задание
 **Ревью кода (объём: CRITICAL пп. 4–6 и 8)** — по `.agents/PROMPTS.md` и разделу «Объём ревью» в начале этого файла. Пп. 0–2 проверяет Q-134.

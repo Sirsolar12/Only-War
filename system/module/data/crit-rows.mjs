@@ -43,6 +43,7 @@ function bind(e, ctx) {
  * (эффекты предыдущей строки, затем новые), `limb: 'hit'` заменён зоной попадания, у каждого эффекта
  * `source: 'crit'` и `origin: { tableId, row }`. Эффекты `area`/`hazard` касаются других — внутрь не заходит.
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250–256: Таблицы 8-7…8-22, «происходит описанное выше»
  * @param {{tableId: string, row: number}} pick результат `critTable`
  * @param {{zone?: string}} [opts] зона попадания (`rightArm` …) — обязательна для таблиц рук и ног
  * @returns {object[]}
@@ -64,6 +65,7 @@ const DICE = /^(\d+)к(5|10)(?:([+\-−])(\d+))?$/;
 /**
  * Значение с костями (п. 4: бросается при наложении; к5 = к10 / 2 вверх, D-014).
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/01 Игровой процесс/01 Игровые кости.md — с. 25: к5 — к10, делённый пополам с округлением вверх
  * @param {number|string} amount число или «NкF±M» (F — 5 или 10)
  * @param {() => number} d10 натуральный бросок к10 (1–10)
  * @returns {number}
@@ -98,7 +100,10 @@ const CONDITIONAL = new Set(["testOrElse", "chance", "roll", "limbLossTest", "wh
  * Бросить кости наложенного эффекта (`amount`, `value`, `metres`, `duration`), в порядке: amount/value/metres,
  * затем срок. `fatigue.amount = 'knockbackCeil'` (8-12/2) остаётся — см. `knockbackFatigue`.
  * `area`/`hazard` не трогает (их кости — у Мастера / карты). Условные эффекты сначала разрешить (`settleCritEffects`).
+ * `unconscious` без срока — 10 минут (п. 4, [Ц21]).
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250–256: кости в эффектах строк
+ * @see Only War — Книга правил/08 Бой/Состояния/Потеря сознания.md — без указанной длительности — 10 минут
  * @param {object} effect
  * @param {() => number} d10
  * @returns {object}
@@ -111,6 +116,7 @@ export function rollEffectDice(effect, d10) {
   for (const k of ["amount", "value", "metres"]) {
     if (o[k] !== undefined && o[k] !== "knockbackCeil") o[k] = rollAmount(o[k], d10);
   }
+  if (o.kind === "unconscious" && o.duration === undefined) o.duration = { minutes: 10 };
   if (o.duration !== undefined) o.duration = rollDuration(o.duration, d10);
   return o;
 }
@@ -118,6 +124,7 @@ export function rollEffectDice(effect, d10) {
 /**
  * 8-12/2: уровни усталости за каждый **начатый** фактически пролетенный метр (D-123 «в»).
  * @rule OW-COMBAT-CRIT-EXPLOSIVE
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — Таблица 8-12/2: уровень усталости за каждый пролетенный метр
  * @param {number} flown фактическая дистанция полёта, м (≥ 0, может быть дробной)
  */
 export function knockbackFatigue(flown) {

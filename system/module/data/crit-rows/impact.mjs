@@ -9,6 +9,7 @@ import {
 /**
  * Строки Таблиц 8-15…8-18.
  * @rule OW-COMBAT-CRIT-IMPACT
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — Таблицы 8-15…8-18, ударный крит. урон
  */
 export const IMPACT_ROWS = Object.freeze({
   "table-8-15": {

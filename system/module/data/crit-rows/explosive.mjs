@@ -11,6 +11,7 @@ import {
  * Строки Таблиц 8-11…8-14. Усталость 8-12/2 — `amount: 'knockbackCeil'`: `ceil` фактически пролетенных метров
  * (D-123 «в», `knockbackFatigue` в crit-rows.mjs).
  * @rule OW-COMBAT-CRIT-EXPLOSIVE
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — Таблицы 8-11…8-14, взрывной крит. урон
  */
 export const EXPLOSIVE_ROWS = Object.freeze({
   "table-8-11": {

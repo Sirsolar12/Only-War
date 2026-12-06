@@ -10,7 +10,7 @@ const CATEGORY = {
   prone: "condition", blind: "condition", deaf: "condition", bleeding: "condition", unconscious: "condition",
   ignite: "ignite",
   limbUseless: "limb", limbBroken: "limb", handOccupied: "limb",
-  amputation: "limbLoss",
+  amputation: "limbLoss", limbLossProcedure: "limbLoss",
   charDamage: "char", charLoss: "char", charHalve: "char", charSet: "char",
   testPenalty: "penalty",
   actionLimit: "action", extraAttack: "action", forcedAction: "action",
@@ -26,6 +26,7 @@ const CONDITIONAL = new Set(["testOrElse", "chance", "roll", "limbLossTest", "wh
 /**
  * Категория эффекта словаря п. 5 (для фильтров п. 6). Условные эффекты категории не имеют — фильтруются по ветвям.
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250–256: виды эффектов критических таблиц
  * @param {{kind: string}} effect
  * @returns {string|null}
  * @throws {RangeError} неизвестный вид или условный эффект
@@ -38,7 +39,9 @@ export function effectCategory(effect) {
 
 /**
  * Ветви условного эффекта в явном виде.
- * `limbLossTest`: провал — `amputation { part }`, успех — процедура «Бесполезных конечностей» (`limbUseless`) и `onSuccess`.
+ * `limbLossTest` (ревью Q-135): провал — `limbLossProcedure { part, limb }` (операция или отложенная `limbUseless`
+ * до операции — CONDITIONS п. 3, D-114 «е»; категория `limbLoss`), успех — `limbUseless { part, limb, weeks(1к5+1) }`
+ * и `onSuccess`.
  * `chance`: выпал — `effects`, не выпал — ничего. `roll`: одна ветвь на полосу.
  */
 function carry(e) {
@@ -53,8 +56,9 @@ function branchesOf(e) {
     case "when": return { onTrue: e.onTrue ?? [], onFalse: e.onFalse ?? [] };
     case "limbLossTest":
       return {
-        onFail: e.onFail ?? [{ kind: "amputation", part: e.part, ...carry(e) }],
-        onSuccess: e.expanded ? (e.onSuccess ?? []) : [{ kind: "limbUseless", part: e.part, ...carry(e), via: "limbLossTest" }, ...(e.onSuccess ?? [])],
+        onFail: e.onFail ?? [{ kind: "limbLossProcedure", part: e.part, ...carry(e) }],
+        onSuccess: e.expanded ? (e.onSuccess ?? [])
+          : [{ kind: "limbUseless", part: e.part, ...carry(e), duration: { weeks: "1к5+1" }, via: "limbLossTest" }, ...(e.onSuccess ?? [])],
       };
     case "chance": return { effects: e.effects ?? [] };
     case "roll": return Object.fromEntries((e.bands ?? []).map((b, i) => [`band${i}`, b.effects ?? []]));
@@ -91,6 +95,10 @@ function filterTree(effects, keep) {
  * Фильтры п. 6 — до наложения, рекурсивно по ветвям; условный эффект с пустыми ветвями отбрасывается без броска.
  * Только для строк таблиц крит. урона (область фильтров, ревью Q-126); стимм — не здесь, а `isSuppressed` (D-123 «б»).
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/05 Таланты и особенности/Особенности/Порождение кошмаров (Stuff of Nightmares).md — эффекты игнорируются, если не убивают
+ * @see Only War — Дополнения/Братья по оружию/02 Псайкана Милитарум/Психосилы/Долг превыше рассудка (Duty Over Sanity).md — с. 51: кроме потери конечностей, смерти, огня
+ * @see Only War — Дополнения/Братья по оружию/02 Псайкана Милитарум/Таланты/Несгораемый (Fire-proof).md — огонь не воздействует
+ * @see Only War — Книга правил/03 Создание персонажа/11 Комиссар.md — с. 82–84: «Полевая казнь»
  * @param {object[]} effects упорядоченный список эффектов строки (п. 5)
  * @param {object} [f]
  * @param {boolean} [f.nightmare]     «Порождение кошмаров»: остаётся только `death` (D-083 «е»)
@@ -117,16 +125,20 @@ export function filterCritEffects(effects, f = {}) {
  * Разрешить условные эффекты: `decide(effect)` возвращает исход (`testOrElse`/`limbLossTest` — `{ success }`,
  * `chance` — `{ hit }`, `roll` — `{ value }`, `when` — `{ holds }`); остаётся плоский список наложенных эффектов в порядке строки.
  * Применять к результату `filterCritEffects` — тогда условные эффекты без содержимого не бросаются.
+ * Пошагово (D-086 «б», ревью Q-135): `apply(effect)` вызывается для каждого наложенного эффекта **сразу**, до следующего
+ * `decide`, в том числе внутри ветвей — тест строки видит уже применённую усталость и т. п.
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250–256: эффекты строк по порядку текста
  * @param {object[]} effects
  * @param {(effect: object) => object} decide
+ * @param {(effect: object) => (object|void)} [apply] применить эффект; может вернуть заменённый эффект (например, с брошенными костями)
  * @returns {object[]}
  * @throws {RangeError} неверный исход; значение `roll` вне полос
  */
-export function settleCritEffects(effects, decide) {
+export function settleCritEffects(effects, decide, apply) {
   const out = [];
   for (const e of effects) {
-    if (!CONDITIONAL.has(e.kind)) { out.push(e); continue; }
+    if (!CONDITIONAL.has(e.kind)) { out.push(apply ? (apply(e) ?? e) : e); continue; }
     const br = branchesOf(e);
     const r = decide(e);
     let chosen;
@@ -144,7 +156,7 @@ export function settleCritEffects(effects, decide) {
       if (i < 0) throw new RangeError(`roll: значение ${r?.value} вне полос`);
       chosen = br[`band${i}`];
     }
-    out.push(...settleCritEffects(chosen, decide));
+    out.push(...settleCritEffects(chosen, decide, apply));
   }
   return out;
 }
@@ -154,6 +166,8 @@ export function settleCritEffects(effects, decide) {
  * (D-123 «б»); «Полевая казнь» — только эффекты крит. урона (`source: 'crit'`, ревью Q-126) до конца боя.
  * Экземпляр при этом живёт по своему сроку, таймер идёт.
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/06 Арсенал/32 Медикаменты и наркотики.md — с. 194–196: стимм — пока действует, нельзя оглушить, урон характеристикам не учитывается
+ * @see Only War — Книга правил/03 Создание персонажа/11 Комиссар.md — с. 82–84: «Полевая казнь»
  * @param {{kind: string, source?: string}} instance
  * @param {{stimm?: boolean, ignoreCritEffects?: boolean}} [ctx]
  * @returns {boolean}
@@ -179,6 +193,8 @@ const UNIT_MIN = { minutes: 1, hours: 60, days: 1440, weeks: 10080 };
  * Точка окончания для `rounds(N)` и `nextTurn` (D-083 «д»): `rounds(N)` — в начале хода того, в чей ход эффект
  * наложен, через N раундов; `nextTurn` — сразу после ближайшего хода пострадавшего.
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/04 Как проходит бой.md — раунды и порядок инициативы
+ * @see Only War — Книга правил/08 Бой/Состояния/Оглушение.md — с. 257–258: длительность в раундах
  * @param {object} instance `{ duration, appliedAt: { round, turnOf }, targetId }`
  * @param {{order: string[]}} clock порядок инициативы
  * @returns {{round: number, slot: number}|null} `null` — срок не раундовый
@@ -202,6 +218,8 @@ export function roundEndPoint(instance, clock) {
 /**
  * Действует ли экземпляр в момент `clock` (п. 4).
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250–256: сроки эффектов (раунды, часы, до медпомощи)
+ * @see Only War — Книга правил/08 Бой/Состояния/Потеря сознания.md — без указанной длительности — 10 минут
  * @param {object} instance `{ id, duration, appliedAt: { round, turnOf, minutes? }, targetId }`
  * @param {object} clock `{ round, order, current }` (`current` — чей ход начинается; `null` — конец раунда);
  *   `minutes` — игровое время; `combatOver`; `medicalReceived`, `healed` — для пострадавшего;
@@ -238,6 +256,7 @@ export function isEffectActive(instance, clock) {
  * Группа взаимоисключения (п. 4): скорость (`move.half` / `move.fixed1m`) или `charSet` одной характеристики
  * (не `permanent`); иначе `null` — экземпляры одного состояния независимы.
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250–256: эффекты накапливаются
  * @param {object} effect
  * @returns {string|null}
  */
@@ -251,6 +270,7 @@ export function exclusiveGroup(effect) {
  * Действующие экземпляры (п. 4): одинаковые состояния — пока активен хоть один; в группе взаимоисключения
  * действует последний наложенный активный (истёк — снова действует предыдущий активный, D-083 «в»).
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250–256: эффекты накапливаются
  * @param {object[]} instances в порядке наложения
  * @param {object} clock см. `isEffectActive`
  * @returns {object[]} действующие экземпляры в порядке наложения
@@ -269,9 +289,31 @@ export function effectiveInstances(instances, clock) {
 }
 
 /**
+ * Модификаторы теста от действующих экземпляров `testPenalty` для характеристики `char` (кейс 17, D-083 «к»):
+ * экземпляры складываются; предел ±60 — общий для всех модификаторов теста (`sumModifiers`, D-016) у вызывающей стороны.
+ * `scope` — ключи через «+» (`per+int`), `all` — любой тест. Подавленные (`ignoreCritEffects`) не учитываются.
+ * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250–256: штрафы к тестам из строк, накапливаются
+ * @see Only War — Книга правил/01 Игровой процесс/11 Сложность тестов.md — предел модификаторов ±60
+ * @param {object[]} instances действующие экземпляры (`effectiveInstances`)
+ * @param {string} char ключ характеристики (`per`, `ws` …)
+ * @param {{ignoreCritEffects?: boolean, stimm?: boolean}} [ctx]
+ * @returns {number[]}
+ */
+export function critTestPenalties(instances, char, ctx = {}) {
+  if (typeof char !== "string" || !char) throw new RangeError(`характеристика: ${char}`);
+  return instances
+    .filter((i) => i.kind === "testPenalty" && !isSuppressed(i, ctx))
+    .filter((i) => i.scope === "all" || String(i.scope).split("+").includes(char))
+    .map((i) => i.value);
+}
+
+/**
  * Смерть от строки (п. 7): есть ли среди наложенных (уже разрешённых) эффектов `death`; источник — `origin`
  * первого такого эффекта. Спасение (очко судьбы и т. п.) — вне этой функции.
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250–256: строки со смертью
+ * @see Only War — Книга правил/01 Игровой процесс/14 Сжигание очков судьбы.md — спасение — вне функции
  * @param {object[]} settled результат `settleCritEffects`
  * @returns {{died: boolean, source: object|null}}
  * @throws {RangeError} в списке остался условный эффект

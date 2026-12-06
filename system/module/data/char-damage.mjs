@@ -15,6 +15,7 @@ const int = (v, name, min = 0) => {
 /**
  * Проверить состояние: `permLoss ≤ base`, `damage ≤ base − permLoss`.
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250: урон характеристикам, восстановление, Таблица 8-6
  * @param {{base: number, permLoss: number, damage: number}} c
  * @throws {RangeError} нарушен инвариант
  */
@@ -31,6 +32,7 @@ export function assertCharState(c) {
  * Текущее значение (п. 8): `base − permLoss − damage`; при `charHalve` — половина вверх после урона и потерь
  * (D-114 «к», D-047); временный `charSet` (последний действующий, п. 4) задаёт значение.
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250: урон характеристикам, восстановление, Таблица 8-6
  * @param {{base: number, permLoss: number, damage: number}} c
  * @param {{halved?: boolean, setValue?: number|null}} [mods]
  * @returns {number}
@@ -47,6 +49,7 @@ export function currentCharValue(c, { halved = false, setValue = null } = {}) {
 /**
  * Бонус от текущего значения (п. 8, `OW-CORE-CHAR-BONUS`; сверхъестественная характеристика — вызывающая сторона).
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250: урон характеристикам, восстановление, Таблица 8-6
  * @param {{base: number, permLoss: number, damage: number}} c
  * @param {object} [mods] см. `currentCharValue`
  */
@@ -57,6 +60,7 @@ export function currentCharBonus(c, mods) {
 /**
  * Временный урон: `damage = min(damage + a, base − permLoss)`.
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250: урон характеристикам, восстановление, Таблица 8-6
  * @param {{base: number, permLoss: number, damage: number}} c
  * @param {number} a
  */
@@ -69,6 +73,7 @@ export function applyCharDamage(c, a) {
 /**
  * Постоянная потеря (D-085): записывается целиком до базы, затем временный урон обрезается.
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250: урон характеристикам, восстановление, Таблица 8-6
  * @param {{base: number, permLoss: number, damage: number}} c
  * @param {number} a
  */
@@ -83,6 +88,7 @@ export function applyCharLoss(c, a) {
  * Восстановление: каждый час 1 очко временного урона (D-083 «ж»); постоянные потери не восстанавливаются.
  * Вызывать для каждой повреждённой характеристики отдельно.
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250: урон характеристикам, восстановление, Таблица 8-6
  * @param {{base: number, permLoss: number, damage: number}} c
  * @param {number} hours целые часы
  */
@@ -100,19 +106,22 @@ const CONDITIONS = {
  * `charSet { permanent: true }` (D-086 «а»): условие строки — по текущему значению; при применении
  * `permLoss = base − value`, `damage = 0`. Условие не выполнено — состояние без изменений.
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250: урон характеристикам, восстановление, Таблица 8-6
  * @param {{base: number, permLoss: number, damage: number}} c
  * @param {number} value
  * @param {{op: '>'|'>='|'<'|'<=', value: number}|null} [condition]
+ * @param {{halved?: boolean, setValue?: number|null}} [mods] действующие модификаторы текущего значения (ревью Q-135):
+ *   условие проверяется по `currentCharValue(c, mods)` — с временным `charSet` / `charHalve`
  * @returns {{state: object, applied: boolean}}
  */
-export function applyPermanentCharSet(c, value, condition = null) {
+export function applyPermanentCharSet(c, value, condition = null, mods = {}) {
   assertCharState(c);
   int(value, "charSet.value");
   if (value > c.base) throw new RangeError(`charSet ${value} больше base ${c.base}`);
   if (condition) {
     const test = CONDITIONS[condition.op];
     if (!test) throw new RangeError(`условие charSet: ${condition.op}`);
-    if (!test(currentCharValue(c), condition.value)) return { state: c, applied: false };
+    if (!test(currentCharValue(c, mods), condition.value)) return { state: c, applied: false };
   }
   return { state: { ...c, permLoss: c.base - value, damage: 0 }, applied: true };
 }
@@ -133,6 +142,7 @@ const ZERO = {
  * Эффект Таблицы 8-6, пока текущее значение 0 (от любой причины, D-083 «з»); при ≥ 1 снимается,
  * смерть окончательна (D-083 «л»). Восприятие и Сила Воли — D-083 «м».
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250: урон характеристикам, восстановление, Таблица 8-6
  * @param {string} char `ws | bs | s | t | ag | int | per | wp | fel`
  * @param {number} current
  * @returns {object|null}

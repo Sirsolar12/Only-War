@@ -16,6 +16,11 @@ const ATTACK_KINDS = new Set(["melee", "ranged", "other"]);
  * Крит. урон попадания с прибавками талантов (OW-COMBAT-CRITICAL п. 1, порядок D-083 «б»).
  * `overflow = 0` → 0: таланты не срабатывают.
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/12 Раны.md — с. 249–250: урон сверх ран — критический
+ * @see Only War — Книга правил/05 Таланты и особенности/Таланты/Калечащий выстрел (Crack Shot).md — с. 139: +2 крит. урона дальним боем
+ * @see Only War — Книга правил/05 Таланты и особенности/Таланты/Калечащий удар (Crippling Strike).md — +2 крит. урона ближним боем
+ * @see Only War — Книга правил/05 Таланты и особенности/Таланты/Уличный боец (Street Fighting).md — + половина бонуса ББ (вверх)
+ * @see Only War — Книга правил/05 Таланты и особенности/Таланты/Каменная стена (True Grit).md — с. 139: крит. урон − БВ, минимум 1
  * @param {object} p
  * @param {number} p.overflow превышение из `splitDamage` (целое ≥ 0)
  * @param {{kind: 'melee'|'ranged'|'other', streetFightingWeapon?: boolean}} p.attack
@@ -51,6 +56,8 @@ const TABLES = {
  * Таблица и строка критического эффекта (OW-COMBAT-CRITICAL п. 2).
  * Тип `null` — ударный; строка `min(total, 10)` («10+»). Своя таблица источника (`table`) заменяет выбор по типу и зоне.
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250–256: Таблицы 8-7…8-22 по типу урона и зоне, строка = накопленный крит. урон, «10+»
+ * @see Only War — Книга правил/06 Арсенал/06 Оружие.md — типы урона Э / В / У / Р в профиле
  * @param {object} p
  * @param {'energy'|'explosive'|'impact'|'rending'|null} [p.damageType]
  * @param {'head'|'rightArm'|'leftArm'|'body'|'rightLeg'|'leftLeg'} [p.zone] обязательна без `table`
@@ -67,8 +74,8 @@ export function critTable({ damageType = null, zone, total, table }) {
     return { tableId: table, row };
   }
   const type = damageType ?? "impact";
-  if (!TABLES[type]) throw new RangeError(`неизвестный тип урона: ${damageType}`);
-  const limb = LIMB[zone];
+  if (typeof type !== "string" || !Object.hasOwn(TABLES, type)) throw new RangeError(`неизвестный тип урона: ${damageType}`);
+  const limb = typeof zone === "string" && Object.hasOwn(LIMB, zone) ? LIMB[zone] : null;
   if (!limb) throw new RangeError(`зона попадания не задана или неизвестна: ${zone}`);
   return { tableId: `table-8-${TABLES[type][limb]}`, row };
 }
@@ -78,6 +85,8 @@ export function critTable({ damageType = null, zone, total, table }) {
  * одна запись, выбор строки для новой суммы `crit`. «Долг превыше рассудка» (`dutyBeyondReason`): записи нет,
  * строка — по `w.crit + critAdded` до попадания (D-088), события нет. Применение эффекта — вызывающая сторона.
  * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/12 Раны.md — с. 249–250: обычные раны, затем критический урон
+ * @see Only War — Дополнения/Братья по оружию/02 Псайкана Милитарум/Психосилы/Долг превыше рассудка (Duty Over Sanity).md — с. 51: урон не записывается
  * @param {object} p
  * @param {{max: number, damage: number, crit: number}} p.wounds состояние ран цели
  * @param {number} p.n урон к записи (ARMOUR п. 0 / RF; целое ≥ 0)

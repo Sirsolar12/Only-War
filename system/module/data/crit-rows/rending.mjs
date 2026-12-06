@@ -12,6 +12,7 @@ const helmetOff = () => dropItem({ item: "helmet" });
  * Строки Таблиц 8-19…8-22. `when('wornArmour')` — на зоне надет доспех с ОБ > 0 (D-091 «а»);
  * `when('holdsGuts')` — выбор пострадавшего 8-20/7 (D-091 «б»).
  * @rule OW-COMBAT-CRIT-RENDING
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — Таблицы 8-19…8-22, режущий крит. урон
  */
 export const RENDING_ROWS = Object.freeze({
   "table-8-19": {
