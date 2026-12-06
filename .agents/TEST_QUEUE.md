@@ -3,8 +3,7 @@
 ## T-006 · открыта
 - Тип: сценарии
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CIRCUMSTANCES.md` (сценарии решений D-127/D-129; модули ниже)
-- Снимок: `36f81971`
-- Ждёт: C-038
+- Снимок: `74af2342`
 - Файл тестов: `tests/scenarios/decisions.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-scenarios-decisions-T-006.md`
 
