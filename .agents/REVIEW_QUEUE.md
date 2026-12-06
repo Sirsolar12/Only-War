@@ -2607,11 +2607,12 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-153 · открыта
+## Q-153 · закрыта
 - Тип: короткая проверка правки verified-карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-JAMS.md`
 - Снимок: `475f56f`
 - Отчёт: `rules-spec/digests/2026-12-06-q152-card-fix-review-475f56f.md`
+- Итог: rB `4f699e72@a3dd4d0`. PASS: п. 4 `order` и кейс 74a. C-014 разблокирована.
 
 ### Задание
 Проверить только правку JAMS п. 4 `order` по Q-152 (`git show 475f56f -- rules-spec/08-combat/OW-COMBAT-JAMS.md`): расстояние — до владельца оружия, слышимость — отдающего приказ, `sameSquad` — своё оружие или бойца своего отделения; кейс 74a; ЩЧ с. 89–90. Статус карточки не менять.
@@ -2619,12 +2620,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-154 · открыта
+## Q-154 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-MANOEUVRES.md`
 - Снимок: `475f56f`
 - Исполнитель: `arena/ed34ac10-only-war@f0eea7c (C-009)`
 - Отчёт: `rules-spec/digests/2026-12-06-manoeuvres-code-review1-475f56f.md`
+- Итог: `bbf9a74a@a5361ec`. BLOCK: `knockDownTargets` отклоняет отрицательный `external` (B1) и не применяет предел ±60 (B2) → C-016.
 
 ### Задание
 **Ревью кода** — по разделу «Ревью кода» этого файла.
@@ -2636,12 +2638,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-155 · открыта
+## Q-155 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-DAMAGE.md`
 - Снимок: `475f56f`
 - Исполнитель: `arena/b2e1a170-only-war@497157d (C-011)`
 - Отчёт: `rules-spec/digests/2026-12-06-quality-damage-code-review1-475f56f.md`
+- Итог: `bbf9a74a@a5361ec`. PASS.
 
 ### Задание
 **Ревью кода** — по разделу «Ревью кода» этого файла.
@@ -2652,17 +2655,52 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-156 · открыта
+## Q-156 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-ACTIONS.md`
 - Снимок: `475f56f`
 - Исполнитель: `arena/b2e1a170-only-war@497157d (C-006); arena/ed34ac10-only-war@f0eea7c (C-015)`
 - Отчёт: `rules-spec/digests/2026-12-06-q143-b3b4-crit-tests-code-review-475f56f.md`
+- Итог: `bbf9a74a@a5361ec`. PASS: B3, B4 Q-143 закрыты; тесты C-015 и перевод CRIT-ENERGY/IMPACT/RENDING в `implemented` подтверждены.
 
 ### Задание
 **Повторное ревью кода** (объём — только исправления и новые тесты).
 1. C-006 — блокеры Q-143 B3, B4: протокол `aimAfter` для пары (ACTIONS п. 4.2, кейс 53z), подтипы `evasion` по умению (`subtypesBySkill`, `catalogSubtypes`, кейс 53z2), учтены ли все потребители каталога. Отчёт — `rules-spec/digests/2026-12-06-code-q143-aim-parry-C-006.md`.
 2. C-015 — новые тесты CRIT-ENERGY 3, 16; CRIT-IMPACT 14b; CRIT-RENDING 4b, 4d, 7, 10 (`tests/rules/crit-rows.test.mjs`): ожидания из карточек; оправдан ли перевод трёх карточек в `implemented` и правка их поля `code`. Отчёт — `rules-spec/digests/2026-12-06-code-crit-rows-coverage-C-015.md`.
+- **Решения:** D-013…D-125 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-157 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-UNARMED-GRAPPLE.md`
+- Снимок: `62e02cb`
+- Исполнитель: `arena/b2e1a170-only-war@52e4dc5 (C-010)`
+- Отчёт: `rules-spec/digests/2026-12-06-unarmed-grapple-code-review1-62e02cb.md`
+
+### Задание
+**Ревью кода** — по разделу «Ревью кода» этого файла.
+1. `system/module/data/unarmed-grapple.mjs` против «Формализации» UNARMED-GRAPPLE: профиль удара (п. 1), безоружная атака и последствия (пп. 2–3), попытка захвата (п. 4.0), состояние и ход (п. 4.1, запреты реакций, `actionCaps`), действия контролирующего и жертвы (пп. 4.2–4.3), товарищ — жертва (п. 4.4); D-071…D-078, D-118, D-122.
+2. Стыки: `manoeuvres.mjs` (`knockDownDamage`), `actions.mjs`, `dice/opposed.mjs`, `doubles-comrade.mjs`, `armour.mjs`.
+3. Тесты `tests/rules/unarmed-grapple.test.mjs`: кейсы 1–50, нет подгонки.
+4. Допущения — отчёт `rules-spec/digests/2026-12-06-code-unarmed-grapple-C-010.md` (8 пунктов) и раздел «Не реализовано» (24c, 21a–c отнесены к другим карточкам — оправдано?).
+- **Решения:** D-013…D-125 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-158 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-TWO-WEAPON.md`
+- Снимок: `62e02cb`
+- Исполнитель: `arena/b2e1a170-only-war@52e4dc5 (C-012)`
+- Отчёт: `rules-spec/digests/2026-12-06-two-weapon-code-review1-62e02cb.md`
+
+### Задание
+**Ревью кода** — по разделу «Ревью кода» этого файла.
+1. `system/module/data/two-weapon.mjs` против «Формализации» TWO-WEAPON: грант пары (п. 1, D-079), модификаторы руки и пары, таланты стиля, цели пары (п. 3), подавление и контроль сектора (п. 4), стрельба от бедра.
+2. Стыки: `actions.mjs` (п. 3a, протокол `aimAfter` пары), `suppression.mjs`, `jams.mjs`.
+3. Тесты `tests/rules/two-weapon.test.mjs`: кейсы 1–29, нет подгонки.
+4. Допущения — отчёт `rules-spec/digests/2026-12-06-code-two-weapon-C-012.md` (6 пунктов).
 - **Решения:** D-013…D-125 — правила.
 
 Отчёт пиши строго в указанный файл.
