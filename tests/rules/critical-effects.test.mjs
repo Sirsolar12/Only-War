@@ -72,6 +72,12 @@ test("OW-COMBAT-CRITICAL: кейсы 20, 32, 33, 38 («Долг превыше �
   assert.deepEqual(kinds(settleCritEffects(f38, decideAll({ success: false }), () => {})), ["death"], "38: бросок 36");
   assert.deepEqual(settleCritEffects(f38, decideAll({ success: true }), () => {}), [{ kind: "amputation", part: "leg" }], "38: бросок 35");
 
+  // 20a (B-018): 8-10/9 — ампутация ноги вне ветвей + тест Выносливости или смерть (D-094 «а», ветвь «б»)
+  const row20a = critRowEffects({ tableId: "table-8-10", row: 9, applicationId: "ce-20a" }, { zone: "rightLeg" });
+  const f20a = filterCritEffects(row20a, duty);
+  assert.deepEqual(kinds(settleCritEffects(f20a, decideAll({ success: false }), () => {})), ["amputation", "death"], "20a: провал теста Т — ампутация и смерть");
+  assert.deepEqual(kinds(settleCritEffects(f20a, decideAll({ success: true }), () => {})), ["amputation"], "20a: успех теста Т — только ампутация");
+
   // ignite остаётся при «Долге превыше рассудка»
   assert.deepEqual(kinds(filterCritEffects([{ kind: "ignite" }, { kind: "prone" }], duty)), ["ignite"]);
 });

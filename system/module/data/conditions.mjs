@@ -582,7 +582,8 @@ export function startBreathHold(ctx = {}) {
 
 /**
  * Шаг задержки (п. 6): каждую минуту (`conserve`) / каждый раунд (`active`) тест Выносливости +0
- * (со всеми штрафами — `modifiers`, включая −10 усталости); провал → +1 усталости
+ * (со всеми штрафами — `modifiers`); штраф −10 за усталость добавляет **вызывающая сторона** через
+ * `modifiers` (B-028 O3 — модуль сам усталость в тест не прибавляет); провал → +1 усталости
  * (`OW-COMBAT-FATIGUE`: без сознания при усталости сверх БВ на `max(1, 10 − БВ)` минут, D-106 «д»).
  * `spent` += 1 (conserve) / 0.5 (active); `spent ≥ limit` без кислорода → без сознания немедленно,
  * независимо от усталости [Ц16]. Смена режима посреди задержки ничего не пересчитывает (D-118 «е»).
@@ -678,9 +679,9 @@ export function breathDeathTimer(ctx = {}) {
  */
 export function startVacuum(ctx = {}) {
   if (hasImmunity(ctx.immune ?? [], "vacuum")) return { active: false, immune: true }; // [Ц20][Ц21]
-  if (optBool(ctx.suitAir, "suitAir")) return { active: false, suit: true }; // [Ц19]
-  const mode = ctx.mode;
+  const mode = ctx.mode; // B-028 O5: валидация mode до проверки suitAir — ошибка данных не маскируется состоянием костюма
   if (mode !== "sudden" && mode !== "gradual") fail(`mode: ${mode} вне sudden|gradual`);
+  if (optBool(ctx.suitAir, "suitAir")) return { active: false, suit: true }; // [Ц19]
   intGE(ctx.t, "t");
   intGE(ctx.tb, "tb", 1);
   const round = ctx.round === undefined ? 0 : numGE(ctx.round, "round");

@@ -515,6 +515,16 @@ test("OW-COMBAT-CONDITIONS кейс 28: «Машина» и пустотный �
     "28: пустотный костюм с воздухом [Ц19]");
 });
 
+test("OW-COMBAT-CONDITIONS кейс 25d (B-028 O2): единицы deathAt фиксируются при запуске; O5 — mode валидируется до suitAir", () => {
+  // O2: таймер смерти запущен в режиме conserve — единицы «минуты»; смена режима после запуска (D-118 «е») их не меняет
+  const started = breathDeathTimer({ tb: 3, mode: "conserve", breathHoldStart: 5, unconsciousSince: 4 });
+  assert.deepEqual([started.deathStart, started.deathAt, started.units], [5, 8, "minutes"], "25d: deathAt = 5 + 3 минут — единицы режима запуска");
+  const later = breathDeathTimer({ tb: 3, mode: "active", breathHoldStart: 5, unconsciousSince: 4 });
+  assert.deepEqual([later.deathStart, later.units], [5, "rounds"], "25d: вызывающая сторона передаёт режим, зафиксированный при запуске таймера — единицы из него, не пересчитываются");
+  // O5: невалидный mode — RangeError даже при пустотном костюме с воздухом
+  assert.throws(() => startVacuum({ mode: "instant", t: 35, tb: 3, suitAir: true }), RangeError, "O5: mode проверяется до suitAir");
+});
+
 /* ───────────── п. 8: потеря сознания (кейс 29) ───────────── */
 
 test("OW-COMBAT-CONDITIONS кейс 29: потеря сознания без указанной длительности — 10 минут, беспомощен", () => {

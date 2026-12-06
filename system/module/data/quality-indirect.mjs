@@ -81,7 +81,9 @@ export function indirectRating({ profile } = {}) {
  * Подготовка атаки по невидимой цели (п. 1): без `knownLocation` атака невозможна
  * (`NO_TARGET_LOCATION`) [Ц2]; иначе выход этой карточки `testModifiers` — `indirect` −10, если нет
  * помощи товарища в контакте ([Ц2][Ц5], D-103 «в»), плюс `gmPenalties` отдельными элементами (ревью
- * Q-117) и целеуказатель `targeter` +20 [Ц7]; сумма и предел ±60 — один раз (`OW-CORE-DIFFICULTY`).
+ * Q-117) **только при невидимой цели** (B-032 O1, ревью Q-176 — карточка п. 3: штрафы Мастера
+ * относятся к стрельбе по невидимой цели) и целеуказатель `targeter` +20 [Ц7]; сумма и предел ±60 —
+ * один раз (`OW-CORE-DIFFICULTY`).
  * Это **не** вход `attackTestModifiers` ACTIONS п. 4 — вызывающая сторона кладёт список рядом. Тип
  * действия — `full` (грант `typeOverride` для ACTIONS) [Ц2]; «Бомбардир» — `half` [Ц8]; помощь
  * товарища меняет только штраф, не тип. Видимая цель — обычный тест и тип (смещение п. 2–3 всё равно
@@ -121,6 +123,7 @@ export function indirectAttack(p = {}) {
     if (!isObj(m) || !isStr(m.source) || typeof m.value !== "number" || !Number.isFinite(m.value)) {
       fail(`gmPenalties[${i}] должен быть { source, value }`);
     }
+    if (seesTarget) return; // B-032 O1: штрафы Мастера — только при невидимой цели (п. 3, Q-176); валидация — всегда
     mods.push({ source: m.source, value: m.value }); // ревью Q-117: отдельные элементы того же списка
   });
   const actionType = seesTarget ? null : p.bombardier ? "half" : "full"; // [Ц2], [Ц8]; D-103 «б»

@@ -130,12 +130,19 @@ test("OW-COMBAT-MANOEUVRES #7a: сбивание — ничья по бонус�
   assert.equal(r.result, "reroll", "переброс обязателен (D-021)");
   assert.equal(r.targetProne, false, "эффектов нет");
   assert.equal(r.attackerProne, false);
-  // автоуспех против беспомощной цели: opposed от адаптера CIRCUMSTANCES п. 5
+});
+
+test("OW-COMBAT-MANOEUVRES #7b: «Финт» против беспомощной цели — автоуспех от адаптера CIRCUMSTANCES п. 5; gmDecision — RangeError (B-014)", () => {
   const f = feint({ opposed: { winner: "a", outcome: "win", dos: 3 }, attackerId: "G", targetId: "H", turnId: "t1" });
-  assert.deepEqual(f.result, "attackerWon");
-  assert.equal(f.winnerDos, 3);
+  assert.deepEqual([f.result, f.winnerDos], ["attackerWon", 3], "7b: opposed формы CIRCUMSTANCES п. 5 принимается");
   assert.throws(() => feint({ opposed: { winner: null, outcome: "gmDecision" }, attackerId: "G", targetId: "H", turnId: "t1" }), RangeError,
-    "gmDecision не принимается (ревью 10)");
+    "7b: gmDecision не принимается (ревью 10)");
+});
+
+test("OW-COMBAT-MANOEUVRES B-026 (Q-165 O1): knockDownTargets валидирует обе стороны external до ветвления", () => {
+  assert.throws(() => knockDownTargets({ attackerStrength: 35, external: { attacker: 0.5 } }), RangeError, "external.attacker нецелое");
+  assert.throws(() => knockDownTargets({ attackerStrength: 35, external: { defender: 1.5 } }), RangeError, "external.defender нецелое без defenderStrength — ловится до ветвления");
+  assert.deepEqual(knockDownTargets({ attackerStrength: 35, external: { attacker: -10, defender: 5 } }), { attackerTarget: 25, defenderTarget: undefined }, "целые — как раньше, защитник не задан");
 });
 
 test("OW-COMBAT-MANOEUVRES #8: финт, броски 40 / 33 — по 1 СУ, бонус 4 > 3 → победа атакующего, метка", () => {

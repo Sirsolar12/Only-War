@@ -166,17 +166,19 @@ export function knockDownTargets(ctx) {
   if (via !== "half" && via !== "afterMove" && via !== "charge") throw new RangeError(`via "${via}" вне half|afterMove|charge`);
   const aim = ctx.aimBonus ?? 0;
   if (aim !== 0 && aim !== 10 && aim !== 20) throw new RangeError(`aimBonus ${aim} вне {0, 10, 20}`);
-  const ext = ctx.external ?? {};
+  const ext = ctx.external ?? {}; // B-026: обе стороны external валидируются до ветвления — нецелое без защитника тоже ловится
+  const extAttacker = intAny(ext.attacker ?? 0, "external.attacker");
+  const extDefender = intAny(ext.defender ?? 0, "external.defender");
   const attackerTarget = testTarget(intGE(ctx.attackerStrength, "attackerStrength"), [
     via === "half" ? 0 : 10,
     aim,
-    intAny(ext.attacker ?? 0, "external.attacker"), // любого знака — усталость −10 и т. п. (п. 0, D-080 «г»)
+    extAttacker, // любого знака — усталость −10 и т. п. (п. 0, D-080 «г»)
   ]).target; // предел суммы модификаторов ±60 — D-016
   const defenderTarget = ctx.defenderStrength === undefined
     ? undefined
     : testTarget(intGE(ctx.defenderStrength, "defenderStrength"), [
       ctx.defenderSturdy === true ? 20 : 0,
-      intAny(ext.defender ?? 0, "external.defender"),
+      extDefender,
     ]).target;
   return { attackerTarget, defenderTarget };
 }
