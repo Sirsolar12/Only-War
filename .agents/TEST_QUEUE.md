@@ -3,7 +3,7 @@
 ## T-005 · открыта
 - Тип: сценарии
 - Карточка: `rules-spec/08-combat/OW-COMBAT-INITIATIVE.md` (сценарии полного раунда; модули ниже)
-- Снимок: `2fb880b8`
+- Снимок: `20a14330`
 - Ждёт: C-036, C-037
 - Файл тестов: `tests/scenarios/round.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-scenarios-round-T-005.md`

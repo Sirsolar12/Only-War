@@ -539,12 +539,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## C-036 · открыта
+## C-036 · закрыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-ONHIT.md`
 - Снимок: `30c8c8e1`
 - Модуль: `system/module/data/quality-onhit.mjs`, тесты `tests/rules/quality-onhit.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-quality-onhit-C-036.md`
+- Итог: Принято (`b2e1a170@51e178e`): `quality-onhit.mjs`, 44 теста (кейсы 1–31, 28j–28o); ONHIT → `implemented`. Ревью кода — Q-188.
 
 ### Задание
 Реализовать карточку `OW-COMBAT-QUALITY-ONHIT` (`verified`) целиком по «Формализации» пп. 0–9 и всем тест-кейсам (в т. ч. 28j–28o).
@@ -557,12 +558,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## C-037 · открыта
+## C-037 · закрыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-ORDERS.md`
 - Снимок: `30c8c8e1`
 - Модуль: `system/module/data/orders.mjs`, тесты `tests/rules/orders.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-orders-C-037.md`
+- Итог: Принято (`b2e1a170@216affc`): `orders.mjs`, 41 тест (кейсы 1–29a) + `magIsTracer` в `ammo-special.mjs`; ORDERS → `implemented`. Все 49 карточек боя — `implemented`. Ревью кода — Q-189.
 
 ### Задание
 Реализовать карточку `OW-COMBAT-ORDERS` (`verified`) целиком по «Формализации» пп. 0–7 и всем тест-кейсам.
