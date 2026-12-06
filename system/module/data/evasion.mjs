@@ -96,15 +96,18 @@ function assertDefender(d) {
   for (const g of ["battleRage", "counterAttack"]) optBool(d.grants?.[g], `grants.${g}`);
   if (d.engagedWith !== undefined && (!Array.isArray(d.engagedWith) || !d.engagedWith.every(isStr))) fail("defender.engagedWith — массив строк");
   if (d.meleeWeapons !== undefined && !Array.isArray(d.meleeWeapons)) fail("defender.meleeWeapons — массив");
+  const seenIds = new Set(); // B-025: дубликат id молча разрешался (бралось первое совпадение) — теперь ошибка данных
   for (const w of d.meleeWeapons ?? []) {
     if (!w || typeof w !== "object" || Array.isArray(w)) fail("meleeWeapons: оружие — объект");
     if (!isStr(w.id)) fail("meleeWeapons: id — непустая строка");
+    if (seenIds.has(w.id)) fail(`meleeWeapons: дубликат id "${w.id}" — ошибка данных (B-025)`);
+    seenIds.add(w.id);
     optBool(w.canWield, "meleeWeapons[].canWield");
     optBool(w.natural, "meleeWeapons[].natural");
     if (w.traits !== undefined && (typeof w.traits !== "object" || w.traits === null)) fail("meleeWeapons[].traits — объект");
     for (const t of WEAPON_TRAITS) optBool(w.traits?.[t], `meleeWeapons[].traits.${t}`);
   }
-  if (d.evasionBonus !== undefined && !Number.isFinite(d.evasionBonus)) fail(`defender.evasionBonus должен быть числом: ${d.evasionBonus}`);
+  if (d.evasionBonus !== undefined && !Number.isFinite(d.evasionBonus)) fail(`defender.evasionBonus должен быть числом (B-025): ${d.evasionBonus}`);
   if (d.state !== undefined && (typeof d.state !== "object" || d.state === null)) fail("defender.state — объект");
   optBool(d.state?.counterAttackUsedThisTurn, "state.counterAttackUsedThisTurn");
 }
@@ -275,7 +278,7 @@ export function evasionTarget(attack, defender, choice, external = []) {
  * @throws {RangeError} цель не число, бросок вне 1–100
  */
 export function evasionTest(target, roll, autoFail = false) {
-  if (!Number.isFinite(target)) fail(`цель теста должна быть числом: ${target}`);
+  if (!Number.isInteger(target)) fail(`цель теста должна быть целым числом: ${target}`); // B-025: нецелая цель — ошибка данных
   if (autoFail !== false && autoFail !== true) fail(`autoFail должен быть boolean: ${autoFail}`);
   if (autoFail === true) return { success: false, dos: 0, dof: 0 };
   const r = resolveRolledTest(roll, target);

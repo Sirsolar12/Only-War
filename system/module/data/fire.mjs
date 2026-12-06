@@ -14,6 +14,7 @@ import { d5FromD10, splitDamage, assertWounds } from "./wounds.mjs";
 import { critIncrement, critTable } from "./critical.mjs";
 import { burnAP } from "./armour.mjs";
 import { applyFatigue, fatigueModifier } from "./fatigue.mjs";
+import { scatterDirection } from "./quality-indirect.mjs"; // B-032 O2: та же схема направлений D-119
 
 const fail = (msg) => { throw new RangeError(msg); };
 const intGE = (v, name, min = 0) => {
@@ -96,10 +97,13 @@ function fireImmune(immune) {
  * Наложение эффекта `ignite` (п. 1, [Ц1], D-096 «д», D-107 «а»): тест за **каждое** попадание/
  * эффект, в том числе по уже горящему. Провал или отсутствие теста — возгорание: не горящий
  * получает состояние; уже горящий — **слияние** вида источника (`sources[]` + `mods`), повторный
- * вид ничего не добавляет. `extraDamage` — по записи на вид; `wpMod` — сумма по видам;
+ * вид ничего не добавляет. Провал теста по уже горящему — слияние без нового состояния (B-030 O3):
+ * `applied: true` при слиянии нового вида; повторный вид — no-op (`applied: false`) — поведение не
+ * меняется. `extraDamage` — по записи на вид; `wpMod` — сумма по видам;
  * `extinguishBase` — наименьшее (самое трудное); `flame` — «или». Иммунитет `fire` — не
  * накладывается (п. 0). Временные модификаторы чужих эффектов (приказ священника) — не сливаются,
- * приходят в расчёты от вызывающей стороны (п. 0).
+ * приходят в расчёты от вызывающей стороны (п. 0). Поле `since` состояния — необязательное
+ * (B-030 O4): без `ctx.since` состояние не содержит `since` (форма п. 0 задаёт его опционально).
  * @rule OW-COMBAT-FIRE
  * @see Only War — Книга правил/08 Бой/Состояния/Огонь.md — с. 257: загореться сразу от выстрела или от эффектов крита
  * @param {{burning?: object|null, source: object, test?: {success: boolean}, immune?: string[], since?: number}} ctx
@@ -170,14 +174,22 @@ export function exposureCheck(ctx = {}) {
  * (и не горит — D-120 «д»: урон горения к нему не прибавляется, кейс 21f), — 1к10 энергетического
  * урона в торс по маршруту горения п. 2.1 (броня — только «Машина» D-041, БВ вычитается, без
  * гнева); усталости и теста СВ нет. `fire ∈ immune` → урона нет (ревью Q-111, кейс 21e).
+ * Необязательный `ctx.burning` (состояние горения или отсутствует, B-030 O1): непустое состояние —
+ * урона пребывания нет (`{raw: 0, burnAP: 0, n: 0, burning: true}`, кейс 21g) — горящий в огне
+ * получает только урон горения (D-120 «д»); вызывать `exposureDamage` для горящего больше не нужно.
  * @rule OW-COMBAT-FIRE
- * @param {{d10: number, wearer?: object, tb: number, wounds: object, immune?: string[]}} ctx
+ * @param {{d10: number, wearer?: object, tb: number, wounds: object, immune?: string[],
+ *   burning?: object|null}} ctx
  * @returns {{raw: number, burnAP: number, n: number, normal?: number, overflow?: number,
  *   critTotal?: number, tableId?: string, row?: number, immune?: boolean}}
  * @throws {RangeError} вход не по контракту
  */
 export function exposureDamage(ctx = {}) {
   if (fireImmune(ctx.immune ?? [])) return { raw: 0, burnAP: 0, n: 0, immune: true }; // кейс 21e
+  if (ctx.burning !== undefined && ctx.burning !== null) {
+    assertState(ctx.burning);
+    return { raw: 0, burnAP: 0, n: 0, burning: true }; // D-120 «д»: горящий в огне — только урон горения (кейс 21g)
+  }
   const d10 = d10face(ctx.d10, "d10");
   const wounds = ctx.wounds;
   assertWounds(wounds);
@@ -213,6 +225,8 @@ export function exposureDamage(ctx = {}) {
  * @param {{burning: object, d10: number, extraFaces?: number[], flameBonusD10?: number,
  *   wearer?: object, tb: number, wounds: object, fatigue: number, wp: number, wpRoll?: number,
  *   wpMods?: number[], canAct?: boolean, directionD10?: number, runImpossible?: boolean}} ctx
+ *   `directionD10` — грань к10 направления паники (D-119), «0» = 10 — та же схема, что разброс
+ *   (B-032 O2, `scatterDirection`); провал теста СВ без `directionD10` — ошибка данных
  * @returns {{damage: object, fatigue: object, wp: object}}
  * @throws {RangeError} состояние/вход не по контракту; `extraFaces` не по числу костей
  */
@@ -258,7 +272,9 @@ export function burningTurn(ctx = {}) {
     const test = resolveRolledTest(wpRoll, target);
     Object.assign(wp, { target, success: test.success });
     if (!test.success) {
-      const directionD10 = ctx.directionD10 === undefined ? fail("directionD10: грань к10 направления паники (D-119)") : d10face(ctx.directionD10, "directionD10");
+      // B-032 O2: грань к10 направления паники — та же схема D-119, что и разброс: «0» = 10
+      // (scatterDirection, QUALITY-INDIRECT п. 5); грани урона к10 — по-прежнему 1–10 (d10face)
+      const directionD10 = ctx.directionD10 === undefined ? fail("directionD10: грань к10 направления паники (D-119)") : scatterDirection(ctx.directionD10).roll;
       wp.panic = {
         action: { id: "run", type: "full", subtypes: ["move"], directionD10 }, // D-105 «в»: «Бег», направление — вход (D-119)
         reactionsBanned: [{ source: "firePanic", until: "state" }], // D-107 «в»: до начала следующего хода (снимает вызывающая сторона)

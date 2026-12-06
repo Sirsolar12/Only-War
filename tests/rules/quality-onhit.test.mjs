@@ -410,16 +410,30 @@ test("OW-COMBAT-QUALITY-ONHIT кейс 25a (п. 9, ревью Q-104): крово
 /* ───────────── п. 1: порядок для одного попадания (orchestrator) ───────────── */
 
 test("OW-COMBAT-QUALITY-ONHIT п. 1 (порядок): урон и крит. эффект — до тестов; «Токсичное» — до пп. 4–7; смерть останавливает", () => {
-  const r = applyOnHit({ hit: true, zone: "rightArm", damageType: "explosive", wounds: W(9), n: 2, t: 35,
+  const r = applyOnHit({ hit: true, zone: "rightArm", damageType: "explosive", wounds: W(9), n: 2, dealt: 2, t: 35,
     features: { toxic: { x: 1, roll: 50, damageRoll: 4 }, shocking: { roll: 40 } }, applicationId: "op-order" }); // раны 9 из 10 → 1 переброс
   assert.deepEqual([r.recorded.normal, r.recorded.critAdded], [1, 1], "п. 1.1: попадание записано (9 + 2: 1 рана + 1 крит)");
   assert.deepEqual(r.critEffects.map((e) => e.kind), ["fatigue"], "п. 1.1: крит. эффект строки (8-11/1) записан");
   assert.deepEqual([r.toxic.applied, r.toxic.extraDamage], [true, 4], "п. 1.2: доп. урон «Токсичного» записан до тестов пп. 4–7");
   assert.deepEqual([r.shocking.applied, r.shocking.test.target, r.shocking.stun.duration.rounds], [true, 25, 2], "п. 1: fatigue(1) крит. строки — до теста (35 − 10 = 25, кейс 28m); 40 против 25 → dof 2");
-  const dead = applyOnHit({ hit: true, zone: "rightArm", damageType: "explosive", wounds: W(), n: 18, t: 35,
+  const dead = applyOnHit({ hit: true, zone: "rightArm", damageType: "explosive", wounds: W(), n: 18, dealt: 18, t: 35,
     features: { shocking: { roll: 40 } }, applicationId: "op-dead" });
   assert.deepEqual([dead.recorded.critAdded, dead.dead], [8, true], "п. 1.3: цель погибла (8-11/8, death) — остальные тесты не проводятся");
   assert.equal(dead.shocking, undefined, "п. 1.3: мёртвым состояния не нужны");
+});
+
+test("OW-COMBAT-QUALITY-ONHIT Q-188 O1 (ревью): без dealt у особенности с порогом «dealt ≥ 1» — RangeError", () => {
+  const base = { hit: true, zone: "body", damageType: "impact", wounds: W(), n: 5, t: 35 };
+  for (const [name, features] of [
+    ["crippling", { crippling: { x: 1 } }], ["toxic", { toxic: { x: 1, roll: 50, damageRoll: 4 } }],
+    ["shocking", { shocking: { roll: 50 } }], ["concussive", { concussive: { x: 1, sb: 3, roll: 50 } }],
+  ]) {
+    assert.throws(() => applyOnHit({ ...base, features }), RangeError, `${name}: без dealt — RangeError (fallback на n убран, Q-188 O1)`);
+  }
+  // с dealt — работает; порог по dealt (dealt 0 — не применяется), а не по броску n
+  assert.equal(applyOnHit({ ...base, dealt: 0, features: { toxic: { x: 1, roll: 50, damageRoll: 4 } } }).toxic.applied, false, "dealt 0 — порог не пройден");
+  const flameOnly = applyOnHit({ ...base, features: { flame: { roll: 40 } } }); // flame без порога dealt — dealt не нужен
+  assert.equal(flameOnly.flame.applied, true, "flame: dealt не требуется");
 });
 
 test("OW-COMBAT-QUALITY-ONHIT п. 1: не-hit — тестов нет; полный набор особенностей по порядку пп. 2–8", () => {

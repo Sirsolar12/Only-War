@@ -37,6 +37,13 @@ test("OW-COMBAT-QUALITY-INDIRECT #14: «Василиск» — Навесное 
   assert.deepEqual(indirectRating({ profile: mortar }), 2, "14: миномёт «Навесное (2)»");
 });
 
+test("OW-COMBAT-QUALITY-INDIRECT B-032 O1 (Q-176, п. 3): gmPenalties — только при невидимой цели", () => {
+  const visible = indirectAttack({ action: "standardAttack", seesTarget: true, gmPenalties: [{ source: "gm-fog", value: -20 }] });
+  assert.deepEqual([visible.testModifiers, visible.actionType], [[], null], "O1: видит цель — штрафов Мастера нет (и full не применяется)");
+  const hidden = indirectAttack({ action: "standardAttack", seesTarget: false, knownLocation: true, gmPenalties: [{ source: "gm-fog", value: -20 }] });
+  assert.deepEqual(hidden.testModifiers, [{ source: "indirect", value: -10 }, { source: "gm-fog", value: -20 }], "O1: невидимая — отдельными элементами (Q-117)");
+});
+
 test("OW-COMBAT-QUALITY-INDIRECT #15 / D-113: «Сотрясатель» без числа — X = 5; «Аккатран Mk III» — X = 2; без аналога — 1 (D-103 «а»)", () => {
   assert.deepEqual(indirectRating({ profile: { id: "Сотрясатель (стаб-оружие)", indirect: true } }), 5, "15: D-113 — по «Василиску»");
   assert.deepEqual(indirectRating({ profile: { id: "Аккатран Mk III", indirect: true } }), 2, "9: D-113 — как у миномётов");

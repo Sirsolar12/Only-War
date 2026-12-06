@@ -91,6 +91,13 @@ test("OW-COMBAT-EVASION #1–2: культист уклоняется от од�
   assert.deepEqual(res2.remaining, { self: 0, comrade: 0 }, "2: remaining = {0, 0} [Ц9]");
 });
 
+test("OW-COMBAT-EVASION B-025 (Q-144): дубликат id meleeWeapons — RangeError; нецелая цель evasionTest — RangeError", () => {
+  const d = defender({ meleeWeapons: [{ id: "меч" }, { id: "меч" }] });
+  assert.throws(() => evasionOptions(attack({ mode: "melee", hitList: hitsSC(1) }), d), RangeError, "дубликат id — ошибка данных (раньше бралось первое)");
+  assert.throws(() => evasionTest(35.5, 20), RangeError, "нецелая цель — ошибка данных");
+  assert.equal(evasionTest(35, 20).success, true, "целая цель — как раньше");
+});
+
 test("OW-COMBAT-EVASION #3: уклонение от длинной очереди автогана — 3 ступени, сняты последние (D-065)", () => {
   const atk = attack({ attackerWeapon: { id: "автоган" }, hitList: hitsSC(5) });
   const g = guardsman();

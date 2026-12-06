@@ -514,7 +514,9 @@ test("OW-COMBAT-ACTIONS: кейсы 53f–53h, 53j, 53k, 53o, 53p, 53s, 53v–53
   assert.equal(canUseAction("overwatch", { weapon: S2, overwatchAction: "fullAuto" }).code, "REQUIREMENT", "53z1: у S1 нет длинной");
   ok(turn([{ id: "overwatch", item: "S1", pairItem: "K" }], { grants: [tw(["S1", "K"], ["melee", "ranged"])] }), "53z1: смешанная пара");
   assert.equal(canUseAction("suppressingFire", { weapon: S1, pairWeapon: { rof: { single: 1, semi: 0, full: 0 } } }).code, "REQUIREMENT", "53z1");
-  assert.equal(canUseAction("overwatch", { weapon: { rof: { single: 0, semi: 0, full: 8 }, heavy: true, braced: false }, overwatchAction: "fullAuto" }).code, "REQUIREMENT", "53z1: H");
+  // B-012: тяжёлое оружие H названо — тяжёлый стаббер «–/–/8» (full > 0); единственная причина REQUIREMENT — нет сошек
+  const heavyStubber = { id: "тяжёлый стаббер", rof: { single: 0, semi: 0, full: 8 }, heavy: true, braced: false };
+  assert.equal(canUseAction("overwatch", { weapon: heavyStubber, overwatchAction: "fullAuto" }).code, "REQUIREMENT", "53z1: H — тяжёлый стаббер без сошек");
 });
 
 test("OW-COMBAT-ACTIONS (Q-143 B4): подтип evasion по умению — dodge → move, parry → melee, без умения — RangeError (кейс 53z2)", () => {

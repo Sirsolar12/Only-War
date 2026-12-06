@@ -7,6 +7,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ignite, exposureCheck, exposureDamage, burningTurn, extinguish, extinguishOther } from "../../system/module/data/fire.mjs";
+import { scatterDirection } from "../../system/module/data/quality-indirect.mjs"; // B-032: та же схема D-119
 import { canReact, reactionRoundStart, validateTurn } from "../../system/module/data/actions.mjs";
 import { testTarget } from "../../system/module/dice/modifiers.mjs";
 
@@ -290,6 +291,24 @@ test("OW-COMBAT-FIRE кейс 21f: горящий в горящем промет
   assert.deepEqual([r.damage.raw, r.damage.n], [7, 4], "21f: урон горения 7 − 3 = 4");
   assert.equal(exposureDamage({ d10: 5, ...GUARD, burning }).n === undefined, false,
     "21f: урон пребывания не бросается вызывающей стороной (D-120 «д»: один источник) — функция не вызывается; проверка контракта");
+});
+
+test("OW-COMBAT-FIRE кейс 21g (B-030 O1, D-120 «д»): exposureDamage с состоянием горения — урона пребывания нет", () => {
+  const burning = ignite({ source: flamethrower }).burning;
+  const d = exposureDamage({ d10: 7, ...GUARD, burning });
+  assert.deepEqual(d, { raw: 0, burnAP: 0, n: 0, burning: true }, "21g: горящий в огне — только урон горения, гейтируется состоянием");
+  const none = exposureDamage({ d10: 7, ...GUARD, burning: null });
+  assert.deepEqual([none.raw, none.n], [7, 4], "21g: burning null — урон пребывания как обычно (кейс 21a)");
+});
+
+test("OW-COMBAT-FIRE кейс 21h (B-032 O2, D-119): directionD10 паники «0» = 10 — та же схема, что разброс", () => {
+  const r = burningTurn({
+    burning: ignite({ source: flamethrower }).burning,
+    d10: 8, ...GUARD, fatigue: 0, wp: 25, wpRoll: 25, canAct: true, directionD10: 0,
+  });
+  assert.deepEqual(r.wp.panic.action.directionD10, 10, "21h: грань «0» паники = 10 (scatterDirection); грани урона к10 — по-прежнему 1–10");
+  assert.equal(r.damage.raw, 8, "21h: урон к10 не менялся");
+  assert.equal(scatterDirection(0).roll, 10, "21h: тот же сектор схемы D-119, что и у разброса");
 });
 
 test("OW-COMBAT-FIRE кейс 12: в огне в раундах 3 и 4 — начало хода в раунде 4, тест Лов 50 провален → загорелся", () => {

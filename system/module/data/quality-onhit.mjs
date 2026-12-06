@@ -458,8 +458,11 @@ const isDeathEffect = (e) => e?.kind === "death";
  * (мёртвым состояния не нужны). Особенности — по пп. 2–8: «Калечащее» (наложение состояния),
  * «Токсичное», «Огненное», «Галлюциногенное», «Оглушающее», «Шоковое», «Опутывающее».
  * «Освященное» (п. 9) — не пост-уронный эффект: флаг передаётся до шага 1 вызывающей стороной.
+ * `ctx.dealt` — фактический урон попадания: обязателен, когда задана особенность с порогом
+ * «dealt ≥ 1» (`crippling`, `toxic`, `shocking`, `concussive` — Q-188 O1); без него — `RangeError`
+ * (порог считается по dealt, а не по броску урона `n`).
  * @rule OW-COMBAT-QUALITY-ONHIT
- * @param {object} ctx `{ hit, zone, damageType, wounds?, n?, applicationId?,
+ * @param {object} ctx `{ hit, zone, damageType, wounds?, n?, dealt?, applicationId?,
  *   features: {crippling?: {x, source?}, toxic?: {x, roll, damageRoll?, toxicOverride?},
  *   flame?: {t, roll?, autoIgnite?, burning?, source?, mods?}, hallucinogenic?: {x, roll, …},
  *   concussive?: {x, dealt, sb, roll}, shocking?: {roll}, snare?: {x, roll, source?}},
@@ -490,9 +493,10 @@ export function applyOnHit(ctx = {}) {
     }
   }
   const f = ctx.features ?? {};
-  if (f.crippling !== undefined) out.crippled = applyCrippled({ hit, dealt: ctx.dealt ?? ctx.n ?? 0, x: f.crippling.x, zone: ctx.zone, source: f.crippling.source, existing: ctx.existingCrippled }).crippled;
+  const reqDealt = () => isInt(ctx.dealt, "dealt", 0); // Q-188 O1: порог «dealt ≥ 1» — dealt обязателен, fallback на n убран
+  if (f.crippling !== undefined) out.crippled = applyCrippled({ hit, dealt: reqDealt(), x: f.crippling.x, zone: ctx.zone, source: f.crippling.source, existing: ctx.existingCrippled }).crippled;
   if (f.toxic !== undefined) {
-    out.toxic = toxicHit({ hit, dealt: ctx.dealt ?? ctx.n ?? 0, x: f.toxic.x, t, immune, mods: ctx.mods, roll: f.toxic.roll, damageRoll: f.toxic.damageRoll, wounds: ctx.wounds, damageType: ctx.damageType, zone: ctx.zone, toxicOverride: f.toxic.toxicOverride });
+    out.toxic = toxicHit({ hit, dealt: reqDealt(), x: f.toxic.x, t, immune, mods: ctx.mods, roll: f.toxic.roll, damageRoll: f.toxic.damageRoll, wounds: ctx.wounds, damageType: ctx.damageType, zone: ctx.zone, toxicOverride: f.toxic.toxicOverride });
     if (out.toxic.applied && out.toxic.wounds && out.toxic.effect) {
       // крит. эффект доп. урона «Токсичного»: усталость — до пп. 4–7; смерть — остальные тесты не проводятся
       const effects = critRowEffects({ tableId: out.toxic.effect.tableId, row: out.toxic.effect.row, applicationId: ctx.applicationId ?? "onhit-toxic" }, { zone: out.toxic.zone ?? ctx.zone });
@@ -506,8 +510,8 @@ export function applyOnHit(ctx = {}) {
   if (f.flame !== undefined) out.flame = flameIgnite({ hit, flame: true, t, immune, mods: ctx.mods, roll: f.flame.roll, autoIgnite: f.flame.autoIgnite, burning: f.flame.burning, since: f.flame.since, source: f.flame.source, vehicle: f.flame.vehicle });
   if (f.flame?.vehicle === true) out.vehicleFireTest = vehicleFireTest({ hit, flame: true, armourFacing: f.flame.armourFacing }).vehicleFireTest;
   if (f.hallucinogenic !== undefined) out.hallucinogenic = hallucinogenicHit({ hit, x: f.hallucinogenic.x, t, immune, mods: ctx.mods, breathing: f.hallucinogenic.breathing, quality: f.hallucinogenic.quality, hitGas: f.hallucinogenic.hitGas, roll: f.hallucinogenic.roll, rerollRoll: f.hallucinogenic.rerollRoll, tableRoll: f.hallucinogenic.tableRoll, existingHallucination: f.hallucinogenic.existingHallucination, stateId: f.hallucinogenic.stateId });
-  if (f.concussive !== undefined) out.concussive = concussiveHit({ hit, x: f.concussive.x, dealt: f.concussive.dealt ?? ctx.dealt ?? ctx.n ?? 0, sb: f.concussive.sb, t, immune, mods: ctx.mods, roll: f.concussive.roll });
-  if (f.shocking !== undefined) out.shocking = shockingHit({ hit, dealt: f.shocking.dealt ?? ctx.dealt ?? ctx.n ?? 0, t, immune, mods: ctx.mods, roll: f.shocking.roll });
+  if (f.concussive !== undefined) out.concussive = concussiveHit({ hit, x: f.concussive.x, dealt: f.concussive.dealt ?? reqDealt(), sb: f.concussive.sb, t, immune, mods: ctx.mods, roll: f.concussive.roll });
+  if (f.shocking !== undefined) out.shocking = shockingHit({ hit, dealt: f.shocking.dealt ?? reqDealt(), t, immune, mods: ctx.mods, roll: f.shocking.roll });
   if (f.snare !== undefined) out.snare = snareHit({ hit, x: f.snare.x, ag: f.snare.ag ?? t, immune, mods: ctx.mods, roll: f.snare.roll, existingImmobilised: f.snare.existingImmobilised, source: f.snare.source });
   return out;
 }
