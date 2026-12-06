@@ -226,7 +226,8 @@ export function zoneArmour({ zone, pieces = [], wearer = {}, hit = {} }) {
 /**
  * Фильтр участия варп-оружия (п. 5, D-114 «л», D-120): остаются только `warded`-источники; «Отразить стрелу» — 0;
  * неучаствующее укрытие — `null`. Возвращает новый вход и признак `excludedOnZone(zone)` (до фильтра на зоне был
- * исключённый источник ОБ: доспех или ненулевые `natural`/`machine`/`synthskin` без `warded`; ревью Q-137).
+ * исключённый источник ОБ — доспех, щит с ОБ > 0, закрывающий зону по п. 3, имплантат зоны с ОБ > 0,
+ * ненулевые `natural`/`machine` или применимая `synthskin` без `warded`; ревью Q-137, Q-141, D-125 «а»).
  * @rule OW-COMBAT-ARMOUR
  * @see Only War — Книга правил/05 Таланты и особенности/Особенности/Варп-оружие (Warp Weapons).md — игнорирует обычную броню и укрытие
  * @param {{pieces?: object[], wearer?: object, cover?: object|null}} p
@@ -251,7 +252,11 @@ export function warpFilter({ pieces = [], wearer = {}, cover = null }) {
   } : cover;
   const innateExcluded = ((wearer.natural ?? 0) > 0 && !wearer.naturalWarded) || ((wearer.machine ?? 0) > 0 && !wearer.machineWarded)
     || (Boolean(wearer.synthskin) && !wearer.synthskinWarded);
-  const excludedOnZone = (zone) => innateExcluded || dropped.some((p) => p.zones.includes(zone));
+  const droppedShields = (wearer.shields ?? []).filter((s) => s.warded !== true && s.ap > 0); // щит с ОБ > 0 — источник зон «body» и своей руки
+  const droppedImplants = (wearer.implants ?? []).filter((im) => im.warded !== true && im.amount > 0);
+  const excludedOnZone = (zone) => innateExcluded || dropped.some((p) => p.zones.includes(zone))
+    || droppedShields.some((s) => zone === "body" || zone === s.arm)
+    || droppedImplants.some((im) => im.zones.includes(zone));
   return { pieces: kept, wearer: w, cover: c, excludedOnZone };
 }
 
@@ -284,16 +289,18 @@ function wearCover(cover, mainCur, shieldCur) {
  * @see Only War — Дополнения/Молот Императора/02 Полевая тренировка/13 Герой.md — укреплённая позиция +2 ОБ укрытия
  * @param {{zone: string, cover?: object|null, wearer?: object, hit?: object}} p
  * @returns {{mainCur: number, shieldCur: number, hero: number, coverTotal: number, active: boolean, coverAP: number}}
+ * @throws {RangeError} неизвестная зона; `hit.penCover` отсутствует или вне целых ≥ 0 (D-054, ревью Q-142)
  */
 export function coverAt({ zone, cover = null, wearer = {}, hit = {} }) {
   zoneOf(zone);
+  int(hit.penCover, "hit.penCover", 0); // D-054: penCover обязателен и в автономном вызове (кейс 68d, ревью Q-142)
   const mainCur = cover?.main && cover.main.zones.includes(zone) ? cur(cover.main) : 0;
   const shieldCur = cover?.gunShield && cover.gunShield.zones.includes(zone) ? cur(cover.gunShield) : 0;
   const hero = cover?.heroPosition && wearer.isPC && mainCur + shieldCur > 0 ? 2 : 0;
   const coverTotal = mainCur + shieldCur + hero;
   const active = coverTotal > 0 && !hit.ignoreCover;
   const apMul = hit.doubleAP ? 2 : 1;
-  const coverAP = active ? Math.max(0, apMul * coverTotal - (hit.penCover ?? 0)) : 0;
+  const coverAP = active ? Math.max(0, apMul * coverTotal - hit.penCover) : 0;
   return { mainCur, shieldCur, hero, coverTotal, active, coverAP };
 }
 
@@ -391,11 +398,18 @@ export function resolveArmourHit({ zone, raw, tb, hit = {}, pieces = [], wearer 
   let br = zoneBreakdown(zone, fp, f.wearer, hit);
   let zoneAP = br.zoneAP0, excess = 0, corrosion = null;
   if (hit.corrosive && !hit.suppressing) {
+    // п. 5 (D-125 «а»): источник ОБ зоны — доспех с зоной (стёртый или нет), щит с ОБ > 0, закрывающий зону
+    // по п. 3, имплантат зоны с ОБ > 0, natural / machine > 0, применимая синтекожа; участвующий — оставшийся
+    // после фильтра. Ветки по первому подходящему пункту: A → B (участвующий) → нет (только исключённые) → B.
+    const shieldsOn = (f.wearer.shields ?? []).some((s) => s.ap > 0 && (zone === "body" || zone === s.arm));
+    const implantsOn = (f.wearer.implants ?? []).some((im) => im.amount > 0 && im.zones.includes(zone));
+    const participating = fp.some((p) => p.zones.includes(zone)) || shieldsOn || implantsOn
+      || (f.wearer.natural ?? 0) > 0 || (f.wearer.machine ?? 0) > 0 || f.wearer.synthskin === true;
     let branch;
     if (br.covering.length > 0) branch = "A";
-    else if (fp.some((p) => p.zones.includes(zone))) branch = "B";
-    else if (f.excludedOnZone(zone)) branch = null;
-    else branch = "B";
+    else if (participating) branch = "B"; // исключённые источники на это не влияют (69m)
+    else if (f.excludedOnZone(zone)) branch = null; // только исключённые → коррозия не срабатывает (D-120 «б», 69b/69l)
+    else branch = "B"; // источников нет → Z = 0 (69l: нога)
     if (branch) {
       const c = int(corrosionRoll, "corrosionRoll", 1);
       if (c > 10) throw new RangeError(`corrosionRoll вне 1–10: ${c}`);

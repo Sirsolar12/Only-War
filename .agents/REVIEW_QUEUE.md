@@ -2509,12 +2509,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-147 · открыта
+## Q-147 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-JAMS.md`
 - Снимок: `1ce5b7a`
 - Исполнитель: `arena/ed34ac10-only-war@d51d778 (C-002)`
 - Отчёт: `rules-spec/digests/2026-12-06-jams-code-review1-1ce5b7a.md`
+- Итог: `bbf9a74a@3a8c047`. PASS_WITH_NOTES: качество применялось к оружию ББ (факел высшего качества не перегревается) и нет проверки «своего отделения» у приказа → JAMS п. 1, п. 4, кейсы 73, 74; код — C-014; опечатка — там же.
 
 ### Задание
 **Ревью кода** — по разделу «Ревью кода» этого файла (не по §2б).
@@ -2525,18 +2526,79 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-148 · открыта
+## Q-148 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-DOUBLES-COMRADE.md`
 - Снимок: `1ce5b7a`
 - Исполнитель: `arena/ed34ac10-only-war@d51d778 (C-003)`
 - Отчёт: `rules-spec/digests/2026-12-06-doubles-comrade-code-review1-1ce5b7a.md`
+- Итог: `bbf9a74a@3a8c047`. PASS; равновероятный выбор товарища подтверждён.
 
 ### Задание
 **Ревью кода** — по разделу «Ревью кода» этого файла (не по §2б).
 1. `system/module/data/doubles-comrade.mjs` против «Формализации» DOUBLES-COMRADE: дубль (D-013), порядок фильтров и выбор товарища (D-036, D-039), первое попадание (D-015), новая серия зон (D-033), состояния товарища, площадные атаки.
 2. Тесты `tests/rules/doubles-comrade.test.mjs`: все 26 кейсов, нет подгонки.
 3. Допущения исполнителя — отчёт `rules-spec/digests/2026-12-06-code-doubles-comrade-C-003.md`, раздел «Допущения» (9 пунктов).
+- **Решения:** D-013…D-125 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-149 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-SUPPRESSION.md`
+- Снимок: `1fe6af4`
+- Исполнитель: `arena/b2e1a170-only-war@a69fe2c (C-004)`
+- Отчёт: `rules-spec/digests/2026-12-06-suppression-code-review1-1fe6af4.md`
+
+### Задание
+**Ревью кода** — по разделу «Ревью кода» этого файла.
+1. `system/module/data/suppression.mjs` против «Формализации» SUPPRESSION, пп. 0–5: тест подавления (п. 1, D-074, переброс), состояние подавленного (п. 2, `actionCaps` для `validateTurn`), контроль сектора и очерёдность (п. 3, D-056, D-076), огонь на подавление (п. 4), товарищи и сервиторы (п. 5, D-074 «г»); осечки — по событию `jam` из `jams.mjs`.
+2. Тесты `tests/rules/suppression.test.mjs`: все 46 кейсов, нет подгонки.
+3. Допущения исполнителя — отчёт `rules-spec/digests/2026-12-06-code-suppression-C-004.md` (12 пунктов).
+- **Решения:** D-013…D-125 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-150 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-BURST-HITS.md`
+- Снимок: `1fe6af4`
+- Исполнитель: `arena/b2e1a170-only-war@a69fe2c (C-005)`
+- Отчёт: `rules-spec/digests/2026-12-06-q143-fix-code-review2-1fe6af4.md`
+
+### Задание
+**Повторное ревью кода** (объём — только исправления): блокеры Q-143 B1, B2, B5 и замечание про эффекты хода при `ok: false`. Отчёт исполнителя — `rules-spec/digests/2026-12-06-code-q143-burst-stun-C-005.md`; исходный отчёт — `rules-spec/digests/2026-12-06-actions-burst-code-review1-9da250d.md`.
+1. `burst-hits.mjs`: `burstHits` через `resolveRolledTest` с приоритетом осечки; `burstZones` — `rng` и `first`.
+2. `actions.mjs`: `actionHits('stun')`; `validateTurn` при `ok: false`.
+3. Новые тесты ловят прежние ошибки? B3, B4 — вне объёма (C-006).
+- **Решения:** D-013…D-125 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-151 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md`
+- Снимок: `1fe6af4`
+- Исполнитель: `arena/ed34ac10-only-war@5c83b24 (C-007, C-008)`
+- Отчёт: `rules-spec/digests/2026-12-06-q140-142-fix-code-review-1fe6af4.md`
+
+### Задание
+**Повторное ревью кода** (объём — исправления C-007, C-008). Карточки: CRITICAL, CRIT-EXPLOSIVE, ARMOUR. Отчёты исполнителя — `rules-spec/digests/2026-12-06-code-q140-crit-effects-C-007.md`, `rules-spec/digests/2026-12-06-code-q141-armour-corrosion-C-008.md`.
+1. `critical-effects.mjs`: обязательный `apply`, `critTestPenalties` (кейсы 41, 42); `crit-rows.mjs`: `applicationId` и `origin` (кейсы 43, 43a) — CRITICAL пп. 4–5, D-125 «б», «в».
+2. `armour.mjs`: ветки коррозии по ARMOUR п. 5 (кейсы 69l, 69m; 69b, 69i–69k), `coverAt` без `penCover`, тест неизменяемости — D-125 «а», замечания Q-142.
+3. Перевод CRITICAL и CRIT-EXPLOSIVE в `implemented`: все ли кейсы этих карточек действительно покрыты тестами (аудит в отчёте C-007).
+- **Решения:** D-013…D-125 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-152 · открыта
+- Тип: короткая проверка правки verified-карточки
+- Карточка: `rules-spec/08-combat/OW-COMBAT-JAMS.md`
+- Снимок: `1fe6af4`
+- Отчёт: `rules-spec/digests/2026-12-06-q147-card-fix-review-1fe6af4.md`
+
+### Задание
+Проверить только правки JAMS по Q-147 (`git show 1fe6af4 -- rules-spec/08-combat/OW-COMBAT-JAMS.md`): п. 1 — шаги качества пропускаются для оружия ББ (`weapon.melee`), [Ц6]–[Ц8]; п. 4 — обязательный `sameSquad` у метода `order`, [Ц20]; кейсы 73, 74. Статус карточки не менять.
 - **Решения:** D-013…D-125 — правила.
 
 Отчёт пиши строго в указанный файл.

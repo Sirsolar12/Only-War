@@ -7,6 +7,10 @@ import assert from "node:assert/strict";
 import { critRowEffects, rollAmount, rollEffectDice, knockbackFatigue } from "../../system/module/data/crit-rows.mjs";
 import { filterCritEffects, settleCritEffects, isEffectActive, critDeath, recurringRiskStep } from "../../system/module/data/critical-effects.mjs";
 import { applyCharLoss, applyCharDamage, currentCharValue, applyPermanentCharSet } from "../../system/module/data/char-damage.mjs";
+import { critTable, resolveHitDamage } from "../../system/module/data/critical.mjs";
+import { resolveFury } from "../../system/module/data/righteous-fury.mjs";
+import { rawDamage } from "../../system/module/data/damage.mjs";
+import { resolveArmourHit } from "../../system/module/data/armour.mjs";
 
 const DUR = { rounds: "r", minutes: "m", hours: "h", days: "d", weeks: "w" };
 function dur(d) {
@@ -42,13 +46,13 @@ function fmt(e) {
  * Строка → фильтры → разрешение ветвей (исходы по порядку встречи) → кости (к10 по порядку).
  */
 function play(tableId, row, { zone, outcomes = [], dice = [], filters = {}, current } = {}) {
-  const raw = critRowEffects({ tableId, row }, { zone });
+  const raw = critRowEffects({ tableId, row, applicationId: "t" }, { zone });
   const filtered = filterCritEffects(raw, filters);
   const out = [...outcomes];
   const settled = settleCritEffects(filtered, (e) => {
     if (out.length === 0) throw new Error(`нет исхода для ${e.kind}${e.cond ? " " + e.cond : ""}`);
     return out.shift();
-  });
+  }, () => {});
   assert.equal(out.length, 0, "лишние исходы");
   const d = [...dice];
   const d10 = () => {
@@ -63,15 +67,15 @@ const ok = { success: true }, fail = { success: false };
 const yes = { holds: true }, no = { holds: false };
 
 test("CRITICAL: строки — includesPrevious, зона, source, кости", () => {
-  const e = critRowEffects({ tableId: "table-8-22", row: 10 }, { zone: "leftLeg" });
+  const e = critRowEffects({ tableId: "table-8-22", row: 10, applicationId: "t" }, { zone: "leftLeg" });
   assert.deepEqual(e.slice(0, 2).map(fmt), ["amputation leg@leftLeg", "death"], "8-22/10+ — строка 9 сначала");
   assert.ok(e.every((x) => x.source === "crit" && x.origin.row === 10));
-  assert.throws(() => critRowEffects({ tableId: "table-8-7", row: 1 }, { zone: "leftLeg" }), RangeError);
-  assert.throws(() => critRowEffects({ tableId: "table-8-7", row: 0 }, { zone: "leftArm" }), RangeError);
-  assert.throws(() => critRowEffects({ tableId: "table-9-1", row: 1 }), RangeError);
+  assert.throws(() => critRowEffects({ tableId: "table-8-7", row: 1, applicationId: "t" }, { zone: "leftLeg" }), RangeError);
+  assert.throws(() => critRowEffects({ tableId: "table-8-7", row: 0, applicationId: "t" }, { zone: "leftArm" }), RangeError);
+  assert.throws(() => critRowEffects({ tableId: "table-9-1", row: 1, applicationId: "t" }), RangeError);
   for (const t of [7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 22]) {
     const zone = [7, 11, 15, 19].includes(t) ? "rightArm" : [10, 14, 18, 22].includes(t) ? "rightLeg" : undefined;
-    for (let r = 1; r <= 10; r++) assert.ok(critRowEffects({ tableId: `table-8-${t}`, row: r }, { zone }).length > 0, `8-${t}/${r}`);
+    for (let r = 1; r <= 10; r++) assert.ok(critRowEffects({ tableId: `table-8-${t}`, row: r, applicationId: "t" }, { zone }).length > 0, `8-${t}/${r}`);
   }
   assert.equal(rollAmount("1к5", () => 5), 3, "к5 = к10 / 2 вверх (D-014)");
   assert.equal(rollAmount("2к5", () => 9), 10);
@@ -84,21 +88,21 @@ test("CRITICAL: строки — includesPrevious, зона, source, кости"
 });
 
 test("OW-COMBAT-CRITICAL: п. 7 — смерть с источником (кейс CRIT-RENDING 4c: потеря ноги остаётся)", () => {
-  const row = critRowEffects({ tableId: "table-8-22", row: 8 }, { zone: "leftLeg" });
-  const died = settleCritEffects(row, () => fail);
-  assert.deepEqual(critDeath(died), { died: true, source: { tableId: "table-8-22", row: 8 } });
+  const row = critRowEffects({ tableId: "table-8-22", row: 8, applicationId: "t" }, { zone: "leftLeg" });
+  const died = settleCritEffects(row, () => fail, () => {});
+  assert.deepEqual(critDeath(died), { died: true, source: { tableId: "table-8-22", row: 8, applicationId: "t" } });
   assert.equal(died[0].kind, "amputation", "4c: ампутация записана до смерти — при спасении судьбой остаётся");
-  assert.deepEqual(critDeath(settleCritEffects(row, () => ok)), { died: false, source: null });
+  assert.deepEqual(critDeath(settleCritEffects(row, () => ok, () => {})), { died: false, source: null });
   assert.throws(() => critDeath(row), RangeError);
-  const r119 = critRowEffects({ tableId: "table-8-11", row: 9 }, { zone: "rightArm" });
+  const r119 = critRowEffects({ tableId: "table-8-11", row: 9, applicationId: "t" }, { zone: "rightArm" });
   assert.ok(r119.findIndex((e) => e.kind === "death") < r119.findIndex((e) => e.kind === "when"), "фикстура: условие после смерти");
   assert.throws(() => critDeath(r119), RangeError, "Q-139: неразрешённое условие после смерти");
-  assert.equal(critDeath(settleCritEffects(r119, () => ({ holds: true }))).died, true, "разрешённая строка");
+  assert.equal(critDeath(settleCritEffects(r119, () => ({ holds: true }), () => {})).died, true, "разрешённая строка");
 });
 
 test("OW-COMBAT-CRIT-ENERGY: 8-7/1 — штраф −30 привязан к задетой руке (ревью Q-139)", () => {
-  const right = critRowEffects({ tableId: "table-8-7", row: 1 }, { zone: "rightArm" }).map((e) => rollEffectDice(e, () => 3));
-  const left = critRowEffects({ tableId: "table-8-7", row: 1 }, { zone: "leftArm" }).map((e) => rollEffectDice(e, () => 3));
+  const right = critRowEffects({ tableId: "table-8-7", row: 1, applicationId: "t" }, { zone: "rightArm" }).map((e) => rollEffectDice(e, () => 3));
+  const left = critRowEffects({ tableId: "table-8-7", row: 1, applicationId: "t" }, { zone: "leftArm" }).map((e) => rollEffectDice(e, () => 3));
   assert.deepEqual([right[0].limb, right[0].value, right[0].duration], ["rightArm", -30, { rounds: 2 }]);
   assert.equal(left[0].limb, "leftArm");
   assert.notDeepEqual(right[0], left[0], "два экземпляра различимы");
@@ -129,7 +133,7 @@ test("OW-COMBAT-CRIT-ENERGY: кейсы 7, 9–15, 17", () => {
   assert.deepEqual([40, 35, 33].map((b) => currentCharValue({ base: b, permLoss: 0, damage: 0 }, { halved: true })), [20, 18, 17], "7: половина вверх");
   assert.equal(currentCharValue(applyCharLoss({ base: 30, permLoss: 0, damage: 0 }, 6)), 24, "7: Тов навсегда 24");
 
-  const [deafE] = critRowEffects({ tableId: "table-8-9", row: 3 }).map((e) => rollEffectDice(e, () => 8));
+  const [deafE] = critRowEffects({ tableId: "table-8-9", row: 3, applicationId: "t" }).map((e) => rollEffectDice(e, () => 8));
   assert.equal(fmt(deafE), "deaf firstOf(untilMedical|h4)");
   const at = { round: 1, turnOf: "A", minutes: 0 };
   const clock = (minutes, medical) => ({ round: 1, order: ["A"], current: "A", minutes, medicalReceived: medical });
@@ -143,16 +147,16 @@ test("OW-COMBAT-CRIT-ENERGY: кейсы 7, 9–15, 17", () => {
   assert.deepEqual(play("table-8-9", 7, { dice: [4], current: 10 }), ["blind permanent", "fatigue 4", "charSet fel 1к10 skipped"],
     "11 (Q-139): Тов 10 (база 30, урон 20) — кость не бросается");
   assert.deepEqual(play("table-8-9", 7, { dice: [4, 8], current: 11 }).at(-1), "charSet fel 8", "11: Тов 11 — бросок");
-  assert.throws(() => rollEffectDice(critRowEffects({ tableId: "table-8-9", row: 7 })[2], () => 5), RangeError, "без текущего значения");
+  assert.throws(() => rollEffectDice(critRowEffects({ tableId: "table-8-9", row: 7, applicationId: "t" })[2], () => 5), RangeError, "без текущего значения");
   assert.deepEqual([blindE, fatE, setE], ["blind permanent", "fatigue 4", "charSet fel 6"]);
   const cond = { op: ">", value: 10 };
   assert.deepEqual(applyPermanentCharSet({ base: 34, permLoss: 0, damage: 0 }, 6, cond).state, { base: 34, permLoss: 28, damage: 0 }, "11");
   assert.equal(applyPermanentCharSet({ base: 9, permLoss: 0, damage: 0 }, 6, cond).applied, false, "11: Тов 9");
   assert.deepEqual(applyPermanentCharSet({ base: 35, permLoss: 0, damage: 15 }, 6, cond).state, { base: 35, permLoss: 29, damage: 0 }, "11");
-  const row7 = critRowEffects({ tableId: "table-8-9", row: 7 });
+  const row7 = critRowEffects({ tableId: "table-8-9", row: 7, applicationId: "t" });
   assert.deepEqual(row7[2].condition, cond, "11: порог по текущему (условие строки)");
 
-  const r12 = critRowEffects({ tableId: "table-8-10", row: 2 }, { zone: "rightLeg" });
+  const r12 = critRowEffects({ tableId: "table-8-10", row: 2, applicationId: "t" }, { zone: "rightLeg" });
   assert.deepEqual(r12[0].test, { char: "t", mod: 0 }, "12: +0");
   assert.deepEqual(play("table-8-10", 2, { zone: "rightLeg", outcomes: [fail] }), ["fatigue 1"]);
 
@@ -173,7 +177,7 @@ test("OW-COMBAT-CRIT-EXPLOSIVE: кейсы 1–9, 11, 12", () => {
   assert.deepEqual(play("table-8-11", 5, { zone: "rightArm", outcomes: [ok], dice: [5] }),
     ["limbUseless hand@rightArm w4", "charLoss ws 1", "charLoss bs 1"], "4: успех");
   assert.deepEqual(play("table-8-11", 5, { zone: "rightArm", outcomes: [fail] }), ["limbLossProcedure hand@rightArm"], "4: провал");
-  assert.equal(critRowEffects({ tableId: "table-8-11", row: 5 }, { zone: "rightArm" })[0].mod, 10, "4: простой (+10)");
+  assert.equal(critRowEffects({ tableId: "table-8-11", row: 5, applicationId: "t" }, { zone: "rightArm" })[0].mod, 10, "4: простой (+10)");
   assert.deepEqual(play("table-8-11", 9, { zone: "leftArm", outcomes: [yes] }),
     ["amputation arm@leftArm", "death", "area weaponBlast 1к10+5"], "5: цепной меч в левой");
   assert.deepEqual(play("table-8-11", 9, { zone: "leftArm", outcomes: [no] }), ["amputation arm@leftArm", "death"], "5: в правой");
@@ -197,12 +201,12 @@ test("OW-COMBAT-CRIT-EXPLOSIVE: кейсы 1–9, 11, 12", () => {
 });
 
 test("OW-COMBAT-CRIT-EXPLOSIVE: кейсы 10, 13–20", () => {
-  const e10 = critRowEffects({ tableId: "table-8-12", row: 10 });
-  assert.deepEqual(settleCritEffects(e10, (e) => (e.cond ? no : null)).map(fmt), ["death", "area shockwave"], "10: боеприпасов нет");
+  const e10 = critRowEffects({ tableId: "table-8-12", row: 10, applicationId: "t" });
+  assert.deepEqual(settleCritEffects(e10, (e) => (e.cond ? no : null), () => {}).map(fmt), ["death", "area shockwave"], "10: боеприпасов нет");
   assert.deepEqual(play("table-8-13", 8), ["death", "hazard remains"], "13");
-  const panic = critRowEffects({ tableId: "table-8-13", row: 10 }).at(-1);
+  const panic = critRowEffects({ tableId: "table-8-13", row: 10, applicationId: "t" }).at(-1);
   assert.equal(panic.who, "alliesOfVictim");
-  assert.deepEqual(settleCritEffects(panic.effects, () => fail).map(fmt), ["forcedAction nextTurn"], "14: бежит весь следующий ход");
+  assert.deepEqual(settleCritEffects(panic.effects, () => fail, () => {}).map(fmt), ["forcedAction nextTurn"], "14: бежит весь следующий ход");
   assert.deepEqual(play("table-8-14", 4, { zone: "leftLeg", dice: [3, 6] }),
     ["knockback 2 random", "prone", "move standUpFull", "move half r6"], "15");
   assert.deepEqual(play("table-8-14", 5, { zone: "rightLeg", outcomes: [fail], dice: [5, 3] }),
@@ -232,16 +236,16 @@ test("OW-COMBAT-CRIT-IMPACT: кейсы 1–8, 10, 12, 13, 15–20", () => {
   assert.deepEqual([rollAmount("1к5-3", () => 10), rollAmount("1к5-3", () => 3)], [2, -1], "6: 2 / ≤ 0");
   assert.deepEqual(play("table-8-16", 4, { outcomes: [ok], dice: [6] }), ["charDamage t 6"], "7: Ag 40");
   assert.deepEqual(play("table-8-16", 6, { dice: [7, 2] }), ["knockback 4 awayFromAttacker", "prone", "stun r2", "fatigue 1"], "8");
-  const r9 = critRowEffects({ tableId: "table-8-16", row: 7 });
+  const r9 = critRowEffects({ tableId: "table-8-16", row: 7, applicationId: "t" });
   assert.deepEqual([r9[0].pct, r9[0].per, r9[0].duration], [20, "round", "untilMedical"], "9: 20 % за раунд с действием");
   // 9 (Q-139): при наложении риск не бросается — накладывается экземпляр
   assert.deepEqual(play("table-8-16", 7, { dice: [3] }), ["recurringChance 20% untilMedical", "charLoss t 2"], "9: Вын 35 → 33");
-  const risk = settleCritEffects(filterCritEffects(r9), () => { throw new Error("бросок при наложении"); })[0];
+  const risk = settleCritEffects(filterCritEffects(r9), () => { throw new Error("бросок при наложении"); }, () => {})[0];
   const d100 = (v) => () => ({ hit: v <= risk.pct });
   assert.equal(recurringRiskStep(risk, { event: "turnEnd", acted: false }, d100(1)).due, false, "9: раунд 1 — лежит, броска нет");
   assert.deepEqual(recurringRiskStep(risk, { event: "turnEnd", acted: true }, d100(40)), { due: true, hit: false, effects: [], ends: false }, "9: раунд 2 — жив");
   const r3 = recurringRiskStep(risk, { event: "turnEnd", acted: true }, d100(15));
-  assert.deepEqual([r3.hit, critDeath(settleCritEffects(r3.effects, () => ok)).died], [true, true], "9: раунд 3 — реакция, смерть");
+  assert.deepEqual([r3.hit, critDeath(settleCritEffects(r3.effects, () => ok, () => {})).died], [true, true], "9: раунд 3 — реакция, смерть");
   // 9a: в свой ход ничего, реакция после хода → бросок сразу; вторая реакция в том же раунде — нет
   assert.equal(recurringRiskStep(risk, { event: "turnEnd", acted: false }, d100(1)).due, false, "9a: свой ход без действий");
   assert.equal(recurringRiskStep(risk, { event: "reaction", acted: true, afterOwnTurn: true }, d100(18)).hit, true, "9a: к100 18 — смерть");
@@ -269,9 +273,9 @@ test("OW-COMBAT-CRIT-IMPACT: кейсы 1–8, 10, 12, 13, 15–20", () => {
 test("OW-COMBAT-CRIT-IMPACT: кейсы 11, 14 (штрафы складываются; доп. атака)", () => {
   const p = play("table-8-17", 2, { dice: [4] });
   assert.deepEqual(p, ["testPenalty per+int -10 r2"]);
-  const both = [...critRowEffects({ tableId: "table-8-17", row: 2 }), ...critRowEffects({ tableId: "table-8-17", row: 2 })];
+  const both = [...critRowEffects({ tableId: "table-8-17", row: 2, applicationId: "t" }), ...critRowEffects({ tableId: "table-8-17", row: 2, applicationId: "t" })];
   assert.equal(both.reduce((s, e) => s + e.value, 0), -20, "11: −20");
-  const extra = critRowEffects({ tableId: "table-8-17", row: 10 }).at(-1);
+  const extra = critRowEffects({ tableId: "table-8-17", row: 10, applicationId: "t" }).at(-1);
   assert.deepEqual([extra.kind, extra.id, extra.rangedMode, extra.outsideBudget, extra.outsideLimit, extra.grantSource],
     ["extraAttack", "standardAttack", "single", true, true, "crit-8-17"], "14, 14a");
 });
@@ -291,20 +295,20 @@ test("OW-COMBAT-CRIT-RENDING: кейсы 1–4a, 5, 6, 8, 9, 11–22", () => {
   assert.deepEqual(play("table-8-20", 7, { outcomes: [yes], dice: [5] }), ["handOccupied untilMedical", "charLoss t 3", "bleeding"], "8: держит");
   const fight = play("table-8-20", 7, { outcomes: [no], dice: [5] });
   assert.deepEqual(fight, ["recurringChance 20% untilMedical", "charLoss t 3", "bleeding"], "8 (Q-139): при наложении броска нет");
-  const gut = settleCritEffects(critRowEffects({ tableId: "table-8-20", row: 7 }), () => no)[0];
+  const gut = settleCritEffects(critRowEffects({ tableId: "table-8-20", row: 7, applicationId: "t" }), () => no, () => {})[0];
   assert.equal(recurringRiskStep(gut, { event: "reaction", acted: true, afterOwnTurn: true }, () => ({ hit: true })).due, false, "8: только конец своего хода");
   assert.deepEqual(recurringRiskStep(gut, { event: "turnEnd" }, () => ({ hit: false })), { due: true, hit: false, effects: [], ends: false }, "8: ход 1 — 20 % не выпало, риск остаётся");
   const t2 = recurringRiskStep(gut, { event: "turnEnd" }, () => ({ hit: true }));
   assert.equal(t2.ends, true, "8: ход 2 — выпало, риск снят");
-  assert.deepEqual(settleCritEffects(t2.effects, () => ok).map((e) => rollEffectDice(e, () => 5)).map(fmt), ["woundsDamage 10"], "8: 2к10 без брони и БВ");
-  const wd = critRowEffects({ tableId: "table-8-20", row: 7 })[0].onFalse[0];
+  assert.deepEqual(settleCritEffects(t2.effects, () => ok, () => {}).map((e) => rollEffectDice(e, () => 5)).map(fmt), ["woundsDamage 10"], "8: 2к10 без брони и БВ");
+  const wd = critRowEffects({ tableId: "table-8-20", row: 7, applicationId: "t" })[0].onFalse[0];
   assert.deepEqual([wd.per, wd.endsOnHit, wd.effects[0].ignoreArmour, wd.effects[0].ignoreTB], ["turnEnd", true, true, true]);
   assert.deepEqual(play("table-8-20", 8, { outcomes: [ok], dice: [5] }), ["charLoss t 5", "stun r1", "bleeding"], "9: T 30");
   assert.deepEqual(play("table-8-20", 8, { outcomes: [fail] }), ["death"], "9: T 36");
   assert.deepEqual(play("table-8-21", 1, { outcomes: [no] }), ["fatigue 1"], "11: без шлема");
   assert.deepEqual(play("table-8-21", 1, { outcomes: [yes] }), [], "11: в шлеме");
   assert.deepEqual(play("table-8-21", 2, { outcomes: [ok], dice: [7] }), ["testPenalty ws+bs -10 r7"], "12");
-  assert.equal(critRowEffects({ tableId: "table-8-21", row: 4 })[1].test.mod, 20, "13: +20");
+  assert.equal(critRowEffects({ tableId: "table-8-21", row: 4, applicationId: "t" })[1].test.mod, 20, "13: +20");
   assert.deepEqual(play("table-8-21", 4, { outcomes: [fail], dice: [4] }), ["charDamage per 4", "amputation eye"], "13: 56");
   assert.deepEqual(play("table-8-21", 5, { outcomes: [yes], dice: [5] }), ["dropItem helmet", "stun r3"], "14: в шлеме");
   assert.deepEqual(play("table-8-21", 5, { outcomes: [no, fail], dice: [3] }),
@@ -322,4 +326,46 @@ test("OW-COMBAT-CRIT-RENDING: кейсы 1–4a, 5, 6, 8, 9, 11–22", () => {
   const duty = { dutyBeyondReason: true };
   assert.deepEqual(play("table-8-21", 6, { outcomes: [{ value: 2 }], filters: duty }), ["amputation eye"], "22: к10 = 2");
   assert.deepEqual(play("table-8-21", 6, { outcomes: [{ value: 6 }], filters: duty }), [], "22: к10 = 6");
+});
+
+test("OW-COMBAT-CRITICAL: кейс 43 (applicationId обязателен; origin {tableId, row, applicationId} у всех, включая вложенные; limbLossProcedure)", () => {
+  assert.throws(() => critRowEffects({ tableId: "table-8-19", row: 8 }), RangeError, "43: без applicationId — RangeError");
+  assert.throws(() => critRowEffects({ tableId: "table-8-19", row: 8, applicationId: "" }), RangeError, "43: пустая строка — RangeError");
+  const r8 = critRowEffects({ tableId: "table-8-19", row: 8, applicationId: "h1" }, { zone: "rightArm" });
+  const flat = (list) => list.flatMap((e) => [e, ...(e.onFail ?? []), ...(e.onSuccess ?? [])]);
+  for (const e of flat(r8)) {
+    assert.deepEqual(e.origin, { tableId: "table-8-19", row: 8, applicationId: "h1" }, `43: origin у ${e.kind}`);
+  }
+  const settled8 = settleCritEffects(r8, () => ({ success: true }), () => {});
+  assert.equal(settled8.some((e) => e.kind === "limbLossProcedure"), false, "43: 8-19/8 — прямая ампутация, limbLossProcedure нет (D-094 «а»)");
+  const r6 = critRowEffects({ tableId: "table-8-22", row: 6, applicationId: "h2" }, { zone: "rightLeg" });
+  const proc = settleCritEffects(r6, () => ({ success: false }), () => {}).find((e) => e.kind === "limbLossProcedure"); // Вын 35, бросок 36 — провал
+  assert.deepEqual([proc.part, proc.limb, proc.origin], ["foot", "rightLeg", { tableId: "table-8-22", row: 6, applicationId: "h2" }],
+    "43: Вын 35, бросок 36 — провал limbLossTest, процедура несёт origin с applicationId");
+});
+
+test("OW-COMBAT-CRITICAL: кейс 43a (два применения одного попадания — два applicationId; два независимых bleeding)", () => {
+  // цепной меч 1к10+2 Р, ББ 2, натуральная 10 → raw 15; флак 4 (нога), БВ 3 → dealt 10 (п. 0, ARMOUR/DAMAGE)
+  const raw = rawDamage({ dice: [10], flat: 2, addSb: true, sb: 3 }).raw;
+  assert.equal(raw, 15, "43a: raw 15");
+  const arm = resolveArmourHit({
+    zone: "rightLeg", raw, tb: 3,
+    hit: { penCover: 0, penArmour: 2, penArmourNoViscous: 2 },
+    pieces: [{ ap: 4, zones: ["head", "body", "rightArm", "leftArm", "rightLeg", "leftLeg"], type: "flak", quality: "common", layer: 0 }],
+    wearer: {}, cover: null,
+  });
+  assert.equal(arm.dealtTotal, 10, "43a: dealt 10");
+  const hit = resolveHitDamage({ wounds: { max: 10, damage: 3, crit: 0 }, n: arm.dealtTotal, attack: { kind: "melee", damageType: "rending", zone: "rightLeg" } });
+  assert.deepEqual([hit.normal, hit.overflow, hit.critAdded, hit.effect], [7, 3, 3, { tableId: "table-8-22", row: 3 }], "43a: 7 ран + 3 крит. урона → 8-22/3");
+  const fury = resolveFury({ success: true, faces: [{ face: 10, origin: "rolled", furyEligible: true }], dealt: arm.dealtTotal, critRolls: [5] });
+  assert.equal(fury.fury, true, "43a: натуральная 10 — гнев");
+  assert.deepEqual(critTable({ damageType: "rending", zone: "rightLeg", total: fury.critRoll }), { tableId: "table-8-22", row: 5 }, "43a: к5 = 5 → строка 5");
+  const a1 = critRowEffects({ tableId: "table-8-22", row: 3, applicationId: "a1" }, { zone: "rightLeg" });
+  const a2 = critRowEffects({ tableId: "table-8-22", row: 5, applicationId: "a2" }, { zone: "rightLeg" });
+  const b1 = a1.filter((e) => e.kind === "bleeding");
+  const b2 = a2.filter((e) => e.kind === "bleeding");
+  assert.deepEqual([b1.length, b2.length], [1, 1], "43a: bleeding в обоих применениях");
+  assert.equal(b1[0].origin.applicationId, "a1", "43a: первое применение — строка крит. урона");
+  assert.equal(b2[0].origin.applicationId, "a2", "43a: второе применение — строка гнева, другой applicationId");
+  assert.deepEqual([b1[0].source, b2[0].source], ["crit", "crit"], "43a: оба от строк крит. урона (D-083 «в» — независимые экземпляры)");
 });
