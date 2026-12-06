@@ -360,7 +360,7 @@ reviewed:
 - Товарищ, вовлечённый в схватку, — участник и боец группы (D-081 «б», п. 4.4).
 
 ### 4. Модификаторы условий `circumstanceModifiers(input)`
-**Вход:** `test` (п. 0); `self` — `{ prone, highGround, terrain: 'none' | 'difficult' | 'veryDifficult', hiddenIn: 'none' | 'darkness' | 'obscured' }`; `env` — `{ darkness, weather, weatherValue }` (`weatherValue` — целое ≤ 0, по умолчанию −20); `range` — выход п. 1 (обязателен при `rangedAttack`); `target` — `{ unaware, surprised, stunned, prone, helpless, size, engaged, engagedWithSelf, meleeHasDisabled, obscured, dim, fullyConcealed }` (обязателен при `meleeAttack`, `meleeOpposed`, `rangedAttack`); `numbers` — `{ own, enemy }` (целые ≥ 1) или `null`; `attacker` — `{ wsBonus }` (бонус ББ персонажа, целое ≥ 0, `OW-CORE-CHAR-BONUS`; обязателен при `meleeAttack` / `meleeOpposed` против `target.helpless`, ревью 1); `opponentGrants` — гранты противника по этому тесту; `grants` — гранты персонажа. Отсутствующий обязательный вход, `size` вне 1–10, `weatherValue > 0`, `numbers` с нулём, `attacker.wsBonus` не целое ≥ 0 (когда нужен) — `RangeError`.
+**Вход:** `test` (п. 0); `self` — `{ prone, highGround, terrain: 'none' | 'difficult' | 'veryDifficult', hiddenIn: 'none' | 'darkness' | 'obscured' }`; `env` — `{ darkness, weather, weatherValue }` (`weatherValue` — целое ≤ 0, по умолчанию −20); `range` — выход п. 1 (обязателен при `rangedAttack`); `surpriseBonusApplied` (bool, обязателен при `target.unaware`, ревью Q-136) — к **этой** атаке применён +30 внезапности `OW-COMBAT-ACTIONS` п. 4.6 (в выходе `attackTestModifiers` есть `{ source: 'surprise' }`); `target` — `{ unaware, stunned, prone, helpless, size, engaged, engagedWithSelf, meleeHasDisabled, obscured, dim, fullyConcealed }` (обязателен при `meleeAttack`, `meleeOpposed`, `rangedAttack`); `numbers` — `{ own, enemy }` (целые ≥ 1) или `null`; `attacker` — `{ wsBonus }` (бонус ББ персонажа, целое ≥ 0, `OW-CORE-CHAR-BONUS`; обязателен при `meleeAttack` / `meleeOpposed` против `target.helpless`, ревью 1); `opponentGrants` — гранты противника по этому тесту; `grants` — гранты персонажа. Отсутствующий обязательный вход, `size` вне 1–10, `weatherValue > 0`, `numbers` с нулём, `attacker.wsBonus` не целое ≥ 0 (когда нужен) — `RangeError`.
 
 **Выход:** `{ modifiers: [{ id, value, source }], forced: null | { success: true, degrees }, damageRolls: 1 | 2, outnumbered: bool }`. `modifiers` уходит как `external`; `forced` — **вход** движка теста в форме `OW-CORE-AUTO-SUCCESS-FAILURE` (`resolveForcedTest({ success, degrees })`, ревью 1; число ступеней в его **результате** — `dos`); `damageRolls` — п. 5; `outnumbered` — п. 4.4 (`false` вне тестов ББ).
 
@@ -370,7 +370,7 @@ reviewed:
 - `long` / `extreme` без штрафа при гранте `{ kind: 'ignoreLongRange', source }`: «Меткий стрелок» [Ц35]; оптический прицел при прицеливании полным действием (грант выдаёт карточка улучшений оружия, проверив прицел и `aim = 20`) [Ц36].
 
 #### 4.2. Условия цели
-- **Беззаботна** (`target.unaware`) [Ц13]: +30 к `meleeAttack`, `meleeOpposed`, `rangedAttack`. Если цель захвачена внезапностью и к атаке уже применён +30 внезапности `OW-COMBAT-ACTIONS` п. 4 (`target.surprised`), +30 беззаботности **не** добавляется (D-080 «в», одна строка Таблицы 8-5 [Ц14]).
+- **Беззаботна** (`target.unaware`) [Ц13]: +30 к `meleeAttack`, `meleeOpposed`, `rangedAttack`. Если к атаке уже применён +30 внезапности `OW-COMBAT-ACTIONS` п. 4.6 (`surpriseBonusApplied` — факт применения к этой атаке, **не** состояние цели: захваченный атакующий, бьющий реакцией, бонуса внезапности не получает, и тогда беззаботность даёт свои +30; ревью Q-136), +30 беззаботности **не** добавляется (D-080 «в», одна строка Таблицы 8-5 [Ц14]).
 - **Оглушена** [Ц15]: +20 к `meleeAttack`, `meleeOpposed`, `rangedAttack`. Оглушённая — не беспомощна и не беззаботна [Ц16]: флаги независимы.
 - **Сбита с ног** [Ц19]: +10 к `meleeAttack`, `meleeOpposed`; −10 к `rangedAttack`, кроме `range.traitBand = 'pointBlank'` (в упор — в том числе пистолет с «Разбросом» в ближнем бою, который «считается стрельбой в упор» [Ц6]).
 - **Размер** (D-080 «б») [Ц26][Ц27]: модификатор Таблицы 5-6 по `target.size` к `meleeAttack` и `rangedAttack` («на попадание»). Состязательные тесты (`meleeOpposed`) размер не получают; размер в захвате — `OW-COMBAT-UNARMED-GRAPPLE`.
@@ -432,7 +432,8 @@ reviewed:
 | 10b | Гвардеец (ББ 35, БС 3, нож 1к5 Р) рядом с врагом без сознания (флак 4, БВ 3): атака ножом | разрешена (`canMeleeTarget`); беспомощная цель — автоуспех, 3 СУ (п. 5) | п. 2, п. 5, D-118 «г», ревью Q-119 |
 | 11 | Условный пистолет с «Разбросом» (30 м), стрелок вовлечён с К, `distance` 1, К сбит с ног | +30 нет (`pistolInMelee`); `traitBand = pointBlank` («Разброс» +10 и +3 урона — карточка особенности); −10 за сбитого нет (в упор) | [Ц6][Ц19] |
 | 12 | Лазган `distance` 2 (`pointBlank`), К сбит с ног / `distance` 10 (`short`), К сбит с ног | +30, −10 нет / +10 −10 = 0 | [Ц4][Ц19][Ц1] |
-| 13 | Атака ножом по беззаботной К / К беззаботна и захвачена внезапностью (ACTIONS уже дал +30, `surprised`) | +30 / беззаботность 0 (итого +30 от ACTIONS, не +60) | [Ц13][Ц14], D-080 «в» |
+| 13 | Атака ножом по беззаботной К / К беззаботна и захвачена внезапностью (ACTIONS уже дал +30, `surpriseBonusApplied`) | +30 / беззаботность 0 (итого +30 от ACTIONS, не +60) | [Ц13][Ц14], D-080 «в» |
+| 13a | Ревью Q-136: Боец (ББ 35, «Два бойца», сервоклешня, товарищ в контакте) захвачен внезапностью; враг Б захвачен и беззаботен. Реакция стандартной атакой сервоклешнёй (ACTIONS 53x): `surpriseBonusApplied: false` / незахваченный атакующий, те же флаги цели, `surpriseBonusApplied: true` | беззаботность +30 → цель 35 + 10 + 30 = 75, к100 = 60 — успех / беззаботность 0, +30 от ACTIONS → тоже 75, не 105 | [Ц13][Ц14], D-080 «в», ACTIONS п. 4.6 |
 | 14 | К оглушена: атака ножом / выстрел лазгана `distance` 60 / финт против К | +20 / +20 / +20 | [Ц15], D-080 «г» |
 | 15 | К сбита с ног: атака ножом / финт | +10 / +10 | [Ц19], D-080 «г» |
 | 16 | Гвардеец сбит с ног: атака ножом / «Парирование» / «Уклонение» | −10 / −30 / −20 | [Ц19], D-080 «г» |
@@ -480,6 +481,7 @@ reviewed:
 - **Стык с «Двумя бойцами»** (`OW-COMBAT-ACTIONS` п. 3, `OW-COMBAT-EVASION` п. 0): улучшение снимает запрет **реакций** ближнего боя у беззаботного / захваченного внезапностью бойца и бонусы численного превосходства врагов (`denyOutnumber`, п. 4.4). Бонус +30 атакующего по беззаботному бойцу этим текстом не отменяется [Ц23] — флаг `target.unaware` для модификатора атаки остаётся.
 - **D-118** (после ревью): п. 3 — `engaged` требует, чтобы оба были в сознании (D-118 «г», кейс 10a).
 - **Ревью Q-119**: п. 2 — право атаки ближнего боя `canMeleeTarget` (вовлечён или цель без сознания рядом), кейс 10b.
+- **Ревью Q-136**: п. 4.2 — подавление беззаботности по факту применения бонуса внезапности к атаке (`surpriseBonusApplied` из ACTIONS п. 4.6), а не по `target.surprised`; кейс 13a.
 
 ## Ловушки памяти
 - В упор — **+30 вместо** +10 короткой, не +40 (D-080 «а»); граница «в упор» — 2 м, а при короткой дистанции оружия меньше 3 м — 1 м [Ц4].

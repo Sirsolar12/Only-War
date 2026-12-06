@@ -2280,11 +2280,12 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-136 · открыта
+## Q-136 · закрыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-INITIATIVE.md` (и ещё 3 карточки: `OW-COMBAT-ACTIONS`, `OW-COMBAT-FIRE`, `OW-COMBAT-ORDERS`)
 - Снимок: `a828ab6`
 - Отчёт: `rules-spec/digests/2026-12-05-initiative-fire-orders-review-a828ab6.md`
+- Итог: замечания: беззаботность подавлялась по `target.surprised` → вход `surpriseBonusApplied` (CIRCUMSTANCES п. 4.2, ACTIONS п. 4.6), кейс 13a. Повтор — Q-141.
 
 ### Задание
 **Повторное ревью (объём: только исправления по Q-121, Q-122, Q-123)** — по разделу «Объём ревью» в начале этого файла. Diff `4370e86..a828ab6` по этим карточкам; прочитать отчёты Q-121–Q-123 (`rules-spec/digests/2026-12-05-combat-{initiative-review2,fire-review7,contact-review4}-4370e86.md`).
@@ -2296,11 +2297,12 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-137 · открыта
+## Q-137 · закрыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO.md` (и ещё 4 карточки: `OW-COMBAT-AMMO-SPECIAL`, `OW-COMBAT-ARMOUR`, `OW-COMBAT-QUALITY-USE`, `OW-COMBAT-QUALITY-AREA`)
 - Снимок: `a828ab6`
 - Отчёт: `rules-spec/digests/2026-12-05-ammo-armour-use-area-review-a828ab6.md`
+- Итог: замечания: ARMOUR 69j — `excludedOnZone` по любому исключённому источнику ОБ (D-120 «б»), кейс 69k; QUALITY-USE п. 2 — фактический `hitMultiplier`, кейс 6d. Повтор — Q-141.
 
 ### Задание
 **Повторное ревью (объём: только исправления по Q-124, Q-125, Q-127, Q-128, Q-129)** — по разделу «Объём ревью» в начале этого файла. Diff `4370e86..a828ab6` по этим карточкам; прочитать соответствующие отчёты `rules-spec/digests/2026-12-05-combat-*-4370e86.md`.
@@ -2314,11 +2316,12 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-138 · открыта
+## Q-138 · закрыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CONDITIONS.md` (и ещё 4 карточки: `OW-COMBAT-QUALITY-ONHIT`, `OW-COMBAT-CRITICAL`, `OW-COMBAT-CRIT-EXPLOSIVE`, `OW-COMBAT-SUPPRESSION`)
 - Снимок: `a828ab6`
 - Отчёт: `rules-spec/digests/2026-12-05-conditions-onhit-explosive-review-a828ab6.md`
+- Итог: замечания: недублирование `bleeding` по действующему экземпляру (CONDITIONS п. 4.1), кейс 29e; ONHIT — «подавление», не «фильтр». Повтор — Q-141.
 
 ### Задание
 **Повторное ревью (объём: только исправления по Q-126, Q-131, Q-132)** — по разделу «Объём ревью» в начале этого файла. Diff `4370e86..a828ab6` по этим карточкам (код CRITICAL проверяют Q-134/Q-135; здесь — только текст); прочитать отчёты Q-126, Q-131, Q-132.
