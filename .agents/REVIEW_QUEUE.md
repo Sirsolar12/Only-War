@@ -2345,3 +2345,18 @@
 - **Решения:** D-013…D-123 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
 
 Отчёт пиши строго в указанный файл.
+
+## Q-140 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md` (и ещё 1 карточка: `OW-COMBAT-CONDITIONS`)
+- Снимок: `ecc9256`
+- Отчёт: `rules-spec/digests/2026-12-05-critical-code-review3-ecc9256.md`
+
+### Задание
+**Повторное ревью (объём: исправления и diff)** — по `.agents/PROMPTS.md` и разделу «Объём ревью» в начале этого файла.
+1. Отчёты Q-134 и Q-135: закрыты ли блокеры и правильно ли — `critTable` только по собственным ключам; `@see` на всех экспортах `wounds.mjs`, `critical*.mjs`, `char-damage.mjs`, `crit-rows*.mjs`; `settleCritEffects(effects, decide, apply)` пошагово (вложенные ветви); `limbLossProcedure` на провале `limbLossTest` и `limbUseless` со сроком 1к5+1 недель на успехе (CONDITIONS п. 3, D-114 «е»); `applyPermanentCharSet` с временными `charSet`/`charHalve`; `critTestPenalties` (кейс 17); 10 минут для `unconscious` без срока (кейс 29); кейсы 39, 40.
+2. Diff `e5d7db9..ecc9256`: не сломаны ли старые кейсы (изменённые ожидания в `tests/rules/crit-rows.test.mjs` и `critical-effects.test.mjs` — следствие правок, а не подгонка); правки карточек CRITICAL (словарь `limbLossTest`, заметка) и CONDITIONS п. 3.
+3. Статус CRITICAL остаётся `verified`.
+- **Решения:** D-013…D-123 — правила. Нет блокирующих замечаний — PASS (косметика — PASS_WITH_NOTES).
+
+Отчёт пиши строго в указанный файл.
