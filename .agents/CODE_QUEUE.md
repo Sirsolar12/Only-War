@@ -433,7 +433,6 @@
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CONDITIONS.md`
 - Снимок: `bb38c24a`
-- Ждёт: Q-177
 - Модуль: `system/module/data/conditions.mjs`, тесты `tests/rules/conditions.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q170-conditions-C-029.md`
 
@@ -443,12 +442,13 @@
 - Прямые ампутации строк крита (`amputation(part, limb)`): если где-то в `conditions.mjs` / `critical-effects.mjs` зона превращается в запись списка потерянных частей — `side` из зоны попадания; `origin.applicationId` и порядок кровотечения не менять.
 - Запись «Код» карточки — дописать; строку «Код отстаёт до задачи исполнителя (C-029)» не трогай.
 
-## C-030 · открыта
+## C-030 · закрыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO.md`
 - Снимок: `bb38c24a`
 - Модуль: `system/module/data/ammo.mjs`, тесты `tests/rules/ammo.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-q175-ammo-C-030.md`
+- Итог: Принято (`b2e1a170@687791d`): B1 — грант при любом изменившем `n` шаге (флаг `changed`, М36 2→3→2 → `source:'accelerated'`); O2 — `[null]` → `RangeError`. Ревью кода — Q-181.
 
 ### Задание
 **Исправления по Q-175** (отчёт `rules-spec/digests/2026-12-06-ammo-code-review1-15ea19a.md`). К каждому пункту — тест.
@@ -456,12 +456,47 @@
 - **O2**: валидация `reloadAdjust` (каждая корректировка — объект со `step`) — **до** `map`/`filter`; `[null]` → `RangeError`, не `TypeError`.
 - Запись «Код» карточки — дописать.
 
-## C-031 · открыта
+## C-031 · закрыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-INITIATIVE.md`
 - Снимок: `bb38c24a`
 - Модуль: `system/module/data/initiative.mjs`, тесты `tests/rules/initiative.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-initiative-C-031.md`
+- Итог: Принято (`b2e1a170@577a150`): `initiative.mjs` (9 экспортов), 23 тест-блока; INITIATIVE → `implemented` (в записи «Код» исправлено «фаза 8» → «фаза 4»). Ревью кода — Q-182.
 
 ### Задание
 Реализовать карточку `OW-COMBAT-INITIATIVE` (`verified`) целиком по «Формализации» и всем тест-кейсам (в т. ч. 15a, 16–16d): бросок инициативы (к10 + бонус Ловкости, модификаторы среды — к броску; ничья — по `agBInit`), порядок хода, группы NPC с общим броском, внезапность (`surprised`, `effectiveSurprised` — ACTIONS; +30 по захваченным — выход ACTIONS п. 4.6, в CIRCUMSTANCES — `surpriseBonusApplied`, D-080 «в»), `gmReinitiative` и дополнительный раунд внезапности (D-121), позднее вступление в бой. Стыки — `actions.mjs`, `circumstances.mjs`, `fate.mjs` (очко судьбы на инициативу), `characteristics.mjs`. Открытые ❓ — в «Не реализовано».
+
+## C-032 · открыта
+- Тип: исправления по сценариям
+- Карточка: `rules-spec/08-combat/OW-COMBAT-ARMOUR.md`
+- Снимок: `d8e96637`
+- Модуль: `system/module/data/armour.mjs`, тесты `tests/rules/armour.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-t001-armour-C-032.md`
+
+### Задание
+**Исправления по T-001** (отчёт `rules-spec/digests/2026-12-06-scenarios-ranged-T-001.md`, стык) по ARMOUR п. 0, шаг 5. К каждому пункту — тест.
+- `resolveArmourHit`, маршрут `general`: выход **всегда** содержит `cancelled: boolean` и `stoppedByCover: boolean` — отмена ямой `cancelled: true, stoppedByCover: false`; остановка укрытием `cancelled: false, stoppedByCover: true`; дошло до шагов 3–4 (и при `dealtTotal = 0`) — оба `false`. Маршруты `burning`/`comrade` не трогать.
+- Проверь потребителей (`manoeuvres.mjs` — `arm.stoppedByCover === true` остаётся верным); `tests/scenarios/*` не правь (это файлы тестировщика).
+- Запись «Код» карточки — дописать.
+- **Решения:** D-013…D-126 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## C-033 · открыта
+- Тип: исправления по ревью
+- Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO-SPECIAL.md`
+- Снимок: `d8e96637`
+- Ждёт: Q-180
+- Модуль: `system/module/data/ammo-special.mjs`, тесты `tests/rules/ammo-special.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-q178-ammo-special-C-033.md`
+
+### Задание
+**Исправления по Q-178** (отчёт `rules-spec/digests/2026-12-06-ammo-special-code-review1-bb38c24a.md`) по уточнённой карточке. К каждому пункту — тест.
+- **B1**: `fits` каталога — строго по нормативной таблице п. 0 (в т. ч. `handCrossbow`, `lowTechRanged`, `stub`, без `bolt` у взрывных стрел); кейсы 26a, 26b; кейс 26 (флотский пистолет `stub`+`autopistol`) — зелёный.
+- **O1**: удалить неиспользуемый `weaponTraits` в `applyAmmoProfile`.
+- **O3**: id бронебойных пуль `telescopic` → `manStopper` (все ссылки и тесты).
+- Запись «Код» карточки — дописать.
+- **Решения:** D-013…D-126 — правила.
+
+Отчёт пиши строго в указанный файл.

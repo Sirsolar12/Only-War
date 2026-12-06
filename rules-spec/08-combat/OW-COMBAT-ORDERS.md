@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-ORDERS
 title: Приказы товарищу — отдача, ограничения, «Огонь!», «В бой!», «В укрытие!», обстоятельства, состояния и исцеление
-status: draft
+status: verified
 phase: 8
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-161 / закрывающее ревью ebe543d + Q-170, Q-177 / проверка правок, PASS на bb38c24a, 2026-12-06"
 code: []
 tests: []
 depends: [OW-COMBAT-CONTACT, OW-COMBAT-ACTIONS, OW-COMBAT-ARMOUR, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-SUPPRESSION, OW-COMBAT-DOUBLES-COMRADE, OW-COMBAT-AMMO-SPECIAL]

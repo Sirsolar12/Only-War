@@ -3022,11 +3022,12 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-177 · открыта
+## Q-177 · закрыта
 - Тип: короткая проверка правок карточек
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-ONHIT.md` (и ещё 2 карточки: `OW-COMBAT-ORDERS`, `OW-COMBAT-CONDITIONS`)
 - Снимок: `bb38c24a`
 - Отчёт: `rules-spec/digests/2026-12-06-q170-q174-card-fix-review-bb38c24a.md`
+- Итог: ORDERS **PASS** → `verified`; CONDITIONS **PASS** (статус `implemented`, освобождена C-029); ONHIT **замечания** — (1) безуронное попадание: отмена ямой по зоне и виду без `raw` (п. 0, кейсы 28n, 28o); (2) кейс 28m: грань 9 давала 1 критический → `fatigue(1)` до теста, цель 25 — кейс переписан на грань 6 (без крита, цель 35) с пояснением. Повторная проверка — Q-180.
 
 ### Задание
 **Повторное ревью (объём: только правки аналитика)** — `git show bb38c24a -- rules-spec/08-combat/OW-COMBAT-{QUALITY-ONHIT,ORDERS,CONDITIONS}.md`.
@@ -3039,12 +3040,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-178 · открыта
+## Q-178 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO-SPECIAL.md`
 - Снимок: `bb38c24a`
 - Исполнитель: `arena/b2e1a170-only-war@2da7bbc (C-026)`
 - Отчёт: `rules-spec/digests/2026-12-06-ammo-special-code-review1-bb38c24a.md`
+- Итог: **BLOCK** B1 — `fits` каталога не по строкам «Используются в» (−9/+3 пар). Аналитик: нормативная таблица `fits` в п. 0 AMMO-SPECIAL (теги `handCrossbow`, `lowTechRanged`, `stub`; флотский пистолет `stub`+`autopistol` — ❓), кейсы 26a, 26b; проверка карточки — Q-180; код — C-033 (B1 + O1 мёртвый `weaponTraits` + O3 id `manStopper`). O2 (`range` у любого profile) — оставить как задокументировано.
 
 ### Задание
 **Ревью кода** — по разделу «Ревью кода» этого файла.
@@ -3056,12 +3058,13 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-179 · открыта
+## Q-179 · закрыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-USE.md`
 - Снимок: `bb38c24a`
 - Исполнитель: `arena/ed34ac10-only-war@6a2d71e (C-028)`
 - Отчёт: `rules-spec/digests/2026-12-06-quality-use-code-review1-bb38c24a.md`
+- Итог: **PASS**. Вопрос исполнителя о нейтральном BURST-HITS — реализация соответствует JAMS п. 7 (вопрос C-028 закрыт). O1 (`canWield` без `class`) и O2 (отбор дистанционных атак — вызывающая) — приняты как есть, правок нет.
 
 ### Задание
 **Ревью кода** — по разделу «Ревью кода» этого файла.
@@ -3069,6 +3072,57 @@
 2. Отдельно оцени вопрос исполнителя (отчёт `rules-spec/digests/2026-12-06-code-quality-use-C-028.md`, «Вопросы к карточке»): «нейтральные `reliable`/`unreliable`» п. 2 реализованы как подавление собственной осечки BURST-HITS (`reliable: true`) — соответствует ли это карточке и кейсу 5a или это логика без основания.
 3. Стыки: `actions.mjs` (ACTIONS п. 2, подпункт 6), `evasion.mjs` (`meleeWeapons[].canWield`, EVASION 26a, USE 10a), `burst-hits.mjs`, `jams.mjs`, `quality-damage.mjs`, `quality-area.mjs`, `ammo.mjs` (перезарядка спаренного — нет ли дублирования).
 4. Тесты `tests/rules/quality-use.test.mjs`: все кейсы, без подгонки.
+- **Решения:** D-013…D-126 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-180 · открыта
+- Тип: короткая проверка правок карточек
+- Карточка: `rules-spec/08-combat/OW-COMBAT-QUALITY-ONHIT.md` (и ещё 3 карточки: `OW-COMBAT-ARMOUR`, `OW-COMBAT-AMMO`, `OW-COMBAT-AMMO-SPECIAL`)
+- Снимок: `d8e96637`
+- Отчёт: `rules-spec/digests/2026-12-06-q177-q178-t001-card-fix-review-d8e96637.md`
+
+### Задание
+**Повторное ревью (объём: только правки аналитика)** — `git show d8e96637 -- rules-spec/08-combat/OW-COMBAT-{QUALITY-ONHIT,ARMOUR,AMMO,AMMO-SPECIAL}.md`.
+1. **QUALITY-ONHIT** (Q-177, отчёт `rules-spec/digests/2026-12-06-q170-q174-card-fix-review-bb38c24a.md`): п. 0 — безуронное прямое попадание отменяется ямой по зоне и виду без `raw`, площадной «Взрыв» — нет; `hit` через `cancelled`/`stoppedByCover`; кейсы 28m (грань 6, цель 35), 28n, 28o. При PASS — `verified`.
+2. **ARMOUR** (`implemented`, стык T-001, отчёт `rules-spec/digests/2026-12-06-scenarios-ranged-T-001.md`): п. 0, шаг 5 — признаки `cancelled`/`stoppedByCover` всегда `boolean` в выходе общего маршрута; согласованность с ONHIT п. 0, RIGHTEOUS-FURY (D-043) и MANOEUVRES (`stoppedByCover`). Статус не менять (код — C-032).
+3. **AMMO** (`implemented`): п. 4 — форма входа `signal` (`kind`) совпадает с выходом ACTIONS п. 2, подпункт 6, и кодом C-024; поведение не меняется.
+4. **AMMO-SPECIAL** (`implemented`, Q-178 B1, отчёт `rules-spec/digests/2026-12-06-ammo-special-code-review1-bb38c24a.md`): нормативная таблица `fits` в п. 0 — сверить каждую строку со строками «Используются в» (Таблица 6-15 ОШ, Таблица 3-17 МИ, прометий БпО); теги `handCrossbow`, `lowTechRanged`, `stub`; **допущение** флотский пистолет `stub` + `autopistol` по [Ц24] «патронами подходящего калибра» — оцени отдельно; кейсы 26a, 26b. Статус не менять (код — C-033).
+5. По 1 своему граничному примеру на пункт.
+- **Вердикт — по каждой карточке отдельно.**
+- **Решения:** D-013…D-126 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-181 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO.md`
+- Снимок: `d8e96637`
+- Исполнитель: `arena/b2e1a170-only-war@687791d (C-030)`
+- Отчёт: `rules-spec/digests/2026-12-06-ammo-code-review2-d8e96637.md`
+
+### Задание
+**Ревью кода (повторное, объём — исправления C-030)** — по разделу «Ревью кода» этого файла.
+1. `system/module/data/ammo.mjs`, `reloadHalf`: B1 Q-175 — грант `typeOverride` при **любом** шаге 2–4, изменившем `n` (компенсация М36 +1/−1 → `source:'accelerated'`), без гранта, если ни один шаг не менял `n`; `source` — по карточке п. 3; O2 — `[null]` → `RangeError` до `map`/`filter`.
+2. Тесты `tests/rules/ammo.test.mjs`: исправленный мини-тест п. 3 и новые тесты — без подгонки; прочие кейсы не ослаблены.
+3. Отчёт исполнителя `rules-spec/digests/2026-12-06-code-q175-ammo-C-030.md`.
+- **Решения:** D-013…D-126 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-182 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-INITIATIVE.md`
+- Снимок: `d8e96637`
+- Исполнитель: `arena/b2e1a170-only-war@577a150 (C-031)`
+- Отчёт: `rules-spec/digests/2026-12-06-initiative-code-review1-d8e96637.md`
+
+### Задание
+**Ревью кода** — по разделу «Ревью кода» этого файла.
+1. `system/module/data/initiative.mjs` против «Формализации» INITIATIVE: бросок (к10, «Молниеносные рефлексы», очко судьбы `roll = 10`, `agBInit` с поправками среды, замены бонуса), порядок (убывание, ничья, D-111), `adjustInitiative`, `addParticipant`, `gmReinitiative` и раунд внезапности (D-121), `surpriseRoundActors` (`effectiveSurprised`, `surpriseBonusApplied` D-080 «в»), вторжение в помещение, конец раунда, всадник и верховое.
+2. Стыки: `actions.mjs` (п. 2.1 `effectiveSurprised`, п. 4.6 +30), `circumstances.mjs` (`surpriseBonusApplied`), бонусы характеристик, FATE.
+3. Тесты `tests/rules/initiative.test.mjs`: кейсы 1–23, 15a, 16–16d — без подгонки.
+4. Отчёт исполнителя `rules-spec/digests/2026-12-06-code-initiative-C-031.md` — формы выхода и «Не реализовано».
 - **Решения:** D-013…D-126 — правила.
 
 Отчёт пиши строго в указанный файл.
