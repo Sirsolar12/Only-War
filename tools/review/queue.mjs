@@ -117,7 +117,7 @@ if (cmd === 'next') {
   for (const t of open) {
     const f = found.get(t.report);
     const state = !f.length ? 'не взята' : f.map((x) => `${x.stub ? 'в работе' : 'ГОТОВ'} — ${x.branch}@${x.sha}`).join('; ');
-    console.log(`${t.id} [${t.card}] снимок ${t.snapshot}${t.waits.length ? ` (ждёт ${t.waits.join(', ')})` : ''}\n  отчёт ${t.report}\n  ${state}`);
+    console.log(`${t.id} [${t.card}] снимок ${t.snapshot}${t.waits.some((w) => openIds.has(w)) ? ` (ждёт ${t.waits.filter((w) => openIds.has(w)).join(', ')})` : ''}\n  отчёт ${t.report}\n  ${state}`);
   }
 } else {
   console.log('Использование: node tools/review/queue.mjs [--code] next [card|code] | claim Q-NNN|C-NNN | status');
