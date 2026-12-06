@@ -63,12 +63,13 @@
 
 ---
 
-## C-001 · открыта
+## C-001 · закрыта
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-EVASION.md`
 - Снимок: `2f11e4a`
 - Модуль: `system/module/data/evasion.mjs`, тесты `tests/rules/evasion.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-06-code-evasion-C-001.md`
+- Итог: импортировано из `arena/ed34ac10-only-war@365f645` в `d86f5b0`; вопросов к карточке нет; ревью кода — Q-144.
 
 ### Задание
 Реализовать карточку `OW-COMBAT-EVASION` целиком (все пункты «Формализации», все 61 кейс) по «Порядку для исполнителя».
@@ -109,3 +110,60 @@
 Реализовать карточку `OW-COMBAT-SUPPRESSION` целиком (все 47 кейсов) по «Порядку для исполнителя».
 - Ограничения хода выдаются как `actionCaps` для `validateTurn` (`actions.mjs`, п. 2a).
 - Осечки — через `jams.mjs` (задача C-002): бери его версию из ветки аналитика после импорта.
+
+## C-005 · открыта
+- Тип: исправления по ревью
+- Карточка: `rules-spec/08-combat/OW-COMBAT-BURST-HITS.md`
+- Снимок: `d86f5b0`
+- Модуль: `system/module/data/burst-hits.mjs`, `system/module/data/actions.mjs`; тесты в `tests/rules/burst-hits.test.mjs`, `tests/rules/actions.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-q143-burst-stun-C-005.md`
+
+### Задание
+**Исправления по Q-143** (отчёт `rules-spec/digests/2026-12-06-actions-burst-code-review1-9da250d.md`), блокеры B1, B2, B5 и одно замечание. Только эти пункты; к каждому — тест, который ловит прежнюю ошибку.
+- **B1** `burstHits`: исход теста — через общий разрешитель (`resolveRolledTest`, `dice/auto.mjs`: 01 — успех с 1 СУ, 100 — провал, D-014) **или** вход с уже разрешённым `{ success, dos }`; приоритет осечки сохраняется. Тесты: 01 при цели 0 → успех, 1 попадание, без осечки; 100 → осечка.
+- **B2** `actionHits('stun', …)` — ровно одно попадание при успехе независимо от `hitMultiplier` (MANOEUVRES п. 4.3, D-069, кейс 33 MANOEUVRES).
+- **B5** `burstZones`: `rng()` не конечное или вне [0, 1) → `RangeError`; `first` — только собственный ключ таблицы зон (`Object.hasOwn`), иначе `RangeError`. Тесты: `NaN`, границы 0 / 0.5 / 1, `first: 'toString'`.
+- Замечание: `validateTurn` при `ok: false` не выдаёт эффектов хода (`evasionBonus`, `allOut`, `defensiveStance`) — как уже сделано для `delayedHalf`; тест отказа.
+
+## C-006 · открыта
+- Тип: исправления по ревью
+- Карточка: `rules-spec/08-combat/OW-COMBAT-ACTIONS.md`
+- Снимок: `d86f5b0`
+- Ждёт: Q-145, C-005
+- Модуль: `system/module/data/actions.mjs`, тесты `tests/rules/actions.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-q143-aim-parry-C-006.md`
+
+### Задание
+**Исправления по Q-143**, блокеры B3 и B4, по контрактам, которые аналитик дописал в ACTIONS (D-125 «в»).
+- **B3** `aimAfter`: пара п. 3a — одно событие `{ kind: 'action', attack: true, pair: true }` (п. 4.2 «Протокол»). Кейс 53z переписать **исполняемо**: событие пары → `aimApplied` 10 → `attackTestModifiers` обеих атак → цели 45 и 45 (модификаторы пары — по TWO-WEAPON п. 3 в тесте как входы) → прицел сброшен; контроль сектора с `pairItem` — тоже одно событие.
+- **B4** подтип `evasion` по умению: `dodge` → `move`, `parry` → `melee`, без умения → `RangeError` (кейс 53z2). Форму (каталог с вариантами или функция) выбери сам и опиши в отчёте; все потребители каталога в `actions.mjs` — учесть.
+- Поле карточки «Код» — дописать, что изменено.
+
+## C-007 · открыта
+- Тип: исправления по ревью
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md`
+- Снимок: `d86f5b0`
+- Ждёт: Q-145
+- Модуль: `system/module/data/critical-effects.mjs`, `system/module/data/crit-rows.mjs` (и вызовы в `critical.mjs`); тесты `tests/rules/critical*.test.mjs`, `tests/rules/crit-rows*.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-q140-crit-effects-C-007.md`
+
+### Задание
+**Исправления по Q-140 и происхождение по Q-141** — по CRITICAL п. 4 «Происхождение», п. 5 (D-125 «б», «в»), кейсы 41–43.
+- `settleCritEffects(effects, decide, apply)`: `apply` обязателен (функция), иначе `RangeError`; существующие вызовы в тестах и модулях привести к новому контракту (кейс 42 — обе ветки).
+- `critTestPenalties(instances, char, ctx?)`: `allExceptT`, ключи через `+`, `all`, `limbTests` по `ctx.limb`; неизвестный `scope` — `RangeError` (кейс 41, с пределом ±60 там, где суммируешь).
+- `critRowEffects({ …, applicationId })`: обязательный непустой `applicationId` → `origin = { tableId, row, applicationId }` во всех эффектах, вложенных и отложенных (`limbLossProcedure`, `recurringChance`); кейс 43. Все вызовы `critRowEffects` в коде и тестах — передать `applicationId`.
+- Недублирование `bleeding` (CONDITIONS п. 4.1) **не** реализуй: карточка CONDITIONS — `draft`.
+
+## C-008 · открыта
+- Тип: исправления по ревью
+- Карточка: `rules-spec/08-combat/OW-COMBAT-ARMOUR.md`
+- Снимок: `d86f5b0`
+- Ждёт: Q-145
+- Модуль: `system/module/data/armour.mjs`, тесты `tests/rules/armour.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-06-code-q141-armour-corrosion-C-008.md`
+
+### Задание
+**Исправления по Q-141 (ARMOUR п. 5) и заметки Q-142.**
+- Выбор ветки коррозии при варпе — по новому п. 5 (D-125 «а»): источники ОБ зоны (доспехи, щиты и имплантаты по покрытию п. 3, `natural`/`machine`/`synthskin`), порядок A → участвующий источник → B → только исключённые → нет → ничего → B. Кейсы 69l, 69m; 69b, 69i–69k остаются зелёными.
+- Q-142 №1: автономный `coverAt` без `hit.penCover` → `RangeError` (как в `resolveArmourHit`, D-054, кейс 68d).
+- Q-142 №2: тест неизменяемости входа `resolveArmourHit` (снимок `pieces`/`cover` до и после коррозийного попадания с износом).
