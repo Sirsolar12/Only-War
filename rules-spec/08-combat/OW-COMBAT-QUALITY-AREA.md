@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-QUALITY-AREA
 title: Особенности оружия по площади и дистанции — «Взрыв (X)», «Распыляющее», «Дымовое (X)», «Электромагнитное (X)», «Разброс»
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-159 / закрывающее ревью, PASS на ebe543d, 2026-12-06"
-code: []
-tests: []
+code: [system/module/data/quality-area.mjs]
+tests: [tests/rules/quality-area.test.mjs]
 depends: [OW-COMBAT-DAMAGE, OW-COMBAT-QUALITY-DAMAGE, OW-COMBAT-HIT-LOCATION, OW-COMBAT-ARMOUR, OW-COMBAT-EVASION, OW-COMBAT-RIGHTEOUS-FURY, OW-COMBAT-JAMS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-ACTIONS, OW-COMBAT-FATIGUE, OW-CORE-DIFFICULTY, OW-CORE-MOVEMENT]
 keywords: [«Взрыв (, «Распыляющее», «Дымовое (, «Электромагнитное (, «Разброс»]
 reviewed:
@@ -288,3 +288,5 @@ reviewed:
 - **D-119**: промах метательного — схема направлений с ориентацией «2» от бросающего (`OW-COMBAT-QUALITY-INDIRECT` п. 5).
 - **Ревью 2** (Q-115, `d3be39f`): порядок «попадания → JAMS → маршрут товарища» (п. 0, п. 2.3–2.4, кейс 15d); детонация `damage: null` без броска (7c); кейсы 4–5 привязаны к кейсу 1; «Ловушки» сверены с п. 0 и 2.4; Ц22 дополнена; 18a — «Взрыв (3)» (Q-111).
 - **Ревью 3** (Q-128): п. 0 — бросок урона на каждое взрывное попадание (замена ступенями одна на атаку, D-032); у безуронного попадания по товарищу нет броска, JAMS п. 2.4 и маршрута ARMOUR; кейсы 7d, 7e.
+
+**Код** (фаза 4, C-018): `system/module/data/quality-area.mjs` — п. 0: `blastTargets` (задетые ≤ X м, ровно X — задет; `inBlastCentre` по фактической точке; зона `body` у всех, D-100 «а»), `areaDamageBase` (общая база; замена ступенями — одна на атаку D-032, вторая — RangeError; индивидуальная к5 приказа — к10 `orderDie.raw`, значение `ceil(raw/2)`, пул `orderBonus`, `faces` — грань к10, D-112 «а»), `areaHitDamage` (безуронное попадание `damage: null` — raw не выдумывается, ревью Q-128), `blastDetonation` (детонация: `detonationRaw` при наличии урона, безуронный боеприпас — броска нет, D-059), `ogrynBlast` («Прячься за меня!», огрин-замещение, D-116), `resolveSprayDamage` (порядок п. 0: `sprayDice` всех костей выстрела → `resolveJam` kind spray → `noDamage` — урона нет никому и маршрута товарища нет; попаданий нет — броска и осечки нет), `areaEvasion` (успех снимает только своё попадание; `constrained` — авто-провал); п. 1: `blastRating` (максимальный режим X + 2), `scatterMissPoint` (к10 направления + 1к5 м); п. 2: `sprayHits` (тест Ловкости (+0) персонажам, товарищи автоматом, `fullyHidden` исключены), `sprayOrigin` (смещённая вершина «Инферно» [Ц22]), `calledShotCheck` (RangeError, D-114 «б»); п. 3: `smokeCloud` (диаметр X, 1к10+10, сокращение Мастера, `blocksSensors` [Ц16][Ц17]), `smokeExpiry` (D-083 «д» — точка инициативы создателя), `smokeBlocks` (тепловизор); п. 4: `haywireRollLevel`/`haywireField`/`haywireLevelAt` (ступени 0–3, ослабевание за раунд, независимость и сильнейшая в точке, D-100 «г»/«д»), `haywireEffects` (−10/−20/disabled, силовая броня B−1/B−3/1, `mundaneMelee`, усталость кибернетики); п. 5: `scatterModifier` (+10/+3 в упор, +10 короткая, −3 дальняя и сверхдальняя); п. 6: `demolitionCharge` (3к10 + 2·кг, «Взрыв (5·кг)», D-104). Тесты `tests/rules/quality-area.test.mjs` — кейсы 1–37 дословно (50 тестов), npm test 509/509.

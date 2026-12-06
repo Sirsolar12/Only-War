@@ -222,7 +222,7 @@ test("OW-COMBAT-UNARMED-GRAPPLE кейсы 20–21: парирование сн�
     "21: DOUBLES-COMRADE не вызывается, товарищ C не затронут");
 });
 
-/* ───────────── п. 4.4: товарищ — жертва захвата (кейсы 21a–21c) ───────────── */
+/* ───────────── п. 4.4: товарищ — жертва захвата (кейсы 21a–21f) ───────────── */
 
 const COMRADE_GRAPPLE = { controllerId: "guard", victimId: "C", victimProneByThrow: false };
 
@@ -238,7 +238,7 @@ test("OW-COMBAT-UNARMED-GRAPPLE кейс 21a: захват товарища — 
     kind: "damage", grapple: COMRADE_GRAPPLE, vsComrade: true,
     self: { char: 35, roll: 15, size: 4 },
   });
-  assert.deepEqual(win, { selfTarget: 35, result: "win", comradeHit: true, grapple: COMRADE_GRAPPLE },
+  assert.deepEqual(win, { selfTarget: 35, result: "win", winnerDos: 3, comradeHit: true, grapple: COMRADE_GRAPPLE },
     "21a: победа (3 СУ) → C ранен (одно попадание), урона и усталости нет");
   assert.equal(applyComradeHit("healthy"), "wounded", "21a: здоров → ранен (владелец состояний)");
   const again = controllerAction({
@@ -278,6 +278,41 @@ test("OW-COMBAT-UNARMED-GRAPPLE кейс 21c: comradeGrappled и actionCaps", ()
   assert.deepEqual(v.errors, [{ code: "CAPPED" }], "21c: в ACTIONS — ещё и CAPPED");
   const free = validateTurn({ actions: [{ id: "other", type: "free", subtypes: ["misc"] }], actionCaps: s.actionCaps });
   assert.equal(free.ok, true, "21c: свободное действие cap none закрывает только не-свободные");
+});
+
+test("OW-COMBAT-UNARMED-GRAPPLE кейс 21d: throw против товарища — как для обычной жертвы, попадания нет", () => {
+  const r = controllerAction({ kind: "throw", grapple: COMRADE_GRAPPLE, vsComrade: true,
+    self: { char: 35, roll: 15, size: 4 } });
+  assert.deepEqual(r, { selfTarget: 35, result: "win", winnerDos: 3, grapple: { ...COMRADE_GRAPPLE, victimProneByThrow: true } },
+    "21d: товарищ сбит с ног (victimProneByThrow = true), попадания по товарищу нет (ревью Q-157)");
+  const after = controllerAction({ kind: "damage", grapple: r.grapple, vsComrade: true,
+    self: { char: 35, roll: 15, size: 4 } });
+  assert.equal(after.selfTarget, 55, "21d: следующим ходом damage — цель 35 + 10 + 10 = 55 (бонусы броска)");
+  assert.equal(after.comradeHit, true, "21d: damage даёт попадание по товарищу как обычно");
+});
+
+test("OW-COMBAT-UNARMED-GRAPPLE кейс 21e: push против товарища — сдвиг по ступеням, попал/провалился", () => {
+  const r = controllerAction({ kind: "push", grapple: COMRADE_GRAPPLE, vsComrade: true,
+    self: { char: 35, roll: 15, size: 4 }, halfMove: 3 });
+  assert.deepEqual(r, { selfTarget: 35, result: "win", winnerDos: 3, pushMeters: 3, grapple: COMRADE_GRAPPLE },
+    "21e: сдвиг min(1 + 3, 3) = 3 м, попадания по товарищу нет");
+  const failed = controllerAction({ kind: "push", grapple: COMRADE_GRAPPLE, vsComrade: true,
+    self: { char: 35, roll: 50, size: 4 }, halfMove: 3 });
+  assert.deepEqual(failed, { selfTarget: 35, result: "bothFailed", grapple: COMRADE_GRAPPLE },
+    "21e: провал → bothFailed, эффекта нет");
+  assert.throws(() => controllerAction({ kind: "push", grapple: COMRADE_GRAPPLE, vsComrade: true,
+    self: { char: 35, roll: 15, size: 4 } }), RangeError, "push без halfMove — RangeError");
+});
+
+test("OW-COMBAT-UNARMED-GRAPPLE кейс 21f: lift против товарища — оба встают, попадания нет", () => {
+  const r = controllerAction({ kind: "lift", grapple: { ...COMRADE_GRAPPLE, victimProneByThrow: true },
+    vsComrade: true, bothProne: true, self: { char: 35, roll: 15, size: 4 } });
+  assert.deepEqual(r, { selfTarget: 55, result: "win", winnerDos: 5,
+    bothStand: true, grapple: { ...COMRADE_GRAPPLE, victimProneByThrow: false } },
+    "21f: оба встают, victimProneByThrow = false, попадания по товарищу нет; selfTarget 55 = 35 + 10 + 10 (пока лежат), 5 СУ");
+  const notProne = controllerAction({ kind: "lift", grapple: COMRADE_GRAPPLE, vsComrade: true,
+    self: { char: 35, roll: 15, size: 4 } });
+  assert.deepEqual(notProne, { result: "REQUIREMENT" }, "21f: без bothProne — REQUIREMENT (как у обычной жертвы)");
 });
 
 /* ───────────── п. 4.1: состояние захвата (кейсы 22–24c) ───────────── */

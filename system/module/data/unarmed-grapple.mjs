@@ -510,8 +510,16 @@ export function controllerAction(ctx = {}) {
   const a = sideOf(ctx.self, selfMods, otherSize, "self");
   if (ctx.vsComrade === true) {
     const r = resolveVsComrade(a);
-    return { selfTarget: a.target, result: r.outcome === "win" ? "win" : r.outcome,
-      ...(r.outcome === "win" ? { comradeHit: true } : {}), grapple };
+    const base = { selfTarget: a.target, grapple };
+    if (r.outcome !== "win") return { ...base, result: r.outcome }; // bothFailed — эффекта нет (D-025)
+    // п. 4.4 (ревью Q-157): следствия — «как для обычной жертвы» (п. 4.2); попадание по товарищу даёт только damage
+    if (kind === "damage") return { ...base, result: "win", winnerDos: r.dos, comradeHit: true };
+    if (kind === "throw") return { ...base, result: "win", winnerDos: r.dos, grapple: { ...grapple, victimProneByThrow: true } };
+    if (kind === "push") {
+      intGE(ctx.halfMove, "halfMove", 1);
+      return { ...base, result: "win", winnerDos: r.dos, pushMeters: Math.min(1 + r.dos, ctx.halfMove) };
+    }
+    return { ...base, result: "win", winnerDos: r.dos, bothStand: true, grapple: { ...grapple, victimProneByThrow: false } }; // lift
   }
   const b = sideOf(ctx.other, sturdyMods(ctx.other), ctx.self.size, "other");
   const base = { selfTarget: a.target, otherTarget: b.target };
