@@ -608,3 +608,15 @@ test("OW-COMBAT-CONDITIONS кейс 19a (Q-168 O4): gmMod любого знак�
   assert.throws(() => fallDamage({ metres: 6, gmMod: -1.5, d10: 4, zoneRoll: 45, tb: 3, wounds: GUARD.wounds }), RangeError,
     "19a: нецелое gmMod — ошибка данных");
 });
+
+/* ───────────── кейс 2g: «Бой вслепую» при слепоте — −15 только атакам оружием ББ (D-130 «в», B-039) ───────────── */
+
+test("OW-COMBAT-CONDITIONS кейс 2g: слепой с «Боем вслепую» — −15 (35) / без таланта −30 (20) / «Парирование» −30 (10) / ДБ автопровал", () => {
+  // слепой гвардеец, ББ 40: стандартная атака ножом — база 40 + 10 (ACTIONS)
+  assert.equal(blindnessTest({ kind: "melee", tag: null, base: 50, blindFighting: true, meleeAttack: true }).target, 35, "2g: 50 − 15 = 35");
+  assert.equal(blindnessTest({ kind: "melee", tag: null, base: 50 }).target, 20, "2g: без таланта — 50 − 30 = 20");
+  assert.equal(blindnessTest({ kind: "melee", tag: null, base: 40, blindFighting: true }).target, 10, "2g: «Парирование» (meleeAttack нет, +10 ACTIONS нет) — по-прежнему −30 → 10");
+  assert.equal(blindnessTest({ kind: "melee", tag: null, base: 50, blindFighting: false, meleeAttack: true }).target, 20, "2g: blindFighting false — −30");
+  const shot = blindnessTest({ kind: "ranged", tag: null, base: 50, blindFighting: true, meleeAttack: true });
+  assert.equal(shot.autoFail, true, "2g: тесты ДБ — автопровал даже с талантом");
+});

@@ -187,7 +187,8 @@ export function reloadHalf({ weapon, twinLinked = false, carefulCare = false, ac
  * магазина возвращается вызывающей стороне.
  * @rule OW-COMBAT-AMMO
  * @param {object} p `{ weapon, mag, type, signal }` — `mag` — объект магазина из снаряжения;
- *   `signal` — `{kind:'actionResolved', item}` | `{kind:'completed', instance}` | `{kind:'jamFreeReload'}` | null
+ *   `signal` — `{kind:'actionResolved', item}` | `{kind:'completed', instance}` | `{kind:'jamFreeReload'}` |
+ *   `{kind:'sharedCompleted', item}` (ветвь «г» п. 4а) | null
  * @returns {{ok: true, loadedMag: string, previous: object|null}|
  *   {ok: false, code: 'NOT_COMPLETED'|'NO_SIGNAL'|'AMMO_TYPE'|'EMPTY'}}
  * @throws {RangeError} неверные входы
@@ -205,14 +206,146 @@ export function reload({ weapon, mag: newMag, type, signal } = {}) {
   const resolved = type !== "extended" && kind === "actionResolved" && signal.item === weapon.id;
   const completed = type === "extended" && kind === "completed" && signal.instance === weapon.id;
   const jamFree = kind === "jamFreeReload"; // свободная перезарядка из JAMS — сразу, без validateTurn
+  // ветвь «г» п. 4а (30e): завершение общей перезарядки — любой тип, в том числе extended;
+  // сигнал с другим item — не сигнал этого оружия (NO_SIGNAL); требования к магазину те же
+  const shared = kind === "sharedCompleted" && signal.item === weapon.id;
+  if (kind === "sharedCompleted" && !shared) return { ok: false, code: "NO_SIGNAL" }; // другой item (30e)
   // D-129 «в» (бэклог B-031): jamFreeReload при любом типе, в том числе extended — магазин меняется сразу
-  if (type === "extended" && !completed && !jamFree) return { ok: false, code: "NOT_COMPLETED" }; // п. 4 (б), кейс 17a/19
-  if (!resolved && !completed && !jamFree) return { ok: false, code: "NO_SIGNAL" }; // п. 4 (а)
+  if (type === "extended" && !completed && !jamFree && !shared) return { ok: false, code: "NOT_COMPLETED" }; // п. 4 (б), кейс 17a/19
+  if (!resolved && !completed && !jamFree && !shared) return { ok: false, code: "NO_SIGNAL" }; // п. 4 (а)
   if (!weapon.accepts.includes(newMag.ammoId)) return { ok: false, code: "AMMO_TYPE" }; // [Ц22]
   if (newMag.rounds <= 0) return { ok: false, code: "EMPTY" }; // пустой магазин не даёт выстрелов (вывод)
   const previousId = weapon.loadedMag ?? null;
   weapon.loadedMag = newMag.id;
   return { ok: true, loadedMag: newMag.id, previousId }; // снятый магазин — вызывающая возвращает в снаряжение
+}
+
+/* ───────────── п. 4а: общая перезарядка «Заряжающего» [Ц23] (D-130 «в», D-131 «а», B-042) ───────────── */
+
+/**
+ * Вклад общей перезарядки (п. 4а, [Ц23]): чистая обработка **одного вклада** — форма входа/выхода
+ * по вкладу, состояние-счётчик `{ item, left, pcTurn }` хранит и передаёт обратно вызывающая
+ * сторона. Начинает перезарядку персонаж (D-131 «а» — это длительное действие персонажа, товарищ
+ * лишь ускоряет): без счётчика вклад товарища не принимается (`PC_CONTRIBUTION_REQUIRED`).
+ * `pcTurn` — ход персонажа его последнего вклада (Q-201 O1 — признак привязан к текущему ходу и
+ * не переносится в следующий); вклады товарища без вклада персонажа в том же ходу прогресс не
+ * сохраняют (сброс в конце хода — `loaderReset`).
+ *
+ * Принятый вклад возвращает грант вкладчику `{ kind: 'typeOverride', id: 'reload', item, type,
+ * source: 'loader' }` (ACTIONS п. 2.0) — один грант на исполнителя и ход; бюджет вкладчика
+ * проверяет его сторона (персонаж — `validateTurn`, товарищ — бюджет приказов ORDERS п. 1.4):
+ * повторная ссылка на тот же грант — `RangeError` ACTIONS п. 2.0, два разных валидно разрешённых
+ * частичных `reload` одного исполнителя — `SAME_HALF` ACTIONS п. 3 — без изменений (30g).
+ * Отклонённая попытка (любой код или `RangeError`) бюджет не расходует, `left` не меняет и
+ * сигнала не даёт (Q-201 O3 — при нескольких причинах отказа порядок не придумывается: условия
+ * вклада проверяются по порядку карточки, тест проверяет отказ и неизменность счётчика).
+ *
+ * Завершающий вклад товарища принимается, только если персонаж уже вложил **в этом ходу**
+ * (`counter.pcTurn === turn`); собственный завершающий вклад персонажа — тоже (ревью Q-200 B1,
+ * кейс 30f). При принятом `left = 0` — один сигнал `{ kind: 'sharedCompleted', item }` → смена
+ * магазина по п. 4 (ветвь «г», кейс 30e); счётчик удаляется — прогресс без смены не хранится
+ * (вывод карточки).
+ *
+ * Маршрутизация событий (ревью Q-200 B3, кейс 30h): вклады `loader` **не** вызывают ветвь «а»
+ * п. 4 — исполнитель событий не передаёт в `reload` событие `actionResolved` для действий с
+ * `grant: 'loader'` и не испускает его; в `reload` передаётся только `sharedCompleted`, **один
+ * раз** — одноразовое потребление обеспечивает исполнитель событий по идентичности события:
+ * повтор первого сигнала не обрабатывается, а сигнал второй общей перезарядки того же оружия
+ * не подавляется (Q-201 O2).
+ *
+ * @rule OW-COMBAT-AMMO
+ * @see Only War — Дополнения/Молот Императора/03 Правила войны/Таланты/Заряжающий (Loader).md
+ * @param {object} p `{ action: {contributor, type}, item, counter, turn, n?, loader? }`
+ * @param {{contributor: 'pc'|'comrade', type: 'half'|'full'}} p.action вклад: `half` = 1,
+ *   `full` = 2 полудействия
+ * @param {string} p.item используемое персонажем оружие
+ * @param {{item: string, left: number, pcTurn: number}|null} [p.counter] счётчик (null — не начата)
+ * @param {number} p.turn номер текущего хода персонажа (≥ 1)
+ * @param {number} [p.n] стоимость перезарядки из `reloadHalf` (п. 3, все шаги, включая таланты
+ *   персонажа) — обязателен при начале (`counter == null`); `0` (свободная перезарядка — обычный
+ *   маршрут п. 4) и `null` (`-`, техника — персонаж не перезаряжает) — общий маршрут не
+ *   начинается → `RangeError` (30d, ревью Q-199 B5)
+ * @param {{dead?: boolean, inContact: boolean}} [p.loader] состояние «Заряжающего» в момент вклада
+ *   (только для вклада товарища); условия проверяются в момент каждого вклада (ревью Q-199 B5)
+ * @returns {{ok: true, counter: {item: string, left: number, pcTurn: number}|null,
+ *   grant: {kind: 'typeOverride', id: 'reload', item: string, type: 'half'|'full', source: 'loader'},
+ *   signal: {kind: 'sharedCompleted', item: string}|null}|
+ *   {ok: false, code: 'NOT_IN_CONTACT'|'COMRADE_DEAD'|'PC_CONTRIBUTION_REQUIRED'}} — при отказе
+ *   счётчик и бюджет не меняются, сигнала нет
+ * @throws {RangeError} неверные входы; начало с `n = 0`/`null` (30d); вклад больше `left` (30b);
+ *   вклад в другое оружие при активном счётчике
+ */
+export function loaderReload({ action, item, counter, turn, n, loader } = {}) {
+  if (!isObj(action)) fail("action — объект { contributor, type }");
+  if (!["pc", "comrade"].includes(action.contributor)) fail(`action.contributor: ${action.contributor} (pc | comrade)`);
+  if (!["half", "full"].includes(action.type)) fail(`action.type: ${action.type} (half | full)`);
+  isStr(item, "item");
+  intGE(turn ?? 0, "turn", 1);
+  const cur = counter === null || counter === undefined ? null : counter;
+  if (cur !== null) {
+    if (!isObj(cur)) fail("counter — объект { item, left, pcTurn } или null");
+    isStr(cur.item, "counter.item");
+    intGE(cur.left, "counter.left", 0);
+    intGE(cur.pcTurn, "counter.pcTurn", 1);
+    if (cur.item !== item) fail(`counter.item ${cur.item} ≠ ${item}: активный счётчик другого оружия — сначала завершение или сброс (п. 4а, прерывание 3)`);
+  }
+  const w = action.type === "half" ? 1 : 2; // частичное / полное действие
+  if (action.contributor === "comrade") {
+    const ld = loader ?? {};
+    if (ld.inContact !== true) return { ok: false, code: "NOT_IN_CONTACT" }; // 30b: вклад не принят
+    if (ld.dead === true) return { ok: false, code: "COMRADE_DEAD" }; // в момент вклада
+    if (cur === null) return { ok: false, code: "PC_CONTRIBUTION_REQUIRED" }; // D-131 «а»: начало — только персонаж
+    if (cur.left - w === 0 && cur.pcTurn !== turn) return { ok: false, code: "PC_CONTRIBUTION_REQUIRED" }; // 30f, Q-200 B1
+  }
+  let left;
+  let pcTurn;
+  if (cur === null) {
+    // начало — только вкладом персонажа (товарищ отсеян выше): left = n из reloadHalf,
+    // вклад персонажа списывается сразу
+    if (!Number.isInteger(n) || n <= 0) fail(`n: ${n} — стоимость из reloadHalf; 0 — свободная перезарядка по п. 4, null — не перезаряжает (30d)`);
+    if (w > n) fail(`вклад ${action.type} (${w} ПД) больше стоимости перезарядки ${n} (30b)`);
+    left = n - w;
+    pcTurn = turn;
+  } else {
+    if (w > cur.left) fail(`вклад ${action.type} (${w} ПД) больше left ${cur.left} (30b)`);
+    left = cur.left - w;
+    pcTurn = action.contributor === "pc" ? turn : cur.pcTurn;
+  }
+  const grant = { kind: "typeOverride", id: "reload", item, type: action.type, source: "loader" };
+  if (left === 0) {
+    return { ok: true, counter: null, grant, signal: { kind: "sharedCompleted", item } }; // один сигнал → п. 4 ветвь «г»
+  }
+  return { ok: true, counter: { item, left, pcTurn }, grant, signal: null };
+}
+
+/**
+ * Сброс счётчика общей перезарядки (п. 4а «Прерывание», D-131 «а»): незавершённый счётчик — это
+ * длительное действие персонажа. Вызывается вызывающей стороной в моменты триггеров:
+ * `trigger: 'pcAction'` — персонаж совершил **другое не-свободное действие** при `left > 0`
+ * (сброс, прогресс потерян; оружие сменено или перезаряжается обычным способом — тот же триггер,
+ * передаёт вызывающая сторона); `trigger: 'turnEnd'` — конец хода персонажа (сброс, если
+ * персонаж в этом ходу не вложил ни одного полудействия: `counter.pcTurn !== turn`, кейс 30c).
+ * Ошибка бюджета вклада и отказ попытки сброс не дают.
+ * @rule OW-COMBAT-AMMO
+ * @param {object} p `{ counter, trigger, turn? }`
+ * @param {{item: string, left: number, pcTurn: number}|null} p.counter счётчик (null — нет)
+ * @param {'pcAction'|'turnEnd'} p.trigger момент сброса
+ * @param {number} [p.turn] текущий ход персонажа (обязателен для `turnEnd`)
+ * @returns {{reset: boolean, counter: object|null}} — при `reset: true` счётчик удалён,
+ *   перезарядку начинают заново вкладом персонажа
+ * @throws {RangeError} неверные входы
+ */
+export function loaderReset({ counter, trigger, turn } = {}) {
+  if (!["pcAction", "turnEnd"].includes(trigger)) fail(`trigger: ${trigger} (pcAction | turnEnd)`);
+  if (counter === null || counter === undefined) return { reset: false, counter: null };
+  if (!isObj(counter)) fail("counter — объект { item, left, pcTurn } или null");
+  isStr(counter.item, "counter.item");
+  intGE(counter.left, "counter.left", 0);
+  intGE(counter.pcTurn, "counter.pcTurn", 1);
+  if (trigger === "pcAction") return { reset: true, counter: null }; // другое не-свободное действие персонажа
+  intGE(turn ?? 0, "turn", 1); // turnEnd
+  if (counter.pcTurn !== turn) return { reset: true, counter: null }; // ход без вклада персонажа (30c)
+  return { reset: false, counter };
 }
 
 /**

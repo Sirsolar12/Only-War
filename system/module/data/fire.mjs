@@ -224,9 +224,10 @@ export function exposureDamage(ctx = {}) {
  * @see Only War — Книга правил/08 Бой/Состояния/Огонь.md — с. 257–258: урон и усталость каждый ход, тест СВ в начале
  * @param {{burning: object, d10: number, extraFaces?: number[], flameBonusD10?: number,
  *   wearer?: object, tb: number, wounds: object, fatigue: number, wp: number, wpRoll?: number,
- *   wpMods?: number[], canAct?: boolean, directionD10?: number, runImpossible?: boolean}} ctx
+ *   wpMods?: number[], canAct?: boolean, tireless?: boolean, directionD10?: number, runImpossible?: boolean}} ctx
  *   `directionD10` — грань к10 направления паники (D-119), «0» = 10 — та же схема, что разброс
- *   (B-032 O2, `scatterDirection`); провал теста СВ без `directionD10` — ошибка данных
+ *   (B-032 O2, `scatterDirection`); провал теста СВ без `directionD10` — ошибка данных;
+ *   `tireless` — грант «Неутомимого» [Ц8] (D-130 «в», B-048): усталость не штрафует тест СВ (21i)
  * @returns {{damage: object, fatigue: object, wp: object}}
  * @throws {RangeError} состояние/вход не по контракту; `extraFaces` не по числу костей
  */
@@ -268,7 +269,7 @@ export function burningTurn(ctx = {}) {
     const wpRoll = ctx.wpRoll === undefined ? undefined : int100(ctx.wpRoll, "wpRoll");
     const mods = ctx.wpMods ?? [];
     if (!Array.isArray(mods) || !mods.every((m) => Number.isInteger(m))) fail("wpMods: массив целых модификаторов");
-    const target = testTarget(ctx.wp, [burning.mods.wpMod, fatigueModifier(f.fatigue), ...mods]).target; // −10 за усталость (FATIGUE)
+    const target = testTarget(ctx.wp, [burning.mods.wpMod, fatigueModifier(f.fatigue, { tireless: ctx.tireless === true }), ...mods]).target; // −10 за усталость (FATIGUE); «Неутомимый» [Ц8] — 0 (D-130 «в», 21i)
     const test = resolveRolledTest(wpRoll, target);
     Object.assign(wp, { target, success: test.success });
     if (!test.success) {

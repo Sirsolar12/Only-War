@@ -166,9 +166,13 @@ export function stopAllBleeding(instances) {
 
 /**
  * Слепота (п. 2, [Ц4]): тесты ДБ и тесты с тегом `sightBased` — автопровал без броска
- * (`OW-CORE-AUTO-SUCCESS-FAILURE`); ББ и `sightAided` — −30. Тег — от карточки умения.
+ * (`OW-CORE-AUTO-SUCCESS-FAILURE`); ББ и `sightAided` — −30, с «Боем вслепую» [Ц23] (D-130 «в»,
+ * B-039) при атаке оружием ближнего боя — ополовиненное с округлением вверх **−15** (`blindFighting`
+ * и `meleeAttack` — bool; «Парирование» и прочие тесты ББ — по-прежнему −30, кейс 2g). Штраф темноты
+ * к слепому не применяется (D-131 «б» — `self.blind` в CIRCUMSTANCES п. 4.3, кейс 2h). Тег — от карточки умения.
  * @rule OW-COMBAT-CONDITIONS
- * @param {{kind?: 'melee'|'ranged'|null, tag?: 'sightBased'|'sightAided'|null, base: number}} ctx
+ * @param {{kind?: 'melee'|'ranged'|null, tag?: 'sightBased'|'sightAided'|null, base: number,
+ *   blindFighting?: boolean, meleeAttack?: boolean}} ctx
  * @returns {{autoFail: boolean, target?: number, test?: object}}
  * @throws {RangeError} `base` не целое ≥ 0
  */
@@ -177,7 +181,10 @@ export function blindnessTest(ctx = {}) {
   intGE(ctx.base, "base");
   const autoFail = kind === "ranged" || tag === "sightBased";
   if (autoFail) return { autoFail: true, test: resolveForcedTest({ success: false }) };
-  return { autoFail: false, target: testTarget(ctx.base, [-30]).target }; // [Ц4]
+  // «Бой вслепую» [Ц23] (D-130 «в», B-039): только атака оружием ближнего боя (meleeAttack —
+  // не «Парирование» и не прочие тесты ББ) — −30 ополовинивается с округлением вверх: −15 (2g)
+  const mod = ctx.blindFighting === true && ctx.meleeAttack === true ? -15 : -30;
+  return { autoFail: false, target: testTarget(ctx.base, [mod]).target }; // [Ц4]
 }
 
 /**

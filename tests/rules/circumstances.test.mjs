@@ -436,3 +436,16 @@ test("OW-COMBAT-CIRCUMSTANCES #35: ошибки данных — RangeError во
   assert.throws(() => circumstanceModifiers({ test: "meleeAttack", target: T(), env: ENV(), numbers: { own: 2, enemy: 0 } }), RangeError, "35: numbers с нулём");
   assert.throws(() => circumstanceModifiers({ test: "meleeAttack", target: T({ unaware: true }) }), RangeError, "35: surpriseBonusApplied обязателен при unaware");
 });
+
+test("OW-COMBAT-CIRCUMSTANCES кейс 35d: слепому (self.blind) штраф темноты не применяется (D-131 «б»)", () => {
+  const blind = circumstanceModifiers({ test: "meleeAttack", env: ENV({ darkness: true }), self: { blind: true }, target: T() });
+  assert.deepEqual(blind.modifiers, [], "35d: штрафа темноты нет — действует только штраф слепоты (CONDITIONS п. 2)");
+  const blindRanged = circumstanceModifiers({ test: "rangedAttack", range: RANGE("normal"), env: ENV({ darkness: true }), self: { blind: true }, target: T() });
+  assert.deepEqual(blindRanged.modifiers, [], "35d: и ДБ — темнота не складывается со слепотой (D-131 «б»)");
+  const sighted = circumstanceModifiers({ test: "meleeAttack", env: ENV({ darkness: true }), target: T() });
+  assert.equal(sum(sighted.modifiers), -20, "35d: без слепоты — −20");
+  // кейс 2h CONDITIONS: слепой с «Боем вслепую» в темноте — темнота (−10 с талантом) не добавляется
+  const h = circumstanceModifiers({ test: "meleeAttack", env: ENV({ darkness: true }), self: { blind: true }, grants: [{ kind: "blindFighting", source: "talent" }], target: T() });
+  assert.deepEqual(h.modifiers, [], "2h: темнота −10 не добавляется (самоополовинивание не нужно — темноты нет)");
+  assert.throws(() => circumstanceModifiers({ test: "meleeAttack", self: { blind: "да" }, target: T() }), RangeError, "35d: self.blind — bool");
+});

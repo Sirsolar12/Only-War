@@ -10,7 +10,7 @@
  * @rule OW-COMBAT-ORDERS
  */
 import { inContact, orderContact, isMoveOrder } from "./contact.mjs";
-import { validateTurn } from "./actions.mjs";
+import { validateTurn, ACTION_CATALOG } from "./actions.mjs";
 import { magIsTracer } from "./ammo-special.mjs";
 import { resolveRolledTest } from "../dice/auto.mjs";
 import { DIFFICULTIES, testTarget } from "../dice/modifiers.mjs";
@@ -22,6 +22,12 @@ const isInt = (v, name, min = 0, max = Infinity) => {
   return v;
 };
 const isStr = (v, name) => { if (typeof v !== "string" || v.length === 0) fail(`${name} должен быть непустой строкой: ${v}`); return v; };
+
+/** Исполнение приказа — атака? («Огонь!», «В бой!», `exec` с подтипом `attack` по каталогу ACTIONS.) @internal */
+function isAttackingExecution(id, exec) {
+  if (id === "fire" || id === "intoTheFray") return true;
+  return Boolean(exec && ACTION_CATALOG[exec.id]?.subtypes?.includes("attack"));
+}
 
 /** Базовый бонус «Огня!» [Ц9]. @rule OW-COMBAT-ORDERS */
 export const FIRE_ORDER_BONUS = 5;
@@ -37,7 +43,13 @@ export const COMMAND_TEST_MOD = DIFFICULTIES.ordinary;
 const COMRADE_TYPES = new Set(["common", "ogryn", "ratling", "servitor", "veteran"]);
 const STATES_COMMON = new Set(["healthy", "wounded", "dead"]);
 const STATES_MONSTROUS = new Set(["healthy", "lightlyWounded", "heavilyWounded", "dead"]); // огрин, сервитор-преторианец (ЩЧ с. 97–102)
-const SERVITOR_KINDS = new Set(["combat", "gunner", "labour", "pugnis"]);
+// Классы сервиторов (ЩЧ с. 99–102, ревью Q-198 B1/Q-199 B1): боевые / стрелковые / рабочий / многозадачный и
+// шахтёрский (не относятся ни к боевым, ни к стрелковым, ни к рабочим)
+const SERVITOR_KINDS = new Set(["combat", "pugnis", "clypeus", "gunner", "labour", "multitask", "mining"]);
+/** Классы, которым допустим корпус «Преторианец» (боевые и стрелковые, [Ц32], ревью Q-200 B4). @internal */
+const PRAETORIAN_KINDS = new Set(["combat", "pugnis", "clypeus", "gunner"]);
+/** Классы боевых сервиторов (прибавка «В бой!», [Ц26]). @internal */
+const COMBAT_SERVITOR_KINDS = new Set(["combat", "pugnis", "clypeus"]);
 
 /** Исполнение приказа — действие товарища из каталога ACTIONS (п. 1.4, [Ц2]). */
 const EXEC_ACTIONS = {
@@ -55,20 +67,20 @@ const MOVE_EXEC = {
   tacticalAdvance: () => ({ id: "tacticalAdvance" }),
 };
 
-/** Прибавки владельцев к `bonus` «Огня!» (п. 2, складываются с +5): ветеран [Ц20], стрелковый сервитор [Ц27]. */
+/** Прибавки владельцев к `bonus` «Огня!» (п. 2, складываются с +5): ветеран [Ц20], стрелковый сервитор-преторианец [Ц27] (без корпуса — +0, Q-198 B2). */
 function fireAdds(comrade) {
   let b = 0;
   if (comrade.type === "veteran") b += 5;
-  if (comrade.type === "servitor" && comrade.servitorKind === "gunner") b += 10;
+  if (comrade.type === "servitor" && comrade.servitorKind === "gunner" && comrade.praetorian === true) b += 10;
   return b;
 }
 
-/** Прибавки к тестам Ближнего боя «В бой!» (п. 3): ветеран [Ц20], огрин [Ц22], боевой сервитор [Ц26]. */
+/** Прибавки к тестам Ближнего боя «В бой!» (п. 3): ветеран [Ц20], огрин [Ц22], боевой сервитор-преторианец [Ц26] (без корпуса — +0). */
 function frayAdds(comrade) {
   let b = 0;
   if (comrade.type === "veteran") b += 5;
   if (comrade.type === "ogryn") b += 10;
-  if (comrade.type === "servitor" && comrade.servitorKind === "combat") b += 10;
+  if (comrade.type === "servitor" && COMBAT_SERVITOR_KINDS.has(comrade.servitorKind) && comrade.praetorian === true) b += 10;
   return b;
 }
 
@@ -77,12 +89,21 @@ function checkComrade(c) {
   isStr(c.id, "comrade.id");
   if (!COMRADE_TYPES.has(c.type)) fail(`comrade.type: ${c.type} (common | ogryn | ratling | servitor | veteran)`);
   if (typeof c.temporary !== "boolean") fail(`comrade.temporary должен быть boolean: ${c.temporary}`);
-  const st = c.type === "ogryn" || c.type === "servitor" ? STATES_MONSTROUS : STATES_COMMON;
-  // огрин и сервитор-преторианец — четыре стадии (ЩЧ с. 97–102); прочие — как обычные
-  if (!st.has(c.state)) fail(`comrade.state: ${c.state} (${[...st].join(" | ")})`);
-  if (c.type === "servitor" && c.servitorKind !== undefined && !SERVITOR_KINDS.has(c.servitorKind)) {
-    fail(`comrade.servitorKind: ${c.servitorKind} (combat | gunner | labour | pugnis)`);
+  // корпус «Преторианец» [Ц32]: bool, по умолчанию false — только у боевых и стрелковых сервиторов (ревью Q-200 B4)
+  if (c.praetorian !== undefined && typeof c.praetorian !== "boolean") fail(`comrade.praetorian должен быть boolean: ${c.praetorian}`);
+  if (c.type === "servitor") {
+    if (c.servitorKind !== undefined && !SERVITOR_KINDS.has(c.servitorKind)) {
+      fail(`comrade.servitorKind: ${c.servitorKind} (combat | pugnis | clypeus | gunner | labour | multitask | mining)`);
+    }
+    if (c.praetorian === true && (c.servitorKind === undefined || !PRAETORIAN_KINDS.has(c.servitorKind))) {
+      fail(`comrade.praetorian: true — только у боевых и стрелковых (combat | pugnis | clypeus | gunner), у ${c.servitorKind ?? "модели без класса"} — RangeError [Ц32]`);
+    }
   }
+  // огрин и сервитор-преторианец — четыре стадии (ЩЧ с. 97–102, [Ц33]); сервитор без корпуса — как обычный (Q-198 B2)
+  const st = c.type === "ogryn" || (c.type === "servitor" && c.praetorian === true) ? STATES_MONSTROUS : STATES_COMMON;
+  if (!st.has(c.state)) fail(`comrade.state: ${c.state} (${[...st].join(" | ")})`);
+  // грант «Через „не могу“!» [Ц35]: 'scene' (до конца сцены) или поле отсутствует (D-130 «б»)
+  if (c.runDespiteWounds !== undefined && c.runDespiteWounds !== "scene") fail(`comrade.runDespiteWounds: ${c.runDespiteWounds} ('scene' или поле отсутствует)`);
   if (c.turn !== undefined) {
     if (!c.turn || typeof c.turn !== "object" || !Array.isArray(c.turn.actions)) fail("comrade.turn.actions — массив");
   }
@@ -99,13 +120,20 @@ function checkComrade(c) {
  * приказы — данные владельцев (фаза 8): `kind` проверяется, содержимое — нет.
  * @rule OW-COMBAT-ORDERS
  * @see Only War — Книга правил/08 Бой/19 Исполнение приказов.md — с. 260–261
- * @param {object} p `{ order: {id, kind}, comrade, ordersThisTurn?, contact, canDeliver, turnIndex?, round?,
- *   opponent?, coverReachable?, commandRoll?, commandValue?, task? }`
- * @param {{id: string, kind: 'common'|'specialty'|'general'}} p.order id приказа
- *   (`fire` | `intoTheFray` | `takeCover` | `task` | члены `MOVE_ORDER_IDS`) и вид
- * @param {object} p.comrade `{ id, type, servitorKind?, temporary, state, turn?, inCover?, takeCover?,
- *   takeCoverFrom?, hiding?, task? }`
- * @param {Array<{comrade: string, order: string, kind: string}>} [p.ordersThisTurn=[]] приказы этого хода
+ * @param {object} p `{ order: {id, kind, servitors?, group?}, comrade, ordersThisTurn?, contact, canDeliver,
+ *   turnIndex?, round?, opponent?, coverReachable?, commandRoll?, commandValue?, task? }`
+ * @param {{id: string, kind: 'common'|'specialty'|'general', servitors?: boolean,
+ *   group?: {instance: string, max: number}}} p.order id приказа
+ *   (`fire` | `intoTheFray` | `takeCover` | `task` | члены `MOVE_ORDER_IDS`) и вид; `servitors: true` —
+ *   владелец подтверждает директиву сервиторов или приказ, прямо названный для сервиторов [Ц24]
+ *   (решает владелец, ревью Q-198 B1/Q-199 B2/Q-200 B4); `group` — групповой приказ специальности
+ *   п. 1.8 (D-130 «а», B-055): `instance` — непустая строка, `max` — целое ≥ 1
+ * @param {object} p.comrade `{ id, type, servitorKind?, praetorian?, temporary, state, runDespiteWounds?,
+ *   turn?, inCover?, takeCover?, takeCoverFrom?, hiding?, task? }`; `praetorian` — корпус
+ *   «Преторианец» [Ц32] (bool, по умолчанию false — только у боевых и стрелковых); `runDespiteWounds` —
+ *   грант «Через „не могу“!» [Ц35] (`'scene'`, D-130 «б»)
+ * @param {Array<{comrade: string, order: string, kind: string, group?: {instance: string, max: number}}>} [p.ordersThisTurn=[]]
+ *   журнал **принятых** приказов этого хода (п. 1.8: `group` — у принятых исполнителей группового приказа)
  * @param {object} p.contact вход `inContact` (contact.mjs п. 1): `{ distance, solidBarrier?, rangeMods?,
  *   gmControlled?, deliverOutOfContact? }`
  * @param {boolean} p.canDeliver приказ можно донести (слышит, жесты, вокс) [Ц1]
@@ -155,23 +183,49 @@ export function giveOrder(p = {}) {
   });
   if (!ct.ok) return { ok: false, code: ct.code }; // NOT_IN_CONTACT [Ц6]
 
-  // п. 1.5: временным товарищам — только обычные приказы [Ц19]
+  // п. 1.5: временным товарищам — только обычные приказы [Ц19] (проверка остаётся раньше допуска сервиторов, 7c)
   if (comrade.temporary === true && order.kind !== "common") return { ok: false, code: "ORDER_NOT_ALLOWED" };
-  // п. 1.6: сервиторы — только обычные приказы [Ц24]; «Пугнис» не исполняет «Огонь!» [Ц25];
-  // рабочие сервиторы — ни «Огонь!», ни «В бой!» [Ц28]
+  // п. 1.6: сервиторы — обычные приказы, директивы сервиторов и приказы, прямо названные для
+  // сервиторов [Ц24]: kind ≠ common допустим только при order.servitors === true (7c/7c2/7c3);
+  // «Пугнис» и «Клипей» не исполняют «Огонь!» [Ц25][Ц34]; рабочий «неспособен атаковать врагов»
+  // [Ц28] — любой приказ с атакующим исполнением → ORDER_NOT_ALLOWED (7f)
   if (comrade.type === "servitor") {
-    if (order.kind !== "common") return { ok: false, code: "ORDER_NOT_ALLOWED" };
-    if (id === "fire" && (comrade.servitorKind === "pugnis" || comrade.servitorKind === "labour")) return { ok: false, code: "ORDER_NOT_ALLOWED" };
-    if (id === "intoTheFray" && comrade.servitorKind === "labour") return { ok: false, code: "ORDER_NOT_ALLOWED" };
+    if (order.kind !== "common" && order.servitors !== true) return { ok: false, code: "ORDER_NOT_ALLOWED" };
+    if (id === "fire" && (comrade.servitorKind === "pugnis" || comrade.servitorKind === "clypeus")) return { ok: false, code: "ORDER_NOT_ALLOWED" };
+    if (comrade.servitorKind === "labour" && isAttackingExecution(id, p.exec)) return { ok: false, code: "ORDER_NOT_ALLOWED" };
   }
   // п. 1.5 (D-114 «а»): одному товарищу — не больше одного «Огня!» ИЛИ «В бой!» за ход [Ц18]
   if ((id === "fire" || id === "intoTheFray")
     && ordersThisTurn.some((e) => e.comrade === comrade.id && (e.order === "fire" || e.order === "intoTheFray"))) {
     return { ok: false, code: "ORDER_LIMIT" };
   }
-  // п. 1.5 [Ц19]: не больше одного приказа специальности одному товарищу за ход
-  if (order.kind === "specialty" && ordersThisTurn.some((e) => e.comrade === comrade.id && e.kind === "specialty")) {
-    return { ok: false, code: "ORDER_LIMIT" };
+  // п. 1.5/1.8 [Ц19]: не больше одного приказа специальности за ход всего (28a) — одному товарищу
+  // неважно; групповой приказ (order.group, п. 1.8) — все вызовы с тем же instance в этом ходу
+  // считаются одним приказом; группа хода неизменяема, фиксируется первым принятым исполнителем
+  // (ревью Q-199 B3); отказ исполнитель места не занимает (журнал — только принятые)
+  let acceptedGroup = null;
+  if (order.kind === "specialty") {
+    const spec = ordersThisTurn.filter((e) => e.kind === "specialty");
+    if (order.group !== undefined && order.group !== null) {
+      const g = order.group;
+      if (typeof g !== "object" || Array.isArray(g)) fail("order.group — объект { instance, max }");
+      isStr(g.instance, "order.group.instance");
+      isInt(g.max, "order.group.max", 1);
+      const first = spec.find((e) => e.group !== undefined && e.group.instance === g.instance);
+      if (first && (first.order !== id || first.group.max !== g.max)) {
+        fail(`order.group ${g.instance}: группа хода неизменяема (принята с order ${first.order}, max ${first.group.max})`); // 7g
+      }
+      if (!first && spec.length > 0) return { ok: false, code: "ORDER_LIMIT" }; // 28a; specialty с другим instance/без group после принятого группового
+      if (first) {
+        if (spec.filter((e) => e.group !== undefined && e.group.instance === g.instance).length >= g.max) return { ok: false, code: "ORDER_LIMIT" }; // 7d/7g: max исполнителей
+        if (spec.some((e) => e.group !== undefined && e.group.instance === g.instance && e.comrade === comrade.id)) {
+          return { ok: false, code: "ORDER_LIMIT" }; // 7d: без повторов исполнителей
+        }
+      }
+      acceptedGroup = { instance: g.instance, max: g.max }; // запись группы хода у принятого исполнителя (первая — фиксирует)
+    } else if (spec.length > 0) {
+      return { ok: false, code: "ORDER_LIMIT" }; // 28a: одиночный приказ специальности после любого принятого specialty
+    }
   }
 
   // п. 1.3: стоимость — свободное действие без теста [Ц2]; огрину «В укрытие!» — Простой (+10) «Командования» [Ц21]
@@ -191,7 +245,7 @@ export function giveOrder(p = {}) {
   }
   // п. 4: укрытия в прямой досягаемости нет — NO_COVER, действие не тратится (вывод)
   if (id === "takeCover" && p.coverReachable !== true) return { ok: false, code: "NO_COVER" };
-  // п. 7 [Ц15]: раненый не бегает
+  // п. 7 [Ц15]: раненый не бегает (грант «Через „не могу“!» [Ц35] снимает запрет — D-130 «б»)
   if (id === "run" && !canRun(comrade)) return { ok: false, code: "COMRADE_WOUNDED" };
   // п. 6 (вывод): занятый задачей тратит все действия — новые приказы не исполняются [Ц2]
   if (id !== "task" && comrade.task && p.round !== undefined && p.round < comrade.task.startedAt + comrade.task.rounds) {
@@ -220,7 +274,9 @@ export function giveOrder(p = {}) {
   const turnIndex = p.turnIndex ?? 0;
   const round = p.round;
   const updated = { ...comrade, turn: turn2 };
-  const out = { ok: true, comrade: updated, ordersThisTurn: [...ordersThisTurn, { comrade: comrade.id, order: id, kind: order.kind }] };
+  const entry = { comrade: comrade.id, order: id, kind: order.kind }; // журнал — только принятые
+  if (acceptedGroup) entry.group = acceptedGroup; // группа хода — у принятого исполнителя (п. 1.8)
+  const out = { ok: true, comrade: updated, ordersThisTurn: [...ordersThisTurn, entry] };
   if (ct.outOfContact === true) out.outOfContact = true; // видпередатчик [Ц15]: выгоды — только при контакте исполнителя
   if (id === "fire") {
     out.grant = { kind: "fireOrder", bonus: FIRE_ORDER_BONUS + fireAdds(comrade), afterIndex: turnIndex, executor: comrade.id, until: "endOfTurn" };
@@ -461,6 +517,8 @@ export function comradeTask(p = {}) {
  */
 export function canRun(comrade) {
   if (!comrade || typeof comrade !== "object" || Array.isArray(comrade)) fail("comrade должен быть объектом");
+  // «Через „не могу“!» [Ц35] (D-130 «б», B-051): грант до конца сцены — раненый бежит, состояние не меняется
+  if (comrade.runDespiteWounds === "scene") return true;
   return comrade.state !== "wounded" && comrade.state !== "heavilyWounded"; // [Ц15]
 }
 
