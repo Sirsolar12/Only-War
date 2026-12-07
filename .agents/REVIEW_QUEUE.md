@@ -100,36 +100,19 @@
 
 ---
 
-## Q-207 · открыта
-- Тип: ревью кода
-- Карточка: `rules-spec/08-combat/OW-COMBAT-ACTIONS.md` (и ещё: `ORDERS`, `DOUBLES-COMRADE`, `CONTACT`, `CIRCUMSTANCES`, `CRITICAL`, `QUALITY-ONHIT`, `UNARMED-GRAPPLE`, `SUPPRESSION`, `CRIT-IMPACT`)
-- Снимок: `ce5645f2`
-- Исполнитель: `arena/b2e1a170-only-war@ce5645f (C-041)`
-- Отчёт: `rules-spec/digests/2026-12-07-backlog-group1-code-review-ce5645f2.md`
-
-### Задание
-**Ревью кода (объём — C-041: группа 1 бэклога, D-132…D-135)** — по разделу «Ревью кода» этого файла. Задание исполнителя — история `.agents/CODE_QUEUE.md` (C-041), отчёт `rules-spec/digests/2026-12-07-code-backlog-group1-C-041.md`; дифф — `git diff e42688d8 ce5645f2 -- system/ tests/`. Карточки — на снимке `ae919a16` (= `ce5645f2` по правилам).
-1. `actions.mjs` п. 12 (принуждение): режимы и исключённые `id`, поля приёмов (булевы / `replaceAttack`), перемещающие действия строк 4/6, `prone` (+`inCover` сильнее), проверка остатка после подъёма (именно этот подъём), «Невозможность» — перебор кандидатов каталога и грантов через п. 2a, `CAPPED` раньше `COMPULSION`, `compelled` при неактивном требовании; кейсы 72–74, 78–80, 83–92 — без подгонки.
-2. `actions.mjs` п. 2a / п. 3 / п. 8: `cap: 'all'` (свободные, `outsideBudget`, `sustain`), `canActOutOfTurn`, `useDelayedAction` (право сохраняется), `ownTurn`-грант и требования «Контрольного выстрела»; кейсы 75–77, 81, 82, 87. Потребители `canActOutOfTurn`: `orders.mjs` `repositionOutOfTurn`, `suppression.mjs` `overwatchTrigger`, `critical-effects.mjs` `extraAttackAllowed` — соответствие карточкам (контроль не снимается, грант сгорает); нет ли циклов импортов.
-3. `critical.mjs` шаги 1а/1б и выход `received`; `quality-onhit.mjs` — вход `received` (обязателен только при `hit`), путь `applyOnHit` с внутренним конвейером записи (`ctx.target`): **нет ли двойного применения медали/временных ран** при вызове после `resolveHitDamage`; осознанно изменённые тесты dealt → received (D-134 «в»); кейсы CRITICAL 44–46, QUALITY-ONHIT 32–35, 6/10/21.
-4. `orders.mjs`: `acquired`/`tier`, `playDead` (`canHear`, `CANNOT_HEAR`, `playingDeadEnded` только у принятого), «Тактическое отступление» — новый код `COMMAND_FAILED` при провале (в карточке: «провал — эффекта нет») — допустим ли как выход или расхождение; кейсы 30–34. `doubles-comrade.mjs`/`contact.mjs` `playingDead` (25–27, CONTACT 27); `circumstances.mjs` `attackBans` (36–37).
-5. `unarmed-grapple.mjs`: профиль `luminen`, без −20, `damage` с «Борцом» (+winnerDos, D-133 «д»), выход `ownerToughnessTest`; кейсы 51–52.
-- **Решения:** D-013…D-135 — правила.
-
-Отчёт пиши строго в указанный файл.
-
-## Q-208 · открыта
+## Q-209 · открыта
 - Тип: повторное ревью карточки
-- Карточка: `rules-spec/08-combat/OW-COMBAT-ACTIONS.md` (и ещё: `QUALITY-ONHIT`)
-- Снимок: `ae919a16`
-- Отчёт: `rules-spec/digests/2026-12-07-backlog-group1-q206-fixtures-review-ae919a16.md`
+- Карточка: `rules-spec/08-combat/OW-COMBAT-ACTIONS.md` (и ещё: `ORDERS`, `QUALITY-ONHIT`)
+- Снимок: `0174a4d`
+- Отчёт: `rules-spec/digests/2026-12-07-backlog-group1-d136-review-0174a4d.md`
 
 ### Задание
-**Повторное ревью (объём: исправления и diff)** — правки аналитика по рекомендациям/замечанию Q-206 (отчёт `rules-spec/digests/2026-12-07-backlog-group1-d135-review-b831b1b4.md`), внесённые **без** отдельного ревью: `git diff b831b1b4 ae919a16 -- rules-spec/08-combat/`. Новых правил нет — фикстуры и формулировки.
-1. ACTIONS: кейс 89 (`cap` у элемента `only`, B1); формулировка полей приёмов — булевы поля vs `replaceAttack` (O1); проверка остатка после подъёма — именно этот подъём хода (O2); кейсы 91–92.
-2. QUALITY-ONHIT: кейсы 6, 10, 21 — явный `received` (O3).
-- Код по этому снимку уже написан (C-041, ревью кода Q-207): расхождение кейса с кодом — в отчёт, но объём — карточки.
+**Повторное ревью (объём: исправления и diff)** — `git diff 095587be 0174a4d -- rules-spec/08-combat/ .agents/DECISIONS.md`. Правки аналитика по Q-208 O1, T-008 (расхождение кейса 76) и Q-207 O1/O2; решение **D-136** — вывод аналитика (проверить обоснованность и согласованность с D-134/D-135 и п. 6, не объявлять текстом книги).
+1. ACTIONS п. 12: подпункт «Граница критерия и длительное действие» (D-136 «а», «б»); кейс 93 — пересчитать ожидания по пп. 2, 2a, 6, 12.
+2. ACTIONS кейс 76: строка «Защитной стойки» разделена (`extraEvasion` → `REACTION_SPENT`; `defensiveStance` → `REQUIREMENT`) — согласованность с кейсами 38, 53u, 77 и п. 3.
+3. ORDERS п. 1.7: провал = `COMMAND_FAILED`; QUALITY-ONHIT п. 0: «Два носителя порога».
+- Код по этому снимку уже ведёт себя так (C-041, проверено аналитиком); тесты кейсов 76, 93 — задача C-042. Объём — карточки.
 - **Вердикт — по каждой карточке отдельно.** Статусы не менять.
-- **Решения:** D-013…D-135 — правила.
+- **Решения:** D-013…D-136 — правила.
 
 Отчёт пиши строго в указанный файл.
