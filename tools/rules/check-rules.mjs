@@ -134,6 +134,7 @@ function allVaultNotes() {
 
 const cards = new Map();
 const citedNotes = new Map(); // note → [ids]
+const reviewedNotes = new Map(); // note → [ids] (перечислена в reviewed:)
 
 // служебные файлы: _README, _TEMPLATE, сводки digests/ и overrides таблиц — не карточки
 const isCard = p => p.endsWith(".md") && !path.basename(p).startsWith("_") && !/(^|[\\/])(digests|tables)[\\/]/.test(path.relative(SPEC_DIR, p));
@@ -203,6 +204,7 @@ for (const file of walk(SPEC_DIR, isCard)) {
   const cited = new Set(quotes.map(q => resolveNote(q.source)).filter(Boolean));
   const reviewed = new Set(arr(data.reviewed).map(r => resolveNote(r)).filter(Boolean));
   for (const r of arr(data.reviewed)) if (!resolveNote(r)) err(file, `reviewed: заметка не найдена: ${r}`);
+  for (const note of reviewed) reviewedNotes.set(note, [...(reviewedNotes.get(note) ?? []), data.id]);
   const missed = [];
   for (const note of allVaultNotes()) {
     if (cited.has(note) || reviewed.has(note)) continue;
@@ -259,11 +261,16 @@ if (process.argv.includes("--coverage")) {
   const rows = [];
   for (const v of vaults) for (const f of walk(path.join(ROOT, v), p => p.endsWith(".md"))) {
     if (v.endsWith("Книга правил") && !ruleDirs.test(f)) continue;
-    rows.push([rel(f), citedNotes.get(f) ?? []]);
+    rows.push([rel(f), citedNotes.get(f) ?? [], reviewedNotes.get(f) ?? []]);
   }
-  const covered = rows.filter(r => r[1].length).length;
+  const covered = rows.filter(r => r[1].length || r[2].length).length;
   console.log(`# Покрытие заметок карточками правил\n\nПокрыто: ${covered} из ${rows.length}\n\n| Заметка | Карточки |\n|---|---|`);
-  for (const [n, ids] of rows) console.log(`| ${n} | ${[...new Set(ids)].join(", ") || "—"} |`);
+  // процитирована — id; только в reviewed: — id (reviewed); ни то ни другое — «—» (D-052, ревью Q-195)
+  for (const [n, ids, rev] of rows) {
+    const c = [...new Set(ids)];
+    const r = [...new Set(rev)].filter(id => !c.includes(id)).map(id => `${id} (reviewed)`);
+    console.log(`| ${n} | ${[...c, ...r].join(", ") || "—"} |`);
+  }
 }
 
 if (errors.length) { console.error(`\nОшибок: ${errors.length}`); process.exit(1); }
