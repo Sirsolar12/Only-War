@@ -3,7 +3,7 @@ id: OW-COMBAT-CIRCUMSTANCES
 title: Боевые условия — полосы дистанции, допустимость атаки, вовлечённость, модификаторы условий к тестам ББ/ДБ/избегания, беспомощная цель
 status: implemented
 phase: 4
-verified_by: "независимый проверяющий (Arena Agent Mode), Q-062 / ревью 4, PASS на c180a75, 2026-12-05"
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-062 / ревью 4, PASS на c180a75, 2026-12-05 + Q-199 → Q-200 → Q-201 / правки D-130, D-131, PASS на fd83df5f, 2026-12-07"
 code: [system/module/data/circumstances.mjs]
 tests: [tests/rules/circumstances.test.mjs]
 depends: [OW-CORE-DIFFICULTY, OW-CORE-AUTO-SUCCESS-FAILURE, OW-COMBAT-ACTIONS, OW-COMBAT-DAMAGE, OW-COMBAT-EVASION, OW-COMBAT-MANOEUVRES, OW-COMBAT-UNARMED-GRAPPLE, OW-COMBAT-SUPPRESSION, OW-COMBAT-TWO-WEAPON, OW-COMBAT-ARMOUR]
@@ -80,6 +80,9 @@ reviewed:
   - Only War — Дополнения/Щит Человечества/02 Подготовка специалистов/33 Следопыт.md   # приказ «Своевременное отвлечение»: проигравшие враги беззаботны в отношении следопыта — карточка приказа ставит `target.unaware`
   - Only War — Дополнения/Щит Человечества/03 Пламя битвы/19 Улучшения боевой техники.md   # дымовые гранатомёты: облако по правилам «Туман, дымка…» — карточка техники ставит `target.obscured`
   - Only War — Дополнения/Щит Человечества/03 Пламя битвы/Боевая техника/«Часовой»-погрузчик.md   # сервозахват погрузчика: беспомощная цель — карточка техники ставит `target.helpless`
+  - Only War — Дополнения/Молот Императора/03 Правила войны/44 Уцернокс.md   # профиль существа — владелец (проход D-052, Q-197)
+  - Only War — Дополнения/Молот Императора/03 Правила войны/Таланты/Знаток мельта-оружия (Melta Weapon Expertise).md   # изменённая дистанция в `range` (проход D-052, Q-197)
+  - Only War — Дополнения/Молот Императора/03 Правила войны/Таланты/Снайпер-невидимка (Stealth Sniper).md   # осведомлённость врагов — владелец скрытности (проход D-052, Q-197)
 ---
 
 # Боевые условия
@@ -360,7 +363,7 @@ reviewed:
 - Товарищ, вовлечённый в схватку, — участник и боец группы (D-081 «б», п. 4.4).
 
 ### 4. Модификаторы условий `circumstanceModifiers(input)`
-**Вход:** `test` (п. 0); `self` — `{ prone, highGround, terrain: 'none' | 'difficult' | 'veryDifficult', hiddenIn: 'none' | 'darkness' | 'obscured' }`; `env` — `{ darkness, weather, weatherValue }` (`weatherValue` — целое ≤ 0, по умолчанию −20); `range` — выход п. 1 (обязателен при `rangedAttack`); `surpriseBonusApplied` (bool, обязателен при `target.unaware`, ревью Q-136) — к **этой** атаке применён +30 внезапности `OW-COMBAT-ACTIONS` п. 4.6 (в выходе `attackTestModifiers` есть `{ source: 'surprise' }`); `target` — `{ unaware, stunned, prone, helpless, size, engaged, engagedWithSelf, meleeHasDisabled, obscured, dim, fullyConcealed }` (обязателен при `meleeAttack`, `meleeOpposed`, `rangedAttack`); `numbers` — `{ own, enemy }` (целые ≥ 1) или `null`; `attacker` — `{ wsBonus }` (бонус ББ персонажа, целое ≥ 0, `OW-CORE-CHAR-BONUS`; обязателен при `meleeAttack` / `meleeOpposed` против `target.helpless`, ревью 1); `opponentGrants` — гранты противника по этому тесту; `grants` — гранты персонажа. Отсутствующий обязательный вход, `size` вне 1–10, `weatherValue > 0`, `numbers` с нулём, `attacker.wsBonus` не целое ≥ 0 (когда нужен) — `RangeError`.
+**Вход:** `test` (п. 0); `self` — `{ prone, highGround, terrain: 'none' | 'difficult' | 'veryDifficult', hiddenIn: 'none' | 'darkness' | 'obscured', blind? }` (`blind` — bool, по умолчанию `false`, D-131 «б»); `env` — `{ darkness, weather, weatherValue }` (`weatherValue` — целое ≤ 0, по умолчанию −20); `range` — выход п. 1 (обязателен при `rangedAttack`); `surpriseBonusApplied` (bool, обязателен при `target.unaware`, ревью Q-136) — к **этой** атаке применён +30 внезапности `OW-COMBAT-ACTIONS` п. 4.6 (в выходе `attackTestModifiers` есть `{ source: 'surprise' }`); `target` — `{ unaware, stunned, prone, helpless, size, engaged, engagedWithSelf, meleeHasDisabled, obscured, dim, fullyConcealed }` (обязателен при `meleeAttack`, `meleeOpposed`, `rangedAttack`); `numbers` — `{ own, enemy }` (целые ≥ 1) или `null`; `attacker` — `{ wsBonus }` (бонус ББ персонажа, целое ≥ 0, `OW-CORE-CHAR-BONUS`; обязателен при `meleeAttack` / `meleeOpposed` против `target.helpless`, ревью 1); `opponentGrants` — гранты противника по этому тесту; `grants` — гранты персонажа. Отсутствующий обязательный вход, `size` вне 1–10, `weatherValue > 0`, `numbers` с нулём, `attacker.wsBonus` не целое ≥ 0 (когда нужен) — `RangeError`.
 
 **Выход:** `{ modifiers: [{ id, value, source }], forced: null | { success: true, degrees }, damageRolls: 1 | 2, outnumbered: bool }`. `modifiers` уходит как `external`; `forced` — **вход** движка теста в форме `OW-CORE-AUTO-SUCCESS-FAILURE` (`resolveForcedTest({ success, degrees })`, ревью 1; число ступеней в его **результате** — `dos`); `damageRolls` — п. 5; `outnumbered` — п. 4.4 (`false` вне тестов ББ).
 
@@ -380,7 +383,7 @@ reviewed:
 - **Беспомощна** — п. 5.
 
 #### 4.3. Окружение и собственное положение
-- **Темнота** (`env.darkness` — освещённость «темнота» [Ц30]) [Ц28]: −20 ко всем тестам ББ (п. 0); −30 к `rangedAttack` и `rangedOther` (D-081 «г»). Полутьма — не темнота: она даёт только `target.dim` (D-081 «а»).
+- **Темнота** (`env.darkness` — освещённость «темнота» [Ц30]) [Ц28]: −20 ко всем тестам ББ (п. 0); −30 к `rangedAttack` и `rangedOther` (D-081 «г»). Полутьма — не темнота: она даёт только `target.dim` (D-081 «а»). Слепой (`self.blind: true`, состояние `blind` `OW-COMBAT-CONDITIONS` п. 2) штрафа темноты **не получает** — действует только штраф слепоты (D-131 «б»).
 - **Гранты видимости** (`grants`; выдают владельцы источника, они же проверяют, что предмет надет / прицел на оружии этой атаки):
   - `{ kind: 'ignoreDim', source: 'darkSight' }` — особенность «Ночное зрение» [Ц40]: нет штрафа темноты ни к одному тесту и нет −20 за `target.dim`; `target.obscured` (туман, дымка, дым) остаётся; тень — `target.dim` и снимается (D-127 «д»);
   - `{ kind: 'ignoreDarkness', source }` — тепловизор [Ц41] (все тесты) или тепловизионный прицел [Ц42] (грант только на атаку этим оружием): нет штрафа темноты;
@@ -465,6 +468,7 @@ reviewed:
 | 35b | Тепловизор (`ignoreDarkness`): темнота, атака ножом / выстрел / выстрел по К в полутьме | 0 / 0 / −20 (полутьма — не темнота) | [Ц41], D-081 «а» |
 | 35c | «Бой вслепую»: темнота, атака ножом / «Парирование» / выстрел | −10 / −20 / −30 | [Ц39][Ц28] |
 | 35 | Ошибки данных: `rangeBand` с `range: 0` / `distance: −1`; `circumstanceModifiers` с `rangedAttack` без `range`; `weatherValue: 10`; `numbers: { own: 2, enemy: 0 }` | `RangeError` во всех случаях | п. 1, п. 4 |
+| 35d | Слепой (`self.blind`) в темноте: атака ножом / то же без слепоты | штрафа темноты нет (слепота — CONDITIONS п. 2) / −20 | D-131 «б» |
 
 ## Пробелы и решения
 - ✅ **D-080** — а) в упор и короткая не складываются; б) размер — к атакам ББ и ДБ; в) внезапность и беззаботность — один +30; г) условия «тесты ББ персонажа» — на все тесты ББ, включая парирование и состязательные; д) −20 за стрельбу в ближний бой не действует на стрелка, вовлечённого с этой целью; е) по беспомощной цели весь урон попадания бросается дважды, вычеты — один раз.
@@ -484,6 +488,7 @@ reviewed:
 - **D-118** (после ревью): п. 3 — `engaged` требует, чтобы оба были в сознании (D-118 «г», кейс 10a).
 - **Ревью Q-119**: п. 2 — право атаки ближнего боя `canMeleeTarget` (вовлечён или цель без сознания рядом), кейс 10b.
 - **Ревью Q-136**: п. 4.2 — подавление беззаботности по факту применения бонуса внезапности к атаке (`surpriseBonusApplied` из ACTIONS п. 4.6), а не по `target.surprised`; кейс 13a.
+- **D-131 «б»** (2026-12-07, пользователь): вход `self.blind` — темнота к слепому не применяется, кейс 35d → код C-040.
 
 ## Ловушки памяти
 - В упор — **+30 вместо** +10 короткой, не +40 (D-080 «а»); граница «в упор» — 2 м, а при короткой дистанции оружия меньше 3 м — 1 м [Ц4].
