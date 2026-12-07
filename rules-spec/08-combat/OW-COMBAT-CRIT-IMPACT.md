@@ -3,7 +3,7 @@ id: OW-COMBAT-CRIT-IMPACT
 title: Критические эффекты ударного урона — построчный разбор Таблиц 8-15…8-18 (рука, торс, голова, нога)
 status: implemented
 phase: 4
-verified_by: "независимый проверяющий (Arena Agent Mode), Q-084, PASS на d820e4b, 2026-12-05"
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-084, PASS на d820e4b, 2026-12-05 + Q-205 / правки D-134, PASS на 6d714d33, 2026-12-07"
 code: [system/module/data/crit-rows/impact.mjs]
 tests: [tests/rules/crit-rows.test.mjs]
 depends: [OW-COMBAT-CRITICAL, OW-COMBAT-FATIGUE, OW-CORE-DIFFICULTY, OW-CORE-MOVEMENT, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-DAMAGE, OW-COMBAT-HIT-LOCATION]

@@ -3,7 +3,7 @@ id: OW-COMBAT-ORDERS
 title: Приказы товарищу — отдача, ограничения, «Огонь!», «В бой!», «В укрытие!», обстоятельства, состояния и исцеление
 status: implemented
 phase: 8
-verified_by: "независимый проверяющий (Arena Agent Mode), Q-161 / закрывающее ревью ebe543d + Q-170, Q-177 / проверка правок, PASS на bb38c24a, 2026-12-06 + Q-199 → Q-200 → Q-201 / правки D-130, D-131, PASS на fd83df5f, 2026-12-07 + Q-204 / правки D-133, PASS на 1135eea8 (рекомендация O1 — фикстуры 30, 33 → Q-205), 2026-12-07"
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-161 / закрывающее ревью ebe543d + Q-170, Q-177 / проверка правок, PASS на bb38c24a, 2026-12-06 + Q-199 → Q-200 → Q-201 / правки D-130, D-131, PASS на fd83df5f, 2026-12-07 + Q-204 / правки D-133, PASS на 1135eea8 (рекомендация O1 — фикстуры 30, 33 → Q-205), 2026-12-07 + Q-205 / фикстуры 30, 33, PASS на 6d714d33, 2026-12-07"
 code: [system/module/data/orders.mjs, system/module/data/ammo-special.mjs]
 tests: [tests/rules/orders.test.mjs]
 depends: [OW-COMBAT-CONTACT, OW-COMBAT-ACTIONS, OW-COMBAT-ARMOUR, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-SUPPRESSION, OW-COMBAT-DOUBLES-COMRADE, OW-COMBAT-AMMO-SPECIAL]
