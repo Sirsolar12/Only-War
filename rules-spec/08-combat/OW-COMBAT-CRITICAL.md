@@ -3,7 +3,7 @@ id: OW-COMBAT-CRITICAL
 title: Критический урон — таланты, меняющие крит. урон, выбор таблицы и строки (8-7…8-22), накопление и длительность эффектов, словарь эффектов, урон характеристикам и Таблица 8-6
 status: implemented
 phase: 4
-verified_by: "независимый проверяющий (Arena Agent Mode), Q-081, PASS на 55ca930, 2026-12-05 + Q-205 / правки D-134, PASS на 6d714d33 (рекомендация — контракт недостигшего попадания → Q-206), 2026-12-07"
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-081, PASS на 55ca930, 2026-12-05 + Q-205 / правки D-134, PASS на 6d714d33 (рекомендация — контракт недостигшего попадания → Q-206), 2026-12-07 + Q-206 / PASS на b831b1b4, 2026-12-07"
 code: [system/module/data/critical.mjs, system/module/data/critical-effects.mjs, system/module/data/char-damage.mjs, system/module/data/crit-rows.mjs]
 tests: [tests/rules/critical.test.mjs, tests/rules/critical-effects.test.mjs, tests/rules/char-damage.test.mjs, tests/rules/crit-rows.test.mjs]
 depends: [OW-CHAR-WOUNDS, OW-COMBAT-DAMAGE, OW-COMBAT-ARMOUR, OW-COMBAT-HIT-LOCATION, OW-COMBAT-RIGHTEOUS-FURY, OW-COMBAT-FATIGUE, OW-CHAR-FATE, OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-COMBAT-CIRCUMSTANCES]
