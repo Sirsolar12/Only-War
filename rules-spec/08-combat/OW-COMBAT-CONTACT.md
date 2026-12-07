@@ -3,7 +3,7 @@ id: OW-COMBAT-CONTACT
 title: Контакт с товарищем — радиус, следование «след в след», разрыв и восстановление
 status: implemented
 phase: 8
-verified_by: "независимый проверяющий (Arena Agent Mode), Q-161 / закрывающее ревью, PASS на ebe543d, 2026-12-06 + Q-199 → Q-200 → Q-201 / правки D-130, D-131, PASS на fd83df5f, 2026-12-07"
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-161 / закрывающее ревью, PASS на ebe543d, 2026-12-06 + Q-199 → Q-200 → Q-201 / правки D-130, D-131, PASS на fd83df5f, 2026-12-07 + Q-203 / правки D-132, PASS на 7b765b2e, 2026-12-07"
 code: [system/module/data/contact.mjs]
 tests: [tests/rules/contact.test.mjs]
 depends: [OW-COMBAT-ACTIONS, OW-COMBAT-DOUBLES-COMRADE, OW-COMBAT-QUALITY-INDIRECT, OW-COMBAT-SUPPRESSION]
