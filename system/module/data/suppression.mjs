@@ -13,6 +13,7 @@ import { resolveRolledTest } from "../dice/auto.mjs";
 import { testTarget } from "../dice/modifiers.mjs";
 import { resolveOpposed } from "../dice/opposed.mjs";
 import { isDouble } from "./doubles-comrade.mjs";
+import { canActOutOfTurn } from "./actions.mjs";
 
 const SOURCES = new Set(["suppressingFire", "overwatch", "other"]);
 const BURST_MODES = new Set(["semiAuto", "fullAuto"]);
@@ -341,6 +342,24 @@ export function declareAreaAction(ctx = {}) {
     out.condition = ctx.condition;
   }
   return out;
+}
+
+/**
+ * Срабатывание контроля сектора (п. 3.2, D-134 «б»): выстрел исполняется **вне своего хода** без
+ * `validateTurn` — сначала `canActOutOfTurn` (`OW-COMBAT-ACTIONS` п. 2a). Долг «Спасителя»
+ * (`cap: 'all'`) → `CAPPED`: выстрела нет, контроль **не снимается** (это не срабатывание —
+ * `aimAfter` не вызывается) и истекает как обычно в начале следующего хода персонажа (срок —
+ * до начала следующего хода). Иначе выстрел разрешён: выбранное действие ACTIONS п. 5, отмена
+ * и прицел — `aimAfter` ACTIONS п. 4.2 (вызывающая сторона).
+ * @rule OW-COMBAT-SUPPRESSION
+ * @see Only War — Книга правил/08 Бой/Действия/Контроль сектора (Overwatch).md — с. 239: срабатывает один раз
+ * @param {{actionCaps?: Array<{source: string, cap: string, only?: string[]}>}} ctx `{ actionCaps }` — долги владельца контроля (ACTIONS п. 2a)
+ * @returns {{ok: true} | {ok: false, code: 'CAPPED'}}
+ * @throws {RangeError} `actionCaps` не по контракту ACTIONS п. 2a
+ */
+export function overwatchTrigger({ actionCaps } = {}) {
+  const r = canActOutOfTurn({ actionCaps });
+  return r.ok ? { ok: true } : { ok: false, code: r.code }; // CAPPED — единственный код canActOutOfTurn
 }
 
 /**

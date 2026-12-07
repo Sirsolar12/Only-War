@@ -5,7 +5,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { critRowEffects, rollAmount, rollEffectDice, knockbackFatigue } from "../../system/module/data/crit-rows.mjs";
-import { filterCritEffects, settleCritEffects, isEffectActive, exclusiveGroup, effectiveInstances, critDeath, recurringRiskStep } from "../../system/module/data/critical-effects.mjs";
+import { filterCritEffects, settleCritEffects, isEffectActive, exclusiveGroup, effectiveInstances, critDeath, recurringRiskStep, extraAttackAllowed } from "../../system/module/data/critical-effects.mjs";
 import { applyCharLoss, applyCharDamage, currentCharValue, applyPermanentCharSet } from "../../system/module/data/char-damage.mjs";
 import { critTable, resolveHitDamage } from "../../system/module/data/critical.mjs";
 import { resolveFury } from "../../system/module/data/righteous-fury.mjs";
@@ -444,4 +444,20 @@ test("OW-COMBAT-CRIT-IMPACT: кейс 14b (каждое срабатывание
   }
   assert.equal(new Set(grants.map((g) => g.origin.applicationId)).size, 3,
     "14b: третий удар по второму врагу — новый грант с другим instance, цепочка не ограничена (D-094 «в»)");
+});
+
+/* ───────────── 8-17/10+: немедленная доп. атака при долге «Спасителя» (D-134 «а», кейс 14d) ───────────── */
+
+test("OW-COMBAT-CRIT-IMPACT кейс 14d (D-129 «а», D-134 «а», ACTIONS п. 2a): доп. атака вне своего хода при долге «Спасителя» — CAPPED, грант сгорает", () => {
+  // выстрел вне своего хода даёт 8-17/10+ (как 14c), но у стрелка долг «Спасителя»
+  const g = critRowEffects({ tableId: "table-8-17", row: 10, applicationId: "c14d" }).at(-1);
+  assert.deepEqual([g.kind, g.id, g.outsideBudget, g.outsideLimit, g.grantSource],
+    ["extraAttack", "standardAttack", true, true, "crit-8-17"], "14d: грант доп. атаки 8-17/10+");
+  assert.deepEqual(extraAttackAllowed({ actionCaps: [{ source: "guardian", cap: "all" }] }),
+    { ok: false, code: "CAPPED" }, "14d: доп. выстрела нет, грант crit-8-17 сгорает (долг сильнее D-129 «а»)");
+  // тот же стрелок без долга — доп. выстрел (14c)
+  assert.deepEqual(extraAttackAllowed({}), { ok: true }, "14d: без долга — доп. выстрел");
+  // прочие cap вне своего хода не действуют (ACTIONS п. 2a)
+  assert.deepEqual(extraAttackAllowed({ actionCaps: [{ source: "pinned", cap: "oneHalf" }] }), { ok: true }, "14d: oneHalf — не мешает");
+  assert.throws(() => extraAttackAllowed({ actionCaps: [{ source: "s1" }] }), RangeError, "14d: элемент без cap — RangeError (контракт п. 2a)");
 });

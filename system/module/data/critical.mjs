@@ -82,7 +82,14 @@ export function critTable({ damageType = null, zone, total, table }) {
 
 /**
  * Конвейер записи одного попадания (OW-COMBAT-CRITICAL п. 0, шаги 2–5): разделение, крит. урон с талантами,
- * одна запись, выбор строки для новой суммы `crit`. «Долг превыше рассудка» (`dutyBeyondReason`): записи нет,
+ * одна запись, выбор строки для новой суммы `crit`. Шаги 1а («Багряный медальон»: первый урон за
+ * бой −1, вход `target.firstDamageGuard`, выход `firstDamageGuardUsed` — D-132, B-041) и 1б
+ * (временные раны: `target.tempWounds` поглощают до `splitDamage`, выходы `absorbed`/`tempWoundsLeft` —
+ * D-132, B-053), порядок 1 → 1а → 1б → 2. Выход `received` — `n` после шагов 1 и 1а, до 1б — порог
+ * пост-уронных эффектов OW-COMBAT-QUALITY-ONHIT (D-133 «в»/«г», D-134 «в»); поглощённое временными
+ * ранами — полученный урон (в `received` не вычитается). Недостигшее попадание (отменено укреплением,
+ * остановлено укрытием) конвейер не вызывает — `received` нет, медаль не расходуется (D-135).
+ * «Долг превыше рассудка» (`dutyBeyondReason`): записи нет, шаги 1а/1б не действуют,
  * строка — по `w.crit + critAdded` до попадания (D-088), события нет. Применение эффекта — вызывающая сторона.
  * @rule OW-COMBAT-CRITICAL
  * @see Only War — Книга правил/08 Бой/12 Раны.md — с. 249–250: обычные раны, затем критический урон
@@ -92,18 +99,52 @@ export function critTable({ damageType = null, zone, total, table }) {
  * @param {number} p.n урон к записи (ARMOUR п. 0 / RF; целое ≥ 0)
  * @param {object} p.attack `{ kind, streetFightingWeapon?, damageType?, zone, table? }`
  * @param {object} [p.attacker]
- * @param {object} [p.target]
+ * @param {object} [p.target] `firstDamageGuard` (bool, шаг 1а — «Багряный медальон», D-132) и
+ *   `tempWounds` (целое ≥ 0, шаг 1б — запас полевого хирургеона, D-132); прочие поля — п. 1
  * @param {boolean} [p.dutyBeyondReason=false]
  * @returns {{wounds: object, normal: number, overflow: number, critAdded: number,
- *   effect: {tableId: string, row: number}|null, critDamageReceived: boolean}}
+ *   effect: {tableId: string, row: number}|null, critDamageReceived: boolean, received: number,
+ *   absorbed: number, tempWoundsLeft: number, firstDamageGuardUsed?: boolean}}
+ *   `received` — `n` после шагов 1 и 1а, до шага 1б (порог пост-уронных эффектов QUALITY-ONHIT,
+ *   D-134 «в»); `absorbed`/`tempWoundsLeft` — поглощение временными ранами (шаг 1б);
+ *   `firstDamageGuardUsed: true` — только когда медальон сработал
  */
 export function resolveHitDamage({ wounds, n, attack, attacker = {}, target = {}, dutyBeyondReason = false }) {
   assertWounds(wounds);
-  const { normal, overflow } = splitDamage(wounds, n);
+  // шаг 1а — «Багряный медальон» (D-132, B-041): первый урон за бой −1 до минимума 0; при n = 0 не срабатывает.
+  // Действует на любой урон ранам, записываемый конвейером: при «Долге превыше рассудка» записи нет — не срабатывает
+  if (target.firstDamageGuard !== undefined && typeof target.firstDamageGuard !== "boolean") {
+    throw new RangeError(`target.firstDamageGuard должен быть boolean: ${target.firstDamageGuard}`);
+  }
+  const tempWounds = int(target.tempWounds ?? 0, "target.tempWounds");
+  let rest = int(n, "n");
+  const out = {};
+  if (!dutyBeyondReason && target.firstDamageGuard === true && rest > 0) {
+    rest -= 1;
+    out.firstDamageGuardUsed = true; // владелец снимает признак до конца боя
+  }
+  // выход received — порог пост-уронных эффектов («Шоковое», «Калечащее», «Токсичное»): после 1 и 1а, до 1б (D-134 «в»)
+  const received = rest;
+  // шаг 1б — временные раны (D-132, B-053): поглощают до splitDamage, крит. урон не снимают; поглощённое —
+  // полученный урон (в received не вычитается, D-133 «г»)
+  const absorbed = !dutyBeyondReason && tempWounds > 0 && rest > 0 ? Math.min(tempWounds, rest) : 0;
+  rest -= absorbed;
+  const { normal, overflow } = splitDamage(wounds, rest);
   const critAdded = critIncrement({ overflow, attack, attacker, target });
   const after = dutyBeyondReason ? wounds : commitDamage(wounds, normal, critAdded);
   const effect = critAdded > 0
     ? critTable({ damageType: attack.damageType ?? null, zone: attack.zone, total: wounds.crit + critAdded, table: attack.table })
     : null;
-  return { wounds: after, normal, overflow, critAdded, effect, critDamageReceived: !dutyBeyondReason && critAdded > 0 };
+  return {
+    wounds: after,
+    normal,
+    overflow,
+    critAdded,
+    effect,
+    critDamageReceived: !dutyBeyondReason && critAdded > 0,
+    received,
+    absorbed,
+    tempWoundsLeft: tempWounds - absorbed,
+    ...out,
+  };
 }

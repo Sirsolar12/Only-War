@@ -161,3 +161,28 @@ test("OW-COMBAT-DOUBLES-COMRADE формализация: isDouble — 11, 22, �
   assert.throws(() => isDouble(101), RangeError, "101 вне 1–100");
   assert.throws(() => isDouble(33.5), RangeError, "не целое");
 });
+
+/* ───────────── п. 2: «Прикинься мёртвым» (D-132, B-052, кейсы 25–27) ───────────── */
+
+test("OW-COMBAT-DOUBLES-COMRADE кейс 25: притворяющийся мёртвым — попадание по нему только при «11», иначе в персонажа", () => {
+  const pd = { inContact: true, reachable: true, protected: false, playingDead: true };
+  assert.deepEqual(resolveDouble({ roll: 11, target: 45, comrades: [pd], rng: seq(0.9) }), HIT_COMRADE(0), "25: «11» — по товарищу");
+  assert.deepEqual(resolveDouble({ roll: 22, target: 45, comrades: [pd], rng: seq(0.9) }), HIT_CHARACTER(true), "25: «22» — дубль есть, но в персонажа");
+  assert.deepEqual(resolveDouble({ roll: 33, target: 45, comrades: [pd], rng: seq(0.9) }), HIT_CHARACTER(true), "25: «33» — дубль есть, но в персонажа");
+});
+
+test("OW-COMBAT-DOUBLES-COMRADE кейс 26: два товарища (A обычный, B притворяется) — «33» по выбранному, «11» по B; притворяющийся в пуле наравне", () => {
+  const A = { inContact: true, reachable: true, protected: false };
+  const B = { inContact: true, reachable: true, protected: false, playingDead: true };
+  assert.deepEqual(resolveDouble({ roll: 33, target: 45, comrades: [A, B], rng: seq(0.9) }), HIT_CHARACTER(true), "26: «33», rng выбрал B — притворство, в персонажа");
+  assert.deepEqual(resolveDouble({ roll: 33, target: 45, comrades: [A, B], rng: seq(0.1) }), HIT_COMRADE(0), "26: «33», rng выбрал A");
+  assert.deepEqual(resolveDouble({ roll: 11, target: 45, comrades: [A, B], rng: seq(0.9) }), HIT_COMRADE(1), "26: «11», выбран B — по B");
+  assert.deepEqual(resolveDouble({ roll: 11, target: 45, comrades: [A, B], rng: seq(0.1) }), HIT_COMRADE(0), "26: «11», выбран A — по A");
+  assert.throws(() => resolveDouble({ roll: 33, target: 45, comrades: [{ ...A, playingDead: "yes" }], rng: seq(0.1) }), RangeError, "26: playingDead не boolean — RangeError");
+});
+
+test("OW-COMBAT-DOUBLES-COMRADE кейс 27: protected сильнее притворства — персонаж при любом дубле", () => {
+  const P = { inContact: true, reachable: true, protected: true, playingDead: true };
+  assert.deepEqual(resolveDouble({ roll: 11, target: 45, comrades: [P], rng: seq(0.9) }), HIT_CHARACTER(true), "27: «11» при protected — в персонажа");
+  assert.deepEqual(resolveDouble({ roll: 33, target: 45, comrades: [P], rng: seq(0.9) }), HIT_CHARACTER(true), "27: «33» — в персонажа");
+});

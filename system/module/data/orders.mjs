@@ -10,7 +10,7 @@
  * @rule OW-COMBAT-ORDERS
  */
 import { inContact, orderContact, isMoveOrder } from "./contact.mjs";
-import { validateTurn, ACTION_CATALOG } from "./actions.mjs";
+import { validateTurn, canActOutOfTurn, ACTION_CATALOG } from "./actions.mjs";
 import { magIsTracer } from "./ammo-special.mjs";
 import { resolveRolledTest } from "../dice/auto.mjs";
 import { DIFFICULTIES, testTarget } from "../dice/modifiers.mjs";
@@ -57,6 +57,7 @@ const EXEC_ACTIONS = {
   intoTheFray: () => ({ id: "standardAttack", mode: "melee" }), // частичное [Ц10]
   takeCover: () => ({ id: "move", type: "full" }), // полное [Ц11]
   task: () => ({ id: "useSkill", type: "full" }), // задача занимает все действия раунда (п. 6, вывод)
+  playDead: () => ({ id: "other", type: "full" }), // «Прикинься мёртвым» — полное действие товарища (п. 1.9, D-132 «б»)
 };
 /** Передвижение по приказу (CONTACT п. 4, `MOVE_ORDER_IDS`) — тип из каталога ACTIONS. */
 const MOVE_EXEC = {
@@ -104,6 +105,8 @@ function checkComrade(c) {
   if (!st.has(c.state)) fail(`comrade.state: ${c.state} (${[...st].join(" | ")})`);
   // грант «Через „не могу“!» [Ц35]: 'scene' (до конца сцены) или поле отсутствует (D-130 «б»)
   if (c.runDespiteWounds !== undefined && c.runDespiteWounds !== "scene") fail(`comrade.runDespiteWounds: ${c.runDespiteWounds} ('scene' или поле отсутствует)`);
+  // притворство «Прикинься мёртвым» (п. 1.9, D-132 «б»): bool или поле отсутствует
+  if (c.playingDead !== undefined && typeof c.playingDead !== "boolean") fail(`comrade.playingDead должен быть boolean: ${c.playingDead}`);
   if (c.turn !== undefined) {
     if (!c.turn || typeof c.turn !== "object" || !Array.isArray(c.turn.actions)) fail("comrade.turn.actions — массив");
   }
@@ -120,14 +123,17 @@ function checkComrade(c) {
  * приказы — данные владельцев (фаза 8): `kind` проверяется, содержимое — нет.
  * @rule OW-COMBAT-ORDERS
  * @see Only War — Книга правил/08 Бой/19 Исполнение приказов.md — с. 260–261
- * @param {object} p `{ order: {id, kind, servitors?, group?}, comrade, ordersThisTurn?, contact, canDeliver,
- *   turnIndex?, round?, opponent?, coverReachable?, commandRoll?, commandValue?, task? }`
- * @param {{id: string, kind: 'common'|'specialty'|'general', servitors?: boolean,
- *   group?: {instance: string, max: number}}} p.order id приказа
- *   (`fire` | `intoTheFray` | `takeCover` | `task` | члены `MOVE_ORDER_IDS`) и вид; `servitors: true` —
- *   владелец подтверждает директиву сервиторов или приказ, прямо названный для сервиторов [Ц24]
- *   (решает владелец, ревью Q-198 B1/Q-199 B2/Q-200 B4); `group` — групповой приказ специальности
- *   п. 1.8 (D-130 «а», B-055): `instance` — непустая строка, `max` — целое ≥ 1
+ * @param {object} p `{ order: {id, kind, tier?, servitors?, group?}, comrade, ordersThisTurn?, contact, canDeliver?,
+ *   canHear?, turnIndex?, round?, opponent?, coverReachable?, commandRoll?, commandValue?, task? }`
+ * @param {{id: string, kind: 'common'|'specialty'|'general'|'acquired', tier?: 'simple'|'veteran',
+ *   servitors?: boolean, group?: {instance: string, max: number}}} p.order id приказа
+ *   (`fire` | `intoTheFray` | `takeCover` | `task` | `playDead` | `tacticalRepositioning` |
+ *   члены `MOVE_ORDER_IDS`) и вид; `kind: 'acquired'` — приобретаемые приказы «Молота Императора»
+ *   («не считаются обычными», D-132): `tier` обязателен (`simple` | `veteran`, иначе `RangeError`),
+ *   `veteran` исполняет только товарищ-ветеран, лимиты специальности и D-114 «а» не применяются;
+ *   `servitors: true` — владелец подтверждает директиву сервиторов или приказ, прямо названный
+ *   для сервиторов [Ц24] (решает владелец, ревью Q-198 B1/Q-199 B2/Q-200 B4); `group` — групповой
+ *   приказ специальности п. 1.8 (D-130 «а», B-055): `instance` — непустая строка, `max` — целое ≥ 1
  * @param {object} p.comrade `{ id, type, servitorKind?, praetorian?, temporary, state, runDespiteWounds?,
  *   turn?, inCover?, takeCover?, takeCoverFrom?, hiding?, task? }`; `praetorian` — корпус
  *   «Преторианец» [Ц32] (bool, по умолчанию false — только у боевых и стрелковых); `runDespiteWounds` —
@@ -137,6 +143,8 @@ function checkComrade(c) {
  * @param {object} p.contact вход `inContact` (contact.mjs п. 1): `{ distance, solidBarrier?, rangeMods?,
  *   gmControlled?, deliverOutOfContact? }`
  * @param {boolean} p.canDeliver приказ можно донести (слышит, жесты, вокс) [Ц1]
+ * @param {boolean} [p.canHear] товарищ слышит персонажа (не жесты); обязателен (boolean) только для
+ *   приказов, требующих слуха (`playDead`, п. 1.9 — иначе `RangeError`), ¬canHear → `CANNOT_HEAR` (D-133)
  * @param {number} [p.turnIndex=0] число несвободных действий, завершённых персонажем к моменту
  *   приказа; `afterIndex` гранта «Огня!» (п. 2, D-110 «б»)
  * @param {number} [p.round] текущий раунд (для `takeCoverFrom` п. 4 и задач п. 6)
@@ -150,13 +158,21 @@ function checkComrade(c) {
  *   специальности (п. 1.4 — его карточка тратит указанное действие товарища); обычные приказы
  *   исполняются сами (частичное — «Огонь!», «В бой!»; полное — «В укрытие!», задача, «Бег»)
  * @returns {{ok: boolean, code?: string, comrade?: object, grant?: object, ordersThisTurn?: Array,
- *   outOfContact?: boolean, test?: object, general?: boolean}} гранты и обновлённое состояние товарища
+ *   outOfContact?: boolean, test?: object, general?: boolean, playingDeadEnded?: boolean}}
+ *   гранты и обновлённое состояние товарища; `playingDeadEnded: true` — принятый приказ снял
+ *   притворство «Прикинься мёртвым» (п. 1.1, D-133); для «Тактического отступления» (п. 1.7) при
+ *   успехе — `grant` typeOverride `disengage` `free` отдающему, «Отступление» остальных —
+ *   `repositionOutOfTurn` (вне хода, долг `oneHalf` в следующем ходу)
  * @throws {RangeError} невалидные `order`, `comrade`, `contact`, `canDeliver`, `task`
  */
 export function giveOrder(p = {}) {
   const order = p.order ?? {};
   isStr(order.id, "order.id");
-  if (!["common", "specialty", "general"].includes(order.kind)) fail(`order.kind: ${order.kind} (common | specialty | general)`);
+  if (!["common", "specialty", "general", "acquired"].includes(order.kind)) fail(`order.kind: ${order.kind} (common | specialty | general | acquired)`);
+  // п. 0 (D-132): приобретаемые приказы «Молота Императора» — kind 'acquired' с tier simple|veteran
+  if (order.kind === "acquired" && !["simple", "veteran"].includes(order.tier)) {
+    fail(`order.tier: ${order.tier} (simple | veteran) — обязателен для kind 'acquired'`);
+  }
   const comrade = checkComrade(p.comrade);
   const contact = p.contact ?? {};
   isBool(p.canDeliver, "canDeliver");
@@ -165,26 +181,53 @@ export function giveOrder(p = {}) {
   const id = order.id;
 
   // п. 1.7: общие приказы — действий товарищей не требуют, бонусы на весь раунд [Ц3] — карточки специальностей
-  if (order.kind === "general") return { ok: true, general: true };
+  if (order.kind === "general") {
+    // «Тактическое отступление» (D-132 «в», B-054): свободное действие отдающего (талант — владелец)
+    // + Средний (+0) тест «Командования»; только при успехе — гранты «Отступления» (п. 1.7)
+    if (id === "tacticalRepositioning") {
+      if (typeof p.commandValue !== "number" || !Number.isFinite(p.commandValue)) fail("commandValue обязателен для «Тактического отступления» (п. 1.7)");
+      const target = testTarget(p.commandValue, [0]).target; // «Средний (+0)» — сложность не названа иначе (п. 1.7)
+      const t = resolveRolledTest(isInt(p.commandRoll, "commandRoll", 1, 100), target);
+      if (!t.success) return { ok: false, code: "COMMAND_FAILED", test: { target, roll: p.commandRoll, dos: 0, dof: t.dof } }; // провал — эффекта нет
+      return {
+        ok: true,
+        general: true,
+        test: { target, roll: p.commandRoll, dos: t.dos, dof: 0 },
+        // грант отдающему — «Отступление» свободным действием в своём ходу (ACTIONS п. 2.0);
+        // остальные персонажи в контакте — вне хода через repositionOutOfTurn (внизу)
+        grant: { kind: "typeOverride", id: "disengage", type: "free", source: "tacticalRepositioning" },
+      };
+    }
+    return { ok: true, general: true };
+  }
 
-  // п. 1.1: управление Мастера, доставка [Ц1], смерть
+  // п. 1.1: управление Мастера, доставка [Ц1], слух (D-133), смерть
   if (contact.gmControlled === true) return { ok: false, code: "GM_CONTROLLED" }; // CONTACT п. 5
   if (p.canDeliver !== true) return { ok: false, code: "CANNOT_DELIVER" }; // [Ц1]
+  // п. 0/1.1 (D-133, ревью Q-203 B5): приказ, требующий слуха («Прикинься мёртвым», п. 1.9), —
+  // canHear обязателен (иначе RangeError); ¬canHear → CANNOT_HEAR (жестов недостаточно)
+  if (id === "playDead") {
+    if (typeof p.canHear !== "boolean") fail("canHear обязателен (boolean) для «Прикинься мёртвым» (п. 0)");
+    if (p.canHear !== true) return { ok: false, code: "CANNOT_HEAR" };
+  }
   if (comrade.state === "dead") return { ok: false, code: "COMRADE_DEAD" };
   // [Ц23]: ратлинг вжался в землю — не исполняет никаких других приказов
   if (comrade.hiding === "scene") return { ok: false, code: "RATLING_HIDING" };
 
-  // п. 1.2: контакт — через contact.mjs (п. 2; передвижение по приказу — там же п. 4)
+  // п. 1.2: контакт — через contact.mjs (п. 2; передвижение по приказу — там же п. 4); «Прикинься
+  // мёртвым» — исключение: контакт не требуется (п. 1.9, D-132 «б»)
   const ct = orderContact({
     gmControlled: false,
     inContact: inContact(contact),
-    requiresContact: !isMoveOrder(id),
+    requiresContact: !isMoveOrder(id) && id !== "playDead",
     deliverOutOfContact: contact.deliverOutOfContact === true,
   });
   if (!ct.ok) return { ok: false, code: ct.code }; // NOT_IN_CONTACT [Ц6]
 
   // п. 1.5: временным товарищам — только обычные приказы [Ц19] (проверка остаётся раньше допуска сервиторов, 7c)
   if (comrade.temporary === true && order.kind !== "common") return { ok: false, code: "ORDER_NOT_ALLOWED" };
+  // п. 0 (D-132): ветеранский приобретаемый приказ исполняет только товарищ-ветеран
+  if (order.tier === "veteran" && comrade.type !== "veteran") return { ok: false, code: "ORDER_NOT_ALLOWED" };
   // п. 1.6: сервиторы — обычные приказы, директивы сервиторов и приказы, прямо названные для
   // сервиторов [Ц24]: kind ≠ common допустим только при order.servitors === true (7c/7c2/7c3);
   // «Пугнис» и «Клипей» не исполняют «Огонь!» [Ц25][Ц34]; рабочий «неспособен атаковать врагов»
@@ -296,8 +339,39 @@ export function giveOrder(p = {}) {
   } else if (isMoveOrder(id)) {
     // D-110 «а»: любое перемещение товарища снимает укрытие
     out.comrade = endCoverByMove(updated);
+  } else if (id === "playDead") {
+    // п. 1.9 (D-132 «б», B-052): товарищ притворяется мёртвым — не двигается и не действует сам;
+    // притворство длится до следующего (принятого) приказа персонажа этому товарищу
+    out.comrade = { ...updated, playingDead: true };
+  }
+  // п. 1.1 (D-132 «б», D-133): притворство снимает только принятый приказ — прошедший все проверки
+  // п. 1 и записанный в журнал; отклонённая попытка (любой код отказа) притворство не снимает.
+  // Повторный «Прикинься мёртвым» — конец старого притворства и начало нового (кейс 33)
+  if (comrade.playingDead === true) {
+    out.playingDeadEnded = true;
+    out.comrade = { ...out.comrade, playingDead: id === "playDead" };
   }
   return out;
+}
+
+/** Источник долга `oneHalf` следующего хода после «Тактического отступления» (п. 1.7, D-132 «в»). @rule OW-COMBAT-ORDERS */
+export const REPOSITIONING_SOURCE = "tacticalRepositioning";
+
+/**
+ * «Отступление» вне своего хода для получателя «Тактического отступления» (п. 1.7, D-133, ревью Q-203 B3):
+ * исполняется сразу, вне `validateTurn` (как грант crit-8-17 вне своего хода), допустимость действия —
+ * `canUseAction` ACTIONS п. 5 (вызывающая сторона); получатель сначала проходит `canActOutOfTurn` —
+ * при долге `cap: 'all'` («Спаситель») → `CAPPED`: не отступает и долга `oneHalf` не получает.
+ * Воспользовавшийся в следующем своём ходу — `actionCaps: [{ source: 'tacticalRepositioning', cap: 'oneHalf' }]`.
+ * @rule OW-COMBAT-ORDERS
+ * @param {{actionCaps?: Array<{source: string, cap: string, only?: string[]}>}} p действующие ограничения
+ *   этого раунда получателя (п. 2a ACTIONS; весь раунд — долг «Спасителя»)
+ * @returns {{ok: boolean, code?: string, nextTurnCaps?: Array<{source: string, cap: string}>}}
+ * @throws {RangeError} ошибки данных `actionCaps` (ACTIONS `canActOutOfTurn`)
+ */
+export function repositionOutOfTurn({ actionCaps = [] } = {}) {
+  if (!canActOutOfTurn({ actionCaps }).ok) return { ok: false, code: "CAPPED" }; // не отступает, долга нет
+  return { ok: true, nextTurnCaps: [{ source: REPOSITIONING_SOURCE, cap: "oneHalf" }] };
 }
 
 /* ───────────── п. 2–3: хранение и фильтрация грантов ───────────── */

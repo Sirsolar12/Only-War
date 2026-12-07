@@ -59,6 +59,13 @@ const ACTION_GRANTS = new Set(["typeOverride", "extraAction"]);
 const CRIT = "crit-8-17";
 const PAIR_LIST = new Set(["standardAttack", "swift", "lightning", "semiAuto", "fullAuto"]);
 const SUSTAIN = new Set([null, "free", "half", "full"]);
+// п. 12 — принуждение галлюцинации (D-132 «д», D-133, D-134, D-135): строки Таблицы 6-7 с обязательным действием
+const COMPULSION_ROWS = new Set([3, 4, 6, 0]);
+const HELD_MODES = new Set(["ranged", "melee", "none"]);
+const ROW3_EXCLUDED = new Set(["overwatch", "stun", "grapple"]); // не атака окружения (вывод D-133)
+const ROW0_EXCLUDED = new Set(["overwatch", "stun", "grapple", "knockDown", "suppressingFire"]); // нужен обычный урон по ноге
+const ROW4_MOVE = new Set(["move", "run", "disengage", "tacticalAdvance"]); // строка 4 — эффективный тип full
+const ROW6_MOVE = new Set(["move", "run", "disengage", "tacticalAdvance", "jump"]); // строка 6 — любой тип
 
 const fail = (msg) => { throw new RangeError(msg); };
 const isStr = (v) => typeof v === "string" && v.length > 0;
@@ -185,8 +192,7 @@ function resolveAction(a, i, turn, used) {
     if (g.type === "extended") checkExtendedStart(a);
     return { type: g.type, subtypes: [...g.subtypes], grant: g, outsideBudget: g.outsideBudget === true, outsideLimit: g.outsideLimit === true };
   }
-  if (a.whirlwind !== undefined) {
-    if (a.whirlwind !== true) fail("whirlwind — true или нет");
+  if (a.whirlwind === true) {
     if (!turn.grants.some((g) => g.kind === "whirlwind")) fail("whirlwind без гранта «Вихря смерти»");
     if (a.id !== "standardAttack" || a.mode !== "melee") fail("«Вихрь смерти» — standardAttack с mode 'melee'");
     if (a.target === undefined) fail("атака «Вихря» без target");
@@ -225,6 +231,141 @@ export function effectiveSurprised(state, attackMode) {
   return true;
 }
 
+/* ——— п. 12: принуждение галлюцинации (D-132 «д», D-133, D-134 «г», D-135) ——— */
+
+/** Режим действия `m` для п. 12: подтип `melee` → ближний, `ranged` → дистанционный, «по способу атаки» → `action.mode`. @internal */
+function actionModeOf(x, compelled) {
+  if (x.subtypes.includes("melee")) return "melee";
+  if (x.subtypes.includes("ranged")) return "ranged";
+  if (x.grant?.kind === "extraAction") return undefined; // подтипы гранта явные — byMode каталога не применяется
+  const c = ACTION_CATALOG[x.a.id];
+  if (c && Array.isArray(c.subtypes) && c.subtypes.includes(BY_MODE)) {
+    if (compelled && x.a.mode === undefined) fail("compelled-действие с byMode без mode (п. 12)");
+    return x.a.mode;
+  }
+  return undefined;
+}
+
+/** Соответствие действия строке принуждения (п. 12; `compelled` — для RangeError по byMode без mode). @internal */
+function rowConforms(comp, x, compelled = false) {
+  const a = x.a;
+  if (comp.row === 3) {
+    return x.type === "full" && x.subtypes.includes("attack") && !ROW3_EXCLUDED.has(a.id)
+      && actionModeOf(x, compelled) === (comp.held === "ranged" ? "ranged" : "melee");
+  }
+  if (comp.row === 0) {
+    if (!x.subtypes.includes("attack") || ROW0_EXCLUDED.has(a.id)) return false;
+    if (comp.held === "ranged") return true; // «стреляет … или бьёт подручным» — любой режим
+    return actionModeOf(x, compelled) === "melee";
+  }
+  if (comp.row === 4) return comp.prone === true ? a.id === "standUp" : ROW4_MOVE.has(a.id) && x.type === "full";
+  if (comp.row === 6) return comp.prone === true ? a.id === "standUp" : ROW6_MOVE.has(a.id);
+  return false;
+}
+
+/** Поля приёмов на обязательной атаке строк 3/0 (D-134): захват/оглушение/сбивание/серия «Вихря»/замена — не та атака. @internal */
+function compelledTrick(x) {
+  const a = x.a;
+  return a.grapple === true || a.takedown === true || a.whirlwind === true || a.replaceAttack !== undefined;
+}
+
+/** Кандидаты обязательного действия строки: каталог (в допустимых типах) + гранты `typeOverride`/`extraAction`. @internal */
+function compulsionCandidates(comp, grants) {
+  const out = [];
+  if (comp.row === 3) {
+    if (comp.held === "ranged") out.push({ id: "suppressingFire" }, { id: "calledShot", mode: "ranged" });
+    else out.push({ id: "allOut" }, { id: "calledShot", mode: "melee" }, { id: "charge" });
+  } else if (comp.row === 0) {
+    if (comp.held === "ranged") {
+      out.push({ id: "standardAttack", mode: "ranged" }, { id: "standardAttack", mode: "melee" },
+        { id: "swift", mode: "melee" }, { id: "lightning", mode: "melee" }, { id: "semiAuto" }, { id: "fullAuto" },
+        { id: "calledShot", mode: "ranged" }, { id: "calledShot", mode: "melee" }, { id: "charge" }, { id: "allOut" });
+    } else {
+      out.push({ id: "standardAttack", mode: "melee" }, { id: "swift", mode: "melee" }, { id: "lightning", mode: "melee" },
+        { id: "calledShot", mode: "melee" }, { id: "charge" }, { id: "allOut" });
+    }
+  } else if (comp.row === 4) {
+    if (comp.prone === true) out.push({ id: "standUp" });
+    else out.push({ id: "move", type: "full" }, { id: "run" }, { id: "disengage" }, { id: "tacticalAdvance" });
+  } else if (comp.row === 6) {
+    if (comp.prone === true) out.push({ id: "standUp" });
+    else out.push({ id: "move", type: "half" }, { id: "move", type: "full" }, { id: "run" }, { id: "disengage" }, { id: "tacticalAdvance" }, { id: "jump" });
+  }
+  for (const g of grants) {
+    if (g.kind !== "typeOverride" && g.kind !== "extraAction") continue;
+    const cdef = ACTION_CATALOG[g.id];
+    const byMode = g.kind === "typeOverride" && cdef && Array.isArray(cdef.subtypes) && cdef.subtypes.includes(BY_MODE);
+    if (byMode && (comp.row === 3 || comp.row === 0)) {
+      const modes = comp.row === 3
+        ? [comp.held === "ranged" ? "ranged" : "melee"]
+        : comp.held === "ranged" ? ["ranged", "melee"] : ["melee"];
+      for (const mode of modes) out.push({ id: g.id, grant: g.source, mode });
+    } else out.push({ id: g.id, grant: g.source });
+  }
+  return out;
+}
+
+/** Ход `[кандидат]` проходит п. 2a (все элементы `actionCaps` сразу) — без кода `CAPPED`. @internal */
+function candidatePassesCaps(cand, t) {
+  const res = validateTurn({
+    grants: t.grants, actionCaps: t.actionCaps, sustain: t.sustain, extended: t.extended,
+    abandonExtended: t.abandonExtended, surprisedThisRound: false, actions: [cand],
+  });
+  return !res.errors.some((e) => e.code === "CAPPED");
+}
+
+/**
+ * «Невозможность» п. 12 (вывод аналитика, D-134, D-135): требования нет, если нет кандидата строки,
+ * для которого ход из одного действия проходит п. 2a с учётом реально выданных грантов; `cap: 'all'` —
+ * не действует никогда; строка 6 в укрытии (`inCover: true`) — обязательного нет (D-135 «а»).
+ * @internal
+ */
+function compulsionImpossible(comp, t) {
+  if (comp.row === 6 && comp.inCover === true) return true;
+  for (const cand of compulsionCandidates(comp, t.grants)) {
+    let x;
+    try {
+      x = resolveAction(cand, 0, { grants: t.grants, extended: null }, new Set());
+    } catch {
+      continue; // кандидат не разрешается (грант не покрывает и т. п.) — не кандидат
+    }
+    if (!rowConforms(comp, { ...x, a: cand })) continue;
+    if (candidatePassesCaps(cand, t)) return false;
+  }
+  return true;
+}
+
+/** Перемещающий кандидат строки 6 (`move`, `run`, `disengage`, `tacticalAdvance`, `jump`) из каталога и грантов. @internal */
+function movementCandidates(grants) {
+  const out = [{ id: "move", type: "half" }, { id: "move", type: "full" }, { id: "run" }, { id: "disengage" }, { id: "tacticalAdvance" }, { id: "jump" }];
+  for (const g of grants) if (g.kind === "typeOverride" || g.kind === "extraAction") out.push({ id: g.id, grant: g.source });
+  return out;
+}
+
+/**
+ * Строка 6, `prone`: перемещение после подъёма обязательно, только если существует кандидат, для которого
+ * ход `[этот standUp, кандидат]` проходит пп. 2 и 2a с учётом реальных входов хода (D-135).
+ * @internal
+ */
+function movementAfterStandUpRequired(standUpAction, t) {
+  // флаг `compelled` снимается: в проверку подставляется именно этот подъём (эффективный тип, грант),
+  // пп. 2 и 2a — поле принуждения на результат не влияет
+  const standUp = { ...standUpAction, compelled: undefined };
+  for (const cand of movementCandidates(t.grants)) {
+    if (!ROW6_MOVE.has(cand.id)) continue;
+    try {
+      const res = validateTurn({
+        grants: t.grants, actionCaps: t.actionCaps, sustain: t.sustain, extended: t.extended,
+        abandonExtended: t.abandonExtended, surprisedThisRound: false, actions: [standUp, cand],
+      });
+      if (!res.errors.some((e) => ["CAPPED", "FULL_PLUS_HALF", "TOO_MANY"].includes(e.code))) return true;
+    } catch {
+      // кандидат не разрешается — не кандидат
+    }
+  }
+  return false;
+}
+
 /**
  * Проверка хода (п. 2): бюджет «полное или два частичных», ограничения состояний, разные частичные, пара оружий,
  * лимит подтипов, длительные действия, «Выжидание», «Осторожная атака», «Вихрь смерти», поля приёмов.
@@ -238,21 +379,49 @@ export function effectiveSurprised(state, attackMode) {
  * @see Only War — Книга правил/08 Бой/Действия/Перезарядка (Reload).md — перезарядка дольше раунда — длительное действие
  * @see Only War — Книга правил/08 Бой/Действия/Подготовка (Ready).md — два раза для разных предметов
  * @see Only War — Книга правил/05 Таланты и особенности/Таланты/Парное оружие (Two Weapon Wielder).md — пара — одно действие
- * @param {object} turn `{ actions, grants, surprisedThisRound, extended, abandonExtended, sustain, actionCaps }`
+ * @param {object} turn `{ actions, grants, surprisedThisRound, extended, abandonExtended, sustain, actionCaps, compulsion }`
+ *   `compulsion` — `null` (по умолчанию) или принуждение галлюцинации `{ row, held?, inCover?, prone? }` (п. 12,
+ *   D-132 «д»…D-135; `held` обязателен для строк 3 и 0); обязательное действие помечается `compelled: true`
  * @returns {{ok: boolean, errors: Array<{code: string, index?: number}>, extended: object|null, completed: object|null,
  *   delayedHalf: boolean, evasionBonus: number, allOut: boolean, defensiveStance: boolean}}
  * @throws {RangeError} ошибки данных карточки
  */
 export function validateTurn(turn) {
-  const t = { grants: [], extended: null, sustain: null, actionCaps: [], abandonExtended: false, ...turn };
+  const t = { grants: [], extended: null, sustain: null, actionCaps: [], abandonExtended: false, compulsion: null, ...turn };
   if (!Array.isArray(t.actions)) fail("actions — массив");
   validateGrants(t.grants);
   if (!SUSTAIN.has(t.sustain)) fail(`sustain: ${t.sustain}`);
   if (!Array.isArray(t.actionCaps)) fail("actionCaps — массив");
   for (const c of t.actionCaps) {
-    if (!["none", "oneHalf"].includes(c?.cap)) fail(`actionCaps.cap: ${c?.cap}`);
+    if (!["none", "oneHalf", "all"].includes(c?.cap)) fail(`actionCaps.cap: ${c?.cap} (none | oneHalf | all)`); // 'all' — D-133, B-049
     if (c.only !== undefined && (!Array.isArray(c.only) || !c.only.every(isStr))) fail("actionCaps.only — массив строк");
   }
+  const comp = t.compulsion ?? null;
+  if (comp !== null) {
+    if (!comp || typeof comp !== "object" || Array.isArray(comp)) fail("compulsion — объект { row, held?, inCover?, prone? }");
+    if (!COMPULSION_ROWS.has(comp.row)) fail(`compulsion.row: ${comp.row} (3 | 4 | 6 | 0)`);
+    if ((comp.row === 3 || comp.row === 0) && !HELD_MODES.has(comp.held)) {
+      fail(`compulsion.held: ${comp.held} ('ranged' | 'melee' | 'none') — обязателен для строк 3 и 0`);
+    }
+    if (comp.inCover !== undefined && typeof comp.inCover !== "boolean") fail(`compulsion.inCover должен быть boolean: ${comp.inCover}`);
+    if (comp.prone !== undefined && typeof comp.prone !== "boolean") fail(`compulsion.prone должен быть boolean: ${comp.prone}`);
+  }
+  let compelledCount = 0;
+  for (const a of t.actions) {
+    if (a?.compelled === undefined) continue;
+    if (typeof a.compelled !== "boolean") fail(`compelled должен быть boolean: ${a.compelled}`);
+    if (a.compelled !== true) continue;
+    compelledCount += 1;
+    if (compelledCount > 1) fail("compelled: true — только у одного действия хода (п. 12)");
+    // «по способу атаки» у обязательного действия: mode обязателен (п. 12); грант extraAction задаёт
+    // подтипы сам — byMode каталога к нему не применяется
+    const viaExtra = a.grant !== undefined && t.grants.some((g) => g.kind === "extraAction" && g.source === a.grant && g.id === a.id);
+    const cdef = ACTION_CATALOG[a.id];
+    if (!viaExtra && cdef && Array.isArray(cdef.subtypes) && cdef.subtypes.includes(BY_MODE) && a.mode === undefined) {
+      fail(`compelled-действие ${a.id} с byMode без mode (п. 12)`);
+    }
+  }
+  if (compelledCount > 0 && comp === null) fail("compelled без compulsion (п. 12)");
   const used = new Set();
   const acts = t.actions.map((a, i) => ({ a, i, ...resolveAction(a, i, t, used) }));
   const errors = [];
@@ -316,6 +485,9 @@ export function validateTurn(turn) {
   // п. 2a — ограничения состояний
   for (const c of t.actionCaps) {
     const considered = acts.filter((x) => nonFree(x) && !x.pairSecond);
+    // D-132/D-133 (B-049): `cap: 'all'` — ни одного действия вообще, включая свободные и вне бюджета,
+    // и `sustain ≠ null`; реакции ограничивает `reactionBans`, не `actionCaps`
+    if (c.cap === "all" && (acts.length > 0 || t.sustain !== null)) err("CAPPED");
     if (c.cap === "none" && (considered.length > 0 || kinds.length > 0)) err("CAPPED");
     if (c.cap === "oneHalf") {
       const counted = considered.filter((x) => !x.outsideBudget);
@@ -323,6 +495,18 @@ export function validateTurn(turn) {
       if (n > 1 || counted.some((x) => x.type !== "half") || t.sustain === "full") err("CAPPED");
     }
     if (c.only && considered.some((x) => !c.only.includes(x.a.id))) err("CAPPED");
+  }
+
+  // п. 12 — принуждение галлюцинации (D-132 «д», D-133, D-134 «г», D-135): CAPPED проверяется раньше COMPULSION
+  const compelled = acts.find((x) => x.a.compelled === true);
+  if (comp !== null && !effectiveSurprised(t) && !compulsionImpossible(comp, t)) {
+    if (!compelled || compelled.i !== 0) err("COMPULSION"); // обязательное действие — первое (до свободных)
+    else if (!rowConforms(comp, compelled, true) || ((comp.row === 3 || comp.row === 0) && compelledTrick(compelled))) {
+      err("COMPULSION"); // не соответствует строке / поля приёмов на обязательной атаке
+    } else if (comp.row === 6 && comp.prone === true) {
+      // после подъёма — перемещающее к укрытию, но только если оно ещё допустимо (D-135)
+      if (movementAfterStandUpRequired(compelled.a, t) && !acts.slice(1).some((x) => ROW6_MOVE.has(x.a.id))) err("COMPULSION");
+    }
   }
 
   // п. 3 — разные частичные
@@ -382,15 +566,42 @@ export function validateTurn(turn) {
 }
 
 /**
+ * Допустимость действия вне своего хода (п. 2a, D-133, B-049): элемент `cap: 'all'` действует весь
+ * раунд, и владелец передаёт его при каждом действии вне своего хода (исполняемом без `validateTurn`).
+ * Прочие значения `cap` и `only` действуют только на собственный ход и здесь игнорируются.
+ * Потребители: «Отступление» получателя «Тактического отступления» (ORDERS п. 1.7), доп. атака 8-17/10+
+ * вне своего хода (CRIT-IMPACT — `CAPPED` → атаки нет, грант сгорает, D-134 «а»), выстрел контроля
+ * сектора (SUPPRESSION п. 3.2 — контроль не снимается, D-134 «б»), отложенное действие `useDelayedAction`
+ * (право сохраняется, D-134 «б»).
+ * @rule OW-COMBAT-ACTIONS
+ * @param {{actionCaps?: Array<{source: string, cap: string, only?: string[]}>}} p
+ * @returns {{ok: boolean, code?: string}} `{ ok: false, code: 'CAPPED' }` при элементе `cap: 'all'`, иначе `{ ok: true }`
+ * @throws {RangeError} `actionCaps` не массив; `cap` вне {`none`, `oneHalf`, `all`}; `only` не массив строк
+ */
+export function canActOutOfTurn({ actionCaps = [] } = {}) {
+  if (!Array.isArray(actionCaps)) fail("actionCaps — массив");
+  for (const c of actionCaps) {
+    if (!["none", "oneHalf", "all"].includes(c?.cap)) fail(`actionCaps.cap: ${c?.cap} (none | oneHalf | all)`);
+    if (c.only !== undefined && (!Array.isArray(c.only) || !c.only.every(isStr))) fail("actionCaps.only — массив строк");
+  }
+  if (actionCaps.some((c) => c.cap === "all")) return { ok: false, code: "CAPPED" };
+  return { ok: true };
+}
+
+/**
  * Отложенное частичное действие «Выжидания» (п. 8): одно `half` до начала своего хода; лимит подтипов п. 4 —
- * вместе с действиями хода, в котором было «Выжидание».
+ * вместе с действиями хода, в котором было «Выжидание». Долг `cap: 'all'` закрывает и отложенное действие:
+ * `CAPPED`, действие не совершается, право **сохраняется** и истекает как обычно (D-134 «б»).
  * @rule OW-COMBAT-ACTIONS
  * @see Only War — Книга правил/08 Бой/Действия/Выжидание (Delay).md — одно частичное действие позже в раунде
- * @param {{delayedHalf: boolean, turnActions: object[], action: object, grants?: object[]}} p
+ * @param {{delayedHalf: boolean, turnActions: object[], action: object, grants?: object[],
+ *   actionCaps?: Array<{source: string, cap: string, only?: string[]}>}} p `actionCaps` — действующие
+ *   ограничения этого раунда (п. 2a; долг «Спасителя» `cap: 'all'` — весь раунд, кейс 87)
  * @returns {{ok: boolean, errors: Array<{code: string, reason?: string}>, delayedHalf: boolean}}
  */
-export function useDelayedAction({ delayedHalf, turnActions, action, grants = [] }) {
+export function useDelayedAction({ delayedHalf, turnActions, action, grants = [], actionCaps = [] }) {
   if (!delayedHalf) return { ok: false, errors: [{ code: "REQUIREMENT", reason: "noDelayedRight" }], delayedHalf: false };
+  if (!canActOutOfTurn({ actionCaps }).ok) return { ok: false, errors: [{ code: "CAPPED" }], delayedHalf: true }; // право сохранено
   validateGrants(grants);
   const used = new Set();
   const t = { grants, extended: null };
@@ -450,6 +661,12 @@ export function canReact(state, reaction) {
     extraGrant = grants.find((g) => g.kind === "extraAction" && g.type === "reaction" && g.id === k);
     if (!extraGrant) fail(`неизвестный вид реакции: ${k}`);
   }
+  for (const g of grants) {
+    // D-132 (B-050): `ownTurn` — bool, только у гранта реакции — иначе RangeError
+    if (g.kind === "extraAction" && g.ownTurn !== undefined && (typeof g.ownTurn !== "boolean" || g.type !== "reaction")) {
+      fail("extraAction.ownTurn: boolean, только у гранта type 'reaction'");
+    }
+  }
   if (k === "evasion" && reaction.attackMode === undefined && grants.some((g) => g.kind === "surpriseExempt" && g.scope !== undefined)) {
     fail("evasion: нужен attackMode при гранте surpriseExempt со scope");
   }
@@ -459,7 +676,8 @@ export function canReact(state, reaction) {
   if (bans.length > 0) return no("REACTION_BANNED");
   const mode = k === "evasion" ? reaction.attackMode : extraGrant?.subtypes?.includes("melee") ? "melee" : undefined;
   if (effectiveSurprised(state, mode)) return no("SURPRISED");
-  if (state.ownTurn && k !== "furiousAssault") return no("OWN_TURN");
+  // D-132 (B-050): грант реакции с `ownTurn: true` («Контрольный выстрел») снимает OWN_TURN
+  if (state.ownTurn && k !== "furiousAssault" && extraGrant?.ownTurn !== true) return no("OWN_TURN");
   if (k === "evasion" && state.allOut) return no("REQUIREMENT", "allOutNoEvasion");
   if (k !== "evasion" && state.defensiveStance) return no("REQUIREMENT", "stanceEvasionOnly");
   if (k === "evasion" && (state.evadedAttacks ?? []).includes(reaction.attackId)) return no("SAME_ATTACK");
@@ -467,6 +685,15 @@ export function canReact(state, reaction) {
     const la = state.lastAttack;
     if (!la || la.attackId !== reaction.attackId || la.id !== "allOut" || !la.success || (state.actionsSinceAttack ?? 0) !== 0) {
       return no("REQUIREMENT", "furiousAssault");
+    }
+  }
+  if (extraGrant?.id === "overkill") {
+    // «Контрольный выстрел» (D-132, B-050; МИ с. 90): требования как у «Неистового натиска» —
+    // собственная успешная дистанционная атака, других действий после неё не было; работает и для
+    // выстрела контроля сектора вне своего хода
+    const la = state.lastAttack;
+    if (!la || la.attackId !== reaction.attackId || la.mode !== "ranged" || la.success !== true || (state.actionsSinceAttack ?? 0) !== 0) {
+      return no("REQUIREMENT", "overkill");
     }
   }
   if (!state.normalUsed) return { ok: true, right: "normal" };

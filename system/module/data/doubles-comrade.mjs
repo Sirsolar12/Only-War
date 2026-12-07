@@ -22,9 +22,13 @@ const d100 = (v, name) => {
 
 /** Элемент `comrades[]` обязан нести все три признака явно — false не подставляется (тест 21 карточки). */
 function comradeBools(c, i) {
-  if (!c || typeof c !== "object" || Array.isArray(c)) throw new RangeError(`comrades[${i}] должен быть объектом { inContact, reachable, protected }`);
+  if (!c || typeof c !== "object" || Array.isArray(c)) throw new RangeError(`comrades[${i}] должен быть объектом { inContact, reachable, protected, playingDead? }`);
   for (const k of ["inContact", "reachable", "protected"]) {
     if (typeof c[k] !== "boolean") throw new RangeError(`comrades[${i}].${k} обязателен и должен быть boolean (не подставлять false): ${c[k]}`);
+  }
+  // «Прикинься мёртвым» (ORDERS п. 1.9, D-132): необязательный вход, но заданный — только boolean
+  if (c.playingDead !== undefined && typeof c.playingDead !== "boolean") {
+    throw new RangeError(`comrades[${i}].playingDead должен быть boolean: ${c.playingDead}`);
   }
 }
 
@@ -69,10 +73,13 @@ export function isDouble(roll) {
  * @param {object} ctx `{ roll, target, comrades?, totalHits?, rng? }`
  * @param {number} ctx.roll немодифицированный бросок к100 (1–100)
  * @param {number} ctx.target модифицированная цель теста (успех при roll ≤ target, 01/100 принудительно)
- * @param {Array<{inContact: boolean, reachable: boolean, protected: boolean}>} [ctx.comrades=[]]
+ * @param {Array<{inContact: boolean, reachable: boolean, protected: boolean, playingDead?: boolean}>} [ctx.comrades=[]]
  *   товарищи изначальной цели; `inContact` — контакт с целью (до 5 м и без твёрдой преграды, считает
  *   вызывающий код), `reachable` — досягаемость для атакующего (решение Мастера), `protected` — под
- *   приказом «Прячься за меня!» (ставит карточка приказа); все три поля обязательны (тест 21)
+ *   приказом «Прячься за меня!» (ставит карточка приказа); все три поля обязательны (тест 21);
+ *   `playingDead` — притворяется мёртвым («Прикинься мёртвым», ORDERS п. 1.9, D-132, B-052):
+ *   необязательный bool (по умолчанию нет) — попадание по нему только при броске «11», при любом
+ *   другом дубле — в персонажа; вместе с `protected` — персонаж при любом дубле
  * @param {number} [ctx.totalHits=1] сколько попаданий нанесла атака (после RoF/«Штурмового» — `burstHits`)
  * @param {() => number} [ctx.rng] инъекция случайности: выбор товарища и стороны руки/ноги в новой серии
  * @returns {{success: boolean, isDouble: boolean, comradeHits: 0|1, comradeIndex: number|null,
@@ -111,6 +118,9 @@ export function resolveDouble(ctx = {}) {
   const v = drawRng(rng, "выбор товарища"); // равновероятно среди досягаемых, включая защищённых [Ц8]
   const picked = pool[Math.floor(v * pool.length)];
   if (comrades[picked].protected) return out; // «Прячься за меня!»: попадание уходит в персонажа [Ц9], D-036
+  // «Прикинься мёртвым» (ORDERS п. 1.9, D-132, B-052): притворяющийся получает попадание только при «11»,
+  // при любом другом дубле — в персонажа; protected сильнее — персонаж при любом дубле (кейс 27)
+  if (comrades[picked].playingDead === true && roll !== 11) return out;
 
   out.comradeHits = 1;
   out.comradeIndex = picked;

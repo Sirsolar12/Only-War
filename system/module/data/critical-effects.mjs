@@ -4,6 +4,8 @@
  * Сами состояния (оглушение, кровотечение, ампутация …) ведут их карточки; здесь — общий учёт.
  */
 
+import { canActOutOfTurn } from "./actions.mjs";
+
 const CATEGORY = {
   fatigue: "fatigue",
   stun: "stun",
@@ -388,4 +390,23 @@ export function recurringRiskStep(instance, ctx, decide) {
   const r = decide(instance);
   if (typeof r?.hit !== "boolean") throw new RangeError("recurringChance: нужен исход { hit }");
   return { due: true, hit: r.hit, effects: r.hit ? instance.effects : [], ends: r.hit && Boolean(instance.endsOnHit) };
+}
+
+/* ───────────── немедленная доп. атака 8-17/10+ (CRIT-IMPACT п. 3, D-094 «в», D-134 «а») ───────────── */
+
+/**
+ * Допуск немедленной доп. атаки строки 8-17/10+ (грант `crit-8-17`, D-094 «в»; D-134 «а»): срабатывает
+ * всегда, **кроме** долга «Спасителя» — атака исполняется сразу после вызвавшей атаки **без**
+ * `validateTurn`, поэтому сначала `canActOutOfTurn` (`OW-COMBAT-ACTIONS` п. 2a). Долг (`cap: 'all'`)
+ * → `CAPPED`: доп. атаки нет, грант `crit-8-17` **сгорает** (долг сильнее D-129 «а» «срабатывает
+ * всегда»); иначе — атака разрешена (стандартная, тем же оружием, вне бюджета и лимита — грант).
+ * @rule OW-COMBAT-CRIT-IMPACT
+ * @see Only War — Книга правил/08 Бой/13 Критический урон.md — Таблица 8-17, строка 10+
+ * @param {{actionCaps?: Array<{source: string, cap: string, only?: string[]}>}} ctx `{ actionCaps }` — долги владельца атаки (ACTIONS п. 2a)
+ * @returns {{ok: true} | {ok: false, code: 'CAPPED'}}
+ * @throws {RangeError} `actionCaps` не по контракту ACTIONS п. 2a
+ */
+export function extraAttackAllowed({ actionCaps } = {}) {
+  const r = canActOutOfTurn({ actionCaps });
+  return r.ok ? { ok: true } : { ok: false, code: r.code }; // CAPPED — единственный код canActOutOfTurn
 }

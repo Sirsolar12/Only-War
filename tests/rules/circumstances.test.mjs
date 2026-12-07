@@ -449,3 +449,30 @@ test("OW-COMBAT-CIRCUMSTANCES кейс 35d: слепому (self.blind) штра
   assert.deepEqual(h.modifiers, [], "2h: темнота −10 не добавляется (самоополовинивание не нужно — темноты нет)");
   assert.throws(() => circumstanceModifiers({ test: "meleeAttack", self: { blind: "да" }, target: T() }), RangeError, "35d: self.blind — bool");
 });
+
+/* ───────────── п. 2: запрет выбора цели от владельца (D-132 «г», кейсы 36–37) ───────────── */
+
+test("OW-COMBAT-CIRCUMSTANCES кейс 36 (D-132 «г», B-056): attackBans — «Безобидный», проверка первой, until только turn/state", () => {
+  const base = { kind: "ranged", attackerEngaged: false, pistol: false, band: "normal" };
+  assert.deepEqual(attackPermission({ ...base, attackBans: [{ source: "overlooked", until: "turn" }] }),
+    { ok: false, code: "TARGET_DETERRED" }, "36: есть запрет — атака по носителю не выбор цели");
+  assert.deepEqual(attackPermission({ ...base, attackBans: [] }), { ok: true }, "36: без запретов — ok");
+  // 36 (бросок 45, следующий ход): запрета нет — атака разрешена
+  assert.deepEqual(attackPermission({ ...base }), { ok: true }, "36: запрет истёк — ok");
+  assert.throws(() => attackPermission({ ...base, attackBans: [{ source: "overlooked", until: "round" }] }), RangeError, "36: until 'round' — RangeError");
+  assert.throws(() => attackPermission({ ...base, attackBans: [{ source: "playDead" }] }), RangeError, "36: без until — RangeError");
+});
+
+test("OW-COMBAT-CIRCUMSTANCES кейс 37 (D-132 «г», D-133): запреты по парам — списки независимы; снятие одного запрета", () => {
+  const base = { kind: "melee", attackerEngaged: true, engagedWithTarget: true, targetAdjacentUnconscious: false };
+  // E1 → N: пара E1–N имеет [{ overlooked, turn }] → TARGET_DETERRED
+  assert.deepEqual(attackPermission({ ...base, attackBans: [{ source: "overlooked", until: "turn" }] }),
+    { ok: false, code: "TARGET_DETERRED" }, "37: E1 → N запрещён");
+  // E2 → N: у пары E2–N [] → ok
+  assert.deepEqual(attackPermission({ ...base, attackBans: [] }), { ok: true }, "37: E2 → N разрешён");
+  // огрин дальше 5 м — владелец запрет не выдаёт: у пары [] → ok
+  assert.deepEqual(attackPermission({ ...base, attackBans: [] }), { ok: true }, "37: условия нет — запретов нет");
+  // у пары [{ overlooked, turn }, { playDead, state }], снят только playDead → TARGET_DETERRED
+  assert.deepEqual(attackPermission({ ...base, attackBans: [{ source: "overlooked", until: "turn" }, { source: "playDead", until: "state" }] }),
+    { ok: false, code: "TARGET_DETERRED" }, "37: остался overlooked — TARGET_DETERRED");
+});

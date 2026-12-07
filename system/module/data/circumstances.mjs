@@ -69,23 +69,41 @@ export function rangeBand({ distance, range, attackerEngaged, pistol, scatter, g
 }
 
 /**
- * Допустимость атаки (п. 2) [Ц7]. Ближняя — только при вовлечённости с целью либо цели без сознания рядом
+ * Допустимость атаки (п. 2) [Ц7]. Запрет выбора цели от владельца (`attackBans[]`, п. 2, D-132 «г»,
+ * B-056/B-052: «Безобидный» — `{ source: 'overlooked', until: 'turn' }`, «Прикинься мёртвым» вне
+ * контакта — `{ source: 'playDead', until: 'state' }`) — непустой список **этой пары** атакующий–цель
+ * → `TARGET_DETERRED`, проверяется **первым**; площадкиные попадания по цели — по общим правилам.
+ * Ближняя — только при вовлечённости с целью либо цели без сознания рядом
  * (`canMeleeTarget`, ревью Q-119, D-118 «г»). Дальняя из ближнего боя — только пистолет или грант
  * `{ kind: 'rangedWhileEngaged' }` («Бич Божий» [Ц38]); метательное оружие и гранаты — не пистолеты.
- * Дальняя вне `4 × range` — `OUT_OF_RANGE` [Ц5]. Проверки в порядке: melee → ENGAGED_RANGED → OUT_OF_RANGE.
+ * Дальняя вне `4 × range` — `OUT_OF_RANGE` [Ц5]. Порядок: TARGET_DETERRED → melee → ENGAGED_RANGED → OUT_OF_RANGE.
  * Видимость/стрельба наугад — решение Мастера (OW-UI-*); атаки по технике — карточка техники.
  * @rule OW-COMBAT-CIRCUMSTANCES
  * @see Only War — Книга правил/08 Бой/07 Атака.md — с. 242–244: подтверждение атаки
- * @param {object} p `{ kind: 'melee'|'ranged', attackerEngaged?, engagedWithTarget?, targetAdjacentUnconscious?, pistol?, band?, grants? }`
- * @returns {{ok: true}|{ok: false, code: 'NOT_ENGAGED'|'ENGAGED_RANGED'|'OUT_OF_RANGE'}}
- * @throws {RangeError} kind не melee/ranged, неверные флаги/гранты
+ * @param {object} p `{ kind: 'melee'|'ranged', attackerEngaged?, engagedWithTarget?, targetAdjacentUnconscious?, pistol?, band?, grants?, attackBans? }`
+ * @param {Array<{source: string, until: 'turn'|'state'}>} [p.attackBans=[]] запреты выбора этой цели
+ *   для этой пары (владельцы состояний/талантов, п. 2); `until: 'turn'` — до конца хода атакующего,
+ *   `'state'` — пока владелец не снимет; иное значение — `RangeError`
+ * @returns {{ok: true}|{ok: false, code: 'TARGET_DETERRED'|'NOT_ENGAGED'|'ENGAGED_RANGED'|'OUT_OF_RANGE'}}
+ * @throws {RangeError} kind не melee/ranged, неверные флаги/гранты/запреты
  */
-export function attackPermission({ kind, attackerEngaged, engagedWithTarget, targetAdjacentUnconscious, pistol, band, grants } = {}) {
+export function attackPermission({ kind, attackerEngaged, engagedWithTarget, targetAdjacentUnconscious, pistol, band, grants, attackBans } = {}) {
   if (kind !== "melee" && kind !== "ranged") fail(`kind: ${kind} (melee | ranged)`);
   optBool(attackerEngaged, "attackerEngaged");
   optBool(engagedWithTarget, "engagedWithTarget");
   optBool(targetAdjacentUnconscious, "targetAdjacentUnconscious");
   optBool(pistol, "pistol");
+  // Запрет выбора цели от владельца (п. 2, D-132 «г», B-056/B-052): непустой список пары
+  // атакующий–цель → TARGET_DETERRED, проверяется первым; элементы { source, until: 'turn' | 'state' }
+  const bans = attackBans ?? [];
+  if (!Array.isArray(bans)) fail(`attackBans должен быть массивом: ${bans}`);
+  bans.forEach((b, i) => {
+    if (!b || typeof b !== "object" || Array.isArray(b) || typeof b.source !== "string" || b.source.length === 0) {
+      fail(`attackBans[${i}] должен быть объектом { source, until }: ${b}`);
+    }
+    if (b.until !== "turn" && b.until !== "state") fail(`attackBans[${i}].until: ${b.until} (turn | state)`);
+  });
+  if (bans.length > 0) return { ok: false, code: "TARGET_DETERRED" }; // «Безобидный», «Прикинься мёртвым» и др. — владельцы
   const gs = assertGrants(grants, "grants");
   if (kind === "melee") {
     const canMeleeTarget = engagedWithTarget === true || targetAdjacentUnconscious === true;

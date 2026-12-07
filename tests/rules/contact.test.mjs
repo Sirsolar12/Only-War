@@ -270,3 +270,15 @@ test("OW-COMBAT-CONTACT #8b: раненый с «Через „не могу“!
   assert.throws(() => followMove({ moveId: "run", distance: 3, endDistance: 5, comrade: { state: "healthy", runDespiteWounds: "round", turn: free } }), RangeError,
     "8b: иное значение runDespiteWounds — RangeError (копия проверки ORDERS п. 7)");
 });
+
+/* ───────────── п. 3: притворяющийся мёртвым не следует (D-132, B-052, кейс 27) ───────────── */
+
+test("OW-COMBAT-CONTACT кейс 27 (D-132): followMove — притворяющийся мёртвым не следует, раньше проверки ранения; не boolean — RangeError", () => {
+  assert.deepEqual(followMove({ moveId: "move", distance: 3, endDistance: 4, comrade: { turn: free, playingDead: true } }),
+    { ok: false, code: "COMRADE_PLAYING_DEAD" }, "27: «Движение» — COMRADE_PLAYING_DEAD");
+  // раненый с playingDead за «Бегом»: проверка притворства РАНЬШЕ проверки ранения
+  assert.deepEqual(followMove({ moveId: "run", distance: 3, endDistance: 4, comrade: { state: "wounded", turn: free, playingDead: true } }),
+    { ok: false, code: "COMRADE_PLAYING_DEAD" }, "27: и за «Бегом» — COMRADE_PLAYING_DEAD (раньше canRun)");
+  assert.deepEqual(followMove({ moveId: "move", distance: 3, endDistance: 4, comrade: { turn: free, playingDead: false } }).ok, true, "27: false — следует");
+  assert.throws(() => followMove({ moveId: "move", distance: 3, endDistance: 4, comrade: { turn: free, playingDead: "yes" } }), RangeError, "27: не boolean — RangeError");
+});

@@ -171,6 +171,12 @@ export function followMove(p = {}) {
   if (typeof gmControlled !== "boolean") fail(`gmControlled должен быть boolean: ${gmControlled}`);
   if (gmControlled) return { ok: false, code: "GM_CONTROLLED" }; // действия товарища определяет Мастер (п. 5)
   if (!comrade || typeof comrade !== "object" || Array.isArray(comrade)) fail(`comrade должен быть объектом { turn? }: ${comrade}`);
+  // «Прикинься мёртвым» (ORDERS п. 1.9, D-132, B-052): притворяющийся не двигается сам — следование
+  // запрещено до проверки ранения; не boolean — RangeError
+  if (comrade.playingDead !== undefined && typeof comrade.playingDead !== "boolean") {
+    fail(`comrade.playingDead должен быть boolean: ${comrade.playingDead}`);
+  }
+  if (comrade.playingDead === true) return { ok: false, code: "COMRADE_PLAYING_DEAD" };
   // D-129 «б» (бэклог B-029): раненый (не может бегать — canRun, ORDERS п. 7) за «Бегом» персонажа не следует;
   // проверка после NOT_IN_CONTACT/GM_CONTROLLED, до бюджета. state обязателен при run (Q-190 B5: пропуск
   // данных не должен обходить запрет); набор состояний — копия ORDERS п. 7 (импорт orders.mjs в contact.mjs

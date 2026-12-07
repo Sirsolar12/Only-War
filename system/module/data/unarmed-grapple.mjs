@@ -83,15 +83,37 @@ function assertGrapple(g) {
  * @see Only War — Книга правил/05 Таланты и особенности/Особенности/Природное оружие (Natural Weapon).md — 1к10+БС, «Примитивное (7)»
  * @param {{sb?: number, ab?: number, naturalWeapon?: boolean, unarmedWarrior?: boolean,
  *   deadlyNaturalWeapon?: boolean, unarmedMaster?: boolean, rabbitPunch?: boolean,
- *   naturalProfile?: {sides?: number, flat?: number, type?: string, primitive?: number|null, pen?: number}}} char
- * @returns {{kind: 'unarmed'|'natural', dice: {count: number, sides: number}, sides: number, flat: number,
+ *   naturalProfile?: {sides?: number, flat?: number, type?: string, primitive?: number|null, pen?: number},
+ *   luminen?: boolean, wpb?: number}} char `luminen: true` — профиль-замена «Светоносного удара»
+ *   (п. 1, D-132 «е», B-043): `1к10 + БСВ` (`wpb` — бонус Силы Воли), энергетический, «Шоковое»,
+ *   ББ 0, `unarmedRules: false` — не безоружный профиль; старшие ветви не читаются
+ * @returns {{kind: 'unarmed'|'natural'|'luminen', dice: {count: number, sides: number}, sides: number, flat: number,
  *   type: string, primitive: number|undefined, pen: number, unarmedRules: boolean, armed: true,
- *   bonus: number, bonusSource: 'sb'|'ab'}}
- * @throws {RangeError} `sb`/`ab`/поля `naturalProfile` не по контракту
+ *   bonus: number, bonusSource: 'sb'|'ab'|'wpb', features?: {shocking: boolean}}}
+ * @throws {RangeError} `sb`/`ab`/`wpb`/поля `naturalProfile` не по контракту
  */
 export function unarmedProfile(char = {}) {
   const sb = intGE(char.sb ?? 0, "sb");
   const ab = intGE(char.ab ?? 0, "ab");
+  // «Светоносный удар» (п. 1, D-132 «е», B-043): профиль-замена по выбору владельца таланта —
+  // 1к10 + БСВ, энергетический, «Шоковое», ББ 0, не безоружный профиль (безоружной усталости и
+  // «десятков как пятёрок» нет). Наличие светоносных батарей — владелец таланта.
+  if (char.luminen === true) {
+    return {
+      kind: "luminen",
+      dice: { count: 1, sides: 10 },
+      sides: 10,
+      flat: 0,
+      type: "energy",
+      primitive: undefined,
+      pen: 0,
+      unarmedRules: false,
+      armed: true,
+      bonus: intGE(char.wpb ?? 0, "wpb"),
+      bonusSource: "wpb",
+      features: { shocking: true },
+    };
+  }
   const natural = char.naturalWeapon === true || char.unarmedWarrior === true;
   const deadly = char.deadlyNaturalWeapon === true || char.unarmedMaster === true;
   if (!natural) {
@@ -142,13 +164,15 @@ export function unarmedProfile(char = {}) {
  * вызывающий передаёт готовым флагом `engaged`, иначе код `NOT_ENGAGED`.
  * @rule OW-COMBAT-UNARMED-GRAPPLE
  * @see Only War — Книга правил/08 Бой/08 Бой без оружия.md — с. 244: средний (+0) или сложный (−20) тест ББ
- * @param {{attacker: {weapon?: boolean, natural?: boolean}, defender: {weapon?: boolean, natural?: boolean}, engaged?: boolean}} ctx
+ * @param {{attacker: {weapon?: boolean, natural?: boolean}, defender: {weapon?: boolean, natural?: boolean},
+ *   engaged?: boolean, luminen?: boolean}} ctx `luminen: true` — заявлен «Светоносный удар» (п. 1,
+ *   D-132 «е», B-043: атака ББ без оружия «без штрафов за отсутствие оружия») — штрафа −20 нет
  * @returns {{modifier: number} | {code: 'NOT_ENGAGED'}}
  */
 export function unarmedAttack(ctx = {}) {
   const armed = (s) => s.weapon === true || s.natural === true;
   if (ctx.engaged !== true) return { code: "NOT_ENGAGED" };
-  return { modifier: !armed(ctx.attacker ?? {}) && armed(ctx.defender ?? {}) ? -20 : 0 };
+  return { modifier: !armed(ctx.attacker ?? {}) && armed(ctx.defender ?? {}) && ctx.luminen !== true ? -20 : 0 };
 }
 
 /* ───────────── п. 3: последствия попадания ───────────── */
@@ -429,7 +453,10 @@ const sturdyMods = (s) => (s?.sturdy === true ? [{ source: "sturdyVictim", value
  * @param {object} ctx вход `controllerAction` с `kind: 'damage'`
  * @param {number} winnerDos ступени победителя
  * @param {object} grapple состояние захвата
- * @returns {{zone: 'body', face: number, raw: number, dealt: number, dealtTotal: number, fury: boolean, fatigue: number, pieces: object[]}}
+ * @returns {{zone: 'body', face: number, raw: number, dealt: number, dealtTotal: number, fury: boolean, fatigue: number, pieces: object[],
+ *   ownerToughnessTest?: {char: string, mod: number}}}
+ *   `ownerToughnessTest` — только у профиля «Светоносного удара» (D-132 «е»: после каждого применения —
+ *   Средний (+0) тест Выносливости владельца, провал → +1 усталость владельцу, OW-COMBAT-FATIGUE)
  * @throws {RangeError} профиль/tb/грань не по контракту
  */
 function damageHit(ctx, winnerDos, grapple) {
@@ -440,6 +467,10 @@ function damageHit(ctx, winnerDos, grapple) {
   const tb = intGE(ctx.tb, "tb");
   const face = ctx.face ?? rollFace(ctx.rng);
   const die = dieFromFace(profile, face);
+  // «Светоносный удар» в захвате (п. 4.2, D-132 «е», D-133 «д»): вместо урона профиля п. 1 —
+  // попадание профилем `luminen` ПЛЮС прибавка «Борца» +winnerDos («дополнительный урон» за
+  // успешный тест не ограничен обычным профилем); безусловная усталость жертвы сохраняется,
+  // второй уровень (п. 3) — нет (unarmedRules: false); тест Выносливости владельца — отдельно
   const wrestler = ctx.self?.wrestler === true ? winnerDos : 0;
   const raw = rawDamage({ dice: [die], flat: (profile.flat ?? 0) + wrestler, addSb: true, sb: profile.bonus });
   const arm = resolveArmourHit({
@@ -460,6 +491,7 @@ function damageHit(ctx, winnerDos, grapple) {
     fury,
     fatigue,
     pieces: arm.pieces,
+    ...(profile.kind === "luminen" ? { ownerToughnessTest: { char: "t", mod: 0 } } : {}),
   };
 }
 

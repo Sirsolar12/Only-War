@@ -33,8 +33,8 @@ const flamer = { id: "огнемёт", damage: { dice: { count: 1, sides: 10 }, 
 
 /* ───────────── п. 2 «Калечащее»: кейсы 1–7 ───────────── */
 
-test("OW-COMBAT-QUALITY-ONHIT кейс 1 (п. 2): «Калечащее (2)», dealt 3 в leftArm → crippled { x: 2, zone: leftArm } [Ц1]", () => {
-  const r = applyCrippled({ hit: true, dealt: 3, x: 2, zone: "leftArm", source: "chainaxe" });
+test("OW-COMBAT-QUALITY-ONHIT кейс 1 (п. 2): «Калечащее (2)», received 3 в leftArm → crippled { x: 2, zone: leftArm } [Ц1]", () => {
+  const r = applyCrippled({ hit: true, received: 3, x: 2, zone: "leftArm", source: "chainaxe" });
   assert.deepEqual(r.crippled, { x: 2, zone: "leftArm", source: "chainaxe", duration: { firstOf: ["endOfCombat", "untilHealed"] } }, "1: состояние с длительностью firstOf");
 });
 
@@ -64,12 +64,12 @@ test("OW-COMBAT-QUALITY-ONHIT кейс 5 (п. 2, D-096 «б», ревью Q-104)
 });
 
 test("OW-COMBAT-QUALITY-ONHIT кейсы 6–7 (п. 2, D-096 «в»): одно состояние — больший X, зона последнего при равном; снятие", () => {
-  const first = applyCrippled({ hit: true, dealt: 1, x: 2, zone: "leftArm" }).crippled;
-  const bigger = applyCrippled({ hit: true, dealt: 1, x: 3, zone: "body", existing: first }).crippled;
+  const first = applyCrippled({ hit: true, received: 2, x: 2, zone: "leftArm" }).crippled; // фикстура 6: у каждого попадания received 2
+  const bigger = applyCrippled({ hit: true, received: 2, x: 3, zone: "body", existing: first }).crippled;
   assert.deepEqual([bigger.x, bigger.zone], [3, "body"], "6: новый X больше — x и zone из нового попадания");
-  const equal = applyCrippled({ hit: true, dealt: 1, x: 3, zone: "rightLeg", existing: bigger }).crippled;
+  const equal = applyCrippled({ hit: true, received: 2, x: 3, zone: "rightLeg", existing: bigger }).crippled;
   assert.deepEqual([equal.x, equal.zone], [3, "rightLeg"], "6: равный X — zone последнего такого попадания");
-  const smaller = applyCrippled({ hit: true, dealt: 1, x: 1, zone: "head", existing: equal }).crippled;
+  const smaller = applyCrippled({ hit: true, received: 2, x: 1, zone: "head", existing: equal }).crippled;
   assert.deepEqual([smaller.x, smaller.zone], [3, "rightLeg"], "6: меньший X ничего не меняет");
   assert.deepEqual([first.x, first.zone], [2, "leftArm"], "6: исходное состояние не мутируется");
   const healed = { max: 10, damage: 0, crit: 0 };
@@ -79,28 +79,28 @@ test("OW-COMBAT-QUALITY-ONHIT кейсы 6–7 (п. 2, D-096 «в»): одно �
 /* ───────────── п. 3 «Токсичное»: кейсы 8–11, 27 ───────────── */
 
 test("OW-COMBAT-QUALITY-ONHIT кейс 8 (п. 3): «Токсичное (2)», Вын 35 − 20 = 15: бросок 15 / 16 [Ц2]", () => {
-  const ok = toxicHit({ hit: true, dealt: 2, x: 2, t: 35, roll: 15, wounds: W(), damageType: "rending", zone: "body", damageRoll: 5 });
+  const ok = toxicHit({ hit: true, received: 2, x: 2, t: 35, roll: 15, wounds: W(), damageType: "rending", zone: "body", damageRoll: 5 });
   assert.deepEqual([ok.applied, ok.test.target, ok.test.success], [true, 15, true], "8: успех — ничего");
-  const bad = toxicHit({ hit: true, dealt: 2, x: 2, t: 35, roll: 16, wounds: W(), damageType: "rending", zone: "body", damageRoll: 5 });
+  const bad = toxicHit({ hit: true, received: 2, x: 2, t: 35, roll: 16, wounds: W(), damageType: "rending", zone: "body", damageRoll: 5 });
   assert.deepEqual([bad.applied, bad.test.target, bad.test.dof, bad.extraDamage, bad.wounds.damage], [true, 15, 1, 5, 5], "8: провал — 1к10 Р в торс без брони и БВ");
   assert.equal(bad.effect, null, "8: ран целы — крита нет; праведного гнева от этой к10 нет (kind 'other')");
 });
 
-test("OW-COMBAT-QUALITY-ONHIT кейсы 9–11 (п. 3): без урона теста нет; «Демоническое» — иммунитет; очередь — тест за попадание с dealt ≥ 1", () => {
-  assert.deepEqual(toxicHit({ hit: true, dealt: 0, x: 1, t: 35, roll: 100 }).applied, false, "9: dealt 0 — теста нет");
-  assert.deepEqual(toxicHit({ hit: true, dealt: 2, x: 2, t: 35, roll: 100, immune: ["toxin"] }), { applied: false, immune: true }, "10: цель с «Демоническим» — теста нет [Ц11]");
-  const first = toxicHit({ hit: true, dealt: 3, x: 1, t: 35, roll: 20, wounds: W(), damageType: "impact", zone: "body", damageRoll: 3 });
-  assert.equal(first.applied, true, "11: первое попадание (dealt 3) — тест есть");
-  assert.deepEqual(toxicHit({ hit: true, dealt: 0, x: 1, t: 35, roll: 20 }).applied, false, "11: второе попадание (dealt 0) — теста нет (D-096 «д»)");
+test("OW-COMBAT-QUALITY-ONHIT кейсы 9–11 (п. 3): без полученного урона теста нет; «Демоническое» — иммунитет; очередь — тест за попадание с received ≥ 1", () => {
+  assert.deepEqual(toxicHit({ hit: true, received: 0, x: 1, t: 35, roll: 100 }).applied, false, "9: received 0 — теста нет");
+  assert.deepEqual(toxicHit({ hit: true, received: 4, x: 2, t: 35, roll: 100, immune: ["toxin"] }), { applied: false, immune: true }, "10: «Демоническое», received 4 — теста нет [Ц11]");
+  const first = toxicHit({ hit: true, received: 3, x: 1, t: 35, roll: 20, wounds: W(), damageType: "impact", zone: "body", damageRoll: 3 });
+  assert.equal(first.applied, true, "11: первое попадание (received 3) — тест есть");
+  assert.deepEqual(toxicHit({ hit: true, received: 0, x: 1, t: 35, roll: 20 }).applied, false, "11: второе попадание (received 0) — теста нет (D-096 «д»)");
 });
 
 test("OW-COMBAT-QUALITY-ONHIT кейс 27 (п. 0, D-016): «Токсичное (8)» — мод. −80 → ограничение −60", () => {
-  const r = toxicHit({ hit: true, dealt: 2, x: 8, t: 35, roll: 30, wounds: W(), damageType: "impact", zone: "body", damageRoll: 2 });
+  const r = toxicHit({ hit: true, received: 2, x: 8, t: 35, roll: 30, wounds: W(), damageType: "impact", zone: "body", damageRoll: 2 });
   assert.equal(r.test.target, -25, "27: 35 − 60 = −25 (сумма −80 ограничена −60)");
 });
 
 test("OW-COMBAT-QUALITY-ONHIT (п. 3, [Ц2]): toxicOverride — замена доп. урона профилем существа", () => {
-  const r = toxicHit({ hit: true, dealt: 2, x: 2, t: 35, roll: 50, wounds: W(), damageType: "impact", zone: "body", damageRoll: 7, toxicOverride: { damage: 3, effects: [{ kind: "bleeding" }] } });
+  const r = toxicHit({ hit: true, received: 2, x: 2, t: 35, roll: 50, wounds: W(), damageType: "impact", zone: "body", damageRoll: 7, toxicOverride: { damage: 3, effects: [{ kind: "bleeding" }] } });
   assert.deepEqual([r.extraDamage, r.wounds.damage, r.effects], [3, 3, [{ kind: "bleeding" }]], "toxicOverride: урон заменён, эффекты добавлены");
 });
 
@@ -306,7 +306,7 @@ test("OW-COMBAT-QUALITY-ONHIT кейс 16b (п. 5, CRITICAL п. 4 linked): пр�
   assert.equal(first.duration.rounds, 4, "16b: галлюцинация 4 раунда, stun привязан");
   const second = hallucinogenicHit({ hit: true, x: 2, t: 35, hitGas: true, roll: 30, existingHallucination: { row: 2, roundsLeft: 2 } });
   assert.deepEqual([second.duration.rounds, second.row], [5, 2], "16b: через 2 раунда — галлюцинация 2 + 3 = 5, строка 2");
-  const shock = shockingHit({ hit: true, dealt: 1, t: 35, roll: 56 });
+  const shock = shockingHit({ hit: true, received: 1, t: 35, roll: 56 });
   assert.deepEqual([shock.stun.duration.rounds, shock.stun.duration.linked], [3, undefined], "16b: оглушение от «Шокового» — свой таймер 3 (независимый экземпляр)");
 });
 
@@ -342,11 +342,11 @@ test("OW-COMBAT-QUALITY-ONHIT кейс 27a (п. 0, D-016, ревью Q-104): «�
   assert.deepEqual([r.test.target, r.test.dof], [-25, 7], "27a: clamp(−80 + 20) = −60 (не −40), цель −25, dof 7");
 });
 
-test("OW-COMBAT-QUALITY-ONHIT кейсы 19–21 (п. 7): «Шоковое» — dealt 1: stun 3; dealt 0 и иммунитет — теста нет [Ц7][Ц12]", () => {
-  const r = shockingHit({ hit: true, dealt: 1, t: 35, roll: 56 });
+test("OW-COMBAT-QUALITY-ONHIT кейсы 19–21 (п. 7): «Шоковое» — received 1: stun 3; received 0 и иммунитет — теста нет [Ц7][Ц12]", () => {
+  const r = shockingHit({ hit: true, received: 1, t: 35, roll: 56 });
   assert.deepEqual([r.test.target, r.stun.duration.rounds], [35, 3], "19: провал dof 3 → stun 3 раунда");
-  assert.deepEqual(shockingHit({ hit: true, dealt: 0, t: 35, roll: 56 }).applied, false, "20: dealt 0 — теста нет");
-  const imm = shockingHit({ hit: true, dealt: 2, t: 35, roll: 56, immune: ["stun"] });
+  assert.deepEqual(shockingHit({ hit: true, received: 0, t: 35, roll: 56 }).applied, false, "20: received 0 — теста нет");
+  const imm = shockingHit({ hit: true, received: 3, t: 35, roll: 56, immune: ["stun"] }); // фикстура 21: received 3
   assert.deepEqual([imm.applied, imm.immune], [false, true], "21: «Порождение кошмаров» — теста нет");
 });
 
@@ -422,18 +422,26 @@ test("OW-COMBAT-QUALITY-ONHIT п. 1 (порядок): урон и крит. эф
   assert.equal(dead.shocking, undefined, "п. 1.3: мёртвым состояния не нужны");
 });
 
-test("OW-COMBAT-QUALITY-ONHIT Q-188 O1 (ревью): без dealt у особенности с порогом «dealt ≥ 1» — RangeError", () => {
-  const base = { hit: true, zone: "body", damageType: "impact", wounds: W(), n: 5, t: 35 };
+test("OW-COMBAT-QUALITY-ONHIT п. 0 (D-134 «в», Q-188 O1): без received у пп. 2/3/7 — RangeError; «Оглушающее» — по-прежнему dealt", () => {
+  const base = { hit: true, zone: "body", damageType: "impact", t: 35 };
   for (const [name, features] of [
     ["crippling", { crippling: { x: 1 } }], ["toxic", { toxic: { x: 1, roll: 50, damageRoll: 4 } }],
-    ["shocking", { shocking: { roll: 50 } }], ["concussive", { concussive: { x: 1, sb: 3, roll: 50 } }],
+    ["shocking", { shocking: { roll: 50 } }],
   ]) {
-    assert.throws(() => applyOnHit({ ...base, features }), RangeError, `${name}: без dealt — RangeError (fallback на n убран, Q-188 O1)`);
+    assert.throws(() => applyOnHit({ ...base, features }), RangeError, `${name}: без received — RangeError (порог полученного урона, D-134 «в»)`);
   }
-  // с dealt — работает; порог по dealt (dealt 0 — не применяется), а не по броску n
-  assert.equal(applyOnHit({ ...base, dealt: 0, features: { toxic: { x: 1, roll: 50, damageRoll: 4 } } }).toxic.applied, false, "dealt 0 — порог не пройден");
-  const flameOnly = applyOnHit({ ...base, features: { flame: { roll: 40 } } }); // flame без порога dealt — dealt не нужен
-  assert.equal(flameOnly.flame.applied, true, "flame: dealt не требуется");
+  // с received — работает; порог по received (received 0 — не применяется), а не по броску n
+  assert.equal(applyOnHit({ ...base, received: 0, features: { toxic: { x: 1, roll: 50, damageRoll: 4 } } }).toxic.applied, false, "received 0 — порог не пройден");
+  assert.equal(applyOnHit({ ...base, received: 1, features: { toxic: { x: 1, roll: 50, damageRoll: 4 } } }).toxic.applied, true, "received 1 — тест есть");
+  // внутренний конвейер записи: received из resolveHitDamage (шаги 1/1а/1б), received: n не обязан
+  assert.equal(applyOnHit({ ...base, wounds: W(), n: 3, features: { shocking: { roll: 50 } } }).shocking.applied, true, "received из внутреннего конвейера записи");
+  // Q-188 O1 для «Оглушающего» — dealt обязателен, fallback на n убран; порога «dealt ≥ 1» у п. 6 нет
+  assert.throws(() => applyOnHit({ ...base, features: { concussive: { x: 1, sb: 3, roll: 50 } } }), RangeError, "concussive: без dealt — RangeError (Q-188 O1)");
+  assert.equal(applyOnHit({ ...base, dealt: 0, features: { concussive: { x: 1, sb: 3, roll: 50 } } }).concussive.applied, true, "concussive: dealt 0 — тест есть (п. 6 без порога урона)");
+  const flameOnly = applyOnHit({ ...base, features: { flame: { roll: 40 } } }); // flame без порогов — received/dealt не нужны
+  assert.equal(flameOnly.flame.applied, true, "flame: received/dealt не требуются");
+  // не-hit: received не читается (D-135) — без received нет RangeError
+  assert.deepEqual(Object.keys(applyOnHit({ hit: false, zone: "body", damageType: "impact", t: 35, features: { shocking: { roll: 10 } } })), ["hit"], "не-hit: received не читается (D-135)");
 });
 
 test("OW-COMBAT-QUALITY-ONHIT п. 1: не-hit — тестов нет; полный набор особенностей по порядку пп. 2–8", () => {

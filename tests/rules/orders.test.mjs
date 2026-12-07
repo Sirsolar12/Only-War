@@ -11,7 +11,7 @@ import assert from "node:assert/strict";
 
 import {
   giveOrder, applicableOrders, fireOrderCount, takeCoverNow, endCoverByMove,
-  ratlingHiding, comradeFear, comradeResolveRound, comradeTask, canRun, healWound,
+  ratlingHiding, comradeFear, comradeResolveRound, comradeTask, canRun, healWound, repositionOutOfTurn,
   FIRE_ORDER_BONUS, TRACER_BONUS, HEAL_DAYS, MEDICAE_MOD,
 } from "../../system/module/data/orders.mjs";
 import { inContact, followMove } from "../../system/module/data/contact.mjs";
@@ -555,4 +555,56 @@ test("кейс 23b: «Через „не могу“!» — раненый бе�
   assert.equal(canRun({ state: "wounded", runDespiteWounds: "scene" }), true, "23b: canRun true");
   assert.equal(canRun({ state: "wounded" }), false, "23b: без гранта — false");
   assert.throws(() => giveOrder({ order: run, comrade: comrade({ state: "healthy", runDespiteWounds: "да" }), contact: { distance: 2 }, canDeliver: true, round: 1 }), RangeError);
+});
+
+/* ───────────── п. 1.7: kind 'acquired', tier; «Притворись мёртвым», «Тактическое отступление» (кейсы 30–34) ───────────── */
+
+test("OW-COMBAT-ORDERS п. 1.7 (D-132 «б», кейсы 30a–30d): приобретённые приказы — вид и уровень; «Притворись мёртвым» без контакта, вне бюджета", () => {
+  const c = comrade();
+  // 30a: принят вне контакта; Исполнитель «Другое действие» (полное), счетчик действий уже потрачен
+  const a = giveOrder({ order: { id: "playDead", kind: "acquired", tier: "simple" }, comrade: c, contact: { distance: 8 }, canDeliver: true, canHear: true });
+  assert.deepEqual([a.ok, a.comrade.turn.actions, a.comrade.playingDead], [true, [{ id: "other", type: "full" }], true], "30a");
+  // 30b/30c: как не-обычные — временным ORDER_NOT_ALLOWED; veteran исполняет только товарищ-ветеран
+  assert.equal(giveOrder({ order: { id: "playDead", kind: "acquired", tier: "simple" }, comrade: comrade({ temporary: true }), contact: { distance: 2 }, canDeliver: true, canHear: true }).code, "ORDER_NOT_ALLOWED", "30b: временному — отказ (п. 1.5)");
+  assert.equal(giveOrder({ order: { id: "playDead", kind: "acquired", tier: "veteran" }, comrade: c, contact: { distance: 2 }, canDeliver: true, canHear: true }).code, "ORDER_NOT_ALLOWED", "30c: veteran обычному товарищу — отказ");
+  assert.throws(() => giveOrder({ order: { id: "playDead", kind: "acquired" }, comrade: c, contact: { distance: 2 }, canDeliver: true, canHear: true }), RangeError, "30d: без tier — RangeError");
+  // лимиты п. 1.5 для приказов специальности и D-114 «а» на acquired не действуют
+  const v2 = giveOrder({ order: { id: "playDead", kind: "acquired", tier: "veteran" }, comrade: comrade({ type: "veteran" }), contact: { distance: 2 }, canDeliver: true, canHear: true });
+  assert.equal(v2.ok, true, "30c2: veteran-приказ veteran-товарищу");
+  // 30 (4-я часть): в следующем ходу «Огонь!» — притворство снято, приказ исполнен (+5)
+  const fired = giveOrder({ order: FIRE, comrade: comrade({ playingDead: true }), contact: { distance: 2 }, canDeliver: true, turnIndex: 0 });
+  assert.deepEqual([fired.ok, fired.playingDeadEnded, fired.grant.bonus, fired.comrade.playingDead], [true, true, FIRE_ORDER_BONUS, false], "30: новый приказ снимает притворство");
+});
+
+test("OW-COMBAT-ORDERS п. 1.7 (D-132 «б», кейс 32): «Притворись мёртвым» — услышать, не boolean, нет контакта, действий нет, повтор", () => {
+  const base = () => comrade({ playingDead: false });
+  assert.equal(giveOrder({ order: { id: "playDead", kind: "acquired", tier: "simple" }, comrade: base(), contact: { distance: 2 }, canDeliver: true, canHear: false }).code, "CANNOT_HEAR", "32a: не услышал");
+  assert.throws(() => giveOrder({ order: { id: "playDead", kind: "acquired", tier: "simple" }, comrade: base(), contact: { distance: 2 }, canDeliver: true, canHear: "yes" }), RangeError, "32b: canHear не boolean — RangeError");
+  const nc = giveOrder({ order: { id: "playDead", kind: "acquired", tier: "simple" }, comrade: base(), contact: { distance: 8 }, canDeliver: false });
+  assert.equal(nc.code, "CANNOT_DELIVER", "32c: не донести — приказ не принят");
+  const na = giveOrder({ order: { id: "playDead", kind: "acquired", tier: "simple" }, comrade: comrade({ turn: { actions: [{ id: "standardAttack", type: "half" }, { id: "standardAttack", type: "half" }] } }), contact: { distance: 2 }, canDeliver: true, canHear: true });
+  assert.equal(na.code, "COMRADE_NO_ACTIONS", "32d: Исполнитель занят — приказ не принят");
+  // 32 (5-я часть): принятый приказ снимает притворство; отказы — не снимают
+  const tc = giveOrder({ order: { id: "takeCover", kind: "common" }, comrade: comrade({ playingDead: true }), contact: { distance: 2 }, canDeliver: true, coverReachable: true, round: 1 });
+  assert.deepEqual([tc.ok, tc.playingDeadEnded, tc.comrade.playingDead], [true, true, false], "32e: принятый приказ снимает притворство");
+  // 33: повторный «Прикинься мёртвым» — playingDeadEnded + новое притворство (учёт тестов «Бдительности» обнулён)
+  const pd = comrade({ playingDead: true });
+  const again = giveOrder({ order: { id: "playDead", kind: "acquired", tier: "simple" }, comrade: pd, contact: { distance: 2 }, canDeliver: true, canHear: true });
+  assert.deepEqual([again.playingDeadEnded, again.comrade.playingDead], [true, true], "33: повторный приказ — Ended + новое притворство");
+});
+
+test("OW-COMBAT-ORDERS п. 1.9 (D-132 «б», кейс 31): «Тактическое отступление» — тест «Командования», грант disengage free", () => {
+  const cv = 40;
+  const good = giveOrder({ order: { id: "tacticalRepositioning", kind: "general" }, comrade: comrade(), contact: { distance: 2 }, canDeliver: true, commandValue: cv, commandRoll: 25 });
+  assert.deepEqual([good.ok, good.grant, good.test.target], [true, { kind: "typeOverride", id: "disengage", type: "free", source: "tacticalRepositioning" }, testTarget(cv, [0]).target], "31a: успех — грант, СУ по [0]");
+  const bad = giveOrder({ order: { id: "tacticalRepositioning", kind: "general" }, comrade: comrade(), contact: { distance: 2 }, canDeliver: true, commandValue: cv, commandRoll: 85 });
+  assert.deepEqual([bad.ok, bad.code, bad.test.dof > 0], [false, "COMMAND_FAILED", true], "31b: провал — гранта нет, есть dof");
+  assert.throws(() => giveOrder({ order: { id: "tacticalRepositioning", kind: "general" }, comrade: comrade(), contact: { distance: 2 }, canDeliver: true }), RangeError, "31: без commandValue — RangeError");
+});
+
+test("OW-COMBAT-ORDERS п. 1.7 (D-134 «б», кейс 34): repositionOutOfTurn — только в чужой ход, CAPPED, nextTurnCaps", () => {
+  const r = repositionOutOfTurn({ actionCaps: [{ source: "s1", cap: "all" }] });
+  assert.deepEqual(r, { ok: false, code: "CAPPED" }, "34a: нет права на действие — приказ не принят");
+  const ok = repositionOutOfTurn({});
+  assert.deepEqual(ok, { ok: true, nextTurnCaps: [{ source: "tacticalRepositioning", cap: "oneHalf" }] }, "34b: половина действий в СЛЕДУЮЩИЙ ход");
 });

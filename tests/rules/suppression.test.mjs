@@ -10,6 +10,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   pinningTest, pinningRecovery, pinnedState, pinnedDbModifiers, pinnedMove, overwatchOrder, declareAreaAction, suppressionBurstMode,
+  overwatchTrigger,
 } from "../../system/module/data/suppression.mjs";
 import { attackTestModifiers, validateTurn, aimAfter, canReact, actionHits } from "../../system/module/data/actions.mjs";
 import { resolveJam } from "../../system/module/data/jams.mjs";
@@ -290,4 +291,25 @@ test("OW-COMBAT-SUPPRESSION: кейс 27 (ошибки данных — RangeErr
   assert.throws(() => overwatchOrder({ ag: 35, roll: 30 }, { ag: 35 }), RangeError, "брошена только одна сторона");
   assert.throws(() => suppressionBurstMode([]), RangeError, "пустой список выстрелов");
   assert.throws(() => suppressionBurstMode([{ burstMode: "single", events: [] }]), RangeError, "burstMode вне списка");
+});
+
+/* ───────────── п. 3.2: срабатывание при долге «Спасителя» (D-134 «б», кейс 28) ───────────── */
+
+test("OW-COMBAT-SUPPRESSION кейс 28 (п. 3.2, D-134 «б»): срабатывание контроля при долге «Спасителя» — CAPPED, контроль сохранён, истекает обычно", () => {
+  // Раунд N: реакция «Спасителя» вне хода, затем в свой ход — объявление контроля
+  const declared = aimAfter({ overwatch: false }, { kind: "action", id: "overwatch" });
+  assert.deepEqual([declared.aim, declared.overwatch], [null, true], "28: контроль объявлен");
+  // Раунд N+1, долг «Спасителя»: враг входит в сектор до хода Ветерана → canActOutOfTurn → CAPPED
+  const ow = { aim: null, overwatch: true };
+  const caps = [{ source: "guardian", cap: "all" }];
+  const r = overwatchTrigger({ actionCaps: caps });
+  assert.deepEqual(r, { ok: false, code: "CAPPED" }, "28: выстрела нет");
+  assert.deepEqual(ow, { aim: null, overwatch: true }, "28: контроль НЕ снят (не срабатывание — aimAfter не вызывается)");
+  // …истекает как обычно в начале следующего хода персонажа (срок — до начала следующего хода); снятие — вызывающая сторона
+  // без долга — выстрел разрешён: срабатывание, aimAfter { kind: 'overwatchFire' } снимает контроль
+  assert.deepEqual(overwatchTrigger({}), { ok: true }, "28: без долга — выстрел");
+  assert.deepEqual(aimAfter(ow, { kind: "overwatchFire" }), { aim: null, overwatch: false, aimApplied: 0 }, "28: выстрел снимает контроль");
+  // иной порядок (раунд N): контроль объявлен, затем в том же раунде реакция «Спасителя» — снята реакцией сразу (п. 3.3)
+  assert.deepEqual(aimAfter({ aim: null, overwatch: true }, { kind: "reaction" }), { aim: null, overwatch: false, aimApplied: 0 }, "28: реакция снимает контроль сразу");
+  assert.throws(() => overwatchTrigger({ actionCaps: [{ source: "s1", cap: "half" }] }), RangeError, "28: чужой cap вне хода не передаётся как 'all' — контракт п. 2a");
 });

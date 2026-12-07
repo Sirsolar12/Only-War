@@ -25,6 +25,7 @@ import { resolveArmourHit } from "../../system/module/data/armour.mjs";
 import { furyTriggered, resolveFury } from "../../system/module/data/righteous-fury.mjs";
 import { knockDownDamage } from "../../system/module/data/manoeuvres.mjs";
 import { testTarget } from "../../system/module/dice/modifiers.mjs";
+import { shockingHit } from "../../system/module/data/quality-onhit.mjs";
 import { resolveRolledTest } from "../../system/module/dice/auto.mjs";
 import { applyComradeHit } from "../../system/module/data/doubles-comrade.mjs";
 
@@ -783,4 +784,42 @@ test("OW-COMBAT-UNARMED-GRAPPLE T-002: external — по умолчанию 0, �
   const capped = victimAction({ kind: "escape", grapple: g,
     self: { char: 35, roll: 50, size: 4, external: -70 }, other: { char: 60, roll: 55, size: 4 }, chosen: { id: "move" } });
   assert.deepEqual(capped.selfTarget, -25, "предел ±60 (D-016): сумма −70 → −60, цель 35 − 60 = −25");
+});
+
+/* ───────────── п. 1/п. 4.2: «Светоносный удар» (D-132 «е», B-043, кейсы 51–52) ───────────── */
+
+test("OW-COMBAT-UNARMED-GRAPPLE кейс 51 (п. 1, 2, D-132 «е»): «Светоносный удар» — профиль-замена, без −20, урон 1к10+БСВ Э «Шоковое», тест Вын владельца", () => {
+  const p = unarmedProfile({ luminen: true, wpb: 4 });
+  assert.deepEqual([p.kind, p.dice, p.flat, p.bonus, p.bonusSource, p.type, p.pen, p.unarmedRules, p.features.shocking],
+    ["luminen", { count: 1, sides: 10 }, 0, 4, "wpb", "energy", 0, false, true], "51: профиль 1к10 + БСВ, Э, ББ 0, «Шоковое», не безоружный");
+  // атака ББ без оружия по гвардейцу с ножом: штрафа −20 нет (заявлен «Светоносный удар»)
+  const u = unarmedAttack({ attacker: { weapon: false, natural: false }, defender: { weapon: true, natural: false }, engaged: true, luminen: true });
+  assert.deepEqual(u, { modifier: 0 }, "51: без −20");
+  // цель 35 + 10 = 45 (стандартная +10, ACTIONS п. 4; external от unarmedAttack = 0)
+  const mods = attackTestModifiers({ id: "standardAttack", mode: "melee", external: u.modifier });
+  assert.deepEqual([35 + mods.reduce((s, m) => s + m.value, 0), mods.some((m) => m.value === -20)], [45, false], "51: цель 45 (без −20)");
+  // урон к10 = 6 → raw 10 энергетический; «Шоковое» — по QUALITY-ONHIT п. 7 (порог received ≥ 1)
+  const raw = rawDamage({ dice: [6], flat: p.flat, addSb: true, sb: p.bonus });
+  assert.deepEqual([raw.raw, p.type], [10, "energy"], "51: raw 10");
+  const shock = shockingHit({ hit: true, received: 1, t: 35, roll: 50 });
+  assert.deepEqual([shock.applied, shock.test.target], [true, testTarget(35, [0]).target], "51: «Шоковое» — средний (+0) тест Вын");
+  // тест Вын владельца провален → +1 усталость владельцу (OW-COMBAT-FATIGUE); выход из конвейера
+  const g = { controllerId: "a", victimId: "b" };
+  const atk = controllerAction({ kind: "damage", grapple: g, self: { char: 40, roll: 12, size: 4 }, other: { char: 35, roll: 60, size: 4 },
+    profile: p, tb: 3, face: 6, pieces: [] });
+  assert.deepEqual(atk.hit.ownerToughnessTest, { char: "t", mod: 0 }, "51: тест Вын владельца — Средний (+0)");
+});
+
+test("OW-COMBAT-UNARMED-GRAPPLE кейс 52 (п. 4.2, D-132 «е», D-133 «д»): «Светоносный удар» в захвате — урон профиля + «Борец», усталость жертвы 1", () => {
+  const g = { controllerId: "a", victimId: "b" };
+  const p = unarmedProfile({ luminen: true, wpb: 3 });
+  const atk = controllerAction({ kind: "damage", grapple: g, self: { char: 40, roll: 21, size: 4, wrestler: true }, other: { char: 35, roll: 44, size: 4 },
+    profile: p, tb: 3, face: 5, pieces: [{ ap: 4, zones: ["body"], type: "flak", quality: "common", layer: 0 }] });
+  assert.deepEqual([atk.hit.raw, atk.hit.dealt, atk.hit.dealtTotal, atk.hit.type ?? p.type], [10, 3, 3, "energy"], "52: raw 10 = 5 + 3 + 2 «Борца», dealt 3");
+  assert.deepEqual(atk.hit.fatigue, 1, "52: безусловная усталость жертвы 1, второй нет");
+  assert.deepEqual(atk.hit.ownerToughnessTest, { char: "t", mod: 0 }, "52: тест Вын владельца — отдельно");
+  // без «Борца» тот же удар: raw 8
+  const noWrestler = controllerAction({ kind: "damage", grapple: g, self: { char: 40, roll: 21, size: 4 }, other: { char: 35, roll: 44, size: 4 },
+    profile: p, tb: 3, face: 5, pieces: [] });
+  assert.deepEqual(noWrestler.hit.raw, 8, "52: без «Борца» — 5 + 3");
 });

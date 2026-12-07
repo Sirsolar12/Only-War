@@ -6,7 +6,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   validateTurn, useDelayedAction, effectiveSurprised, canReact, spendReaction, reactionRoundStart, reactionOwnTurnStart,
-  attackTestModifiers, aimAfter, canUseAction, actionHits, ACTION_CATALOG, catalogSubtypes,
+  attackTestModifiers, aimAfter, canUseAction, actionHits, ACTION_CATALOG, catalogSubtypes, canActOutOfTurn,
 } from "../../system/module/data/actions.mjs";
 
 const turn = (actions, o = {}) => validateTurn({ actions, ...o });
@@ -540,4 +540,217 @@ test("OW-COMBAT-ACTIONS (Q-143 B4): подтип evasion по умению — d
   assert.deepEqual(catalogSubtypes("useSkill", {}), ["misc"], "«по входу» без subtypes — как были");
   ok(turn([{ id: "evasion", type: "reaction", skill: "dodge" }]), "53z2: реакция хода с умением — ok");
   assert.throws(() => turn([{ id: "evasion", type: "reaction" }]), RangeError, "53z2: реакция хода без умения — RangeError");
+});
+
+/* ───────────── п. 2a: cap 'all', canActOutOfTurn (кейсы 75, 81, 87) ───────────── */
+
+test("OW-COMBAT-ACTIONS п. 2a (D-133, B-049): cap 'all' — никаких действий, включая свободные, и sustain ≠ null (кейс 75, 81)", () => {
+  const caps = [{ source: "guardian", cap: "all" }];
+  ok(turn([], { actionCaps: caps }), "75: пустой ход — ok");
+  has(turn([{ id: "other", type: "free" }], { actionCaps: caps }), "CAPPED", "75: свободное «Другое действие» — CAPPED");
+  has(turn([H("move")], { actionCaps: caps }), "CAPPED", "75: move half — CAPPED");
+  has(turn([], { actionCaps: caps, sustain: "free" }), "CAPPED", "81: sustain 'free' без действий — CAPPED");
+  has(turn([H("move")], { actionCaps: [{ source: "guardian", cap: "all" }, { source: "pinned", cap: "oneHalf" }] }), "CAPPED", "all сильнее прочих элементов");
+  // вне хода: canActOutOfTurn читает только 'all' (прочие cap и only — только на собственный ход)
+  assert.deepEqual(canActOutOfTurn({ actionCaps: caps }), { ok: false, code: "CAPPED" }, "81: долг «Спасителя» — CAPPED");
+  assert.deepEqual(canActOutOfTurn({ actionCaps: [{ source: "pinned", cap: "oneHalf" }] }), { ok: true }, "81: без элемента all — ok");
+  assert.deepEqual(canActOutOfTurn({}), { ok: true }, "81: без actionCaps — ok");
+  assert.throws(() => canActOutOfTurn({ actionCaps: [{ source: "s1", cap: "half" }] }), RangeError, "81: cap 'half' — RangeError ('all' — допустимое значение, неизвестное — ошибка)");
+  assert.throws(() => turn([H("move")], { actionCaps: [{ source: "s1" }] }), RangeError, "элемент без cap — RangeError");
+});
+
+test("OW-COMBAT-ACTIONS п. 8 (D-134 «б», кейс 87): отложенное действие при cap 'all' — CAPPED, право сохранено", () => {
+  const r = useDelayedAction({
+    delayedHalf: true, turnActions: [{ id: "delay" }], action: H("aim"),
+    actionCaps: [{ source: "guardian", cap: "all" }],
+  });
+  assert.deepEqual([r.ok, codes(r), r.delayedHalf], [false, ["CAPPED"], true], "87: выстрела нет, право сохранено (истекает как обычно)");
+  const r2 = useDelayedAction({ delayedHalf: true, turnActions: [{ id: "delay" }], action: H("aim") });
+  assert.deepEqual([r2.ok, r2.delayedHalf], [true, false], "87: без долга — действует, право потрачено");
+});
+
+/* ───────────── п. 3: «Спаситель» и «Контрольный выстрел» (кейсы 76, 77, 82) ───────────── */
+
+test("OW-COMBAT-ACTIONS п. 3 (D-132 «а», кейс 76): «Спаситель» — реакция из гранта extraAction, обычное право, не в свой ход", () => {
+  const grant = { kind: "extraAction", id: "guardian", type: "reaction", subtypes: ["misc"], source: "guardian" };
+  const state = { ownTurn: false, grants: [grant], normalUsed: false };
+  const r = canReact(state, { kind: "guardian", attackId: "a1" });
+  assert.deepEqual([r.ok, r.right], [true, "normal"], "76: обычное право потрачено");
+  const s2 = spendReaction(state, { kind: "guardian", attackId: "a1" });
+  assert.equal(s2.normalUsed, true, "76: обычное право израсходовано");
+  const st = { ownTurn: false, grants: [grant, { kind: "extraEvasion", source: "sidestep" }], normalUsed: true };
+  assert.equal(canReact(st, { kind: "guardian", attackId: "a1" }).code, "REACTION_SPENT", "76: доп. права стойки — только избегание");
+  assert.equal(canReact({ ownTurn: true, grants: [grant], normalUsed: false }, { kind: "guardian", attackId: "a1" }).code, "OWN_TURN", "76: в свой ход — OWN_TURN");
+});
+
+test("OW-COMBAT-ACTIONS п. 3 (D-132, B-050, кейс 77): «Контрольный выстрел» — ownTurn-грант, требования lastAttack/ДБ/успех", () => {
+  const grant = { kind: "extraAction", id: "overkill", type: "reaction", subtypes: ["misc"], source: "overkill", ownTurn: true };
+  const st = (lastAttack, extra = {}) => ({ ownTurn: true, grants: [grant], normalUsed: false, lastAttack, actionsSinceAttack: 0, ...extra });
+  const r = canReact(st({ attackId: "a1", mode: "ranged", success: true }), { kind: "overkill", attackId: "a1" });
+  assert.deepEqual([r.ok, r.right], [true, "normal"], "77: ok, обычное право");
+  assert.equal(canReact(st({ attackId: "a1", mode: "ranged", success: true }, { actionsSinceAttack: 1 }), { kind: "overkill", attackId: "a1" }).code, "REQUIREMENT", "77: было другое действие");
+  assert.equal(canReact(st({ attackId: "a1", mode: "melee", success: true }), { kind: "overkill", attackId: "a1" }).code, "REQUIREMENT", "77: атака не дистанционная");
+  assert.equal(canReact(st({ attackId: "a1", mode: "ranged", success: false }), { kind: "overkill", attackId: "a1" }).code, "REQUIREMENT", "77: тест атаки провален");
+  assert.equal(canReact({ ownTurn: true, grants: [{ ...grant, ownTurn: undefined }], normalUsed: false, lastAttack: { attackId: "a1", mode: "ranged", success: true }, actionsSinceAttack: 0 }, { kind: "overkill", attackId: "a1" }).code, "OWN_TURN", "77: тот же грант без ownTurn — OWN_TURN");
+  assert.equal(canReact(st({ attackId: "a1", mode: "ranged", success: true }, { normalUsed: true }), { kind: "overkill", attackId: "a1" }).code, "REACTION_SPENT", "77: обычное право потрачено");
+  assert.equal(canReact(st({ attackId: "a1", mode: "ranged", success: true }, { defensiveStance: true }), { kind: "overkill", attackId: "a1" }).reason, "stanceEvasionOnly", "77: стойка — только избегание");
+  assert.throws(() => canReact({ ownTurn: true, grants: [{ kind: "extraAction", id: "overkill", type: "half", subtypes: ["misc"], source: "overkill", ownTurn: true }], normalUsed: false }, { kind: "overkill", attackId: "a1" }), RangeError, "ownTurn у гранта не type 'reaction' — RangeError");
+  assert.throws(() => canReact({ ownTurn: true, grants: [{ kind: "extraAction", id: "overkill", type: "reaction", subtypes: ["misc"], source: "overkill", ownTurn: "yes" }], normalUsed: false }, { kind: "overkill", attackId: "a1" }), RangeError, "ownTurn не boolean — RangeError");
+});
+
+test("OW-COMBAT-ACTIONS п. 3 (D-132, кейс 82): «Контрольный выстрел» вне своего хода — OWN_TURN не проверяется", () => {
+  const grant = { kind: "extraAction", id: "overkill", type: "reaction", subtypes: ["misc"], source: "overkill", ownTurn: true };
+  const st = { ownTurn: false, grants: [grant], normalUsed: false, lastAttack: { attackId: "a2", mode: "ranged", success: true }, actionsSinceAttack: 0 };
+  const r = canReact(st, { kind: "overkill", attackId: "a2" }); // выстрел контроля сектора
+  assert.deepEqual([r.ok, r.right], [true, "normal"], "82: OWN_TURN не проверяется вне хода");
+  assert.equal(canReact({ ...st, lastAttack: { attackId: "a1", mode: "ranged", success: true } }, { kind: "overkill", attackId: "a2" }).code, "REQUIREMENT", "82: attackId не тот");
+  const s2 = spendReaction(st, { kind: "overkill", attackId: "a2" });
+  assert.equal(s2.normalUsed, true, "82: провал теста Восприятия (итог владельца) — право реакции потрачено, dos без изменений");
+});
+
+/* ───────────── п. 12: принуждение галлюцинации (кейсы 72–74, 78–80, 83–92) ───────────── */
+
+test("OW-COMBAT-ACTIONS п. 12 (D-132 «д», D-133): строка 0 «Червь!», held ranged — любой режим; первым; остаток обычный (кейс 72)", () => {
+  const comp = { row: 0, held: "ranged" };
+  ok(turn([SA("ranged", { compelled: true }), H("move")], { compulsion: comp }), "72: остаток бюджета — обычный");
+  has(turn([H("move"), SA("ranged", { compelled: true })], { compulsion: comp }), "COMPULSION", "72: не первое");
+  has(turn([H("move"), H("aim")], { compulsion: comp }), "COMPULSION", "72: нет обязательного");
+  ok(turn([SA("melee", { compelled: true })], { compulsion: comp }), "72: «стреляет … или бьёт» — удар подручным");
+});
+
+test("OW-COMBAT-ACTIONS п. 12 (D-133): строка 3 — full + attack по режиму held; строка 4 — одно перемещающее full (кейс 73)", () => {
+  ok(turn([{ id: "suppressingFire", compelled: true }], { compulsion: { row: 3, held: "ranged" } }), "73: обстрел");
+  has(turn([{ id: "fullAuto", compelled: true }], { compulsion: { row: 3, held: "ranged" } }), "COMPULSION", "73: очередь — частичное");
+  has(turn([SA("ranged", { compelled: true })], { compulsion: { row: 3, held: "ranged" } }), "COMPULSION", "73: стандартная — частичное");
+  has(turn([{ id: "allOut", compelled: true }], { compulsion: { row: 3, held: "ranged" } }), "COMPULSION", "73: ближний бой при дистанционном в руках");
+  ok(turn([{ id: "move", type: "full", compelled: true }], { compulsion: { row: 4 } }), "73: move полным");
+  ok(turn([{ id: "run", compelled: true }], { compulsion: { row: 4 } }), "73: бег");
+  has(turn([{ id: "move", type: "half", compelled: true }, H("move")], { compulsion: { row: 4 } }), "COMPULSION", "73: нужно одно полное");
+  // реакции при строке 4 разрешены (п. 3 без изменений) — уклонение в чужой ход, обычный canReact
+  const st = { ownTurn: false, normalUsed: false, grants: [] };
+  assert.equal(canReact(st, { kind: "evasion", skill: "dodge", attackId: "a1", attackMode: "ranged" }).ok, true, "73: реакция разрешена");
+});
+
+test("OW-COMBAT-ACTIONS п. 12 (D-133): строка 6 — перемещающее; inCover — требования нет; «Невозможность»; RangeError (кейс 74)", () => {
+  ok(turn([{ id: "move", type: "half", compelled: true }, SA("ranged")], { compulsion: { row: 6 } }), "74: move half — перемещающее любого типа");
+  ok(turn([SA("ranged")], { compulsion: { row: 6, inCover: true } }), "74: жертва в укрытии — обязательного нет");
+  ok(turn([H("move")], { compulsion: { row: 3, held: "ranged" }, actionCaps: [{ source: "pinned", cap: "oneHalf" }] }), "74: oneHalf без грантов — full-атак нет, требование не действует");
+  assert.throws(() => turn([H("move", { compelled: true }), H("aim", { compelled: true })], { compulsion: { row: 6 } }), RangeError, "74: compelled у двух действий");
+  assert.throws(() => turn([H("move", { compelled: true })]), RangeError, "74: compelled без compulsion");
+});
+
+test("OW-COMBAT-ACTIONS п. 12 (D-133 «б»): строка 3, held melee/none; без held — RangeError (кейс 78)", () => {
+  ok(turn([{ id: "allOut", compelled: true }], { compulsion: { row: 3, held: "melee" } }), "78");
+  ok(turn([{ id: "calledShot", mode: "melee", compelled: true }], { compulsion: { row: 3, held: "melee" } }), "78: объявленный удар ближний");
+  has(turn([{ id: "stun", compelled: true }], { compulsion: { row: 3, held: "melee" } }), "COMPULSION", "78: оглушение — безуронный приём");
+  has(turn([{ id: "suppressingFire", compelled: true }], { compulsion: { row: 3, held: "melee" } }), "COMPULSION", "78: режим не тот");
+  ok(turn([{ id: "allOut", compelled: true }], { compulsion: { row: 3, held: "none" } }), "78: без оружия — D-133 «б»");
+  assert.throws(() => turn([{ id: "allOut", compelled: true }], { compulsion: { row: 3 } }), RangeError, "78: без held — RangeError");
+});
+
+test("OW-COMBAT-ACTIONS п. 12 (D-133 «а»): строка 0, held none/melee — безоружная melee первой, «Подготовка» после (кейс 79)", () => {
+  const comp = { row: 0, held: "none" };
+  ok(turn([SA("melee", { compelled: true }), { id: "ready", item: "lasgun" }], { compulsion: comp }), "79: безоружная атака первой, остаток — обычный");
+  has(turn([{ id: "ready", item: "lasgun" }, SA("melee", { compelled: true })], { compulsion: comp }), "COMPULSION", "79: не первое");
+  has(turn([SA("ranged", { compelled: true })], { compulsion: comp }), "COMPULSION", "79: режим");
+  has(turn([{ id: "knockDown", compelled: true }], { compulsion: comp }), "COMPULSION", "79: без обычного урона");
+  ok(turn([{ id: "swift", mode: "melee", compelled: true }], { compulsion: { row: 0, held: "melee" } }), "79: swift melee");
+  assert.throws(() => turn([{ id: "standardAttack", compelled: true }], { compulsion: { row: 0, held: "melee" } }), RangeError, "79: byMode без mode — RangeError");
+});
+
+test("OW-COMBAT-ACTIONS п. 12 (D-134): строка 6 — перемещающие id; inCover не boolean; «Невозможность» по actionCaps (кейс 80)", () => {
+  ok(turn([{ id: "run", compelled: true }], { compulsion: { row: 6 } }), "80: бег к укрытию");
+  has(turn([{ id: "charge", compelled: true }], { compulsion: { row: 6 } }), "COMPULSION", "80: атака — не перемещающее");
+  assert.throws(() => turn([H("move")], { compulsion: { row: 6, inCover: "yes" } }), RangeError, "80: inCover не boolean");
+  const caps = [{ source: "pinned", cap: "oneHalf" }];
+  ok(turn([H("move")], { compulsion: { row: 4 }, actionCaps: caps }), "80: строка 4 — full-передвижений под oneHalf нет, не действует");
+  ok(turn([H("move")], { compulsion: { row: 3, held: "ranged" }, actionCaps: caps }), "80: строка 3 — не действует");
+  ok(turn([SA("melee", { compelled: true })], { compulsion: { row: 0, held: "melee" }, actionCaps: caps }), "80: строка 0 — действует (стандартная half), выполнено");
+  ok(turn([{ id: "move", type: "half", compelled: true }], { compulsion: { row: 6 }, actionCaps: caps }), "80: строка 6 — действует, выполнено");
+  // only с cap: CAPPED раньше COMPULSION, требование действует (move half допустим)
+  const r = turn([H("aim")], { compulsion: { row: 6 }, actionCaps: [{ source: "s1", cap: "oneHalf", only: ["move"] }] });
+  has(r, "CAPPED", "80: п. 2a раньше п. 12");
+  has(r, "COMPULSION", "80: требование действует (move half допустим), обязательного нет");
+});
+
+test("OW-COMBAT-ACTIONS п. 12 (D-134): поля приёмов у обязательной атаки строк 3/0 (кейс 83)", () => {
+  has(turn([SA("melee", { grapple: true, compelled: true })], { compulsion: { row: 0, held: "none" } }), "COMPULSION", "83: захват — не удар по ноге");
+  has(turn([SA("melee", { takedown: true, compelled: true })], { compulsion: { row: 0, held: "none" } }), "COMPULSION", "83: нокдаун");
+  ok(turn([SA("melee", { compelled: true })], { compulsion: { row: 0, held: "none" } }), "83: чистая атака");
+  has(turn([{ id: "charge", grapple: true, compelled: true }], { compulsion: { row: 3, held: "melee" } }), "COMPULSION", "83: захват натиском");
+  has(turn([{ id: "charge", replaceAttack: "knockDown", compelled: true }], { compulsion: { row: 3, held: "melee" } }), "COMPULSION", "83: сбивание вместо атаки");
+  ok(turn([{ id: "charge", compelled: true }], { compulsion: { row: 3, held: "melee" } }), "83: натиск");
+});
+
+test("OW-COMBAT-ACTIONS п. 12 (D-134 «г»): строки 4/6 — только перемещающие; standUp не перемещает (кейс 84)", () => {
+  has(turn([{ id: "standUp", compelled: true }], { compulsion: { row: 6 } }), "COMPULSION", "84: не лежит — подъём не перемещение");
+  has(turn([{ id: "manoeuvre", compelled: true }], { compulsion: { row: 6 } }), "COMPULSION", "84: манёвр двигает противника");
+  ok(turn([{ id: "jump", compelled: true }], { compulsion: { row: 6 } }), "84: прыжок");
+  ok(turn([{ id: "tacticalAdvance", compelled: true }], { compulsion: { row: 4 } }), "84");
+  ok(turn([{ id: "disengage", compelled: true }], { compulsion: { row: 4 } }), "84: перемещение подтверждает владелец");
+});
+
+test("OW-COMBAT-ACTIONS п. 12 (D-134 «г»): prone — строка 6 standUp + движение, строка 4 — только подъём (кейс 85)", () => {
+  ok(turn([{ id: "standUp", compelled: true }, H("move")], { compulsion: { row: 6, prone: true } }), "85: подъём, затем движение");
+  has(turn([{ id: "standUp", compelled: true }, H("aim")], { compulsion: { row: 6, prone: true } }), "COMPULSION", "85: после подъёма — движение");
+  has(turn([{ id: "move", type: "half", compelled: true }], { compulsion: { row: 6, prone: true } }), "COMPULSION", "85: сначала подъём");
+  ok(turn([{ id: "standUp", compelled: true }, H("aim")], { compulsion: { row: 4, prone: true } }), "85: строка 4 — остаток обычный");
+  ok(turn([{ id: "standUp", compelled: true }], { compulsion: { row: 4, prone: true } }), "85: только подъём");
+  assert.throws(() => turn([{ id: "standUp", compelled: true }], { compulsion: { row: 6, prone: 1 } }), RangeError, "85: prone не boolean");
+});
+
+test("OW-COMBAT-ACTIONS п. 12 (D-134): «Невозможность» — перебор кандидатов каталога и грантов (кейс 86)", () => {
+  const caps = [{ source: "s1", cap: "none" }];
+  ok(turn([], { compulsion: { row: 0, held: "melee" }, actionCaps: caps }), "86: без грантов — не действует");
+  const g1 = { kind: "typeOverride", id: "standardAttack", type: "free", source: "g1" };
+  has(turn([], { compulsion: { row: 0, held: "melee" }, actionCaps: caps, grants: [g1] }), "COMPULSION", "86: кандидат есть (свободная атака по гранту), обязательного нет");
+  ok(turn([SA("melee", { grant: "g1", compelled: true })], { compulsion: { row: 0, held: "melee" }, actionCaps: caps, grants: [g1] }), "86: обязательное по гранту");
+  assert.throws(() => turn([{ ...SA("melee"), type: "free", compelled: true }], { compulsion: { row: 0, held: "melee" }, actionCaps: caps, grants: [g1] }), RangeError, "86: type ≠ каталожного без ссылки на грант");
+  const g2 = { kind: "extraAction", id: "suppressingFire", type: "full", subtypes: ["attack", "ranged"], outsideBudget: true, source: "g2" };
+  const oc = [{ source: "pinned", cap: "oneHalf" }];
+  has(turn([H("move")], { compulsion: { row: 3, held: "ranged" }, actionCaps: oc, grants: [g2] }), "COMPULSION", "86: внебюджетный обстрел допустим — требование действует");
+  ok(turn([{ id: "suppressingFire", grant: "g2", compelled: true }, H("move")], { compulsion: { row: 3, held: "ranged" }, actionCaps: oc, grants: [g2] }), "86: обязательное — по гранту, вне бюджета");
+});
+
+test("OW-COMBAT-ACTIONS п. 12 (D-135 «а»): строка 6, prone в укрытии — обязательного нет, compelled не проверяется (кейс 88)", () => {
+  const comp = { row: 6, prone: true, inCover: true };
+  ok(turn([], { compulsion: comp }), "88: обязательного нет");
+  ok(turn([{ id: "standUp", compelled: true }], { compulsion: comp }), "88: подъём по выбору, compelled не нарушает");
+  ok(turn([H("aim")], { compulsion: comp }), "88: остаться лёжа");
+});
+
+test("OW-COMBAT-ACTIONS п. 12 (D-135): строка 6 prone вне укрытия — движение, только если ещё допустимо (кейс 89)", () => {
+  has(turn([{ id: "standUp", compelled: true }], { compulsion: { row: 6, prone: true } }), "COMPULSION", "89: движение ещё допустимо");
+  ok(turn([{ id: "standUp", compelled: true }], { compulsion: { row: 6, prone: true }, actionCaps: [{ source: "pinned", cap: "oneHalf" }] }), "89: oneHalf без грантов — достаточно подъёма");
+  const r = turn([{ id: "standUp", compelled: true }, H("move")], { compulsion: { row: 6, prone: true }, actionCaps: [{ source: "pinned", cap: "oneHalf" }] });
+  has(r, "CAPPED", "89: ход [standUp, move] сам нарушает oneHalf");
+  ok(turn([H("move")], { compulsion: { row: 6, prone: true }, actionCaps: [{ source: "s1", cap: "oneHalf", only: ["move"] }] }), "89: подъём недопустим (only) — требование не действует");
+  const g3 = { kind: "extraAction", id: "move", type: "half", subtypes: ["move"], outsideBudget: true, source: "g3" };
+  has(turn([{ id: "standUp", compelled: true }], { compulsion: { row: 6, prone: true }, actionCaps: [{ source: "pinned", cap: "oneHalf" }], grants: [g3] }), "COMPULSION", "89: внебюджетное движение допустимо");
+  ok(turn([{ id: "standUp", compelled: true }, { id: "move", grant: "g3" }], { compulsion: { row: 6, prone: true }, actionCaps: [{ source: "pinned", cap: "oneHalf" }], grants: [g3] }), "89: движение по гранту");
+});
+
+test("OW-COMBAT-ACTIONS п. 12 (D-135): серия «Вихря» — COMPULSION; флаги приёмов false — приёма нет (кейс 90, 91)", () => {
+  const ww = { kind: "whirlwind", source: "w1", maxAttacks: 2, engaged: ["e1", "e2"] };
+  const comp = { row: 0, held: "melee" };
+  has(turn([SA("melee", { whirlwind: true, target: "e1", targetEngaged: true, compelled: true })], { compulsion: comp, grants: [ww] }), "COMPULSION", "90: серия «Вихря» — не удар по ноге");
+  ok(turn([SA("melee", { grapple: false, compelled: true })], { compulsion: comp, grants: [ww] }), "90: false — приёма нет");
+  ok(turn([SA("melee", { takedown: false, compelled: true })], { compulsion: comp }), "91: takedown false");
+  ok(turn([SA("melee", { whirlwind: false, compelled: true })], { compulsion: comp }), "91: whirlwind false");
+  assert.throws(() => turn([{ id: "charge", replaceAttack: false, compelled: true }], { compulsion: { row: 3, held: "melee" } }), RangeError, "91: replaceAttack false — RangeError (п. 2.11)");
+  assert.throws(() => turn([H("move")], { compulsion: { row: 0, held: "melee" }, actionCaps: [{ source: "s1", only: ["move"] }] }), RangeError, "91: элемент без cap — RangeError");
+});
+
+test("OW-COMBAT-ACTIONS п. 12 (D-135): строка 6 prone, подъём по гранту — движение ещё допустимо (кейс 92)", () => {
+  const caps = [{ source: "pinned", cap: "oneHalf" }];
+  ok(turn([{ id: "standUp", compelled: true }], { compulsion: { row: 6, prone: true }, actionCaps: caps }), "92: обычный подъём half исчерпал остаток");
+  const g4 = { kind: "typeOverride", id: "standUp", type: "free", source: "g4" };
+  has(turn([{ id: "standUp", grant: "g4", compelled: true }], { compulsion: { row: 6, prone: true }, actionCaps: caps, grants: [g4] }), "COMPULSION", "92: подъём свободный — move half ещё допустим");
+  ok(turn([{ id: "standUp", grant: "g4", compelled: true }, H("move")], { compulsion: { row: 6, prone: true }, actionCaps: caps, grants: [g4] }), "92: подъём по гранту + движение");
+});
+
+test("OW-COMBAT-ACTIONS п. 12: внезапность — требование не проверяется; CAPPED при внезапности по п. 1", () => {
+  const comp = { row: 3, held: "ranged" };
+  ok(turn([], { compulsion: comp, surprisedThisRound: true }), "внезапный пустой ход — требования нет");
+  assert.deepEqual(codes(turn([H("aim")], { compulsion: comp, surprisedThisRound: true })), ["SURPRISED"], "внезапность — п. 1 раньше п. 12");
 });

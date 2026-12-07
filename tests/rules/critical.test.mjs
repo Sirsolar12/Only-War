@@ -121,3 +121,61 @@ test("OW-COMBAT-CRITICAL: кейс 39 (событие critDamageReceived тол�
     assert.throws(() => resolveHitDamage({ wounds: W(8), n: 4, attack: { kind: "ranged", damageType: "energy", zone: bad } }), RangeError);
   }
 });
+
+/* ───────────── п. 0 шаги 1а/1б: «Багряный медальон», временные раны (D-132, кейсы 44–46) ───────────── */
+
+test("OW-COMBAT-CRITICAL кейс 44 (п. 0, 1а): «Багряный медальон» — первый урон −1 до минимума 0, признак снимается", () => {
+  const atk = { kind: "ranged", damageType: "impact", zone: "body" };
+  // первое попадание n 4: записано 3, медаль сработала
+  const a = resolveHitDamage({ wounds: W(0), n: 4, attack: atk, target: { firstDamageGuard: true } });
+  assert.deepEqual([a.wounds.damage, a.firstDamageGuardUsed, a.received, a.normal], [3, true, 3, 3], "44: записано 3, firstDamageGuardUsed");
+  // второе попадание n 4 (признак снят владельцем): записано 4
+  const b = resolveHitDamage({ wounds: W(3), n: 4, attack: atk });
+  assert.deepEqual([b.wounds.damage, b.firstDamageGuardUsed], [7, undefined], "44: второе попадание — записано 4, признака нет");
+  // медаль, n 0 (не пробил, без гнева): записи нет, медаль не сработала
+  const c = resolveHitDamage({ wounds: W(0), n: 0, attack: atk, target: { firstDamageGuard: true } });
+  assert.deepEqual([c.normal, c.firstDamageGuardUsed, c.received], [0, undefined, 0], "44: n 0 — медаль не срабатывает");
+  // медаль, гнев при dealtTotal 0 → n 1: записи нет, медаль сработала
+  const d = resolveHitDamage({ wounds: W(0), n: 1, attack: atk, target: { firstDamageGuard: true } });
+  assert.deepEqual([d.normal, d.firstDamageGuardUsed, d.received], [0, true, 0], "44: n 1 — съедает медаль, записи нет");
+  // «Долг превыше рассудка»: записи нет — медаль не срабатывает, шаг 1б не действует
+  const e = resolveHitDamage({ wounds: W(5), n: 4, attack: { kind: "other", damageType: "impact", zone: "body" }, target: { firstDamageGuard: true, tempWounds: 2 }, dutyBeyondReason: true });
+  assert.deepEqual([e.wounds.damage, e.firstDamageGuardUsed, e.received, e.absorbed, e.tempWoundsLeft], [5, undefined, 4, 0, 2], "44: dutyBeyondReason — шаги 1а/1б не действуют");
+  assert.throws(() => resolveHitDamage({ wounds: W(0), n: 1, attack: atk, target: { firstDamageGuard: "yes" } }), RangeError, "44: не boolean — RangeError");
+});
+
+test("OW-COMBAT-CRITICAL кейс 45 (п. 0, 1б): временные раны — поглощение до splitDamage, крит. урон не снимают", () => {
+  const atk = { kind: "melee", damageType: "rending", zone: "body" };
+  // tempWounds 3, раны 10/10, крит 2, n 5: поглощено 3, tempWoundsLeft 0, overflow 2 → крит 4, строка 4
+  const a = resolveHitDamage({ wounds: W(10, 2), n: 5, attack: atk, target: { tempWounds: 3 } });
+  assert.deepEqual([a.absorbed, a.tempWoundsLeft, a.overflow, a.wounds.crit, a.effect.row, a.received], [3, 0, 2, 4, 4, 5], "45: поглощено 3 → крит 4");
+  // то же с медалью: n 5 → 4 после медали, поглощено 3, overflow 1 → крит 3
+  const b = resolveHitDamage({ wounds: W(10, 2), n: 5, attack: atk, target: { tempWounds: 3, firstDamageGuard: true } });
+  assert.deepEqual([b.absorbed, b.overflow, b.wounds.crit, b.received], [3, 1, 3, 4], "45: медаль → крит 3");
+  // tempWounds 6, n 4: поглощено 4, tempWoundsLeft 2, записи нет, крит 2
+  const c = resolveHitDamage({ wounds: W(10, 2), n: 4, attack: atk, target: { tempWounds: 6 } });
+  assert.deepEqual([c.absorbed, c.tempWoundsLeft, c.overflow, c.wounds.crit], [4, 2, 0, 2], "45: всё поглощено, крит не изменился");
+  assert.throws(() => resolveHitDamage({ wounds: W(0), n: 1, attack: atk, target: { tempWounds: -1 } }), RangeError, "45: отрицательные — RangeError");
+});
+
+test("OW-COMBAT-CRITICAL кейс 46 (п. 0, D-133 «в»/«г», D-134 «в»): received — n после шагов 1 и 1а, до 1б", () => {
+  const knife = { kind: "melee", streetFightingWeapon: true, damageType: "impact", zone: "body" };
+  // медаль, «Шоковое», n 1: записи нет, received 0 (порог не пройден — теста «Шокового» нет)
+  const a = resolveHitDamage({ wounds: W(0), n: 1, attack: { kind: "melee", damageType: "impact", zone: "body" }, target: { firstDamageGuard: true } });
+  assert.deepEqual([a.normal, a.received, a.firstDamageGuardUsed], [0, 0, true], "46: received 0 после медали");
+  // временные раны 3, n 2: поглощено 2, записи нет, received 2 (порог пройден, хотя записано 0)
+  const b = resolveHitDamage({ wounds: W(0), n: 2, attack: knife, target: { tempWounds: 3 } });
+  assert.deepEqual([b.absorbed, b.normal, b.received, b.tempWoundsLeft], [2, 0, 2, 1], "46: received 2 — поглощённое не вычитается");
+  // медаль и временные раны 3, n 3: медаль → 2, поглощено 2, received 2
+  const c = resolveHitDamage({ wounds: W(0), n: 3, attack: knife, target: { tempWounds: 3, firstDamageGuard: true } });
+  assert.deepEqual([c.normal, c.received, c.absorbed, c.firstDamageGuardUsed], [0, 2, 2, true], "46: медаль → 2, поглощено 2");
+  // нож, гнев → n 1, без медали: записано 1, received 1
+  const d = resolveHitDamage({ wounds: W(0), n: 1, attack: knife });
+  assert.deepEqual([d.normal, d.received], [1, 1], "46: обычная запись");
+  // то же с медалью: записи нет, firstDamageGuardUsed, received 0
+  const e = resolveHitDamage({ wounds: W(0), n: 1, attack: knife, target: { firstDamageGuard: true } });
+  assert.deepEqual([e.normal, e.firstDamageGuardUsed, e.received], [0, true, 0], "46: медаль + гнев");
+  // «Коррозийное» (излишек в n): dealt 1, excess 1 → n 2, медаль, временные раны 1: n 2 → 1, поглощено 1, записи нет, received 1
+  const f = resolveHitDamage({ wounds: W(0), n: 2, attack: knife, target: { tempWounds: 1, firstDamageGuard: true } });
+  assert.deepEqual([f.received, f.absorbed, f.normal, f.firstDamageGuardUsed], [1, 1, 0, true], "46: коррозийный излишек тоже после медали");
+});

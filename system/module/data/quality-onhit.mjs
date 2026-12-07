@@ -67,20 +67,21 @@ export function hitFlag(p = {}) {
 /* ───────────── п. 2: «Калечащее (X)» ───────────── */
 
 /**
- * Наложение «Калечащего» (п. 2): `hit` ∧ `dealt ≥ 1` → состояние `crippled { x, zone, source }` [Ц1]
+ * Наложение «Калечащего» (п. 2): `hit` ∧ `received ≥ 1` (п. 0 — полученный урон после шагов 1 и 1а
+ * конвейера CRITICAL, D-133, D-134 «в») → состояние `crippled { x, zone, source }` [Ц1]
  * с длительностью `firstOf([endOfCombat, untilHealed])`. Одно состояние (D-096 «в»): новый X больше —
  * `x` и `zone` из нового попадания; равный X — `zone` последнего; меньший X ничего не меняет.
  * @rule OW-COMBAT-QUALITY-ONHIT
- * @param {object} p `{ hit, dealt, x, zone, source?, existing? }`
+ * @param {object} p `{ hit, received, x, zone, source?, existing? }`
  * @returns {{crippled: {x: number, zone: string, source: string, duration: object}|null}}
- * @throws {RangeError} `x`/`dealt` не целые, зона неизвестна
+ * @throws {RangeError} `x`/`received` не целые, зона неизвестна
  */
 export function applyCrippled(p = {}) {
   isBool(p.hit, "hit");
-  const dealt = isInt(p.dealt, "dealt", 0);
+  const received = p.hit ? isInt(p.received, "received", 0) : 0; // D-135: у не-hit received не читается
   const x = isInt(p.x, "x", 0);
   if (p.zone !== undefined && !ZONES.has(p.zone)) fail(`неизвестная зона: ${p.zone}`);
-  if (!p.hit || dealt < 1 || x < 1) return { crippled: p.existing ?? null }; // [Ц1] — не наложено
+  if (!p.hit || received < 1 || x < 1) return { crippled: p.existing ?? null }; // [Ц1] — не наложено
   const next = { x, zone: p.zone, source: p.source ?? "weapon", duration: CRIPPLE_DURATION };
   const cur = p.existing;
   if (!cur) return { crippled: next };
@@ -118,36 +119,38 @@ export function crippleTrigger(p = {}) {
 /**
  * Ранящий урон состояния без брони и БВ (пп. 2–3, `woundsDamage`): запись по `OW-COMBAT-CRITICAL`
  * п. 0 с шага 1 (`resolveHitDamage`) — может дать крит. эффект строки. Это не попадание оружием:
- * уклонения и праведного гнева нет (`kind: 'other'`).
+ * уклонения и праведного гнева нет (`kind: 'other'`). Шаги 1а/1б конвейера применяются: медальон
+ * и временные раны передаются через `p.target` («урон» без оговорок, D-132).
  * @rule OW-COMBAT-QUALITY-ONHIT
- * @param {object} p `{ wounds, amount, damageType, zone }`
- * @returns {object} выход `resolveHitDamage` (`{wounds, normal, overflow, critAdded, effect, …}`)
- * @throws {RangeError} раны/зона не по контракту
+ * @param {object} p `{ wounds, amount, damageType, zone, target? }`
+ * @param {object} [p.target] `{ firstDamageGuard?, tempWounds? }` цели (шаги 1а/1б CRITICAL п. 0)
+ * @returns {object} выход `resolveHitDamage` (`{wounds, normal, overflow, critAdded, effect, received, …}`)
+ * @throws {RangeError} раны/зона/шаги 1а–1б не по контракту
  */
 export function applyWoundsDamage(p = {}) {
   isInt(p.amount, "amount", 0);
   if (p.zone !== undefined && !ZONES.has(p.zone)) fail(`неизвестная зона: ${p.zone}`);
-  return resolveHitDamage({ wounds: p.wounds, n: p.amount, attack: { kind: "other", damageType: p.damageType ?? null, zone: p.zone } });
+  return resolveHitDamage({ wounds: p.wounds, n: p.amount, attack: { kind: "other", damageType: p.damageType ?? null, zone: p.zone }, target: p.target });
 }
 
 /* ───────────── п. 3: «Токсичное (X)» ───────────── */
 
 /**
- * «Токсичное (X)» (п. 3): `hit` ∧ `dealt ≥ 1` ∧ `toxin ∉ immune` → тест Выносливости `−10·X` [Ц2]
+ * «Токсичное (X)» (п. 3): `hit` ∧ `received ≥ 1` (п. 0, D-133) ∧ `toxin ∉ immune` → тест Выносливости `−10·X` [Ц2]
  * (мод. владельцев — `mods`; предел ±60 — D-016 внутри `testTarget`). Провал → `woundsDamage`
  * `1к10` без брони и БВ типом оружия в зону попадания; праведного гнева от этой к10 нет.
  * `toxicOverride` — замена доп. урона/доп. эффекты из профиля существа [Ц2].
  * @rule OW-COMBAT-QUALITY-ONHIT
- * @param {object} p `{ hit, dealt, x, t, immune?, mods?, roll, damageRoll?, wounds?, damageType?, zone?, toxicOverride? }`
+ * @param {object} p `{ hit, received, x, t, immune?, mods?, roll, damageRoll?, wounds?, damageType?, zone?, toxicOverride? }`
  * @returns {{applied: boolean, immune?: boolean, test?: object, wounds?: object, effect?: object|null, extraDamage?: number, effects?: object[]}}
  * @throws {RangeError} вход не по контракту
  */
 export function toxicHit(p = {}) {
   isBool(p.hit, "hit");
-  const dealt = isInt(p.dealt, "dealt", 0);
+  const received = p.hit ? isInt(p.received, "received", 0) : 0; // D-135: у не-hit received не читается
   const x = isInt(p.x, "x", 0);
   if (p.zone !== undefined && !ZONES.has(p.zone)) fail(`неизвестная зона: ${p.zone}`);
-  if (!p.hit || dealt < 1) return { applied: false }; // [Ц2]: только попадание с уроном ≥ 1 (D-096 «д»)
+  if (!p.hit || received < 1) return { applied: false }; // [Ц2]: только попадание с полученным уроном ≥ 1 (D-133, D-134 «в»)
   if ((p.immune ?? []).includes("toxin")) return { applied: false, immune: true }; // [Ц11] «Демоническое»
   const target = testTarget(p.t, [-10 * x, ...modValues(p.mods)]).target;
   const test = resolveRolledTest(p.roll, target);
@@ -349,17 +352,19 @@ export function concussiveHit(p = {}) {
 }
 
 /**
- * «Шоковое» (п. 7): `hit` ∧ `dealt ≥ 1` ∧ `stun ∉ immune` → средний (+0) тест Выносливости [Ц7];
- * провал → `stun { duration: rounds(dof) }`. Каждое попадание — отдельный тест (D-096 «д»).
+ * «Шоковое» (п. 7): `hit` ∧ `received ≥ 1` (п. 0 — полученный урон после шагов 1 и 1а конвейера
+ * CRITICAL, до поглощения временными ранами; D-133 «в»/«г», D-134 «в») ∧ `stun ∉ immune` → средний
+ * (+0) тест Выносливости [Ц7]; провал → `stun { duration: rounds(dof) }`. Каждое попадание —
+ * отдельный тест (D-096 «д»).
  * @rule OW-COMBAT-QUALITY-ONHIT
- * @param {object} p `{ hit, dealt, t, immune?, mods?, roll }`
+ * @param {object} p `{ hit, received, t, immune?, mods?, roll }`
  * @returns {{applied: boolean, test?: object, stun?: object}}
  * @throws {RangeError} вход не по контракту
  */
 export function shockingHit(p = {}) {
   isBool(p.hit, "hit");
-  const dealt = isInt(p.dealt, "dealt", 0);
-  if (!p.hit || dealt < 1) return { applied: false }; // [Ц7]: только при уроне ≥ 1 (D-096 «д»)
+  const received = p.hit ? isInt(p.received, "received", 0) : 0; // D-135: у не-hit received не читается
+  if (!p.hit || received < 1) return { applied: false }; // [Ц7]: только при полученном уроне ≥ 1 (D-133)
   if ((p.immune ?? []).includes("stun")) return { applied: false, immune: true }; // [Ц12]
   const target = testTarget(p.t, [0, ...modValues(p.mods)]).target;
   const test = resolveRolledTest(p.roll, target);
@@ -458,17 +463,24 @@ const isDeathEffect = (e) => e?.kind === "death";
  * (мёртвым состояния не нужны). Особенности — по пп. 2–8: «Калечащее» (наложение состояния),
  * «Токсичное», «Огненное», «Галлюциногенное», «Оглушающее», «Шоковое», «Опутывающее».
  * «Освященное» (п. 9) — не пост-уронный эффект: флаг передаётся до шага 1 вызывающей стороной.
- * `ctx.dealt` — фактический урон попадания: обязателен, когда задана особенность с порогом
- * «dealt ≥ 1» (`crippling`, `toxic`, `shocking`, `concussive` — Q-188 O1); без него — `RangeError`
- * (порог считается по dealt, а не по броску урона `n`).
+ * `ctx.received` (D-134 «в»; ревью Q-203 B7, Q-204 B5) — полученный урон этого попадания от
+ * `OW-COMBAT-CRITICAL` п. 0 (`n` после шагов 1 и 1а, до поглощения временными ранами): порог
+ * пп. 2, 3, 7 — обязателен (целое ≥ 0) при `crippling`, `toxic` или `shocking` у **достигшего**
+ * попадания (`hit`), у не-hit не читается (D-135); иначе `RangeError`. Если урон записывается здесь
+ * (`ctx.wounds` + `ctx.n`), шаги 1а/1б выполняет внутренний конвейер (`ctx.target` — медальон и
+ * временные раны), и `received` берётся из него. Из `dealt` и флагов не выводится.
+ * `ctx.dealt` — фактический урон после брони и БВ: обязателен только для «Оглушающего» с порогом
+ * «dealt ≥ 1» (`concussive` — Q-188 O1); без него — `RangeError`.
  * @rule OW-COMBAT-QUALITY-ONHIT
- * @param {object} ctx `{ hit, zone, damageType, wounds?, n?, dealt?, applicationId?,
+ * @param {object} ctx `{ hit, zone, damageType, wounds?, n?, received?, target?, dealt?, applicationId?,
  *   features: {crippling?: {x, source?}, toxic?: {x, roll, damageRoll?, toxicOverride?},
  *   flame?: {t, roll?, autoIgnite?, burning?, source?, mods?}, hallucinogenic?: {x, roll, …},
  *   concussive?: {x, dealt, sb, roll}, shocking?: {roll}, snare?: {x, roll, source?}},
  *   t, immune?, mods?, ...}` — характеристики цели (`t` — текущая, с учётом модификаторов);
+ *   `target` — `{ firstDamageGuard?, tempWounds? }` для внутреннего конвейера записи;
  *   `t` корректируется усталостью крит. эффекта строки (п. 1, кейс 28m)
- * @returns {object} запись урона, эффекты крита и результаты каждого теста
+ * @returns {object} запись урона, эффекты крита и результаты каждого теста; `received` —
+ * полученный урон внутреннего конвейера записи (есть при `wounds` + `n`)
  * @throws {RangeError} вход не по контракту
  */
 export function applyOnHit(ctx = {}) {
@@ -478,9 +490,13 @@ export function applyOnHit(ctx = {}) {
   isInt(ctx.n ?? 0, "n", 0);
   let t = isInt(ctx.t, "t", -10000, 10000);
   const immune = ctx.immune ?? [];
+  let recReceived; // received из внутреннего конвейера записи (шаги 1/1а/1б CRITICAL п. 0)
   if (ctx.wounds && ctx.n !== undefined) {
-    // шаг 1: урон записывается (OW-CHAR-WOUNDS, CRITICAL п. 0), включая крит. эффект строки
-    const rec = resolveHitDamage({ wounds: ctx.wounds, n: ctx.n, attack: { kind: ctx.attackKind ?? "other", damageType: ctx.damageType, zone: ctx.zone } });
+    // шаг 1: урон записывается (OW-CHAR-WOUNDS, CRITICAL п. 0), включая крит. эффект строки; шаги 1а/1б —
+    // медальон и временные раны цели (D-132), выход received — порог пп. 2, 3, 7 (D-134 «в»)
+    const rec = resolveHitDamage({ wounds: ctx.wounds, n: ctx.n, attack: { kind: ctx.attackKind ?? "other", damageType: ctx.damageType, zone: ctx.zone }, target: ctx.target });
+    recReceived = rec.received;
+    out.received = rec.received;
     out.recorded = { normal: rec.normal, overflow: rec.overflow, critAdded: rec.critAdded };
     out.wounds = rec.wounds;
     if (rec.effect) {
@@ -493,10 +509,17 @@ export function applyOnHit(ctx = {}) {
     }
   }
   const f = ctx.features ?? {};
-  const reqDealt = () => isInt(ctx.dealt, "dealt", 0); // Q-188 O1: порог «dealt ≥ 1» — dealt обязателен, fallback на n убран
-  if (f.crippling !== undefined) out.crippled = applyCrippled({ hit, dealt: reqDealt(), x: f.crippling.x, zone: ctx.zone, source: f.crippling.source, existing: ctx.existingCrippled }).crippled;
+  const reqDealt = () => isInt(ctx.dealt, "dealt", 0); // Q-188 O1: порог «dealt ≥ 1» «Оглушающего» — dealt обязателен
+  // D-134 «в»: порог пп. 2, 3, 7 — вход received от CRITICAL п. 0 (или выход внутреннего шага записи);
+  // обязателен при достигшем попадании (hit), у не-hit не читается (D-135)
+  const reqReceived = () => {
+    if (ctx.received !== undefined) return isInt(ctx.received, "received", 0);
+    if (recReceived !== undefined) return recReceived;
+    return fail("received обязателен (порог полученного урона пп. 2/3/7, D-134 «в»)");
+  };
+  if (f.crippling !== undefined) out.crippled = applyCrippled({ hit, received: reqReceived(), x: f.crippling.x, zone: ctx.zone, source: f.crippling.source, existing: ctx.existingCrippled }).crippled;
   if (f.toxic !== undefined) {
-    out.toxic = toxicHit({ hit, dealt: reqDealt(), x: f.toxic.x, t, immune, mods: ctx.mods, roll: f.toxic.roll, damageRoll: f.toxic.damageRoll, wounds: ctx.wounds, damageType: ctx.damageType, zone: ctx.zone, toxicOverride: f.toxic.toxicOverride });
+    out.toxic = toxicHit({ hit, received: reqReceived(), x: f.toxic.x, t, immune, mods: ctx.mods, roll: f.toxic.roll, damageRoll: f.toxic.damageRoll, wounds: ctx.wounds, damageType: ctx.damageType, zone: ctx.zone, toxicOverride: f.toxic.toxicOverride });
     if (out.toxic.applied && out.toxic.wounds && out.toxic.effect) {
       // крит. эффект доп. урона «Токсичного»: усталость — до пп. 4–7; смерть — остальные тесты не проводятся
       const effects = critRowEffects({ tableId: out.toxic.effect.tableId, row: out.toxic.effect.row, applicationId: ctx.applicationId ?? "onhit-toxic" }, { zone: out.toxic.zone ?? ctx.zone });
@@ -511,7 +534,7 @@ export function applyOnHit(ctx = {}) {
   if (f.flame?.vehicle === true) out.vehicleFireTest = vehicleFireTest({ hit, flame: true, armourFacing: f.flame.armourFacing }).vehicleFireTest;
   if (f.hallucinogenic !== undefined) out.hallucinogenic = hallucinogenicHit({ hit, x: f.hallucinogenic.x, t, immune, mods: ctx.mods, breathing: f.hallucinogenic.breathing, quality: f.hallucinogenic.quality, hitGas: f.hallucinogenic.hitGas, roll: f.hallucinogenic.roll, rerollRoll: f.hallucinogenic.rerollRoll, tableRoll: f.hallucinogenic.tableRoll, existingHallucination: f.hallucinogenic.existingHallucination, stateId: f.hallucinogenic.stateId });
   if (f.concussive !== undefined) out.concussive = concussiveHit({ hit, x: f.concussive.x, dealt: f.concussive.dealt ?? reqDealt(), sb: f.concussive.sb, t, immune, mods: ctx.mods, roll: f.concussive.roll });
-  if (f.shocking !== undefined) out.shocking = shockingHit({ hit, dealt: f.shocking.dealt ?? reqDealt(), t, immune, mods: ctx.mods, roll: f.shocking.roll });
+  if (f.shocking !== undefined) out.shocking = shockingHit({ hit, received: reqReceived(), t, immune, mods: ctx.mods, roll: f.shocking.roll });
   if (f.snare !== undefined) out.snare = snareHit({ hit, x: f.snare.x, ag: f.snare.ag ?? t, immune, mods: ctx.mods, roll: f.snare.roll, existingImmobilised: f.snare.existingImmobilised, source: f.snare.source });
   return out;
 }
