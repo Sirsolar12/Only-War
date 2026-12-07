@@ -1,16 +1,17 @@
 
 
-## Q-200 · открыта
+## Q-201 · открыта
 - Тип: короткая проверка правок карточек
-- Карточка: `rules-spec/08-combat/OW-COMBAT-ORDERS.md` (и ещё: `AMMO`, `CONDITIONS`, `CIRCUMSTANCES`, `FATIGUE`, `FIRE`)
-- Снимок: `7e9c758c`
-- Отчёт: `rules-spec/digests/2026-12-07-q199-fix-review-7e9c758c.md`
+- Карточка: `rules-spec/08-combat/OW-COMBAT-AMMO.md` (и ещё: `ORDERS`)
+- Снимок: `fd83df5f`
+- Отчёт: `rules-spec/digests/2026-12-07-q200-fix-review-fd83df5f.md`
 
 ### Задание
-**Повторная проверка (объём: исправления по Q-199)** — `git show 7e9c758c -- rules-spec/08-combat/` и отчёт `rules-spec/digests/2026-12-07-servitors-d130-review-c2b0d6c0.md`; решение D-131 (`.agents/DECISIONS.md`).
-1. ORDERS B1–B3: модели `multitask`, `mining`, без класса; корпус только у боевых и стрелковых; рабочий — запрет любого атакующего исполнения [Ц28] (7f); `order.servitors` — директива модели **или** прямое указание (7c2); неизменяемая запись группы хода, журнал только принятых, `RangeError` при смене `order.id`/`max` (7g); 7a пересчитан со стандартной атакой.
-2. AMMO B4–B6 и D-131 «а»: ветвь «г» п. 4 (`sharedCompleted`, тот же `item`); `n = 0`/`null`; порядок событий; прерывание как длительное действие персонажа; кейсы 30–30e пересчитать.
-3. D-131 «б»: CONDITIONS п. 2 и CIRCUMSTANCES п. 4.3 (`self.blind`), кейсы 2g, 2h, 35d; FATIGUE O3; FIRE O4.
+**Повторная проверка (объём: исправления по Q-200)** — `git show fd83df5f -- rules-spec/08-combat/` и отчёт `rules-spec/digests/2026-12-07-q199-fix-review-7e9c758c.md`. CONDITIONS, CIRCUMSTANCES, FATIGUE, FIRE — PASS в Q-200, не перепроверять.
+1. AMMO п. 4а B1: завершающий вклад товарища только после вклада персонажа в этом ходу (`PC_CONTRIBUTION_REQUIRED`), согласованность с D-131 «а»; кейсы 30a, 30f.
+2. AMMO B2: приоритет `RangeError` повтора гранта (ACTIONS п. 2.0) и `SAME_HALF` (п. 3) без изменения ACTIONS; отклонённая попытка ничего не меняет; кейс 30g.
+3. AMMO B3: вклады `loader` не идут в ветвь «а» п. 4, `sharedCompleted` одноразовый, непригодный магазин; кейс 30h.
+4. ORDERS B4: допуск любой применимой директивы, включая универсальные (`08 Директивы сервиторов.md`), кейс 7c3; формулировка `praetorian: true`.
 - **Вердикт — по каждой карточке отдельно.** Статусы не менять.
 - **Решения:** D-013…D-131 — правила.
 
