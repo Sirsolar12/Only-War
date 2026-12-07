@@ -3,7 +3,7 @@ id: OW-COMBAT-FATIGUE
 title: Усталость
 status: implemented
 phase: 1
-verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03"
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03 + Q-199 → Q-200 → Q-201 / правки D-130, D-131, PASS на fd83df5f, 2026-12-07"
 code: [system/module/data/fatigue.mjs]
 tests: [tests/rules/character.test.mjs]
 keywords: [снятие усталости, усталости сверх, усталый, усталого, хоть один уровень усталости]

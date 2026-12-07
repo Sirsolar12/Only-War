@@ -3,7 +3,7 @@ id: OW-COMBAT-FIRE
 title: Состояние «Огонь» — возгорание, урон горения, тест Силы Воли, сбивание пламени
 status: implemented
 phase: 4
-verified_by: "независимый проверяющий (Arena Agent Mode), Q-160 / закрывающее ревью, PASS на ebe543d, 2026-12-06"
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-160 / закрывающее ревью, PASS на ebe543d, 2026-12-06 + Q-199 → Q-200 → Q-201 / правки D-130, D-131, PASS на fd83df5f, 2026-12-07"
 code: [system/module/data/fire.mjs]
 tests: [tests/rules/fire.test.mjs]
 depends: [OW-COMBAT-CRITICAL, OW-COMBAT-ARMOUR, OW-COMBAT-FATIGUE, OW-COMBAT-ACTIONS, OW-COMBAT-QUALITY-ONHIT, OW-CHAR-WOUNDS, OW-CORE-DIFFICULTY]

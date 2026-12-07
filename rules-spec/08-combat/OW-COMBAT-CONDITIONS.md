@@ -3,7 +3,7 @@ id: OW-COMBAT-CONDITIONS
 title: Состояния персонажа — кровотечение, слепота, глухота, бесполезные конечности, ампутация, падение, удушье, вакуум
 status: implemented
 phase: 4
-verified_by: "независимый проверяющий (Arena Agent Mode), Q-146 / повторное ревью (цепочка Q-131 → Q-138 → Q-141 → Q-145 → Q-146), PASS на d712006, 2026-12-06"
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-146 / повторное ревью (цепочка Q-131 → Q-138 → Q-141 → Q-145 → Q-146), PASS на d712006, 2026-12-06 + Q-199 → Q-200 → Q-201 / правки D-130, D-131, PASS на fd83df5f, 2026-12-07"
 code: [system/module/data/conditions.mjs]
 tests: [tests/rules/conditions.test.mjs]
 depends: [OW-COMBAT-CRITICAL, OW-COMBAT-FATIGUE, OW-COMBAT-FIRE, OW-COMBAT-ARMOUR, OW-COMBAT-HIT-LOCATION, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-EVASION, OW-COMBAT-ACTIONS, OW-CHAR-WOUNDS, OW-CORE-AUTO-SUCCESS-FAILURE, OW-CORE-DIFFICULTY, OW-CORE-MOVEMENT, OW-CORE-UNNATURAL]

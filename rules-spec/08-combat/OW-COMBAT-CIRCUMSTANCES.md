@@ -3,7 +3,7 @@ id: OW-COMBAT-CIRCUMSTANCES
 title: Боевые условия — полосы дистанции, допустимость атаки, вовлечённость, модификаторы условий к тестам ББ/ДБ/избегания, беспомощная цель
 status: implemented
 phase: 4
-verified_by: "независимый проверяющий (Arena Agent Mode), Q-062 / ревью 4, PASS на c180a75, 2026-12-05"
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-062 / ревью 4, PASS на c180a75, 2026-12-05 + Q-199 → Q-200 → Q-201 / правки D-130, D-131, PASS на fd83df5f, 2026-12-07"
 code: [system/module/data/circumstances.mjs]
 tests: [tests/rules/circumstances.test.mjs]
 depends: [OW-CORE-DIFFICULTY, OW-CORE-AUTO-SUCCESS-FAILURE, OW-COMBAT-ACTIONS, OW-COMBAT-DAMAGE, OW-COMBAT-EVASION, OW-COMBAT-MANOEUVRES, OW-COMBAT-UNARMED-GRAPPLE, OW-COMBAT-SUPPRESSION, OW-COMBAT-TWO-WEAPON, OW-COMBAT-ARMOUR]
