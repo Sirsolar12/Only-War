@@ -3,7 +3,7 @@ id: OW-COMBAT-UNARMED-GRAPPLE
 title: Бой без оружия и захват — безоружная атака, природное оружие, захват и действия в нём
 status: implemented
 phase: 4
-verified_by: "независимый проверяющий (Arena Agent Mode), Q-044 / ревью 5, PASS_WITH_NOTES (косметика — B-008) на e289aa2, 2026-12-05"
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-044 / ревью 5, PASS_WITH_NOTES (косметика — B-008) на e289aa2, 2026-12-05 + Q-204 / правки D-133, PASS на 1135eea8, 2026-12-07"
 code: [system/module/data/unarmed-grapple.mjs]
 tests: [tests/rules/unarmed-grapple.test.mjs]
 depends: [OW-CORE-OPPOSED, OW-CORE-ASSIST, OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-CORE-MOVEMENT, OW-COMBAT-ACTIONS, OW-COMBAT-EVASION, OW-COMBAT-DOUBLES-COMRADE, OW-COMBAT-DAMAGE, OW-COMBAT-ARMOUR, OW-COMBAT-RIGHTEOUS-FURY, OW-COMBAT-FATIGUE, OW-COMBAT-MANOEUVRES]

@@ -3,7 +3,7 @@ id: OW-COMBAT-DOUBLES-COMRADE
 title: Дубль при атаке — попадание в товарища цели
 status: implemented
 phase: 8
-verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03 + Q-203 / правки D-132, PASS на 7b765b2e (рекомендация — кейс 27 → Q-204), 2026-12-07"
+verified_by: "независимый проверяющий (Arena Agent Mode), 2026-12-03 + Q-203 / правки D-132, PASS на 7b765b2e (рекомендация — кейс 27 → Q-204), 2026-12-07 + Q-204 / кейс 27, PASS на 1135eea8, 2026-12-07"
 code: [system/module/data/doubles-comrade.mjs]
 tests: [tests/rules/doubles-comrade.test.mjs]
 keywords: [дубль]
