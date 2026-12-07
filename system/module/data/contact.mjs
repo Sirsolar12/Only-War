@@ -153,8 +153,10 @@ export function directTarget(p = {}) {
  * @param {boolean} [p.solidBarrier=false] твёрдая преграда (п. 1)
  * @param {Array<{source: string, range: number}>} [p.rangeMods=[]] радиусы владельцев (п. 1)
  * @param {boolean} [p.gmControlled=false] Мастер управляет товарищем (п. 5)
- * @param {{state?: string, turn?: object}} p.comrade товарищ; `state` — обязателен при
- *   `moveId === 'run'` (Q-190 B5); `turn` — уже потраченные им действия этого хода
+ * @param {{state?: string, runDespiteWounds?: 'scene', turn?: object}} p.comrade товарищ; `state` —
+ *   обязателен при `moveId === 'run'` без гранта (Q-190 B5); `runDespiteWounds: 'scene'` — грант
+ *   «Через „не могу“!» [Ц35] (D-130 «б»): раненый следует за «Бегом», состояние не меняется;
+ *   `turn` — уже потраченные им действия этого хода
  *   (`{ actions, grants?, sustain?, actionCaps? }`, вход `validateTurn` `OW-COMBAT-ACTIONS`)
  * @returns {{ok: boolean, code?: "NOT_IN_CONTACT"|"GM_CONTROLLED"|"COMRADE_WOUNDED"|"SAME_HALF"|"COMRADE_NO_ACTIONS"|"FOLLOW_END_OUT_OF_RANGE",
  *   action?: {id: "followMove", type: "half"}}} при `ok` — потраченное действие товарища (добавить в `comrade.turn.actions`);
@@ -174,8 +176,13 @@ export function followMove(p = {}) {
   // данных не должен обходить запрет); набор состояний — копия ORDERS п. 7 (импорт orders.mjs в contact.mjs
   // недопустим — цикл зависимостей)
   if (p.moveId === "run") {
-    if (typeof comrade.state !== "string" || comrade.state.length === 0) fail("comrade.state обязателен при moveId 'run' (D-129 «б», Q-190 B5)");
-    if (comrade.state === "wounded" || comrade.state === "heavilyWounded") return { ok: false, code: "COMRADE_WOUNDED" }; // отстаёт
+    // «Через „не могу“!» [Ц35]: грант runDespiteWounds: 'scene' снимает запрет (D-130 «б») — копия
+    // canRun (ORDERS п. 7; импорт orders.mjs недопустим — цикл, ревью кода Q-194 O2)
+    if (comrade.runDespiteWounds !== undefined && comrade.runDespiteWounds !== "scene") fail(`comrade.runDespiteWounds: ${comrade.runDespiteWounds} ('scene' или поле отсутствует)`);
+    if (comrade.runDespiteWounds !== "scene") {
+      if (typeof comrade.state !== "string" || comrade.state.length === 0) fail("comrade.state обязателен при moveId 'run' (D-129 «б», Q-190 B5)");
+      if (comrade.state === "wounded" || comrade.state === "heavilyWounded") return { ok: false, code: "COMRADE_WOUNDED" }; // отстаёт
+    }
   }
   const turn = comrade.turn ?? { actions: [] };
   if (!Array.isArray(turn.actions)) fail(`comrade.turn.actions — массив: ${turn.actions}`);

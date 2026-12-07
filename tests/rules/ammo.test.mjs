@@ -8,7 +8,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  ammoCost, resolveAmmoDraw, thrownAmmo, reloadHalf, reload, applyClearJam,
+  ammoCost, resolveAmmoDraw, thrownAmmo, reloadHalf, reload, applyClearJam, loaderReload, loaderReset,
   maximalShot, rechargeStatus, powerProfile, rechargeInFire, rechargeFromSource,
   fireChargedTraitChanges, integratedConnect, integratedDisconnect, integratedJamLoss,
 } from "../../system/module/data/ammo.mjs";
@@ -415,4 +415,105 @@ test("OW-COMBAT-AMMO Q-175 B1: компенсация уходом и «Уско
   // шаг 4 тоже ставит source
   const rr = reloadHalf({ weapon: { id: "штурмовой", reload: "full" }, rapidReload: true });
   assert.deepEqual(rr.grant, { kind: "typeOverride", id: "reload", item: "штурмовой", type: "half", source: "rapidReload" }, "B1: шаг 4 — источник «Быстрая»");
+});
+
+/* ───────────── п. 4а: общая перезарядка «Заряжающего» (кейсы 30–30h; D-130 «в», D-131 «а», Q-201 O1–O3) ───────────── */
+
+test("OW-COMBAT-AMMO кейс 30: мультимельта left 2 — вклады персонажа и товарища → sharedCompleted [Ц23]", () => {
+  const s = loaderReload({ action: { contributor: "pc", type: "half" }, item: "мультимельта", counter: null, turn: 1, n: 2 });
+  assert.deepEqual(s.counter, { item: "мультимельта", left: 1, pcTurn: 1 }, "30: вклад персонажа списан, счётчик заведён");
+  assert.deepEqual(s.grant, { kind: "typeOverride", id: "reload", item: "мультимельта", type: "half", source: "loader" }, "30: грант вкладчику");
+  const d = loaderReload({ action: { contributor: "comrade", type: "half" }, item: "мультимельта", counter: s.counter, turn: 1, loader: { inContact: true } });
+  assert.equal(d.ok, true);
+  assert.equal(d.counter, null, "30: счётчик удалён");
+  assert.deepEqual(d.signal, { kind: "sharedCompleted", item: "мультимельта" }, "30: один сигнал → смена по п. 4 ветвь «г»");
+});
+
+test("OW-COMBAT-AMMO кейс 30a: лазпушка n 4 — ход 1 (вклады, сброс/сохранение), ход 2 — завершение (D-131 «а», Q-200 B2)", () => {
+  const s = loaderReload({ action: { contributor: "pc", type: "half" }, item: "лазпушка", counter: null, turn: 1, n: 4 });
+  const c = loaderReload({ action: { contributor: "comrade", type: "full" }, item: "лазпушка", counter: s.counter, turn: 1, loader: { inContact: true } });
+  assert.deepEqual(c.counter, { item: "лазпушка", left: 1, pcTurn: 1 }, "30a: 4 − 1 − 2 = 1");
+  // в ходу 1 персонаж совершает move (half) — другое не-свободное действие → сброс
+  const r1 = loaderReset({ counter: c.counter, trigger: "pcAction" });
+  assert.deepEqual(r1, { reset: true, counter: null }, "30a: прерывание — прогресс потерян");
+  // альтернатива: ход 1 заканчивается без иных действий — left 1 сохраняется; ход 2 персонаж half → 0
+  const keep = loaderReset({ counter: c.counter, trigger: "turnEnd", turn: 1 });
+  assert.deepEqual(keep, { reset: false, counter: c.counter }, "30a: персонаж вложил в этом ходу — счётчик жив");
+  const t2 = loaderReload({ action: { contributor: "pc", type: "half" }, item: "лазпушка", counter: c.counter, turn: 2 });
+  assert.equal(t2.counter, null, "30a: ход 2 — завершение персонажем");
+  assert.deepEqual(t2.signal, { kind: "sharedCompleted", item: "лазпушка" }, "30a: sharedCompleted");
+});
+
+test("OW-COMBAT-AMMO кейс 30b: left 1 — вклад full → RangeError; товарищ вне контакта → NOT_IN_CONTACT, вклад не принят", () => {
+  const counter = { item: "лазпушка", left: 1, pcTurn: 1 };
+  assert.throws(() => loaderReload({ action: { contributor: "pc", type: "full" }, item: "лазпушка", counter, turn: 2 }), RangeError, "30b: вклад больше left");
+  const out = loaderReload({ action: { contributor: "comrade", type: "half" }, item: "лазпушка", counter, turn: 2, loader: { inContact: false } });
+  assert.deepEqual(out, { ok: false, code: "NOT_IN_CONTACT" }, "30b: вклад не принят");
+  const dead = loaderReload({ action: { contributor: "comrade", type: "half" }, item: "лазпушка", counter, turn: 2, loader: { inContact: true, dead: true } });
+  assert.deepEqual(dead, { ok: false, code: "COMRADE_DEAD" }, "30b: мёртвый товарищ");
+});
+
+test("OW-COMBAT-AMMO кейс 30c: ход 2 — только товарищ вкладывает; конец хода — сброс (D-131 «а»)", () => {
+  const counter = { item: "лазпушка", left: 2, pcTurn: 1 };
+  const c = loaderReload({ action: { contributor: "comrade", type: "half" }, item: "лазпушка", counter, turn: 2, loader: { inContact: true } });
+  assert.deepEqual(c.counter, { item: "лазпушка", left: 1, pcTurn: 1 }, "30c: вклад товарища принят (не завершающий)");
+  const e = loaderReset({ counter: c.counter, trigger: "turnEnd", turn: 2 });
+  assert.deepEqual(e, { reset: true, counter: null }, "30c: конец хода без вклада персонажа — сброс");
+});
+
+test("OW-COMBAT-AMMO кейс 30f: left 1 — завершающий вклад товарища до вклада персонажа → PC_CONTRIBUTION_REQUIRED (Q-200 B1, Q-201 O1)", () => {
+  const counter = { item: "лазпушка", left: 1, pcTurn: 1 };
+  const refused = loaderReload({ action: { contributor: "comrade", type: "half" }, item: "лазпушка", counter, turn: 2, loader: { inContact: true } });
+  assert.deepEqual(refused, { ok: false, code: "PC_CONTRIBUTION_REQUIRED" }, "30f: left 1, персонаж не вложил в ходу 2");
+  assert.deepEqual(counter, { item: "лазпушка", left: 1, pcTurn: 1 }, "30f: счётчик не менялся, сигнала нет");
+  const pc = loaderReload({ action: { contributor: "pc", type: "half" }, item: "лазпушка", counter, turn: 2 });
+  assert.equal(pc.counter, null, "30f: отдельное завершение персонажем");
+  const counter2 = { item: "лазпушка", left: 2, pcTurn: 1 };
+  const a = loaderReload({ action: { contributor: "pc", type: "half" }, item: "лазпушка", counter: counter2, turn: 2 });
+  const b = loaderReload({ action: { contributor: "comrade", type: "half" }, item: "лазпушка", counter: a.counter, turn: 2, loader: { inContact: true } });
+  assert.equal(b.ok, true, "30f: вариант left 2 — персонаж вложил, товарищ завершает");
+  assert.deepEqual(b.signal, { kind: "sharedCompleted", item: "лазпушка" }, "30f: sharedCompleted");
+});
+
+test("OW-COMBAT-AMMO кейс 30g: грант loader — один на исполнителя и ход: повтор RangeError (п. 2.0), два reload — SAME_HALF (п. 3)", () => {
+  const g = { kind: "typeOverride", id: "reload", item: "мультимельта", type: "half", source: "loader" };
+  assert.throws(() => validateTurn({ actions: [{ id: "reload", item: "мультимельта", grant: "loader" }, { id: "reload", item: "мультимельта", grant: "loader" }], grants: [g] }),
+    RangeError, "30g: повторная ссылка на тот же грант — RangeError ACTIONS п. 2.0");
+  const g2 = { kind: "typeOverride", id: "reload", item: "лазган", type: "half", source: "loader" };
+  const r = validateTurn({ actions: [{ id: "reload", item: "лазган", grant: "loader" }, { id: "reload", item: "автоган", type: "half" }], grants: [g2] });
+  assert.deepEqual(r.errors.map((e) => e.code), ["SAME_HALF"], "30g: вклад loader + обычная half-перезарядка — SAME_HALF (ACTIONS без изменений)");
+});
+
+test("OW-COMBAT-AMMO кейс 30e: sharedCompleted при extended — смена / EMPTY / другой item — NO_SIGNAL (Q-199 B4)", () => {
+  const weapon = { id: "лазпушка", accepts: ["lasHeavy"], loadedMag: null };
+  const good = reload({ weapon, mag: mag("m", "lasHeavy", 20, 20), type: "extended", signal: { kind: "sharedCompleted", item: "лазпушка" } });
+  assert.deepEqual(good, { ok: true, loadedMag: "m", previousId: null }, "30e: подходящий магазин — сменён");
+  const empty = reload({ weapon: { id: "лазпушка", accepts: ["lasHeavy"], loadedMag: "old" }, mag: mag("e", "lasHeavy", 0, 20), type: "extended", signal: { kind: "sharedCompleted", item: "лазпушка" } });
+  assert.deepEqual(empty, { ok: false, code: "EMPTY" }, "30e: пустой магазин — отказ требований п. 4");
+  const wrong = reload({ weapon, mag: mag("m", "lasHeavy", 20, 20), type: "extended", signal: { kind: "sharedCompleted", item: "автоган" } });
+  assert.deepEqual(wrong, { ok: false, code: "NO_SIGNAL" }, "30e: сигнал с другим item — не сигнал этого оружия");
+  const bad = reload({ weapon, mag: mag("b", "autogun", 20, 30), type: "extended", signal: { kind: "sharedCompleted", item: "лазпушка" } });
+  assert.deepEqual(bad, { ok: false, code: "AMMO_TYPE" }, "30e: несовместимый магазин — AMMO_TYPE");
+});
+
+test("OW-COMBAT-AMMO кейс 30h: вклады loader не вызывают ветвь «а» reload; готовность магазина проверяет п. 4 (Q-200 B3, Q-201 O2)", () => {
+  // незавершённый вклад half — событие actionResolved НЕ передаётся: reload без сигнала → NO_SIGNAL, магазин не меняется
+  const weapon = { id: "мультимельта", accepts: ["melta"], loadedMag: "old" };
+  const noSignal = reload({ weapon, mag: mag("m", "melta", 20, 20), type: "half", signal: null });
+  assert.deepEqual(noSignal, { ok: false, code: "NO_SIGNAL" }, "30h: вклад loader — не сигнал ветви «а»");
+  assert.equal(weapon.loadedMag, "old", "30h: магазин не меняется");
+  // непригодный магазин при sharedCompleted: счётчик уже удалён, магазин не меняется — перезарядку начинают заново
+  const w2 = { id: "лазпушка", accepts: ["lasHeavy"], loadedMag: "old" };
+  const bad = reload({ weapon: w2, mag: mag("b", "autogun", 5, 30), type: "extended", signal: { kind: "sharedCompleted", item: "лазпушка" } });
+  assert.deepEqual(bad, { ok: false, code: "AMMO_TYPE" }, "30h: отказ п. 4 при sharedCompleted");
+  assert.equal(w2.loadedMag, "old", "30h: магазин не меняется; счётчик удалён (вывод карточки)");
+});
+
+test("OW-COMBAT-AMMO п. 4а: начало — только персонажем; n = 0/null → RangeError (30d, Q-199 B5); JSDoc Q-201 O2", () => {
+  assert.throws(() => loaderReload({ action: { contributor: "pc", type: "half" }, item: "лазпушка", counter: null, turn: 1, n: 0 }), RangeError, "30d: n 0 — свободная перезарядка п. 4");
+  assert.throws(() => loaderReload({ action: { contributor: "pc", type: "half" }, item: "лазпушка", counter: null, turn: 1, n: null }), RangeError, "30d: n null — '-' не перезаряжает");
+  assert.deepEqual(loaderReload({ action: { contributor: "comrade", type: "half" }, item: "лазпушка", counter: null, turn: 1, loader: { inContact: true } }),
+    { ok: false, code: "PC_CONTRIBUTION_REQUIRED" }, "30d: товарищ без начатой перезарядки не вкладывает (D-131 «а»)");
+  // вклад в другое оружие при активном счётчике — RangeError (вызывающая обязана сбросить)
+  assert.throws(() => loaderReload({ action: { contributor: "pc", type: "half" }, item: "автоган", counter: { item: "лазпушка", left: 2, pcTurn: 1 }, turn: 1, n: 1 }), RangeError);
 });

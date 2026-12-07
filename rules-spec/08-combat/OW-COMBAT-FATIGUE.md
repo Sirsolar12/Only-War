@@ -82,3 +82,5 @@ depends: [OW-CORE-CHAR-BONUS, OW-CORE-DIFFICULTY]
 
 ## Ловушки памяти
 - Не переносить из Dark Heresy 2 правило «БВ > fatigue → штраф за каждый уровень». В Only War штраф фиксированный −10 [Ц1][Ц2].
+
+- **Код** (фаза 4, C-040): `system/module/data/fatigue.mjs` (D-130 «в», B-048) — `fatigueModifier(level, { tireless } = {})`: `tireless: true` → модификатор 0 (счётчик `fatigue`, потеря сознания при `fatigue > T`, пробуждение и отдых — как обычно; не-boolean → `RangeError`); потребители передают флаг — сейчас тест СВ горящего (`fire.mjs`, 21i). Тесты `tests/rules/character.test.mjs`: новые кейсы 10–11 (цель 40 при fatigue 1 и 3; `unconsciousMinutes(3)` = 7 — талант не мешает); npm test 929/929.

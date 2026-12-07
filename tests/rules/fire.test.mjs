@@ -372,3 +372,14 @@ test("OW-COMBAT-FIRE контракты: цель WP с пределом ±60; �
   const t = testTarget(35, [-20]);
   assert.equal(t.target, 15, "D-016 через testTarget");
 });
+
+test("OW-COMBAT-FIRE кейс 21i: «Неутомимый» (tireless) — тест СВ без штрафа усталости [Ц8] (D-130 «в», B-048)", () => {
+  const r = burningTurn({
+    burning: ignite({ source: flamethrower }).burning,
+    d10: 8, ...GUARD, fatigue: 1, wp: 25, wpRoll: 25, canAct: true, tireless: true, directionD10: 4,
+  });
+  assert.equal(r.fatigue.fatigue, 2, "21i: усталость копится как обычно");
+  assert.equal(r.wp.target, 25, "21i: цель 25 (без −10) → тест пройден");
+  assert.equal(r.wp.success, true, "21i: 25 ≤ 25");
+  assert.equal(r.wp.panic, undefined, "21i: паники нет");
+});

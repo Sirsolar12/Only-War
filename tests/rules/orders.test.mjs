@@ -156,7 +156,7 @@ test("кейс 5: «Огонь!» ветерана — +10 [Ц20]", () => {
 test("кейс 5a: лучший применимый грант целиком — 55 / 50 / 55 / 55 / 60 (D-123 «а», D-112 «б») [Ц20][Ц27]", () => {
   const vet = other("A", { type: "veteran" });
   const common = other("B");
-  const gunner = other("S", { type: "servitor", servitorKind: "gunner" });
+  const gunner = other("S", { type: "servitor", servitorKind: "gunner", praetorian: true }); // добавка +10 — только у корпуса [Ц27], Q-198 B2
   const give = (c, ot) => giveOrder({ order: FIRE, comrade: c, ordersThisTurn: ot, contact: { distance: 2 }, canDeliver: true });
   const rA = give(vet, []);
   const rB = give(common, rA.ordersThisTurn);
@@ -425,4 +425,134 @@ test("п. 4: ратлинг hiding не снимается перемещени�
   assert.equal(moved.inCover, true);
   const hit = resolveArmourHit({ raw: 8, comrade: { takeCover: takeCoverNow(r, 2), K: 6 }, cover: { main: { ap: 4 } }, hit: { penCover: 0 } });
   assert.equal(hit.comradeHit, false); // 8 ≤ 6 + 4
+});
+
+/* ───────────── кейсы 7, 7a–7g, 23b, 28a: сервиторы, групповой приказ, «Через „не могу“!» (C-040) ───────────── */
+
+const serv = (id, over = {}) => ({ id, type: "servitor", temporary: false, state: "healthy", turn: { actions: [] }, ...over });
+const SA_EXEC = { id: "standardAttack" };
+
+test("кейс 7b: состояния и корпус сервитора — RangeError / COMRADE_WOUNDED / допустимо (Q-198 B2)", () => {
+  // сервитор без корпуса в состоянии lightlyWounded — набора нет → RangeError
+  assert.throws(() => giveOrder({ order: FIRE, comrade: serv("s1", { state: "lightlyWounded" }), contact: { distance: 2 }, canDeliver: true }), RangeError, "7b: без корпуса — {healthy, wounded, dead}");
+  // рабочий сервитор с praetorian: true — корпус только боевым и стрелковым → RangeError
+  assert.throws(() => giveOrder({ order: FIRE, comrade: serv("s1", { servitorKind: "labour", praetorian: true }), contact: { distance: 2 }, canDeliver: true }), RangeError, "7b: praetorian только у боевых/стрелковых");
+  assert.throws(() => giveOrder({ order: FIRE, comrade: serv("s1", { praetorian: true }), contact: { distance: 2 }, canDeliver: true }), RangeError, "7b: praetorian без servitorKind — RangeError");
+  // стрелковый без корпуса wounded, «Бег» — COMRADE_WOUNDED
+  assert.equal(giveOrder({ order: { id: "run", kind: "common" }, comrade: serv("s1", { servitorKind: "gunner", state: "wounded" }), contact: { distance: 2 }, canDeliver: true, round: 1 }).code, "COMRADE_WOUNDED");
+  // стрелковый-преторианец lightlyWounded, «Бег» — допустимо (4 стадии [Ц33])
+  const r = giveOrder({ order: { id: "run", kind: "common" }, comrade: serv("s1", { servitorKind: "gunner", praetorian: true, state: "lightlyWounded" }), contact: { distance: 2 }, canDeliver: true, round: 1 });
+  assert.equal(r.ok, true, "7b: преторианец — 4 стадии");
+});
+
+test("кейс 7c: сервитору приказ специальности — order.servitors решает, temporary раньше (Q-198 B1)", () => {
+  const spec = { id: "gladiusUltra", kind: "specialty" };
+  assert.equal(giveOrder({ order: spec, comrade: serv("s1"), contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC }).code, "ORDER_NOT_ALLOWED");
+  const ok = giveOrder({ order: { ...spec, servitors: true }, comrade: serv("s1"), contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC });
+  assert.equal(ok.ok, true, "7c: servitors: true — принят, исполнение — exec в бюджете");
+  assert.deepEqual(ok.comrade.turn.actions, [SA_EXEC]);
+  assert.deepEqual(ok.ordersThisTurn, [{ comrade: "s1", order: "gladiusUltra", kind: "specialty" }]);
+  assert.equal(giveOrder({ order: { ...spec, servitors: true }, comrade: serv("s1", { temporary: true }), contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC }).code,
+    "ORDER_NOT_ALLOWED", "7c: проверка temporary остаётся раньше допуска сервиторов");
+});
+
+test("кейсы 7c2–7c3: директива модели и универсальная — допуск по order.servitors (Q-199 B2, Q-200 B4)", () => {
+  // «Клипею» базовая директива модели «Гладиус Ультра» — директива без фразы о сервиторах, владелец подтверждает
+  const ok = giveOrder({ order: { id: "gladiusUltra", kind: "specialty", servitors: true }, comrade: serv("s1", { servitorKind: "clypeus" }), contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC });
+  assert.equal(ok.ok, true, "7c2: директива модели принята «Клипею»");
+  assert.equal(giveOrder({ order: { id: "wordsOfInspiration", kind: "specialty" }, comrade: serv("s1", { servitorKind: "clypeus" }), contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC }).code,
+    "ORDER_NOT_ALLOWED", "7c2: посторонний приказ без servitors — нет");
+  // многозадачному — купленная универсальная директива (требование «товарищ-сервитор»)
+  const bastion = giveOrder({ order: { id: "bastionProtocols", kind: "specialty", servitors: true }, comrade: serv("s1", { servitorKind: "multitask" }), contact: { distance: 2 }, canDeliver: true, exec: { id: "move", type: "half" } });
+  assert.equal(bastion.ok, true, "7c3: универсальная директива многозадачному — принята");
+  // директива «Процедура устранения преград» требует шахтёрского — владелец не подтверждает
+  assert.equal(giveOrder({ order: { id: "obstacleRemoval", kind: "specialty" }, comrade: serv("s1", { servitorKind: "multitask" }), contact: { distance: 2 }, canDeliver: true, exec: { id: "move", type: "half" } }).code,
+    "ORDER_NOT_ALLOWED", "7c3: без подтверждения — ORDER_NOT_ALLOWED");
+});
+
+test("кейс 7a: добавки только у корпуса — 5 / 15 (Огонь) и 0 / 10 (В бой!) [Ц26][Ц27][Ц32]", () => {
+  const fire = (over) => giveOrder({ order: FIRE, comrade: serv("s1", over), contact: { distance: 2 }, canDeliver: true });
+  assert.equal(fire({ servitorKind: "gunner" }).grant.bonus, 5, "7a: стрелковый без корпуса — обычный +5");
+  assert.equal(fire({ servitorKind: "gunner", praetorian: true }).grant.bonus, 15, "7a: стрелковый-преторианец — +10 [Ц27]");
+  const fray = (over) => giveOrder({ order: FRAY, opponent: "К", comrade: serv("s1", over), contact: { distance: 2 }, canDeliver: true });
+  assert.equal(fray({ servitorKind: "combat" }).grant.meleeBonus, 0, "7a: боевой без корпуса — +0");
+  assert.equal(fray({ servitorKind: "combat", praetorian: true }).grant.meleeBonus, 10, "7a: боевой-преторианец — +10 [Ц26]");
+  assert.equal(fray({ servitorKind: "pugnis", praetorian: true }).grant.meleeBonus, 10, "7a: «Пугнис» — боевой");
+  assert.equal(fray({ servitorKind: "clypeus", praetorian: true }).grant.meleeBonus, 10, "7a: «Клипей» — боевой");
+});
+
+test("кейс 7f: praetorian у multitask/mining — RangeError; многозадачный «Огонь!» — ок; рабочий не атакует (Q-199 B1)", () => {
+  assert.throws(() => giveOrder({ order: FIRE, comrade: serv("s1", { servitorKind: "multitask", praetorian: true }), contact: { distance: 2 }, canDeliver: true }), RangeError, "7f: multitask с корпусом");
+  assert.throws(() => giveOrder({ order: FIRE, comrade: serv("s1", { servitorKind: "mining", praetorian: true }), contact: { distance: 2 }, canDeliver: true }), RangeError, "7f: mining с корпусом");
+  const r = giveOrder({ order: FIRE, comrade: serv("s1", { servitorKind: "multitask" }), contact: { distance: 2 }, canDeliver: true });
+  assert.equal(r.grant.bonus, 5, "7f: многозадачный без корпуса «Огонь!» — обычный +5");
+  assert.equal(giveOrder({ order: { id: "obstacleRemoval", kind: "specialty", servitors: true }, comrade: serv("s1", { servitorKind: "labour" }), contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC }).code,
+    "ORDER_NOT_ALLOWED", "7f: рабочий — exec с подтипом attack → ORDER_NOT_ALLOWED");
+  // «Огонь!» «Клипею» — не исполняет [Ц34]
+  assert.equal(giveOrder({ order: FIRE, comrade: serv("s1", { servitorKind: "clypeus" }), contact: { distance: 2 }, canDeliver: true }).code, "ORDER_NOT_ALLOWED");
+});
+
+test("кейс 28a: один приказ специальности за ход всего — второму товарищу ORDER_LIMIT [Ц19]", () => {
+  const r1 = giveOrder({ order: { id: "flameOfFaith", kind: "specialty" }, comrade: other("A"), contact: { distance: 2 }, canDeliver: true });
+  const r2 = giveOrder({ order: { id: "wordsOfInspiration", kind: "specialty" }, comrade: other("B"), ordersThisTurn: r1.ordersThisTurn, contact: { distance: 2 }, canDeliver: true });
+  assert.equal(r2.code, "ORDER_LIMIT", "28a: второму товарищу — тоже ORDER_LIMIT");
+});
+
+test("кейс 7d: групповой приказ «Властелина машин» — 3 исполнителя, лимиты, журнал (D-130 «а», п. 1.8)", () => {
+  const MOM = { id: "machineDominion", kind: "specialty", servitors: true, group: { instance: "mom1", max: 3 } };
+  const give = (c, ot) => giveOrder({ order: MOM, comrade: c, ordersThisTurn: ot, contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC });
+  const s1 = serv("S1"), s2 = serv("S2"), s3 = serv("S3");
+  const r1 = give(s1, []);
+  assert.equal(r1.ok, true);
+  assert.deepEqual(r1.ordersThisTurn[0].group, { instance: "mom1", max: 3 }, "7d: журнал — с group");
+  const r2 = give(s2, r1.ordersThisTurn);
+  const r3 = give(s3, r2.ordersThisTurn);
+  assert.equal(r3.ok, true, "7d: три исполнителя");
+  assert.equal(give(serv("S4"), r3.ordersThisTurn).code, "ORDER_LIMIT", "7d: S4 — max исчерпан");
+  assert.equal(give(s1, r3.ordersThisTurn).code, "ORDER_LIMIT", "7d: снова S1 — без повторов");
+  const b = giveOrder({ order: { id: "flameOfFaith", kind: "specialty" }, comrade: other("B"), ordersThisTurn: r3.ordersThisTurn, contact: { distance: 2 }, canDeliver: true });
+  assert.equal(b.code, "ORDER_LIMIT", "7d: specialty другому товарищу после принятого группового — ORDER_LIMIT");
+});
+
+test("кейс 7e: отказ исполнителя место в группе не занимает (п. 1.8)", () => {
+  const MOM = { id: "machineDominion", kind: "specialty", servitors: true, group: { instance: "mom1", max: 3 } };
+  const r1 = giveOrder({ order: MOM, comrade: serv("S1"), contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC });
+  // S2 не в контакте
+  assert.equal(giveOrder({ order: MOM, comrade: serv("S2"), ordersThisTurn: r1.ordersThisTurn, contact: { distance: 7 }, canDeliver: true, exec: SA_EXEC }).code, "NOT_IN_CONTACT");
+  // S3 потратил оба частичных действия
+  const spent = serv("S3", { turn: { actions: [{ id: "move", type: "half" }, { id: "aim", type: "half" }] } });
+  assert.equal(giveOrder({ order: MOM, comrade: spent, ordersThisTurn: r1.ordersThisTurn, contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC }).code, "COMRADE_NO_ACTIONS");
+  // место не занято: S2 вернулся в контакт — принят
+  const ok = giveOrder({ order: MOM, comrade: serv("S2"), ordersThisTurn: r1.ordersThisTurn, contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC });
+  assert.equal(ok.ok, true, "7e: после отказа группа продолжается");
+  assert.deepEqual(ok.ordersThisTurn.length, 2, "7e: журнал — только принятые");
+});
+
+test("кейс 7g: группа хода неизменяема — RangeError на другой max / другой order.id (Q-199 B3)", () => {
+  const MOM = { id: "machineDominion", kind: "specialty", servitors: true, group: { instance: "mom1", max: 1 } };
+  const r1 = giveOrder({ order: MOM, comrade: serv("S1"), contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC });
+  assert.equal(r1.ok, true);
+  assert.throws(() => giveOrder({ order: { ...MOM, group: { instance: "mom1", max: 3 } }, comrade: serv("S2"), ordersThisTurn: r1.ordersThisTurn, contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC }),
+    RangeError, "7g: тот же instance, другой max");
+  assert.throws(() => giveOrder({ order: { id: "obstacleRemoval", kind: "specialty", servitors: true, group: { instance: "mom1", max: 1 } }, comrade: serv("S2"), ordersThisTurn: r1.ordersThisTurn, contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC }),
+    RangeError, "7g: тот же instance, другой order.id");
+  assert.equal(giveOrder({ order: MOM, comrade: serv("S2"), ordersThisTurn: r1.ordersThisTurn, contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC }).code,
+    "ORDER_LIMIT", "7g: тот же приказ, max 1 исчерпан");
+  assert.throws(() => giveOrder({ order: { id: "machineDominion", kind: "specialty", servitors: true, group: { instance: "", max: 1 } }, comrade: serv("S2"), contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC }),
+    RangeError, "7g: невалидный group — пустой instance");
+  assert.throws(() => giveOrder({ order: { id: "machineDominion", kind: "specialty", servitors: true, group: { instance: "x", max: 0 } }, comrade: serv("S2"), contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC }),
+    RangeError, "7g: невалидный group — max 0");
+});
+
+test("кейс 23b: «Через „не могу“!» — раненый бежит, состояние не меняется [Ц35] (D-130 «б», B-051)", () => {
+  const run = { id: "run", kind: "common" };
+  const r = giveOrder({ order: run, comrade: comrade({ state: "wounded", runDespiteWounds: "scene" }), contact: { distance: 2 }, canDeliver: true, round: 1 });
+  assert.equal(r.ok, true, "23b: wounded с грантом бежит");
+  assert.equal(r.comrade.state, "wounded", "23b: состояние не меняется");
+  const ogryn = giveOrder({ order: run, comrade: comrade({ type: "ogryn", state: "heavilyWounded", runDespiteWounds: "scene" }), contact: { distance: 2 }, canDeliver: true, round: 1 });
+  assert.equal(ogryn.ok, true, "23b: огрин heavilyWounded с грантом бежит");
+  assert.equal(giveOrder({ order: run, comrade: comrade({ state: "wounded" }), contact: { distance: 2 }, canDeliver: true, round: 1 }).code, "COMRADE_WOUNDED", "23b: без гранта — запрет");
+  assert.equal(canRun({ state: "wounded", runDespiteWounds: "scene" }), true, "23b: canRun true");
+  assert.equal(canRun({ state: "wounded" }), false, "23b: без гранта — false");
+  assert.throws(() => giveOrder({ order: run, comrade: comrade({ state: "healthy", runDespiteWounds: "да" }), contact: { distance: 2 }, canDeliver: true, round: 1 }), RangeError);
 });

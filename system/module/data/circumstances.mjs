@@ -214,7 +214,7 @@ export function circumstanceModifiers(input = {}) {
 
   const self = input.self ?? {};
   if (!isObj(self)) fail("self должен быть объектом");
-  optBool(self.prone, "self.prone"); optBool(self.highGround, "self.highGround");
+  optBool(self.prone, "self.prone"); optBool(self.highGround, "self.highGround"); optBool(self.blind, "self.blind");
   if (self.terrain !== undefined && !TERRAINS.includes(self.terrain)) fail(`self.terrain: ${self.terrain}`);
   if (self.hiddenIn !== undefined && !HIDDEN_IN.includes(self.hiddenIn)) fail(`self.hiddenIn: ${self.hiddenIn}`);
   const env = input.env ?? {};
@@ -296,7 +296,9 @@ export function circumstanceModifiers(input = {}) {
   }
 
   // 4.3 Окружение и собственное положение
-  const ignoreDark = hasGrant(gs, "ignoreDim") || hasGrant(gs, "ignoreDarkness"); // «Ночное зрение» [Ц40], тепловизор [Ц41]
+  // D-131 «б»: к слепому (self.blind — состояние blind CONDITIONS п. 2) штраф темноты не
+  // применяется — действует только штраф слепоты (35d, кейс 2h CONDITIONS)
+  const ignoreDark = self.blind === true || hasGrant(gs, "ignoreDim") || hasGrant(gs, "ignoreDarkness"); // «Ночное зрение» [Ц40], тепловизор [Ц41]
   if (env.darkness === true && !ignoreDark) {
     if (isMelee) {
       let v = -20;

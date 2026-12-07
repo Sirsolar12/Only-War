@@ -76,3 +76,12 @@ test("OW-COMBAT-FATIGUE: тест-кейсы 8–9 (D-024) и границы о�
   for (const bad of [-1, 1.5, NaN]) assert.throws(() => restFatigue(4, bad), RangeError, `hours ${bad}`);
   assert.throws(() => restFatigue(-1, 1), RangeError, "отрицательная усталость");
 });
+
+test("OW-COMBAT-FATIGUE кейсы 10–11: «Неутомимый» (tireless) — модификатор 0 [Ц8] (D-130 «в», B-048)", () => {
+  assert.equal(fatigueModifier(1, { tireless: true }), 0, "10: fatigue 1 → цель ДБ 40");
+  assert.equal(testTarget(40, [fatigueModifier(3, { tireless: true })]).target, 40, "10: fatigue 3 (= БВ) → цель 40");
+  assert.equal(fatigueModifier(5, { tireless: true }), 0, "10: штраф −10 снят");
+  assert.equal(unconsciousMinutes(3), 7, "11: БВ 3, fatigue 3 → без сознания 7 минут — талант не мешает");
+  assert.equal(fatigueModifier(1), -10, "10: без гранта — обычный −10");
+  assert.throws(() => fatigueModifier(1, { tireless: "да" }), RangeError, "10: tireless — boolean");
+});

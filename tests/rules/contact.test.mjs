@@ -259,3 +259,14 @@ test("OW-COMBAT-CONTACT: MOVE_ORDER_IDS — пять действий перед
   assert.deepEqual(isMoveOrder("charge"), false, "«Штурм» — не передвижение по приказу");
   assert.deepEqual(isMoveOrder("aim"), false, "«Прицеливание» — не передвижение");
 });
+
+test("OW-COMBAT-CONTACT #8b: раненый с «Через „не могу“!» следует за «Бегом» (D-130 «б», B-051)", () => {
+  assert.deepEqual(followMove({ moveId: "run", distance: 3, endDistance: 5, comrade: { state: "wounded", runDespiteWounds: "scene", turn: free } }).ok, true,
+    "8b: wounded с грантом следует");
+  assert.deepEqual(followMove({ moveId: "run", distance: 3, endDistance: 5, comrade: { state: "heavilyWounded", runDespiteWounds: "scene", turn: free } }).ok, true,
+    "8b: огрин heavilyWounded с грантом следует");
+  assert.deepEqual(followMove({ moveId: "run", distance: 3, endDistance: 5, comrade: { state: "wounded", turn: free } }),
+    { ok: false, code: "COMRADE_WOUNDED" }, "8b: другой wounded без гранта — отстаёт");
+  assert.throws(() => followMove({ moveId: "run", distance: 3, endDistance: 5, comrade: { state: "healthy", runDespiteWounds: "round", turn: free } }), RangeError,
+    "8b: иное значение runDespiteWounds — RangeError (копия проверки ORDERS п. 7)");
+});

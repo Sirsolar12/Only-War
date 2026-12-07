@@ -12,8 +12,12 @@ export const FATIGUE_PENALTY = -10;
  * Модификатор теста от усталости. Входит в сумму модификаторов под пределом ±60.
  * @rule OW-COMBAT-FATIGUE
  * @param {number} level уровни усталости
+ * @param {object} [opts] `{ tireless }` — грант «Неутомимого» [Ц8] (D-130 «в», B-048):
+ *   `tireless: true` → модификатор 0; счётчик, потеря сознания и отдых — как обычно
  */
-export function fatigueModifier(level) {
+export function fatigueModifier(level, { tireless } = {}) {
+  if (tireless !== undefined && typeof tireless !== "boolean") throw new RangeError(`tireless должен быть boolean: ${tireless}`);
+  if (tireless === true) return 0; // «Неутомимый» [Ц8]
   return level >= 1 ? FATIGUE_PENALTY : 0;
 }
 

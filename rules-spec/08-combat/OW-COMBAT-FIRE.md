@@ -205,3 +205,5 @@ reviewed:
 - **Код** (C-039, B-030/B-032): `fire.mjs` — O1: `exposureDamage` принимает необязательный `ctx.burning`; непустое → `{raw: 0, burnAP: 0, n: 0, burning: true}` (кейс 21g) — гейт D-120 «д» в самой функции; O3: JSDoc `ignite` — провал теста по уже горящему — слияние без нового состояния (повторный вид — no-op `applied: false`, поведение не менялось); O4: JSDoc — `since` необязательное. B-032 O2: `directionD10` паники валидируется через `scatterDirection` (`quality-indirect.mjs`, D-119) — «0» = 10 (кейс 21h); грани урона к10 — по-прежнему 1–10. Тесты: +2 (21g, 21h).
 - **D-130 «в»** (2026-12-07): `ctx.tireless` для теста СВ горящего (B-048), кейс 21i → код C-040.
 - **Ревью Q-199** (O4): строка о `tireless` перенесена в п. 2.3.
+
+- **Код** (фаза 4, C-040): `system/module/data/fire.mjs` п. 2.3 (D-130 «в», B-048) — `burningTurn` принимает `ctx.tireless` (bool): тест СВ горящего считает `fatigueModifier(f.fatigue, { tireless })` — штраф усталости 0 (кейс 21i: СВ roll 25, цель 25 — пройден); урон горения и усталость копятся как обычно. Тесты `tests/rules/fire.test.mjs`: новый 21i; npm test 929/929.
