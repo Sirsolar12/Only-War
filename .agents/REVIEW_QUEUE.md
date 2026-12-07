@@ -1,18 +1,17 @@
-## Q-204 · открыта
+## Q-205 · открыта
 - Тип: ревью правок карточек
-- Карточка: `rules-spec/08-combat/OW-COMBAT-ACTIONS.md` (и ещё: `ORDERS`, `CIRCUMSTANCES`, `CRITICAL`, `QUALITY-ONHIT`, `UNARMED-GRAPPLE`, `DOUBLES-COMRADE`, `CRIT-IMPACT`)
-- Снимок: `1135eea8`
-- Отчёт: `rules-spec/digests/2026-12-07-backlog-group1-d133-review-1135eea8.md`
+- Карточка: `rules-spec/08-combat/OW-COMBAT-ACTIONS.md` (и ещё: `QUALITY-ONHIT`, `CRITICAL`, `CRIT-IMPACT`, `SUPPRESSION`, `ORDERS`)
+- Снимок: `6d714d33`
+- Отчёт: `rules-spec/digests/2026-12-07-backlog-group1-d134-review-6d714d33.md`
 
 ### Задание
-**Проверка исправлений по ревью Q-203** (отчёт `rules-spec/digests/2026-12-07-backlog-group1-d132-review-7b765b2e.md`, замечания B1–B8 и рекомендации) и решения **D-133** — `git diff 7b765b2e 1135eea8 -- rules-spec/08-combat/`.
-1. **ACTIONS п. 12** (B1, B2, D-133 «а», «б»): единый вход `compulsion { row, held?, inCover? }`; строка 3 — `full` + `attack` + режим по `held`, исключённые `id`; строка 0 — режим по `held`, пустые руки — безоружная атака первой без «Подготовки», исключённые `id` (обычный урон по ноге); строки 4 и 6 — `move` без `attack` (строка 4 расширена до `run`/`disengage` — допущение); «Невозможность» по всем `actionCaps`; `RangeError`; кейсы 72–73 (исправлены: `fullAuto` — частичное), 78–80.
-2. **ACTIONS п. 2a / п. 3** (B3, B4): `cap: 'all'` весь раунд, `canActOutOfTurn` и его потребители (ORDERS п. 1.7, CRIT-IMPACT 8-17, контроль сектора), `sustain` любого значения; перечень ошибок с `all`; исключения `OWN_TURN` с `ownTurn`; кейсы 81–82.
-3. **ORDERS** (B5, B6): `canHear` / `CANNOT_HEAR`; притворство снимает только принятый приказ (`playingDeadEnded`); жизненный цикл запретов `playDead` (окончание, вход в контакт, повторный выход, распознавшие враги); кейсы 32–34. **CIRCUMSTANCES п. 2** — кейс 37.
-4. **QUALITY-ONHIT п. 0, пп. 2, 3, 7 / CRITICAL шаги 1а, 1б** (B7, D-133 «в», «г»): `received = dealt − медаль`, временные раны не уменьшают; распространение на «Калечащее» и «Токсичное» — допущение аналитика (оценить отдельно); п. 5 — описательные поля `compulsion`; кейсы QUALITY-ONHIT 32–33, CRITICAL 46.
-5. **UNARMED-GRAPPLE п. 4.2** (B8, D-133 «д»): «Борец» прибавляется к «Светоносному удару»; кейс 52 пересчитан.
-6. **DOUBLES-COMRADE** — кейс 27 (рекомендация).
+**Проверка исправлений по ревью Q-204** (отчёт `rules-spec/digests/2026-12-07-backlog-group1-d133-review-1135eea8.md`, B1–B5, O1) и решения **D-134** — `git diff 1135eea8 6d714d33 -- rules-spec/08-combat/`. Повторное ревью: только изменённые места.
+1. **ACTIONS п. 12** (B1–B3, D-134 «г»): поля приёмов `grapple`/`takedown`/`replaceAttack`/`whirlwind` у обязательной атаки; перемещающие действия строк 4/6 (`standUp`, `manoeuvre`, `followMove`, `charge` — нет); вход `prone` (подъём — часть принуждения); «Невозможность» по реально выданным грантам; порядок `CAPPED` раньше `COMPULSION`; кейсы 72, 74, 80 (фикстуры), 83–86.
+2. **`canActOutOfTurn` и потребители** (B4, D-134 «а», «б»): CRIT-IMPACT (строка 8-17/10+, стык, кейс 14d — долг сильнее D-129 «а»), SUPPRESSION п. 3 (кейс 28), ACTIONS п. 8 `delayedHalf` (кейс 87) — состояние не снимается.
+3. **CRITICAL п. 0 / QUALITY-ONHIT п. 0** (B5, D-134 «в»): выход `received` (`n` после шагов 1 и 1а, до 1б) как вход порога пп. 2, 3, 7; кейсы CRITICAL 46, QUALITY-ONHIT 32–34.
+4. **ORDERS** — фикстуры 30, 33 (O1).
+- Допущения D-134 (последний пункт решения) оценить отдельно.
 - **Вердикт — по каждой карточке отдельно.** Статусы не менять.
-- **Решения:** D-013…D-133 — правила.
+- **Решения:** D-013…D-134 — правила.
 
 Отчёт пиши строго в указанный файл.
