@@ -1,7 +1,7 @@
 ## T-008 · открыта
 - Тип: сценарии
 - Карточка: `rules-spec/08-combat/OW-COMBAT-ACTIONS.md` (сценарии D-132; модули ниже)
-- Снимок: `b831b1b4`
+- Снимок: `ae919a16`
 - Ждёт: C-041
 - Файл тестов: `tests/scenarios/backlog-group1-d132.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-07-scenarios-backlog-group1-T-008.md`
