@@ -783,3 +783,16 @@ test("OW-COMBAT-ACTIONS п. 12 + п. 6 (D-136 «а»/«б», кейс 93): дл�
   has(turn([{ id: "other", instance: "e1", continue: true }], { compulsion: { row: 3, held: "melee" }, extended: { ...ext, halfActionsLeft: 2 } }),
     "COMPULSION", "93б6: continue не соответствует строке — COMPULSION");
 });
+
+test("OW-COMBAT-ACTIONS п. 12 + п. 2/2a (D-136 «а», «д», кейс 94): поддержание психосил принуждению не мешает и не освобождает", () => {
+  const base = { compulsion: { row: 3, held: "melee" } };
+  // (а) sustain 'full': требования действует — кандидат allOut проходит п. 2a (D-134: только п. 2a)
+  has(turn([], { ...base, sustain: "full" }), "COMPULSION", "94а1: пустой ход — COMPULSION (кандидат есть, поддержание не освобождает)");
+  has(turn([{ id: "allOut", compelled: true }], { ...base, sustain: "full" }), "TOO_MANY", "94а2: полное + поддержание full — TOO_MANY (п. 2)");
+  const r = turn([{ id: "aim", type: "half" }], { ...base, sustain: "full" });
+  assert.deepEqual(codes(r), ["FULL_PLUS_HALF", "COMPULSION"], "94а3: FULL_PLUS_HALF и COMPULSION (обязательного нет)");
+  // (б) поддержание прекращено — обязательное помещается
+  ok(turn([{ id: "allOut", compelled: true }], { ...base, sustain: null }), "94б: sustain null — ok (подчиниться, прекратив поддержание)");
+  // (в) sustain 'half': обязательное есть — COMPULSION нет; allOut + поддержание half — FULL_PLUS_HALF
+  assert.deepEqual(codes(turn([{ id: "allOut", compelled: true }], { ...base, sustain: "half" })), ["FULL_PLUS_HALF"], "94в: FULL_PLUS_HALF");
+});

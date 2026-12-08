@@ -470,9 +470,11 @@ const isDeathEffect = (e) => e?.kind === "death";
  * (`ctx.wounds` + `ctx.n`), шаги 1а/1б выполняет внутренний конвейер (`ctx.target` — медальон и
  * временные раны), и `received` берётся из него. Из `dealt` и флагов не выводится.
  * Носителей порога два, по умолчанию `received` (D-136 «г», Q-207 O2): `received` — «Калечащее»,
- * «Токсичное», «Шоковое» (пп. 2, 3, 7); `dealt` — «Оглушающее» (п. 6, порог «dealt ≥ 1», Q-188 O1).
- * `ctx.dealt` — фактический урон после брони и БВ: обязателен только для «Оглушающего» с порогом
- * «dealt ≥ 1» (`concussive` — Q-188 O1); без него — `RangeError`.
+ * «Токсичное», «Шоковое» (пп. 2, 3, 7 — пороги «получил урон / рану»); `dealt` — только
+ * «Оглушающее» (п. 6): условия теста по урону **нет** (тест у любого достигшего попадания, даже
+ * при `dealt = 0`), `dealt` обязателен для **порога сбивания** `dealt > sb` (Q-188 O1, ревью Q-209 O2).
+ * `ctx.dealt` — фактический урон после брони и БВ: обязателен только для «Оглушающего» (порог
+ * сбивания `dealt > sb`, `concussive` — Q-188 O1); без него — `RangeError`.
  * @rule OW-COMBAT-QUALITY-ONHIT
  * @param {object} ctx `{ hit, zone, damageType, wounds?, n?, received?, target?, dealt?, applicationId?,
  *   features: {crippling?: {x, source?}, toxic?: {x, roll, damageRoll?, toxicOverride?},
@@ -511,7 +513,7 @@ export function applyOnHit(ctx = {}) {
     }
   }
   const f = ctx.features ?? {};
-  const reqDealt = () => isInt(ctx.dealt, "dealt", 0); // Q-188 O1: порог «dealt ≥ 1» «Оглушающего» — dealt обязателен
+  const reqDealt = () => isInt(ctx.dealt, "dealt", 0); // Q-188 O1 (Q-209 O2): условия теста по урону у «Оглушающего» нет — dealt обязателен для порога сбивания dealt > sb
   // D-134 «в»: порог пп. 2, 3, 7 — вход received от CRITICAL п. 0 (или выход внутреннего шага записи);
   // обязателен при достигшем попадании (hit), у не-hit не читается (D-135)
   const reqReceived = () => {
