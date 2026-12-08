@@ -100,32 +100,31 @@
 
 ---
 
-## Q-226 · открыта
+## Q-228 · открыта
 - Тип: повторное ревью карточки
-- Карточка: `rules-spec/08-combat/OW-COMBAT-SPECIAL-COMRADES.md` (и стык `OW-COMBAT-ARMOUR` п. 7 — выход маршрута товарища)
-- Снимок: `568afde0`
-- Отчёт: `rules-spec/digests/2026-12-08-special-comrades-rereview2-568afde0.md`
+- Карточка: `rules-spec/08-combat/OW-COMBAT-SPECIAL-COMRADES.md`
+- Снимок: `d96ab0cf`
+- Отчёт: `rules-spec/digests/2026-12-08-special-comrades-rereview3-d96ab0cf.md`
 
 ### Задание
-**Повторное ревью (объём: исправления и diff)** по отчёту Q-224 (`rules-spec/digests/2026-12-08-special-comrades-rereview-7b92982f.md`): `git diff 7b92982f 568afde0 -- rules-spec/08-combat/OW-COMBAT-SPECIAL-COMRADES.md rules-spec/08-combat/OW-COMBAT-ARMOUR.md`.
-1. B1 — `stoppedByCover = ¬comradeHit` выхода `resolveArmourHit` на маршруте товарища (ARMOUR п. 7: контракт `{ route, coverAP, comradeHit, cover }`, `coverAP` до износа); обязательность при `takeCover`; кейсы 37, 45 (11 / 12), 46.
-2. B2 — кейс 27 (а)/(б) против ORDERS кейс 37.
-3. Уточнения: кейс 20 (`heal`), кейс 42 (`source`), п. 8.1 (`pcAction`).
+**Повторное ревью (объём: исправления и diff)** по отчёту Q-226 (`rules-spec/digests/2026-12-08-special-comrades-rereview2-568afde0.md`): `git diff 568afde0 d96ab0cf -- rules-spec/08-combat/OW-COMBAT-SPECIAL-COMRADES.md`.
+1. B1 — сигнатура п. 2: `stoppedByCover` без безусловного умолчания, условная обязательность (сначала проверка наличия); кейсы 46–47.
+2. B2 — кейс 37 с `hit: { penCover: 0 }`; негативный вызов без `penCover` (кейс 47).
+3. Кейс 27 — неатакующие приказы специальности, лимит атак персонажа.
 - **Решения:** D-013…D-141 — правила.
 
 Отчёт пиши строго в указанный файл.
 
-## Q-227 · открыта
+## Q-229 · открыта
 - Тип: повторное ревью карточки
-- Карточка: `rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md` (и стык `OW-COMBAT-CRITICAL` п. 8, кейс 49)
-- Снимок: `568afde0`
-- Отчёт: `rules-spec/digests/2026-12-08-talents-misc-rereview2-568afde0.md`
+- Карточка: `rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md`
+- Снимок: `d96ab0cf`
+- Отчёт: `rules-spec/digests/2026-12-08-talents-misc-rereview3-d96ab0cf.md`
 
 ### Задание
-**Повторное ревью (объём: исправления и diff)** по отчёту Q-225 (`rules-spec/digests/2026-12-08-talents-misc-rereview-7b92982f.md`): `git diff 7b92982f 568afde0 -- rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md rules-spec/08-combat/OW-COMBAT-CRITICAL.md`.
-1. B1 — шаг п. 3.1.4 `incapacitated` (до траты, без броска; подавленное ранее выданным грантом состояние не мешает), кейс 36.
-2. B2 — п. 1.3, допущение 3, кейс 28: обычное избегание в свой ход — `OWN_TURN`; грант не снимают чужие действия и реакция по гранту `ownTurn`.
-3. Заметки: порядок конца боя «снять гранты → `T` → `applyFatigue`» (кейс 37), две траты с источниками D-030 (кейс 38), CRITICAL п. 8 — оговорки «Бонус» / «Таблица 8-6», кейс 49.
+**Повторное ревью (объём: исправления и diff)** по отчёту Q-227 (`rules-spec/digests/2026-12-08-talents-misc-rereview2-568afde0.md`): `git diff 568afde0 d96ab0cf -- rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md`.
+1. B1 — п. 3.1.4: кататония Товарищества 0 не запрещает действия; перечень беспомощности Таблицы 8-6 (Лов, Инт, СВ, Сила); кейс 39.
+2. Кейс 28 — условие «попадание не запретило действий».
 - **Решения:** D-013…D-141 — правила.
 
 Отчёт пиши строго в указанный файл.
