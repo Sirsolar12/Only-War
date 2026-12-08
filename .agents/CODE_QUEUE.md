@@ -71,19 +71,18 @@
 
 ---
 
-## C-044 · открыта
+## C-045 · открыта
 - Тип: код по правкам карточек
-- Карточка: `rules-spec/08-combat/OW-COMBAT-ACTIONS.md` (и ещё: `QUALITY-ONHIT`)
-- Снимок: `c063f4d2`
-- Модуль: без изменений (ожидается); тесты — `tests/rules/actions.test.mjs`, `tests/rules/quality-onhit.test.mjs`
-- Отчёт: `rules-spec/digests/2026-12-08-code-backlog-group1-C-044.md`
+- Карточка: `rules-spec/08-combat/OW-COMBAT-ACTIONS.md`
+- Снимок: `02a4bb29`
+- Модуль: без изменений (ожидается); тесты — `tests/rules/actions.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-08-code-backlog-group1-C-045.md`
 
 ### Задание
-**Тесты по Q-210** (`git diff 54e9e39 c063f4d2 -- rules-spec/08-combat/`). **Где пункт ниже расходится с карточкой — права карточка на снимке.** Поведение не менять.
-- **ACTIONS кейс 95** (п. 12, `sustain` в критерии п. 2a; D-136 «д»): тест всех шести итогов (а)–(в) дословно. По проверке аналитика код уже их даёт; если нет — опиши в отчёте, не исправляй без вопроса.
-- **QUALITY-ONHIT кейс 36** (`concussiveHit`, иммунитет `stun`, `dealt` 0 / 4, БС 3): теста нет в обоих случаях, `prone` false / true.
-- JSDoc `applyOnHit`: к фразе «тест у любого достигшего попадания» добавить «если `stun ∉ immune`».
-- Запись «**Код**» в ACTIONS и QUALITY-ONHIT — коротко.
+**Тесты по Q-211** (`git diff b897351 02a4bb29 -- rules-spec/08-combat/OW-COMBAT-ACTIONS.md`). **Где пункт ниже расходится с карточкой — права карточка на снимке.** Поведение не менять.
+- **ACTIONS кейс 95 (г)** (грант `typeOverride` `standardAttack` `free` при `oneHalf` + `sustain: 'half'`): `[]` → `COMPULSION`, атака по гранту → ok — дописать в тест кейса 95.
+- **ACTIONS кейс 96** (строка 6, `prone`, `sustain: 'half'`): `[standUp (compelled)]` → ok; `+ move half` → `TOO_MANY`.
+- По проверке аналитика код уже даёт эти итоги; если нет — опиши в отчёте, не исправляй без вопроса. Запись «**Код**» в ACTIONS — коротко.
 - **Решения:** D-013…D-136 — правила.
 
 Отчёт пиши строго в указанный файл.
