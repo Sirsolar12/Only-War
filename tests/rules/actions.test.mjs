@@ -825,3 +825,25 @@ test("OW-COMBAT-ACTIONS п. 12 + п. 2 (D-136 «а», ревью Q-211, кейс
   has(turn([{ id: "standUp", compelled: true }, { id: "move", type: "half" }], o),
     "TOO_MANY", "96: три частичных вместе с поддержанием (п. 2)");
 });
+
+test("OW-COMBAT-ACTIONS п. 3a «Серия многорукого» (D-138 «а», «б»; CREATURE-TRAITS кейсы 13–16, кейс 97 (а)–(к))", () => {
+  const grant = { kind: "twoWeapon", modes: ["melee"], items: ["B1", "B2", "B3", "B4"], attacks: 3, source: "multipleArms" };
+  const sa = (item, extra = {}) => ({ id: "standardAttack", mode: "melee", item, ...extra });
+  const off = (item, extra = {}) => ({ id: "standardAttack", item, offhand: true, ...extra });
+  ok(turn([sa("B1"), off("B2"), { id: "swift", item: "B3", offhand: true }, H("move")], { grants: [grant] }),
+    "97а: ok — серия из трёх атак одно частичное действие и одна атака, затем move (half)");
+  ok(turn([sa("B1"), { id: "swift", item: "B4", offhand: true }], { grants: [grant] }),
+    "97б: ok — серия только из B1 + B4 (offhand), items серии ⊆ items гранта");
+  has(turn([sa("B1"), off("B2"), { id: "swift", item: "B3", offhand: true }, off("B4")], { grants: [grant] }),
+    "TWO_WEAPON", "97в: четвёртая offhand подряд — больше N − 1 = 2");
+  has(turn([sa("B1"), off("B1")], { grants: [grant] }), "TWO_WEAPON", "97г: offhand повтором B1 — item серии различны");
+  has(turn([sa("B1"), off("B9")], { grants: [grant] }), "TWO_WEAPON", "97д: offhand предметом B9 — вне items гранта");
+  has(turn([sa("B1"), off("B2"), { id: "swift", item: "B3", offhand: true }, sa("B4")], { grants: [grant] }),
+    "ATTACK_LIMIT", "97е: после серии ещё standardAttack (B4, без offhand) — серия одна атака в лимите п. 4");
+  assert.throws(() => turn([sa("B1")], { grants: [{ ...grant, attacks: 5 }] }), RangeError, "97ж: attacks 5 > |items| 4 — RangeError");
+  assert.throws(() => turn([sa("B1")], { grants: [{ ...grant, attacks: 1 }] }), RangeError, "97з: attacks 1 < 2 — RangeError");
+  assert.throws(() => turn([sa("B1")], { grants: [{ ...grant, source: "twoWeaponWielder" }] }), RangeError,
+    "97и: attacks у гранта source 'twoWeaponWielder' — RangeError (только серия многорукого)");
+  assert.throws(() => turn([sa("B1")], { grants: [grant, { kind: "twoWeapon", modes: ["melee"], items: ["P1", "P2"], source: "twoWeaponWielder" }] }),
+    RangeError, "97к: два гранта twoWeapon в ходу — RangeError (выбор пары или серии — контроллер хода)");
+});

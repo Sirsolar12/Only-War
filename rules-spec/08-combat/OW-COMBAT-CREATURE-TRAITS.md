@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-CREATURE-TRAITS
 title: Особенности существ — «Многорукое» (серия атак, рабочая рука, «Атлетика»), «Бестелесное» и «Фазовое» (допуск урона в обе стороны, переключение фазы, «Скрытность»)
-status: verified
+status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-219 / повторное ревью, PASS_WITH_NOTES на b40b15f7, 2026-12-08"
-code: []
-tests: []
+code: [system/module/data/creature-traits.mjs]
+tests: [tests/rules/creature-traits.test.mjs]
 depends: [OW-COMBAT-TWO-WEAPON, OW-COMBAT-ACTIONS, OW-COMBAT-ARMOUR, OW-COMBAT-DOUBLES-COMRADE, OW-COMBAT-QUALITY-AREA, OW-COMBAT-QUALITY-ONHIT, OW-COMBAT-FIRE, OW-COMBAT-FLIGHT, OW-CORE-DIFFICULTY]
 keywords: [многорук, третья рука, третью руку, бестелесн, бесплотн, фазовое, брат по оружию]
 reviewed:
@@ -316,3 +316,4 @@ reviewed:
 - **2026-12-08** — карточка написана (B-006, B-035; D-138 «а»–«г»). Формализация `OW-COMBAT-ACTIONS` п. 3a дополнена серией многорукого; `OW-COMBAT-TWO-WEAPON` п. 0 и «Пробелы» — ссылка на эту карточку вместо B-006. Бэклог B-059 — «Автостабилизация». Первое ревью — Q-215.
 - **Ревью Q-215** (замечания B1–B2): B1 — `harmAdmission` вызывается для фактического получателя каждого попадания после маршрута товарища / области, недопуск одного попадания не отменяет остальных (введение, п. 7 «Порядок», кейсы 30–31); B2 — «Освящённые» только атаки приказа «Смерть врагам!», не профиль брата (п. 7, кейс 24). Вне объёма отчёта: `twoWeaponRanged` и прочие флаги TWO-WEAPON передаются полным набором — п. 0. Повтор — Q-219.
 - **Ревью Q-219** (PASS_WITH_NOTES, `b40b15f7`): исправления Q-215 подтверждены; п. 7 — формулировка об освящённости уточнена редакционно. `verified`; код — C-047.
+- **Код** (C-047, D-138 «а»–«г; ревью Q-215 B1): `system/module/data/creature-traits.mjs` — п. 0 `isIncorporeal` («Бестелесное» всегда, «Фазовое» только при `phased` [Ц16][Ц18][Ц20]); п. 1 `multiArmAttacks` = 1 + ⌊Х/2⌋; п. 2 `multiArmGrant` (`NO_TALENT` без «Парного оружия (Рукопашная)»; предметы серии — значения рук `arms` с `mode: 'melee'` и `oneHanded: true` в порядке ключей, включая `unarmed:*`, пустые руки `null` не входят; `NOT_TWO_ITEMS`; `N = min(1 + ⌊Х/2⌋, k)`, грант `twoWeapon` с `attacks`, `source: 'multipleArms'`); п. 3 `multiArmModifiers` (одиночная — `offHand −20` вне `dominantArm` без «Амбидекстрии» [Ц3]; серия/пара — `twoWeapon −20`/`−10` каждой атаке, талант стиля снижает на 10 не ниже 0: «Танец с саблями» — все предметы группы сбалансированы, «Стрельба по-македонски»/«Офицерское оружие» — только пара из двух предметов [Ц4][Ц5][Ц7], нулевые не входят; предмет ищется по `id` значения руки — рука с ним сравнивается с `dominantArm`); п. 4 `seriesTargetCheck` → `{ result: 'ok' | 'TWO_WEAPON_TARGET' }` [Ц6]; п. 5 `traitSkillModifiers` («Атлетика» +10 многорукому [Ц1], «Скрытность» +30 бесплотному один раз [Ц15][Ц19], допущение 4); п. 6 `phaseShiftGrant` → `extraAction` half/misc [Ц18]; п. 7 `harmAdmission` — для фактического получателя после маршрута (ревью Q-215 B1): сторона атакующего `INCORPOREAL_ATTACKER` без `harmsMaterial` [Ц17][Ц20][Ц25], сторона цели — только бесплотный атакующий, демон, создание Варпа, психосила, психосиловое в руках псайкера [Ц16][Ц20][Ц21], иначе `INCORPOREAL_TARGET` (освящённое, «Варп-оружие», огонь — не допускают [Ц22], D-138 «в»). Кейсы 1–31 — `tests/rules/creature-traits.test.mjs`; стыки живыми импортами ACTIONS (`validateTurn`, `aimAfter`, `attackTestModifiers` — кейсы 13–16, 19), TWO-WEAPON (`twoWeaponGrant`/`twoWeaponModifiers` — перекрёстная проверка кейса 10), SKILLS (`skillTestTarget` — кейс 18), DOUBLES-COMRADE/QUALITY-AREA (`resolveDouble`, `applyComradeHit`, `blastComrades` — кейсы 25, 30–31).

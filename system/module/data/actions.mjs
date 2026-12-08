@@ -111,6 +111,7 @@ function grantKey(g) {
 function validateGrants(grants) {
   if (!Array.isArray(grants)) fail("grants — массив");
   const seen = new Set();
+  let twoWeaponCount = 0;
   for (const g of grants) {
     if (!g || !isStr(g.kind)) fail("грант без kind");
     if (g.kind === "whirlwind") {
@@ -118,7 +119,17 @@ function validateGrants(grants) {
       if (!Number.isInteger(g.maxAttacks) || g.maxAttacks < 1 || g.maxAttacks > g.engaged.length) fail(`«Вихрь смерти»: maxAttacks ${g.maxAttacks} вне 1…${g.engaged.length}`);
     }
     if (g.kind === "twoWeapon") {
-      if (!Array.isArray(g.items) || g.items.length !== 2 || g.items[0] === g.items[1]) fail("twoWeapon: items — два разных предмета");
+      twoWeaponCount += 1;
+      if (g.attacks !== undefined) {
+        // серия многорукого (D-138 «а», «б»; OW-COMBAT-CREATURE-TRAITS п. 2)
+        if (g.source !== "multipleArms") fail("twoWeapon: attacks — только у серии многорукого (source 'multipleArms')");
+        if (!Number.isInteger(g.attacks)) fail(`twoWeapon: attacks ${g.attacks} — целое`);
+        if (g.attacks < 2) fail(`twoWeapon: attacks ${g.attacks} < 2`);
+        if (!Array.isArray(g.items) || g.items.length < 2 || new Set(g.items).size !== g.items.length) fail("twoWeapon: items — k ≥ 2 различных id");
+        if (g.attacks > g.items.length) fail(`twoWeapon: attacks ${g.attacks} > |items| ${g.items.length}`);
+      } else if (!Array.isArray(g.items) || g.items.length !== 2 || g.items[0] === g.items[1]) {
+        fail("twoWeapon: items — два разных предмета");
+      }
       if (!Array.isArray(g.modes) || g.modes.length === 0 || !g.modes.every((m) => MODES.has(m))) fail("twoWeapon: modes ⊆ {melee, ranged}");
     }
     if (g.kind === "extraEvasion" && g.until !== undefined && !["round", "nextTurn"].includes(g.until)) fail(`extraEvasion.until: ${g.until}`);
@@ -136,6 +147,7 @@ function validateGrants(grants) {
     if (seen.has(k)) fail(`два гранта действий с одним ключом: ${g.source}/${g.id}/${g.item ?? "—"}`);
     seen.add(k);
   }
+  if (twoWeaponCount > 1) fail("twoWeapon: больше одного гранта в ходу (выбор пары или серии — контроллер хода)");
 }
 
 function findActionGrant(a, grants, used) {
@@ -454,11 +466,42 @@ export function validateTurn(turn) {
     completed = null;
   }
 
-  // п. 3a — пары: вторая атака `offhand` и `pairItem`
+  // п. 3a — пары и серия многорукого: вторая атака `offhand` и `pairItem`
   const twoWeapon = t.grants.find((g) => g.kind === "twoWeapon");
+  const series = twoWeapon && twoWeapon.attacks !== undefined ? twoWeapon : null;
   const modeOf = (x, fallback) => x.a.mode ?? (x.subtypes.includes("melee") ? "melee" : x.subtypes.includes("ranged") ? "ranged" : fallback);
+  if (series) {
+    // «Серия многорукого» (D-138 «а», «б»; OW-COMBAT-CREATURE-TRAITS п. 2): первая атака из закрытого
+    // списка (эффективный тип half, melee), затем до N − 1 атак `offhand` подряд — каждое из того же
+    // списка, все `item` различны и входят в `items` (совпадение со всем множеством не требуется);
+    // вся серия — одно частичное действие (pairSecond) и одна атака лимита п. 4
+    const SERIES_LIST = new Set(["standardAttack", "swift", "lightning"]);
+    const inSeries = (x) => SERIES_LIST.has(x.a.id) && x.type === "half" && isStr(x.a.item)
+      && series.items.includes(x.a.item) && series.modes.includes(modeOf(x, "melee"));
+    const used = new Set();
+    let offCount = 0;
+    let open = false; // предыдущее действие — атака открытой серии
+    let done = false; // серия прервана не-серийным действием — вторая серия в ходу запрещена
+    for (const x of acts) {
+      if (x.a.offhand) {
+        const ok = open && !done && inSeries(x) && !used.has(x.a.item) && offCount < series.attacks - 1;
+        if (!ok) err("TWO_WEAPON", x.i);
+        if (ok) {
+          used.add(x.a.item);
+          offCount += 1;
+        }
+        x.pairSecond = true;
+      } else {
+        if (open) done = true;
+        if (!done && inSeries(x) && !used.has(x.a.item)) {
+          used.add(x.a.item);
+          open = true;
+        } else open = false;
+      }
+    }
+  }
   for (const x of acts) {
-    if (x.a.offhand) {
+    if (x.a.offhand && !series) {
       const prev = acts[x.i - 1];
       const ok = twoWeapon && prev && !prev.a.offhand && PAIR_LIST.has(prev.a.id) && prev.type === "half" && PAIR_LIST.has(x.a.id)
         && isStr(prev.a.item) && isStr(x.a.item) && prev.a.item !== x.a.item && sameSet([prev.a.item, x.a.item], twoWeapon.items)
