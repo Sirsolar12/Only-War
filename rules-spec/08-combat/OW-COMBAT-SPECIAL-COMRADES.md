@@ -1,9 +1,9 @@
 ---
 id: OW-COMBAT-SPECIAL-COMRADES
 title: Особые товарищи — четыре состояния (огрин, преторианец, фанатик, «Малыш»), общий срок исцеления, «Клипей» (защитное поле, электрогладий, «Гладиус Ультра», «Перехват»), приказы атаковать
-status: draft
+status: verified
 phase: 8
-verified_by:
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-228 / повторное ревью 3, PASS на d96ab0cf, 2026-12-08"
 code: []
 tests: []
 depends: [OW-COMBAT-ORDERS, OW-COMBAT-DOUBLES-COMRADE, OW-COMBAT-CONTACT, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-QUALITY-AREA, OW-COMBAT-QUALITY-ONHIT, OW-COMBAT-EVASION, OW-CORE-AUTO-SUCCESS-FAILURE, OW-CORE-DEGREES]
@@ -295,3 +295,4 @@ reviewed:
 - **Ревью Q-217** (замечания, `877593e3`; D-141 «а»–«г»): B1 — вход `stoppedByCover` (п. 2.1a, п. 4.1, кейсы 37–40); B2 — полная проверка хода персонажа (`attackOrderCheck` — любой код, `directiveCheck`, кейсы 41–42); вид `directive` (п. 7.4, п. 8.1, кейс 27; ORDERS п. 0, п. 1.5, кейс 7c2); «Перехват» — `testModifiers` (кейс 43), автоисход 01/100 (кейс 33); перезапуск срока (кейс 44); допущения 6–8.
 - **Ревью Q-224** (замечания, `7b92982f`): B1 — `stoppedByCover` = ¬`comradeHit` выхода ARMOUR п. 7 (контракт записан в ARMOUR), обязателен при `takeCover`, кейсы 37, 45–46; B2 — кейс 27 разделён (а)/(б), согласован с ORDERS 37; кейсы 20, 42, п. 8.1 `pcAction` — уточнения.
 - **Ревью Q-226** (замечания, `568afde0`): B1 — сигнатура п. 2 без безусловного умолчания `stoppedByCover` (условная обязательность); B2 — кейс 37 с `hit.penCover: 0`, негативный кейс 47; кейс 27 — неатакующие приказы специальности.
+- **Ревью Q-228** (PASS, `d96ab0cf`): исправления Q-226 подтверждены. `verified`; код — C-048.
