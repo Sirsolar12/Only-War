@@ -797,7 +797,7 @@ test("OW-COMBAT-ACTIONS п. 12 + п. 2/2a (D-136 «а», «д», кейс 94): �
   assert.deepEqual(codes(turn([{ id: "allOut", compelled: true }], { ...base, sustain: "half" })), ["FULL_PLUS_HALF"], "94в: FULL_PLUS_HALF");
 });
 
-test("OW-COMBAT-ACTIONS п. 12 + п. 2a (D-136 «д», ревью Q-210 B1/B2, кейс 95): текущий sustain входит в критерий «Невозможности»", () => {
+test("OW-COMBAT-ACTIONS п. 12 + п. 2a (D-136 «д», ревью Q-210 B1/B2, Q-211 B1, кейс 95): текущий sustain входит в критерий «Невозможности»", () => {
   const caps = [{ source: "s1", cap: "oneHalf" }];
   const base = { compulsion: { row: 0, held: "melee" } };
   const SA = { id: "standardAttack", mode: "melee", compelled: true };
@@ -810,4 +810,18 @@ test("OW-COMBAT-ACTIONS п. 12 + п. 2a (D-136 «д», ревью Q-210 B1/B2, �
   // (в) без ограничений: полное поддержание несовместимо с обязательным; уменьшенное — два частичных
   has(turn([SA], { ...base, actionCaps: [], sustain: "full" }), "FULL_PLUS_HALF", "95в1: FULL_PLUS_HALF");
   ok(turn([SA], { ...base, actionCaps: [], sustain: "half" }), "95в2: ok — поддержание уменьшено (не обязательно null)");
+  // (г) как (а), но выдан грант typeOverride standardAttack free: свободный кандидат проходит п. 2a — требование действует
+  const g1 = { kind: "typeOverride", id: "standardAttack", type: "free", source: "g1" };
+  has(turn([], { ...base, actionCaps: caps, sustain: "half", grants: [g1] }),
+    "COMPULSION", "95г1: COMPULSION (свободный кандидат по гранту проходит п. 2a вместе с поддержанием)");
+  ok(turn([{ id: "standardAttack", mode: "melee", grant: "g1", compelled: true }], { ...base, actionCaps: caps, sustain: "half", grants: [g1] }),
+    "95г2: ok — обязательное по гранту");
+});
+
+test("OW-COMBAT-ACTIONS п. 12 + п. 2 (D-136 «а», ревью Q-211, кейс 96): движение после подъёма не требуется, если остатка нет", () => {
+  const o = { compulsion: { row: 6, prone: true }, sustain: "half" };
+  ok(turn([{ id: "standUp", compelled: true }], o),
+    "96: подъём half + поддержание half исчерпали бюджет п. 2 — движение после подъёма не требуется (D-135)");
+  has(turn([{ id: "standUp", compelled: true }, { id: "move", type: "half" }], o),
+    "TOO_MANY", "96: три частичных вместе с поддержанием (п. 2)");
 });
