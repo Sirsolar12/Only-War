@@ -147,12 +147,12 @@ reviewed:
 ### 2. Попадание по товарищу `comradeHit(comrade, { gmInstantKill = false, stoppedByCover = false })` → `{ comrade, absorbed }`
 Единая точка для **любого** попадания по товарищу — дубль, область «Взрыва»/«Распыляющего», атака по товарищу вне контакта, перенаправленный «Натиск» (п. 8). Порядок:
 1. `state = dead` → без изменений, `absorbed: false` (поле не тратится).
-1a. **Укрытие** (D-141 «а», ревью Q-217 B1): `stoppedByCover` — результат `OW-COMBAT-ARMOUR` п. 7 для товарища под действующим «В укрытие!» (`raw ≤ K + coverAP` → товарищ **не ранен**; износ укрытия считает ARMOUR независимо от исхода). `true` → без изменений, `absorbed: false`, поле **не** тратится — попадание до поля не дошло. Без «В укрытие!» вызывающая сторона передаёт `false` (ARMOUR п. 0: урон товарищу не считается). Укрытие проверяется и для попадания `gmInstantKill` (допущение 7).
+1a. **Укрытие** (D-141 «а», ревью Q-217 B1, Q-224 B1): вход `stoppedByCover` = `¬ armourOut.comradeHit`, где `armourOut` — выход `resolveArmourHit` на маршруте товарища (`OW-COMBAT-ARMOUR` п. 7: `{ route: 'comrade', coverAP, comradeHit, cover }`, `comradeHit = raw > K + coverAP`, `coverAP` — **до** износа этого попадания; износ — в выходе `cover` независимо от исхода). Поле выхода ARMOUR `comradeHit` (bool) — не функция этого пункта. **Не** общий флаг `stoppedByCover` общего маршрута ARMOUR п. 0 (там порог `raw ≤ coverAP` без K). `true` → без изменений, `absorbed: false`, поле **не** тратится — попадание до поля не дошло. При `comrade.takeCover = true` (ORDERS п. 0) вход **обязателен**: не задан — `RangeError` (без молчаливого `false`); без «В укрытие!» — по умолчанию `false` (ARMOUR п. 0: урон товарищу не считается, `comradeHit: true`). Укрытие проверяется и для попадания `gmInstantKill` (допущение 7).
 2. **Защитное поле** (п. 4): `servitorKind = 'clypeus'` ∧ `¬gmInstantKill` ∧ `¬fieldSpent` → `absorbed: true`, `fieldSpent: true`, состояние **не меняется** [Ц9] (D-139 «б»).
 3. `gmInstantKill` → `dead` [Ц2]; поле его не останавливает и не тратится (D-139 «б»).
 4. `hasFourStages` → `healthy → lightlyWounded → heavilyWounded → dead` (по одной стадии за попадание) [Ц4][Ц5][Ц6][Ц7]; иначе → `applyComradeHit` `OW-COMBAT-DOUBLES-COMRADE` [Ц1].
 5. Счётчик исцеления (только `hasFourStages`): новое состояние `lightlyWounded`/`heavilyWounded` → `heal = woundTerm(heal)` (п. 3.1); `dead` → `heal` удаляется. У обычного товарища `heal` не ведётся (`healDays` — `OW-COMBAT-ORDERS` п. 7).
-- `gmInstantKill` / `stoppedByCover` не boolean, `state` вне набора п. 1 — `RangeError`.
+- `gmInstantKill` / `stoppedByCover` не boolean, `stoppedByCover` не задан при `comrade.takeCover = true`, `state` вне набора п. 1 — `RangeError`.
 
 ### 3. Исцеление товарища с четырьмя состояниями — общий срок (D-139 «а»)
 Товарищ становится `healthy` **целиком** через 7 дней (`HEAL_DAYS` ORDERS) после **последнего** ранения, с любой стадии; промежуточного перехода `heavilyWounded → lightlyWounded` нет [Ц3]. Тест «Медики» — **один на каждое** полученное ранение (D-110 «г»), каждый сокращает общий срок.
@@ -193,7 +193,7 @@ reviewed:
 
 ### 8. «Перехват» [Ц10][Ц14][Ц15][Ц16] (D-139 «в»–«д»)
 Улучшенная директива «Клипея» [Ц10] — приказ (полное действие товарища) [Ц14]; **не** приказ атаковать — подтипа «Атака» у персонажа нет.
-1. `interdiction(p)` — вход `{ comrade, pcTurn, ordersThisTurn?, contact, canDeliver, round? }`: допуск модели как п. 7.1; `directiveCheck(pcTurn)` (п. 6.1a, ревью Q-217 B2) — отказ → его код, до ORDERS; `giveOrder` с `order = { id: 'interdiction', kind: 'directive', servitors: true }` (D-141 «в»), `exec = { id: 'other', type: 'full', subtypes: [] }`; **контакт обязателен** [Ц16] (общее правило ORDERS п. 1.2 → `NOT_IN_CONTACT`). Успех → `comrade.interdiction = { spent: false }`.
+1. `interdiction(p)` — вход `{ comrade, pcTurn, ordersThisTurn?, contact, canDeliver, round? }`: допуск модели как п. 7.1; `directiveCheck(pcTurn)` (п. 6.1a, ревью Q-217 B2) — отказ → его код, до ORDERS; `giveOrder` с `order = { id: 'interdiction', kind: 'directive', servitors: true }` (D-141 «в»), `exec = { id: 'other', type: 'full', subtypes: [] }`; **контакт обязателен** [Ц16] (общее правило ORDERS п. 1.2 → `NOT_IN_CONTACT`). Успех → `comrade.interdiction = { spent: false }` и `pcAction: DIRECTIVE_ACTION` — вызывающая сторона записывает его в ход персонажа (как у «Гладиуса», п. 7.5).
 2. `interdictionTrigger({ comrade, roll, charge, testModifiers = [] })` — враг **впервые** оказывается в пределах 5 м от персонажа (переход «дальше 5 м → в пределах 5 м», определяет вызывающая сторона) при действующей неисчерпанной директиве:
    - нет `interdiction`, `spent` или `state = dead` → `{ triggered: false }`;
    - иначе `spent: true` — **один перехват на директиву** (D-139 «г»): следующие враги её не вызывают;
@@ -235,14 +235,14 @@ reviewed:
 | 17 | «Клипей» `fieldSpent: true`, `newBattle`, затем `comradeHit` (область «Взрыва») | `fieldSpent: false` → `absorbed: true`, `healthy` | п. 4.1, п. 4.3, D-139 «б» |
 | 18 | Огрин (не «Клипей») с `fieldSpent: false`, `comradeHit` | `lightlyWounded` — поле только у «Клипея» | п. 2.2 |
 | 19 | `gladiusUltra`: «Клипей» в контакте, `canHear: true`, `targetInReach: true` | `ok`; `attack.ws` 40, `testModifiers [{ gladiusUltra, 10 }]`, `weapon` электрогладий; `pcAction` `other`/`free`/`['attack']`; журнал `{ order: 'gladiusUltra', kind: 'directive' }`, товарищ тратит `standardAttack` (частичное). Итог теста с +10 стандартной атаки ACTIONS — **60** | п. 7, [Ц12][Ц13], D-139 «в» |
-| 20 | Как 19, «Клипей» с `praetorian`, `heavilyWounded` | `ws` 55 → итог **75** (ранение ББ не меняет) | п. 5, п. 1, D-139 «в» |
+| 20 | Как 19, «Клипей» с `praetorian`, `heavilyWounded`, `heal { days: 7, wounds: 2, tests: 0 }` | `ws` 55 → итог **75** (ранение ББ не меняет) | п. 5, п. 1, D-139 «в» |
 | 21 | Как 19, «Клипей» вне контакта (`distance` 20), `canHear: true` | `ok`, `testModifiers []` → итог 50 | п. 7.4–7.5, [Ц13] |
 | 22 | Как 19, `canHear: false` / `canHear` не задан | `CANNOT_HEAR` / `RangeError` | п. 7.4, [Ц13] |
 | 23 | Как 19, в ходе персонажа уже `standardAttack` (`melee`) | `ATTACK_LIMIT`; бюджет «Клипея» и журнал не тронуты | п. 6.1, п. 7, [Ц17] |
 | 24 | После кейса 19 персонаж в этом же ходу `standardAttack`: `validateTurn({ actions: [pcAction, { id: 'standardAttack', mode: 'ranged' }] })` | `ATTACK_LIMIT` (ACTIONS) | п. 6.1, [Ц17] |
 | 25 | `gladiusUltra` для «Пугниса» / для огрина | `ORDER_NOT_ALLOWED` / `ORDER_NOT_ALLOWED` | п. 7.1, [Ц11][Ц12] |
 | 26 | Как 19, `targetInReach: false` | `NO_TARGET`, действие не тратится | п. 7.2, [Ц13] |
-| 27 | Как 19, в журнале хода уже принятый приказ специальности другому товарищу / затем тому же персонажу приказ специальности другому товарищу | `ok` — директива не приказ специальности / `ok` (в журнале одна `specialty`) | п. 7.4, D-141 «в» |
+| 27 | (а) Чистый ход: «Гладиус» как 19 (`directive`), затем приказ специальности товарищу B; (б) в журнале уже принятый приказ специальности товарищу A, «Гладиус» как 19, затем приказ специальности товарищу B | (а) `ok` / `ok` — директива квоту не расходует; (б) «Гладиус» `ok` (директива не в лимите), второй приказ специальности — `ORDER_LIMIT` (квота уже израсходована; ORDERS кейс 37) | п. 7.4, D-141 «в», ревью Q-224 B2 |
 | 28 | Как 19 плюс численное превосходство (+10, `OW-COMBAT-CIRCUMSTANCES`) | выход тот же; вызывающая сторона суммирует: 40 + 10 + 10 + 10 = **70** | п. 6.3, [Ц18] |
 | 29 | `interdiction`: «Клипей» в контакте / вне контакта (`distance` 20) / после частичного действия в этом ходу | `ok`, `interdiction { spent: false }`, товарищ тратит полное `other` / `NOT_IN_CONTACT` / `COMRADE_NO_ACTIONS` | п. 8.1, [Ц14][Ц16] |
 | 30 | Директива действует; враг E1 входит в 5 м, `roll` 35, `charge: false` | `triggered`, `success`, `hit { hits: 1, weapon: электрогладий }`, `spent: true`, `redirect` нет | п. 8.2, [Ц15], D-139 «в», «г» |
@@ -252,14 +252,16 @@ reviewed:
 | 34 | Директива действует, «Клипей» `dead` к моменту входа врага / после `interdictionExpire` | `triggered: false` / `triggered: false` | п. 8.2–8.3, [Ц16] |
 | 35 | Кейс 31: перенаправленный «Натиск» попал, «Клипей» `fieldSpent: false` | `comradeHit` → `absorbed`, `healthy` | п. 8.2, п. 4, D-139 «б» |
 | 36 | `interdictionTrigger` с `roll` 0 / `charge: 'yes'` | `RangeError` / `RangeError` | п. 8.2 |
-| 37 | «Клипей» без корпуса, «В укрытие!» за мешками ОБ 8, K 3, лазган ББ 0, `fieldSpent: false`: `raw` 10 (ARMOUR п. 7: 10 ≤ 11 → `stoppedByCover: true`) | без изменений, `absorbed: false`, `fieldSpent: false`; износ укрытия → 7 (ARMOUR) | п. 2.1a, D-141 «а», ревью Q-217 B1 |
+| 37 | «Клипей» без корпуса (`takeCover: true`), за мешками ОБ 8, K 3, лазган ББ 0, `fieldSpent: false`: `resolveArmourHit({ raw: 10, comrade: { takeCover: true, K: 3 }, cover })` → `{ coverAP: 8, comradeHit: false }` → `comradeHit(K, { stoppedByCover: true })` | без изменений, `absorbed: false`, `fieldSpent: false`; износ укрытия → 7 (ARMOUR) | п. 2.1a, D-141 «а», ревью Q-217 B1 |
 | 38 | Как 37, `raw` 12 (12 > 11 → `stoppedByCover: false`) / затем ещё попадание, `stoppedByCover: false` | `absorbed: true`, `healthy`, `fieldSpent: true` / `wounded` | п. 2, п. 4.1, D-141 «а» |
 | 39 | Как 37, `fieldSpent: true`: `stoppedByCover: true` / `false`; то же для преторианца | без изменений / `wounded`; преторианец — без изменений / `lightlyWounded`, `heal {7, 1, 0}` | п. 2, D-141 «а» |
 | 40 | Как 37, `gmInstantKill: true`, `stoppedByCover: true` / `false` | без изменений / `dead`, `fieldSpent: false` | п. 2.1a, допущение 7 |
 | 41 | `gladiusUltra` как 19, `pcTurn` пуст, `actionCaps [{ source: 'guardian', cap: 'all' }]` / ход в раунд внезапности (персонаж захвачен) | `CAPPED` / `SURPRISED`; бюджет «Клипея» и журнал не тронуты | п. 6.1, ACTIONS п. 2a, ревью Q-217 B2 |
-| 42 | `interdiction` как 29 (в контакте), `actionCaps [{ cap: 'all' }]` / без ограничений | `CAPPED`, товарищ действие не тратит / `ok`, `pcAction` `other`/`free`/`[]` | п. 6.1a, п. 8.1, ревью Q-217 B2 |
+| 42 | `interdiction` как 29 (в контакте), `actionCaps [{ source: 'guardian', cap: 'all' }]` / без ограничений | `CAPPED`, товарищ действие не тратит / `ok`, `pcAction` `other`/`free`/`[]` | п. 6.1a, п. 8.1, ревью Q-217 B2 |
 | 43 | Директива действует, «Клипей» без корпуса, темнота (`testModifiers [{ darkness, −20 }]`): `roll` 30 / `roll` 15; `testModifiers [{ source: 'contact', value: 10 }]` | провал (цель 20) / успех; `RangeError` | п. 8.2, D-141 «г» |
 | 44 | Огрин: ранение (`lightlyWounded`, `heal {7, 1, 0}`), тест «Медики» 3 СУ → `{4, 1, 1}`; новое ранение → `heavilyWounded` | `heal {7, 2, 1}` — сокращение пропало, ещё один тест разрешён; второй тест 2 СУ → `{5, 2, 2}`; третий — `ALREADY_TREATED` | п. 3.1–3.2, D-141 «б» |
+| 45 | Сквозной (ARMOUR п. 7 → п. 2), свежие мешки ОБ 8, K 3, `fieldSpent: false`, отдельные фикстуры: `raw` 11 / 12 | 11: `comradeHit: false` → без изменений, поле цело, мешки 8 → 7; 12: `comradeHit: true` → `absorbed: true`, `fieldSpent: true`, мешки 8 → 7 | п. 2.1a, D-141 «а», ревью Q-224 B1 |
+| 46 | «Клипей» `takeCover: true`, `comradeHit(K, {})` (вход укрытия не передан) / `takeCover: false`, `comradeHit(K, {})` | `RangeError` / как `stoppedByCover: false` (поле тратится) | п. 2.1a, ревью Q-224 B1 |
 
 ## Пробелы и решения
 - ✅ **D-141** «а»–«г» (пользователь, 2026-12-08, ревью Q-217): укрытие раньше поля; перезапуск срока стирает сокращения; директивы «Клипея» — вид `directive`, не приказ специальности; «Перехват» — исключаются только +10 стандартной и +10 контакта.
@@ -289,3 +291,4 @@ reviewed:
 ## Журнал
 - **2026-12-08** — карточка написана (B-023, B-047; D-139 «а»–«е»). `OW-COMBAT-ORDERS` п. 0, п. 1.1–1.2, п. 7 и `OW-COMBAT-DOUBLES-COMRADE` (состояния после попадания) — ссылки на эту карточку и кейсы 35–36 ORDERS в этом же снимке; `draft`.
 - **Ревью Q-217** (замечания, `877593e3`; D-141 «а»–«г»): B1 — вход `stoppedByCover` (п. 2.1a, п. 4.1, кейсы 37–40); B2 — полная проверка хода персонажа (`attackOrderCheck` — любой код, `directiveCheck`, кейсы 41–42); вид `directive` (п. 7.4, п. 8.1, кейс 27; ORDERS п. 0, п. 1.5, кейс 7c2); «Перехват» — `testModifiers` (кейс 43), автоисход 01/100 (кейс 33); перезапуск срока (кейс 44); допущения 6–8.
+- **Ревью Q-224** (замечания, `7b92982f`): B1 — `stoppedByCover` = ¬`comradeHit` выхода ARMOUR п. 7 (контракт записан в ARMOUR), обязателен при `takeCover`, кейсы 37, 45–46; B2 — кейс 27 разделён (а)/(б), согласован с ORDERS 37; кейсы 20, 42, п. 8.1 `pcAction` — уточнения.
