@@ -271,12 +271,19 @@ test("OW-COMBAT-SPECIAL-COMRADES кейс 36 (п. 8.2): ошибки данны�
   assert.throws(() => interdictionTrigger({ comrade: active, roll: 35, charge: "yes" }), RangeError, "36: charge 'yes' — RangeError");
 });
 
-test("OW-COMBAT-SPECIAL-COMRADES кейс 43 (п. 8.2, D-141 «г»): темнота действует, +10 контакта исключён", () => {
+test("OW-COMBAT-SPECIAL-COMRADES кейс 43 (п. 8.2, D-141 «г», T-011): темнота действует, источники 'action'/'gladiusUltra' исключены", () => {
   const active = K({ interdiction: { spent: false } });
   assert.equal(interdictionTrigger({ comrade: active, roll: 30, charge: false, testModifiers: [{ source: "darkness", value: -20 }] }).success, false, "43: цель 20 — 30 провал");
   assert.equal(interdictionTrigger({ comrade: active, roll: 15, charge: false, testModifiers: [{ source: "darkness", value: -20 }] }).success, true, "43: 15 ≤ 20 — успех");
-  assert.throws(() => interdictionTrigger({ comrade: active, roll: 35, charge: false, testModifiers: [{ source: "contact", value: 10 }] }),
-    RangeError, "43: source 'contact' исключён (D-139 «в») — RangeError");
+  assert.throws(() => interdictionTrigger({ comrade: active, roll: 35, charge: false, testModifiers: [{ source: "action", value: 10 }] }),
+    RangeError, "43: source 'action' (модификатор действия, ACTIONS п. 4.1) — RangeError");
+  assert.throws(() => interdictionTrigger({ comrade: active, roll: 35, charge: false, testModifiers: [{ source: "gladiusUltra", value: 10 }] }),
+    RangeError, "43: source 'gladiusUltra' (+10 контакта, п. 7.5) — RangeError");
+  // граница (T-011, ревью Q-232): 'action' — любое значение; обстоятельства не подпадают
+  assert.throws(() => interdictionTrigger({ comrade: active, roll: 35, charge: false, testModifiers: [{ source: "action", value: 0 }] }),
+    RangeError, "43: source 'action', value 0 — тоже RangeError");
+  assert.equal(interdictionTrigger({ comrade: active, roll: 35, charge: false, testModifiers: [{ source: "surprise", value: 30 }] }).success, true,
+    "43: source 'surprise' (обстоятельство) — допустим, 35 ≤ 70");
 });
 
 test("OW-COMBAT-SPECIAL-COMRADES кейс 42 (п. 6.1a, п. 8.1, ревью Q-217 B2): directiveCheck и CAPPED", () => {

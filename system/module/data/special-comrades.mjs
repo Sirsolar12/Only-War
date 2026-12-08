@@ -305,7 +305,9 @@ export function interdiction(p = {}) {
  * Срабатывание «Перехвата» (п. 8.2): враг **впервые** оказывается в пределах 5 м от персонажа
  * (переход внутрь 5 м — определяет вызывающая сторона) при действующей неисчерпанной директиве —
  * `spent: true`, **один перехват на директиву** (D-139 «г»). Тест — Средний (+0) ББ «Клипея»:
- * цель `clypeusWS` + `testModifiers` — **без** +10 стандартной атаки и +10 контакта (D-139 «в»);
+ * цель `clypeusWS` + `testModifiers` — **без** +10 стандартной атаки и +10 контакта (D-139 «в»):
+ * элемент с `source` `'action'` (ACTIONS п. 4.1, любое значение) или `'gladiusUltra'` (п. 7.5) —
+ * `RangeError`; прежние имена `standardAttack`/`contact` не особые (обычные модификаторы, T-011);
  * прочие модификаторы действуют (D-141 «г»), предел ±60 (D-016); автопробел 01/100 (D-014).
  * Успех → `hit = { hits: 1, weapon: CLYPEUS_GLADIUS }` [Ц15] (враг может отменить реакцией
  * избегания, ревью Q-217). `charge: true` — «Натиск» врага перенаправляется в сервитора
@@ -313,7 +315,7 @@ export function interdiction(p = {}) {
  * @rule OW-COMBAT-SPECIAL-COMRADES
  * @param {{comrade: object, roll: number, charge: boolean, testModifiers?: Array<{source: string, value: number}>}} p
  * @returns {{triggered: boolean, comrade?, success?, hit?, redirect?}}
- * @throws {RangeError} `roll` вне 1–100, `charge` не boolean, `testModifiers` не массив или элемент с `source` `standardAttack`/`contact`
+ * @throws {RangeError} `roll` вне 1–100, `charge` не boolean, `testModifiers` не массив или элемент с `source` `action`/`gladiusUltra`
  */
 export function interdictionTrigger(p = {}) {
   const c = comradeOf(p.comrade);
@@ -325,7 +327,10 @@ export function interdictionTrigger(p = {}) {
     if (!m || typeof m !== "object" || Array.isArray(m) || !isStr(m.source) || typeof m.value !== "number" || !Number.isFinite(m.value)) {
       fail("testModifiers — элементы { source, value }");
     }
-    if (m.source === "standardAttack" || m.source === "contact") fail(`testModifiers: источник ${m.source} в «Перехвате» исключён (D-139 «в»)`);
+    // п. 8.2 (T-011, ревью Q-232): имена запрета — точные выходы производящих карточек —
+    // 'action' (ACTIONS п. 4.1, любое значение: «Перехват» — не действие каталога) и
+    // 'gladiusUltra' (+10 контакта, п. 7.5); обстоятельства CIRCUMSTANCES п. 4 не подпадают
+    if (m.source === "action" || m.source === "gladiusUltra") fail(`testModifiers: источник ${m.source} в «Перехвате» исключён (D-139 «в», T-011)`);
   }
   if (!c.interdiction || c.interdiction.spent !== false || c.state === "dead") return { triggered: false };
   const target = testTarget(clypeusWS(c), mods.map((m) => m.value)).target; // Средний (+0), предел ±60
