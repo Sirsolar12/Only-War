@@ -457,3 +457,10 @@ test("OW-COMBAT-QUALITY-ONHIT п. 1: не-hit — тестов нет; полн�
   assert.deepEqual([r.hallucinogenic.test.target, r.concussive.test.target], [25, 25], "цели тестов по текущим t (−10·X); моды особенностей не складываются между собой");
   assert.deepEqual([r.toxic.wounds.damage, r.concussive.prone], [4, false], "доп. урон токсичного записан; 3 не > БС 3");
 });
+
+test("OW-COMBAT-QUALITY-ONHIT кейс 36 (п. 0, п. 6, [Ц12], ревью Q-210 B3): иммунитет к оглушению — теста нет, порог сбивания независим", () => {
+  const a = concussiveHit({ hit: true, x: 1, dealt: 0, sb: 3, t: 35, roll: 40, immune: ["stun"] });
+  assert.deepEqual([a.applied, a.noTest, a.prone], [true, true, false], "36: dealt 0 — теста нет, не сбит");
+  const b = concussiveHit({ hit: true, x: 1, dealt: 4, sb: 3, t: 35, roll: 40, immune: ["stun"] });
+  assert.deepEqual([b.applied, b.noTest, b.prone], [true, true, true], "36: dealt 4 > БС 3 — теста нет, сбит с ног (порог сбивания при иммунитете)");
+});

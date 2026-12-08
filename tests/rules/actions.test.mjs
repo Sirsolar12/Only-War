@@ -796,3 +796,18 @@ test("OW-COMBAT-ACTIONS п. 12 + п. 2/2a (D-136 «а», «д», кейс 94): �
   // (в) sustain 'half': обязательное есть — COMPULSION нет; allOut + поддержание half — FULL_PLUS_HALF
   assert.deepEqual(codes(turn([{ id: "allOut", compelled: true }], { ...base, sustain: "half" })), ["FULL_PLUS_HALF"], "94в: FULL_PLUS_HALF");
 });
+
+test("OW-COMBAT-ACTIONS п. 12 + п. 2a (D-136 «д», ревью Q-210 B1/B2, кейс 95): текущий sustain входит в критерий «Невозможности»", () => {
+  const caps = [{ source: "s1", cap: "oneHalf" }];
+  const base = { compulsion: { row: 0, held: "melee" } };
+  const SA = { id: "standardAttack", mode: "melee", compelled: true };
+  // (а) oneHalf + sustain 'half': кандидат вместе с поддержанием нарушает п. 2a — требование не действует
+  ok(turn([], { ...base, actionCaps: caps, sustain: "half" }), "95а1: ok — требования нет (half + sustain half > oneHalf)");
+  has(turn([SA], { ...base, actionCaps: caps, sustain: "half" }), "CAPPED", "95а2: CAPPED (п. 2a раньше п. 12)");
+  // (б) поддержание прекращено — требование действует и выполнимо
+  has(turn([], { ...base, actionCaps: caps, sustain: null }), "COMPULSION", "95б1: COMPULSION (кандидат проходит п. 2a)");
+  ok(turn([SA], { ...base, actionCaps: caps, sustain: null }), "95б2: ok");
+  // (в) без ограничений: полное поддержание несовместимо с обязательным; уменьшенное — два частичных
+  has(turn([SA], { ...base, actionCaps: [], sustain: "full" }), "FULL_PLUS_HALF", "95в1: FULL_PLUS_HALF");
+  ok(turn([SA], { ...base, actionCaps: [], sustain: "half" }), "95в2: ok — поддержание уменьшено (не обязательно null)");
+});

@@ -3,7 +3,7 @@ id: OW-COMBAT-QUALITY-ONHIT
 title: Особенности оружия с эффектом попадания — «Калечащее (X)», «Токсичное (X)», «Огненное», «Галлюциногенное (X)», «Оглушающее (X)», «Шоковое», «Опутывающее (X)», «Освященное»
 status: implemented
 phase: 4
-verified_by: "независимый проверяющий (Arena Agent Mode), Q-174 / Q-177 / Q-180 — проверка правок, PASS на d8e96637, 2026-12-06 + Q-206 / правки D-135, PASS на b831b1b4 (O3 — фикстуры 6, 10, 21 уточнены), 2026-12-07"
+verified_by: "независимый проверяющий (Arena Agent Mode), Q-174 / Q-177 / Q-180 — проверка правок, PASS на d8e96637, 2026-12-06 + Q-206 / правки D-135, PASS на b831b1b4 (O3 — фикстуры 6, 10, 21 уточнены), 2026-12-07 + Q-211 / правки Q-207–Q-210 (носители порога, иммунитет, кейс 36), PASS на c063f4d2, 2026-12-08"
 code: [system/module/data/quality-onhit.mjs]
 tests: [tests/rules/quality-onhit.test.mjs]
 depends: [OW-COMBAT-DAMAGE, OW-COMBAT-CRITICAL, OW-CHAR-WOUNDS, OW-CORE-DEGREES, OW-CORE-DIFFICULTY, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-QUALITY-DAMAGE]
@@ -338,3 +338,4 @@ reviewed:
 - **Ревью кода Q-207** (O2): п. 0 — явное правило двух носителей порога (`received` / `dealt`) → ревью Q-209.
 - **Ревью Q-209** (O2): п. 0 — `dealt` «Оглушающего» — порог сбивания, не условие теста; историческая запись C-041 помечена → ревью Q-210.
 - **Ревью Q-210** (B3): п. 0 — тест «Оглушающего» без условия урона, но с исключением иммунитета; кейс 36 → ревью Q-211.
+- **Код** (C-044, ревью Q-210 B3): тест кейса 36 добавлен — «Оглушающее (1)» при `stun ∈ immune` («Порождение кошмаров»), БС 3: `dealt` 0 → теста нет, не сбит; `dealt` 4 → теста нет, сбит с ног (`noTest: true`, `prone` — порог сбивания независим от теста). JSDoc `applyOnHit` дополнен «если `stun ∉ immune`» (п. 0). Модуль не менялся. Кейс 36 — `tests/rules/quality-onhit.test.mjs`.
