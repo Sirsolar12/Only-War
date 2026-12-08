@@ -70,3 +70,19 @@
 - Замечания ревью кода уходят исполнителю новой задачей C «исправления по Q-NNN». **Аналитик код не правит.**
 
 ---
+
+## C-050 · открыта
+- Тип: исправления по T-011
+- Карточка: `rules-spec/08-combat/OW-COMBAT-SPECIAL-COMRADES.md` (п. 8.2, кейс 43)
+- Снимок: `112ea8b2`
+- Модуль: `system/module/data/special-comrades.mjs`; тесты `tests/rules/special-comrades.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-08-code-special-comrades-fix-C-050.md`
+
+### Задание
+Стык из сценариев T-011 («Стыки без описания» п. 1), карточка исправлена и проверена (Q-232 PASS_WITH_NOTES): `git diff 52bd1958 112ea8b2 -- rules-spec/08-combat/OW-COMBAT-SPECIAL-COMRADES.md`.
+- `interdictionTrigger`: элемент `testModifiers` с `source` `'action'` (ACTIONS п. 4.1, любое значение) или `'gladiusUltra'` (п. 7.5) → `RangeError`; прежние имена `standardAttack`/`contact` больше не особые (обычные модификаторы). Прочее поведение не менять.
+- Тест кейса 43 — дословно по новой таблице (оба `RangeError`); граница: `{ source: 'action', value: 0 }` → `RangeError`, `{ source: 'surprise', value: 30 }` — допустим.
+- Сценарии `tests/scenarios/` не трогать (их обновит T-013). Запись «Код» в SPECIAL-COMRADES — по процедуре.
+- **Решения:** D-013…D-141 — правила.
+
+Отчёт пиши строго в указанный файл.
