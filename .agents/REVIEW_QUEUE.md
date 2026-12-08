@@ -100,6 +100,39 @@
 
 ---
 
+## Q-222 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-FLIGHT.md`
+- Снимок: `4ad6997d`
+- Исполнитель: `arena/b2e1a170-only-war@9466153` (C-046)
+- Отчёт: `rules-spec/digests/2026-12-08-flight-code-review-4ad6997d.md`
+
+### Задание
+**Ревью кода** — по разделу «Ревью кода» этого файла (не по §2б). Задание исполнителя — история `.agents/CODE_QUEUE.md` (C-046), отчёт `rules-spec/digests/2026-12-08-code-flight-C-046.md`; дифф — `git diff 0e2e04c4 4ad6997d -- system/module/data/flight.mjs tests/rules/flight.test.mjs`.
+1. `flight.mjs` против «Формализации» FLIGHT пп. 0–5: словари высот и способностей, катушка не источник (A9), `altitudeChange` (порядок проверок, `from = to` до проверки действия), `flightUpkeep` (журнал фактических действий, нет второго падения), `flightLost`, `altitudeAttack` (D-137 «а»–«в»: взаимная недосягаемость `high`, `nap` как земля, ближний бой только в одной группе; только модификатор высоты — без размера и дистанции), `fallDamage` (нижняя граница 0, `meterReductions`).
+2. Тесты 1–36: ожидания из таблицы карточки, стыковые кейсы 24, 28, 31, 35 — живыми импортами, без подставленных исходов.
+3. Допущения исполнителя (`flightRules` и прочее вне карточки) — допустимо / правка карточки / `needs-ruling`.
+- **Решения:** D-013…D-140 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-223 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CREATURE-TRAITS.md` (и ещё: `ACTIONS` п. 3a)
+- Снимок: `4ad6997d`
+- Исполнитель: `arena/b2e1a170-only-war@87cceaa` (C-047)
+- Отчёт: `rules-spec/digests/2026-12-08-creature-traits-code-review-4ad6997d.md`
+
+### Задание
+**Ревью кода** — по разделу «Ревью кода» этого файла (не по §2б). Задание исполнителя — история `.agents/CODE_QUEUE.md` (C-047), отчёт `rules-spec/digests/2026-12-08-code-creature-traits-C-047.md`; дифф — `git diff 0e2e04c4 4ad6997d -- system/module/data/creature-traits.mjs system/module/data/actions.mjs tests/rules/creature-traits.test.mjs tests/rules/actions.test.mjs`.
+1. `creature-traits.mjs` против «Формализации» пп. 0–7: `multiArmAttacks` (1 + ⌊Х/2⌋), `multiArmGrant` (талант «Парное оружие (Рукопашная)», без серии у Гротеска/Калеки/Кхимеры), `multiArmModifiers` (−20 / −10, нерабочая рука), `seriesTargetCheck`, `traitSkillModifiers`, `phaseShiftGrant`, `harmAdmission` (D-138 «в», «г»: только книжный список источников; проверка по фактическому получателю).
+2. `actions.mjs` п. 3a «Серия многорукого»: `validateGrants` (`attacks`, `source: 'multipleArms'`, один грант `twoWeapon`), серия `offhand` подряд, различные `item` из `items`, только `melee`; **поведение вне п. 3a не изменилось** (кейсы 1–96 без правок ожиданий).
+3. Тесты 1–31 и ACTIONS 97 (а)–(к): ожидания из таблиц карточек, без подгонки; 3+ своих граничных примера.
+4. Допущения исполнителя — допустимо / правка карточки / `needs-ruling`.
+- **Решения:** D-013…D-140 — правила.
+
+Отчёт пиши строго в указанный файл.
+
 ## Q-221 · открыта
 - Тип: ревью карточки
 - Карточка: `rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md` (и стыки `OW-COMBAT-ACTIONS` п. 2.0, п. 4.1, кейс 98; `OW-COMBAT-FATIGUE` кейсы 12–14; `OW-COMBAT-CRITICAL` п. 6, кейс 47; `OW-COMBAT-FIRE` «Пробелы»)
