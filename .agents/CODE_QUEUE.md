@@ -70,3 +70,41 @@
 - Замечания ревью кода уходят исполнителю новой задачей C «исправления по Q-NNN». **Аналитик код не правит.**
 
 ---
+
+## C-048 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/08-combat/OW-COMBAT-SPECIAL-COMRADES.md` (и стыки `OW-COMBAT-ORDERS` п. 0, п. 1.2, п. 1.5, п. 7, кейсы 7c2, 35–37)
+- Снимок: `1dc90a0d`
+- Модуль: `system/module/data/special-comrades.mjs` (новый), правка `system/module/data/orders.mjs`; тесты `tests/rules/special-comrades.test.mjs`, `tests/rules/orders.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-08-code-special-comrades-C-048.md`
+
+### Задание
+Реализовать карточку `OW-COMBAT-SPECIAL-COMRADES` (`verified`) целиком по «Формализации» пп. 0–8 и всем тест-кейсам 1–47.
+- П. 1–3 (D-139 «а», D-141 «б»): `hasFourStages`, `comradeHit` (`stoppedByCover` — **условно обязательный** вход: при `takeCover:true` отсутствие → `RangeError`, иначе `false`; это `¬comradeHit` выхода ARMOUR п. 7), общий срок исцеления 7 дней, перезапуск срока новым ранением.
+- П. 4–8 (D-139 «б»–«е», D-141 «а», «в», «г»): поле «Клипея» (`fieldSpent`, сброс `newBattle`), данные приказов атаковать, `attackOrderCheck`, `gladiusUltra`, `interdiction`/`interdictionTrigger`, `directiveCheck`.
+- **Правка `orders.mjs` поручается этой задачей:** вид приказа `kind: 'directive'` (не в лимите приказов специальности п. 1.5, требует `servitors: true`, временным сервиторам — по кейсу 37); `canHear` и исключение контакта для `gladiusUltra` (п. 1.2, кейс 35); поле `fourStages` и состояния товарища с четырьмя состояниями (п. 0, кейс 36); п. 7 — переходы/исцеление четырёх состояний через `special-comrades.mjs`. ORDERS кейсы 7c2, 35–37 дословно. Остальное поведение `orders.mjs` не менять.
+- Стыки — только живыми импортами (`armour` п. 7 `resolveArmourHit`, `orders`, `doubles-comrade`, `actions`, `contact`); не дублировать формулы. `armour.mjs` не менять (контракт п. 7 уже соответствует коду).
+- Запись «Код» в SPECIAL-COMRADES и ORDERS, `code:`/`tests:`/`status: implemented` (SPECIAL-COMRADES) — по процедуре.
+- **Решения:** D-013…D-141 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## C-049 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md` (и стыки `OW-COMBAT-ACTIONS` п. 2.0, п. 4.1, кейс 98; `OW-COMBAT-FATIGUE` кейсы 12–14; `OW-COMBAT-FIRE` п. 2.2–2.3, кейсы 21j–21m; `OW-COMBAT-CRITICAL` п. 6, п. 8, кейсы 47–49)
+- Снимок: `1dc90a0d`
+- Модуль: `system/module/data/talents-misc.mjs` (новый), правки `actions.mjs`, `fatigue.mjs`, `fire.mjs`, `critical-effects.mjs`; тесты `tests/rules/talents-misc.test.mjs`, `tests/rules/actions.test.mjs`, `tests/rules/character.test.mjs`, `tests/rules/fire.test.mjs`, `tests/rules/critical-effects.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-08-code-talents-misc-C-049.md`
+
+### Задание
+Реализовать карточку `OW-COMBAT-TALENTS-MISC` (`verified`) целиком по «Формализации» пп. 0–4 и всем тест-кейсам 1–39.
+- П. 1 «Огневой натиск» (D-140 «а», D-141 «е»): грант `ripperCharge`, `ripperChargeMove` (`TOO_FAR`, `NOT_TOWARD_ENEMY`, труднопроходимая местность → тест Ловкости, `fell`), `ripperChargeShot`.
+- П. 2 «Несгораемый» (D-140 «б»): `fireAdmission`.
+- П. 3 «Неубиваемый» (D-140 «в», «г», D-141 «д»): `neverDie` — порядок проверок `RangeError` → `NOT_IN_COMBAT` → `ALREADY_ACTIVE` → `INCAPACITATED` → `actionCheck` → `spendFate` (хук D-030); конец боя — снять гранты, затем `T`, затем `applyFatigue`.
+- П. 4 «Вкус пепла» (D-140 «д»): `tasteOfAsh`.
+- **Правки существующих модулей поручаются этой задачей:** `actions.mjs` — поле гранта `testMod` и вход `grantTestMod` (ACTIONS п. 2.0, п. 4.1, кейс 98); `fatigue.mjs` — входы `tasteOfAsh`, `neverDie` (FATIGUE кейсы 12–14); `fire.mjs` — передача `ctx.tasteOfAsh`, `ctx.neverDie` (FIRE п. 2.2–2.3, кейсы 21j–21m); `critical-effects.mjs` — `isSuppressed(…, { neverDie })` (п. 6, кейс 47) и `effectiveChar` с применением в бонусах и Таблице 8-6 (п. 8, кейсы 48–49). Все кейсы дословно; остальное поведение этих модулей не менять.
+- Стыки — только живыми импортами (`actions`, `movement`, `fate`, `fatigue`, `fire`, `critical-effects`, `creature-traits`); не дублировать формулы.
+- Запись «Код» в TALENTS-MISC, ACTIONS, FATIGUE, FIRE, CRITICAL, `code:`/`tests:`/`status: implemented` (TALENTS-MISC) — по процедуре.
+- **Решения:** D-013…D-141 — правила.
+
+Отчёт пиши строго в указанный файл.
