@@ -100,69 +100,32 @@
 
 ---
 
-## Q-224 · открыта
+## Q-226 · открыта
 - Тип: повторное ревью карточки
-- Карточка: `rules-spec/08-combat/OW-COMBAT-SPECIAL-COMRADES.md` (и стыки `OW-COMBAT-ORDERS` п. 0, п. 1.5, кейсы 7c2, 35, 37; `OW-COMBAT-DOUBLES-COMRADE` — фраза о `stoppedByCover`)
-- Снимок: `7b92982f`
-- Отчёт: `rules-spec/digests/2026-12-08-special-comrades-rereview-7b92982f.md`
+- Карточка: `rules-spec/08-combat/OW-COMBAT-SPECIAL-COMRADES.md` (и стык `OW-COMBAT-ARMOUR` п. 7 — выход маршрута товарища)
+- Снимок: `568afde0`
+- Отчёт: `rules-spec/digests/2026-12-08-special-comrades-rereview2-568afde0.md`
 
 ### Задание
-**Повторное ревью (объём: исправления и diff)** по отчёту Q-217 (`rules-spec/digests/2026-12-08-special-comrades-review-877593e3.md`): `git diff 877593e3 7b92982f -- rules-spec/08-combat/OW-COMBAT-SPECIAL-COMRADES.md rules-spec/08-combat/OW-COMBAT-ORDERS.md rules-spec/08-combat/OW-COMBAT-DOUBLES-COMRADE.md`. Новые решения пользователя — **D-141 «а»–«г»**.
-1. B1 — `comradeHit` шаг 1a `stoppedByCover` (укрытие раньше поля, D-141 «а»), п. 4.1, кейсы 37–40 (граница 11/12, поле действующее / исчерпанное, обычный и преторианец, `gmInstantKill` — допущение 7).
-2. B2 — `attackOrderCheck` возвращает любой код `validateTurn`; `directiveCheck` для «Перехвата» (вход `pcTurn`), кейсы 41–42.
-3. Вид `directive` (D-141 «в»): SPECIAL-COMRADES п. 7.4, п. 8.1, кейс 27; ORDERS п. 0, п. 1.5, кейсы 7c2, 35, 37; допущение 8.
-4. «Перехват»: `testModifiers` (D-141 «г»), автоисход 01/100 (D-014), кейсы 33, 43; избегание врага (допущение 6).
-5. Лечение: перезапуск срока стирает сокращения (D-141 «б»), кейс 44.
+**Повторное ревью (объём: исправления и diff)** по отчёту Q-224 (`rules-spec/digests/2026-12-08-special-comrades-rereview-7b92982f.md`): `git diff 7b92982f 568afde0 -- rules-spec/08-combat/OW-COMBAT-SPECIAL-COMRADES.md rules-spec/08-combat/OW-COMBAT-ARMOUR.md`.
+1. B1 — `stoppedByCover = ¬comradeHit` выхода `resolveArmourHit` на маршруте товарища (ARMOUR п. 7: контракт `{ route, coverAP, comradeHit, cover }`, `coverAP` до износа); обязательность при `takeCover`; кейсы 37, 45 (11 / 12), 46.
+2. B2 — кейс 27 (а)/(б) против ORDERS кейс 37.
+3. Уточнения: кейс 20 (`heal`), кейс 42 (`source`), п. 8.1 (`pcAction`).
 - **Решения:** D-013…D-141 — правила.
 
 Отчёт пиши строго в указанный файл.
 
-## Q-225 · открыта
+## Q-227 · открыта
 - Тип: повторное ревью карточки
-- Карточка: `rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md` (и стыки `OW-COMBAT-FIRE` п. 2.2–2.3, кейсы 21j–21m; `OW-COMBAT-CRITICAL` п. 6, п. 8, кейсы 47–48; `OW-COMBAT-FATIGUE` формализация)
-- Снимок: `7b92982f`
-- Отчёт: `rules-spec/digests/2026-12-08-talents-misc-rereview-7b92982f.md`
+- Карточка: `rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md` (и стык `OW-COMBAT-CRITICAL` п. 8, кейс 49)
+- Снимок: `568afde0`
+- Отчёт: `rules-spec/digests/2026-12-08-talents-misc-rereview2-568afde0.md`
 
 ### Задание
-**Повторное ревью (объём: исправления и diff)** по отчёту Q-221 (`rules-spec/digests/2026-12-08-talents-misc-review-0c343db7.md`): `git diff 0c343db7 7b92982f -- rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md rules-spec/08-combat/OW-COMBAT-FIRE.md rules-spec/08-combat/OW-COMBAT-CRITICAL.md rules-spec/08-combat/OW-COMBAT-FATIGUE.md`. Новые решения пользователя — **D-141 «д», «е»**.
-1. B1 — FIRE п. 2.2–2.3 передаёт `tasteOfAsh` и `neverDie` в `applyFatigue` и `fatigueModifier`; кейсы FIRE 21j–21m, TALENTS-MISC 35.
-2. B2 — характеристики по значению на начало боя (D-141 «д»): TALENTS-MISC п. 3.3, CRITICAL п. 8 `effectiveChar` (Таблица 8-6, смерть от Вын 0), п. 6 без `char`; кейсы CRITICAL 47–48, TALENTS-MISC 15, 31–33; допущение 8 (бонусы).
-3. B3 — трата судьбы — свободное действие (`actionCheck`, порядок проверок п. 3.1), кейс 29.
-4. B4 — хук D-030 в `spendFate`, кейсы 14, 30.
-5. Пересечённая местность «Огневого натиска» (D-141 «е»), падение без очереди (допущение 2), реакции между перемещением и очередью (допущение 3), явный вызов на конце боя (допущение 6, FATIGUE); кейсы 27, 28, 34.
+**Повторное ревью (объём: исправления и diff)** по отчёту Q-225 (`rules-spec/digests/2026-12-08-talents-misc-rereview-7b92982f.md`): `git diff 7b92982f 568afde0 -- rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md rules-spec/08-combat/OW-COMBAT-CRITICAL.md`.
+1. B1 — шаг п. 3.1.4 `incapacitated` (до траты, без броска; подавленное ранее выданным грантом состояние не мешает), кейс 36.
+2. B2 — п. 1.3, допущение 3, кейс 28: обычное избегание в свой ход — `OWN_TURN`; грант не снимают чужие действия и реакция по гранту `ownTurn`.
+3. Заметки: порядок конца боя «снять гранты → `T` → `applyFatigue`» (кейс 37), две траты с источниками D-030 (кейс 38), CRITICAL п. 8 — оговорки «Бонус» / «Таблица 8-6», кейс 49.
 - **Решения:** D-013…D-141 — правила.
-
-Отчёт пиши строго в указанный файл.
-
-## Q-222 · открыта
-- Тип: ревью кода
-- Карточка: `rules-spec/08-combat/OW-COMBAT-FLIGHT.md`
-- Снимок: `4ad6997d`
-- Исполнитель: `arena/b2e1a170-only-war@9466153` (C-046)
-- Отчёт: `rules-spec/digests/2026-12-08-flight-code-review-4ad6997d.md`
-
-### Задание
-**Ревью кода** — по разделу «Ревью кода» этого файла (не по §2б). Задание исполнителя — история `.agents/CODE_QUEUE.md` (C-046), отчёт `rules-spec/digests/2026-12-08-code-flight-C-046.md`; дифф — `git diff 0e2e04c4 4ad6997d -- system/module/data/flight.mjs tests/rules/flight.test.mjs`.
-1. `flight.mjs` против «Формализации» FLIGHT пп. 0–5: словари высот и способностей, катушка не источник (A9), `altitudeChange` (порядок проверок, `from = to` до проверки действия), `flightUpkeep` (журнал фактических действий, нет второго падения), `flightLost`, `altitudeAttack` (D-137 «а»–«в»: взаимная недосягаемость `high`, `nap` как земля, ближний бой только в одной группе; только модификатор высоты — без размера и дистанции), `fallDamage` (нижняя граница 0, `meterReductions`).
-2. Тесты 1–36: ожидания из таблицы карточки, стыковые кейсы 24, 28, 31, 35 — живыми импортами, без подставленных исходов.
-3. Допущения исполнителя (`flightRules` и прочее вне карточки) — допустимо / правка карточки / `needs-ruling`.
-- **Решения:** D-013…D-140 — правила.
-
-Отчёт пиши строго в указанный файл.
-
-## Q-223 · открыта
-- Тип: ревью кода
-- Карточка: `rules-spec/08-combat/OW-COMBAT-CREATURE-TRAITS.md` (и ещё: `ACTIONS` п. 3a)
-- Снимок: `4ad6997d`
-- Исполнитель: `arena/b2e1a170-only-war@87cceaa` (C-047)
-- Отчёт: `rules-spec/digests/2026-12-08-creature-traits-code-review-4ad6997d.md`
-
-### Задание
-**Ревью кода** — по разделу «Ревью кода» этого файла (не по §2б). Задание исполнителя — история `.agents/CODE_QUEUE.md` (C-047), отчёт `rules-spec/digests/2026-12-08-code-creature-traits-C-047.md`; дифф — `git diff 0e2e04c4 4ad6997d -- system/module/data/creature-traits.mjs system/module/data/actions.mjs tests/rules/creature-traits.test.mjs tests/rules/actions.test.mjs`.
-1. `creature-traits.mjs` против «Формализации» пп. 0–7: `multiArmAttacks` (1 + ⌊Х/2⌋), `multiArmGrant` (талант «Парное оружие (Рукопашная)», без серии у Гротеска/Калеки/Кхимеры), `multiArmModifiers` (−20 / −10, нерабочая рука), `seriesTargetCheck`, `traitSkillModifiers`, `phaseShiftGrant`, `harmAdmission` (D-138 «в», «г»: только книжный список источников; проверка по фактическому получателю).
-2. `actions.mjs` п. 3a «Серия многорукого»: `validateGrants` (`attacks`, `source: 'multipleArms'`, один грант `twoWeapon`), серия `offhand` подряд, различные `item` из `items`, только `melee`; **поведение вне п. 3a не изменилось** (кейсы 1–96 без правок ожиданий).
-3. Тесты 1–31 и ACTIONS 97 (а)–(к): ожидания из таблиц карточек, без подгонки; 3+ своих граничных примера.
-4. Допущения исполнителя — допустимо / правка карточки / `needs-ruling`.
-- **Решения:** D-013…D-140 — правила.
 
 Отчёт пиши строго в указанный файл.
