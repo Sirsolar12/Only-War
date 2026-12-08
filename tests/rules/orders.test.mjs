@@ -446,20 +446,21 @@ test("кейс 7b: состояния и корпус сервитора — Ran
 });
 
 test("кейс 7c: сервитору приказ специальности — order.servitors решает, temporary раньше (Q-198 B1)", () => {
-  const spec = { id: "gladiusUltra", kind: "specialty" };
+  const spec = { id: "y", kind: "specialty" }; // «Гладиус Ультра» — теперь directive (D-141 «в», кейс 7c2)
   assert.equal(giveOrder({ order: spec, comrade: serv("s1"), contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC }).code, "ORDER_NOT_ALLOWED");
   const ok = giveOrder({ order: { ...spec, servitors: true }, comrade: serv("s1"), contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC });
   assert.equal(ok.ok, true, "7c: servitors: true — принят, исполнение — exec в бюджете");
   assert.deepEqual(ok.comrade.turn.actions, [SA_EXEC]);
-  assert.deepEqual(ok.ordersThisTurn, [{ comrade: "s1", order: "gladiusUltra", kind: "specialty" }]);
+  assert.deepEqual(ok.ordersThisTurn, [{ comrade: "s1", order: "y", kind: "specialty" }]);
   assert.equal(giveOrder({ order: { ...spec, servitors: true }, comrade: serv("s1", { temporary: true }), contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC }).code,
     "ORDER_NOT_ALLOWED", "7c: проверка temporary остаётся раньше допуска сервиторов");
 });
 
 test("кейсы 7c2–7c3: директива модели и универсальная — допуск по order.servitors (Q-199 B2, Q-200 B4)", () => {
-  // «Клипею» базовая директива модели «Гладиус Ультра» — директива без фразы о сервиторах, владелец подтверждает
-  const ok = giveOrder({ order: { id: "gladiusUltra", kind: "specialty", servitors: true }, comrade: serv("s1", { servitorKind: "clypeus" }), contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC });
+  // «Клипею» базовая директива модели «Гладиус Ультра» (kind 'directive', D-141 «в») — servitors: true
+  const ok = giveOrder({ order: { id: "gladiusUltra", kind: "directive", servitors: true }, comrade: serv("s1", { servitorKind: "clypeus" }), contact: { distance: 2 }, canDeliver: true, canHear: true, exec: SA_EXEC });
   assert.equal(ok.ok, true, "7c2: директива модели принята «Клипею»");
+  assert.deepEqual(ok.ordersThisTurn, [{ comrade: "s1", order: "gladiusUltra", kind: "directive" }]);
   assert.equal(giveOrder({ order: { id: "wordsOfInspiration", kind: "specialty" }, comrade: serv("s1", { servitorKind: "clypeus" }), contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC }).code,
     "ORDER_NOT_ALLOWED", "7c2: посторонний приказ без servitors — нет");
   // многозадачному — купленная универсальная директива (требование «товарищ-сервитор»)
@@ -607,4 +608,32 @@ test("OW-COMBAT-ORDERS п. 1.7 (D-134 «б», кейс 34): repositionOutOfTurn 
   assert.deepEqual(r, { ok: false, code: "CAPPED" }, "34a: нет права на действие — приказ не принят");
   const ok = repositionOutOfTurn({});
   assert.deepEqual(ok, { ok: true, nextTurnCaps: [{ source: "tacticalRepositioning", cap: "oneHalf" }] }, "34b: половина действий в СЛЕДУЮЩИЙ ход");
+});
+
+test("кейс 35 (D-139, SPECIAL-COMRADES п. 7): «Гладиус Ультра» вне контакта — решает canHear", () => {
+  const base = { order: { id: "gladiusUltra", kind: "directive", servitors: true }, comrade: serv("s1", { servitorKind: "clypeus" }), contact: { distance: 20 }, canDeliver: true, exec: SA_EXEC };
+  assert.equal(giveOrder({ ...base, canHear: true }).ok, true, "35: принят — контакт не нужен (исключение п. 1.2)");
+  assert.equal(giveOrder({ ...base, canHear: false }).code, "CANNOT_HEAR", "35: canHear false — CANNOT_HEAR");
+  assert.throws(() => giveOrder(base), RangeError, "35: canHear не задан — RangeError");
+});
+
+test("кейс 36 (D-139, SPECIAL-COMRADES п. 0): поле fourStages — состояния и ошибки данных", () => {
+  assert.equal(giveOrder({ order: FIRE, comrade: comrade({ fourStages: "zealot", state: "lightlyWounded" }), contact: { distance: 2 }, canDeliver: true }).ok,
+    true, "36: lightlyWounded допустим у товарища с четырьмя состояниями");
+  assert.throws(() => giveOrder({ order: FIRE, comrade: comrade({ fourStages: "zealot", state: "wounded" }), contact: { distance: 2 }, canDeliver: true }),
+    RangeError, "36: wounded вне набора четырёх состояний — RangeError");
+  assert.throws(() => giveOrder({ order: FIRE, comrade: comrade({ fourStages: "hardy" }), contact: { distance: 2 }, canDeliver: true }),
+    RangeError, "36: fourStages 'hardy' — RangeError");
+});
+
+test("кейс 37 (D-141 «в»): directive не расходует квоту specialty; servitors и temporary обязательны", () => {
+  const journal = [{ comrade: "A", order: "x", kind: "specialty" }];
+  const gu = giveOrder({ order: { id: "gladiusUltra", kind: "directive", servitors: true }, comrade: serv("s1", { servitorKind: "clypeus" }), contact: { distance: 2 }, canDeliver: true, canHear: true, ordersThisTurn: journal, exec: SA_EXEC });
+  assert.equal(gu.ok, true, "37: directive принят при принятом приказе специальности");
+  const specB = giveOrder({ order: { id: "y", kind: "specialty", servitors: true }, comrade: serv("B", { servitorKind: "multitask" }), contact: { distance: 2 }, canDeliver: true, ordersThisTurn: gu.ordersThisTurn, exec: { id: "move", type: "half" } });
+  assert.equal(specB.code, "ORDER_LIMIT", "37: одна specialty уже есть, directive не в счёт");
+  assert.equal(giveOrder({ order: { id: "gladiusUltra", kind: "directive" }, comrade: serv("s1", { servitorKind: "clypeus" }), contact: { distance: 2 }, canDeliver: true, canHear: true, exec: SA_EXEC }).code,
+    "ORDER_NOT_ALLOWED", "37: directive без servitors — ORDER_NOT_ALLOWED");
+  assert.equal(giveOrder({ order: { id: "gladiusUltra", kind: "directive", servitors: true }, comrade: serv("s1", { servitorKind: "clypeus", temporary: true }), contact: { distance: 2 }, canDeliver: true, canHear: true, exec: SA_EXEC }).code,
+    "ORDER_NOT_ALLOWED", "37: directive временному сервитору — ORDER_NOT_ALLOWED");
 });

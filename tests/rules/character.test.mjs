@@ -85,3 +85,24 @@ test("OW-COMBAT-FATIGUE кейсы 10–11: «Неутомимый» (tireless) 
   assert.equal(fatigueModifier(1), -10, "10: без гранта — обычный −10");
   assert.throws(() => fatigueModifier(1, { tireless: "да" }), RangeError, "10: tireless — boolean");
 });
+
+test("OW-COMBAT-FATIGUE кейсы 12–14: «Вкус пепла» и «Неубиваемый» (усталость) — входы tasteOfAsh/neverDie (D-140 «в», «д»)", () => {
+  assert.equal(fatigueModifier(1, { tasteOfAsh: true }), -20, "12: fatigue 1 → −20 (вместо −10)");
+  assert.equal(fatigueModifier(0, { tasteOfAsh: true }), 0, "12: fatigue 0 → 0");
+  assert.equal(fatigueModifier(2, { tasteOfAsh: true, tireless: true }), 0, "12: + «Неутомимый» — 0");
+  const a = applyFatigue(3, 3, 1, { tasteOfAsh: true }); // 13: БВ 3, fatigue 3 → +1
+  assert.deepEqual({ unconscious: a.unconscious, minutes: a.minutes, wakeFatigue: a.wakeFatigue }, { unconscious: true, minutes: 14, wakeFatigue: 3 }, "13: без сознания 14 минут, затем fatigue 3");
+  const b = applyFatigue(10, 10, 1, { tasteOfAsh: true }); // 13: БВ 10, fatigue 10 → +1
+  assert.equal(b.minutes, 2, "13: 2 минуты (2 × max(1, 10 − 10))");
+  const c = applyFatigue(3, 2, 1, { tasteOfAsh: true }); // 13: БВ 3, fatigue 2 → +1
+  assert.deepEqual({ fatigue: c.fatigue, unconscious: c.unconscious }, { fatigue: 3, unconscious: false }, "13: в сознании, fatigue 3");
+  const d = applyFatigue(3, 4, 1, { neverDie: true }); // 14: БВ 3, fatigue 4 → +1
+  assert.deepEqual({ fatigue: d.fatigue, unconscious: d.unconscious }, { fatigue: 5, unconscious: false }, "14: модификатор 0, в сознании, fatigue 5");
+  assert.equal(fatigueModifier(5, { neverDie: true }), 0, "14: модификатор 0");
+  const e = applyFatigue(3, 4, 1, { tasteOfAsh: true, neverDie: true }); // 14: то же с tasteOfAsh
+  assert.deepEqual({ fatigue: e.fatigue, unconscious: e.unconscious }, { fatigue: 5, unconscious: false }, "14: то же с tasteOfAsh");
+  assert.throws(() => fatigueModifier(1, { tasteOfAsh: "да" }), RangeError, "tasteOfAsh — boolean");
+  assert.throws(() => fatigueModifier(1, { neverDie: 1 }), RangeError, "neverDie — boolean");
+  assert.throws(() => unconsciousMinutes(3, { tasteOfAsh: 2 }), RangeError, "unconsciousMinutes: tasteOfAsh — boolean");
+  assert.throws(() => applyFatigue(3, 0, 1, { neverDie: "нет" }), RangeError, "applyFatigue: neverDie — boolean");
+});

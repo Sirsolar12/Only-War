@@ -5,6 +5,7 @@
  */
 
 import { canActOutOfTurn } from "./actions.mjs";
+import { currentCharValue } from "./char-damage.mjs";
 
 const CATEGORY = {
   fatigue: "fatigue",
@@ -188,19 +189,67 @@ export function settleCritEffects(effects, decide, apply) {
 
 /**
  * Подавлен ли действующий экземпляр сейчас (п. 6): стимм — `char` и `stun` любого источника на время дозы
- * (D-123 «б»); «Полевая казнь» — только эффекты крит. урона (`source: 'crit'`, ревью Q-126) до конца боя.
- * Экземпляр при этом живёт по своему сроку, таймер идёт.
+ * (D-123 «б»); «Полевая казнь» — только эффекты крит. урона (`source: 'crit'`, ревью Q-126) до конца боя;
+ * «Неубиваемый» (`neverDie`, D-140 «в», «г» — до конца боя): `stun` — экземпляры `stun` любого источника;
+ * `wounds` — экземпляры `source: 'crit'` категорий `penalty` (`testPenalty`), `limb` (`limbUseless`,
+ * `limbBroken`, `handOccupied` — кроме `limbUseless` с `duration: 'untilSurgery'`, отложенная ампутация),
+ * `move` длительные (`half`, `fixed1m`, `noRunCharge`, `standUpFull`), `action` (`actionLimit`,
+ * `forcedAction`), `condition` `unconscious` / `blind` / `deaf` с длительностью; **не** подавляются
+ * `death`, `limbLoss`, `bleeding`, мгновенные (`prone`, `knockback`, `woundsDamage`), `item`, `area`,
+ * `ignite`; характеристики (`char`) — не здесь, а по значению `effectiveChar` (п. 8, D-141 «д»).
+ * Экземпляр при этом живёт по своему сроку, таймер идёт; по окончании боя действуют все неистёкшие.
  * @rule OW-COMBAT-CRITICAL
  * @see Only War — Книга правил/06 Арсенал/32 Медикаменты и наркотики.md — с. 194–196: стимм — пока действует, нельзя оглушить, урон характеристикам не учитывается
  * @see Only War — Книга правил/03 Создание персонажа/11 Комиссар.md — с. 82–84: «Полевая казнь»
- * @param {{kind: string, source?: string}} instance
- * @param {{stimm?: boolean, ignoreCritEffects?: boolean}} [ctx]
+ * @param {{kind: string, source?: string, duration?: object|string, mode?: string}} instance
+ * @param {{stimm?: boolean, ignoreCritEffects?: boolean, neverDie?: {wounds?: boolean, stun?: boolean}}} [ctx]
  * @returns {boolean}
  */
 export function isSuppressed(instance, ctx = {}) {
   if (ctx.ignoreCritEffects && instance.source === "crit") return true;
   const cat = effectCategory(instance);
-  return Boolean(ctx.stimm && (cat === "char" || cat === "stun"));
+  if (ctx.stimm && (cat === "char" || cat === "stun")) return true;
+  const nd = ctx.neverDie ?? {};
+  if (nd.stun === true && cat === "stun") return true; // п. 3.5: оглушение любого источника
+  if (nd.wounds === true && instance.source === "crit") { // п. 3.3, D-140 «г»
+    const k = instance.kind;
+    if (cat === "penalty") return true;
+    if (k === "limbUseless" || k === "limbBroken" || k === "handOccupied") {
+      return !(k === "limbUseless" && instance.duration === "untilSurgery");
+    }
+    if (k === "move" && ["half", "fixed1m", "noRunCharge", "standUpFull"].includes(instance.mode)) return true;
+    if (k === "actionLimit" || k === "forcedAction") return true;
+    if (k === "unconscious") return true;
+    if ((k === "blind" || k === "deaf") && instance.duration !== undefined) return true;
+  }
+  return false;
+}
+
+/**
+ * Эффективное значение характеристики при активном «Неубиваемом» (`wounds`) (п. 8, D-141 «д»,
+ * ревью Q-221 B2): `max(current, combatStart)` — не учитываются снижения **любого** источника,
+ * полученные в этом бою (`charDamage`, `charLoss`, `charSet`, `charHalve`, «Токсичное» и т. п.);
+ * потери прежних боёв действуют. Для тестов и бонусов (допущение 8). Агрегаты `base` / `permLoss` /
+ * `damage` меняются как обычно. Таблица 8-6 — по эффективному значению, **кроме** Выносливости 0 →
+ * `death` по фактическому `current` (смерть не предотвращается [Ц4] — вызывающая сторона проверяет
+ * `zeroCharEffect('t', current)` по фактическому значению).
+ * @rule OW-COMBAT-CRITICAL
+ * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250: урон характеристикам, Таблица 8-6
+ * @param {{base: number, permLoss: number, damage: number}} c характеристика
+ * @param {{neverDieWounds: boolean, combatStart?: number, halved?: boolean, setValue?: number|null}} o
+ *   `combatStart` — `current` на начало боя (снимок вызывающей стороны); обязателен при активном гранте;
+ *   `halved` / `setValue` — действующие модификаторы текущего значения (см. `currentCharValue`)
+ * @returns {number}
+ * @throws {RangeError} `neverDieWounds` не boolean; `combatStart` не задан при активном гранте
+ */
+export function effectiveChar(c, o = {}) {
+  if (typeof o.neverDieWounds !== "boolean") throw new RangeError(`neverDieWounds должен быть boolean: ${o.neverDieWounds}`);
+  const current = currentCharValue(c, { halved: o.halved, setValue: o.setValue });
+  if (!o.neverDieWounds) return current;
+  if (o.combatStart === undefined || !Number.isFinite(o.combatStart)) {
+    throw new RangeError("combatStart обязателен при активном «Неубиваемом» (wounds) — снимок начала боя");
+  }
+  return Math.max(current, o.combatStart);
 }
 
 /* ---------- длительность (п. 4) ---------- */

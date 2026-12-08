@@ -143,6 +143,11 @@ function validateGrants(grants) {
     if (g.kind === "typeOverride" && !ACTION_CATALOG[g.id]) fail(`typeOverride: ${g.id} не из каталога`);
     if (!TYPES.has(g.type)) fail(`грант ${g.source}/${g.id}: type ${g.type}`);
     if (g.kind === "extraAction" && !Array.isArray(g.subtypes)) fail(`extraAction ${g.source}/${g.id}: subtypes — массив`);
+    if (g.testMod !== undefined) {
+      // п. 2.0 (D-140 «а», B-004): модификатор действия по гранту — вместо каталожного в п. 4.1
+      if (!Number.isInteger(g.testMod)) fail(`extraAction ${g.source}/${g.id}: testMod ${g.testMod} — целое`);
+      if (!g.subtypes.includes("attack")) fail(`extraAction ${g.source}/${g.id}: testMod — только у гранта с подтипом attack`);
+    }
     const k = grantKey(g);
     if (seen.has(k)) fail(`два гранта действий с одним ключом: ${g.source}/${g.id}/${g.item ?? "—"}`);
     seen.add(k);
@@ -823,7 +828,9 @@ const BURSTS = new Set(["semiAuto", "fullAuto", "suppressingFire"]);
  * @see Only War — Книга правил/08 Бой/Действия/Бег (Run).md — по бегущему: дальний −20, ближний +20
  * @see Only War — Книга правил/08 Бой/Действия/Защитная стойка (Defensive Stance).md — ближний бой по ней −20
  * @param {object} ctx `{ id, mode?, overwatchAction?, replaceAttack?, aim?, aimBonusSuppressed?, guardedThisTurn?,
- *   heavy?, braced?, grants?, target?: {running?, defensiveStance?, surprised?}, attackerSurprised?, originalModifiers? }`
+ *   heavy?, braced?, grants?, grantTestMod?, target?: {running?, defensiveStance?, surprised?}, attackerSurprised?, originalModifiers? }`
+ *   `grantTestMod` — модификатор действия по гранту `extraAction` с полем `testMod` (п. 2.0, п. 4.1 по гранту,
+ *   D-140 «а»): элемент `{ source: 'action', value: grantTestMod }` вместо каталожного значения
  * @returns {Array<{source: string, value: number}>}
  * @throws {RangeError} `replaceAttack`; неизвестное действие; нет `mode`; неверный `aim`
  */
@@ -844,7 +851,14 @@ export function attackTestModifiers(ctx) {
   if (!Object.hasOwn(ACTION_MOD, actionId)) fail(`нет атаки ${id}`);
   const mode = FIXED_MODE[id] ?? ctx.mode;
   if (!MODES.has(mode)) fail(`${id}: mode ${ctx.mode}`);
-  const out = [{ source: "action", value: ACTION_MOD[actionId] }];
+  let actionMod = ACTION_MOD[actionId];
+  if (ctx.grantTestMod !== undefined) {
+    // п. 4.1 по гранту (D-140 «а», B-004): вход ctx.grantTestMod — поле testMod гранта extraAction
+    // (п. 2.0); пример «Огневой натиск»: свободная очередь на +0 вместо −10 длинной очереди
+    if (!Number.isInteger(ctx.grantTestMod)) fail(`grantTestMod ${ctx.grantTestMod} — целое`);
+    actionMod = ctx.grantTestMod;
+  }
+  const out = [{ source: "action", value: actionMod }];
   if (aim && id !== "allOut" && !ctx.aimBonusSuppressed) out.push({ source: "aim", value: aim });
   if (ctx.guardedThisTurn) out.push({ source: "guarded", value: -10 });
   if (mode === "ranged" && ctx.heavy && !ctx.braced) {

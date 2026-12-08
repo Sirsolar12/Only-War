@@ -10,8 +10,9 @@ import { critRowEffects, rollEffectDice } from "../../system/module/data/crit-ro
 import { resolveHitDamage } from "../../system/module/data/critical.mjs";
 import {
   effectCategory, filterCritEffects, settleCritEffects, isSuppressed,
-  roundEndPoint, isEffectActive, exclusiveGroup, effectiveInstances, critTestPenalties
+  roundEndPoint, isEffectActive, exclusiveGroup, effectiveInstances, critTestPenalties, effectiveChar
 } from "../../system/module/data/critical-effects.mjs";
+import { zeroCharEffect } from "../../system/module/data/char-damage.mjs";
 
 const T = { char: "t", mod: 0 };
 const kinds = (list) => list.map((e) => e.kind);
@@ -298,4 +299,55 @@ test("OW-COMBAT-CRITICAL: кейс 42 (settleCritEffects: apply обязател
   assert.deepEqual(applied.map((e) => e.kind), ["fatigue", "charDamage", "charDamage"], "42: усталость применена до теста (D-086 «б»)");
   assert.deepEqual(out.map((e) => [e.kind, e.char ?? e.amount]), [["fatigue", 2], ["charDamage", "per"], ["charDamage", "fel"]],
     "42: цель 35 − 10 = 25, бросок 30 — провал → оба charDamage (Вос, Тов)");
+});
+
+test("OW-COMBAT-CRITICAL кейс 47: «Неубиваемый» — подавление neverDie (wounds/stun) (D-140 «в», «г», B-038)", () => {
+  const wounds = [
+    { kind: "testPenalty", value: -20, scope: "all", source: "crit" },
+    { kind: "limbBroken", limb: "arm", source: "crit" },
+    { kind: "charDamage", char: "ag", amount: 3, source: "crit" },
+    { kind: "bleeding", source: "crit" },
+    { kind: "unconscious", source: "crit", duration: { minutes: 10 }, appliedAt: { minutes: 0 } },
+    { kind: "limbUseless", limb: "leg", part: "leg", source: "crit", duration: "untilSurgery" },
+  ];
+  const stun = { kind: "stun", source: "onHit" };
+  const w = (i, ctx) => isSuppressed(i, { neverDie: ctx });
+  // (а) neverDie { wounds: true }
+  const a = wounds.map((i) => w(i, { wounds: true }));
+  assert.deepEqual(a, [true, true, false, false, true, false], "47а: подавлены testPenalty, limbBroken, unconscious; charDamage — не isSuppressed (п. 8, кейс 48); действуют bleeding, limbUseless untilSurgery");
+  assert.equal(w(stun, { wounds: true }), false, "47а: stun — не подавлен (нет флага stun)");
+  assert.deepEqual(critTestPenalties([{ ...wounds[0] }], "ws", { neverDie: { wounds: true } }), [], "47а: critTestPenalties без −20");
+  assert.deepEqual(critTestPenalties([{ ...wounds[0] }], "ws", {}), [-20], "47а: без гранта — −20");
+  // (б) neverDie { stun: true }
+  assert.deepEqual(wounds.map((i) => w(i, { stun: true })), [false, false, false, false, false, false], "47б: подавлен только stun");
+  assert.equal(w(stun, { stun: true }), true, "47б: оглушение любого источника подавлено");
+  // (в) оба
+  const c = wounds.map((i) => w(i, { wounds: true, stun: true }));
+  assert.deepEqual(c, [true, true, false, false, true, false], "47в: объединение (а) и (б)");
+  assert.equal(w(stun, { wounds: true, stun: true }), true, "47в: stun подавлен");
+});
+
+test("OW-COMBAT-CRITICAL кейс 48: effectiveChar при «Неубиваемом» (wounds) (п. 8, D-141 «д», ревью Q-221 B2)", () => {
+  const ag = { base: 33, permLoss: 5, damage: 4 }; // current 24
+  assert.equal(effectiveChar(ag, { neverDieWounds: true, combatStart: 28 }), 28, "48а: 28");
+  assert.equal(effectiveChar(ag, { neverDieWounds: false }), 24, "48б: 24");
+  const t = { base: 30, permLoss: 0, damage: 30 }; // Вын current 0, combatStart 30
+  assert.equal(effectiveChar(t, { neverDieWounds: true, combatStart: 30 }), 30, "48в: эффективное 30");
+  assert.deepEqual(zeroCharEffect("t", currentCharValue(t)), { death: true }, "48в: но Таблица 8-6 «Выносливость» — death (по фактическому)");
+});
+
+test("OW-COMBAT-CRITICAL кейс 49: effectiveChar — паралич по эффективному/фактическому, восстановление (ревью Q-225)", () => {
+  const ag = { base: 28, permLoss: 0, damage: 28 }; // combatStart 28, current 0 (в бою)
+  assert.equal(effectiveChar(ag, { neverDieWounds: true, combatStart: 28 }), 28, "49: в бою — 28");
+  assert.equal(zeroCharEffect("ag", effectiveChar(ag, { neverDieWounds: true, combatStart: 28 })), null, "49: паралича (Таблица 8-6) нет — по эффективному");
+  assert.equal(effectiveChar(ag, { neverDieWounds: false }), 0, "49: после боя — 0");
+  assert.deepEqual(zeroCharEffect("ag", 0), { paralysed: true, helpless: true, noActions: true }, "49: паралич по фактическому 0");
+  const rec = { base: 33, permLoss: 2, damage: 0 }; // current 31 (восстановление свыше combatStart 28)
+  assert.equal(currentCharValue(rec), 31, "49: current 31");
+  assert.equal(effectiveChar(rec, { neverDieWounds: true, combatStart: 28 }), 31, "49: current 31 (восстановление) → 31");
+});
+
+test("OW-COMBAT-CRITICAL: neverDieWounds/combatStart — границы", () => {
+  assert.throws(() => effectiveChar({ base: 30, permLoss: 0, damage: 0 }, { neverDieWounds: "да", combatStart: 30 }), RangeError, "neverDieWounds — boolean");
+  assert.throws(() => effectiveChar({ base: 30, permLoss: 0, damage: 0 }, { neverDieWounds: true }), RangeError, "combatStart обязателен при активном гранте");
 });

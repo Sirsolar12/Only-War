@@ -224,10 +224,14 @@ export function exposureDamage(ctx = {}) {
  * @see Only War — Книга правил/08 Бой/Состояния/Огонь.md — с. 257–258: урон и усталость каждый ход, тест СВ в начале
  * @param {{burning: object, d10: number, extraFaces?: number[], flameBonusD10?: number,
  *   wearer?: object, tb: number, wounds: object, fatigue: number, wp: number, wpRoll?: number,
- *   wpMods?: number[], canAct?: boolean, tireless?: boolean, directionD10?: number, runImpossible?: boolean}} ctx
+ *   wpMods?: number[], canAct?: boolean, tireless?: boolean, tasteOfAsh?: boolean, neverDie?: boolean,
+ *   directionD10?: number, runImpossible?: boolean}} ctx
  *   `directionD10` — грань к10 направления паники (D-119), «0» = 10 — та же схема, что разброс
  *   (B-032 O2, `scatterDirection`); провал теста СВ без `directionD10` — ошибка данных;
- *   `tireless` — грант «Неутомимого» [Ц8] (D-130 «в», B-048): усталость не штрафует тест СВ (21i)
+ *   `tireless` — грант «Неутомимого» [Ц8] (D-130 «в», B-048): усталость не штрафует тест СВ (21i);
+ *   `tasteOfAsh` — «Вкус пепла» (D-140 «д»): −20 к тесту СВ, беспамятство ×2 (21j, 21l);
+ *   `neverDie` — «Неубиваемый» (усталость, D-140 «в», до конца боя): тест СВ без штрафа, потери
+ *   сознания нет (21k, 21m); оба передаются и в `applyFatigue`, и в `fatigueModifier` (п. 2.2–2.3)
  * @returns {{damage: object, fatigue: object, wp: object}}
  * @throws {RangeError} состояние/вход не по контракту; `extraFaces` не по числу костей
  */
@@ -259,7 +263,9 @@ export function burningTurn(ctx = {}) {
     Object.assign(damage, { normal, overflow, critTotal });
     if (critTotal >= 1) Object.assign(damage, critTable({ damageType: "energy", zone: "body", total: critTotal }));
   }
-  const f = applyFatigue(tb, intGE(ctx.fatigue ?? 0, "fatigue"), 1); // D-105 «а»
+  const tasteOfAsh = optBool(ctx.tasteOfAsh, "tasteOfAsh"); // «Вкус пепла», D-140 «д»
+  const neverDie = optBool(ctx.neverDie, "neverDie"); // «Неубиваемый» (усталость), D-140 «в»
+  const f = applyFatigue(tb, intGE(ctx.fatigue ?? 0, "fatigue"), 1, { tasteOfAsh, neverDie }); // D-105 «а»
   const fatigue = { fatigue: f.fatigue, unconscious: f.unconscious };
   if (f.unconscious) fatigue.minutes = f.minutes;
   const canAct = optBool(ctx.canAct, "canAct");
@@ -269,7 +275,7 @@ export function burningTurn(ctx = {}) {
     const wpRoll = ctx.wpRoll === undefined ? undefined : int100(ctx.wpRoll, "wpRoll");
     const mods = ctx.wpMods ?? [];
     if (!Array.isArray(mods) || !mods.every((m) => Number.isInteger(m))) fail("wpMods: массив целых модификаторов");
-    const target = testTarget(ctx.wp, [burning.mods.wpMod, fatigueModifier(f.fatigue, { tireless: ctx.tireless === true }), ...mods]).target; // −10 за усталость (FATIGUE); «Неутомимый» [Ц8] — 0 (D-130 «в», 21i)
+    const target = testTarget(ctx.wp, [burning.mods.wpMod, fatigueModifier(f.fatigue, { tireless: ctx.tireless === true, tasteOfAsh, neverDie }), ...mods]).target; // −10 за усталость (FATIGUE); «Неутомимый» [Ц8] — 0 (D-130 «в», 21i); «Вкус пепла» −20 / «Неубиваемый» 0 (D-140, 21j–21m)
     const test = resolveRolledTest(wpRoll, target);
     Object.assign(wp, { target, success: test.success });
     if (!test.success) {

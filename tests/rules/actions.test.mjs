@@ -847,3 +847,21 @@ test("OW-COMBAT-ACTIONS п. 3a «Серия многорукого» (D-138 «а
   assert.throws(() => turn([sa("B1")], { grants: [grant, { kind: "twoWeapon", modes: ["melee"], items: ["P1", "P2"], source: "twoWeaponWielder" }] }),
     RangeError, "97к: два гранта twoWeapon в ходу — RangeError (выбор пары или серии — контроллер хода)");
 });
+
+test("OW-COMBAT-ACTIONS кейс 98: «Огневой натиск» — поле гранта testMod и вход grantTestMod (D-140 «а», B-004)", () => {
+  const rc = { kind: "extraAction", id: "ripperCharge", type: "full", subtypes: ["move"], source: "ripperCharge" };
+  const fa = { kind: "extraAction", id: "fullAuto", type: "free", subtypes: ["attack", "ranged"], source: "ripperChargeShot", testMod: 0 };
+  // (а) ход [ripperCharge, fullAuto (grant)]
+  const t = turn([{ id: "ripperCharge", grant: "ripperCharge" }, { id: "fullAuto", grant: "ripperChargeShot" }], { grants: [rc, fa] });
+  ok(t, "98а: ход [ripperCharge (full), fullAuto (free)] ok");
+  // (б) attackTestModifiers с grantTestMod 0
+  assert.deepEqual(attackTestModifiers({ id: "fullAuto", mode: "ranged", grantTestMod: 0 }), [{ source: "action", value: 0 }], "98б: [{ action: 0 }]");
+  // (в) без grantTestMod — каталожное −10
+  assert.deepEqual(attackTestModifiers({ id: "fullAuto", mode: "ranged" }), [{ source: "action", value: -10 }], "98в: [{ action: −10 }]");
+  // (г) grantTestMod 0 + тяжёлое не установлено с грантом heavyBurstUnbraced — без −30
+  const g = attackTestModifiers({ id: "fullAuto", mode: "ranged", grantTestMod: 0, heavy: true, braced: false, grants: [{ kind: "heavyBurstUnbraced" }] });
+  assert.deepEqual(g, [{ source: "action", value: 0 }], "98г: [{ action: 0 }] — без −30");
+  // (д) grantTestMod не целое; (е) testMod у гранта без подтипа attack
+  assert.throws(() => attackTestModifiers({ id: "fullAuto", mode: "ranged", grantTestMod: "0" }), RangeError, "98д");
+  assert.throws(() => turn([{ id: "move", grant: "x" }], { grants: [{ kind: "extraAction", id: "fullAuto", type: "free", subtypes: ["move"], source: "x", testMod: 0 }] }), RangeError, "98е");
+});

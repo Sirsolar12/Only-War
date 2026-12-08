@@ -212,4 +212,4 @@ reviewed:
 
 - **Код** (фаза 4, C-040): `system/module/data/fire.mjs` п. 2.3 (D-130 «в», B-048) — `burningTurn` принимает `ctx.tireless` (bool): тест СВ горящего считает `fatigueModifier(f.fatigue, { tireless })` — штраф усталости 0 (кейс 21i: СВ roll 25, цель 25 — пройден); урон горения и усталость копятся как обычно. Тесты `tests/rules/fire.test.mjs`: новый 21i; npm test 929/929.
 - **«Несгораемый»** (2026-12-08, B-020, D-140 «б»): допуск урона огненных атак — `OW-COMBAT-TALENTS-MISC` п. 2; ссылка в «Пробелах» обновлена.
-- **Входы `tasteOfAsh`, `neverDie`** (2026-12-08, ревью Q-221 B1): п. 2.2–2.3, кейсы 21j–21m; владелец — `OW-COMBAT-TALENTS-MISC`.
+- **Входы `tasteOfAsh`, `neverDie`** (2026-12-08, ревью Q-221 B1): п. 2.2–2.3, кейсы 21j–21m; владелец — `OW-COMBAT-TALENTS-MISC` пп. 3.4, 4. **Код** (C-049): `burningTurn` принимает `ctx.tasteOfAsh` / `ctx.neverDie` (bool) и передаёт оба в `applyFatigue` (п. 2.2: `tasteOfAsh` — беспамятство ×2, `neverDie` — потери сознания нет) и в `fatigueModifier` теста СВ (п. 2.3: −20 / 0). Кейсы 21j–21m — `tests/rules/fire.test.mjs`.

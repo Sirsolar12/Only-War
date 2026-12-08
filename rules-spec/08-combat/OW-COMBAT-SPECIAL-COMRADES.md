@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-SPECIAL-COMRADES
 title: Особые товарищи — четыре состояния (огрин, преторианец, фанатик, «Малыш»), общий срок исцеления, «Клипей» (защитное поле, электрогладий, «Гладиус Ультра», «Перехват»), приказы атаковать
-status: verified
+status: implemented
 phase: 8
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-228 / повторное ревью 3, PASS на d96ab0cf, 2026-12-08"
-code: []
-tests: []
+code: [system/module/data/special-comrades.mjs]
+tests: [tests/rules/special-comrades.test.mjs]
 depends: [OW-COMBAT-ORDERS, OW-COMBAT-DOUBLES-COMRADE, OW-COMBAT-CONTACT, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-QUALITY-AREA, OW-COMBAT-QUALITY-ONHIT, OW-COMBAT-EVASION, OW-CORE-AUTO-SUCCESS-FAILURE, OW-CORE-DEGREES]
 keywords: [клипе, гладиус ультра, легко ранен]
 reviewed:
@@ -296,3 +296,4 @@ reviewed:
 - **Ревью Q-224** (замечания, `7b92982f`): B1 — `stoppedByCover` = ¬`comradeHit` выхода ARMOUR п. 7 (контракт записан в ARMOUR), обязателен при `takeCover`, кейсы 37, 45–46; B2 — кейс 27 разделён (а)/(б), согласован с ORDERS 37; кейсы 20, 42, п. 8.1 `pcAction` — уточнения.
 - **Ревью Q-226** (замечания, `568afde0`): B1 — сигнатура п. 2 без безусловного умолчания `stoppedByCover` (условная обязательность); B2 — кейс 37 с `hit.penCover: 0`, негативный кейс 47; кейс 27 — неатакующие приказы специальности.
 - **Ревью Q-228** (PASS, `d96ab0cf`): исправления Q-226 подтверждены. `verified`; код — C-048.
+- **Код** (C-048, D-139 «а»–«е», D-141 «а»–«г»): `system/module/data/special-comrades.mjs` — п. 1 `hasFourStages` (реализация хостится в `orders.mjs` — предикат один на обе карточки без циклического импорта, карточка реэкспортирует; огрин [Ц4], преторианец [Ц5], `fourStages` ∈ {`littleUn`, `zealot`} [Ц6][Ц7], иное значение — `RangeError`); п. 2 `comradeHit` — единая точка любого попадания: `dead` без изменений → укрытие `stoppedByCover` (условно обязательный вход: при `takeCover: true` отсутствие — `RangeError`, иначе `false`; это ¬`comradeHit` выхода ARMOUR п. 7, D-141 «а») → поле «Клипея» (первое попадание боя, `fieldSpent`, кроме мгновенного убийства [Ц9], D-139 «б») → `gmInstantKill` → `dead` [Ц2] → четыре стадии по одной за попадание / `applyComradeHit` DOUBLES-COMRADE [Ц1], `heal` по `woundTerm` (п. 2.5); п. 3 `woundTerm` (перезапуск срока с 7, D-141 «б»), `healMedicae` (`ALREADY_TREATED`, провал не меняет срок, `days = 0` → `healthy` сразу с тяжёлой стадии, D-139 «а»), `healTick`; п. 4 `newBattle`; п. 5 `CLYPEUS_WS`/`clypeusWS`/`CLYPEUS_GLADIUS` (1к10+10 Э без бонуса Силы, БП 5, [Ц8]); п. 6 `ATTACK_ORDER_ACTION`/`DIRECTIVE_ACTION`, `attackOrderCheck`/`directiveCheck` (первая ошибка `validateTurn` хода персонажа с добавленным действием — `ATTACK_LIMIT`, `CAPPED`, `SURPRISED`, ревью Q-217 B2); п. 7 `gladiusUltra` (допуск модели → `NO_TARGET` → `attackOrderCheck` → `giveOrder` directive; слух обязателен, контакт не требуется; `attack` — `ws`/`testModifiers` `gladiusUltra` +10 только в контакте/`weapon`); п. 8 `interdiction` (контакт обязателен, `interdiction { spent: false }`), `interdictionTrigger` (один перехват на директиву D-139 «г»; цель `clypeusWS` + `testModifiers` без +10 стандартной и +10 контакта, источники `standardAttack`/`contact` — `RangeError`, D-141 «г»; `charge` → `redirect` независимо от теста, D-139 «д»), `interdictionExpire`. Кейсы 1–47 — `tests/rules/special-comrades.test.mjs` (стыки 19–28, 37, 45–47 — живыми импортами ORDERS, ACTIONS, ARMOUR, DICE).

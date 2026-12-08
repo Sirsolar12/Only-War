@@ -1,11 +1,11 @@
 ---
 id: OW-COMBAT-TALENTS-MISC
 title: Отдельные боевые таланты и эффекты — «Огневой натиск», «Несгораемый», «Неубиваемый», «Вкус пепла»
-status: verified
+status: implemented
 phase: 8
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-229 / повторное ревью 3, PASS_WITH_NOTES на d96ab0cf, 2026-12-08"
-code: []
-tests: []
+code: [system/module/data/talents-misc.mjs]
+tests: [tests/rules/talents-misc.test.mjs]
 depends: [OW-COMBAT-ACTIONS, OW-CORE-MOVEMENT, OW-COMBAT-BURST-HITS, OW-COMBAT-FIRE, OW-COMBAT-QUALITY-ONHIT, OW-COMBAT-QUALITY-AREA, OW-COMBAT-DOUBLES-COMRADE, OW-COMBAT-CREATURE-TRAITS, OW-COMBAT-CRITICAL, OW-COMBAT-CONDITIONS, OW-COMBAT-FATIGUE, OW-CHAR-FATE]
 keywords: [огневой натиск, огневого натиска, несгораем, неубиваем, вкус пепла]
 reviewed:
@@ -210,3 +210,4 @@ reviewed:
 - **Ревью Q-225** (замечания, `7b92982f`): B1 — шаг 3.1.4 `incapacitated` (оглушение, беспамятство, беспомощность — до траты), кейс 36; B2 — кейс 28 и допущение 3: обычное избегание в свой ход — `OWN_TURN`, только реакция по гранту `ownTurn`; конец боя — порядок «снять гранты → `T` → `applyFatigue`», кейс 37; две траты с источниками D-030, кейс 38.
 - **Ревью Q-227** (замечания, `568afde0`): B1 — кататония Товарищества 0 убрана из запретов всех действий (п. 3.1.4), кейс 39; кейс 28 — условие «попадание не запретило действий».
 - **Ревью Q-229** (PASS_WITH_NOTES, `d96ab0cf`): исправление Q-227 подтверждено; кейс 28 уточнён редакционно (тест подавления от контроля сектора пройден). `verified`; код — C-049.
+- **Код** (фаза 4, C-049): `system/module/data/talents-misc.mjs` — `ripperChargeGrant()` (п. 1.1: грант хода `{ kind: 'extraAction', id: 'ripperCharge', type: 'full', subtypes: ['move'], source: 'ripperCharge' }`), `ripperChargeMove({ metres, B, towardEnemy, roughTerrain, agilityTest })` (п. 1.2: натиск 3B по `movementRates` OW-CORE-MOVEMENT, `B ≤ 0` → 2 м, минимума 4 м нет; `TOO_FAR` / `NOT_TOWARD_ENEMY`; пересечённая местность D-141 «е» — ×½ и тест Ловкости от вызывающей стороны, провал → `{ ok: true, fell: true }` — prone, очереди нет; `roughTerrain: true` без `agilityTest` / флаги не boolean — `RangeError`), `ripperChargeShot({ endsInEnemyMeleeReach })` (п. 1.3: в досягаемости врага → `{ grant: null, reason: 'IN_MELEE_REACH' }`, иначе грант `fullAuto` `free [attack, ranged]` с `testMod: 0` — только следующее действие персонажа, прицел сброшен), `fireAdmission({ target, attack })` (п. 2.2–2.3: `fire ∈ immune` ∧ (`flame` ∨ `psychicFire`) → `FIRE_IMMUNE`, per-получатель до HIT-LOCATION/ARMOUR), `neverDie({ category, inCombat, active, incapacitated, actionCheck, fate, pool?, index?, thresholds?, d10? })` (п. 3.1: порядок RangeError → NOT_IN_COMBAT → ALREADY_ACTIVE → INCAPACITATED → actionCheck (`validateTurn` с `{ id: 'other', type: 'free', subtypes: [] }` / `canActOutOfTurn`) → `spendFate` (D-030: `deducted: false` — грант всё равно); грант `{ kind: 'neverDie', category, until: 'endOfCombat' }`; подавление, не фильтр; `wounds`/`fatigue`/`stun` — по пп. 3.3–3.5). Стыки: ACTIONS п. 2.0/4.1 (`testMod` гранта + вход `grantTestMod`, кейс 98), FATIGUE (`tasteOfAsh`/`neverDie`, кейсы 12–14), FIRE п. 2.2–2.3 (передача обоих флагов, кейсы 21j–21m), CRITICAL п. 6/8 (`isSuppressed` вход `neverDie`, `effectiveChar`, кейсы 47–49). Тесты `tests/rules/talents-misc.test.mjs` — кейсы 1–39 дословно; проверка — npm run check 1122/1122.

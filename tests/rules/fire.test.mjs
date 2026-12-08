@@ -383,3 +383,37 @@ test("OW-COMBAT-FIRE кейс 21i: «Неутомимый» (tireless) — те�
   assert.equal(r.wp.success, true, "21i: 25 ≤ 25");
   assert.equal(r.wp.panic, undefined, "21i: паники нет");
 });
+
+test("OW-COMBAT-FIRE кейсы 21j–21m: «Вкус пепла» и «Неубиваемый» (усталость) в горении (D-140, ревью Q-221 B1)", () => {
+  // 21j: кейс 1, у гвардейца «Вкус пепла» (tasteOfAsh): СВ roll 10
+  const j = burningTurn({
+    burning: ignite({ source: flamethrower }).burning,
+    d10: 8, ...GUARD, fatigue: 0, wp: 25, wpRoll: 10, canAct: true, directionD10: 4, tasteOfAsh: true,
+  });
+  assert.equal(j.fatigue.fatigue, 1, "21j: усталость 1");
+  assert.deepEqual({ target: j.wp.target, success: j.wp.success }, { target: 5, success: false }, "21j: цель СВ 25 − 20 = 5 → провал, паника");
+  assert.ok(j.wp.panic, "21j: паника");
+  // 21k: кейс 1, у гвардейца «Неубиваемый» fatigue (neverDie): СВ roll 20
+  const k = burningTurn({
+    burning: ignite({ source: flamethrower }).burning,
+    d10: 8, ...GUARD, fatigue: 0, wp: 25, wpRoll: 20, canAct: true, directionD10: 4, neverDie: true,
+  });
+  assert.deepEqual({ fatigue: k.fatigue.fatigue, target: k.wp.target, success: k.wp.success }, { fatigue: 1, target: 25, success: true }, "21k: усталость 1; цель СВ 25 → тест пройден");
+  // 21l: кейс 1, усталость до хода 3 (БВ 3), «Вкус пепла»
+  const l = burningTurn({
+    burning: ignite({ source: flamethrower }).burning,
+    d10: 8, ...GUARD, fatigue: 3, canAct: true, tasteOfAsh: true,
+  });
+  assert.deepEqual({ fatigue: l.fatigue.fatigue, unconscious: l.fatigue.unconscious, minutes: l.fatigue.minutes },
+    { fatigue: 4, unconscious: true, minutes: 14 }, "21l: усталость 4 → без сознания 14 мин");
+  assert.equal(l.wp.needed, false, "21l: теста СВ нет (не может действовать)");
+  // 21m: кейс 21l, но и neverDie (fatigue): СВ roll 25
+  const m = burningTurn({
+    burning: ignite({ source: flamethrower }).burning,
+    d10: 8, ...GUARD, fatigue: 3, wp: 25, wpRoll: 25, canAct: true, directionD10: 4, tasteOfAsh: true, neverDie: true,
+  });
+  assert.deepEqual({ fatigue: m.fatigue.fatigue, unconscious: m.fatigue.unconscious, target: m.wp.target, success: m.wp.success },
+    { fatigue: 4, unconscious: false, target: 25, success: true }, "21m: усталость 4, в сознании; цель 25 (модификатор 0) → тест пройден");
+  assert.throws(() => burningTurn({ burning: ignite({ source: flamethrower }).burning, d10: 8, ...GUARD, fatigue: 0, canAct: true, tasteOfAsh: "да" }), RangeError, "tasteOfAsh — boolean");
+  assert.throws(() => burningTurn({ burning: ignite({ source: flamethrower }).burning, d10: 8, ...GUARD, fatigue: 0, canAct: true, neverDie: 1 }), RangeError, "neverDie — boolean");
+});

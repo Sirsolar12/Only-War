@@ -1,0 +1,177 @@
+/**
+ * Отдельные боевые таланты и эффекты (OW-COMBAT-TALENTS-MISC, D-140):
+ * «Огневой натиск» (п. 1), «Несгораемый» (п. 2), «Неубиваемый» (п. 3), «Вкус пепла» (п. 4).
+ *
+ * Владельцы талантов — флаги `talents` персонажа; искажение `tasteOfAsh` — эффект п. 4 (входы
+ * `OW-COMBAT-FATIGUE`, передача при горении — `OW-COMBAT-FIRE` п. 2.2–2.3). Подавление критов
+ * и оглушения — `isSuppressed` `OW-COMBAT-CRITICAL` п. 6 (вход `neverDie`); эффективное значение
+ * характеристик — `effectiveChar` там же (п. 8, D-141 «д»). Конец боя (`endOfCombat`) отмечает
+ * вызывающая сторона: снять гранты → характеристики по `current` → `applyFatigue(T, fatigue, 0,
+ * { tasteOfAsh })` без `neverDie` (п. 3.4).
+ */
+
+import { movementRates } from "./movement.mjs";
+import { spendFate } from "./fate.mjs";
+
+const fail = (msg) => { throw new RangeError(msg); };
+const optBool = (v, name) => {
+  if (v !== undefined && typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`);
+  return v === true;
+};
+
+/* ───────────── п. 1: «Огневой натиск» [Ц1][Ц2] (D-140 «а», B-004) ───────────── */
+
+/**
+ * Грант хода владельца таланта (п. 1.1): выдаётся в каждый ход персонажа (ACTIONS п. 2.0 —
+ * `id` вне каталога, тип и подтипы — из гранта). Подтипа `attack` у перемещения нет: атака —
+ * свободная очередь `ripperChargeShot` (п. 1.3), лимит подтипов ACTIONS п. 4 считает её одну.
+ * @rule OW-COMBAT-TALENTS-MISC
+ * @see Only War — Дополнения/Щит Человечества/03 Пламя битвы/Таланты/Огневой натиск (Ripper Charge).md
+ * @returns {{kind: "extraAction", id: "ripperCharge", type: "full", subtypes: string[], source: "ripperCharge"}}
+ */
+export function ripperChargeGrant() {
+  return { kind: "extraAction", id: "ripperCharge", type: "full", subtypes: ["move"], source: "ripperCharge" };
+}
+
+/**
+ * Перемещение «Огневого натиска» (п. 1.2, D-140 «а»): по прямой к врагу (`towardEnemy: true` —
+ * подтверждает вызывающая сторона / Мастер), **не дальше** дистанции натиска `OW-CORE-MOVEMENT`
+ * (база `B = БЛ + (размер − 4)` с прочими модификаторами, натиск `3B`; `B ≤ 0` — особая строка,
+ * 2 м); минимума 4 м и требования разбега «Натиска» нет. Пересечённая местность (D-141 «е»):
+ * дистанция × ½ и средний (+0) тест Ловкости, как при натиске; провал → `{ ok: true, fell: true }`
+ * — персонаж падает (`prone`) там, где упал, свободной очереди нет (п. 1.3 не вызывается).
+ * @rule OW-COMBAT-TALENTS-MISC
+ * @param {{metres: number, B: number, towardEnemy?: boolean, roughTerrain?: boolean,
+ *   agilityTest?: {success: boolean}}} o `metres` — пройденные метры; `agilityTest` — результат
+ *   теста Ловкости от вызывающей стороны (обязателен при `roughTerrain: true`)
+ * @returns {{ok: boolean, code?: "TOO_FAR"|"NOT_TOWARD_ENEMY", metres: number, fell?: boolean}}
+ * @throws {RangeError} `metres` не число ≥ 0; `B` не целое (movementRates); флаги не boolean;
+ *   `roughTerrain: true` без `agilityTest`
+ */
+export function ripperChargeMove(o = {}) {
+  const { metres, B, towardEnemy, roughTerrain, agilityTest } = o;
+  if (!Number.isFinite(metres) || metres < 0) fail(`metres должен быть числом ≥ 0: ${metres}`);
+  optBool(towardEnemy, "towardEnemy");
+  const rough = optBool(roughTerrain, "roughTerrain");
+  if (rough && (agilityTest === null || typeof agilityTest !== "object" || typeof agilityTest.success !== "boolean")) {
+    fail("roughTerrain: true требует agilityTest — результат теста Ловкости { success: boolean }");
+  }
+  const rates = movementRates(B, { difficultTerrain: rough }); // натиск 3B; B ≤ 0 → 2; ×½ (D-141 «е»)
+  if (towardEnemy !== true) return { ok: false, code: "NOT_TOWARD_ENEMY" }; // [Ц1]: по прямой к врагу
+  if (metres > rates.charge) return { ok: false, code: "TOO_FAR" };
+  if (rough && !agilityTest.success) return { ok: true, metres, fell: true }; // падение — натиск сорван (допущение 2)
+  return { ok: true, metres };
+}
+
+/**
+ * Свободная очередь после перемещения (п. 1.3): если персонаж оказался в радиусе поражения
+ * оружием ближнего боя **какого-либо** врага — очереди нет [Ц1]; иначе грант свободного действия
+ * `{ kind: 'extraAction', id: 'fullAuto', type: 'free', subtypes: ['attack', 'ranged'],
+ * source: 'ripperChargeShot', testMod: 0 }`. Модификатор действия — `testMod: 0` гранта **вместо**
+ * −10 длинной очереди (ACTIONS п. 4.1, вход `grantTestMod`); прочие модификаторы — как обычно
+ * (п. 4.4, грант `heavyBurstUnbraced` «Бугрящихся бицепсов»). Грант — только следующее действие
+ * персонажа в этом ходу: чужие действия и допустимая реакция по гранту с `ownTurn: true` его
+ * не снимают, любое другое его действие хода — снимает (вызывающая сторона, допущение 3).
+ * Требования длинной очереди (режим, боеприпасы, ACTIONS п. 5; попадания BURST-HITS) — как обычно.
+ * @rule OW-COMBAT-TALENTS-MISC
+ * @param {{endsInEnemyMeleeReach: boolean}} o врагов в досягаемости ближнего боя в конце перемещения
+ * @returns {{grant: object|null, reason?: "IN_MELEE_REACH"}}
+ * @throws {RangeError} `endsInEnemyMeleeReach` не boolean
+ */
+export function ripperChargeShot({ endsInEnemyMeleeReach } = {}) {
+  if (typeof endsInEnemyMeleeReach !== "boolean") fail(`endsInEnemyMeleeReach должен быть boolean: ${endsInEnemyMeleeReach}`);
+  if (endsInEnemyMeleeReach) return { grant: null, reason: "IN_MELEE_REACH" }; // [Ц1]: очереди нет
+  // Прицел сброшен перемещением (не-свободное действие без подтипа attack, ACTIONS п. 4.2):
+  // свободная очередь бонуса прицела не получает — модификатор действия 0.
+  return { grant: { kind: "extraAction", id: "fullAuto", type: "free", subtypes: ["attack", "ranged"], source: "ripperChargeShot", testMod: 0 } };
+}
+
+/* ───────────── п. 2: «Несгораемый» [Ц3] (D-140 «б», B-020) ───────────── */
+
+/**
+ * Допуск урона огненной атаки (п. 2.2): `fire ∈ target.immune` ∧ (`attack.flame` — «Огненное»
+ * оружие/боеприпас ∨ `attack.psychicFire` — огненная психосила) → `{ admitted: false,
+ * reason: 'FIRE_IMMUNE' }`; иначе `{ admitted: true, reason: null }`. **Любое** такое попадание —
+ * без урона и без эффектов (огнемёты, зажигательные снаряды, инферно-болты).
+ * Порядок (п. 2.3, как `harmAdmission` CREATURE-TRAITS п. 7): сначала получатель каждого попадания,
+ * затем допуск для него; недопущенное попадание дальше не обрабатывается (ни HIT-LOCATION, ни
+ * ARMOUR, ни урон, ни эффекты, ни крит); прочие получатели той же атаки — как обычно. Крит от
+ * **не**огненного попадания со строкой возгорания — строка действует без `ignite` (п. 2.1,
+ * фильтр `fireproof` OW-COMBAT-CRITICAL п. 6).
+ * @rule OW-COMBAT-TALENTS-MISC
+ * @see Only War — Дополнения/Братья по оружию/02 Псайкана Милитарум/Таланты/Несгораемый (Fire-proof).md
+ * @param {{target: {immune?: string[]}, attack: {flame?: boolean, psychicFire?: boolean}}} o
+ * @returns {{admitted: boolean, reason: "FIRE_IMMUNE"|null}}
+ * @throws {RangeError} `attack.flame` / `attack.psychicFire` заданы и не boolean; `target.immune` не массив
+ */
+export function fireAdmission({ target, attack } = {}) {
+  for (const [name, v] of [["flame", attack?.flame], ["psychicFire", attack?.psychicFire]]) {
+    if (v !== undefined && typeof v !== "boolean") fail(`attack.${name} должен быть boolean: ${v}`);
+  }
+  if (target === null || typeof target !== "object" || !Array.isArray(target.immune)) {
+    fail(`target.immune должен быть массивом: ${target?.immune}`);
+  }
+  const fiery = attack?.flame === true || attack?.psychicFire === true;
+  return target.immune.includes("fire") && fiery ? { admitted: false, reason: "FIRE_IMMUNE" } : { admitted: true, reason: null };
+}
+
+/* ───────────── п. 3: «Неубиваемый» [Ц4][Ц5] (D-140 «в», «г», B-038) ───────────── */
+
+const ND_CATEGORIES = new Set(["wounds", "fatigue", "stun"]);
+
+/**
+ * Трата **одного** очка судьбы на **одну** категорию «Неубиваемого» (п. 3.1; другая категория —
+ * отдельная трата). Порядок проверок (первая сработавшая — итог, очко не тратится):
+ * 1. `RangeError`: `category` ∉ {wounds, fatigue, stun}; `inCombat`, `incapacitated` не boolean;
+ *    `active` не массив;
+ * 2. `inCombat = false` → `NOT_IN_COMBAT`;
+ * 3. `category ∈ active` (уже действует в этом бою) → `ALREADY_ACTIVE` — без траты и без броска;
+ * 4. `incapacitated` (считает вызывающая сторона по `effectiveInstances` с `isSuppressed` и уже
+ *    активными грантами: действующее **не подавленное** оглушение/беспамятство/беспомощность
+ *    Таблицы 8-6; кататония Товарищества 0 — не запрет, ревью Q-227 B1) → `INCAPACITATED` —
+ *    без траты, без броска, без гранта;
+ * 4a. трата очка судьбы — свободное действие ([Ц2] FATE): `actionCheck` — результат ACTIONS
+ *    (`validateTurn` с добавленным `{ id: 'other', type: 'free', subtypes: [] }` в свой ход или
+ *    `canActOutOfTurn` вне хода); `actionCheck.ok = false` → `{ ok: false, code }` —
+ *    `errors[0].code` выхода `validateTurn` или `code` выхода `canActOutOfTurn`; нет `actionCheck` —
+ *    `RangeError`;
+ * 5. `spendFate` (OW-CHAR-FATE) → `null` → `NO_FATE`; хук «Трата без расхода» (D-030) действует
+ *    как при любой трате: `deducted: false` — очко остаётся, грант всё равно выдаётся.
+ *
+ * Выход: `{ ok: true, grant: { kind: 'neverDie', category, until: 'endOfCombat' }, fate, deducted,
+ * rolled }` — действие на ход (то самое свободное) добавляет вызывающая сторона.
+ *
+ * Подавление — **не фильтр** (п. 3.2, как стимм): экземпляры хранятся, сроки идут; пока действует
+ * грант, подавленные не действуют — и ранее наложенные, и новые этого боя; по окончании боя
+ * действуют все неистёкшие. Состав подавления — `isSuppressed` `OW-COMBAT-CRITICAL` п. 6 (вход
+ * `neverDie: { wounds, stun }`); `wounds` — только `source: 'crit'` (п. 3.3, без `char` —
+ * характеристики по значению через `effectiveChar` п. 8); `stun` — любого источника (п. 3.5);
+ * `fatigue` — вход `neverDie: true` FATIGUE (п. 3.4: модификатор 0, потери сознания нет; по
+ * окончании боя — `applyFatigue(T, fatigue, 0, { tasteOfAsh })` без `neverDie`). Смерть не
+ * предотвращается [Ц4]: `death` строки, обнуление ран — как обычно.
+ * @rule OW-COMBAT-TALENTS-MISC
+ * @see Only War — Дополнения/Щит Человечества/03 Пламя битвы/Таланты/Неубиваемый (Undying).md
+ * @param {{category: "wounds"|"fatigue"|"stun", inCombat: boolean, active: string[],
+ *   incapacitated: boolean, actionCheck: object, fate: object, pool?: string, index?: number,
+ *   thresholds?: number[], d10?: number}} o
+ * @returns {{ok: boolean, code?: string, grant?: {kind: "neverDie", category: string, until: "endOfCombat"},
+ *   fate?: object, deducted?: boolean, rolled?: boolean}}
+ * @throws {RangeError} входы не по контракту
+ */
+export function neverDie(o = {}) {
+  const { category, inCombat, active, incapacitated, actionCheck, fate, pool, index, thresholds, d10 } = o;
+  if (!ND_CATEGORIES.has(category)) fail(`category должна быть wounds, fatigue или stun: ${category}`);
+  if (typeof inCombat !== "boolean") fail(`inCombat должен быть boolean: ${inCombat}`);
+  if (!Array.isArray(active)) fail(`active должен быть массивом категорий: ${active}`);
+  if (typeof incapacitated !== "boolean") fail(`incapacitated должен быть boolean: ${incapacitated}`);
+  if (inCombat === false) return { ok: false, code: "NOT_IN_COMBAT" };
+  if (active.includes(category)) return { ok: false, code: "ALREADY_ACTIVE" }; // одна категория на бой
+  if (incapacitated) return { ok: false, code: "INCAPACITATED" }; // ревью Q-225 B1, кейс 36
+  if (actionCheck === null || typeof actionCheck !== "object") fail("actionCheck — результат ACTIONS (validateTurn / canActOutOfTurn)");
+  if (actionCheck.ok === false) {
+    return { ok: false, code: actionCheck.errors?.[0]?.code ?? actionCheck.code }; // ревью Q-221 B3, кейс 29
+  }
+  const spent = spendFate(fate, { pool, index, thresholds, d10 }); // ревью Q-221 B4, кейсы 30, 38
+  if (spent === null) return { ok: false, code: "NO_FATE" };
+  return { ok: true, grant: { kind: "neverDie", category, until: "endOfCombat" }, fate: spent.state, deducted: spent.deducted, rolled: spent.rolled };
+}

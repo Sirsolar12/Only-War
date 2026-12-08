@@ -85,6 +85,25 @@ function frayAdds(comrade) {
   return b;
 }
 
+/**
+ * Четыре состояния товарища (OW-COMBAT-SPECIAL-COMRADES п. 1, D-139): огрин [Ц4], сервитор с корпусом
+ * «Преторианец» [Ц5], товарищ с полем `fourStages` ∈ {`littleUn`, `zealot`} — «Малыш» Огрина [Ц7],
+ * фанатик [Ц6]. Предикат один на обе карточки: ORDERS проверяет им же состояние товарища и поле
+ * `fourStages` (п. 0); размещение — здесь, без циклического импорта (карточка-владелец
+ * `special-comrades.mjs` реэкспортирует его как свой п. 1).
+ * @rule OW-COMBAT-SPECIAL-COMRADES
+ * @param {{type?: string, praetorian?: boolean, fourStages?: string}} c товарищ
+ * @returns {boolean}
+ * @throws {RangeError} `fourStages` иного значения (не `littleUn`/`zealot`)
+ */
+export function hasFourStages(c) {
+  if (!c || typeof c !== "object" || Array.isArray(c)) fail("comrade должен быть объектом");
+  if (c.fourStages !== undefined && c.fourStages !== "littleUn" && c.fourStages !== "zealot") {
+    fail(`comrade.fourStages: ${c.fourStages} (littleUn | zealot)`);
+  }
+  return c.type === "ogryn" || (c.type === "servitor" && c.praetorian === true) || c.fourStages !== undefined;
+}
+
 function checkComrade(c) {
   if (!c || typeof c !== "object" || Array.isArray(c)) fail("comrade должен быть объектом");
   isStr(c.id, "comrade.id");
@@ -100,8 +119,9 @@ function checkComrade(c) {
       fail(`comrade.praetorian: true — только у боевых и стрелковых (combat | pugnis | clypeus | gunner), у ${c.servitorKind ?? "модели без класса"} — RangeError [Ц32]`);
     }
   }
-  // огрин и сервитор-преторианец — четыре стадии (ЩЧ с. 97–102, [Ц33]); сервитор без корпуса — как обычный (Q-198 B2)
-  const st = c.type === "ogryn" || (c.type === "servitor" && c.praetorian === true) ? STATES_MONSTROUS : STATES_COMMON;
+  // огрин, сервитор-преторианец и товарищ с полем `fourStages` — четыре стадии (SPECIAL-COMRADES п. 1,
+  // D-139; «Малыш» и фанатик — [Ц7][Ц6]); сервитор без корпуса — как обычный (Q-198 B2)
+  const st = hasFourStages(c) ? STATES_MONSTROUS : STATES_COMMON;
   if (!st.has(c.state)) fail(`comrade.state: ${c.state} (${[...st].join(" | ")})`);
   // грант «Через „не могу“!» [Ц35]: 'scene' (до конца сцены) или поле отсутствует (D-130 «б»)
   if (c.runDespiteWounds !== undefined && c.runDespiteWounds !== "scene") fail(`comrade.runDespiteWounds: ${c.runDespiteWounds} ('scene' или поле отсутствует)`);
@@ -125,7 +145,7 @@ function checkComrade(c) {
  * @see Only War — Книга правил/08 Бой/19 Исполнение приказов.md — с. 260–261
  * @param {object} p `{ order: {id, kind, tier?, servitors?, group?}, comrade, ordersThisTurn?, contact, canDeliver?,
  *   canHear?, turnIndex?, round?, opponent?, coverReachable?, commandRoll?, commandValue?, task? }`
- * @param {{id: string, kind: 'common'|'specialty'|'general'|'acquired', tier?: 'simple'|'veteran',
+ * @param {{id: string, kind: 'common'|'specialty'|'general'|'acquired'|'directive', tier?: 'simple'|'veteran',
  *   servitors?: boolean, group?: {instance: string, max: number}}} p.order id приказа
  *   (`fire` | `intoTheFray` | `takeCover` | `task` | `playDead` | `tacticalRepositioning` |
  *   члены `MOVE_ORDER_IDS`) и вид; `kind: 'acquired'` — приобретаемые приказы «Молота Императора»
@@ -133,7 +153,11 @@ function checkComrade(c) {
  *   `veteran` исполняет только товарищ-ветеран, лимиты специальности и D-114 «а» не применяются;
  *   `servitors: true` — владелец подтверждает директиву сервиторов или приказ, прямо названный
  *   для сервиторов [Ц24] (решает владелец, ревью Q-198 B1/Q-199 B2/Q-200 B4); `group` — групповой
- *   приказ специальности п. 1.8 (D-130 «а», B-055): `instance` — непустая строка, `max` — целое ≥ 1
+ *   приказ специальности п. 1.8 (D-130 «а», B-055): `instance` — непустая строка, `max` — целое ≥ 1;
+ *   `kind: 'directive'` — модельная директива товарища-сервитора (D-141 «в», ревью Q-217): свойство
+ *   модели, не приказ специальности — лимит п. 1.5 не расходует, требует `servitors: true`,
+ *   временным товарищам — `ORDER_NOT_ALLOWED`; содержимое — владельцы директив
+ *   (`OW-COMBAT-SPECIAL-COMRADES` пп. 7–8: «Гладиус Ультра», «Перехват»)
  * @param {object} p.comrade `{ id, type, servitorKind?, praetorian?, temporary, state, runDespiteWounds?,
  *   turn?, inCover?, takeCover?, takeCoverFrom?, hiding?, task? }`; `praetorian` — корпус
  *   «Преторианец» [Ц32] (bool, по умолчанию false — только у боевых и стрелковых); `runDespiteWounds` —
@@ -168,7 +192,7 @@ function checkComrade(c) {
 export function giveOrder(p = {}) {
   const order = p.order ?? {};
   isStr(order.id, "order.id");
-  if (!["common", "specialty", "general", "acquired"].includes(order.kind)) fail(`order.kind: ${order.kind} (common | specialty | general | acquired)`);
+  if (!["common", "specialty", "general", "acquired", "directive"].includes(order.kind)) fail(`order.kind: ${order.kind} (common | specialty | general | acquired | directive)`);
   // п. 0 (D-132): приобретаемые приказы «Молота Императора» — kind 'acquired' с tier simple|veteran
   if (order.kind === "acquired" && !["simple", "veteran"].includes(order.tier)) {
     fail(`order.tier: ${order.tier} (simple | veteran) — обязателен для kind 'acquired'`);
@@ -204,10 +228,11 @@ export function giveOrder(p = {}) {
   // п. 1.1: управление Мастера, доставка [Ц1], слух (D-133), смерть
   if (contact.gmControlled === true) return { ok: false, code: "GM_CONTROLLED" }; // CONTACT п. 5
   if (p.canDeliver !== true) return { ok: false, code: "CANNOT_DELIVER" }; // [Ц1]
-  // п. 0/1.1 (D-133, ревью Q-203 B5): приказ, требующий слуха («Прикинься мёртвым», п. 1.9), —
-  // canHear обязателен (иначе RangeError); ¬canHear → CANNOT_HEAR (жестов недостаточно)
-  if (id === "playDead") {
-    if (typeof p.canHear !== "boolean") fail("canHear обязателен (boolean) для «Прикинься мёртвым» (п. 0)");
+  // п. 0/1.1 (D-133, ревью Q-203 B5): приказ, требующий слуха («Прикинься мёртвым», п. 1.9; директива
+  // «Гладиус Ультра» — SPECIAL-COMRADES п. 7, D-139), — canHear обязателен (иначе RangeError);
+  // ¬canHear → CANNOT_HEAR (жестов недостаточно)
+  if (id === "playDead" || id === "gladiusUltra") {
+    if (typeof p.canHear !== "boolean") fail(`canHear обязателен (boolean) для ${id === "playDead" ? "«Прикинься мёртвым» (п. 1.9)" : "«Гладиуса Ультра» (OW-COMBAT-SPECIAL-COMRADES п. 7)"}`);
     if (p.canHear !== true) return { ok: false, code: "CANNOT_HEAR" };
   }
   if (comrade.state === "dead") return { ok: false, code: "COMRADE_DEAD" };
@@ -215,11 +240,12 @@ export function giveOrder(p = {}) {
   if (comrade.hiding === "scene") return { ok: false, code: "RATLING_HIDING" };
 
   // п. 1.2: контакт — через contact.mjs (п. 2; передвижение по приказу — там же п. 4); «Прикинься
-  // мёртвым» — исключение: контакт не требуется (п. 1.9, D-132 «б»)
+  // мёртвым» (п. 1.9) и директива «Гладиус Ультра» (SPECIAL-COMRADES п. 7, D-139) — исключения:
+  // контакт не требуется; «Перехват» — по общему правилу
   const ct = orderContact({
     gmControlled: false,
     inContact: inContact(contact),
-    requiresContact: !isMoveOrder(id) && id !== "playDead",
+    requiresContact: !isMoveOrder(id) && id !== "playDead" && id !== "gladiusUltra",
     deliverOutOfContact: contact.deliverOutOfContact === true,
   });
   if (!ct.ok) return { ok: false, code: ct.code }; // NOT_IN_CONTACT [Ц6]
@@ -297,7 +323,9 @@ export function giveOrder(p = {}) {
 
   // п. 1.4: товарищ немедленно исполняет, тратя указанное действие [Ц2]; бюджета не хватает — приказ не отдаётся
   const exec = p.exec ?? (EXEC_ACTIONS[id] ?? MOVE_EXEC[id])?.();
-  if (!exec && order.kind === "common") fail(`неизвестный обычный приказ: ${id} (fire | intoTheFray | takeCover | task | ${[...Object.keys(MOVE_EXEC)].join(" | ")})`);
+  if (!exec && (order.kind === "common" || order.kind === "directive")) {
+    fail(`неизвестный ${order.kind === "common" ? "обычный" : "модельный"} приказ: ${id} (действие исполнения обязательно)`);
+  }
   if (p.exec !== undefined && (!p.exec || typeof p.exec !== "object" || Array.isArray(p.exec) || typeof p.exec.id !== "string")) {
     fail("exec — объект { id, ... } из каталога ACTIONS (действие приказа специальности)");
   }
@@ -601,7 +629,9 @@ export function canRun(comrade) {
  * ранения; **один** трудный (−10) тест «Медики» на ранение (модификатор `MEDICAE_MOD`): успех
  * сокращает срок на ступени (`dos`), 0 или меньше — здоров сразу; провал — без изменений;
  * повторный тест на то же ранение — `ALREADY_TREATED`. Попадания по товарищу и переходы
- * состояний — `doubles-comrade.mjs` (`applyComradeHit`).
+ * состояний — `doubles-comrade.mjs` (`applyComradeHit`); товарищ с четырьмя состояниями
+ * (`hasFourStages`) — переходы и общий срок исцеления ведёт `special-comrades.mjs`
+ * (`healMedicae`/`healTick`, OW-COMBAT-SPECIAL-COMRADES п. 2–3, D-139 «а»).
  * @rule OW-COMBAT-ORDERS
  * @param {object} p `{ healDays?, dos, treated? }`
  * @param {number} [p.healDays=7] остаток дней с момента ранения
