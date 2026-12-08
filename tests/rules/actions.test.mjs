@@ -571,15 +571,20 @@ test("OW-COMBAT-ACTIONS п. 8 (D-134 «б», кейс 87): отложенное 
 
 /* ───────────── п. 3: «Спаситель» и «Контрольный выстрел» (кейсы 76, 77, 82) ───────────── */
 
-test("OW-COMBAT-ACTIONS п. 3 (D-132 «а», кейс 76): «Спаситель» — реакция из гранта extraAction, обычное право, не в свой ход", () => {
+test("OW-COMBAT-ACTIONS п. 3 (D-132 «а», D-136 «в», кейс 76): «Спаситель» — четыре ветви права реакции", () => {
   const grant = { kind: "extraAction", id: "guardian", type: "reaction", subtypes: ["misc"], source: "guardian" };
   const state = { ownTurn: false, grants: [grant], normalUsed: false };
   const r = canReact(state, { kind: "guardian", attackId: "a1" });
-  assert.deepEqual([r.ok, r.right], [true, "normal"], "76: обычное право потрачено");
+  assert.deepEqual([r.ok, r.right], [true, "normal"], "76: обычное право свободно, не свой ход — ok");
   const s2 = spendReaction(state, { kind: "guardian", attackId: "a1" });
   assert.equal(s2.normalUsed, true, "76: обычное право израсходовано");
+  // обычное право потрачено, есть доп. право избегания (грант extraEvasion «Шаг в сторону») → REACTION_SPENT
   const st = { ownTurn: false, grants: [grant, { kind: "extraEvasion", source: "sidestep" }], normalUsed: true };
-  assert.equal(canReact(st, { kind: "guardian", attackId: "a1" }).code, "REACTION_SPENT", "76: доп. права стойки — только избегание");
+  assert.equal(canReact(st, { kind: "guardian", attackId: "a1" }).code, "REACTION_SPENT", "76: доп. права избегания — только избегание");
+  // обычное право потрачено, персонаж в «Защитной стойке» → REQUIREMENT (stanceEvasionOnly — раньше обычного права, как кейс 38)
+  const ds = canReact({ ownTurn: false, grants: [grant], normalUsed: true, defensiveStance: true }, { kind: "guardian", attackId: "a1" });
+  assert.deepEqual([ds.ok, ds.code, ds.reason], [false, "REQUIREMENT", "stanceEvasionOnly"], "76: стойка — REQUIREMENT раньше REACTION_SPENT");
+  // в свой ход
   assert.equal(canReact({ ownTurn: true, grants: [grant], normalUsed: false }, { kind: "guardian", attackId: "a1" }).code, "OWN_TURN", "76: в свой ход — OWN_TURN");
 });
 
@@ -753,4 +758,28 @@ test("OW-COMBAT-ACTIONS п. 12: внезапность — требование 
   const comp = { row: 3, held: "ranged" };
   ok(turn([], { compulsion: comp, surprisedThisRound: true }), "внезапный пустой ход — требования нет");
   assert.deepEqual(codes(turn([H("aim")], { compulsion: comp, surprisedThisRound: true })), ["SURPRISED"], "внезапность — п. 1 раньше п. 12");
+});
+
+test("OW-COMBAT-ACTIONS п. 12 + п. 6 (D-136 «а»/«б», кейс 93): длительное действие под принуждением", () => {
+  const ext = { id: "other", instance: "e1", subtypes: [], halfActionsLeft: 4 };
+  const g4 = { kind: "typeOverride", id: "standUp", type: "free", source: "g4" };
+  const caps = [{ source: "pinned", cap: "oneHalf" }];
+  const SUA = [{ id: "standUp", grant: "g4", compelled: true }, { id: "move", type: "half" }];
+  const SUO = { compulsion: { row: 6, prone: true }, actionCaps: caps, grants: [g4], extended: ext };
+  // (а) строка 6, лежащий вне укрытия, oneHalf, подъём по гранту: п. 6 критерий кандидата не отменяет
+  has(turn([{ id: "standUp", grant: "g4", compelled: true }], SUO),
+    "COMPULSION", "93а1: по пп. 2/2a move half ещё допустим — движение обязательно (п. 6 не учитывается)");
+  has(turn(SUA, SUO), "BUSY_EXTENDED", "93а2: обязательное не-свободное без abandonExtended — BUSY_EXTENDED");
+  const r = turn(SUA, { ...SUO, abandonExtended: true });
+  ok(r, "93а3: с abandonExtended — ok");
+  assert.deepEqual([r.extended, r.completed], [null, null], "93а3: прогресс длительного потерян");
+  // (б) строка 3, held melee, без ограничений
+  has(turn([{ id: "allOut", compelled: true }], { compulsion: { row: 3, held: "melee" }, extended: ext }),
+    "BUSY_EXTENDED", "93б4: обязательное не-свободное — BUSY_EXTENDED");
+  const r2 = turn([{ id: "allOut", compelled: true }], { compulsion: { row: 3, held: "melee" }, extended: ext, abandonExtended: true });
+  ok(r2, "93б5: с abandonExtended — ok");
+  assert.deepEqual([r2.extended, r2.completed], [null, null], "93б5: прогресс потерян");
+  // продолжение длительного — не обязательное действие строки 3
+  has(turn([{ id: "other", instance: "e1", continue: true }], { compulsion: { row: 3, held: "melee" }, extended: { ...ext, halfActionsLeft: 2 } }),
+    "COMPULSION", "93б6: continue не соответствует строке — COMPULSION");
 });
