@@ -70,3 +70,19 @@
 - Замечания ревью кода уходят исполнителю новой задачей C «исправления по Q-NNN». **Аналитик код не правит.**
 
 ---
+
+## C-052 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md` (п. 5, кейсы 40–42)
+- Снимок: `81128906`
+- Модуль: `system/module/data/talents-misc.mjs`; тесты `tests/rules/talents-misc.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-08-code-quick-draw-C-052.md`
+
+### Задание
+Бэклог B-009, «Быстрое выхватывание» (D-142 «г»; карточка проверена, Q-236 PASS_WITH_NOTES): `git diff 03b28273 81128906 -- rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md`.
+- Новый экспорт `quickDrawGrants({ items })` по п. 5: по одному гранту `{ kind: 'extraAction', id: 'ready', type: 'free', subtypes: ['misc'], item, source: 'quickDraw' }` на каждый подходящий предмет (`weaponClass` `pistol`/`basic`, или `mode: 'melee'` и `oneHanded: true`); ошибки данных — `RangeError` по п. 5.
+- Кейсы 40–42 дословно; кейс 41 — через `validateTurn` ACTIONS (п. 2.0(б), как кейсы 53d/53d2) без изменений `actions.mjs`. Если грант не принимается ACTIONS без правок — не править ACTIONS, описать в отчёте.
+- Прочее поведение модуля не менять. Запись «Код» в карточке — по процедуре.
+- **Решения:** D-013…D-142 — правила.
+
+Отчёт пиши строго в указанный файл.
