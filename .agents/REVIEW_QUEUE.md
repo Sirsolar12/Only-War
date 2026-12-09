@@ -99,19 +99,3 @@
 - Замечания отчёта аналитик делит на блокирующие (исправить и поставить повторное ревью) и «вне объёма» (в `.agents/BACKLOG.md` с номером B-NNN; в «Ответе аналитика» указать номер). Если блокирующее замечание взял в задачу повторного ревью, задача так и называется: «Повторное ревью (объём: исправления и diff)».
 
 ---
-
-## Q-234 · открыта
-- Тип: ревью карточки
-- Карточка: `rules-spec/08-combat/OW-COMBAT-CONDITIONS.md`, `rules-spec/08-combat/OW-COMBAT-FIRE.md`, `rules-spec/08-combat/OW-COMBAT-ORDERS.md`, `rules-spec/08-combat/OW-COMBAT-CONTACT.md`
-- Снимок: `3f3dbd12`
-- Отчёт: `rules-spec/digests/2026-12-08-backlog-b057-review-3f3dbd12.md`
-
-### Задание
-**Повторное ревью (объём: исправления и diff)** по бэклогу B-057 (источник — ревью кода Q-202 O1/O2, `rules-spec/digests/2026-12-07-servitors-d130-code-review-89b9b214.md`): `git diff 23f5daf 3f3dbd12 -- rules-spec/08-combat/OW-COMBAT-CONDITIONS.md rules-spec/08-combat/OW-COMBAT-FIRE.md rules-spec/08-combat/OW-COMBAT-ORDERS.md rules-spec/08-combat/OW-COMBAT-CONTACT.md .agents/BACKLOG.md`.
-1. CONDITIONS п. 2, кейс 2i: `blindFighting`/`meleeAttack` необязательны (по умолчанию `false`), не-boolean → `RangeError`; механика «Боя вслепую» (D-130 «в», D-131 «б») не изменилась.
-2. FIRE п. 2.3, кейс 21n: `ctx.tireless` — то же правило, что у `tasteOfAsh`/`neverDie`; ожидание «как кейс 1» при отсутствии входа.
-3. ORDERS п. 7, кейс 23c: `canRun` проверяет значение `runDespiteWounds` (`'scene'` / отсутствует / иначе `RangeError`) согласованно с `checkComrade` и CONTACT п. 3; кейс 23b не нарушен.
-4. B-061: стыки слоя Foundry из B-057 п. (3) вынесены корректно; переход стадий ранения действительно покрыт `comradeHit` SPECIAL-COMRADES п. 2.
-- **Решения:** D-013…D-141 — правила.
-
-Отчёт пиши строго в указанный файл.
