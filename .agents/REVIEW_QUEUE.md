@@ -117,3 +117,21 @@
 - **Решения:** D-013…D-144 — правила.
 
 Отчёт пиши строго в указанный файл.
+
+## Q-249 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/ui/OW-UI-ATTACK-SLICE.md` (п. 1, п. 2.1; тесты слоя Foundry — «модели», «производные», «виды»)
+- Снимок: `dca9f87d`
+- Исполнитель: `arena/b2e1a170-only-war@e0d922b` (C-055)
+- Отчёт: `rules-spec/digests/2026-12-09-slice-models-code-review-dca9f87d.md`
+
+### Задание
+**Ревью кода** — по разделу «Ревью кода» этого файла (не по §2б). Задание исполнителя — история `.agents/CODE_QUEUE.md` (C-055, снимок `1918f51c`), отчёт `rules-spec/digests/2026-12-09-code-slice-models-C-055.md`; дифф — `git diff c6da23a8 dca9f87d -- system/module/data system/module/documents tests/foundry tests/system-init.test.mjs`.
+1. Модели п. 1.1–1.3: поля, схемы, умолчания и пределы по таблицам; `NumberField({ required: true, nullable: false, integer: true, initial })` (`FOUNDRY_V14_PITFALLS.md` §4); choices по `config.mjs`; `named` только у `NpcData`; `WeaponData` / `ArmourData` перенесены, `GearData` / `TalentData` / `TraitData` остались; ключи `ACTOR_MODELS` / `ITEM_MODELS` и `system.json` согласованы. Замена `description` → `biography` у NPC — допустима ли без миграции (заглушка фазы 0).
+2. Производные: `prepareDerivedData` через `characteristicTotal` и `unnaturalBonus` (формулы не продублированы); пример `35 / 2 / −5 / 1` → `40 / 5`.
+3. Виды п. 2.1: `sliceView` / `weaponView` — каждое поле и фильтр брони (`equipped`, непустые `locations`, зоны без повторов), `meleeWeapons`, `named`; вид не мутирует документ; лишних полей и логики нет.
+4. Слои `.agents/ARCHITECTURE.md` §3 (data без `game`, documents не тянут automation), `tools/lint-v14.mjs`, JSDoc `@rule` / `@internal` на экспортах. Правка `tests/system-init.test.mjs` — только инфраструктура подставного `foundry`, проверки не ослаблены.
+5. Тесты: охват пунктов «модели», «производные», «виды»; нет ли ослабленных проверок.
+- **Решения:** D-013…D-144 — правила.
+
+Отчёт пиши строго в указанный файл.
