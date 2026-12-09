@@ -1,6 +1,6 @@
 /**
  * T-011 — интеграционные сценарии особых товарищей в связке модулей (D-139, D-141, карточка
- * OW-COMBAT-SPECIAL-COMRADES, снимок fc0876ba, ревью Q-230). Живые импорты: маршрут дубля —
+ * OW-COMBAT-SPECIAL-COMRADES, снимок af4332e2 (п. 8.2 — C-050/T-013), ревью Q-230/Q-232). Живые импорты: маршрут дубля —
  * DOUBLES-COMRADE (`resolveDouble`), отдача приказов и квота — ORDERS (`giveOrder`, `HEAL_DAYS`,
  * `MEDICAE_MOD`), ход персонажа — ACTIONS (`validateTurn`, `attackTestModifiers`), контакт —
  * CONTACT (`inContact`), порог укрытия — ARMOUR (маршрут товарища п. 7), урон — DAMAGE →
@@ -20,6 +20,7 @@ import { resolveDouble } from "../../system/module/data/doubles-comrade.mjs";
 import { resolveArmourHit } from "../../system/module/data/armour.mjs";
 import { validateTurn, attackTestModifiers } from "../../system/module/data/actions.mjs";
 import { inContact } from "../../system/module/data/contact.mjs";
+import { circumstanceModifiers } from "../../system/module/data/circumstances.mjs";
 import { rawDamage } from "../../system/module/data/damage.mjs";
 import { resolveHitDamage } from "../../system/module/data/critical.mjs";
 import { shockingHit } from "../../system/module/data/quality-onhit.mjs";
@@ -250,16 +251,36 @@ test("SCN-T-011-4: «Перехват» — тест +0, урон электро
     [true, false, { kind: "stun", duration: { rounds: 2 }, source: "shocking" }], "провал → оглушение");
   const shockOk = shockingHit({ hit: true, received: dmg.received, t: CULTIST.t, roll: 25 });
   assert.deepEqual([shockOk.applied, shockOk.test.success, "stun" in shockOk], [true, true, false], "успех — без оглушения");
-  // D-141 «г»: прочие модификаторы действуют (кейс 43)
-  const dark = [{ source: "darkness", value: -20 }];
+  // Кейс 43 (снимок af4332e2, C-050): обстоятельства CIRCUMSTANCES п. 4 допускаются и меняют
+  // цель (D-141 «г»); запрет — по точным выходам производителей 'action' / 'gladiusUltra' (п. 8.2)
+  const dark = circumstanceModifiers({ test: "meleeAttack", env: { darkness: true }, grants: [], target: {} }).modifiers;
+  assert.deepEqual(dark, [{ id: "darkness", value: -20, source: "темнота [Ц28]" }], "43: обстоятельство — { id, value, source }");
   assert.equal(interdictionTrigger({ comrade: dir.comrade, roll: 30, charge: false, testModifiers: dark }).success, false,
     "43: цель 40 − 20 = 20, бросок 30 — провал");
   assert.equal(interdictionTrigger({ comrade: dir.comrade, roll: 15, charge: false, testModifiers: dark }).success, true,
     "43: бросок 15 — успех");
-  assert.throws(() => interdictionTrigger({ comrade: dir.comrade, roll: 35, charge: false, testModifiers: [{ source: "contact", value: 10 }] }),
-    RangeError, "43: контакт исключён из «Перехвата» (D-139 «в»)");
-  assert.throws(() => interdictionTrigger({ comrade: dir.comrade, roll: 35, charge: false, testModifiers: [{ source: "standardAttack", value: 10 }] }),
-    RangeError, "43: стандартная атака исключена (D-141 «г»)");
+  const sizeMods = circumstanceModifiers({ test: "meleeAttack", env: {}, grants: [], target: { size: 1 } }).modifiers;
+  assert.deepEqual(sizeMods, [{ id: "size", value: -30, source: "размер цели 1 (Таблица 5-6 [Ц27], D-080 «б»)" }],
+    "43: размер цели — обстоятельство CIRCUMSTANCES п. 4");
+  assert.equal(interdictionTrigger({ comrade: dir.comrade, roll: 15, charge: false, testModifiers: sizeMods }).success, false,
+    "43: цель 40 − 30 = 10, бросок 15 — провал");
+  assert.equal(interdictionTrigger({ comrade: dir.comrade, roll: 5, charge: false, testModifiers: sizeMods }).success, true,
+    "43: бросок 05 — успех");
+  const gladiusContact = gladiusUltra({
+    comrade: clypeus({ id: "K9" }), pcTurn: { actions: [] }, contact: { distance: 1 },
+    canDeliver: true, canHear: true, targetInReach: true,
+  });
+  assert.throws(
+    () => interdictionTrigger({ comrade: dir.comrade, roll: 45, charge: false, testModifiers: attackTestModifiers({ id: "standardAttack", mode: "melee" }) }),
+    RangeError, "43: элемент attackTestModifiers (source 'action') в «Перехвате» исключён");
+  assert.throws(
+    () => interdictionTrigger({ comrade: dir.comrade, roll: 45, charge: false, testModifiers: gladiusContact.attack.testModifiers }),
+    RangeError, "43: элемент testModifiers gladiusUltra (в контакте) исключён");
+  // Прежние имена больше не особые — обычные модификаторы (п. 8.2, C-050): цель 50
+  assert.equal(interdictionTrigger({ comrade: dir.comrade, roll: 45, charge: false, testModifiers: [{ source: "standardAttack", value: 10 }] }).success,
+    true, "43: 'standardAttack' — обычный модификатор");
+  assert.equal(interdictionTrigger({ comrade: dir.comrade, roll: 45, charge: false, testModifiers: [{ source: "contact", value: 10 }] }).success,
+    true, "43: 'contact' — обычный модификатор");
   // Автоисходы и границы (кейсы 33, 34, 36)
   assert.equal(interdictionTrigger({ comrade: dir.comrade, roll: 97, charge: false }).success, false, "33: 100 — провал, 97 > 40");
   assert.equal(interdictionTrigger({ comrade: dir.comrade, roll: 2, charge: false }).success, true, "33: 01 — успех (D-014)");
