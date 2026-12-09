@@ -1,14 +1,22 @@
 ---
 id: OW-COMBAT-TALENTS-MISC
-title: Отдельные боевые таланты и эффекты — «Огневой натиск», «Несгораемый», «Неубиваемый», «Вкус пепла»
+title: Отдельные боевые таланты и эффекты — «Огневой натиск», «Несгораемый», «Неубиваемый», «Вкус пепла», «Быстрое выхватывание»
 status: implemented
 phase: 8
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-229 / повторное ревью 3, PASS_WITH_NOTES на d96ab0cf, 2026-12-08"
 code: [system/module/data/talents-misc.mjs]
 tests: [tests/rules/talents-misc.test.mjs]
 depends: [OW-COMBAT-ACTIONS, OW-CORE-MOVEMENT, OW-COMBAT-BURST-HITS, OW-COMBAT-FIRE, OW-COMBAT-QUALITY-ONHIT, OW-COMBAT-QUALITY-AREA, OW-COMBAT-DOUBLES-COMRADE, OW-COMBAT-CREATURE-TRAITS, OW-COMBAT-CRITICAL, OW-COMBAT-CONDITIONS, OW-COMBAT-FATIGUE, OW-CHAR-FATE]
-keywords: [огневой натиск, огневого натиска, несгораем, неубиваем, вкус пепла]
+keywords: [огневой натиск, огневого натиска, несгораем, неубиваем, вкус пепла, быстрое выхватывание]
 reviewed:
+  - Only War — Книга правил/03 Создание персонажа/10 Стрелок.md   # таблица развития — «Быстрое выхватывание» только как пункт покупки (карточка развития)
+  - Only War — Книга правил/03 Создание персонажа/17 Штурмовик.md   # стартовый талант и таблица развития — только упоминание «Быстрого выхватывания»
+  - Only War — Книга правил/05 Таланты и особенности/Таланты/Быстрая перезарядка (Rapid Reload).md   # только навигационная ссылка на «Быстрое выхватывание»
+  - Only War — Книга правил/05 Таланты и особенности/Таланты/Варп-блок (Warp Lock).md   # только навигационная ссылка на «Быстрое выхватывание»
+  - Only War — Дополнения/Братья по оружию/01 Воины Империума/45 Летописец.md   # таблица развития — «Быстрое выхватывание» только как пункт покупки
+  - Only War — Дополнения/Молот Императора/01 Герои Империума/24 Тактика и организация.md   # стартовый талант на выбор — только упоминание «Быстрого выхватывания»
+  - Only War — Дополнения/Молот Императора/01 Герои Империума/28 Новые родные миры и происхождения.md   # мир-фронтир даёт «Быстрое выхватывание» на выбор — только упоминание
+  - Only War — Дополнения/Молот Императора/02 Полевая тренировка/29 Разведчик.md   # новые таланты специальности — только упоминание «Быстрого выхватывания»
   - Only War — Книга правил/05 Таланты и особенности/03 Таланты.md   # список талантов — только ссылка на «Неубиваемый»
   - Only War — Книга правил/05 Таланты и особенности/Глава V. Таланты и особенности.md   # оглавление главы — механики нет
   - Only War — Книга правил/05 Таланты и особенности/Таланты/Непримечательный (Unremarkable).md   # только навигационная ссылка на «Неубиваемый»
@@ -83,6 +91,11 @@ reviewed:
 
 [Ц8]
 
+> [!quote] Only War — Книга правил/05 Таланты и особенности/Таланты/Быстрое выхватывание (Quick Draw).md
+> Персонаж может выхватить и приготовить к бою пистолет, основное оружие или одноручное оружие ближнего боя в качестве свободного действия.
+
+[Ц9]
+
 ## Формализация
 
 ### 0. Данные
@@ -133,6 +146,11 @@ reviewed:
 - Сочетания: «Неутомимый» (`tireless`, модификатор 0) — 0 × 2 = 0, длительность беспамятства удваивается как обычно; «Неубиваемый» `fatigue` (п. 3.4) — модификатор 0 и потери сознания нет до конца боя.
 - Предел ±60 — `OW-CORE-DIFFICULTY` (D-016).
 
+### 5. «Быстрое выхватывание» [Ц9] (D-142 «г», бэклог B-009)
+- `quickDrawGrants({ items })` → массив грантов — по **одному** на каждый подходящий предмет: `{ kind: 'extraAction', id: 'ready', type: 'free', subtypes: ['misc'], item: id, source: 'quickDraw' }` (ACTIONS п. 2.0(б): точный грант на предмет; одна ссылка — одно действие, поэтому каждое оружие — не больше одного раза за ход).
+- `items[]` — предметы, которые персонаж выхватывает (не в руках; решает вызывающая сторона), `{ id, mode, weaponClass?, oneHanded? }` (форма — `OW-COMBAT-TWO-WEAPON` «Руки»). Подходят: `weaponClass` ∈ {`pistol`, `basic`} или `mode: 'melee'` ∧ `oneHanded: true`. Прочее (тяжёлое, двуручное ближнего боя, гранаты и иные предметы) — гранта нет, «Подготовка» по общему правилу (частичное).
+- Ошибки данных: `items` не массив; элемент без непустого `id`; повтор `id`; `oneHanded` задан и не boolean — `RangeError`.
+
 ### Стыки (изменения других карточек — в этом же снимке)
 - `OW-COMBAT-ACTIONS` п. 2.0 (поле гранта `testMod`), п. 4.1 (вход `grantTestMod`), кейс 98.
 - `OW-COMBAT-FATIGUE` — входы `neverDie`, `tasteOfAsh`, кейсы 12–14.
@@ -140,6 +158,7 @@ reviewed:
 - `OW-COMBAT-CRITICAL` п. 8 — эффективное значение при `neverDie` `wounds` (D-141 «д»), кейс 48.
 - `OW-COMBAT-CRITICAL` п. 6 — подавление `neverDie` (`wounds` без `char`, `stun`), кейс 47; «Неубиваемый» перенесён из `reviewed:` в ссылку на эту карточку.
 - `OW-COMBAT-FIRE` «Пробелы» — иммунитет к урону «Огненного» оружия → п. 2 здесь.
+- `OW-COMBAT-ACTIONS` `reviewed:` — «Быстрое выхватывание» помечено ссылкой на п. 5 здесь; гранты потребляет п. 2.0(б) (кейсы 53d/53d2) без изменений кода ACTIONS. `OW-COMBAT-AMMO` (`reviewed:` — навигационная ссылка) — без изменений: талант не меняет перезарядку.
 
 ## Тест-кейсы
 | # | Вход | Ожидается | Основание |
@@ -183,6 +202,9 @@ reviewed:
 | 37 | Конец боя: гранты `wounds` и `fatigue`, Вын `combatStart` 35, `current` 25, усталость 3 | сначала снять гранты → БВ 2; `applyFatigue(2, 3, 0)` → без сознания 8 мин, пробуждение с 2 | п. 3.4, ревью Q-225 |
 | 38 | Пустотник после блюда (порог 9, повар 10), 2 очка: `neverDie('wounds')`, к10 9; затем `neverDie('stun')`, к10 8 (эффект повара закончился, остался порог 9) | грант `wounds`, очков 2; грант `stun`, очков 1 (8 < 9) | п. 3.1.5, D-030 |
 | 39 | `neverDie('fatigue')`, 2 очка, источников D-030 нет, `actionCaps []`: Тов `current` 0 (кататония), иных состояний нет — `incapacitated: false` / Лов эффективная 0 (паралич) — `incapacitated: true` | грант, очков 1 / `INCAPACITATED`, очков 2 | п. 3.1.4, ревью Q-227 B1 |
+| 40 | `quickDrawGrants`: лазпистолет `{ id: 'LP', mode: 'ranged', weaponClass: 'pistol' }`, лазган `{ id: 'LG', mode: 'ranged', weaponClass: 'basic' }`, нож `{ id: 'K', mode: 'melee', oneHanded: true }`, цепной меч двуручный `{ id: 'E', mode: 'melee', oneHanded: false }`, тяжёлый болтер `{ id: 'HB', mode: 'ranged', weaponClass: 'heavy' }` | гранты для LP, LG, K (по одному, `source: 'quickDraw'`); для E и HB — нет | п. 5, [Ц9], D-142 «г» |
+| 41 | Два лазпистолета A и B, гранты из `quickDrawGrants`; ход `[{ id: 'ready', item: 'A', grant: 'quickDraw' }, { id: 'ready', item: 'B', grant: 'quickDraw' }, standardAttack, move (half)]` / второе `ready` A по гранту | `validateTurn` ok (обе подготовки свободны) / `RangeError` (одна ссылка — одно действие, ACTIONS п. 2.0) | п. 5, D-142 «г», ACTIONS кейс 53d2 |
+| 42 | `quickDrawGrants({ items: [{ id: 'A', mode: 'ranged', weaponClass: 'pistol' }, { id: 'A', mode: 'melee', oneHanded: true }] })` / `items: [{ mode: 'melee', oneHanded: true }]` / `oneHanded: 'yes'` | `RangeError` / `RangeError` / `RangeError` | п. 5 |
 
 ## Пробелы и решения
 - ✅ **D-140** «а»–«д» (пользователь, 2026-12-08).
@@ -211,3 +233,4 @@ reviewed:
 - **Ревью Q-227** (замечания, `568afde0`): B1 — кататония Товарищества 0 убрана из запретов всех действий (п. 3.1.4), кейс 39; кейс 28 — условие «попадание не запретило действий».
 - **Ревью Q-229** (PASS_WITH_NOTES, `d96ab0cf`): исправление Q-227 подтверждено; кейс 28 уточнён редакционно (тест подавления от контроля сектора пройден). `verified`; код — C-049.
 - **Код** (фаза 4, C-049): `system/module/data/talents-misc.mjs` — `ripperChargeGrant()` (п. 1.1: грант хода `{ kind: 'extraAction', id: 'ripperCharge', type: 'full', subtypes: ['move'], source: 'ripperCharge' }`), `ripperChargeMove({ metres, B, towardEnemy, roughTerrain, agilityTest })` (п. 1.2: натиск 3B по `movementRates` OW-CORE-MOVEMENT, `B ≤ 0` → 2 м, минимума 4 м нет; `TOO_FAR` / `NOT_TOWARD_ENEMY`; пересечённая местность D-141 «е» — ×½ и тест Ловкости от вызывающей стороны, провал → `{ ok: true, fell: true }` — prone, очереди нет; `roughTerrain: true` без `agilityTest` / флаги не boolean — `RangeError`), `ripperChargeShot({ endsInEnemyMeleeReach })` (п. 1.3: в досягаемости врага → `{ grant: null, reason: 'IN_MELEE_REACH' }`, иначе грант `fullAuto` `free [attack, ranged]` с `testMod: 0` — только следующее действие персонажа, прицел сброшен), `fireAdmission({ target, attack })` (п. 2.2–2.3: `fire ∈ immune` ∧ (`flame` ∨ `psychicFire`) → `FIRE_IMMUNE`, per-получатель до HIT-LOCATION/ARMOUR), `neverDie({ category, inCombat, active, incapacitated, actionCheck, fate, pool?, index?, thresholds?, d10? })` (п. 3.1: порядок RangeError → NOT_IN_COMBAT → ALREADY_ACTIVE → INCAPACITATED → actionCheck (`validateTurn` с `{ id: 'other', type: 'free', subtypes: [] }` / `canActOutOfTurn`) → `spendFate` (D-030: `deducted: false` — грант всё равно); грант `{ kind: 'neverDie', category, until: 'endOfCombat' }`; подавление, не фильтр; `wounds`/`fatigue`/`stun` — по пп. 3.3–3.5). Стыки: ACTIONS п. 2.0/4.1 (`testMod` гранта + вход `grantTestMod`, кейс 98), FATIGUE (`tasteOfAsh`/`neverDie`, кейсы 12–14), FIRE п. 2.2–2.3 (передача обоих флагов, кейсы 21j–21m), CRITICAL п. 6/8 (`isSuppressed` вход `neverDie`, `effectiveChar`, кейсы 47–49). Тесты `tests/rules/talents-misc.test.mjs` — кейсы 1–39 дословно; проверка — npm run check 1122/1122.
+- **D-142 «г»** (2026-12-08, бэклог B-009): п. 5 «Быстрое выхватывание» — `quickDrawGrants`, [Ц9], кейсы 40–42.

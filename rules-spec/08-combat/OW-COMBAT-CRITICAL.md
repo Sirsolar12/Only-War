@@ -170,6 +170,21 @@ reviewed:
 > [!quote] Only War — Дополнения/Братья по оружию/02 Псайкана Милитарум/Психосилы/Долг превыше рассудка (Duty Over Sanity).md
 > Кроме того, они перестают получать урон – вместо того, чтобы получать очки урона, они получают очки безумия.
 
+> [!quote] Only War — Дополнения/Братья по оружию/03 Жизнь гвардейца/33 Наказания.md
+> Урон Выносливости не начнёт восстанавливаться, пока все полученные в ходе наказания раны не будут исцелены.
+
+[Ц30]
+
+> [!quote] Only War — Дополнения/Братья по оружию/03 Жизнь гвардейца/14 Жара и зной.md
+> Этот урон не начнёт восстанавливаться до тех пор, пока персонаж находится под воздействием жары, хотя продолжительный отдых в тени и питьё могут помочь ему начать восстановление.
+
+[Ц31]
+
+> [!quote] Only War — Дополнения/Братья по оружию/03 Жизнь гвардейца/18 Скверна Хаоса.md
+> Урон Силе воли не начнёт восстанавливаться до тех пор, пока персона ж не покинет зону морталис.
+
+[Ц32]
+
 ## Формализация
 
 ### 0. Конвейер одного попадания
@@ -290,7 +305,14 @@ reviewed:
 - `charDamage(a)`: `damage = min(damage + a, base − permLoss)`.
 - `charLoss(a)` (D-085): `permLoss = min(permLoss + a, base)` — постоянная потеря записывается **целиком** (до базы), затем временный урон **обрезается**: `damage = min(damage, base − permLoss)`. Пример: Ловкость 35, `damage` 34 (текущая 1), потеря 5 → `permLoss` 5, `damage` 30, текущая 0 (8-6); после 30 часов восстановления — 30 (кейс 34).
 - **Бонус** считается от `current` (`OW-CORE-CHAR-BONUS`, со сверхъестественной характеристикой — `OW-CORE-UNNATURAL`) [Ц6]; при активном «Неубиваемом» (`wounds`) — от `effectiveChar` (ниже).
-- **Восстановление:** каждый час по 1 очку `damage` **каждой** повреждённой характеристике (D-083 «ж») [Ц7]; ускорение медициной — решение Мастера [Ц7]. `permLoss` сам не восстанавливается («если не указано обратного» [Ц7]; например псевдокожа — `reviewed:`).
+- **Восстановление:** каждый час по 1 очку `damage` **каждой** повреждённой характеристике (D-083 «ж») [Ц7] — из свободной части, порции без восстановления не трогаются (ниже); ускорение медициной — решение Мастера [Ц7]. `permLoss` сам не восстанавливается («если не указано обратного» [Ц7]; например псевдокожа — `reviewed:`).
+- **Порции без восстановления** (D-142 «а»–«в», бэклог B-044) [Ц30][Ц31][Ц32]: у характеристики необязательный список `locks: [{ amount, source, until }]` — порции временного урона, которые не восстанавливаются, пока действует условие. `amount` — целое ≥ 1, `Σ amount ≤ damage`; `source` — непустая строка; `until` ∈ {`woundsHealed` — до полного исцеления ран персонажа (порка [Ц30]; условие строже книги — раны наказания отдельно не хранятся, D-142 «б»), `event` — до события снятия (`heat` — тепловой удар: персонаж вне жары или Мастер засчитал отдых в тени [Ц31]; `mortalis` — Скверна Хаоса: персонаж покинул зону морталис [Ц32]; иные `source` — владелец эффекта)}. Свободная часть `free = damage − Σ amount`. Нарушение инварианта или формы — `RangeError`.
+  - `charDamage(a, { lock? })`: урон — как выше (обрезка до `base − permLoss`); при `lock = { source, until }` создаётся порция с `amount` = **фактически добавленному** урону (0 — порция не создаётся).
+  - **Восстановление** `recoverCharDamage(c, hours, { woundsDamage? })`: сначала, если `woundsDamage === 0`, снимаются все порции `until: 'woundsHealed'` (их урон становится свободным и восстанавливается уже в этом вызове); при наличии таких порций `woundsDamage` (целое ≥ 0 — весь урон ран персонажа, обычный и критический, `OW-COMBAT-WOUNDS`) обязателен, иначе `RangeError`. Затем `damage −= min(hours, free)` — порции не меняются. Если условие снимается внутри периода, вызывающая сторона делит период на части до и после снятия.
+  - **Снятие событием** `unlockCharDamage(c, source)` (новый экспорт `char-damage.mjs`): удаляет порции этого `source` с `until: 'event'`; порции `woundsHealed` событием не снимаются; нет таких порций — без изменений.
+  - **`charLoss`** (D-085, D-142 «в»): обрезка `damage` сначала из свободной части, затем из порций — с последней добавленной (порядок среди порций — допущение карточки).
+  - **`charSet { permanent }`** (`damage = 0`) удаляет все порции.
+  - Источники урона (тест порки, тепловой удар 2к10 по ББ, ДБ, Инт и Вос, тест СВ Скверны с выбором «урон СВ или очки порчи») — будущая карточка наказаний и зон морталис; здесь — только хранение и восстановление.
 - `charSet { permanent: true, value }` (D-086 «а»; «показатель навсегда становится …», 8-9/7): условие строки проверяется по `current`; при применении `permLoss = base − value`, `damage = 0` (временный урон этой характеристики поглощается); прочие действующие временные эффекты (`charHalve` и т. п.) продолжают действовать поверх до своего окончания. Кейс 35.
 - **«Неубиваемый» (`wounds`)** (D-141 «д», ревью Q-221 B2; `OW-COMBAT-TALENTS-MISC` п. 3.3): `effectiveChar(c, { neverDieWounds, combatStart })` = `max(current, combatStart)` при активном гранте, иначе `current`; для тестов и бонусов. `combatStart` — `current` на начало боя (снимок вызывающей стороны). Агрегаты не меняются. Таблица 8-6 — по эффективному значению, кроме Выносливости: `death` — по фактическому `current = 0`.
 - `charHalve`: `current` на время эффекта — половина (вверх, D-047); другие снижения (урон, потери) применяются к базе до деления (D-114 «к»).
@@ -372,6 +394,12 @@ reviewed:
 | 47 | «Неубиваемый» (`OW-COMBAT-TALENTS-MISC` кейсы 14–18): экземпляры `source: 'crit'` — `testPenalty −20`, `limbBroken`, `charDamage ag 3`, `bleeding`, `unconscious`, `limbUseless untilSurgery`; `stun` (`source: 'onHit'`). `isSuppressed` с (а) `neverDie: { wounds: true }`; (б) `neverDie: { stun: true }`; (в) оба | (а) подавлены `testPenalty`, `limbBroken`, `unconscious`; `charDamage` — не подавляется `isSuppressed` (характеристики — п. 8, кейс 48); действуют `bleeding`, `limbUseless untilSurgery`, `stun`; `critTestPenalties` без −20; (б) подавлен только `stun`; (в) объединение (а) и (б) | п. 6, D-140 «в», «г» |
 | 48 | `effectiveChar`: Лов `base 33, permLoss 5, damage 4` (`current` 24), `combatStart` 28: (а) `neverDieWounds: true`; (б) `false`; (в) Вын `current` 0, `combatStart` 30, `neverDieWounds: true` | (а) 28; (б) 24; (в) эффективное 30, но Таблица 8-6 «Выносливость» — `death` | п. 8, D-141 «д» |
 | 49 | `effectiveChar` Лов: `combatStart` 28, `current` 0 (в бою), `neverDieWounds: true` / после боя (`false`); `combatStart` 28, `current` 31 (восстановление), `true` | 28 — паралича (Таблица 8-6) нет / 0 — паралич; 31 | п. 8, D-141 «д», ревью Q-225 |
+| 50 | Вын база 35, `damage` 0: `charDamage(3, { lock: { source: 'flogging', until: 'woundsHealed' } })`; затем `recoverCharDamage(…, 5, { woundsDamage: 3 })`; затем `recoverCharDamage(…, 1, { woundsDamage: 0 })` | `damage` 3, `locks [{ 3, flogging, woundsHealed }]` / `damage` 3, порция цела / порция снята, `damage` 2, `locks []` | п. 8, D-142 «а», «б», [Ц30] |
+| 51 | Вын база 35: `damage` 4 (обычный) + порка 3 (`damage` 7, `locks [{ 3, flogging, woundsHealed }]`); `recoverCharDamage(…, 10, { woundsDamage: 2 })` / то же без `woundsDamage` | `damage` 3, порция 3 (восстановлен только обычный) / `RangeError` | п. 8, D-142 «а», «б» |
+| 52 | ББ база 40: тепловой удар 11 (`lock: { source: 'heat', until: 'event' }`) и СВ база 30: Скверна 2 (`lock: { source: 'mortalis', until: 'event' }`); `recover` 24 ч; `unlockCharDamage(ББ, 'heat')`; `recover` 5 ч; `unlockCharDamage(СВ, 'heat')` | ББ 11, СВ 2 после 24 ч / ББ `locks []` / ББ `damage` 6, СВ 2 / СВ без изменений (порция `mortalis`) | п. 8, D-142 «а», «б», [Ц31][Ц32] |
+| 53 | Вын база 35, `damage` 10, `locks [{ 4, flogging, woundsHealed }]` (свободно 6): `charLoss(28)` / затем `charLoss(4)` | `permLoss` 28, `damage` 7 (срезано 3 из свободной части), порция 4 / `permLoss` 32, `damage` 3 (свободная 3 → 0, порция 4 → 3) | п. 8, D-085, D-142 «в» |
+| 54 | Сила база 30, `damage` 28: `charDamage(5, { lock: { source: 'mortalis', until: 'event' } })` / затем `charSet { permanent, value: 20 }` (без условия) | `damage` 30, порция `amount` 2 (фактически добавлено) / `permLoss` 10, `damage` 0, `locks []` | п. 8, D-086 «а», D-142 «а» |
+| 55 | Ошибки данных: `locks` с `amount` 0; `Σ amount` > `damage`; `until: 'later'`; `lock` без `source`; `unlockCharDamage(c, '')` | `RangeError` во всех случаях | п. 8, D-142 |
 
 ## Пробелы и решения
 - ✅ **D-086** — а) «навсегда становится 1к10»: порог по текущему, временный урон поглощается (`charSet.permanent`); б) эффекты строки — по порядку текста (п. 5).
@@ -429,3 +457,4 @@ reviewed:
 - **«Неубиваемый»** (2026-12-08, B-038, D-140 «в», «г»): п. 6 — подавление `neverDie` (вместо ссылки на `reviewed:`), кейс 47; владелец — `OW-COMBAT-TALENTS-MISC` п. 3. **Код** (C-049): `critical-effects.mjs` — `isSuppressed(instance, ctx)` вход `neverDie: { wounds, stun }`: `stun` — экземпляры `stun` любого источника; `wounds` — экземпляры `source: 'crit'` категорий `penalty`, `limb` (`limbUseless`, `limbBroken`, `handOccupied` — кроме `limbUseless` `untilSurgery`), `move` (`half`, `fixed1m`, `noRunCharge`, `standUpFull`), `action` (`actionLimit`, `forcedAction`), `condition` (`unconscious`, `blind`/`deaf` с длительностью); не подавляются `death`, `limbLoss`, `bleeding`, `prone`, `knockback`, `woundsDamage`, `item`, `area`, `ignite`. Подавление — не фильтр, сроки идут (кейс 47 — `tests/rules/critical-effects.test.mjs`).
 - **Ревью Q-221 B2** (D-141 «д»): п. 8 — `effectiveChar` при «Неубиваемом» (`wounds`), кейс 48; п. 6 — `char` убран из подавления `neverDie`. **Код** (C-049): `critical-effects.mjs` — `effectiveChar(c, { neverDieWounds, combatStart, halved?, setValue? })` = `max(current, combatStart)` при активном гранте, иначе `current` (для тестов и бонусов, допущение 8; `combatStart` обязателен при активном гранте — снимок вызывающей стороны). Таблица 8-6 — по эффективному, кроме Выносливости: `death` по фактическому `current` (`zeroCharEffect('t', current)`, кейс 48). Кейсы 48–49 — `tests/rules/critical-effects.test.mjs`.
 - **Ревью Q-225** (заметка): п. 8 — оговорки `effectiveChar` в строках «Бонус» и «Таблица 8-6», кейс 49.
+- **D-142 «а»–«в»** (2026-12-08, бэклог B-044): п. 8 — порции урона без восстановления (`locks`; порка, тепловой удар, Скверна Хаоса), [Ц30]–[Ц32], кейсы 50–55.
