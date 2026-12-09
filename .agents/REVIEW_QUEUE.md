@@ -99,3 +99,19 @@
 - Замечания отчёта аналитик делит на блокирующие (исправить и поставить повторное ревью) и «вне объёма» (в `.agents/BACKLOG.md` с номером B-NNN; в «Ответе аналитика» указать номер). Если блокирующее замечание взял в задачу повторного ревью, задача так и называется: «Повторное ревью (объём: исправления и diff)».
 
 ---
+
+## Q-235 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CONDITIONS.md` (п. 2, кейс 2i), `rules-spec/08-combat/OW-COMBAT-FIRE.md` (п. 2.3, кейс 21n), `rules-spec/08-combat/OW-COMBAT-ORDERS.md` (п. 7, кейс 23c)
+- Снимок: `09485242`
+- Исполнитель: `arena/b2e1a170-only-war@ea9944d` (C-051)
+- Отчёт: `rules-spec/digests/2026-12-08-backlog-b057-code-review-09485242.md`
+
+### Задание
+**Ревью кода** — по разделу «Ревью кода» этого файла (не по §2б). Задание исполнителя — история `.agents/CODE_QUEUE.md` (C-051), отчёт `rules-spec/digests/2026-12-08-code-backlog-b057-C-051.md`; дифф — `git diff 5f1f109b 09485242 -- system/module/data/conditions.mjs system/module/data/fire.mjs system/module/data/orders.mjs tests/rules/conditions.test.mjs tests/rules/fire.test.mjs tests/rules/orders.test.mjs`.
+1. Валидация `blindFighting`/`meleeAttack` (до ветки автопровала), `tireless` (`optBool`), `runDespiteWounds` в `canRun` — по карточкам; механика не изменилась.
+2. Кейсы 2i, 21n, 23c — по таблицам; 23b и CONTACT 8b не нарушены.
+3. Не осталось ли других вызывающих сторон (`blindnessTest`, `burningTurn`, `canRun`), передающих эти поля не-boolean значениями.
+- **Решения:** D-013…D-141 — правила.
+
+Отчёт пиши строго в указанный файл.

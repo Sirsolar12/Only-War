@@ -354,7 +354,7 @@
 - Источник: ревью кода Q-202 (`rules-spec/digests/2026-12-07-servitors-d130-code-review-89b9b214.md`), O1, O2; T-007 (`rules-spec/digests/2026-12-07-scenarios-servitors-d130-T-007.md`), «Стыки без описания».
 - Карточка-владелец: `OW-COMBAT-CONDITIONS` п. 2, `OW-COMBAT-FIRE` п. 2.3, `OW-COMBAT-ORDERS` п. 7 / `OW-COMBAT-CONTACT` п. 3; исполнитель событий — будущий слой Foundry.
 - Суть: (1) `ctx.blindFighting`, `ctx.meleeAttack` (`blindnessTest`) и `ctx.tireless` (`burningTurn`) не проверяются на boolean — не-bool тихо ≡ false; при следующей правке задать `RangeError`, как у `self.blind` и `fatigueModifier`. (2) Значение `runDespiteWounds` проверяется в `checkComrade` и `followMove`, но не в `canRun` — свести в одну точку или задокументировать. (3) Стыки для слоя Foundry: переход стадий ранения сервитора после `resolveDouble`, формирование `group` «Властелина машин», грант вклада «Заряжающего» и одноразовая доставка `sharedCompleted` по идентичности, триггеры `loaderReset` — реализует исполнитель событий.
-- Итог: (1) CONDITIONS п. 2 кейс 2i, FIRE п. 2.3 кейс 21n; (2) ORDERS п. 7 `canRun` кейс 23c — карточки исправлены, ревью Q-234; (3) стыки слоя Foundry вынесены в B-061 (переход стадий ранения — уже `comradeHit` SPECIAL-COMRADES). Q-234: карточки PASS; формулировка B-061 исправлена (B1). Код C-051.
+- Итог: (1) CONDITIONS п. 2 кейс 2i, FIRE п. 2.3 кейс 21n; (2) ORDERS п. 7 `canRun` кейс 23c — карточки исправлены, ревью Q-234; (3) стыки слоя Foundry вынесены в B-061 (переход стадий ранения — уже `comradeHit` SPECIAL-COMRADES). Q-234: карточки PASS; формулировка B-061 исправлена (B1). Код C-051. Код C-051 → `09485242`; ревью кода Q-235.
 
 ## B-058 · открыта
 - Источник: ревью Q-213 (`rules-spec/digests/2026-12-08-flight-review-2044e6d4.md`), B3.
