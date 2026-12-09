@@ -71,3 +71,40 @@
 
 ---
 
+## C-055 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/ui/OW-UI-ATTACK-SLICE.md` (п. 1, п. 2.1; «Разбиение на задачи кода», задача 1)
+- Снимок: `{SNAP}`
+- Модуль: `system/module/data/fields.mjs`, `data/actor/base-actor.mjs` (новый), `data/actor/character.mjs`, `data/actor/npc.mjs`, `data/item/weapon.mjs` (новый), `data/item/armour.mjs` (новый), `data/item/base-item.mjs`, `data/_module.mjs`, `system/module/documents/actor.mjs`, `system/module/documents/item.mjs`; тесты `tests/foundry/slice-models.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-09-code-slice-models-C-055.md`
+
+### Задание
+Первый срез Foundry (D-144), **задача 1 из 4 — модели и виды**. Карточка интеграционная (D-025): правила уже реализованы в `system/module/data/*`, здесь — слой Foundry поверх них. Пути в этой задаче заменяют шаблон `data/<модуль>.mjs` / `tests/rules/` из «Порядка для исполнителя».
+- **Модели (п. 1.1–1.3):** `BaseActorData` с полями по таблице п. 1.1, `CharacterData` / `NpcData` наследуют его (сохраняя `biography`, `notes`); только у `NpcData` — `named` (`BooleanField`, `false`). `WeaponData` и `ArmourData` — в собственных файлах по таблицам п. 1.2–1.3; из `base-item.mjs` они удаляются, `GearData` / `TalentData` / `TraitData` остаются. `data/_module.mjs` импортирует новые файлы, экспортируемые имена моделей сохраняются (их читает `system/only-war.mjs`). Числовые поля — `NumberField({ required: true, nullable: false, integer: true, initial })` (`FOUNDRY_V14_PITFALLS.md` §4); фабрики полей — в `data/fields.mjs`. Производные значения (`total`, `bonus`) — в `prepareDerivedData` через `characteristicTotal` и `unnaturalBonus` / `characteristicBonus` существующих модулей, не дублируя формулы.
+- **Документы (п. 1.4):** `OnlyWarActor.sliceView()` → `ActorView`, `OnlyWarItem.weaponView()` → `WeaponView` строго по п. 2.1 (в т. ч. `named`, `unnatural { ws, bs, ag, t }`, фильтр брони: только `equipped` с непустыми `locations`, зоны без повторов; `meleeWeapons` — предметы `weapon` класса `melee`). Регистрацию классов документов, листов и настроек в `system/only-war.mjs` **не делай** — это задача 3 (C-057); `only-war.mjs` не трогай.
+- **Тесты** (раздел «Тесты слоя Foundry», без запуска Foundry, с подменой глобальных объектов, как в `tests/system-init.test.mjs`): пункты «модели» (ключи схем п. 1; `named` есть только у `NpcData`), «производные» (`base 35, advance 2, modifier −5, unnatural 1` → `total 40, bonus 5`), «виды» (`sliceView` / `weaponView` по подставным документам; неэкипированная броня и броня без зон не попадают в `armour`; `named` по п. 2.1). Пункты «инициализация» и «сокет» — задачи 3 и 4.
+- Экспорты `data/*` и `documents/*` — JSDoc `@rule OW-UI-ATTACK-SLICE` (или `@internal`); `tools/lint-v14.mjs` должен проходить.
+- **Карточка:** `status` не меняй (станет `implemented` в последней задаче среза); допиши свои файлы в `code:` / `tests:` и запись «**Код** (срез, задача 1): …».
+- Параллельно идёт C-056 (чистый модуль `automation/attack-slice.mjs`); его файлы не трогай.
+- **Решения:** D-013…D-144 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## C-056 · открыта
+- Тип: код по карточке
+- Карточка: `rules-spec/ui/OW-UI-ATTACK-SLICE.md` (п. 2, кейсы 1–41 и 39а; «Разбиение на задачи кода», задача 2)
+- Снимок: `{SNAP}`
+- Модуль: `system/module/automation/attack-slice.mjs` (новый); тесты `tests/automation/attack-slice.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-09-code-attack-slice-C-056.md`
+
+### Задание
+Первый срез Foundry (D-144), **задача 2 из 4 — чистый модуль-оркестратор**. Пути в этой задаче заменяют шаблон `data/<модуль>.mjs` / `tests/rules/` из «Порядка для исполнителя».
+- Экспорты строго по п. 2: `attackActions`, `checkAttack`, `resolveAttack`, `switchSide`, `evasionAttack`, `evasionDefender`, `evasionChoices`, `resolveEvasion`, `resolveDamage`, `critText`, `canUndo`. Ограничения модуля — начало п. 2: без `game` / `canvas` / `Roll` / `foundry` / `ui`, импорт только `data/*` и `dice/*`, броски приходят числами, ошибки входа — `RangeError`, вход не мутируется.
+- Вычисления — только вызовами существующих экспортов в порядке пп. 2.3–2.6 (стыки подтверждены ревью Q-243 / Q-245 / Q-247: их отчёты в `rules-spec/digests/2026-12-09-attack-slice-contracts*.md` содержат пробный скрипт — можно свериться, но не копировать вслепую: карточка первична). Особо: п. 2.3 порядок проверок (шаг 2 `canUseAction` раньше осечки); п. 2.4 шаг 4 ступени D-019 (`applyUnnaturalDegrees` / `burstHits({ dosBonus })`); п. 2.5 шаг 5 форма `extra`; п. 2.6 — два прохода, одна замена на атаку с выбором по приросту `write`, в `resolveFury` все выпавшие грани; п. 2.7 метка `10+`, таблицы 8-7…8-22.
+- **Тесты:** каждый кейс 1–41 и 39а, ожидания дословно из таблицы, в имени теста — `OW-UI-ATTACK-SLICE` и номер кейса; фикстуры и умолчания — по разделу «Тест-кейсы» (общие умолчания `ActorView` / `WeaponView`, ввод по умолчанию). Пустые `jammed`, `id` и т. п. берутся из умолчаний, а не придумываются.
+- Каждый экспорт — JSDoc `@rule OW-UI-ATTACK-SLICE` и `@see` на заметку хранилища, где она есть.
+- **Карточка:** `status` не меняй (станет `implemented` в последней задаче среза); допиши свои файлы в `code:` / `tests:` и запись «**Код** (срез, задача 2): …».
+- Параллельно идёт C-055 (модели и виды); его файлы не трогай. Модуль от моделей не зависит: формы `ActorView` / `WeaponView` — п. 2.1.
+- **Решения:** D-013…D-144 — правила.
+
+Отчёт пиши строго в указанный файл.
