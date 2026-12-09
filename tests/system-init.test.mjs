@@ -22,8 +22,25 @@ globalThis.foundry = {
       ArrayField: class ArrayField extends Field {},
     }
   },
-  abstract: { TypeDataModel: class TypeDataModel {} }
+  abstract: { TypeDataModel: class TypeDataModel {} },
+  documents: { Actor: class Actor {}, Item: class Item {} },
+  applications: {
+    api: { HandlebarsApplicationMixin: (Base) => class extends Base {} },
+    sheets: { ActorSheetV2: class ActorSheetV2 {}, ItemSheetV2: class ItemSheetV2 {} },
+    apps: {
+      DocumentSheetConfig: {
+        registerSheet: (docName, scope, sheetClass, options) => {
+          (globalThis.__registeredSheets ??= []).push({ docName, scope, sheetClass, options });
+        }
+      }
+    },
+    handlebars: {
+      loadTemplates: (paths) => { (globalThis.__loadedTemplates ??= []).push(...paths); },
+      renderTemplate: async () => "<div></div>"
+    },
+  }
 };
+globalThis.Handlebars = { registerHelper: () => {} };
 globalThis.Hooks = { once: (name, fn) => { hooks[name] = fn; } };
 globalThis.CONFIG = { Actor: { dataModels: {} }, Item: { dataModels: {} } };
 globalThis.game = {
@@ -45,6 +62,8 @@ test("init регистрирует CONFIG.OW, модели и настройк�
   assert.deepEqual(Object.keys(CONFIG.Actor.dataModels).sort(), ["character", "npc"]);
   assert.deepEqual(Object.keys(CONFIG.Item.dataModels).sort(), ["armour", "gear", "talent", "trait", "weapon"]);
   assert.ok(settings.has("only-war.systemMigrationVersion"));
+  assert.ok(settings.has("only-war.righteousFuryScope"));
+  assert.equal(game.settings.get("only-war", "righteousFuryScope"), "all");
 });
 
 test("схемы моделей строятся", () => {

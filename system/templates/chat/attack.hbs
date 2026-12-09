@@ -1,0 +1,27 @@
+{{!-- Карточка атаки (OW-UI-ATTACK-SLICE п. 3.5): только содержимое; кнопки защиты, «⇄» и сокет — задача 4 --}}
+<div class="only-war ow-attack-card">
+  <h3>{{localize "OW.Slice.card.title"}}</h3>
+  <p>{{attackerName}} — {{weaponName}} ({{localize (concat "OW.Slice.action." attack.action)}}) → {{defenderName}}</p>
+
+  <h4>{{localize "OW.Slice.card.modifiers"}}</h4>
+  <ul class="ow-modifiers">
+    {{#each attack.modifiers as |m|}}
+    <li>{{localize (concat "OW.Slice.source." m.source)}}: {{#if (gt m.value 0)}}+{{/if}}{{m.value}}</li>
+    {{/each}}
+  </ul>
+  {{#if attack.capped}}<p class="ow-capped">{{localize "OW.Slice.card.capped"}}</p>{{/if}}
+
+  <h4>{{localize "OW.Slice.card.test"}}</h4>
+  <p>{{localize "OW.Slice.card.target"}}: {{attack.target}} — {{localize "OW.Slice.card.roll"}}: {{attack.roll}} —
+    {{#if attack.success}}{{localize "OW.Slice.card.success"}} ({{localize "OW.Slice.card.dos"}}: {{attack.dos}}){{else}}{{localize "OW.Slice.card.failure"}} ({{localize "OW.Slice.card.dof"}}: {{attack.dof}}){{/if}}</p>
+  {{#if attack.jammed}}<p class="ow-jammed">{{localize "OW.Slice.card.jammed"}}</p>{{/if}}
+
+  <h4>{{localize "OW.Slice.card.hits"}}</h4>
+  {{#if attack.hitList.length}}
+  <ul class="ow-hits">
+    {{#each attack.hitList as |h|}}
+    <li data-hit-id="{{h.hitId}}">{{localize "OW.Slice.card.hit" n=h.n}} — {{localize (concat "OW.HitLocation." h.zone ".label")}}</li>
+    {{/each}}
+  </ul>
+  {{else}}<p>{{localize "OW.Slice.card.noHits"}}</p>{{/if}}
+</div>

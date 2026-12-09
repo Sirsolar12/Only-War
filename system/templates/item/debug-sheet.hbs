@@ -1,0 +1,60 @@
+{{!-- Отладочный лист предмета (OW-UI-ATTACK-SLICE п. 4): weapon и armour, поля п. 1.2–1.3 --}}
+<div class="only-war ow-debug-item">
+  {{#if isWeapon}}
+  <label>{{localize "OW.Item.Weapon.FIELDS.class.label"}}
+    <select name="system.class">
+      {{#each (owChoices "weaponClasses") as |pair|}}
+      <option value="{{pair.id}}" {{selected (eq pair.id ../system.class)}}>{{localize pair.label}}</option>
+      {{/each}}
+    </select>
+  </label>
+  <label>{{localize "OW.Item.Weapon.FIELDS.range.label"}}<input type="number" name="system.range" value="{{system.range}}" min="0"></label>
+  <fieldset>
+    <legend>{{localize "OW.Item.Weapon.FIELDS.rof.label"}}</legend>
+    <label class="ow-checkbox"><input type="checkbox" name="system.rof.single" {{checked system.rof.single}}> {{localize "OW.Item.Weapon.FIELDS.rof.single.label"}}</label>
+    <label>{{localize "OW.Item.Weapon.FIELDS.rof.semi.label"}}<input type="number" name="system.rof.semi" value="{{system.rof.semi}}" min="0"></label>
+    <label>{{localize "OW.Item.Weapon.FIELDS.rof.full.label"}}<input type="number" name="system.rof.full" value="{{system.rof.full}}" min="0"></label>
+  </fieldset>
+  <fieldset>
+    <legend>{{localize "OW.Item.Weapon.FIELDS.damage.label"}}</legend>
+    <label>{{localize "OW.Item.Weapon.FIELDS.damage.n.label"}}<input type="number" name="system.damage.n" value="{{system.damage.n}}" min="1"></label>
+    <label>{{localize "OW.Item.Weapon.FIELDS.damage.s.label"}}
+      <select name="system.damage.s">
+        <option value="5" {{selected (eq system.damage.s 5)}}>к5</option>
+        <option value="10" {{selected (eq system.damage.s 10)}}>к10</option>
+      </select>
+    </label>
+    <label>{{localize "OW.Item.Weapon.FIELDS.damage.flat.label"}}<input type="number" name="system.damage.flat" value="{{system.damage.flat}}"></label>
+    <label>{{localize "OW.Item.Weapon.FIELDS.damage.type.label"}}
+      <select name="system.damage.type">
+        {{#each (owChoices "damageTypes") as |pair|}}
+        <option value="{{pair.id}}" {{selected (eq pair.id ../system.damage.type)}}>{{localize pair.label}}</option>
+        {{/each}}
+      </select>
+    </label>
+  </fieldset>
+  <label>{{localize "OW.Item.Weapon.FIELDS.pen.label"}}<input type="number" name="system.pen" value="{{system.pen}}" min="0"></label>
+  <label>{{localize "OW.Item.Weapon.FIELDS.clip.value.label"}}<input type="number" name="system.clip.value" value="{{system.clip.value}}" min="0"></label>
+  <label>{{localize "OW.Item.Weapon.FIELDS.clip.max.label"}}<input type="number" name="system.clip.max" value="{{system.clip.max}}" min="0"></label>
+  <label class="ow-checkbox"><input type="checkbox" name="system.jammed" {{checked system.jammed}}> {{localize "OW.Item.Weapon.FIELDS.jammed.label"}}</label>
+  {{/if}}
+
+  {{#if isArmour}}
+  <label>{{localize "OW.Item.Armour.FIELDS.ap.label"}}<input type="number" name="system.ap" value="{{system.ap}}" min="0"></label>
+  <label>{{localize "OW.Item.Armour.FIELDS.type.label"}}
+    <select name="system.type">
+      {{#each (owChoices "armourTypes") as |pair|}}
+      <option value="{{pair.id}}" {{selected (eq pair.id ../system.type)}}>{{localize pair.label}}</option>
+      {{/each}}
+    </select>
+  </label>
+  <label>{{localize "OW.Item.Armour.FIELDS.layer.label"}}<input type="number" name="system.layer" value="{{system.layer}}"></label>
+  <label class="ow-checkbox"><input type="checkbox" name="system.equipped" {{checked system.equipped}}> {{localize "OW.Item.Armour.FIELDS.equipped.label"}}</label>
+  <fieldset>
+    <legend>{{localize "OW.Item.Armour.FIELDS.locations.label"}}</legend>
+    {{#each (owChoices "hitLocations") as |pair|}}
+    <label class="ow-checkbox"><input type="checkbox" name="system.locations" value="{{pair.id}}" {{checked (contains ../system.locations pair.id)}}> {{localize pair.label}}</label>
+    {{/each}}
+  </fieldset>
+  {{/if}}
+</div>

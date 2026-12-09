@@ -1,0 +1,80 @@
+/**
+ * Сторона атакующего среза Foundry (OW-UI-ATTACK-SLICE п. 3.1, D-144): `startAttack` — от кнопки
+ * листа до карточки атаки в чате. Вычислений нет — только вызовы `attack-slice.mjs` в порядке
+ * пп. 2.2–2.4 и API Foundry v14 (диалог, бросок, обойма, сообщение).
+ * @rule OW-UI-ATTACK-SLICE
+ */
+
+import { attackActions, checkAttack, resolveAttack } from "./attack-slice.mjs";
+import { showAttackDialog, defaultDistance } from "../applications/dialogs/attack-dialog.mjs";
+
+const TEMPLATE = "systems/only-war/templates/chat/attack.hbs";
+
+/**
+ * Предупреждение с локализованным текстом (`ui.notifications.warn`, п. 3.1 шаги 2–5).
+ * @internal
+ */
+const warn = (key) => ui.notifications.warn(game.i18n.localize(key));
+
+/**
+ * Атака (п. 3.1): ровно одна цель (не сам атакующий, актёр `character`/`npc`) → пустой список
+ * действий → диалог `AttackInput` → `checkAttack` до броска (отказ — локализованное
+ * предупреждение, без броска и списания) → бросок `1d100` и `rng = CONFIG.Dice.randomUniform` →
+ * `resolveAttack` → у дальнего боя `item.update` обоймы и осечки → `ChatMessage.create` с
+ * `templates/chat/attack.hbs` и флагами п. 3.4 (`state = hits > 0 ? 'awaitingDefence' : 'resolved'`).
+ * @rule OW-UI-ATTACK-SLICE
+ * @param {object} actor документ актёра атакующего (владелец листа)
+ * @param {object} item документ оружия (`weapon`)
+ * @returns {Promise<object|null>} созданное сообщение или `null` (выход до сообщения)
+ */
+export async function startAttack(actor, item) {
+  // Шаг 2: ровно одна цель
+  const targets = game.user.targets ?? new Set();
+  if (targets.size !== 1) return warn("OW.Slice.noSingleTarget"), null;
+  const [token] = targets;
+  const defender = token.actor;
+  if (!defender || (defender.type !== "character" && defender.type !== "npc") || defender === actor) {
+    return warn("OW.Slice.noSingleTarget"), null;
+  }
+  const weapon = item.weaponView();
+  const mode = weapon.class === "melee" ? "melee" : "ranged";
+  // Шаг 3: пустой список действий
+  const actions = attackActions(weapon);
+  if (actions.length === 0) return warn("OW.Slice.noActions"), null;
+  const attacker = actor.sliceView();
+  // Шаг 4: диалог; отмена — выход без последствий
+  const input = await showAttackDialog({ weapon, mode, actions, distance: mode === "ranged" ? defaultDistance(actor, defender) : null });
+  if (!input) return null;
+  // Шаг 5: проверка до броска — отказ: предупреждение с локализованным кодом, без броска и списания
+  const chk = checkAttack({ attacker, weapon, defender: defender.sliceView(), input });
+  if (!chk.ok) return warn(`OW.Slice.code.${chk.code}`), null;
+  // Шаг 6: бросок и разрешение
+  const roll = await new Roll("1d100").evaluate();
+  const rng = () => CONFIG.Dice.randomUniform();
+  const result = resolveAttack({ attacker, weapon, defender: defender.sliceView(), input, roll: roll.total, rng });
+  // Шаг 7: обойма и осечка — только дальний бой
+  if (mode === "ranged") {
+    await item.update({ "system.clip.value": result.clipAfter, "system.jammed": result.weaponJammed });
+  }
+  // Шаг 8: сообщение с карточкой атаки
+  const attackView = { ...result, hitList: result.hitList.map((h, i) => ({ ...h, n: i + 1 })) }; // нумерация для карточки
+  const content = await foundry.applications.handlebars.renderTemplate(TEMPLATE, {
+    attackerName: actor.name, defenderName: defender.name, weaponName: item.name,
+    attack: attackView, mode,
+  });
+  const flags = {
+    v: 1, type: "attack",
+    attackerUuid: actor.uuid, attackerName: actor.name,
+    defenderUuid: defender.uuid, defenderName: defender.name,
+    weaponId: item.id, weaponName: item.name,
+    attacker, weapon, input, result,
+    state: result.hits > 0 ? "awaitingDefence" : "resolved",
+    evasion: null, damageMessageId: null,
+  };
+  return await ChatMessage.create({
+    speaker: ChatMessage.getSpeaker({ actor }),
+    rolls: [roll],
+    content,
+    flags: { "only-war": flags },
+  });
+}

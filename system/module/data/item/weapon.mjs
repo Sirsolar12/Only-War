@@ -15,6 +15,8 @@ const { BooleanField, NumberField, SchemaField, StringField } = foundry.data.fie
  * @internal каркас схемы, механики не содержит
  */
 export class WeaponData extends BaseItemData {
+  static LOCALIZATION_PREFIXES = ["OW.Item.Weapon"];
+
   /** @internal */
   static defineSchema() {
     return {

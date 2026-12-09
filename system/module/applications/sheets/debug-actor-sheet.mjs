@@ -1,0 +1,115 @@
+/**
+ * Отладочный лист актёра среза Foundry (OW-UI-ATTACK-SLICE п. 4, D-144): общий для `character`
+ * и `npc`; характеристики (ввод + `total`/`bonus` только чтение), раны, усталость, размер,
+ * ранги «Уклонения»/«Парирования», флажок `named` только у `npc`; список оружия с кнопками
+ * «Атаковать»/«Перезарядить»/«Открыть»/«Удалить» и брони. Флажок `jammed` и «Перезарядить» —
+ * ручные отладочные операции Мастера (⚙️ A7, A8), не действия по правилам.
+ * @rule OW-UI-ATTACK-SLICE
+ */
+import { startAttack } from "../../automation/attack-flow.mjs";
+
+const { HandlebarsApplicationMixin } = foundry.applications.api;
+
+export class DebugActorSheet extends HandlebarsApplicationMixin(foundry.applications.sheets.ActorSheetV2) {
+  /** @internal */
+  static DEFAULT_OPTIONS = {
+    classes: ["only-war", "sheet", "actor", "debug-actor"],
+    position: { width: 560 },
+    window: { resizable: true, contentClasses: ["standard-form"] },
+    form: { submitOnChange: true },
+    actions: {
+      attack: DebugActorSheet.#onAttack,
+      reload: DebugActorSheet.#onReload,
+      toggleJammed: DebugActorSheet.#onToggleJammed,
+      toggleEquipped: DebugActorSheet.#onToggleEquipped,
+      openItem: DebugActorSheet.#onOpenItem,
+      deleteItem: DebugActorSheet.#onDeleteItem,
+      newWeapon: DebugActorSheet.#onNewWeapon,
+      newArmour: DebugActorSheet.#onNewArmour,
+    },
+  };
+
+  /** @internal */
+  static PARTS = {
+    root: { template: "systems/only-war/templates/actor/debug-sheet.hbs" },
+  };
+
+  /**
+   * Контекст шаблона: характеристики с производными, раны, ранги умений, списки оружия/брони,
+   * `isNpc` — флажок `named` только у NPC.
+   * @rule OW-UI-ATTACK-SLICE
+   */
+  async _prepareContext(options) {
+    const context = await super._prepareContext(options);
+    const sys = this.actor.system;
+    const items = Array.from(this.actor.items ?? []);
+    return {
+      ...context,
+      isNpc: this.actor.type === "npc",
+      charKeys: ["ws", "bs", "s", "t", "ag", "int", "per", "wp", "fel"],
+      characteristics: sys.characteristics,
+      wounds: sys.wounds,
+      fatigue: sys.fatigue,
+      size: sys.size,
+      named: sys.named ?? false,
+      skills: sys.skills,
+      weapons: items.filter((it) => it.type === "weapon").map((it) => ({
+        id: it.id, name: it.name, ...it.weaponView(),
+      })),
+      armour: items.filter((it) => it.type === "armour").map((it) => ({
+        id: it.id, name: it.name, ap: it.system.ap, locations: it.system.locations,
+        type: it.system.type, layer: it.system.layer, equipped: it.system.equipped,
+      })),
+    };
+  }
+
+  /** «Атаковать» (п. 3.1 шаг 1): `data-item-id` оружия → `startAttack`. @internal */
+  static #onAttack(event, button) {
+    const item = this.actor.items.get(button.dataset.itemId);
+    if (item) startAttack(this.actor, item);
+  }
+
+  /** «Перезарядить» — ручная отладочная операция Мастера (⚙️ A8): обойма полная, без траты действия. @internal */
+  static #onReload(event, button) {
+    const item = this.actor.items.get(button.dataset.itemId);
+    if (item?.system?.clip) item.update({ "system.clip.value": item.system.clip.max });
+  }
+
+  /** Флажок «Заклинило» — ручная отладочная операция Мастера (⚙️ A7). @internal */
+  static #onToggleJammed(event, button) {
+    const item = this.actor.items.get(button.dataset.itemId);
+    if (item?.type === "weapon") item.update({ "system.jammed": button.checked === true });
+  }
+
+  /** Флажок «Надета» брони — прямое изменение предмета. @internal */
+  static #onToggleEquipped(event, button) {
+    const item = this.actor.items.get(button.dataset.itemId);
+    if (item?.type === "armour") item.update({ "system.equipped": button.checked === true });
+  }
+
+  /** @internal */
+  static #onOpenItem(event, button) {
+    const item = this.actor.items.get(button.dataset.itemId);
+    if (item?.sheet) item.sheet.render(true);
+  }
+
+  /** @internal */
+  static #onDeleteItem(event, button) {
+    const item = this.actor.items.get(button.dataset.itemId);
+    if (item) item.delete();
+  }
+
+  /** @internal */
+  static #onNewWeapon() {
+    this.actor.createEmbeddedDocuments("Item", [{
+      type: "weapon", name: game.i18n.localize("OW.Slice.newWeapon"),
+    }]);
+  }
+
+  /** @internal */
+  static #onNewArmour() {
+    this.actor.createEmbeddedDocuments("Item", [{
+      type: "armour", name: game.i18n.localize("OW.Slice.newArmour"),
+    }]);
+  }
+}

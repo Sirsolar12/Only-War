@@ -3,3 +3,20 @@
   --ow-accent: #7a8b3a;      /* хаки Имперской Гвардии */
   --ow-danger: #8b1e1e;
 }
+
+/* Срез атаки (OW-UI-ATTACK-SLICE п. 4): минимальные стили отладочных листов и карточек */
+.only-war .ow-characteristics { width: 100%; }
+.only-war .ow-characteristics td,
+.only-war .ow-characteristics th { text-align: center; padding: 1px 3px; }
+.only-war .ow-characteristics input { width: 4.5em; }
+.only-war .ow-grid { display: flex; flex-wrap: wrap; gap: 8px; }
+.only-war .ow-grid label { display: flex; flex-direction: column; gap: 2px; font-size: var(--font-size-12); }
+.only-war .ow-grid input { width: 5em; }
+.only-war .ow-items { list-style: none; margin: 0; padding: 0; }
+.only-war .ow-items li { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 3px 0; border-bottom: 1px dotted var(--color-border-light-2); }
+.only-war .ow-actions-row { display: flex; gap: 8px; margin: 4px 0; }
+.only-war .ow-attack-card { font-size: var(--font-size-13); }
+.only-war .ow-attack-card ul { list-style: none; margin: 0; padding-left: 8px; }
+.only-war .ow-capped, .only-war .ow-jammed { color: var(--ow-danger); font-weight: bold; }
+.only-war .ow-attack-dialog label { display: flex; flex-direction: column; gap: 2px; margin-bottom: 6px; }
+.only-war .ow-attack-dialog .ow-checkbox { flex-direction: row; align-items: center; gap: 6px; }

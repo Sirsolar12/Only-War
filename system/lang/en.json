@@ -371,9 +371,6 @@
       },
       "Npc": {
         "FIELDS": {
-          "description": {
-            "label": "Description"
-          },
           "notes": {
             "label": "Notes"
           }
@@ -387,15 +384,194 @@
             "label": "Description"
           }
         }
+      },
+      "Weapon": {
+        "FIELDS": {
+          "class": {
+            "label": "Class"
+          },
+          "range": {
+            "label": "Range, m"
+          },
+          "rof": {
+            "label": "Fire modes",
+            "single": {
+              "label": "Single shot"
+            },
+            "semi": {
+              "label": "Semi-auto burst"
+            },
+            "full": {
+              "label": "Full-auto burst"
+            }
+          },
+          "damage": {
+            "label": "Damage",
+            "n": {
+              "label": "Dice"
+            },
+            "s": {
+              "label": "Die"
+            },
+            "flat": {
+              "label": "Flat"
+            },
+            "type": {
+              "label": "Type"
+            }
+          },
+          "pen": {
+            "label": "Penetration"
+          },
+          "clip": {
+            "value": {
+              "label": "Rounds"
+            },
+            "max": {
+              "label": "Clip"
+            }
+          },
+          "jammed": {
+            "label": "Jammed (debug)"
+          }
+        }
+      },
+      "Armour": {
+        "FIELDS": {
+          "ap": {
+            "label": "Armour (AP)"
+          },
+          "locations": {
+            "label": "Locations"
+          },
+          "type": {
+            "label": "Type"
+          },
+          "layer": {
+            "label": "Layer"
+          },
+          "equipped": {
+            "label": "Equipped"
+          }
+        }
       }
     },
     "Setting": {
       "systemMigrationVersion": {
         "name": "Data migration version"
+      },
+      "righteousFuryScope": {
+        "name": "Righteous Fury",
+        "hint": "Who triggers Righteous Fury: all attackers — or only player characters and important/named NPCs (D-035).",
+        "all": "All attackers",
+        "pcAndNamed": "PCs and important NPCs only"
       }
     },
     "Notify": {
       "Ready": "Only War system loaded (version {version})."
+    },
+    "Slice": {
+      "attackTitle": "Attack",
+      "attack": "Attack",
+      "cancel": "Cancel",
+      "noSingleTarget": "Select exactly one target — a character or NPC actor, not the attacker itself.",
+      "noActions": "This weapon has no attack actions in the slice.",
+      "newWeapon": "New weapon",
+      "newArmour": "New armour",
+      "open": "Open",
+      "delete": "Delete",
+      "reloadDebug": "Reload (debug)",
+      "profile": "{n}d{s}+{flat} {type}, R {range}, Pen {pen}",
+      "clip": "clip {value}/{max}",
+      "armourLine": "AP {ap}, {type} ({locations})",
+      "action": {
+        "standardAttack": "Standard Attack",
+        "semiAuto": "Semi-Auto Burst",
+        "fullAuto": "Full Auto Burst"
+      },
+      "code": {
+        "MODE": "The weapon has no such fire mode.",
+        "JAMMED": "The weapon is jammed — clear it first (GM debug operation).",
+        "NOT_ENGAGED": "A melee attack requires a target in engagement (or adjacent and unconscious).",
+        "ENGAGED_RANGED": "While engaged, only pistols can be fired.",
+        "OUT_OF_RANGE": "The target is out of range (more than 4 × range).",
+        "NO_AMMO": "Not enough rounds in the clip for this fire mode.",
+        "REQUIREMENT": "Action unavailable: a full-auto burst with heavy weapons requires bracing."
+      },
+      "source": {
+        "action": "action",
+        "aim": "aim",
+        "heavyUnbraced": "heavy unbraced",
+        "range": "range",
+        "size": "target size",
+        "fatigue": "fatigue",
+        "other": "other"
+      },
+      "sheet": {
+        "actorLabel": "Only War: debug actor sheet",
+        "itemLabel": "Only War: debug item sheet",
+        "characteristics": "Characteristics",
+        "other": "Wounds, fatigue, size, skills",
+        "weapons": "Weapons",
+        "armour": "Armour"
+      },
+      "field": {
+        "base": "Base",
+        "advance": "Advance",
+        "modifier": "Modif.",
+        "unnatural": "Unnat.",
+        "total": "Total",
+        "bonus": "Bonus",
+        "woundsMax": "Wounds (max)",
+        "woundsDamage": "Wounds (damage)",
+        "woundsCrit": "Critical damage",
+        "fatigue": "Fatigue",
+        "size": "Size",
+        "dodge": "Dodge",
+        "parry": "Parry",
+        "named": "Important NPC",
+        "jammedDebug": "Jammed (debug)",
+        "equipped": "Equipped"
+      },
+      "input": {
+        "action": "Action",
+        "distance": "Distance, m",
+        "aim": "Aim",
+        "braced": "Braced (heavy weapon)",
+        "engagedWithTarget": "Engaged with target",
+        "engagedOther": "Engaged with another enemy",
+        "otherModifier": "Other modifier"
+      },
+      "card": {
+        "title": "Attack",
+        "modifiers": "Test modifiers",
+        "capped": "±60 cap reached",
+        "test": "Test",
+        "target": "Target",
+        "roll": "roll",
+        "success": "success",
+        "failure": "failure",
+        "dos": "degrees of success",
+        "dof": "degrees of failure",
+        "jammed": "Jammed!",
+        "hits": "Hits",
+        "hit": "Hit {n}",
+        "noHits": "No hits"
+      }
+    },
+    "ArmourType": {
+      "primitive": {
+        "label": "Primitive"
+      },
+      "flak": {
+        "label": "Flak"
+      },
+      "carapace": {
+        "label": "Carapace"
+      },
+      "other": {
+        "label": "Other"
+      }
     }
   }
 }

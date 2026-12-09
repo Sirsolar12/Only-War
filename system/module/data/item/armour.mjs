@@ -10,21 +10,20 @@ import { intField } from "../fields.mjs";
 
 const { ArrayField, BooleanField, StringField } = foundry.data.fields;
 
-/** Типы брони — то же множество, что в правом модуле `data/armour.mjs` (`resolveArmourHit`). */
-const TYPES = ["primitive", "flak", "carapace", "other"];
-
 /**
  * Схема брони среза: защита, зоны, тип, слой, «надета» (п. 1.3).
  * @internal каркас схемы, механики не содержит
  */
 export class ArmourData extends BaseItemData {
+  static LOCALIZATION_PREFIXES = ["OW.Item.Armour"];
+
   /** @internal */
   static defineSchema() {
     return {
       ...super.defineSchema(),
       ap: intField(0, { min: 0 }),
       locations: new ArrayField(new StringField({ required: true, initial: "body", choices: () => CONFIG.OW.hitLocations }), { required: true, initial: ["body"] }),
-      type: new StringField({ required: true, initial: "flak", choices: TYPES }),
+      type: new StringField({ required: true, initial: "flak", choices: () => CONFIG.OW.armourTypes }),
       layer: intField(0), // D-043: слой в стеке брони зоны
       equipped: new BooleanField({ required: true, initial: true }),
     };
