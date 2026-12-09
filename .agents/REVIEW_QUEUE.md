@@ -100,34 +100,18 @@
 
 ---
 
-## Q-236 · открыта
+## Q-237 · открыта
 - Тип: ревью карточки
-- Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md`, `rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md`, `rules-spec/08-combat/OW-COMBAT-DOUBLES-COMRADE.md`, `rules-spec/08-combat/OW-COMBAT-ACTIONS.md`
-- Снимок: `8e807077`
-- Отчёт: `rules-spec/digests/2026-12-08-backlog-group4-review-8e807077.md`
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md`, `rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md`
+- Снимок: `81128906`
+- Отчёт: `rules-spec/digests/2026-12-08-backlog-group4-review2-81128906.md`
 
 ### Задание
-**Повторное ревью (объём: исправления и diff)** по бэклогу, группа 4 (D-142): `git diff 03b28273 8e807077 -- rules-spec/08-combat/OW-COMBAT-CRITICAL.md rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md rules-spec/08-combat/OW-COMBAT-DOUBLES-COMRADE.md rules-spec/08-combat/OW-COMBAT-ACTIONS.md .agents/BACKLOG.md .agents/DECISIONS.md`.
-1. B-044, CRITICAL п. 8, [Ц30]–[Ц32], кейсы 50–55: порции `locks` (`amount`, `source`, `until`) соответствуют D-142 «а»–«в»; восстановление только свободной части; автоснятие `woundsHealed` при `woundsDamage === 0` и обязательность `woundsDamage` при таких порциях; `unlockCharDamage`; обрезка `charLoss` (свободная часть, затем порции с последней); `charSet { permanent }` удаляет порции; инварианты и `RangeError`; совместимость с D-083 «ж», D-085, D-086 «а», D-141 «д»; арифметика кейсов. Цитаты дословны (опечатка «персона ж» есть в источнике).
-2. B-009, TALENTS-MISC п. 5, [Ц9], кейсы 40–42: `quickDrawGrants` — по гранту на каждое подходящее оружие (D-142 «г»), форма гранта совместима с ACTIONS п. 2.0(б) и кейсами 53d/53d2; критерии подходящего оружия (`weaponClass` `pistol`/`basic`, `melee` + `oneHanded`) согласованы с TWO-WEAPON «Руки»; новые записи `reviewed:` (8 заметок по ключевому слову) — действительно без механики; ACTIONS `reviewed:` — комментарий обновлён.
-3. B-021, DOUBLES-COMRADE «Формализация»: ссылка на «Выручай!» (МИ с. 98) верно передаёт правило приказа и согласована с CONTACT п. 2.
-4. Отложенные части (B-016, B-033, предметы B-009) и закрытие части B-009 про перегрев (JAMS кейсы 56, 62) обоснованы.
+**Повторное ревью (объём: исправления и diff)** по замечаниям Q-236 (`rules-spec/digests/2026-12-08-backlog-group4-review-8e807077.md`): `git diff 8e807077 81128906 -- rules-spec/08-combat/OW-COMBAT-CRITICAL.md rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md .agents/BACKLOG.md`.
+1. B1: снятие порций `woundsHealed` — `releaseWoundsHealed(c, wounds)` при `damage + crit = 0` (`OW-CHAR-WOUNDS`), обязательный стык каждой операции лечения в момент исцеления (п. 8 и «Стыки»), снятая порция не возвращается новым ранением; `recoverCharDamage(c, hours)` без `woundsDamage`; вход `wounds` при создании порции `woundsHealed` (полностью исцелён — порция не создаётся). Кейсы 50, 51, 55 исправлены, 56–57 новые — арифметика.
+2. Ссылка `OW-COMBAT-WOUNDS` → `OW-CHAR-WOUNDS` и явная сумма `damage + crit`.
+3. TALENTS-MISC кейс 40 — эвисцератор.
 - **Решения:** D-013…D-142 — правила.
 
 Отчёт пиши строго в указанный файл.
 
-## Q-235 · открыта
-- Тип: ревью кода
-- Карточка: `rules-spec/08-combat/OW-COMBAT-CONDITIONS.md` (п. 2, кейс 2i), `rules-spec/08-combat/OW-COMBAT-FIRE.md` (п. 2.3, кейс 21n), `rules-spec/08-combat/OW-COMBAT-ORDERS.md` (п. 7, кейс 23c)
-- Снимок: `09485242`
-- Исполнитель: `arena/b2e1a170-only-war@ea9944d` (C-051)
-- Отчёт: `rules-spec/digests/2026-12-08-backlog-b057-code-review-09485242.md`
-
-### Задание
-**Ревью кода** — по разделу «Ревью кода» этого файла (не по §2б). Задание исполнителя — история `.agents/CODE_QUEUE.md` (C-051), отчёт `rules-spec/digests/2026-12-08-code-backlog-b057-C-051.md`; дифф — `git diff 5f1f109b 09485242 -- system/module/data/conditions.mjs system/module/data/fire.mjs system/module/data/orders.mjs tests/rules/conditions.test.mjs tests/rules/fire.test.mjs tests/rules/orders.test.mjs`.
-1. Валидация `blindFighting`/`meleeAttack` (до ветки автопровала), `tireless` (`optBool`), `runDespiteWounds` в `canRun` — по карточкам; механика не изменилась.
-2. Кейсы 2i, 21n, 23c — по таблицам; 23b и CONTACT 8b не нарушены.
-3. Не осталось ли других вызывающих сторон (`blindnessTest`, `burningTurn`, `canRun`), передающих эти поля не-boolean значениями.
-- **Решения:** D-013…D-141 — правила.
-
-Отчёт пиши строго в указанный файл.
