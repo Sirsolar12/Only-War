@@ -4,8 +4,8 @@ title: Срез Foundry — атака, избегание, урон и крит
 status: verified
 phase: 2
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-242 → Q-244 → Q-246 (правила, PASS_WITH_NOTES на 17de0b52) + ревьюер кода, Q-243 → Q-245 → Q-247 (стыки, PASS на 17de0b52), 2026-12-09"
-code: []
-tests: []
+code: [system/module/automation/attack-slice.mjs]
+tests: [tests/automation/attack-slice.test.mjs]
 depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-CHAR-ADVANCE, OW-CHAR-WOUNDS, OW-SKILL-RANKS, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-BURST-HITS, OW-COMBAT-JAMS, OW-COMBAT-AMMO, OW-COMBAT-HIT-LOCATION, OW-COMBAT-EVASION, OW-COMBAT-QUALITY-DAMAGE, OW-COMBAT-DAMAGE, OW-COMBAT-PENETRATION, OW-COMBAT-ARMOUR, OW-COMBAT-RIGHTEOUS-FURY, OW-COMBAT-CRITICAL, OW-COMBAT-FATIGUE]
 ---
 
@@ -471,7 +471,7 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 | 21 | Отказы `checkAttack`: М без вовлечённости; Л, дистанция 50, `engagedOther true`; П, дистанция 1, `engagedWithTarget true`; Л, дистанция 450; А с обоймой 2, `semiAuto`, дистанция 50; Л, `fullAuto`, дистанция 50 | `NOT_ENGAGED`; `ENGAGED_RANGED`; `ok`; `OUT_OF_RANGE`; `NO_AMMO`; `MODE` | CIRCUMSTANCES п. 2; AMMO; п. 2.2 |
 | 22 | С, П, `standardAttack`, ближний бой (дистанция 1, `engagedWithTarget true`), бросок 14 | модификатора дистанции нет: `modifiers [{action, +10}]` | CIRCUMSTANCES п. 1 (`pistolInMelee`) |
 | 23 | С с усталостью 1, Л, `standardAttack`, дистанция 50, бросок 14 | `modifiers [{action, +10}, {fatigue, −10}]`, цель 35 | FATIGUE |
-| 24 | С, ДБ 50, Т, `fullAuto`, дистанция 100 (обычная), бросок 14, `braced false` / `true` | `{ ok: false, code: 'REQUIREMENT' }` — без броска, `clip` не меняется / `modifiers [{action, −10}]`, цель 40 | ACTIONS п. 4, п. 5 (очередь тяжёлого оружия — только установленного) |
+| 24 | С, ДБ 50, Т, `fullAuto`, дистанция 100 (обычная), бросок 14, `rng () => 0.5`, `braced false` / `true` | `{ ok: false, code: 'REQUIREMENT' }` — без броска, `clip` не меняется / `modifiers [{action, −10}]`, цель 40 | ACTIONS п. 4, п. 5 (очередь тяжёлого оружия — только установленного) |
 | 25 | С, Л, `standardAttack`, дистанция 2, `aim 20`, `otherModifier 20`, бросок 14 | слагаемые +10, +20, +30 (в упор), +20; `raw 80`, `capped true`, цель 95 (35 + 60) | OW-CORE-DIFFICULTY (предел ±60) |
 | 26 | Ц размера 5, С, Л, `standardAttack`, дистанция 50, бросок 14 | `modifiers [{action, +10}, {size, +10}]` | CIRCUMSTANCES п. 4 (Таблица 5-6) |
 | 27 | `attackActions`: Л; А; Т; М; `thrown` | `[standardAttack, semiAuto]`; `[standardAttack, semiAuto, fullAuto]`; `[fullAuto]`; `[standardAttack]`; `[]` | п. 2.2 |
@@ -576,3 +576,4 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 - 2026-12-09 — исправления по ревью Q-242 (B1–B8) и замечаниям Q-243 (1–5): одна замена на атаку, гнев заменённой «10», требование очереди тяжёлого оружия, таблицы 8-7…8-22 и метка `10+`, ступени D-019, флажок `named`, полные фикстуры, переключение стороны (кейсы 30–40) (аналитик).
 - 2026-12-09 — исправления по ревью Q-244 (B1: выбор замены по `write`, кейс 41; B2: явные входы кейсов 21–26, 33, 37) и Q-245 (форма `extra` в п. 2.5, кейс 39а) (аналитик).
 - 2026-12-09 — `verified`: Q-246 PASS_WITH_NOTES, Q-247 PASS; редакционные правки по Q-246 (кейс 41 помечен изолированной фикстурой, уточнена формулировка A1), правила и кейсы не менялись (аналитик).
+- 2026-12-09 — **Код** (срез, задача 2, C-056): `system/module/automation/attack-slice.mjs` — экспорты п. 2 (`attackActions`, `checkAttack`, `resolveAttack`, `switchSide`, `evasionAttack`, `evasionDefender`, `evasionChoices`, `resolveEvasion`, `resolveDamage`, `critText`, `canUndo`); тесты кейсов 1–41 и 39а — `tests/automation/attack-slice.test.mjs`. Кейс 24 дополнен входом `rng` (при `braced true` очередь даёт 3 попадания, `burstZones` нужна сторона) — вопрос исполнителя, ожидания не менялись (аналитик).
