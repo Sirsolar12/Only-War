@@ -100,6 +100,22 @@
 
 ---
 
+## Q-236 · открыта
+- Тип: ревью карточки
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md`, `rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md`, `rules-spec/08-combat/OW-COMBAT-DOUBLES-COMRADE.md`, `rules-spec/08-combat/OW-COMBAT-ACTIONS.md`
+- Снимок: `8e807077`
+- Отчёт: `rules-spec/digests/2026-12-08-backlog-group4-review-8e807077.md`
+
+### Задание
+**Повторное ревью (объём: исправления и diff)** по бэклогу, группа 4 (D-142): `git diff 03b28273 8e807077 -- rules-spec/08-combat/OW-COMBAT-CRITICAL.md rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md rules-spec/08-combat/OW-COMBAT-DOUBLES-COMRADE.md rules-spec/08-combat/OW-COMBAT-ACTIONS.md .agents/BACKLOG.md .agents/DECISIONS.md`.
+1. B-044, CRITICAL п. 8, [Ц30]–[Ц32], кейсы 50–55: порции `locks` (`amount`, `source`, `until`) соответствуют D-142 «а»–«в»; восстановление только свободной части; автоснятие `woundsHealed` при `woundsDamage === 0` и обязательность `woundsDamage` при таких порциях; `unlockCharDamage`; обрезка `charLoss` (свободная часть, затем порции с последней); `charSet { permanent }` удаляет порции; инварианты и `RangeError`; совместимость с D-083 «ж», D-085, D-086 «а», D-141 «д»; арифметика кейсов. Цитаты дословны (опечатка «персона ж» есть в источнике).
+2. B-009, TALENTS-MISC п. 5, [Ц9], кейсы 40–42: `quickDrawGrants` — по гранту на каждое подходящее оружие (D-142 «г»), форма гранта совместима с ACTIONS п. 2.0(б) и кейсами 53d/53d2; критерии подходящего оружия (`weaponClass` `pistol`/`basic`, `melee` + `oneHanded`) согласованы с TWO-WEAPON «Руки»; новые записи `reviewed:` (8 заметок по ключевому слову) — действительно без механики; ACTIONS `reviewed:` — комментарий обновлён.
+3. B-021, DOUBLES-COMRADE «Формализация»: ссылка на «Выручай!» (МИ с. 98) верно передаёт правило приказа и согласована с CONTACT п. 2.
+4. Отложенные части (B-016, B-033, предметы B-009) и закрытие части B-009 про перегрев (JAMS кейсы 56, 62) обоснованы.
+- **Решения:** D-013…D-142 — правила.
+
+Отчёт пиши строго в указанный файл.
+
 ## Q-235 · открыта
 - Тип: ревью кода
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CONDITIONS.md` (п. 2, кейс 2i), `rules-spec/08-combat/OW-COMBAT-FIRE.md` (п. 2.3, кейс 21n), `rules-spec/08-combat/OW-COMBAT-ORDERS.md` (п. 7, кейс 23c)
