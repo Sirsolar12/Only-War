@@ -34,6 +34,7 @@
 | `OW-UI-EXTENDED` | трекер длительного теста на листе (цель, накоплено, броски, интервал, прошедшее время) | OW-CORE-EXTENDED |
 | `OW-UI-SKILL-LOCK` | недоступная кнопка теста специализированного умения без ранга и диалог с причиной | OW-SKILL-RANKS |
 | `OW-UI-FATIGUE` | состояния «без сознания»/«беспомощен», таймер пробуждения, установка `fatigue = БВ` | OW-COMBAT-FATIGUE |
+| `OW-UI-ATTACK-SLICE` (D-144, первый срез) | лист-отладка персонажа/NPC, оружие и броня, диалог атаки, карточки атаки и урона, кнопки защиты через активного Мастера, автоприменение урона и отмена, крит текстом | ACTIONS, CIRCUMSTANCES, BURST-HITS, JAMS, AMMO, HIT-LOCATION, EVASION, QUALITY-DAMAGE, DAMAGE, PENETRATION, ARMOUR, RIGHTEOUS-FURY, CRITICAL |
 
 ## Фаза 0. Каркас
 - [x] `system/system.json`: id `only-war`, `minimum "14"`, `verified "14.369"`, минимальные `documentTypes`, языки ru/en, `socket: true`, `grid: {distance: 1, units: "м"}`.
