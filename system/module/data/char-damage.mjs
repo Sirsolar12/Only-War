@@ -1,6 +1,10 @@
 /**
  * Урон характеристикам, постоянные потери и Таблица 8-6 (OW-COMBAT-CRITICAL п. 8).
- * Состояние характеристики: `{ base, permLoss, damage }`; `current = base − permLoss − damage`, не ниже 0.
+ * Состояние характеристики: `{ base, permLoss, damage, locks? }`; `current = base − permLoss − damage`, не ниже 0.
+ * `locks` — необязательные порции без восстановления (B-044, D-142 «а»–«в», [Ц30]–[Ц32]):
+ * `{ amount, source, until }`, `until` ∈ {`woundsHealed`, `event`}; восстанавливается только
+ * свободная часть (`damage − Σ amount`); `applyCharLoss` срезает сначала свободную часть, затем
+ * порции с последней добавленной; `charSet { permanent }` (`damage = 0`) удаляет все порции.
  */
 
 import { characteristicBonus } from "./characteristics.mjs";
@@ -12,11 +16,39 @@ const int = (v, name, min = 0) => {
   return v;
 };
 
+const LOCK_UNTIL = new Set(["woundsHealed", "event"]);
+
 /**
- * Проверить состояние: `permLoss ≤ base`, `damage ≤ base − permLoss`.
+ * Проверить вход ран `{ damage, crit }` (как в OW-CHAR-WOUNDS; `max` здесь не участвует).
+ * @internal
+ */
+function assertWoundsShallow(w, name = "wounds") {
+  if (!w || typeof w !== "object") throw new RangeError(`${name} должен быть объектом { damage, crit }: ${w}`);
+  int(w.damage, `${name}.damage`);
+  int(w.crit, `${name}.crit`);
+  return w;
+}
+
+/**
+ * Проверить вход порции `lock` (`applyCharDamage`): непустой `source`, `until`, для
+ * `woundsHealed` — `wounds` (состояние ран после ран этого же источника).
+ * @internal
+ */
+function assertLockParam(lock) {
+  if (!lock || typeof lock !== "object") throw new RangeError(`lock должен быть объектом { source, until, wounds? }: ${lock}`);
+  if (typeof lock.source !== "string" || lock.source.length === 0) throw new RangeError(`lock.source должен быть непустой строкой: ${lock.source}`);
+  if (!LOCK_UNTIL.has(lock.until)) throw new RangeError(`lock.until: ${lock.until} ('woundsHealed' | 'event')`);
+  if (lock.until === "woundsHealed") assertWoundsShallow(lock.wounds, "lock.wounds");
+  return lock;
+}
+
+/**
+ * Проверить состояние: `permLoss ≤ base`, `damage ≤ base − permLoss`; при `locks` — порции
+ * `{ amount ≥ 1, source, until }`, `until` ∈ {`woundsHealed`, `event`}, `Σ amount ≤ damage`
+ * (B-044, D-142).
  * @rule OW-COMBAT-CRITICAL
  * @see Only War — Книга правил/08 Бой/14 Урон характеристикам.md — с. 250: урон характеристикам, восстановление, Таблица 8-6
- * @param {{base: number, permLoss: number, damage: number}} c
+ * @param {{base: number, permLoss: number, damage: number, locks?: object[]}} c
  * @throws {RangeError} нарушен инвариант
  */
 export function assertCharState(c) {
@@ -25,8 +57,22 @@ export function assertCharState(c) {
   int(c.damage, "damage");
   if (c.permLoss > c.base) throw new RangeError(`permLoss ${c.permLoss} больше base ${c.base}`);
   if (c.damage > c.base - c.permLoss) throw new RangeError(`damage ${c.damage} больше base − permLoss`);
+  if (c.locks !== undefined) { // порции без восстановления (B-044, D-142)
+    if (!Array.isArray(c.locks)) throw new RangeError(`locks должен быть массивом: ${c.locks}`);
+    let sum = 0;
+    for (const l of c.locks) {
+      if (!l || typeof l !== "object") throw new RangeError("locks: порция должна быть объектом { amount, source, until }");
+      int(l.amount, "locks.amount", 1);
+      if (typeof l.source !== "string" || l.source.length === 0) throw new RangeError(`locks.source должен быть непустой строкой: ${l.source}`);
+      if (!LOCK_UNTIL.has(l.until)) throw new RangeError(`locks.until: ${l.until} ('woundsHealed' | 'event')`);
+      sum += l.amount;
+    }
+    if (sum > c.damage) throw new RangeError(`Σ amount порций ${sum} больше damage ${c.damage}`);
+  }
   return c;
 }
+
+const lockSum = (c) => (c.locks ?? []).reduce((s, l) => s + l.amount, 0);
 
 /**
  * Текущее значение (п. 8): `base − permLoss − damage`; при `charHalve` — половина вверх после урона и потерь
@@ -64,10 +110,20 @@ export function currentCharBonus(c, mods) {
  * @param {{base: number, permLoss: number, damage: number}} c
  * @param {number} a
  */
-export function applyCharDamage(c, a) {
+export function applyCharDamage(c, a, { lock } = {}) {
   assertCharState(c);
   int(a, "урон характеристике");
-  return { ...c, damage: Math.min(c.damage + a, c.base - c.permLoss) };
+  const damage = Math.min(c.damage + a, c.base - c.permLoss);
+  if (lock === undefined) return { ...c, damage }; // прежнее поведение
+  // порция без восстановления (D-142 «а»): на фактически добавленный урон; 0 — порции нет;
+  // woundsHealed при ранах { damage + crit = 0 } — условие уже выполнено, урон свободный (кейс 57)
+  assertLockParam(lock);
+  const added = damage - c.damage;
+  const locks = [...(c.locks ?? [])];
+  if (added >= 1 && !(lock.until === "woundsHealed" && lock.wounds.damage + lock.wounds.crit === 0)) {
+    locks.push({ amount: added, source: lock.source, until: lock.until });
+  }
+  return { ...c, damage, locks };
 }
 
 /**
@@ -81,7 +137,28 @@ export function applyCharLoss(c, a) {
   assertCharState(c);
   int(a, "потеря характеристики");
   const permLoss = Math.min(c.permLoss + a, c.base);
-  return { ...c, permLoss, damage: Math.min(c.damage, c.base - permLoss) };
+  let damage = c.damage;
+  let locks = c.locks;
+  const overflow = damage - (c.base - permLoss);
+  if (overflow > 0) { // D-142 «в»: сначала свободная часть, затем порции с последней добавленной
+    const trimFree = Math.min(overflow, damage - lockSum(c));
+    damage -= trimFree;
+    let remaining = overflow - trimFree;
+    if (remaining > 0 && locks !== undefined) {
+      locks = [...locks];
+      for (let i = locks.length - 1; i >= 0 && remaining > 0; i--) {
+        const cut = Math.min(remaining, locks[i].amount);
+        remaining -= cut;
+        damage -= cut; // срезанная часть порции уходит из damage вместе с порцией
+        const amount = locks[i].amount - cut;
+        locks[i] = amount >= 1 ? { ...locks[i], amount } : null; // инвариант amount ≥ 1
+      }
+      locks = locks.filter(Boolean);
+    }
+  }
+  const out = { ...c, permLoss, damage };
+  if (locks !== undefined) out.locks = locks;
+  return out;
 }
 
 /**
@@ -95,7 +172,47 @@ export function applyCharLoss(c, a) {
 export function recoverCharDamage(c, hours) {
   assertCharState(c);
   int(hours, "часы");
-  return { ...c, damage: Math.max(0, c.damage - hours) };
+  return { ...c, damage: c.damage - Math.min(hours, c.damage - lockSum(c)) }; // порции не восстанавливаются
+}
+
+/* ───────────── п. 8: снятие порций (B-044, D-142 «б»; вызов — обязанность вызывающей стороны) ───────────── */
+
+/**
+ * Снятие порций `until: 'woundsHealed'` (D-142 «б», ревью Q-236 B1, [Ц30]): при ранах
+ * `{ damage + crit = 0 }` (раны полностью исцелены) удаляет **все** такие порции — их урон
+ * становится свободным; иначе — без изменений. Стык обязателен (OW-COMBAT-CRITICAL «Стыки»):
+ * каждая операция, уменьшающая урон ран персонажа (`healNormalDamage` `wounds.mjs`, лечение
+ * карточками, очко судьбы и т. п.), в тот же момент вызывает эту функцию с новым состоянием ран
+ * для каждой характеристики с порциями — независимо от часового восстановления. Снятая порция
+ * не возвращается новым ранением (заблокировать урон может только новый источник, кейс 56).
+ * @rule OW-COMBAT-CRITICAL
+ * @param {{base: number, permLoss: number, damage: number, locks?: object[]}} c
+ * @param {{damage: number, crit: number}} wounds состояние ран после операции (OW-CHAR-WOUNDS)
+ * @returns {object} новое состояние характеристики (порции `woundsHealed` сняты или без изменений)
+ * @throws {RangeError} `wounds` не `{ damage, crit }` — целые ≥ 0
+ */
+export function releaseWoundsHealed(c, wounds) {
+  assertCharState(c);
+  assertWoundsShallow(wounds);
+  if (c.locks === undefined || wounds.damage + wounds.crit > 0) return { ...c };
+  return { ...c, locks: c.locks.filter((l) => l.until !== "woundsHealed") };
+}
+
+/**
+ * Снятие порций события (D-142 «б», [Ц31][Ц32]): удаляет порции этого `source` с
+ * `until: 'event'`; порции `woundsHealed` этим вызовом не снимаются (только
+ * `releaseWoundsHealed`); нет таких порций — без изменений.
+ * @rule OW-COMBAT-CRITICAL
+ * @param {{base: number, permLoss: number, damage: number, locks?: object[]}} c
+ * @param {string} source непустой источник порции
+ * @returns {object} новое состояние характеристики
+ * @throws {RangeError} `source` не непустая строка
+ */
+export function unlockCharDamage(c, source) {
+  assertCharState(c);
+  if (typeof source !== "string" || source.length === 0) throw new RangeError(`source должен быть непустой строкой: ${source}`);
+  if (c.locks === undefined) return { ...c };
+  return { ...c, locks: c.locks.filter((l) => !(l.source === source && l.until === "event")) };
 }
 
 const CONDITIONS = {
@@ -123,7 +240,10 @@ export function applyPermanentCharSet(c, value, condition = null, mods = {}) {
     if (!test) throw new RangeError(`условие charSet: ${condition.op}`);
     if (!test(currentCharValue(c, mods), condition.value)) return { state: c, applied: false };
   }
-  return { state: { ...c, permLoss: c.base - value, damage: 0 }, applied: true };
+  // damage = 0 — порции не имеют смысла: удаляются (D-142 «в»; без порций — прежний вид состояния)
+  const state = { ...c, permLoss: c.base - value, damage: 0 };
+  if (c.locks !== undefined) state.locks = [];
+  return { state, applied: true };
 }
 
 const ZERO = {

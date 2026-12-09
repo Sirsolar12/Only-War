@@ -6,10 +6,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   assertCharState, currentCharValue, currentCharBonus, applyCharDamage, applyCharLoss,
-  recoverCharDamage, applyPermanentCharSet, zeroCharEffect
+  recoverCharDamage, applyPermanentCharSet, zeroCharEffect, releaseWoundsHealed, unlockCharDamage
 } from "../../system/module/data/char-damage.mjs";
 
-const C = (base, permLoss = 0, damage = 0) => ({ base, permLoss, damage });
+const C = (base, permLoss = 0, damage = 0, locks) => locks === undefined ? { base, permLoss, damage } : { base, permLoss, damage, locks };
 
 test("OW-COMBAT-CRITICAL: кейсы 22, 23 (временный урон и восстановление)", () => {
   const t = applyCharDamage(C(35), 7);
@@ -74,4 +74,88 @@ test("OW-COMBAT-CRITICAL: charHalve (D-114 «к»), временный charSet, 
   assert.throws(() => applyCharDamage(C(10), -1), RangeError);
   assert.throws(() => applyPermanentCharSet(C(10), 11), RangeError);
   assert.deepEqual(applyCharDamage(C(10, 4, 0), 99), C(10, 4, 6), "урон не ниже 0");
+});
+
+/* ───────────── п. 8 «Порции без восстановления» (B-044, D-142 «а»–«в», [Ц30]–[Ц32], кейсы 50–57) ───────────── */
+
+test("OW-COMBAT-CRITICAL кейс 50: порка — порция woundsHealed; восстановление блокировано; раны исцелены → снята", () => {
+  let t = applyCharDamage(C(35), 3, { lock: { source: "flogging", until: "woundsHealed", wounds: { damage: 3, crit: 0 } } });
+  assert.deepEqual({ damage: t.damage, locks: t.locks }, { damage: 3, locks: [{ amount: 3, source: "flogging", until: "woundsHealed" }] }, "50: damage 3, порция");
+  t = recoverCharDamage(t, 5);
+  assert.deepEqual({ damage: t.damage, locks: t.locks }, { damage: 3, locks: [{ amount: 3, source: "flogging", until: "woundsHealed" }] }, "50: порция цела — восстановление блокировано");
+  t = releaseWoundsHealed(t, { damage: 0, crit: 0 }); // раны вылечены до { 0, 0 }
+  assert.deepEqual({ locks: t.locks, damage: t.damage }, { locks: [], damage: 3 }, "50: locks [] — урон свободен");
+  t = recoverCharDamage(t, 1);
+  assert.equal(t.damage, 2, "50: damage 2");
+});
+
+test("OW-COMBAT-CRITICAL кейс 51: обычный урон восстанавливается, порция нет; crit > 0 — без изменений", () => {
+  let t = applyCharDamage(C(35, 0, 4), 3, { lock: { source: "flogging", until: "woundsHealed", wounds: { damage: 2, crit: 0 } } });
+  assert.deepEqual({ damage: t.damage, locks: t.locks }, { damage: 7, locks: [{ amount: 3, source: "flogging", until: "woundsHealed" }] }, "51: damage 7, порция 3");
+  t = recoverCharDamage(t, 10);
+  assert.deepEqual({ damage: t.damage, locks: t.locks }, { damage: 3, locks: [{ amount: 3, source: "flogging", until: "woundsHealed" }] }, "51: восстановлен только обычный (damage 3, порция 3)");
+  const same = releaseWoundsHealed(t, { damage: 0, crit: 2 });
+  assert.deepEqual(same.locks, [{ amount: 3, source: "flogging", until: "woundsHealed" }], "51: crit 2 — раны не исцелены полностью, без изменений");
+});
+
+test("OW-COMBAT-CRITICAL кейс 52: порции event — восстановление блокировано, unlock по источнику", () => {
+  const bs = applyCharDamage(C(40), 11, { lock: { source: "heat", until: "event" } });
+  const wp = applyCharDamage(C(30), 2, { lock: { source: "mortalis", until: "event" } });
+  const bs2 = recoverCharDamage(bs, 24);
+  const wp2 = recoverCharDamage(wp, 24);
+  assert.equal(bs2.damage, 11, "52: ББ 11 после 24 ч (жара — [Ц31])");
+  assert.equal(wp2.damage, 2, "52: СВ 2 после 24 ч (морталис — [Ц32])");
+  const bs3 = unlockCharDamage(bs2, "heat");
+  assert.deepEqual(bs3.locks, [], "52: ББ locks []");
+  const bs4 = recoverCharDamage(bs3, 5);
+  assert.equal(bs4.damage, 6, "52: ББ damage 6");
+  const wp3 = unlockCharDamage(wp2, "heat");
+  assert.deepEqual(wp3.locks, [{ amount: 2, source: "mortalis", until: "event" }], "52: СВ без изменений (порция mortalis — не 'heat')");
+});
+
+test("OW-COMBAT-CRITICAL кейс 53: charLoss — срезка сначала свободной части, затем порций с последней (D-142 «в»)", () => {
+  let t = applyCharLoss(C(35, 0, 10, [{ amount: 4, source: "flogging", until: "woundsHealed" }]), 28);
+  assert.deepEqual({ permLoss: t.permLoss, damage: t.damage, locks: t.locks },
+    { permLoss: 28, damage: 7, locks: [{ amount: 4, source: "flogging", until: "woundsHealed" }] }, "53: срезано 3 из свободной части, порция 4");
+  t = applyCharLoss(t, 4);
+  assert.deepEqual({ permLoss: t.permLoss, damage: t.damage, locks: t.locks },
+    { permLoss: 32, damage: 3, locks: [{ amount: 3, source: "flogging", until: "woundsHealed" }] }, "53: свободная 3 → 0, порция 4 → 3");
+});
+
+test("OW-COMBAT-CRITICAL кейс 54: порция на фактически добавленный урон; charSet permanent удаляет порции", () => {
+  const t = applyCharDamage(C(30, 0, 28), 5, { lock: { source: "mortalis", until: "event" } });
+  assert.deepEqual({ damage: t.damage, locks: t.locks }, { damage: 30, locks: [{ amount: 2, source: "mortalis", until: "event" }] }, "54: cap 30 — добавлено 2, порция amount 2");
+  const r = applyPermanentCharSet(t, 20);
+  assert.deepEqual(r.state, { base: 30, permLoss: 10, damage: 0, locks: [] }, "54: permLoss 10, damage 0, locks [] (D-086 «а»)");
+  assert.equal(r.applied, true, "54: применён");
+});
+
+test("OW-COMBAT-CRITICAL кейс 55: ошибки данных порций — RangeError", () => {
+  assert.throws(() => assertCharState({ base: 35, permLoss: 0, damage: 3, locks: [{ amount: 0, source: "x", until: "event" }] }), RangeError, "55: amount 0");
+  assert.throws(() => assertCharState({ base: 35, permLoss: 0, damage: 3, locks: [{ amount: 4, source: "x", until: "event" }] }), RangeError, "55: Σ amount > damage");
+  assert.throws(() => assertCharState({ base: 35, permLoss: 0, damage: 3, locks: [{ amount: 3, source: "x", until: "later" }] }), RangeError, "55: until 'later'");
+  assert.throws(() => applyCharDamage(C(35), 1, { lock: { until: "event" } }), RangeError, "55: lock без source");
+  assert.throws(() => applyCharDamage(C(35), 1, { lock: { source: "x", until: "woundsHealed" } }), RangeError, "55: woundsHealed без wounds");
+  assert.throws(() => unlockCharDamage(C(35, 0, 1, [{ amount: 1, source: "x", until: "event" }]), ""), RangeError, "55: пустой source");
+  assert.throws(() => releaseWoundsHealed(C(35), { damage: -1, crit: 0 }), RangeError, "55: wounds.damage −1");
+});
+
+test("OW-COMBAT-CRITICAL кейс 56: снятая порция не возвращается новым ранением (Q-236 B1)", () => {
+  let t = { base: 35, permLoss: 0, damage: 3, locks: [{ amount: 3, source: "flogging", until: "woundsHealed" }] };
+  // 10:00 — раны { 3, 0 } исцелены до { 0, 0 } → releaseWoundsHealed
+  let wounds = { damage: 0, crit: 0 };
+  t = releaseWoundsHealed(t, wounds);
+  assert.deepEqual(t.locks, [], "56 (10:00): locks []");
+  // 10:30 — новая обычная рана ({ 1, 0 }) — без новой порции: характеристика не меняется
+  wounds = { damage: 1, crit: 0 };
+  assert.deepEqual(releaseWoundsHealed(t, wounds).locks, [], "56 (10:30): раны { 1, 0 } — порций нет, без изменений");
+  // 11:00 — час восстановления
+  t = recoverCharDamage(t, 1);
+  assert.equal(t.damage, 2, "56 (11:00): damage 2 — порция не возвращается новым ранением");
+});
+
+test("OW-COMBAT-CRITICAL кейс 57: woundsHealed при ранах { 0, 0 } — порция не создаётся, урон свободный", () => {
+  const t = applyCharDamage(C(35), 2, { lock: { source: "flogging", until: "woundsHealed", wounds: { damage: 0, crit: 0 } } });
+  assert.deepEqual({ damage: t.damage, locks: t.locks }, { damage: 2, locks: [] }, "57: damage 2, locks [] (условие уже выполнено)");
+  assert.equal(recoverCharDamage(t, 1).damage, 1, "57: восстановление сразу");
 });
