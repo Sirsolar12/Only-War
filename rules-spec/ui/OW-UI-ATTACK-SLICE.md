@@ -72,9 +72,11 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
   - стандартная атака ближнего боя;
   - стандартная атака дальнего боя (одиночный выстрел);
   - короткая очередь (`semiAuto`) и длинная очередь (`fullAuto`);
+- зоны вторичных попаданий очереди по Таблице 8-2; сторону руки/ноги Мастер может переключить до защиты (D-016, п. 2.4а);
 - избегание: «Уклонение» или «Парирование» [Ц2], [Ц6]; ступени снимают попадания очереди [Ц7];
+- дополнительные ступени сверхъестественной характеристики в тестах атаки и избегания (D-019, `OW-CORE-UNNATURAL`);
 - урон каждого оставшегося попадания:
-  - бросок урона, замена кости ступенями (п. 2.5, ⚙️ A1);
+  - бросок урона; замена кости ступенями — у одного попадания атаки (D-032, п. 2.6, ⚙️ A1);
   - бронебойность, броня зоны, БВ;
   - праведный гнев;
   - запись в раны и критический урон [Ц5];
@@ -85,13 +87,13 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 **Не входит** (каждый пункт ведёт к фазе по `ROADMAP.md`):
 - остальные действия Таблицы 8-1 и учёт действий хода;
 - учёт реакций за раунд (⚙️ A2);
+- распределение попаданий очереди по нескольким целям: все попадания идут в одну выбранную цель (⚙️ A12);
 - прицеливание как действие: в диалоге есть только поле бонуса;
 - особенности оружия, включая «Надёжное», «Ненадёжное» и «Разрывное»;
 - боеприпасы-предметы, перезарядка как действие;
 - снятие осечки по правилам `OW-COMBAT-JAMS`;
 - товарищи и дубль (`OW-COMBAT-DOUBLES-COMRADE`);
 - укрытие, силовые поля, таланты;
-- ступени от сверхъестественных характеристик в тестах (⚙️ A3);
 - состояния и эффекты критов;
 - трекер боя, боевая панель, Active Effects;
 - импорт профилей, компендиумы.
@@ -100,7 +102,7 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 
 Все числовые поля задаются как `NumberField({ required: true, nullable: false, integer: true, initial })` (`FOUNDRY_V14_PITFALLS.md` §4, `DATA_MODEL.md` §3). Фабрики полей лежат в `system/module/data/fields.mjs`.
 
-**1.1 Актёр: `data/actor/base-actor.mjs` → `BaseActorData`.** От него наследуются `CharacterData` и `NpcData`; оба сохраняют поля `biography` и `notes`.
+**1.1 Актёр: `data/actor/base-actor.mjs` → `BaseActorData`** (новый файл). От него наследуются `CharacterData` и `NpcData` — классы в существующих заглушках `data/actor/character.mjs` и `data/actor/npc.mjs` переписываются; оба сохраняют поля `biography` и `notes`.
 
 | Поле | Схема | По умолчанию |
 |---|---|---|
@@ -110,13 +112,15 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 | `size` | int 1–10 (Таблица 5-6) | 4 |
 | `skills.dodge.rank`, `skills.parry.rank` | int 0–4 | 0 |
 
+Только у `NpcData` есть ещё поле `named` (`BooleanField`, по умолчанию `false`): важный или именной NPC либо NPC с «Печатью Судьбы». Оно нужно для настройки `righteousFuryScope = pcAndNamed` (D-035, [Ц4]).
+
 Производные значения (`prepareDerivedData` модели) не хранятся:
 - `c.total = characteristicTotal(c.base, c.advance, c.modifier)` (`OW-CHAR-ADVANCE`);
 - `c.bonus = unnaturalBonus(max(0, c.total), c.unnatural)` (`OW-CORE-UNNATURAL`).
 
 Схема умений временная, только для среза. В фазе 1 её заменяет `TypedObjectField` из `DATA_MODEL.md` §4.3, с миграцией.
 
-**1.2 Оружие: `data/item/weapon.mjs` → `WeaponData`.**
+**1.2 Оружие: `data/item/weapon.mjs` → `WeaponData`.** Классы `WeaponData` и `ArmourData` переезжают из `data/item/base-item.mjs` в собственные файлы; `GearData`, `TalentData`, `TraitData` остаются в `base-item.mjs`; `data/_module.mjs` импортирует новые файлы.
 
 | Поле | Схема | По умолчанию |
 |---|---|---|
@@ -162,9 +166,10 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 `ActorView`:
 - `id` — `actor.uuid`;
 - `isPC` — `type === 'character'`;
+- `named` — `system.named` у `npc`, `false` у `character`;
 - `ch` — итоговые `{ ws, bs, s, t, ag }` (`total`);
 - `bonus` — `{ ws, s, t, ag }` (`bonus` из п. 1.1);
-- `unnatural` — `{ t }`;
+- `unnatural` — `{ ws, bs, ag, t }` (поле `unnatural` характеристик);
 - `fatigue`, `size`, `wounds` — как в схеме (копия);
 - `skills` — `{ dodge, parry }`, ранги 0–4;
 - `armour` — список `{ ap, zones, type, layer }`. Берутся предметы `armour` с `equipped` и непустыми `locations`; `zones` — `locations` без повторов;
@@ -200,11 +205,12 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 
 **2.3 `checkAttack({ attacker, weapon, defender, input })`** возвращает `{ ok: true, range }` или `{ ok: false, code }`. Проверки идут строго по порядку, первая сработавшая даёт код:
 1. `input.action` не входит в `attackActions(weapon)` — `MODE`.
-2. `mode === 'ranged'` и `weapon.jammed` — `JAMMED`.
-3. Вовлечённость: `attackerEngaged = engagedWithTarget || engagedOther`.
-4. Только для `ranged`: `range = rangeBand({ distance, range: weapon.range, attackerEngaged, pistol: class === 'pistol' })`.
-5. Вызывается `attackPermission({ kind: mode, attackerEngaged, engagedWithTarget, pistol, band: range?.band })`. При `ok: false` возвращается его `code`: `NOT_ENGAGED`, `ENGAGED_RANGED` или `OUT_OF_RANGE`.
-6. Только для `ranged`: `cost = ammoCost({ weapon: { rof }, mode: single | burst | full }).cost`. Режим соответствует действию: `standardAttack` → `single`, `semiAuto` → `burst`, `fullAuto` → `full`. Если `clip.value < cost` — `NO_AMMO` (D-101 «а»).
+2. Только для `semiAuto` и `fullAuto`: `canUseAction(action, { weapon: { rof, heavy: class === 'heavy', braced } })` (ACTIONS п. 5). При `ok: false` возвращается его `code` — `REQUIREMENT` (очередь неустановленного тяжёлого оружия; грантов в срезе нет).
+3. `mode === 'ranged'` и `weapon.jammed` — `JAMMED`.
+4. Вовлечённость: `attackerEngaged = engagedWithTarget || engagedOther`.
+5. Только для `ranged`: `range = rangeBand({ distance, range: weapon.range, attackerEngaged, pistol: class === 'pistol' })`.
+6. Вызывается `attackPermission({ kind: mode, attackerEngaged, engagedWithTarget, pistol, band: range?.band })`. При `ok: false` возвращается его `code`: `NOT_ENGAGED`, `ENGAGED_RANGED` или `OUT_OF_RANGE`.
+7. Только для `ranged`: `cost = ammoCost({ weapon: { rof }, mode: single | burst | full }).cost`. Режим соответствует действию: `standardAttack` → `single`, `semiAuto` → `burst`, `fullAuto` → `full`. Если `clip.value < cost` — `NO_AMMO` (D-101 «а»).
 
 **2.4 `resolveAttack({ attacker, weapon, defender, input, roll, rng })`.** Здесь `roll` — к100 (1–100), `rng` — функция `() => [0, 1)` для стороны в `burstZones`. Шаги:
 1. Вызывается `checkAttack`; при `ok: false` его результат возвращается без изменений.
@@ -214,9 +220,9 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
    - `{ source: 'fatigue', value: fatigueModifier(attacker.fatigue) }`, если значение ≠ 0;
    - `{ source: 'other', value: otherModifier }`, если ≠ 0.
 3. Цель теста: `t = testTarget(attacker.ch[mode === 'melee' ? 'ws' : 'bs'], values)`; дальше используется `t.target` и `t.capped` [Ц1].
-4. Тест:
-   - очередь: `b = burstHits({ mode: semi | full, rof: rof.semi | rof.full, roll, target: t.target })`, затем `success = b.success`, `dos = b.dos`, `dof = null`, `hits = b.hits`;
-   - иначе: `r = resolveRolledTest(roll, t.target)`, затем `hits = actionHits('standardAttack', { mode, success, dos, hitMultiplier: 1, wsBonus: attacker.bonus.ws })`. Для `ranged` вместо `wsBonus` передаётся `rof: 1`.
+4. Тест. `X = attacker.unnatural[mode === 'melee' ? 'ws' : 'bs']` — сверхъестественность характеристики теста (D-019).
+   - очередь: `b = burstHits({ mode: semi | full, rof: rof.semi | rof.full, roll, target: t.target, dosBonus: ⌈X / 2⌉ })`, затем `success = b.success`, `dos = b.dos`, `dof = null`, `hits = b.hits`. Дополнительные ступени входят в `dos` и в число попаданий; `burstHits` добавляет `dosBonus` только к успешному тесту (D-019, `OW-COMBAT-BURST-HITS`);
+   - иначе: `r = applyUnnaturalDegrees(resolveRolledTest(roll, t.target), X)`, затем `hits = actionHits('standardAttack', { mode, success: r.success, dos: r.dos, hitMultiplier: 1, wsBonus: attacker.bonus.ws })`. Для `ranged` вместо `wsBonus` передаётся `rof: 1`.
 5. Осечка, только для `ranged`: `j = resolveJam({ roll, testSuccess: success, kind: action === 'standardAttack' ? 'single' : 'burst', weapon: { id: weapon.id } })`. Если `j.forcedMiss`, то `hits = 0`. Новое состояние оружия: `weaponJammed = weapon.jammed || j.jammed`.
 6. Зоны (только при `hits ≥ 1`):
    - `first = hitLocation({ roll })`;
@@ -232,6 +238,11 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 ```
 
 Здесь `jammed = j?.jammed ?? false`.
+
+**2.4а `switchSide(result, hitId)`** — переключение стороны вторичного попадания Мастером (D-016, `OW-COMBAT-BURST-HITS` «Сторона»).
+- Допустимо, только если `hitId` — попадание с номером `n ≥ 2` и его зона — рука или нога; иначе `RangeError`. Первое попадание (по Таблице 8-3) не переключается.
+- Новые зоны: `burstZones({ hits, first: hitList[0].zone, sideOverride })`, где `sideOverride[m]` для каждого попадания `m ≥ 2` в руку или ногу — его текущая сторона (`left` / `right`), а у попадания `n` — противоположная.
+- Выход — копия `result` с новым `hitList`: `hitId` и прочие поля не меняются, у остальных попаданий зоны прежние. Вход не мутируется.
 
 **2.5 Избегание.**
 - `evasionAttack(result, attackerId, weaponId)` строит вход атаки `OW-COMBAT-EVASION` п. 0:
@@ -255,28 +266,32 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
   1. Если `evasionChoices(...)[choice.skill].allowed === false`, возвращается `{ ok: false, reason }`.
   2. Внешний модификатор усталости: `external = fatigueModifier(defender.fatigue) ≠ 0 ? [{ source: 'fatigue', value }] : []`.
   3. `et = evasionTarget(atk, def, choice, external)`.
-  4. `test = evasionTest(et.value, roll, autoFail)`, где `autoFail` — `options.dodge.autoFail === true` при уклонении.
-  5. `a = applyEvasion(atk, def, choice, test)`. Снимаемые попадания выбирает правило по умолчанию модуля (`removeIds` не передаётся).
-  6. Выход: `{ ok: true, skill, weaponId, target: et.value, modifiers: et.modifiers, roll, success, dos, negatedIds: a.negatedIds, remainingIds: a.remainingIds }` [Ц2], [Ц7].
+  4. `t0 = evasionTest(et.value, roll, autoFail)`, где `autoFail` — `options.dodge.autoFail === true` при уклонении.
+  5. Сверхъестественные ступени (D-019): `test = applyUnnaturalDegrees({ ...t0, extra: t0.success ? t0.dos − 1 : 0 }, X)`, где `X = defender.unnatural[choice.skill === 'dodge' ? 'ag' : 'ws']`. Провал не меняется. Готовый `{ success, dos }` — допустимый вход `applyEvasion` (EVASION п. 3).
+  6. `a = applyEvasion(atk, def, choice, test)`. Снимаемые попадания выбирает правило по умолчанию модуля (`removeIds` не передаётся).
+  7. Выход: `{ ok: true, skill, weaponId, target: et.value, modifiers: et.modifiers, roll, success: test.success, dos: test.dos, negatedIds: a.negatedIds, remainingIds: a.remainingIds }` [Ц2], [Ц7].
 
 **2.6 `resolveDamage({ result, weapon, attacker, defender, hitIds, rolls, furyScope })`.**
 
 Вход:
 - `hitIds` — оставшиеся попадания в порядке `hitList`;
-- `rolls[hitId]` — `{ dice: number[] (weapon.damage.n значений к10, 1–10), critD10: 1–10 }`;
+- `rolls[hitId]` — `{ dice: number[] (weapon.damage.n значений к10, 1–10), critD10: 1–10 }` — обязательно для **каждого** `hitId`, даже если гнев не сработает;
 - `furyScope` — `all` | `pcAndNamed`.
 
-Состояние `w` начинается с `defender.wounds`. Для каждого `hitId` по порядку:
-1. `zone` берётся из `hitList`. `ranged = result.mode === 'ranged'`. `testMode`: для `standardAttack` — `single`, иначе `semi` | `full`.
-2. `q = resolveHit({ profile: { n, s }, rolls: dice, ranged, aimApplied: result.aim > 0, mode: testMode, dos: result.dos, hit: true, t: defender.ch.t, ut: defender.unnatural.t })`. Без «Точного» `q.faces[i]` соответствует `q.dice[i]`.
-3. Замена кости ступенями [Ц3], ⚙️ A1:
-   - кандидаты — индексы `i`, для которых `replacedDieValue({ dos, pool: q.dicePools[i], primitive: q.primitive, proven: q.proven }) > q.dice[i]` и при этом грань не вызывает гнев (не `q.faces[i].furyEligible && q.faces[i].face ≥ 10`);
-   - `replaceIndex` — кандидат с наименьшим `q.dice[i]`, при равенстве — с меньшим индексом;
-   - если кандидатов нет, `replaceIndex = null`.
-4. `raw = rawDamage({ dice: q.dice, flat, addSb: mode === 'melee', sb: attacker.bonus.s, dos, replaceIndex, dicePools: q.dicePools, primitive: q.primitive, proven: q.proven }).raw`.
+Общие значения: `ranged = result.mode === 'ranged'`; `testMode` — `single` для `standardAttack`, иначе `semi` | `full`; `dos = result.dos`.
+
+**Проход 1 — кости и выбор замены.** Для каждого `hitId`:
+1. `zone` — из `hitList`.
+2. `q[hitId] = resolveHit({ profile: { n, s }, rolls: dice, ranged, aimApplied: result.aim > 0, mode: testMode, dos, hit: true, t: defender.ch.t, ut: defender.unnatural.t })`. Без «Точного» `q.faces[i]` соответствует `q.dice[i]`.
+3. Для каждого индекса `i` кости: `v = replacedDieValue({ dos, pool: q.dicePools[i], primitive: q.primitive, proven: q.proven })`. Кандидат — пара `(hitId, i)` с `v > q.dice[i]`.
+
+Замену получает **не больше одного** кандидата на всю атаку (D-032) [Ц3], ⚙️ A1. Для каждого кандидата считается `dealt` его попадания с заменой и без (шаги 4–6 прохода 2; на `dealt` других попаданий замена не влияет). Выбирается кандидат с наибольшим приростом `dealt`; при равенстве — с наибольшим приростом `raw`; далее — более раннее попадание, затем меньший `i`. Если кандидатов нет, замены нет. Грань с «10» тоже может быть заменена, если это выгодно: гнев от этого не теряется (шаг 7, D-031).
+
+**Проход 2 — урон.** Состояние `w` начинается с `defender.wounds`. Для каждого `hitId` по порядку `hitIds`:
+4. `replaceIndex` — выбранный `i`, если это попадание выбрано на проходе 1, иначе `null`. `raw = rawDamage({ dice: q.dice, flat, addSb: mode === 'melee', sb: attacker.bonus.s, dos, replaceIndex, dicePools: q.dicePools, primitive: q.primitive, proven: q.proven }).raw`.
 5. Бронебойность: `p = hitPenetration({ profile: { table: weapon.pen }, dos, target: { halvePen: false, zoneViscous: false } })`. Затем `hit = { penCover: p.cover, penArmour: p.armour, penArmourNoViscous: p.armourNoViscous, ranged }` — стык из `tests/scenarios/ranged.test.mjs`.
 6. `a = resolveArmourHit({ zone, raw, tb: q.tb, hit, pieces: defender.armour, wearer: { isPC: defender.isPC } })`. Броню не меняет (износа и коррозии в срезе нет).
-7. Праведный гнев: `fury = resolveFury({ success: true, faces: q.faces без элемента replaceIndex (D-031), dealt: a.dealtTotal, scope: furyScope, attacker: { isPC: attacker.isPC }, critRolls: [ceil(critD10 / 2)] })` [Ц4], D-014.
+7. Праведный гнев: `fury = resolveFury({ success: true, faces: q.faces, dealt: a.dealtTotal, scope: furyScope, attacker: { isPC: attacker.isPC, named: attacker.named }, critRolls: [⌈critD10 / 2⌉] })` [Ц4], D-014, D-035. Передаются **все** выпавшие грани, включая грань заменённой кости: гнев определяется по выпавшим граням, число ступеней гранью не является (D-031).
 8. Запись урона: `hd = resolveHitDamage({ wounds: w, n: fury.write, attack: { kind: mode, damageType: weapon.damage.type, zone } })`, затем `w = hd.wounds` [Ц5].
 9. Эффект гнева: `furyEffect = fury.critRoll === null ? null : critTable({ damageType, zone, total: fury.critRoll })`.
 10. Запись попадания:
@@ -289,7 +304,7 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 
 Выход: `{ hits, woundsBefore: defender.wounds, woundsAfter: w }`.
 
-**2.7 `critText({ tableId, row })`** возвращает `{ title, text }`. Данные берутся из `data/tables/<tableId>.mjs`: строка, у которой `rows[k][0] === String(row)`. Поддерживаются все таблицы, которые может вернуть `critTable` (8-6…8-21). Если таблица или строка не найдена — `RangeError`.
+**2.7 `critText({ tableId, row })`** возвращает `{ title, text }`. Данные берутся из `data/tables/<tableId>.mjs`: строка, у которой `rows[k][0]` равна метке `label = row ≥ 10 ? '10+' : String(row)`. Последняя строка таблиц крит. эффектов в данных и в книге помечена `10+`, а `critTable` нормирует накопленный критический урон 10 и больше до `row: 10`. Поддерживаются все таблицы, которые может вернуть `critTable`: 8-7…8-22 (8-6 — таблица снижения характеристик, не таблица эффектов). Таблица вне этого набора или строка не найдена — `RangeError`.
 
 **2.8 `canUndo({ current, after })`** возвращает `true`, когда `current` и `after` совпадают по `max`, `damage` и `crit`.
 
@@ -303,7 +318,7 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 3. Если `attackActions` вернул пустой список — предупреждение и выход.
 4. Диалог `DialogV2` (`applications/dialogs/attack-dialog.mjs`) с полями `AttackInput`:
    - `action` — список из `attackActions`;
-   - `distance` — только для дальнего боя. По умолчанию равна расстоянию между токенами (`canvas.grid.measurePath`), если оба токена на текущей сцене; иначе поле пустое и обязательное (⚙️ A6);
+   - `distance` — только для дальнего боя. По умолчанию равна расстоянию между токенами (`canvas.grid.measurePath`), если оба токена на текущей сцене; иначе поле пустое и обязательное (⚙️ A6). `canvas.grid.measurePath` и `game.user.targets` (п. 3.1, шаг 2) исполнитель сверяет с исходниками установленной v14 так же, как `CONFIG.Dice.randomUniform` (шаг 6);
    - `aim` — 0 / +10 / +20;
    - `braced` — только для класса `heavy`;
    - `engagedWithTarget` — по умолчанию отмечено для ближнего боя;
@@ -312,7 +327,7 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 
    Отмена диалога — выход без последствий.
 5. Вызывается `checkAttack`. При отказе — `ui.notifications.warn` с локализованным кодом; броска нет, боезапас не меняется.
-6. Бросок: `roll = await new Roll('1d100').evaluate()`, `rng = () => CONFIG.Dice.randomUniform()`. Затем `resolveAttack`.
+6. Бросок: `roll = await new Roll('1d100').evaluate()`, `rng = () => CONFIG.Dice.randomUniform()`. Затем `resolveAttack`. `CONFIG.Dice.randomUniform` в `FOUNDRY_V14_PITFALLS.md` не описан: исполнитель проверяет его по исходникам установленной v14 (§1 документа); если API другой — берётся равномерный генератор ядра v14, а замена указывается в отчёте задачи.
 7. Только для дальнего боя: `item.update({ 'system.clip.value': clipAfter, 'system.jammed': weaponJammed })`.
 8. Создаётся сообщение `ChatMessage.create({ speaker, rolls: [roll], content, flags })`:
    - `content` — `templates/chat/attack.hbs`;
@@ -329,7 +344,8 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 
    Набор кнопок:
    - «Уклонение» (`ow-dodge`) и «Парирование» (`ow-parry`) — по `evasionChoices`, вычисленному при отрисовке по текущему `ActorView` цели. Запрещённая кнопка не показывается;
-   - «Без защиты» (`ow-take`) — всегда.
+   - «Без защиты» (`ow-take`) — всегда;
+   - «⇄» (`ow-side`, `data-hit-id`) у каждого вторичного попадания (`n ≥ 2`) в руку или ногу — **только Мастеру**. По клику Мастер локально применяет `switchSide` (п. 2.4а), обновляет флаг `result` и перерисовывает `content`; запрос через сокет не нужен. После начала защиты (`state ≠ 'awaitingDefence'`) кнопки нет: зоны фиксируются до избегания и урона.
 2. При парировании с несколькими оружиями ближнего боя открывается `DialogV2` выбора оружия; с одним оружием оно выбирается сразу.
 3. Запрос `{ action: 'defence', messageId, userId, choice }`, где `choice` — `{ skill: 'dodge' }`, `{ skill: 'parry', weaponId }` или `{ skill: null }`:
    - если текущий пользователь — `game.user.isActiveGM`, запрос обрабатывается локально;
@@ -364,7 +380,7 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
   damageMessageId: null | string }
 ```
 
-`attacker` и `weapon` — снимки на момент атаки: от них считаются БС и класс оружия при уроне.
+`attacker` и `weapon` — снимки на момент атаки: от них считаются БС и класс оружия при уроне. `result` после переключения стороны (п. 2.4а) хранит уже новые зоны.
 
 Урон:
 
@@ -378,10 +394,10 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
   - все слагаемые модификаторов и пометка «предел ±60», если `capped`;
   - цель теста, бросок, успех или провал, ступени;
   - «осечка», если `jammed`;
-  - число попаданий и зоны;
+  - число попаданий и зоны; у вторичных попаданий в руку или ногу — кнопка «⇄» для Мастера до защиты (п. 3.2);
   - после защиты — навык, цель, бросок, ступени, снятые попадания.
 - Карточка урона: по каждому попаданию —
-  - зона, кости (заменённая отмечена), сырой урон, ББ, БВ, итоговый урон;
+  - зона, кости (заменённая отмечена — одна на всю атаку), сырой урон, ББ, БВ, итоговый урон;
   - «Праведный гнев» с записанным числом;
   - раны до и после, добавленный критический урон;
   - для `critEffect` и `furyEffect` — заголовок и текст строки по `critText`;
@@ -398,7 +414,8 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
   - характеристики: `base`, `advance`, `modifier`, `unnatural` (ввод), `total` и `bonus` (только чтение);
   - раны `max`, `damage`, `crit`; усталость; размер;
   - ранги «Уклонения» и «Парирования»;
-  - список оружия: профиль одной строкой, `clip`, флажок `jammed`, кнопки «Атаковать», «Перезарядить» (`clip.value = clip.max`, ⚙️ A8), «Открыть», «Удалить»;
+  - только у `npc` — флажок «Важный NPC» (`named`);
+  - список оружия: профиль одной строкой, `clip`, флажок `jammed`, кнопки «Атаковать», «Перезарядить» (`clip.value = clip.max`, ⚙️ A8), «Открыть», «Удалить». Флажок `jammed` и «Перезарядить» подписаны как ручные отладочные операции Мастера (⚙️ A7, A8), а не как действия по правилам;
   - список брони: `ap`, зоны, флажок `equipped`, кнопки «Открыть», «Удалить»;
   - кнопки «Новое оружие» и «Новая броня».
 
@@ -412,10 +429,10 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 
 Юнит-тесты чистого модуля `attack-slice.mjs` — в `tests/automation/attack-slice.test.mjs`, в названиях тестов упоминается `OW-UI-ATTACK-SLICE`.
 
-Фикстуры:
-- **Стрелок С** (`isPC: true`): ББ 40, ДБ 35, С 35 (БС 3), В 30, Лв 35; бонусы `{ ws: 4, s: 3, t: 3, ag: 3 }`; усталость 0.
+Фикстуры. Общие умолчания `ActorView`, если в фикстуре или кейсе не сказано иное: `named false`, `unnatural { ws: 0, bs: 0, ag: 0, t: 0 }`, `fatigue 0`, `size 4`, `wounds { max: 10, damage: 0, crit: 0 }`, `skills { dodge: 0, parry: 0 }`, `armour []`, `meleeWeapons []`. Умолчания `WeaponView`: `jammed false`, `pen` — «ББ» фикстуры, `clip.max = clip.value`. `id` — латинская буква фикстуры: актёры `'S'`, `'C'`; оружие `'L'`, `'A'`, `'M'`, `'P'`, `'T'`, `'K'`. «С, ДБ 50» и подобное — фикстура с одним изменённым полем (`ch.bs = 50`; бонус пересчитывается, только если сказано).
+- **Стрелок С** (`isPC: true`): ББ 40, ДБ 35, С 35 (БС 3), В 30, Лв 35; бонусы `{ ws: 4, s: 3, t: 3, ag: 3 }`.
 - **Цель Ц** (`isPC: false`):
-  - Лв 40, ББ 35, В 30 (БВ 3), `unnatural.t` 0, размер 4;
+  - ББ 35, ДБ 30, С 30, В 30 (БВ 3), Лв 40; бонусы `{ ws: 3, s: 3, t: 3, ag: 4 }`;
   - раны `{ max: 10, damage: 0, crit: 0 }`;
   - «Уклонение» 1, «Парирование» 1;
   - броня — флак `{ ap: 4, zones: ['body'], type: 'flak', layer: 0 }`;
@@ -424,7 +441,8 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 - **Автомат А:** `basic`, 90, `{ true, 3, 10 }`, `{ 1, 10, 3, 'impact' }`, ББ 0, 30/30.
 - **Меч М:** `melee`, 0, `{ false, 0, 0 }`, `{ 1, 10, 0, 'rending' }`, ББ 0, 0/0.
 - **Лазпистолет П:** `pistol`, 30, `{ true, 2, 0 }`, `{ 1, 10, 2, 'energy' }`, ББ 0, 30/30.
-- **Тяжёлый стаббер Т:** `heavy`, 120, `{ false, 0, 10 }`, `{ 1, 10, 4, 'impact' }`, ББ 3, 200/200.
+- **Тяжёлый стаббер Т:** `heavy`, 120, `{ false, 0, 10 }`, `{ 1, 10, 4, 'impact' }`, ББ 3, 200/200. **Т′** — Т с `rof { true, 3, 10 }` (условный профиль для проверки требований).
+- **Кинжал К:** `melee`, 0, `{ false, 0, 0 }`, `{ 1, 5, 0, 'rending' }`, ББ 0, 0/0 (кость к5 — к10, делённая пополам с округлением вверх).
 
 Ввод по умолчанию: `aim 0`, `braced false`, `engagedWithTarget false`, `engagedOther false`, `otherModifier 0`.
 
@@ -432,39 +450,51 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 |---|---|---|---|
 | 1 | С, Л, `standardAttack`, дистанция 50, бросок 14 | `modifiers [{action, +10}]`, цель 45, успех, `dos 4`, `hits 1`, `hitList [{h1, body}]`, `ammoSpent 1`, `clipAfter 59`, `jammed false` | [Ц1]; ACTIONS п. 4; CIRCUMSTANCES п. 1 (50 из 100 — обычная, 0); HIT-LOCATION (14 → 41 → торс) |
 | 2 | Урон кейса 1, `dice [8]`, `critD10 1` | замены нет (4 < 8), `raw 11`, `tb 3`, `dealt 4` (11 − 3 − 4), гнева нет, раны 0 → 4 | DAMAGE, ARMOUR; пример книги «07 Атака» (11 − 3 − 4 = 4) |
-| 3 | С, Л, `standardAttack`, бросок 60 | провал, `hits 0`, `hitList []`, `clipAfter 59` (списание при любом исходе), `checkAttack` выдаёт `ok` | [Ц1]; AMMO D-101 «г» |
-| 4 | Стрелок с ДБ 90, Л, `standardAttack`, бросок 96 | цель 100, успех `dos 1`, `jammed true`, `weaponJammed true`, `hits 0`, `clipAfter 59` | JAMS (одиночный 96–00, осечка — промах) |
-| 5 | Л с `jammed: true`, `standardAttack` | `{ ok: false, code: 'JAMMED' }`, без броска и списания | п. 2.3.2 |
+| 3 | С, Л, `standardAttack`, дистанция 50, бросок 60 | цель 45, провал, `dof 2`, `hits 0`, `hitList []`, `clipAfter 59` (списание при любом исходе), `checkAttack` выдаёт `ok` | [Ц1]; AMMO D-101 «г» |
+| 4 | С с ДБ 90, Л, `standardAttack`, дистанция 50, бросок 96 | цель 100, успех `dos 1`, `jammed true`, `weaponJammed true`, `hits 0`, `clipAfter 59` | JAMS (одиночный 96–00, осечка — промах) |
+| 5 | С, Л с `jammed: true`, `standardAttack`, дистанция 50, бросок 14 | `{ ok: false, code: 'JAMMED' }`, без броска и списания | п. 2.3, шаг 3 |
 | 6 | С, ДБ 50, А, `semiAuto`, дистанция 50, бросок 14, `rng () => 0.9` | `modifiers [{action, 0}]` (сумма 0), цель 50, `dos 4`, `hits 2`, зоны `[body, body]`, `ammoSpent 3`, `clipAfter 27` | BURST-HITS (1 + ⌊(4 − 1) / 2⌋ = 2); Таблица 8-2 |
 | 7 | С, ДБ 50, А, `fullAuto`, дистанция 50, бросок 14, `rng () => 0.1` | `modifiers [{action, −10}]`, цель 40, `dos 3`, `hits 3`, зоны `[body, body, leftArm]`, `ammoSpent 10`, `clipAfter 20` | BURST-HITS (по попаданию на ступень); Таблица 8-2, D-016 |
 | 8 | Избегание после кейса 7: Ц, уклонение, бросок 35 | цель 40, `dos 1`, `negatedIds [h3]`, `remainingIds [h1, h2]` | [Ц7]; EVASION п. 3 |
 | 9 | Как 8, бросок 15 | `dos 3`, сняты `[h1, h2, h3]`, `remainingIds []`; урона нет | [Ц7] |
 | 10 | Как 8, бросок 41 | провал, `negatedIds []`, остаются все три | [Ц2] |
-| 11 | Урон после кейса 8 (`dos 3`): `h1 dice [5]`, `h2 dice [10]`, `critD10` у `h2` — 7 | `h1`: `raw 8`, `dealt 1`, раны 0 → 1. `h2`: `raw 13`, `dealt 6`, гнев, `critRoll 4` (⌈7 / 2⌉), `furyEffect { table-8-16, 4 }`, раны 1 → 7. `woundsAfter { 10, 7, 0 }` | RIGHTEOUS-FURY, D-014; CRITICAL (ударный, торс) |
+| 11 | Урон после кейса 8 (`dos 3`): `h1 { dice [5], critD10 3 }`, `h2 { dice [10], critD10 7 }` | замены нет (3 меньше обеих костей). `h1`: `raw 8`, `dealt 1`, гнева нет, раны 0 → 1. `h2`: `raw 13`, `dealt 6`, гнев, `critRoll 4` (⌈7 / 2⌉), `furyEffect { table-8-16, 4 }`, раны 1 → 7. `woundsAfter { 10, 7, 0 }` | RIGHTEOUS-FURY, D-014; CRITICAL (ударный, торс) |
 | 12 | С, М, `standardAttack`, `engagedWithTarget true`, бросок 32 | цель 50, `dos 2`, `hits 1`, зона `leftArm` (32 → 23), `ammoSpent null` | ACTIONS; HIT-LOCATION |
-| 13 | Урон кейса 12, `dice [6]` | замены нет, `raw 9` (6 + 0 + БС 3), брони на руке нет, `dealt 6`, раны 0 → 6 | «07 Атака» шаг 4 (бонус Силы в ближнем бою); D-035 |
+| 13 | Урон кейса 12, `dice [6]`, `critD10 2` | замены нет (2 < 6), `raw 9` (6 + 0 + БС 3), брони на руке нет, `dealt 6`, гнева нет, раны 0 → 6 | «07 Атака» шаг 4 (бонус Силы в ближнем бою); D-035 |
 | 14 | Парирование после кейса 12: ножом, бросок 20 | `evasionChoices.parry.allowed true`, цель 35, `dos 2`, снято `[h1]`; урона нет | [Ц6]; EVASION |
 | 15 | `evasionChoices` после кейса 1 (дальняя атака) | `dodge.allowed true`, `parry { allowed: false, reason: 'RANGED' }` | [Ц6] |
-| 16 | Замена: кейс 1 по Ц без брони, `dice [2]` | `replaceIndex 0`, `raw 7` (4 + 3), `dealt 4`; гнева нет (заменённая грань не учитывается) | [Ц3]; D-031; ⚙️ A1 |
-| 17 | Кейс 1 с `dice [10]` по Ц без брони | замены нет (у грани 10 гнев), `raw 13`, `dealt 10`, гнев, `critRoll` по `critD10` | ⚙️ A1; RIGHTEOUS-FURY |
-| 18 | С, П, `standardAttack`, дистанция 10, бросок 14; Ц с В 40 (БВ 4) и карапасом `ap 8` на торс; `dice [10]` | `modifiers [{action, +10}, {range, +10}]` (короткая: 10 < 15), цель 55, `dos 5`; `raw 12`, `dealt 0`, гнев: `write 1`, `furyEffect null`, раны 0 → 1 | RIGHTEOUS-FURY (гнев без пробития — 1 урон, без таблицы); CIRCUMSTANCES п. 1 |
-| 19 | Урон Л по Ц с ранами `{ 10, 8, 0 }`, торс, `dos 4`, `dice [9]` | `raw 12`, `dealt 5`, `normal 2`, `critAdded 3`, `critEffect { table-8-8, 3 }`, `woundsAfter { 10, 10, 3 }` | [Ц5]; D-019; CRITICAL |
+| 16 | Замена: кейс 1 по Ц без брони, `dice [2]`, `critD10 1` | `replaceIndex 0`, `raw 7` (4 + 3), `dealt 4`; гнева нет (выпала грань 2) | [Ц3]; D-031, D-032; ⚙️ A1 |
+| 17 | Кейс 1 с `dice [10]`, `critD10 5` по Ц без брони | замены нет (4 < 10), `raw 13`, `dealt 10`, гнев, `write 10`, `critRoll 3` (⌈5 / 2⌉), `furyEffect { table-8-8, 3 }`, `critEffect null`, раны 0 → 10 | RIGHTEOUS-FURY, D-014; CRITICAL (энергетический, торс) |
+| 18 | С, П, `standardAttack`, дистанция 10, бросок 14; Ц с В 40 (БВ 4, `bonus.t 4`) и карапасом `{ ap: 8, zones: ['body'], type: 'carapace', layer: 0 }` вместо флака; `dice [10]`, `critD10 6` | `modifiers [{action, +10}, {range, +10}]` (короткая: 10 < 15), цель 55, `dos 5`; замены нет; `raw 12`, `dealt 0`, гнев: `write 1`, `furyEffect null`, раны 0 → 1 | RIGHTEOUS-FURY (гнев без пробития — 1 урон, без таблицы); CIRCUMSTANCES п. 1 |
+| 19 | Урон Л по Ц с ранами `{ 10, 8, 0 }`: `result { mode: 'ranged', action: 'standardAttack', aim: 0, dos: 4, hitList: [{ h1, body }] }`, `dice [9]`, `critD10 1` | `raw 12`, `dealt 5`, `normal 2`, `critAdded 3`, `critEffect { table-8-8, 3 }`, `woundsAfter { 10, 10, 3 }` | [Ц5]; D-019; CRITICAL |
 | 20 | `critText({ table-8-8, 3 })` | `title` — заголовок «Таблица 8-8 «Эффекты энергетического критического урона в торс»», `text` — текст строки «3» модуля таблицы | п. 2.7 |
 | 21 | Отказы `checkAttack`: М без вовлечённости; Л с `engagedOther true`; П с `engagedWithTarget true`, дистанция 1; Л на 450 м; А с обоймой 2 и `semiAuto`; Л и `fullAuto` | `NOT_ENGAGED`; `ENGAGED_RANGED`; `ok`; `OUT_OF_RANGE`; `NO_AMMO`; `MODE` | CIRCUMSTANCES п. 2; AMMO; п. 2.2 |
 | 22 | П в ближнем бою (дистанция 1, `engagedWithTarget true`), бросок 14 | модификатора дистанции нет: `modifiers [{action, +10}]` | CIRCUMSTANCES п. 1 (`pistolInMelee`) |
 | 23 | С с усталостью 1, Л, дистанция 50 | в `modifiers` есть `{fatigue, −10}`, цель 35 | FATIGUE |
-| 24 | С, ДБ 50, Т, `fullAuto`, дистанция 100 (обычная), `braced false` / `true` | `[{action, −10}, {heavyUnbraced, −30}]` / `[{action, −10}]` | ACTIONS п. 4 |
+| 24 | С, ДБ 50, Т, `fullAuto`, дистанция 100 (обычная), бросок 14, `braced false` / `true` | `{ ok: false, code: 'REQUIREMENT' }` — без броска, `clip` не меняется / `modifiers [{action, −10}]`, цель 40 | ACTIONS п. 4, п. 5 (очередь тяжёлого оружия — только установленного) |
 | 25 | С, Л, дистанция 2, `aim 20`, `otherModifier 20` | слагаемые +10, +20, +30 (в упор), +20; `raw 80`, `capped true`, цель 95 (35 + 60) | OW-CORE-DIFFICULTY (предел ±60) |
 | 26 | Ц размера 5, Л, дистанция 50 | есть `{size, +10}` | CIRCUMSTANCES п. 4 (Таблица 5-6) |
 | 27 | `attackActions`: Л; А; Т; М; `thrown` | `[standardAttack, semiAuto]`; `[standardAttack, semiAuto, fullAuto]`; `[fullAuto]`; `[standardAttack]`; `[]` | п. 2.2 |
-| 28 | `furyScope 'pcAndNamed'`, атакующий `isPC: false`, `dice [10]`, `dealt 6` | гнева нет, `write 6`, `furyEffect null`. С `isPC: true` — гнев | [Ц4]; D-035 |
+| 28 | `furyScope 'pcAndNamed'`; урон Л по Ц: `result` как в кейсе 19, раны `{ 10, 0, 0 }`, `dice [10]`, `critD10 3`; атакующий — С с `isPC false, named false` / `isPC false, named true` / `isPC true` | безымянный NPC: `dealt 6`, гнева нет, `write 6`, `furyEffect null`. Важный NPC и ИП: гнев, `write 6`, `furyEffect { table-8-8, 2 }` | [Ц4]; D-035 |
 | 29 | `canUndo`: `current` равен `after`; `current.damage` отличается | `true`; `false` | п. 2.8 |
+| 30 | Одна замена на атаку: урон после кейса 7 без защиты (`dos 3`, зоны `[body, body, leftArm]`), `h1 { dice [1] }`, `h2 { dice [2] }`, `h3 { dice [2] }`, у всех `critD10 1` | кандидаты: `h1` (+2 к `raw`, +0 к `dealt`), `h2` (+1, +0), `h3` (+1, +1). Замена только у `h3`: `replaceIndex` `null` / `null` / `0`. `h1`: `raw 4`, `dealt 0`; `h2`: `raw 5`, `dealt 0`; `h3`: `raw 6`, брони на руке нет, `dealt 3`. `woundsAfter { 10, 3, 0 }` | [Ц3]; D-032; ⚙️ A1 |
+| 31 | Замена грани 10 у к5: С с ББ 70, К, `standardAttack`, `engagedWithTarget true`, бросок 14; урон `dice [10]`, `critD10 5` | цель 80, `dos 7`, зона `body`. Кость к5 = 5, замена выгодна (7 > 5): `replaceIndex 0`, `raw 10` (7 + 0 + БС 3), `dealt 3` (10 − 3 − 4). Гнев сохраняется (выпала грань 10): `write 3`, `critRoll 3`, `furyEffect { table-8-20, 3 }`; раны 0 → 3 | [Ц3]; D-031; RIGHTEOUS-FURY |
+| 32 | С, ДБ 50, Т′, `standardAttack`, дистанция 100, бросок 14, `braced false` | `modifiers [{action, +10}, {heavyUnbraced, −30}]`, цель 30, `dos 2`, `hits 1`, `clipAfter 199` | ACTIONS п. 4 (одиночный выстрел без установки — −30) |
+| 33 | С, ДБ 50, Т′, `semiAuto`, дистанция 100, `braced false`; то же с `jammed: true` | `checkAttack` и `resolveAttack` — `{ ok: false, code: 'REQUIREMENT' }` в обоих случаях (требование проверяется раньше осечки); броска и списания нет | ACTIONS п. 5; п. 2.3, шаг 2 |
+| 34 | Накопленный крит ≥ 10: урон Л по Ц с ранами `{ 10, 10, 8 }`, `result` как в кейсе 19, `dice [9]`, `critD10 1`; затем `critText(critEffect)` | `raw 12`, `dealt 5`, `normal 0`, `critAdded 5`, `woundsAfter { 10, 10, 13 }`, `critEffect { table-8-8, 10 }`; `critText` берёт строку `10+` таблицы 8-8 | [Ц5]; CRITICAL; п. 2.7 |
+| 35 | Резаный урон в ногу: `result { mode: 'melee', action: 'standardAttack', aim: 0, dos: 2, hitList: [{ h1, rightLeg }] }`, С, М, Ц с ранами `{ 10, 9, 0 }`, `dice [7]`, `critD10 1`; затем `critText(critEffect)` | `raw 10` (7 + 0 + БС 3), брони на ноге нет, `dealt 7`, `normal 1`, `critAdded 6`, `critEffect { table-8-22, 6 }`; `title` — «Таблица 8-22 «Эффекты резаного критического урона в ногу»», `text` — строка «6» | CRITICAL; п. 2.7 |
+| 36 | `critText({ table-8-6, 1 })`; `critText({ table-8-8, 0 })` | `RangeError`; `RangeError` | п. 2.7 |
+| 37 | Сверхъестественность в атаке: С с `unnatural.bs 3`, Л, дистанция 50, бросок 14; то же, бросок 60 | цель 45 (X цель не меняет), `dos 6` (4 + ⌈3 / 2⌉); при броске 60 — провал, `dof 2` без изменений | D-019; OW-CORE-UNNATURAL |
+| 38 | Сверхъестественность в очереди: С с ДБ 50 и `unnatural.bs 2`, А, `semiAuto`, дистанция 50, бросок 35, `rng () => 0.9`; то же без `unnatural` | `dos 3`, `hits 2`, зоны `[body, body]`; без `unnatural` — `dos 2`, `hits 1` | D-019; BURST-HITS (`dosBonus`) |
+| 39 | Сверхъестественность в избегании: после кейса 7 Ц с `unnatural.ag 2`, уклонение, бросок 35; то же, бросок 41 | цель 40, `dos 2` (1 + 1), `negatedIds [h2, h3]`, `remainingIds [h1]`; при броске 41 — провал, сняты `[]` | D-019; [Ц7]; EVASION п. 3 |
+| 40 | `switchSide` после кейса 7: `h3`; затем `h1` и `h2` | зоны `[body, body, rightArm]`, `hitId` те же, исходный `result` не изменён; для `h1` (первое попадание) и `h2` (торс) — `RangeError` | D-016; п. 2.4а |
 
 **Тесты слоя Foundry** (без запуска Foundry, с подменой глобальных объектов, как в `tests/system-init.test.mjs`):
 - **модели:** ключи схем из п. 1;
 - **производные:** при `base 35, advance 2, modifier −5, unnatural 1` получается `total 40, bonus 5`;
 - **виды:** `sliceView` и `weaponView` по подставным документам: неэкипированная броня и броня без зон не попадают в `armour`;
 - **инициализация:** `init` регистрирует классы документов, листы, настройку `righteousFuryScope`;
+- **модели:** у `NpcData` есть `named`, у `CharacterData` — нет; `sliceView` даёт `named` по п. 2.1;
 - **сокет:** `handleDefence` игнорирует сообщение с `state !== 'awaitingDefence'` и запрос пользователя без прав (подставные `game.messages` и `fromUuid`).
 
 ## Ручная проверка в Foundry v14 (пользователь, в конце среза — D-144 «д»)
@@ -478,11 +508,12 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 7. Под игроком Культиста (или Мастером) — кнопки «Уклонение» и «Без защиты»; «Парирования» против стрельбы нет. Игрок без прав кнопок не видит.
 8. «Без защиты» — карточка урона; раны Культиста изменились на «итог»; повторный клик по кнопкам атаки ничего не делает.
 9. «Отменить» (Мастер) возвращает раны; повторно кнопки нет. Если раны изменить вручную до отмены — предупреждение, раны не меняются.
-10. Короткая и длинная очередь автоматом: несколько зон; уклонение снимает попадания по ступеням; урон только по оставшимся.
+10. Короткая и длинная очередь автоматом: несколько зон; Мастер кнопкой «⇄» меняет сторону вторичного попадания в руку или ногу, игрок этой кнопки не видит; уклонение снимает попадания по ступеням; урон только по оставшимся; заменённая кость отмечена не больше чем у одного попадания.
 11. Ближний бой мечом с отметкой «вовлечён»: кнопка «Парирование» есть; без отметки — отказ «не вовлечён».
 12. Выстрел из заклинившего оружия — отказ; снятие флажка «Заклинило» на листе возвращает оружие.
 13. Игрок-владелец Культиста нажимает «Уклонение», когда Мастер в сети, — всё проходит; без Мастера — предупреждение.
-14. Настройка «Праведный гнев: только ИП и важные NPC» — у NPC-атакующего гнева нет.
+14. Настройка «Праведный гнев: только ИП и важные NPC» — у обычного NPC-атакующего гнева нет; после отметки «Важный NPC» (`named`) на листе NPC гнев есть.
+15. Тяжёлый стаббер без отметки «Установлено» — длинная очередь отклоняется, обойма не меняется.
 
 ## Разбиение на задачи кода (после `verified`)
 
@@ -491,7 +522,7 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
    - `data/item/weapon.mjs`, `armour.mjs`, `data/_module.mjs`;
    - `documents/actor.mjs`, `documents/item.mjs`;
    - тесты моделей и видов.
-2. **Чистый модуль** `automation/attack-slice.mjs` и тесты кейсов 1–29.
+2. **Чистый модуль** `automation/attack-slice.mjs` и тесты кейсов 1–40.
 3. **Сторона атакующего:**
    - листы актёра и предмета, диалог атаки;
    - `startAttack`, карточка атаки, шаблоны, локализация, настройка;
@@ -507,17 +538,19 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 
 Решения D-144 «а»–«д» — от пользователя. Пункты ⚙️ — допущения аналитика для среза; их подтверждает пользователь при приёмке.
 
-- ⚙️ **A1 — замена кости ступенями автоматически, когда выгодно.** [Ц3] оставляет выбор атакующему. В срезе кость заменяется, если `replacedDieValue > значения кости`, кроме грани, вызывающей гнев (D-031: заменённая грань гнев теряет). Это никогда не хуже ручного выбора по урону. Настройка `automation.autoSubstituteDoS` из `AUTOMATION.md` §10 и ручная кнопка — фаза 2.
+- ⚙️ **A1 — какую кость заменить, выбирает автоматика.** Правила: замена — не больше одной кости на всю атаку (D-032); грань с «10» заменять можно, гнев сохраняется (D-031). [Ц3] оставляет выбор атакующему; допущение среза — только способ выбора: из выгодных замен берётся дающая наибольший прирост итогового урона (`dealt`), затем `raw`, затем более раннее попадание (п. 2.6, проход 1). По итоговому урону это не хуже ручного выбора, но атакующий не может, например, заменить кость ради другого порога. Настройка `automation.autoSubstituteDoS` из `AUTOMATION.md` §10 и ручной выбор — фаза 2.
 - ⚙️ **A2 — реакции не считаются.** Избегание доступно один раз на карточку атаки. Правило «одна реакция за раунд» соблюдают игроки, учёт реакций — фаза 5 (трекер, `canReact` / `spendReaction`).
-- ⚙️ **A3 — сверхъестественные характеристики:** `unnatural` входит в бонусы (`bonus.s`, `bonus.t`, `bonus.ag`, `ut` в `resolveHit`). Дополнительные ступени `applyUnnaturalDegrees` в тестах атаки и избегания в срезе не добавляются. Для очередей не определено, через какой вход их передавать в `burstHits`. Это бэклог B-062.
+- **A3 — снято** (Q-242 B5). Дополнительные ступени сверхъестественной характеристики — правило D-019, они применяются: одиночная атака — п. 2.4, шаг 4 (`applyUnnaturalDegrees`); очередь — `burstHits({ dosBonus })`; избегание — п. 2.5, шаг 5. Бэклог B-062 закрыт этой карточкой.
 - ⚙️ **A4 — броня NPC — предметы.** Числа брони по зонам из `DATA_MODEL.md` §4.4 — фаза 1.
 - ⚙️ **A5 — урон оружия хранится полями `n`, `s`, `flat`, `type`,** а не формулой. Конвертер формул и импорт — фаза 1; `DATA_MODEL.md` §5.2 обновить в фазе 1.
 - ⚙️ **A6 — дистанция** подставляется по токенам и редактируется в диалоге. Автоматическая вовлечённость по токенам (`automation.range`) — фаза 4/6. Флажки вовлечённости ставит игрок.
-- ⚙️ **A7 — осечка снимается флажком `jammed` на листе.** Правила снятия (`clearJam`, `OW-COMBAT-JAMS`) — фаза 4.
-- ⚙️ **A8 — «Перезарядить»** заполняет обойму без траты действия и без предмета боеприпасов.
+- ⚙️ **A7 — осечка снимается флажком `jammed` на листе** — ручная отладочная операция Мастера, на листе подписана так. Правила снятия (`clearJam`, `OW-COMBAT-JAMS`) — фаза 4.
+- ⚙️ **A8 — «Перезарядить»** заполняет обойму без траты действия и без предмета боеприпасов — ручная отладочная операция, на листе подписана так. Перезарядка по правилам — фаза 4.
 - ⚙️ **A9 — «Отменить» откатывает только раны цели** и только если они не менялись после урона. Боезапас и осечку Мастер правит на листе.
-- ⚙️ **A10 — `pcAndNamed`:** атакующий-NPC в срезе гнева не вызывает. Признаков «именной NPC» и «Печать Судьбы» в модели пока нет.
+- ⚙️ **A10 — признак важного NPC хранится флажком `named`.** Правило D-035: при `pcAndNamed` гнев вызывают ИП, важные и именные NPC и NPC с «Печатью Судьбы». В срезе все три вида NPC отмечаются одним флажком `system.named`, который ставит Мастер; отдельного счётчика «Печати Судьбы» нет (фаза 3/5).
 - ⚙️ **A11 — разрешение защиты выполняет активный Мастер** (броски избегания и урона — у него). Без Мастера в сети защита недоступна.
+- ⚙️ **A12 — очередь бьёт одну цель.** Все попадания очереди идут в выбранную цель; перенос лишних попаданий на соседние цели ([[Only War — Книга правил/08 Бой/Действия/Короткая очередь (Semi-Auto Burst)]]) — фаза 4 вместе с трекером и шаблонами.
+- Цель `helpless` (атака с бонусом ББ атакующего) в срез не входит — состояний нет (фаза 5).
 - Дубль на тесте атаки (товарищ, [[Only War — Книга правил/08 Бой/07 Атака#Шаг 2: Атакующий бросает тест]]) в срезе не обрабатывается: товарищей нет.
 
 ## Ловушки памяти
@@ -530,6 +563,12 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 - Уклонение от очереди снимает **по одному попаданию на ступень** [Ц7], от одиночной атаки — само попадание.
 - Стык PENETRATION → ARMOUR: поля `penCover` / `penArmour` / `penArmourNoViscous` (не `cover` / `armour`).
 - к5 крита гнева — `⌈к10 / 2⌉` (D-014), не нативный `1d5`.
+- Замена кости ступенями — **одна на всю атаку**, а не на каждое попадание очереди (D-032, кейс 30).
+- Заменённая грань «10» гнев **сохраняет**: в `resolveFury` идут все выпавшие грани (D-031, кейс 31).
+- Очередь из неустановленного тяжёлого оружия запрещена (`REQUIREMENT`), а −30 — только одиночному выстрелу (кейсы 24, 32, 33).
+- Последняя строка таблиц крит. эффектов — метка `10+`, а не `10`; таблицы — 8-7…8-22 (кейсы 34–36).
+- Сверхъестественные ступени входят в `dos` атаки и избегания, только при успехе (D-019, кейсы 37–39).
 
 ## Журнал
 - 2026-12-09 — черновик (аналитик), D-144.
+- 2026-12-09 — исправления по ревью Q-242 (B1–B8) и замечаниям Q-243 (1–5): одна замена на атаку, гнев заменённой «10», требование очереди тяжёлого оружия, таблицы 8-7…8-22 и метка `10+`, ступени D-019, флажок `named`, полные фикстуры, переключение стороны (кейсы 30–40) (аналитик).
