@@ -74,7 +74,7 @@
 ## C-055 · открыта
 - Тип: код по карточке
 - Карточка: `rules-spec/ui/OW-UI-ATTACK-SLICE.md` (п. 1, п. 2.1; «Разбиение на задачи кода», задача 1)
-- Снимок: `{SNAP}`
+- Снимок: `1918f51c`
 - Модуль: `system/module/data/fields.mjs`, `data/actor/base-actor.mjs` (новый), `data/actor/character.mjs`, `data/actor/npc.mjs`, `data/item/weapon.mjs` (новый), `data/item/armour.mjs` (новый), `data/item/base-item.mjs`, `data/_module.mjs`, `system/module/documents/actor.mjs`, `system/module/documents/item.mjs`; тесты `tests/foundry/slice-models.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-09-code-slice-models-C-055.md`
 
@@ -93,7 +93,7 @@
 ## C-056 · открыта
 - Тип: код по карточке
 - Карточка: `rules-spec/ui/OW-UI-ATTACK-SLICE.md` (п. 2, кейсы 1–41 и 39а; «Разбиение на задачи кода», задача 2)
-- Снимок: `{SNAP}`
+- Снимок: `1918f51c`
 - Модуль: `system/module/automation/attack-slice.mjs` (новый); тесты `tests/automation/attack-slice.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-09-code-attack-slice-C-056.md`
 
