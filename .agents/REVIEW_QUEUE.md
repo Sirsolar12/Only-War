@@ -100,3 +100,19 @@
 
 ---
 
+## Q-241 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CREATURE-TRAITS.md` (п. 8, кейсы 32–36, 35a)
+- Снимок: `8657dde5`
+- Исполнитель: `arena/b2e1a170-only-war@38d76b4` (C-054)
+- Отчёт: `rules-spec/digests/2026-12-08-autostabilized-code-review-8657dde5.md`
+
+### Задание
+**Ревью кода** — по разделу «Ревью кода» этого файла (не по §2б). Задание исполнителя — история `.agents/CODE_QUEUE.md` (C-054), отчёт `rules-spec/digests/2026-12-08-code-autostabilized-C-054.md`; дифф — `git diff a2fda85d 8657dde5 -- system/module/data/creature-traits.mjs tests/rules/creature-traits.test.mjs`.
+1. `autostabilized` — источники и их границы (D-143 «в»), `weaponClass: null` → `false`, условная обязательность `allHandsOnWeapon` (в т. ч. при другом источнике), ошибки данных по п. 8.
+2. Кейсы 32–36, 35a — по таблице; кейс 33 через живые функции ACTIONS с `braced: braced || autostabilized(…)`, снимаются только −30 и `REQUIREMENT` (D-143 «б»); `actions.mjs` не менялся.
+3. Валидация `creature` (общий `creatureOf`) не ломает вызов для существ без «Многорукого»; прочее поведение модуля прежнее.
+- **Решения:** D-013…D-143 — правила.
+
+Отчёт пиши строго в указанный файл.
+

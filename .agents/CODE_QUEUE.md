@@ -71,18 +71,3 @@
 
 ---
 
-## C-054 · открыта
-- Тип: код по карточке
-- Карточка: `rules-spec/08-combat/OW-COMBAT-CREATURE-TRAITS.md` (п. 8, кейсы 32–36, 35a)
-- Снимок: `b29bd20e`
-- Модуль: `system/module/data/creature-traits.mjs`; тесты `tests/rules/creature-traits.test.mjs`
-- Отчёт: `rules-spec/digests/2026-12-08-code-autostabilized-C-054.md`
-
-### Задание
-Бэклог B-059, «Автостабилизация» (D-143; карточка проверена, Q-240 PASS_WITH_NOTES, редакционные правки и кейс 35a — в снимке): `git diff 6e458daf b29bd20e -- rules-spec/08-combat/OW-COMBAT-CREATURE-TRAITS.md`.
-- Новый экспорт `autostabilized({ creature, weapon, allHandsOnWeapon })` по п. 8: `false` для не тяжёлого оружия (в т. ч. `weaponClass: null`); иначе `traits.autostabilized` ∨ `weapon.gravSuspensor` ∨ (`traits.thirdArm` ∧ `allHandsOnWeapon`). `allHandsOnWeapon` обязателен (boolean) при `thirdArm` и тяжёлом оружии — даже если другой источник уже даёт `true`; иначе не читается. Ошибки данных — `RangeError` по п. 8.
-- Кейсы 32–36 и 35a дословно; кейс 33 — через живые функции ACTIONS (модификатор и проверка хода/требований с `braced: braced || autostabilized(…)`) без изменений `actions.mjs`. Если ACTIONS не принимает такой вызов без правок — не править ACTIONS, описать в отчёте.
-- Прочее поведение модуля не менять. Запись «Код» в карточке — по процедуре.
-- **Решения:** D-013…D-143 — правила.
-
-Отчёт пиши строго в указанный файл.
