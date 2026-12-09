@@ -175,3 +175,38 @@ export function neverDie(o = {}) {
   if (spent === null) return { ok: false, code: "NO_FATE" };
   return { ok: true, grant: { kind: "neverDie", category, until: "endOfCombat" }, fate: spent.state, deducted: spent.deducted, rolled: spent.rolled };
 }
+
+/* ───────────── п. 5: «Быстрое выхватывание» [Ц9] (D-142 «г», B-009) ───────────── */
+
+/**
+ * Гранты свободной «Подготовки» владельца таланта (п. 5): по **одному** на каждый подходящий
+ * предмет — `{ kind: 'extraAction', id: 'ready', type: 'free', subtypes: ['misc'], item: id,
+ * source: 'quickDraw' }` (ACTIONS п. 2.0(б): точный грант на предмет — потребляется пп. 2/2a
+ * кейсами 53d/53d2 без изменений ACTIONS; одна ссылка — одно действие, поэтому каждое оружие —
+ * не больше одного раза за ход). Подходят: `weaponClass` ∈ {`pistol`, `basic`} или `mode: 'melee'`
+ * ∧ `oneHanded: true`; прочее (тяжёлое, двуручное ближнего боя, гранаты и иные предметы) — гранта
+ * нет, «Подготовка» по общему правилу (частичное).
+ * @rule OW-COMBAT-TALENTS-MISC
+ * @see Only War — Книга правил/05 Таланты и особенности/Таланты/Быстрое выхватывание (Quick Draw).md
+ * @param {{items: Array<{id: string, mode?: string, weaponClass?: string, oneHanded?: boolean}>}} o
+ *   предметы, которые персонаж выхватывает (не в руках — решает вызывающая сторона); форма —
+ *   `OW-COMBAT-TWO-WEAPON` «Руки»
+ * @returns {Array<{kind: "extraAction", id: "ready", type: "free", subtypes: string[], item: string, source: "quickDraw"}>}
+ * @throws {RangeError} `items` не массив; элемент без непустого `id`; повтор `id`;
+ *   `oneHanded` задан и не boolean
+ */
+export function quickDrawGrants({ items } = {}) {
+  if (!Array.isArray(items)) fail(`items должен быть массивом: ${items}`);
+  const seen = new Set();
+  const grants = [];
+  for (const it of items) {
+    if (!it || typeof it !== "object" || typeof it.id !== "string" || it.id.length === 0) fail(`item.id должен быть непустой строкой: ${it?.id}`);
+    if (it.oneHanded !== undefined && typeof it.oneHanded !== "boolean") fail(`item.oneHanded должен быть boolean: ${it.oneHanded}`);
+    if (seen.has(it.id)) fail(`повтор item.id: ${it.id}`);
+    seen.add(it.id);
+    if (it.weaponClass === "pistol" || it.weaponClass === "basic" || (it.mode === "melee" && it.oneHanded === true)) {
+      grants.push({ kind: "extraAction", id: "ready", type: "free", subtypes: ["misc"], item: it.id, source: "quickDraw" });
+    }
+  }
+  return grants;
+}

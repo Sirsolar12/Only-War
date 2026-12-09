@@ -14,7 +14,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  ripperChargeGrant, ripperChargeMove, ripperChargeShot, fireAdmission, neverDie,
+  ripperChargeGrant, ripperChargeMove, ripperChargeShot, fireAdmission, neverDie, quickDrawGrants,
 } from "../../system/module/data/talents-misc.mjs";
 import { movementBase } from "../../system/module/data/movement.mjs";
 import { validateTurn, attackTestModifiers, canUseAction, canReact, canActOutOfTurn } from "../../system/module/data/actions.mjs";
@@ -377,4 +377,47 @@ test("OW-COMBAT-TALENTS-MISC границы: неверные входы пп. 1
   assert.throws(() => neverDie({ category: "wounds", inCombat: "да", active: [], incapacitated: false, actionCheck: okND, fate: fate(2) }), RangeError, "inCombat не boolean");
   assert.throws(() => neverDie({ category: "wounds", inCombat: true, active: "wounds", incapacitated: false, actionCheck: okND, fate: fate(2) }), RangeError, "active не массив");
   assert.throws(() => neverDie({ category: "wounds", inCombat: true, active: [], incapacitated: "да", actionCheck: okND, fate: fate(2) }), RangeError, "incapacitated не boolean");
+});
+
+/* ───────────── п. 5: «Быстрое выхватывание» [Ц9] (D-142 «г», B-009, кейсы 40–42) ───────────── */
+
+test("OW-COMBAT-TALENTS-MISC кейс 40: quickDrawGrants — pistol/basic/одноручный ББ подходят; двуручный и тяжёлое — нет", () => {
+  const grants = quickDrawGrants({ items: [
+    { id: "LP", mode: "ranged", weaponClass: "pistol" },
+    { id: "LG", mode: "ranged", weaponClass: "basic" },
+    { id: "K", mode: "melee", oneHanded: true },
+    { id: "E", mode: "melee", oneHanded: false }, // эвисцератор — двуручный цепной меч (Q-236)
+    { id: "HB", mode: "ranged", weaponClass: "heavy" },
+  ] });
+  assert.deepEqual(grants, [
+    { kind: "extraAction", id: "ready", type: "free", subtypes: ["misc"], item: "LP", source: "quickDraw" },
+    { kind: "extraAction", id: "ready", type: "free", subtypes: ["misc"], item: "LG", source: "quickDraw" },
+    { kind: "extraAction", id: "ready", type: "free", subtypes: ["misc"], item: "K", source: "quickDraw" },
+  ], "40: гранты для LP, LG, K (по одному, source 'quickDraw'); для E и HB — нет");
+});
+
+test("OW-COMBAT-TALENTS-MISC кейс 41: ход с двумя свободными «Подготовками» по грантам — ok; вторая по тому же гранту — RangeError", () => {
+  const grants = quickDrawGrants({ items: [{ id: "A", mode: "ranged", weaponClass: "pistol" }, { id: "B", mode: "ranged", weaponClass: "pistol" }] });
+  // (а) ход [ready A, ready B, standardAttack, move (half)] — обе подготовки свободны, полный бюджет — атака (half) + move (half)
+  const t = validateTurn({ actions: [
+    { id: "ready", item: "A", grant: "quickDraw" },
+    { id: "ready", item: "B", grant: "quickDraw" },
+    { id: "standardAttack", mode: "melee" },
+    { id: "move", type: "half" },
+  ], grants });
+  assert.deepEqual(t.errors.map((e) => e.code), [], "41а: validateTurn ok (обе подготовки свободны, ACTIONS п. 2.0(б), кейс 53d2)");
+  // (б) второе ready A по тому же гранту — одна ссылка — одно действие
+  assert.throws(() => validateTurn({ actions: [
+    { id: "ready", item: "A", grant: "quickDraw" },
+    { id: "ready", item: "B", grant: "quickDraw" },
+    { id: "ready", item: "A", grant: "quickDraw" },
+  ], grants }), RangeError, "41б: одна ссылка — одно действие (ACTIONS п. 2.0), RangeError");
+});
+
+test("OW-COMBAT-TALENTS-MISC кейс 42: quickDrawGrants — повтор id / без id / oneHanded не boolean — RangeError", () => {
+  assert.throws(() => quickDrawGrants({ items: [{ id: "A", mode: "ranged", weaponClass: "pistol" }, { id: "A", mode: "melee", oneHanded: true }] }),
+    RangeError, "42: повтор id");
+  assert.throws(() => quickDrawGrants({ items: [{ mode: "melee", oneHanded: true }] }), RangeError, "42: без id");
+  assert.throws(() => quickDrawGrants({ items: [{ id: "A", mode: "melee", oneHanded: "yes" }] }), RangeError, "42: oneHanded 'yes'");
+  assert.throws(() => quickDrawGrants({ items: "A" }), RangeError, "42: items не массив");
 });
