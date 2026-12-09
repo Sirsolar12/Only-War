@@ -620,3 +620,10 @@ test("OW-COMBAT-CONDITIONS кейс 2g: слепой с «Боем вслепу�
   const shot = blindnessTest({ kind: "ranged", tag: null, base: 50, blindFighting: true, meleeAttack: true });
   assert.equal(shot.autoFail, true, "2g: тесты ДБ — автопровал даже с талантом");
 });
+
+test("OW-COMBAT-CONDITIONS кейс 2i: blindFighting/meleeAttack — bool или RangeError (B-057, Q-202 O1)", () => {
+  assert.throws(() => blindnessTest({ kind: "melee", tag: null, base: 50, blindFighting: "yes", meleeAttack: true }), RangeError, "2i: blindFighting 'yes'");
+  assert.throws(() => blindnessTest({ kind: "melee", tag: null, base: 50, blindFighting: true, meleeAttack: 1 }), RangeError, "2i: meleeAttack 1");
+  assert.equal(blindnessTest({ kind: "melee", tag: null, base: 50 }).target, 20, "2i: оба не заданы — как без таланта (цель 20)");
+  assert.throws(() => blindnessTest({ kind: "melee", tag: null, base: 50, blindFighting: null, meleeAttack: true }), RangeError, "2i: null — тоже не boolean");
+});

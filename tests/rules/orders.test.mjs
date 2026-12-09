@@ -545,6 +545,12 @@ test("кейс 7g: группа хода неизменяема — RangeError �
     RangeError, "7g: невалидный group — max 0");
 });
 
+test("кейс 23c: canRun — runDespiteWounds 'scene' или поле отсутствует (B-057, Q-202 O2)", () => {
+  assert.throws(() => canRun({ state: "wounded", runDespiteWounds: "battle" }), RangeError, "23c: 'battle' — RangeError");
+  assert.throws(() => canRun({ state: "healthy", runDespiteWounds: true }), RangeError, "23c: true — RangeError");
+  assert.equal(canRun({ state: "wounded" }), false, "23c: без гранта — false");
+});
+
 test("кейс 23b: «Через „не могу“!» — раненый бежит, состояние не меняется [Ц35] (D-130 «б», B-051)", () => {
   const run = { id: "run", kind: "common" };
   const r = giveOrder({ order: run, comrade: comrade({ state: "wounded", runDespiteWounds: "scene" }), contact: { distance: 2 }, canDeliver: true, round: 1 });

@@ -612,13 +612,16 @@ export function comradeTask(p = {}) {
  * Может ли товарищ бежать (п. 7, [Ц15]): раненый обычный (`wounded`) и тяжело раненый огрин или
  * сервитор-преторианец (`heavilyWounded`) не могут бежать; `lightlyWounded` — без ограничений
  * (ЩЧ с. 97–98). Переходы состояний ведут владельцы через `OW-COMBAT-DOUBLES-COMRADE`.
+ * Значение `runDespiteWounds` — `'scene'` (грант «Через „не могу“!», [Ц35]) или поле отсутствует;
+ * иное — `RangeError`, как в проверке товарища п. 0 (B-057, кейс 23c).
  * @rule OW-COMBAT-ORDERS
- * @param {object} comrade `{ state }`
+ * @param {object} comrade `{ state, runDespiteWounds? }`
  * @returns {boolean}
- * @throws {RangeError} `comrade` не объект
+ * @throws {RangeError} `comrade` не объект; `runDespiteWounds` не `'scene'` и задан
  */
 export function canRun(comrade) {
   if (!comrade || typeof comrade !== "object" || Array.isArray(comrade)) fail("comrade должен быть объектом");
+  if (comrade.runDespiteWounds !== undefined && comrade.runDespiteWounds !== "scene") fail(`comrade.runDespiteWounds: ${comrade.runDespiteWounds} ('scene' или поле отсутствует)`);
   // «Через „не могу“!» [Ц35] (D-130 «б», B-051): грант до конца сцены — раненый бежит, состояние не меняется
   if (comrade.runDespiteWounds === "scene") return true;
   return comrade.state !== "wounded" && comrade.state !== "heavilyWounded"; // [Ц15]

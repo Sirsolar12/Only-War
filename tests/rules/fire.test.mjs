@@ -384,6 +384,18 @@ test("OW-COMBAT-FIRE кейс 21i: «Неутомимый» (tireless) — те�
   assert.equal(r.wp.panic, undefined, "21i: паники нет");
 });
 
+test("OW-COMBAT-FIRE кейс 21n: tireless — bool или RangeError (B-057, Q-202 O1)", () => {
+  assert.throws(() => burningTurn({
+    burning: ignite({ source: flamethrower }).burning,
+    d10: 8, ...GUARD, fatigue: 1, wp: 25, wpRoll: 25, canAct: true, tireless: "yes", directionD10: 4,
+  }), RangeError, "21n: tireless 'yes' — RangeError");
+  const n = burningTurn({
+    burning: ignite({ source: flamethrower }).burning,
+    d10: 8, ...GUARD, fatigue: 1, wp: 25, wpRoll: 25, canAct: true, directionD10: 4,
+  });
+  assert.deepEqual([n.wp.target, n.wp.success], [15, false], "21n: tireless не задан — как кейс 1 (цель СВ 15)");
+});
+
 test("OW-COMBAT-FIRE кейсы 21j–21m: «Вкус пепла» и «Неубиваемый» (усталость) в горении (D-140, ревью Q-221 B1)", () => {
   // 21j: кейс 1, у гвардейца «Вкус пепла» (tasteOfAsh): СВ roll 10
   const j = burningTurn({

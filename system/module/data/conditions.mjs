@@ -170,15 +170,20 @@ export function stopAllBleeding(instances) {
  * B-039) при атаке оружием ближнего боя — ополовиненное с округлением вверх **−15** (`blindFighting`
  * и `meleeAttack` — bool; «Парирование» и прочие тесты ББ — по-прежнему −30, кейс 2g). Штраф темноты
  * к слепому не применяется (D-131 «б» — `self.blind` в CIRCUMSTANCES п. 4.3, кейс 2h). Тег — от карточки умения.
+ * Оба входа `blindFighting` / `meleeAttack` необязательны (по умолчанию `false`); заданное
+ * не-boolean значение (в т. ч. `null`) — `RangeError`, как у `self.blind` (B-057, кейс 2i).
  * @rule OW-COMBAT-CONDITIONS
  * @param {{kind?: 'melee'|'ranged'|null, tag?: 'sightBased'|'sightAided'|null, base: number,
  *   blindFighting?: boolean, meleeAttack?: boolean}} ctx
  * @returns {{autoFail: boolean, target?: number, test?: object}}
- * @throws {RangeError} `base` не целое ≥ 0
+ * @throws {RangeError} `base` не целое ≥ 0; `blindFighting`/`meleeAttack` заданы и не boolean
  */
 export function blindnessTest(ctx = {}) {
   const { kind, tag } = ctx;
   intGE(ctx.base, "base");
+  for (const [name, v] of [["blindFighting", ctx.blindFighting], ["meleeAttack", ctx.meleeAttack]]) {
+    if (v !== undefined && typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`);
+  }
   const autoFail = kind === "ranged" || tag === "sightBased";
   if (autoFail) return { autoFail: true, test: resolveForcedTest({ success: false }) };
   // «Бой вслепую» [Ц23] (D-130 «в», B-039): только атака оружием ближнего боя (meleeAttack —

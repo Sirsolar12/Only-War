@@ -263,6 +263,7 @@ export function burningTurn(ctx = {}) {
     Object.assign(damage, { normal, overflow, critTotal });
     if (critTotal >= 1) Object.assign(damage, critTable({ damageType: "energy", zone: "body", total: critTotal }));
   }
+  const tireless = optBool(ctx.tireless, "tireless"); // «Неутомимый», B-057 — как tasteOfAsh/neverDie
   const tasteOfAsh = optBool(ctx.tasteOfAsh, "tasteOfAsh"); // «Вкус пепла», D-140 «д»
   const neverDie = optBool(ctx.neverDie, "neverDie"); // «Неубиваемый» (усталость), D-140 «в»
   const f = applyFatigue(tb, intGE(ctx.fatigue ?? 0, "fatigue"), 1, { tasteOfAsh, neverDie }); // D-105 «а»
@@ -275,7 +276,7 @@ export function burningTurn(ctx = {}) {
     const wpRoll = ctx.wpRoll === undefined ? undefined : int100(ctx.wpRoll, "wpRoll");
     const mods = ctx.wpMods ?? [];
     if (!Array.isArray(mods) || !mods.every((m) => Number.isInteger(m))) fail("wpMods: массив целых модификаторов");
-    const target = testTarget(ctx.wp, [burning.mods.wpMod, fatigueModifier(f.fatigue, { tireless: ctx.tireless === true, tasteOfAsh, neverDie }), ...mods]).target; // −10 за усталость (FATIGUE); «Неутомимый» [Ц8] — 0 (D-130 «в», 21i); «Вкус пепла» −20 / «Неубиваемый» 0 (D-140, 21j–21m)
+    const target = testTarget(ctx.wp, [burning.mods.wpMod, fatigueModifier(f.fatigue, { tireless, tasteOfAsh, neverDie }), ...mods]).target; // −10 за усталость (FATIGUE); «Неутомимый» [Ц8] — 0 (D-130 «в», 21i); «Вкус пепла» −20 / «Неубиваемый» 0 (D-140, 21j–21m)
     const test = resolveRolledTest(wpRoll, target);
     Object.assign(wp, { target, success: test.success });
     if (!test.success) {

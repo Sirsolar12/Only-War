@@ -215,3 +215,4 @@ reviewed:
 - **«Несгораемый»** (2026-12-08, B-020, D-140 «б»): допуск урона огненных атак — `OW-COMBAT-TALENTS-MISC` п. 2; ссылка в «Пробелах» обновлена.
 - **Входы `tasteOfAsh`, `neverDie`** (2026-12-08, ревью Q-221 B1): п. 2.2–2.3, кейсы 21j–21m; владелец — `OW-COMBAT-TALENTS-MISC` пп. 3.4, 4. **Код** (C-049): `burningTurn` принимает `ctx.tasteOfAsh` / `ctx.neverDie` (bool) и передаёт оба в `applyFatigue` (п. 2.2: `tasteOfAsh` — беспамятство ×2, `neverDie` — потери сознания нет) и в `fatigueModifier` теста СВ (п. 2.3: −20 / 0). Кейсы 21j–21m — `tests/rules/fire.test.mjs`.
 - **Бэклог B-057** (2026-12-08, ревью кода Q-202 O1): п. 2.3 — `ctx.tireless` не-boolean → `RangeError`, кейс 21n.
+- **`ctx.tireless` — bool** (2026-12-08, B-057, ревью кода Q-202 O1): кейс 21n; **Код** (C-051) — `burningTurn` валидирует `ctx.tireless` тем же `optBool`, что `tasteOfAsh`/`neverDie` (не-boolean — `RangeError`); механика не менялась. Тесты `tests/rules/fire.test.mjs` кейс 21n.
