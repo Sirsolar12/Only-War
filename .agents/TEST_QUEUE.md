@@ -63,19 +63,3 @@
 - `git diff --name-status HEAD rev/<ветка>` — только файлы задачи.
 
 ---
-
-## T-013 · открыта
-- Тип: сценарии
-- Карточка: `rules-spec/08-combat/OW-COMBAT-SPECIAL-COMRADES.md` (п. 8.2, кейс 43; модули ниже)
-- Снимок: `af4332e2`
-- Файл тестов: `tests/scenarios/special-comrades-d139.test.mjs`
-- Отчёт: `rules-spec/digests/2026-12-08-scenarios-special-comrades-T-013.md`
-
-### Задание
-Обновить **свой** сценарий SCN-T-011-4 (сейчас красный: ожидает `RangeError` от старых имён) после исправления стыка (карточка п. 8.2 на снимке, ревью Q-232; код C-050). Где пункт расходится с карточками на снимке — правы карточки.
-1. Проверки запрета «Перехвата»: вместо `source: 'contact'` / `'standardAttack'` — реальные выходы производителей: элемент `attackTestModifiers` (ACTIONS) для `standardAttack` (`source: 'action'`) и элемент `testModifiers` выхода `gladiusUltra` в контакте (`source: 'gladiusUltra'`) — оба `RangeError`; `circumstanceModifiers` (CIRCUMSTANCES п. 4, темнота/размер) — допускаются и меняют цель.
-2. Пересчитать затронутые ожидания SCN-T-011-4 вручную по карточке; прочие сценарии файла не менять.
-- Модули: `special-comrades`, `actions`, `circumstances`, `orders`.
-- **Решения:** D-013…D-141 — правила.
-
-Отчёт пиши строго в указанный файл.

@@ -100,18 +100,18 @@
 
 ---
 
-## Q-233 · открыта
-- Тип: ревью кода
-- Карточка: `rules-spec/08-combat/OW-COMBAT-SPECIAL-COMRADES.md` (п. 8.2, кейс 43)
-- Снимок: `af4332e2`
-- Исполнитель: `arena/b2e1a170-only-war@eb4f526` (C-050)
-- Отчёт: `rules-spec/digests/2026-12-08-special-comrades-fix-code-review-af4332e2.md`
+## Q-234 · открыта
+- Тип: ревью карточки
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CONDITIONS.md`, `rules-spec/08-combat/OW-COMBAT-FIRE.md`, `rules-spec/08-combat/OW-COMBAT-ORDERS.md`, `rules-spec/08-combat/OW-COMBAT-CONTACT.md`
+- Снимок: `3f3dbd12`
+- Отчёт: `rules-spec/digests/2026-12-08-backlog-b057-review-3f3dbd12.md`
 
 ### Задание
-**Ревью кода** — по разделу «Ревью кода» этого файла (не по §2б). Задание исполнителя — история `.agents/CODE_QUEUE.md` (C-050), отчёт `rules-spec/digests/2026-12-08-code-special-comrades-fix-C-050.md`; дифф — `git diff 9bc6198 af4332e2 -- system/module/data/special-comrades.mjs tests/rules/special-comrades.test.mjs`.
-1. `interdictionTrigger`: запрет ровно `source` `'action'` (любое значение) и `'gladiusUltra'`; `standardAttack`/`contact` — обычные модификаторы; прочее поведение не изменилось.
-2. Тест кейса 43 — по таблице карточки; границы `action`/0 и `surprise`/+30.
-3. Красный SCN-T-011-4 в `tests/scenarios/` — ожидаемое переходное состояние (обновляет T-013), не замечание к C-050.
+**Повторное ревью (объём: исправления и diff)** по бэклогу B-057 (источник — ревью кода Q-202 O1/O2, `rules-spec/digests/2026-12-07-servitors-d130-code-review-89b9b214.md`): `git diff 23f5daf 3f3dbd12 -- rules-spec/08-combat/OW-COMBAT-CONDITIONS.md rules-spec/08-combat/OW-COMBAT-FIRE.md rules-spec/08-combat/OW-COMBAT-ORDERS.md rules-spec/08-combat/OW-COMBAT-CONTACT.md .agents/BACKLOG.md`.
+1. CONDITIONS п. 2, кейс 2i: `blindFighting`/`meleeAttack` необязательны (по умолчанию `false`), не-boolean → `RangeError`; механика «Боя вслепую» (D-130 «в», D-131 «б») не изменилась.
+2. FIRE п. 2.3, кейс 21n: `ctx.tireless` — то же правило, что у `tasteOfAsh`/`neverDie`; ожидание «как кейс 1» при отсутствии входа.
+3. ORDERS п. 7, кейс 23c: `canRun` проверяет значение `runDespiteWounds` (`'scene'` / отсутствует / иначе `RangeError`) согласованно с `checkComrade` и CONTACT п. 3; кейс 23b не нарушен.
+4. B-061: стыки слоя Foundry из B-057 п. (3) вынесены корректно; переход стадий ранения действительно покрыт `comradeHit` SPECIAL-COMRADES п. 2.
 - **Решения:** D-013…D-141 — правила.
 
 Отчёт пиши строго в указанный файл.
