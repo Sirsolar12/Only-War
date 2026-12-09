@@ -11,9 +11,9 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   multiArmAttacks, multiArmGrant, multiArmModifiers, seriesTargetCheck, traitSkillModifiers,
-  phaseShiftGrant, harmAdmission, isIncorporeal,
+  phaseShiftGrant, harmAdmission, isIncorporeal, autostabilized,
 } from "../../system/module/data/creature-traits.mjs";
-import { validateTurn, attackTestModifiers, aimAfter } from "../../system/module/data/actions.mjs";
+import { validateTurn, attackTestModifiers, aimAfter, canUseAction } from "../../system/module/data/actions.mjs";
 import { twoWeaponGrant, twoWeaponModifiers } from "../../system/module/data/two-weapon.mjs";
 import { skillTestTarget } from "../../system/module/data/skills.mjs";
 import { resolveDouble, applyComradeHit, blastComrades } from "../../system/module/data/doubles-comrade.mjs";
@@ -325,4 +325,52 @@ test("OW-COMBAT-CREATURE-TRAITS кейс 31 (п. 7, DOUBLES-COMRADE [Ц9 там]
   route = resolveDouble({ roll: 33, target: 40, comrades: [{ inContact: true, reachable: true, protected: true }], totalHits: 2, rng: () => 0 });
   assert.deepEqual([route.comradeHits, route.characterHits], [0, 2], "31: «Прячься за меня!» — оба попадания перенаправлены в персонажа");
   assert.deepEqual(harmAdmission({ attacker: SHOOTER, target: phased, source: PLAIN }), NO_TARGET, "31: оба попадания персонажу — INCORPOREAL_TARGET");
+});
+
+/* ───────────── п. 8: «Автостабилизация» [Ц27][Ц28] (D-143, B-059, кейсы 32–36, 35a) ───────────── */
+
+const ogrynA = { traits: { autostabilized: true } };
+const guardA = { traits: {} };
+const mutantA = { traits: { multipleArms: 3, thirdArm: true } }; // «Третья рука» [Ц9]
+
+test("OW-COMBAT-CREATURE-TRAITS кейс 32: особенность — тяжёлое true, не тяжёлое false; без особенности false", () => {
+  assert.equal(autostabilized({ creature: ogrynA, weapon: { id: "HS", weaponClass: "heavy" } }), true, "32: огрин, тяжёлый стаббер");
+  assert.equal(autostabilized({ creature: ogrynA, weapon: { id: "R", weaponClass: "basic" } }), false, "32: «Потрошитель» — не тяжёлое");
+  assert.equal(autostabilized({ creature: guardA, weapon: { id: "HS", weaponClass: "heavy" } }), false, "32: гвардеец без особенности");
+});
+
+test("OW-COMBAT-CREATURE-TRAITS кейс 33: тяжёлый стаббер огрина — braced || autostabilized → ход ok, −10 без −30 (D-143 «а», «б»)", () => {
+  const hs = { id: "HS", weaponClass: "heavy" };
+  // вызывающая сторона (D-143 «б»): braced: braced || autostabilized(…) — здесь braced false
+  const braced = autostabilized({ creature: ogrynA, weapon: hs });
+  assert.equal(braced, true, "33: автостабилизация вместо «Установки»");
+  // ACTIONS-форма оружия: heavy + braced; ход [move (half), fullAuto] — перемещение «установку» не снимает
+  const stabber = { rof: { single: 0, semi: 0, full: 8 }, heavy: true, braced };
+  ok(turn([{ id: "move", type: "half" }, { id: "fullAuto" }]), "33: ход [move (half), fullAuto] ok");
+  assert.deepEqual(canUseAction("fullAuto", { weapon: stabber }), { ok: true }, "33: REQUIREMENT очередей нет (ACTIONS п. 5)");
+  assert.deepEqual(attackTestModifiers({ id: "fullAuto", mode: "ranged", heavy: true, braced }), [{ source: "action", value: -10 }],
+    "33: −10 (длинная очередь), без −30 (ACTIONS п. 4.4)");
+});
+
+test("OW-COMBAT-CREATURE-TRAITS кейс 34: гравиподвес — только своё оружие [Ц28]", () => {
+  assert.equal(autostabilized({ creature: guardA, weapon: { id: "AC", weaponClass: "heavy", gravSuspensor: true } }), true, "34: автопушка М34 с гравиподвесом");
+  assert.equal(autostabilized({ creature: guardA, weapon: { id: "HS", weaponClass: "heavy" } }), false, "34: тяжёлый стаббер без подвеса");
+});
+
+test("OW-COMBAT-CREATURE-TRAITS кейс 35: «Третья рука» — все руки на оружии true/false; не тяжёлое — флаг не читается", () => {
+  assert.equal(autostabilized({ creature: mutantA, weapon: { id: "HS", weaponClass: "heavy" }, allHandsOnWeapon: true }), true, "35: все руки на стаббере [Ц9]");
+  assert.equal(autostabilized({ creature: mutantA, weapon: { id: "HS", weaponClass: "heavy" }, allHandsOnWeapon: false }), false, "35: не все руки");
+  assert.equal(autostabilized({ creature: mutantA, weapon: { id: "LG", weaponClass: "basic" } }), false, "35: лазган — не тяжёлое, allHandsOnWeapon не читается");
+});
+
+test("OW-COMBAT-CREATURE-TRAITS кейс 35a: синтетическая рука weaponClass null — false, не RangeError (Q-240)", () => {
+  assert.equal(autostabilized({ creature: ogrynA, weapon: { id: "unarmed:L", mode: "melee", weaponClass: null } }), false, "35a: не тяжёлое");
+});
+
+test("OW-COMBAT-CREATURE-TRAITS кейс 36: ошибки данных — RangeError", () => {
+  assert.throws(() => autostabilized({ creature: ogrynA, weapon: { weaponClass: "heavy" } }), RangeError, "36: weapon без id");
+  assert.throws(() => autostabilized({ creature: ogrynA, weapon: { id: "X", weaponClass: 5 } }), RangeError, "36: weaponClass 5");
+  assert.throws(() => autostabilized({ creature: { traits: { autostabilized: "yes" } }, weapon: { id: "HS", weaponClass: "heavy" } }), RangeError, "36: autostabilized 'yes'");
+  assert.throws(() => autostabilized({ creature: guardA, weapon: { id: "AC", weaponClass: "heavy", gravSuspensor: 1 } }), RangeError, "36: gravSuspensor 1");
+  assert.throws(() => autostabilized({ creature: mutantA, weapon: { id: "HS", weaponClass: "heavy" } }), RangeError, "36: thirdArm + тяжёлое без allHandsOnWeapon");
 });

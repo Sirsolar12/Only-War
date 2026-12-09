@@ -253,3 +253,52 @@ export function harmAdmission(ctx = {}) {
   }
   return { admitted: true, reason: null };
 }
+
+/* ───────────── п. 8: «Автостабилизация» [Ц27][Ц28] (D-143, B-059) ───────────── */
+
+/**
+ * «Автостабилизация» (п. 8, D-143 «в»): тяжёлое оружие существа с особенностью [Ц27] **всегда**
+ * считается установленным на опору (D-143 «а») — действие «Установка» не нужно, перемещение
+ * «установку» не снимает, ограничения сектора поворота нет; стрельба из оружия с гравиподвесом —
+ * как имеющего особенность, только для этого оружия [Ц28]. Результат: `false`, если
+ * `weapon.weaponClass ≠ 'heavy'` (строка или `null` — синтетическая рука п. 0 не тяжёлое,
+ * кейс 35a); иначе `true`, если выполнено любое: `traits.autostabilized` (любое тяжёлое оружие
+ * существа), `weapon.gravSuspensor` (только это оружие), `traits.thirdArm` ∧ `allHandsOnWeapon`
+ * (все рабочие руки держат это оружие [Ц9]).
+ *
+ * **Стык с ACTIONS** (D-143 «б»): вызывающая сторона передаёт в ACTIONS п. 4 (модификаторы) и
+ * п. 5 (требования) `braced: braced || autostabilized(…)` — снимаются только −30 неустановленного
+ * тяжёлого оружия (п. 4.4) и `REQUIREMENT` очередей (п. 5); модификаторы режимов (−10 длинной
+ * очереди и т. п.) — как обычно; грант `heavyBurstUnbraced` («Бугрящиеся бицепсы») не нужен и не
+ * дублируется. Код ACTIONS не меняется (кейс 33).
+ * @rule OW-COMBAT-CREATURE-TRAITS
+ * @see Only War — Книга правил/05 Таланты и особенности/Особенности/Автостабилизация (Autostabilized).md
+ * @see Only War — Книга правил/06 Арсенал/23 Улучшения оружия.md — «Гравиподвес» [Ц28]
+ * @param {{creature: object, weapon: object, allHandsOnWeapon?: boolean}} o
+ *   `creature.traits.autostabilized` / `creature.traits.thirdArm` — bool, необязательны;
+ *   `weapon = { id, weaponClass, gravSuspensor? }` (форма OW-COMBAT-TWO-WEAPON п. 0);
+ *   `allHandsOnWeapon` (bool) — обязателен при `traits.thirdArm` и тяжёлом оружии, даже если
+ *   другой источник уже даёт `true`; иначе не читается
+ * @returns {boolean}
+ * @throws {RangeError} `weapon` не объект или без непустого `id`; `weaponClass` не строка и не
+ *   `null`; `traits.autostabilized` / `traits.thirdArm` / `weapon.gravSuspensor` заданы и не
+ *   boolean; `allHandsOnWeapon` не boolean, когда обязателен (в т. ч. отсутствует)
+ */
+export function autostabilized(o = {}) {
+  const creature = creatureOf(o.creature, "creature");
+  const w = o.weapon;
+  if (!w || typeof w !== "object" || Array.isArray(w) || typeof w.id !== "string" || w.id.length === 0) {
+    fail(`weapon должен быть объектом с непустым id: ${w?.id}`);
+  }
+  if (typeof w.weaponClass !== "string" && w.weaponClass !== null) fail(`weapon.weaponClass должен быть строкой или null: ${w.weaponClass}`);
+  const traits = creature.traits;
+  if (traits.autostabilized !== undefined && typeof traits.autostabilized !== "boolean") fail(`traits.autostabilized должен быть boolean: ${traits.autostabilized}`);
+  if (traits.thirdArm !== undefined && typeof traits.thirdArm !== "boolean") fail(`traits.thirdArm должен быть boolean: ${traits.thirdArm}`);
+  if (w.gravSuspensor !== undefined && typeof w.gravSuspensor !== "boolean") fail(`weapon.gravSuspensor должен быть boolean: ${w.gravSuspensor}`);
+  if (w.weaponClass !== "heavy") return false; // не тяжёлое (в т. ч. null) — флаг allHandsOnWeapon не читается
+  const thirdArm = traits.thirdArm === true;
+  if (thirdArm && typeof o.allHandsOnWeapon !== "boolean") {
+    fail(`allHandsOnWeapon обязателен (boolean) при «Третьей руке» и тяжёлом оружии: ${o.allHandsOnWeapon}`);
+  }
+  return traits.autostabilized === true || w.gravSuspensor === true || (thirdArm && o.allHandsOnWeapon === true);
+}
