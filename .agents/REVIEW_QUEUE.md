@@ -100,3 +100,23 @@
 
 ---
 
+## Q-242 · открыта
+- Тип: ревью карточки
+- Карточка: `rules-spec/ui/OW-UI-ATTACK-SLICE.md`
+- Снимок: `f9d7cf66`
+- Отчёт: `rules-spec/digests/2026-12-09-attack-slice-review-f9d7cf66.md`
+
+### Задание
+Первое ревью **интеграционной** карточки первого среза Foundry (D-025, D-144). Новых правил в карточке нет: она задаёт модели, чистый модуль-оркестратор над уже реализованными `system/module/data/*` и `dice/*` и подключение к Foundry v14. Поэтому, кроме §2б, сверяй карточку с **кодом модулей** как с контрактом (код не ревьюируешь — только проверяешь, что карточка вызывает существующие функции с верной формой входа и выхода). Дифф: `git diff 55ebf18a f9d7cf66`.
+1. Цитаты [Ц1]–[Ц7] дословны и подтверждают то, на что ссылаются; нет утверждений о правилах без цитаты, карточки-владельца или D-NNN.
+2. П. 2 (чистый модуль): каждый вызов — существующий экспорт с верными именами полей и порядком шагов, по карточкам-владельцам: `testTarget`, `resolveRolledTest`, `attackTestModifiers`, `circumstanceModifiers`, `rangeBand`, `attackPermission`, `ammoCost`, `burstHits`, `burstZones`, `actionHits`, `resolveJam`, `hitLocation`, `evasionOptions` / `evasionTarget` / `evasionTest` / `applyEvasion`, `resolveHit`, `replacedDieValue`, `rawDamage`, `hitPenetration` (стык имён с ARMOUR), `resolveArmourHit`, `resolveFury`, `resolveHitDamage`, `critTable`, `fatigueModifier`, `characteristicTotal`, `unnaturalBonus`. Порядок проверок `checkAttack` (п. 2.3) и списание боезапаса при любом исходе (D-101).
+3. Тест-кейсы 1–29: пересчитай ожидания **вручную по карточкам правил** (не по коду) — ступени, число попаданий, зоны Таблиц 8-2/8-3, урон, броня, гнев, крит, предел ±60. Отдельно — фикстуры (у каждого кейса хватает входов).
+4. Допущения ⚙️ A1–A11: не противоречат ли D-NNN и карточкам правил (особенно A1 — автозамена кости ступенями и D-031; A3 — сверхъестественные ступени, B-062; A2 — реакции); нет ли среди них правил, требующих решения пользователя, которые выданы за технические.
+5. П. 3–4 (Foundry): соответствие `.agents/ARCHITECTURE.md` (слои: `automation/attack-slice.mjs` без `game`/`Roll`), `.agents/FOUNDRY_V14_PITFALLS.md` (ApplicationV2, `DialogV2`, `renderChatMessageHTML`, `DocumentSheetConfig`, `NumberField` с `required/nullable/initial`, сокет только у активного Мастера), права и идемпотентность `handleDefence`, отмена урона. Достаточность ручного чек-листа для D-144 «д».
+6. Объём D-144 «а»–«д» отражён полностью; «Не входит» (п. 0) не противоречит ему.
+- **Решения:** D-013…D-144 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+---
+
