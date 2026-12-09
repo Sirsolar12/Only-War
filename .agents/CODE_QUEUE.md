@@ -75,7 +75,7 @@
 - Тип: код по карточке
 - Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md` (п. 8 «Порции без восстановления», «Стыки», кейсы 50–57)
 - Снимок: `c57810db`
-- Модуль: `system/module/data/char-damage.mjs`; тесты `tests/rules/` (существующий файл тестов `char-damage.mjs` / CRITICAL)
+- Модуль: `system/module/data/char-damage.mjs`; тесты `tests/rules/char-damage.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-08-code-char-locks-C-053.md`
 
 ### Задание
