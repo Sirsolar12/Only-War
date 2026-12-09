@@ -100,18 +100,18 @@
 
 ---
 
-## Q-238 · открыта
+## Q-239 · открыта
 - Тип: ревью кода
-- Карточка: `rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md` (п. 5, кейсы 40–42)
-- Снимок: `c57810db`
-- Исполнитель: `arena/b2e1a170-only-war@2771bf8` (C-052)
-- Отчёт: `rules-spec/digests/2026-12-08-quick-draw-code-review-c57810db.md`
+- Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md` (п. 8 «Порции без восстановления», «Стыки», кейсы 50–57)
+- Снимок: `098cdf95`
+- Исполнитель: `arena/b2e1a170-only-war@85fe3fa` (C-053)
+- Отчёт: `rules-spec/digests/2026-12-08-char-locks-code-review-098cdf95.md`
 
 ### Задание
-**Ревью кода** — по разделу «Ревью кода» этого файла (не по §2б). Задание исполнителя — история `.agents/CODE_QUEUE.md` (C-052), отчёт `rules-spec/digests/2026-12-08-code-quick-draw-C-052.md`; дифф — `git diff 4e63e3b c57810db -- system/module/data/talents-misc.mjs tests/rules/talents-misc.test.mjs`.
-1. `quickDrawGrants` — форма гранта, критерии подходящего оружия и ошибки данных по п. 5 (D-142 «г»).
-2. Кейсы 40–42 — по таблице; кейс 41 через живой `validateTurn` ACTIONS (п. 2.0(б), 53d/53d2), `actions.mjs` не менялся.
-3. Порядок проверок (повтор `id` при не-boolean `oneHanded` и т. п.) и отсутствие побочных изменений модуля.
+**Ревью кода** — по разделу «Ревью кода» этого файла (не по §2б). Задание исполнителя — история `.agents/CODE_QUEUE.md` (C-053), отчёт `rules-spec/digests/2026-12-08-code-char-locks-C-053.md`; дифф — `git diff c57810db 098cdf95 -- system/module/data/char-damage.mjs tests/rules/char-damage.test.mjs`.
+1. `locks` в `assertCharState` (инварианты, `RangeError`), `applyCharDamage` с `lock` (фактически добавленный урон; `woundsHealed` и `wounds`), `recoverCharDamage` (только свободная часть), `releaseWoundsHealed`, `unlockCharDamage`, `applyCharLoss` (свободная часть, затем порции с последней), `applyPermanentCharSet` — по п. 8 и D-142 «а»–«в».
+2. Кейсы 50–57 — по таблице; кейс 56 — явными вызовами; прежние кейсы п. 8 (в т. ч. 34, 48) не нарушены, состояние без `locks` — прежнего вида.
+3. Другие вызывающие стороны `applyCharDamage`/`applyCharLoss`/`recoverCharDamage` в `system/` — не сломаны новой сигнатурой и видом состояния.
 - **Решения:** D-013…D-142 — правила.
 
 Отчёт пиши строго в указанный файл.

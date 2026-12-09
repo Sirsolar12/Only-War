@@ -71,22 +71,3 @@
 
 ---
 
-## C-053 · открыта
-- Тип: код по карточке
-- Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md` (п. 8 «Порции без восстановления», «Стыки», кейсы 50–57)
-- Снимок: `c57810db`
-- Модуль: `system/module/data/char-damage.mjs`; тесты `tests/rules/char-damage.test.mjs`
-- Отчёт: `rules-spec/digests/2026-12-08-code-char-locks-C-053.md`
-
-### Задание
-Бэклог B-044 (D-142 «а»–«в»; карточка проверена, Q-236 + Q-237 PASS): `git diff 03b28273 c57810db -- rules-spec/08-combat/OW-COMBAT-CRITICAL.md`.
-- Состояние характеристики — необязательный `locks: [{ amount, source, until }]` (`until` ∈ {`woundsHealed`, `event`}); инварианты `amount` целое ≥ 1, `Σ amount ≤ damage`, непустой `source` — в `assertCharState`, нарушение → `RangeError`. Без `locks` поведение прежнее (все существующие тесты зелёные без правок ожиданий).
-- `applyCharDamage(c, a, { lock? })`: порция на **фактически добавленный** урон; `until: 'woundsHealed'` требует `wounds` (`{ damage, crit }`), при `damage + crit = 0` порция не создаётся.
-- `recoverCharDamage(c, hours)` — только свободная часть (`damage − Σ amount`).
-- Новые экспорты `releaseWoundsHealed(c, wounds)` (снимает все `woundsHealed` при `damage + crit = 0`, иначе без изменений; `wounds` проверяется как в `OW-CHAR-WOUNDS`) и `unlockCharDamage(c, source)` (только `until: 'event'` этого `source`; пустой `source` → `RangeError`).
-- `applyCharLoss`: обрезка сначала свободной части, затем порций с последней добавленной (D-142 «в»). `applyPermanentCharSet` (`damage = 0`) удаляет все порции.
-- Кейсы 50–57 дословно. Стык лечения (вызов `releaseWoundsHealed` из `healNormalDamage` и т. п.) — **не** реализовывать в `wounds.mjs`: это обязанность вызывающей стороны по «Стыкам»; кейс 56 моделировать явными вызовами.
-- Прочее поведение модуля (`currentCharValue`, `effectiveChar`, `charHalve`, `zeroCharEffect`) не менять. Запись «Код» в карточке — по процедуре.
-- **Решения:** D-013…D-142 — правила.
-
-Отчёт пиши строго в указанный файл.
