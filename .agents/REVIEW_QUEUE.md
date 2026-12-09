@@ -100,17 +100,18 @@
 
 ---
 
-## Q-237 · открыта
-- Тип: ревью карточки
-- Карточка: `rules-spec/08-combat/OW-COMBAT-CRITICAL.md`, `rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md`
-- Снимок: `81128906`
-- Отчёт: `rules-spec/digests/2026-12-08-backlog-group4-review2-81128906.md`
+## Q-238 · открыта
+- Тип: ревью кода
+- Карточка: `rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md` (п. 5, кейсы 40–42)
+- Снимок: `c57810db`
+- Исполнитель: `arena/b2e1a170-only-war@2771bf8` (C-052)
+- Отчёт: `rules-spec/digests/2026-12-08-quick-draw-code-review-c57810db.md`
 
 ### Задание
-**Повторное ревью (объём: исправления и diff)** по замечаниям Q-236 (`rules-spec/digests/2026-12-08-backlog-group4-review-8e807077.md`): `git diff 8e807077 81128906 -- rules-spec/08-combat/OW-COMBAT-CRITICAL.md rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md .agents/BACKLOG.md`.
-1. B1: снятие порций `woundsHealed` — `releaseWoundsHealed(c, wounds)` при `damage + crit = 0` (`OW-CHAR-WOUNDS`), обязательный стык каждой операции лечения в момент исцеления (п. 8 и «Стыки»), снятая порция не возвращается новым ранением; `recoverCharDamage(c, hours)` без `woundsDamage`; вход `wounds` при создании порции `woundsHealed` (полностью исцелён — порция не создаётся). Кейсы 50, 51, 55 исправлены, 56–57 новые — арифметика.
-2. Ссылка `OW-COMBAT-WOUNDS` → `OW-CHAR-WOUNDS` и явная сумма `damage + crit`.
-3. TALENTS-MISC кейс 40 — эвисцератор.
+**Ревью кода** — по разделу «Ревью кода» этого файла (не по §2б). Задание исполнителя — история `.agents/CODE_QUEUE.md` (C-052), отчёт `rules-spec/digests/2026-12-08-code-quick-draw-C-052.md`; дифф — `git diff 4e63e3b c57810db -- system/module/data/talents-misc.mjs tests/rules/talents-misc.test.mjs`.
+1. `quickDrawGrants` — форма гранта, критерии подходящего оружия и ошибки данных по п. 5 (D-142 «г»).
+2. Кейсы 40–42 — по таблице; кейс 41 через живой `validateTurn` ACTIONS (п. 2.0(б), 53d/53d2), `actions.mjs` не менялся.
+3. Порядок проверок (повтор `id` при не-boolean `oneHanded` и т. п.) и отсутствие побочных изменений модуля.
 - **Решения:** D-013…D-142 — правила.
 
 Отчёт пиши строго в указанный файл.
