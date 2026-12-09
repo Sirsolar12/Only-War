@@ -4,8 +4,8 @@ title: Срез Foundry — атака, избегание, урон и крит
 status: verified
 phase: 2
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-242 → Q-244 → Q-246 (правила, PASS_WITH_NOTES на 17de0b52) + ревьюер кода, Q-243 → Q-245 → Q-247 (стыки, PASS на 17de0b52), 2026-12-09"
-code: [system/module/automation/attack-slice.mjs]
-tests: [tests/automation/attack-slice.test.mjs]
+code: [system/module/automation/attack-slice.mjs, system/module/data/fields.mjs, system/module/data/actor/base-actor.mjs, system/module/data/actor/character.mjs, system/module/data/actor/npc.mjs, system/module/data/item/weapon.mjs, system/module/data/item/armour.mjs, system/module/documents/actor.mjs, system/module/documents/item.mjs]
+tests: [tests/automation/attack-slice.test.mjs, tests/foundry/slice-models.test.mjs]
 depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-CHAR-ADVANCE, OW-CHAR-WOUNDS, OW-SKILL-RANKS, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-BURST-HITS, OW-COMBAT-JAMS, OW-COMBAT-AMMO, OW-COMBAT-HIT-LOCATION, OW-COMBAT-EVASION, OW-COMBAT-QUALITY-DAMAGE, OW-COMBAT-DAMAGE, OW-COMBAT-PENETRATION, OW-COMBAT-ARMOUR, OW-COMBAT-RIGHTEOUS-FURY, OW-COMBAT-CRITICAL, OW-COMBAT-FATIGUE]
 ---
 
@@ -577,3 +577,4 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 - 2026-12-09 — исправления по ревью Q-244 (B1: выбор замены по `write`, кейс 41; B2: явные входы кейсов 21–26, 33, 37) и Q-245 (форма `extra` в п. 2.5, кейс 39а) (аналитик).
 - 2026-12-09 — `verified`: Q-246 PASS_WITH_NOTES, Q-247 PASS; редакционные правки по Q-246 (кейс 41 помечен изолированной фикстурой, уточнена формулировка A1), правила и кейсы не менялись (аналитик).
 - 2026-12-09 — **Код** (срез, задача 2, C-056): `system/module/automation/attack-slice.mjs` — экспорты п. 2 (`attackActions`, `checkAttack`, `resolveAttack`, `switchSide`, `evasionAttack`, `evasionDefender`, `evasionChoices`, `resolveEvasion`, `resolveDamage`, `critText`, `canUndo`); тесты кейсов 1–41 и 39а — `tests/automation/attack-slice.test.mjs`. Кейс 24 дополнен входом `rng` (при `braced true` очередь даёт 3 попадания, `burstZones` нужна сторона) — вопрос исполнителя, ожидания не менялись (аналитик).
+- 2026-12-09 — **Код** (срез, задача 1, C-055): `data/fields.mjs` (`intField`, `characteristicField`, `woundsField`); `BaseActorData` (`data/actor/base-actor.mjs`, `prepareDerivedData` через `characteristicTotal` / `unnaturalBonus`), `CharacterData`, `NpcData` (+ `named`); `WeaponData`, `ArmourData` в собственных файлах; `OnlyWarActor.sliceView()`, `OnlyWarItem.weaponView()` (п. 2.1). Тесты — `tests/foundry/slice-models.test.mjs`; подставной `foundry` в `tests/system-init.test.mjs` дополнен классами полей. Регистрация в `only-war.mjs` — задача 3 (аналитик).

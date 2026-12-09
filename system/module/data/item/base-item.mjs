@@ -1,8 +1,8 @@
 const { HTMLField } = foundry.data.fields;
 
 /**
- * Общая основа предметов. Фаза 0: только описание.
- * Поля оружия, брони и т. д. — фаза 1 (`.agents/DATA_MODEL.md`).
+ * Общая основа предметов. `WeaponData` и `ArmourData` вынесены в собственные файлы
+ * `weapon.mjs` и `armour.mjs` (OW-UI-ATTACK-SLICE п. 1.2–1.3).
  * @internal каркас схемы, механики не содержит
  */
 export class BaseItemData extends foundry.abstract.TypeDataModel {
@@ -16,8 +16,6 @@ export class BaseItemData extends foundry.abstract.TypeDataModel {
   }
 }
 
-/** @internal */ export class WeaponData extends BaseItemData {}
-/** @internal */ export class ArmourData extends BaseItemData {}
 /** @internal */ export class GearData extends BaseItemData {}
 /** @internal */ export class TalentData extends BaseItemData {}
 /** @internal */ export class TraitData extends BaseItemData {}

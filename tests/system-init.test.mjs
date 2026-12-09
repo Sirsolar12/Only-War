@@ -12,7 +12,16 @@ const settings = new Map();
 class Field { constructor(options) { this.options = options; } }
 
 globalThis.foundry = {
-  data: { fields: { HTMLField: class HTMLField extends Field {} } },
+  data: {
+    fields: {
+      HTMLField: class HTMLField extends Field {},
+      SchemaField: class SchemaField extends Field {},
+      NumberField: class NumberField extends Field {},
+      StringField: class StringField extends Field {},
+      BooleanField: class BooleanField extends Field {},
+      ArrayField: class ArrayField extends Field {},
+    }
+  },
   abstract: { TypeDataModel: class TypeDataModel {} }
 };
 globalThis.Hooks = { once: (name, fn) => { hooks[name] = fn; } };
@@ -39,8 +48,10 @@ test("init регистрирует CONFIG.OW, модели и настройк�
 });
 
 test("схемы моделей строятся", () => {
-  assert.deepEqual(Object.keys(CONFIG.Actor.dataModels.character.defineSchema()), ["biography", "notes"]);
-  assert.deepEqual(Object.keys(CONFIG.Item.dataModels.weapon.defineSchema()), ["description"]);
+  assert.deepEqual(Object.keys(CONFIG.Actor.dataModels.character.defineSchema()),
+    ["biography", "notes", "characteristics", "wounds", "fatigue", "size", "skills"]);
+  assert.deepEqual(Object.keys(CONFIG.Item.dataModels.weapon.defineSchema()),
+    ["description", "class", "range", "rof", "damage", "pen", "clip", "jammed"]);
 });
 
 test("ready у ГМа записывает версию миграции", async () => {

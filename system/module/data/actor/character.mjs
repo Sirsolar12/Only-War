@@ -1,19 +1,15 @@
-const { HTMLField } = foundry.data.fields;
-
 /**
- * Персонаж игрока. Фаза 0: только текстовые поля.
- * Характеристики, умения, раны и т. д. добавляются в фазе 1 по `.agents/DATA_MODEL.md`
- * и проверенным карточкам `rules-spec/`.
+ * Персонаж игрока среза Foundry (OW-UI-ATTACK-SLICE п. 1.1, D-144): схема `BaseActorData`
+ * без дополнений. Поле `named` есть только у `NpcData` (п. 1.1, D-035).
+ * @rule OW-UI-ATTACK-SLICE
  * @internal каркас схемы, механики не содержит
  */
-export class CharacterData extends foundry.abstract.TypeDataModel {
-  static LOCALIZATION_PREFIXES = ["OW.Actor.Character"];
+import { BaseActorData } from "./base-actor.mjs";
 
-  /** @internal */
-  static defineSchema() {
-    return {
-      biography: new HTMLField({ required: true, blank: true }),
-      notes: new HTMLField({ required: true, blank: true })
-    };
-  }
+/**
+ * Схема персонажа игрока среза — без дополнений к `BaseActorData` (п. 1.1).
+ * @internal каркас схемы, механики не содержит
+ */
+export class CharacterData extends BaseActorData {
+  static LOCALIZATION_PREFIXES = ["OW.Actor.Character"];
 }

@@ -1,6 +1,8 @@
 import { CharacterData } from "./actor/character.mjs";
 import { NpcData } from "./actor/npc.mjs";
-import { WeaponData, ArmourData, GearData, TalentData, TraitData } from "./item/base-item.mjs";
+import { WeaponData } from "./item/weapon.mjs";
+import { ArmourData } from "./item/armour.mjs";
+import { GearData, TalentData, TraitData } from "./item/base-item.mjs";
 
 /**
  * Модели актёров по подтипам. Ключи обязаны совпадать с `system.json → documentTypes.Actor`
