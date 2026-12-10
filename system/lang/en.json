@@ -557,7 +557,36 @@
         "hits": "Hits",
         "hit": "Hit {n}",
         "noHits": "No hits"
-      }
+      },
+      "defence": {
+        "dodge": "Dodge",
+        "parry": "Parry",
+        "take": "Take the hit",
+        "parryChoose": "Choose a weapon to parry with",
+        "sideHint": "Switch hit location side"
+      },
+      "evasionBlock": {
+        "title": "Evasion",
+        "skill": "Skill",
+        "negated": "Hits negated"
+      },
+      "damage": {
+        "title": "Damage",
+        "wounds": "wounds {before} → {after}, critical damage {crit}",
+        "dice": "Dice",
+        "replaced": "replaced",
+        "raw": "raw damage",
+        "pen": "Pen",
+        "tb": "TB",
+        "dealt": "total",
+        "fury": "Righteous Fury! Recorded: {write}",
+        "critAdded": "Critical damage",
+        "manual": "The GM applies the effects manually.",
+        "undo": "Undo"
+      },
+      "noActiveGM": "No active GM — defence is unavailable.",
+      "defenceError": "Defence handling failed; the card state was restored.",
+      "undoBlocked": "The target's wounds changed after this damage — undo is impossible."
     },
     "ArmourType": {
       "primitive": {

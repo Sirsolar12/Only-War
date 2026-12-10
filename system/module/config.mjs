@@ -45,7 +45,7 @@ export const OW = Object.freeze({
   /** Классы оружия. */
   weaponClasses: dict("WeaponClass", ["melee", "thrown", "pistol", "basic", "heavy", "vehicle"]),
 
-  /** Типы брони (OW-UI-ATTACK-SLICE п. 1.3; то же множество, что в правом data/armour.mjs). */
+  /** Типы брони (п. 1.3; то же множество, что в правом data/armour.mjs). @rule OW-UI-ATTACK-SLICE */
   armourTypes: dict("ArmourType", ["primitive", "flak", "carapace", "other"]),
 
   /** Доступность (Таблица 6-2; порядок важен — от самой доступной к уникальной). */

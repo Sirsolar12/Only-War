@@ -47,7 +47,7 @@
       },
       "npc": {
         "htmlFields": [
-          "description",
+          "biography",
           "notes"
         ]
       }

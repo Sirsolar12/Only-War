@@ -7,8 +7,7 @@
 
 import { attackActions, checkAttack, resolveAttack } from "./attack-slice.mjs";
 import { showAttackDialog, defaultDistance } from "../applications/dialogs/attack-dialog.mjs";
-
-const TEMPLATE = "systems/only-war/templates/chat/attack.hbs";
+import { handleDefence, renderAttackHTML } from "./socket.mjs";
 
 /**
  * Предупреждение с локализованным текстом (`ui.notifications.warn`, п. 3.1 шаги 2–5).
@@ -56,13 +55,8 @@ export async function startAttack(actor, item) {
   if (mode === "ranged") {
     await item.update({ "system.clip.value": result.clipAfter, "system.jammed": result.weaponJammed });
   }
-  // Шаг 8: сообщение с карточкой атаки
-  const attackView = { ...result, hitList: result.hitList.map((h, i) => ({ ...h, n: i + 1 })) }; // нумерация для карточки
-  const content = await foundry.applications.handlebars.renderTemplate(TEMPLATE, {
-    attackerName: actor.name, defenderName: defender.name, weaponName: item.name,
-    attack: attackView, mode,
-  });
-  const flags = {
+  // Шаг 8: сообщение с карточкой атаки (content из шаблона по флагам п. 3.4)
+  const flag = {
     v: 1, type: "attack",
     attackerUuid: actor.uuid, attackerName: actor.name,
     defenderUuid: defender.uuid, defenderName: defender.name,
@@ -74,7 +68,27 @@ export async function startAttack(actor, item) {
   return await ChatMessage.create({
     speaker: ChatMessage.getSpeaker({ actor }),
     rolls: [roll],
-    content,
-    flags: { "only-war": flags },
+    content: await renderAttackHTML(flag),
+    flags: { "only-war": flag },
   });
+}
+
+/**
+ * Запрос защиты (п. 3.2 шаг 3): у активного Мастера обрабатывается локально `handleDefence`;
+ * иначе отправляется сокетом `system.only-war`; без активного Мастера — предупреждение,
+ * запрос не отправляется.
+ * @rule OW-UI-ATTACK-SLICE
+ * @param {object} message документ сообщения атаки
+ * @param {{skill: "dodge"|"parry"|null, weaponId?: string}} choice выбор защиты
+ * @returns {Promise<object|null>|null} результат `handleDefence` (локально) или `null`
+ */
+export function requestDefence(message, choice) {
+  if (game.user.isActiveGM) {
+    return handleDefence({ messageId: message.id, userId: game.user.id, choice });
+  }
+  if (!game.users?.activeGM) {
+    ui.notifications.warn(game.i18n.localize("OW.Slice.noActiveGM"));
+    return null;
+  }
+  return game.socket.emit("system.only-war", { action: "defence", messageId: message.id, userId: game.user.id, choice });
 }

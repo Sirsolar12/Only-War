@@ -1,6 +1,9 @@
 /**
  * Only War для Foundry VTT v14 — точка входа.
  * Архитектура: `.agents/ARCHITECTURE.md`. План: `.agents/ROADMAP.md`.
+ * Срез атаки (OW-UI-ATTACK-SLICE пп. 1.4, 3.2, 4): регистрация документов, листов, шаблонов,
+ * настройки, карточек чата и сокета.
+ * @rule OW-UI-ATTACK-SLICE
  */
 import { OW, SYSTEM_ID } from "./module/config.mjs";
 import { ACTOR_MODELS, ITEM_MODELS } from "./module/data/_module.mjs";
@@ -10,6 +13,8 @@ import { OnlyWarActor } from "./module/documents/actor.mjs";
 import { OnlyWarItem } from "./module/documents/item.mjs";
 import { DebugActorSheet } from "./module/applications/sheets/debug-actor-sheet.mjs";
 import { DebugItemSheet } from "./module/applications/sheets/debug-item-sheet.mjs";
+import { registerChatCards } from "./module/applications/chat/attack-cards.mjs";
+import { registerSocket } from "./module/automation/socket.mjs";
 
 const SLICE_TEMPLATES = [
   "systems/only-war/templates/actor/debug-sheet.hbs",
@@ -49,10 +54,17 @@ Hooks.once("init", () => {
   Handlebars.registerHelper("owChoices", (name) =>
     Object.entries(CONFIG.OW[name] ?? {}).map(([id, v]) => ({ id, label: v.label })));
 
+  // Зона попадания — рука или нога (кнопка «⇄», п. 2.4а / п. 3.2; префикс `ow`)
+  Handlebars.registerHelper("owIsLimb", (zone) => /^(left|right)(Arm|Leg)$/.test(zone ?? ""));
+
+  // Карточки чата среза (п. 3.2, п. 3.3): кнопки защиты, «⇄», «Отменить»
+  registerChatCards();
+
   registerSettings();
 });
 
 Hooks.once("ready", async () => {
+  registerSocket(); // канал system.only-war — обработчик защиты у активного Мастера (п. 3.2 шаг 5)
   if (game.user.isActiveGM) await runMigrations();
   console.log(`${SYSTEM_ID} | ${game.i18n.localize("OW.Notify.Ready", { version: game.system.version })}`);
 });

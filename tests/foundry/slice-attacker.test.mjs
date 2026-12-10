@@ -73,7 +73,7 @@ globalThis.FormData = MockFormData;
 
 const hooks = {};
 const settings = new Map();
-globalThis.Hooks = { once: (name, fn) => { hooks[name] = fn; } };
+globalThis.Hooks = { once: (name, fn) => { hooks[name] = fn; }, on: () => {} };
 globalThis.CONFIG = {
   Actor: { dataModels: {} }, Item: { dataModels: {} },
   Dice: { randomUniform: () => 0.9 },

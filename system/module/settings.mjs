@@ -1,6 +1,10 @@
 import { SYSTEM_ID } from "./config.mjs";
 
-/** Регистрация настроек мира. Вызывается в `init`. */
+/**
+ * Регистрация настроек мира. Вызывается в `init`.
+ * Срез атаки: `righteousFuryScope` — мир, `config: true`, `all` / `pcAndNamed`, `all` (п. 4, D-035 [Ц4]).
+ * @rule OW-UI-ATTACK-SLICE
+ */
 export function registerSettings() {
   game.settings.register(SYSTEM_ID, "systemMigrationVersion", {
     name: "OW.Setting.systemMigrationVersion.name",

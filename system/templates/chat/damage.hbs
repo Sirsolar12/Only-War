@@ -1,0 +1,27 @@
+{{!-- @rule OW-UI-ATTACK-SLICE — Карточка урона (OW-UI-ATTACK-SLICE п. 3.5): по каждому попаданию — зона, кости (заменённая
+     отмечена), сырой урон, ББ, БВ, итог, гнев, крит. эффекты текстом по critText --}}
+<div class="only-war ow-damage-card">
+  <h3>{{localize "OW.Slice.damage.title"}}</h3>
+  <p>{{defenderName}} — {{localize "OW.Slice.damage.wounds" before=woundsBefore.damage after=woundsAfter.damage crit=woundsAfter.crit}}</p>
+
+  {{#each hits as |h|}}
+  <div class="ow-damage-hit">
+    <h4>{{localize (concat "OW.HitLocation." h.zone ".label")}}</h4>
+    <p>
+      {{localize "OW.Slice.damage.dice"}}:
+      {{#each h.dice as |d idx|}}<span class="ow-die{{#if (and h.replaceIndex (eq idx h.replaceIndex))}} ow-die-replaced{{/if}}">{{d}}</span>{{#unless @last}}, {{/unless}}{{/each}}
+      — {{localize "OW.Slice.damage.raw"}}: {{h.raw}} ({{localize "OW.Slice.damage.pen"}} {{h.pen}}, {{localize "OW.Slice.damage.tb"}} {{h.tb}}) → {{localize "OW.Slice.damage.dealt"}}: {{h.dealt}}
+    </p>
+    {{#if h.fury}}<p class="ow-fury">{{localize "OW.Slice.damage.fury" write=h.write}}</p>{{/if}}
+    {{#if h.critAdded}}<p>{{localize "OW.Slice.damage.critAdded"}}: {{h.critAdded}}</p>{{/if}}
+    {{#if h.furyEffect}}<p class="ow-effect"><strong>{{h.furyEffect.title}}</strong><br>{{h.furyEffect.text}}</p>{{/if}}
+    {{#if h.critEffect}}<p class="ow-effect"><strong>{{h.critEffect.title}}</strong><br>{{h.critEffect.text}}</p>{{/if}}
+  </div>
+  {{/each}}
+
+  <p class="ow-manual">{{localize "OW.Slice.damage.manual"}}</p>
+
+  {{#if (not undone)}}
+  <button type="button" class="ow-undo-btn" data-undo="1">{{localize "OW.Slice.damage.undo"}}</button>
+  {{/if}}
+</div>

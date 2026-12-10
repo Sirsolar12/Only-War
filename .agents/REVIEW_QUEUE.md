@@ -100,20 +100,3 @@
 
 ---
 
-## Q-250 · открыта
-- Тип: ревью кода
-- Карточка: `rules-spec/ui/OW-UI-ATTACK-SLICE.md` (п. 3.1, 3.4, 3.5 — карточка атаки, п. 4; тест «инициализация»)
-- Снимок: `df87f249`
-- Исполнитель: `arena/b2e1a170-only-war@57193ff` (C-057)
-- Отчёт: `rules-spec/digests/2026-12-09-slice-attacker-code-review-df87f249.md`
-
-### Задание
-**Ревью кода** — по разделу «Ревью кода» этого файла (не по §2б). Задание исполнителя — история `.agents/CODE_QUEUE.md` (C-057, снимок `dca9f87d`), отчёт `rules-spec/digests/2026-12-09-code-slice-attacker-C-057.md`; дифф — `git diff dca9f87d df87f249 -- system tests`.
-1. П. 3.1 `startAttack`: порядок шагов 1–8 (цель → действия → диалог → `checkAttack` до броска → `Roll` → `resolveAttack` → `item.update` только для дальнего боя → `ChatMessage.create`); отказ и отмена диалога — без броска, списания и сообщения; флаги п. 3.4 (все поля, снимки `sliceView` / `weaponView` на момент атаки, `state`). В `attack-flow.mjs` нет вычислений правил — только вызовы `attack-slice.mjs`.
-2. Foundry v14 по `.agents/FOUNDRY_V14_PITFALLS.md`: ApplicationV2 + `HandlebarsApplicationMixin`, `PARTS` с одним корнем, `_prepareContext`, `static DEFAULT_OPTIONS.actions`, `DialogV2.wait`, `DocumentSheetConfig.registerSheet`, `loadTemplates` / `renderTemplate` (пространство имён v14), `Roll#evaluate`; `tools/lint-v14.mjs`. Перечисленные исполнителем допущения (`CONFIG.Dice.randomUniform`, `canvas.grid.measurePath`, `game.user.targets`, `actor.tokens`) — если в документе есть сведения, сверь; иначе подтверди, что они вынесены в ручную проверку.
-3. Листы п. 4: поля и подписи; `named` только у NPC; `jammed` / «Перезарядить» подписаны отладочными (⚙️ A7, A8); переключатели предметов не ломают отправку формы актёра. Настройка `righteousFuryScope` (мир, `config: true`, `all` / `pcAndNamed`, `all`). Карточка атаки п. 3.5 — содержимое без кнопок (кнопки — C-058).
-4. Локализация: ключи `OW.Slice.*`, `OW.Setting.*`, подписи полей; ru/en совпадают; удаление `OW.Actor.Npc.FIELDS.description` ничего не ломает. Новый словарь `armourTypes` в `config.mjs` совпадает с `TYPES` модуля `data/armour.mjs`.
-5. Слои `ARCHITECTURE.md` §3, JSDoc `@rule` / `@internal` на экспортах `automation/*` и `applications/*`; правка `tests/system-init.test.mjs` — инфраструктура, проверки не ослаблены; тесты `tests/foundry/slice-attacker.test.mjs` покрывают «инициализацию» и сценарии `startAttack` из задания.
-- **Решения:** D-013…D-144 — правила.
-
-Отчёт пиши строго в указанный файл.

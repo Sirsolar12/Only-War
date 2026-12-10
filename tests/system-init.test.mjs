@@ -41,7 +41,7 @@ globalThis.foundry = {
   }
 };
 globalThis.Handlebars = { registerHelper: () => {} };
-globalThis.Hooks = { once: (name, fn) => { hooks[name] = fn; } };
+globalThis.Hooks = { once: (name, fn) => { hooks[name] = fn; }, on: () => {} };
 globalThis.CONFIG = { Actor: { dataModels: {} }, Item: { dataModels: {} } };
 globalThis.game = {
   user: { isActiveGM: true },
