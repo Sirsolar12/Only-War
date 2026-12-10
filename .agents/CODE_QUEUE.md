@@ -70,3 +70,23 @@
 - Замечания ревью кода уходят исполнителю новой задачей C «исправления по Q-NNN». **Аналитик код не правит.**
 
 ---
+
+## C-060 · открыта
+- Тип: исправления по ревью
+- Карточка: `rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md`, `rules-spec/08-combat/OW-COMBAT-SPECIAL-COMRADES.md`, `rules-spec/08-combat/OW-COMBAT-CREATURE-TRAITS.md`
+- Снимок: `HEAD ветки аналитика на момент взятия`
+- Ждёт: Q-254
+- Модуль: `system/module/data/special-comrades.mjs`, `system/module/data/creature-traits.mjs`; тесты `tests/rules/talents-misc.test.mjs`, `tests/rules/special-comrades.test.mjs`, `tests/rules/creature-traits.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-10-code-recheck-fixes-C-060.md`
+
+### Задание
+Исправления по калибровочной перепроверке Q-253 (`rules-spec/digests/2026-12-10-engine-calibration-recheck.md`, замечания B2–B6 и «Ответ аналитика»). Пути в этой задаче заменяют шаблон из «Порядка для исполнителя». Замечание B1 (`@see`) в эту задачу **не входит** (бэклог B-063).
+1. **B2 — TALENTS-MISC:** тест `fireAdmission` с `attack.psychicFire: "yes"` → `RangeError` (сейчас проверен только `flame`). Код не меняется.
+2. **B3 — SPECIAL-COMRADES:** тест `interdictionTrigger` (кейс 33 или новый под ним) на границы D-014: бросок 01 при цели ≤ 0 — успех; бросок 100 при цели ≥ 100 — провал. Код не меняется.
+3. **B4 — CREATURE-TRAITS:** тест `harmAdmission` с `source.force: "yes"` → `RangeError`. Код не меняется.
+4. **B5 — SPECIAL-COMRADES п. 0 (уточнён):** `heal` у товарища с `state` вне `lightlyWounded` / `heavilyWounded` или без четырёх состояний (`hasFourStages`) → `RangeError` в `comradeHit`, `healMedicae`, `healTick` (общая проверка рядом с `checkHeal`). Тесты: `healTick` с `state: 'dead'` и `heal` → `RangeError`; `healMedicae` с `state: 'healthy'` и `heal` → `RangeError`; товарищ без четырёх состояний с `heal` → `RangeError`.
+5. **B6 — CREATURE-TRAITS п. 0 (уточнён):** признаки `traits`, которые читает функция (`incorporeal`, `phase`, `daemonic`, `warpEntity`, `psyker`, `naturalWeapon`, `harmsMaterial`), — `undefined` = `false`, иное не-boolean → `RangeError`; убрать `Boolean(...)` в `harmAdmission`. Тесты: `daemonic: "no"` и `psyker: "no"` → `RangeError`; существующие тесты с `daemonic: 3` / `psyker: 4` — заменить на `true` (ожидаемые исходы не меняются). Сценарии `tests/scenarios/` не трогай; если какой-то сценарий передаёт не-boolean признак и падает — не правь его, опиши в отчёте.
+- Записи «**Код** (C-060): …» — по одной в конец «Журнала» каждой из трёх карточек; существующие строки не трогай; статусы и прочие поля карточек не меняй. `npm run -s check` — зелёный.
+- **Решения:** D-013…D-144 — правила.
+
+Отчёт пиши строго в указанный файл.
