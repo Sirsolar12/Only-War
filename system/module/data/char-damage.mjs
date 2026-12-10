@@ -23,7 +23,8 @@ const LOCK_UNTIL = new Set(["woundsHealed", "event"]);
  * @internal
  */
 function assertWoundsShallow(w, name = "wounds") {
-  if (!w || typeof w !== "object") throw new RangeError(`${name} должен быть объектом { damage, crit }: ${w}`);
+  // CD-01 (ревью Q-255): массив — не запись { damage, crit }
+  if (!w || typeof w !== "object" || Array.isArray(w)) throw new RangeError(`${name} должен быть объектом { damage, crit }: ${w}`);
   int(w.damage, `${name}.damage`);
   int(w.crit, `${name}.crit`);
   return w;
@@ -35,7 +36,8 @@ function assertWoundsShallow(w, name = "wounds") {
  * @internal
  */
 function assertLockParam(lock) {
-  if (!lock || typeof lock !== "object") throw new RangeError(`lock должен быть объектом { source, until, wounds? }: ${lock}`);
+  // CD-01 (ревью Q-255): массив — не запись { source, until }
+  if (!lock || typeof lock !== "object" || Array.isArray(lock)) throw new RangeError(`lock должен быть объектом { source, until, wounds? }: ${lock}`);
   if (typeof lock.source !== "string" || lock.source.length === 0) throw new RangeError(`lock.source должен быть непустой строкой: ${lock.source}`);
   if (!LOCK_UNTIL.has(lock.until)) throw new RangeError(`lock.until: ${lock.until} ('woundsHealed' | 'event')`);
   if (lock.until === "woundsHealed") assertWoundsShallow(lock.wounds, "lock.wounds");
@@ -61,7 +63,8 @@ export function assertCharState(c) {
     if (!Array.isArray(c.locks)) throw new RangeError(`locks должен быть массивом: ${c.locks}`);
     let sum = 0;
     for (const l of c.locks) {
-      if (!l || typeof l !== "object") throw new RangeError("locks: порция должна быть объектом { amount, source, until }");
+      // CD-01 (ревью Q-255): массив — не запись порции { amount, source, until }
+      if (!l || typeof l !== "object" || Array.isArray(l)) throw new RangeError("locks: порция должна быть объектом { amount, source, until }");
       int(l.amount, "locks.amount", 1);
       if (typeof l.source !== "string" || l.source.length === 0) throw new RangeError(`locks.source должен быть непустой строкой: ${l.source}`);
       if (!LOCK_UNTIL.has(l.until)) throw new RangeError(`locks.until: ${l.until} ('woundsHealed' | 'event')`);
@@ -110,9 +113,13 @@ export function currentCharBonus(c, mods) {
  * @param {{base: number, permLoss: number, damage: number}} c
  * @param {number} a
  */
-export function applyCharDamage(c, a, { lock } = {}) {
+export function applyCharDamage(c, a, options = {}) {
   assertCharState(c);
   int(a, "урон характеристике");
+  // CD-02 (ревью Q-255): явный null — RangeError, а не нативный TypeError деструктуризации;
+  // отсутствие третьего аргумента — как раньше ({})
+  if (!options || typeof options !== "object" || Array.isArray(options)) throw new RangeError(`options должен быть объектом { lock? }: ${options}`);
+  const { lock } = options;
   const damage = Math.min(c.damage + a, c.base - c.permLoss);
   if (lock === undefined) return { ...c, damage }; // прежнее поведение
   // порция без восстановления (D-142 «а»): на фактически добавленный урон; 0 — порции нет;

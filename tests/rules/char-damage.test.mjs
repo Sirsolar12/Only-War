@@ -159,3 +159,24 @@ test("OW-COMBAT-CRITICAL кейс 57: woundsHealed при ранах { 0, 0 } �
   assert.deepEqual({ damage: t.damage, locks: t.locks }, { damage: 2, locks: [] }, "57: damage 2, locks [] (условие уже выполнено)");
   assert.equal(recoverCharDamage(t, 1).damage, 1, "57: восстановление сразу");
 });
+
+test("OW-COMBAT-CRITICAL CD-01 (ревью Q-255): массив — не запись порции/ран и не контейнер locks", () => {
+  // запись порции — массив с присвоенными полями: typeof === "object" его пропускал (мутация Q-255)
+  const decoy = Object.assign([], { amount: 1, source: "x", until: "event" });
+  assert.throws(() => assertCharState({ base: 35, permLoss: 0, damage: 1, locks: [decoy] }), RangeError, "CD-01: locks[i] массив — RangeError");
+  // wounds записью-массивом (в lock и в releaseWoundsHealed)
+  assert.throws(() => applyCharDamage(C(35), 1, { lock: { source: "x", until: "woundsHealed", wounds: Object.assign([], { damage: 0, crit: 0 }) } }),
+    RangeError, "CD-01: lock.wounds массив — RangeError");
+  assert.throws(() => releaseWoundsHealed({ base: 35, permLoss: 0, damage: 2, locks: [{ amount: 2, source: "flogging", until: "woundsHealed" }] },
+    Object.assign([], { damage: 0, crit: 0 })), RangeError, "CD-01: wounds массив — RangeError");
+  // сам контейнер locks — не массив (регрессия: удаление guard-а проходило 12/12)
+  assert.throws(() => assertCharState({ base: 35, permLoss: 0, damage: 1, locks: { amount: 1, source: "x", until: "event" } }),
+    RangeError, "CD-01: locks не массив — RangeError");
+});
+
+test("OW-COMBAT-CRITICAL CD-02 (ревью Q-255): options null — RangeError, а не TypeError; без options — как раньше", () => {
+  assert.throws(() => applyCharDamage(C(35), 1, null), RangeError, "CD-02: options null — RangeError");
+  const r = applyCharDamage(C(35), 1); // отсутствие третьего аргумента — прежнее поведение
+  assert.equal(r.damage, 1, "CD-02: без options — урон без порции");
+  assert.equal(r.locks, undefined, "CD-02: locks не появляются");
+});

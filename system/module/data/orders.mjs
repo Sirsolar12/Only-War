@@ -200,8 +200,13 @@ export function giveOrder(p = {}) {
   const comrade = checkComrade(p.comrade);
   const contact = p.contact ?? {};
   isBool(p.canDeliver, "canDeliver");
-  const ordersThisTurn = p.ordersThisTurn ?? [];
+  // OR-02 (ревью Q-255): явный null — не «поле отсутствует» (иначе тихо теряется история лимита);
+  // элемент журнала — запись-объект (нативный TypeError на e.kind недопустим)
+  const ordersThisTurn = p.ordersThisTurn === undefined ? [] : p.ordersThisTurn;
   if (!Array.isArray(ordersThisTurn)) fail("ordersThisTurn — массив");
+  for (const [i, e] of ordersThisTurn.entries()) {
+    if (!e || typeof e !== "object" || Array.isArray(e)) fail(`ordersThisTurn[${i}] — запись приказа { kind, order, comrade, group? }`);
+  }
   const id = order.id;
 
   // п. 1.7: общие приказы — действий товарищей не требуют, бонусы на весь раунд [Ц3] — карточки специальностей
@@ -275,19 +280,24 @@ export function giveOrder(p = {}) {
   let acceptedGroup = null;
   if (order.kind === "specialty") {
     const spec = ordersThisTurn.filter((e) => e.kind === "specialty");
-    if (order.group !== undefined && order.group !== null) {
+    if (order.group !== undefined) { // OR-01 (ревью Q-255): явный null — не «поле отсутствует»
       const g = order.group;
-      if (typeof g !== "object" || Array.isArray(g)) fail("order.group — объект { instance, max }");
+      if (!g || typeof g !== "object" || Array.isArray(g)) fail("order.group — объект { instance, max }");
       isStr(g.instance, "order.group.instance");
       isInt(g.max, "order.group.max", 1);
-      const first = spec.find((e) => e.group !== undefined && e.group.instance === g.instance);
-      if (first && (first.order !== id || first.group.max !== g.max)) {
-        fail(`order.group ${g.instance}: группа хода неизменяема (принята с order ${first.order}, max ${first.group.max})`); // 7g
+      // OR-03 (ревью Q-255): сверяются все записи того же instance в журнале, не только первая —
+      // противоречивое сохранённое состояние (другой order.id или max) — ошибка данных
+      const same = spec.filter((e) => e.group !== undefined && e.group.instance === g.instance);
+      for (const rec of same) {
+        if (rec.order !== id || rec.group.max !== g.max) {
+          fail(`order.group ${g.instance}: группа хода неизменяема (принята с order ${rec.order}, max ${rec.group.max})`); // 7g
+        }
       }
+      const first = same[0];
       if (!first && spec.length > 0) return { ok: false, code: "ORDER_LIMIT" }; // 28a; specialty с другим instance/без group после принятого группового
       if (first) {
-        if (spec.filter((e) => e.group !== undefined && e.group.instance === g.instance).length >= g.max) return { ok: false, code: "ORDER_LIMIT" }; // 7d/7g: max исполнителей
-        if (spec.some((e) => e.group !== undefined && e.group.instance === g.instance && e.comrade === comrade.id)) {
+        if (same.length >= g.max) return { ok: false, code: "ORDER_LIMIT" }; // 7d/7g: max исполнителей
+        if (same.some((e) => e.comrade === comrade.id)) {
           return { ok: false, code: "ORDER_LIMIT" }; // 7d: без повторов исполнителей
         }
       }
@@ -617,11 +627,16 @@ export function comradeTask(p = {}) {
  * @rule OW-COMBAT-ORDERS
  * @param {object} comrade `{ state, runDespiteWounds? }`
  * @returns {boolean}
- * @throws {RangeError} `comrade` не объект; `runDespiteWounds` не `'scene'` и задан
+ * @throws {RangeError} `comrade` не объект; `runDespiteWounds` не `'scene'` и задан; `state` вне
+ *   набора состояний п. 0 (ревью Q-255 OR-05)
  */
 export function canRun(comrade) {
   if (!comrade || typeof comrade !== "object" || Array.isArray(comrade)) fail("comrade должен быть объектом");
   if (comrade.runDespiteWounds !== undefined && comrade.runDespiteWounds !== "scene") fail(`comrade.runDespiteWounds: ${comrade.runDespiteWounds} ('scene' или поле отсутствует)`);
+  // OR-05 (ревью Q-255): state вне набора п. 0 — ошибка данных (та же проверка, что в checkComrade),
+  // а не «разрешённый бег»
+  const st = hasFourStages(comrade) ? STATES_MONSTROUS : STATES_COMMON;
+  if (!st.has(comrade.state)) fail(`comrade.state: ${comrade.state} (${[...st].join(" | ")})`);
   // «Через „не могу“!» [Ц35] (D-130 «б», B-051): грант до конца сцены — раненый бежит, состояние не меняется
   if (comrade.runDespiteWounds === "scene") return true;
   return comrade.state !== "wounded" && comrade.state !== "heavilyWounded"; // [Ц15]

@@ -112,6 +112,8 @@ test("OW-COMBAT-FLIGHT кейсы 20–22 (п. 4, [Ц4][Ц12], D-137 «а»): в
 test("OW-COMBAT-FLIGHT кейс 23 (п. 4): ошибки данных — kind и флаги", () => {
   assert.throws(() => altitudeAttack({ attackerAltitude: "ground", targetAltitude: "low", kind: "psychic" }), RangeError, "23: kind вне словаря (площадные и психосилы — не здесь)");
   assert.throws(() => altitudeAttack({ attackerAltitude: "ground", targetAltitude: "low", kind: "ranged", antiAir: "yes" }), RangeError, "23: antiAir не boolean");
+  // FL-02 (ревью Q-255): контракт проверки gmAllowsHigh закреплён тестом (мутант без неё проходил 17/17)
+  assert.throws(() => altitudeAttack({ attackerAltitude: "ground", targetAltitude: "high", kind: "ranged", antiAir: true, gmAllowsHigh: "yes" }), RangeError, "23 (FL-02): gmAllowsHigh не boolean — RangeError");
 });
 
 test("OW-COMBAT-FLIGHT кейс 28 (п. 4, стык ревью Q-213 B1, D-016): модификаторы объединяет вызывающая сторона; избегание — без высоты", () => {
@@ -166,6 +168,9 @@ test("OW-COMBAT-FLIGHT кейсы 31–33 (п. 5, [Ц11][Ц13], A8): «Мягк�
   assert.deepEqual(fallDamage({ meters: 3, roll: 5, meterReductions: [{ source: "catfall", value: 4 }] }).raw, 5, "32: БЛ больше высоты — m 0, к10 остаётся (A8)");
   assert.throws(() => fallDamage({ meters: 3, roll: 1, meterReductions: [{ source: "catfall", value: -1 }] }), RangeError, "33: value отрицательное — RangeError");
   assert.throws(() => fallDamage({ meters: 3, roll: 1, meterReductions: [{ value: 2 }] }), RangeError, "33: без source — RangeError");
+  // FL-01 (ревью Q-255): явный null — не «поле отсутствует» (иначе молча теряется снижение дистанции)
+  assert.throws(() => fallDamage({ meters: 3, roll: 5, meterReductions: null }), RangeError, "33 (FL-01): meterReductions null — RangeError");
+  assert.deepEqual(fallDamage({ meters: 3, roll: 5 }).raw, 8, "33 (FL-01): поле отсутствует — [] как раньше");
 });
 
 /* ───────────── п. 0: словари для владельцев стыков ───────────── */

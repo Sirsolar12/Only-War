@@ -131,6 +131,8 @@ test("OW-COMBAT-TALENTS-MISC кейс 12: крит не огнём — стро�
 test("OW-COMBAT-TALENTS-MISC кейс 13: fireAdmission — flame/psychicFire не boolean и immune не массив — RangeError", () => {
   assert.throws(() => fireAdmission({ target: { immune: ["fire"] }, attack: { flame: "yes" } }), RangeError, "кейс 13");
   assert.throws(() => fireAdmission({ target: { immune: "fire" }, attack: {} }), RangeError, "кейс 13");
+  // B2 (ревью Q-253): проверка типа второго флага psychicFire защищена тестом
+  assert.throws(() => fireAdmission({ target: { immune: ["fire"] }, attack: { psychicFire: "yes" } }), RangeError, "кейс 13 (B2): psychicFire не boolean — RangeError");
 });
 
 /* ───────────── п. 3: «Неубиваемый» ───────────── */

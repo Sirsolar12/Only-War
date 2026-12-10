@@ -21,6 +21,20 @@ function creatureOf(c, name) {
   return c;
 }
 
+/**
+ * Чтение булевых признаков п. 0 (ревью Q-253 B6): `undefined` = `false`; заданный не-boolean
+ * признак, который читает функция, — `RangeError` («строка или число в булевом признаке — ошибка
+ * данных, а не „есть признак“»; нормализацию «Демоническое (Х)» и пси-рейтинга делает вызывающая
+ * сторона).
+ * @internal
+ */
+function boolTraitsOk(t, names) {
+  for (const name of names) {
+    const v = t[name];
+    if (v !== undefined && typeof v !== "boolean") fail(`traits.${name} должен быть boolean: ${v}`);
+  }
+}
+
 /** «Многорукое (Х)»: целое Х ≥ 2 либо отсутствует/`null` (п. 0). */
 function multiArmsOf(traits) {
   const x = traits.multipleArms ?? null;
@@ -76,9 +90,11 @@ function styleTalent(c, group, arms) {
  * @rule OW-COMBAT-CREATURE-TRAITS
  * @param {{traits?: object, phased?: boolean}} c существо п. 0
  * @returns {boolean}
+ * @throws {RangeError} `traits.incorporeal`/`traits.phase` заданы и не boolean (п. 0, ревью Q-253 B6)
  */
 export function isIncorporeal(c) {
   const t = c?.traits ?? {};
+  if (t && typeof t === "object") boolTraitsOk(t, ["incorporeal", "phase"]);
   return t.incorporeal === true || (t.phase === true && c.phased === true);
 }
 
@@ -207,9 +223,11 @@ export function traitSkillModifiers(ctx = {}) {
  * @rule OW-COMBAT-CREATURE-TRAITS
  * @param {{traits?: object}} creature существо п. 0
  * @returns {object|null} грант `{ kind: 'extraAction', id: 'phaseShift', type: 'half', subtypes: ['misc'], source: 'phase' }`
+ * @throws {RangeError} `traits.phase` задан и не boolean (п. 0, ревью Q-253 B6)
  */
 export function phaseShiftGrant(creature) {
   const c = creatureOf(creature, "creature");
+  boolTraitsOk(c.traits, ["phase"]); // п. 0 (B6)
   if (c.traits.phase !== true) return null;
   return { kind: "extraAction", id: "phaseShift", type: "half", subtypes: ["misc"], source: "phase" };
 }
@@ -229,7 +247,9 @@ export function phaseShiftGrant(creature) {
  * @rule OW-COMBAT-CREATURE-TRAITS
  * @param {{attacker: object, target: object, source: {psychic: boolean, force: boolean}}} ctx
  * @returns {{admitted: boolean, reason: string|null}}
- * @throws {RangeError} нет `source` или `psychic`/`force` не boolean
+ * @throws {RangeError} нет `source` или `psychic`/`force` не boolean; заданный не-boolean признак
+ *   `traits`, который читает функция (п. 0, ревью Q-253 B6 — `Boolean()` убран: строка/число —
+ *   ошибка данных, нормализация у вызывающей стороны)
  */
 export function harmAdmission(ctx = {}) {
   const attacker = creatureOf(ctx.attacker, "attacker");
@@ -238,6 +258,8 @@ export function harmAdmission(ctx = {}) {
   if (typeof ctx.source.psychic !== "boolean" || typeof ctx.source.force !== "boolean") {
     fail(`source.psychic/source.force — boolean: ${ctx.source.psychic}, ${ctx.source.force}`);
   }
+  boolTraitsOk(attacker.traits, ["incorporeal", "phase", "daemonic", "warpEntity", "psyker", "harmsMaterial"]); // п. 0 (B6)
+  boolTraitsOk(target.traits, ["incorporeal", "phase"]);
   const attackIncorporeal = isIncorporeal(attacker);
   const targetIncorporeal = isIncorporeal(target);
   if (attackIncorporeal && !targetIncorporeal && attacker.traits.harmsMaterial !== true) {
@@ -245,10 +267,10 @@ export function harmAdmission(ctx = {}) {
   }
   if (targetIncorporeal) {
     const admitted = attackIncorporeal
-      || Boolean(attacker.traits.daemonic)
+      || attacker.traits.daemonic === true
       || attacker.traits.warpEntity === true
       || ctx.source.psychic === true
-      || (ctx.source.force === true && Boolean(attacker.traits.psyker));
+      || (ctx.source.force === true && attacker.traits.psyker === true);
     return admitted ? { admitted: true, reason: null } : { admitted: false, reason: "INCORPOREAL_TARGET" };
   }
   return { admitted: true, reason: null };

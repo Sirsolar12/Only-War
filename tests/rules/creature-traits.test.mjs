@@ -254,7 +254,7 @@ test("OW-COMBAT-CREATURE-TRAITS кейс 20 (п. 7, [Ц16][Ц23], D-138 «г»):
 });
 
 test("OW-COMBAT-CREATURE-TRAITS кейсы 21–22 (п. 7, [Ц16][Ц17][Ц20]): демон и фазовая Кхимера", () => {
-  const daemon = { traits: { daemonic: 3 } };
+  const daemon = { traits: { daemonic: true } }; // п. 0 (B6): «Демоническое (Х)» → bool у вызывающей стороны
   assert.deepEqual(harmAdmission({ attacker: daemon, target: BROTHER, source: PLAIN }), ADMIT, "21: демон («Демоническое (Х)») когтями по брату — допуск");
   const phasedChimera = chimera({}, { phase: true }, true);
   assert.deepEqual(harmAdmission({ attacker: phasedChimera, target: BROTHER, source: PLAIN }), ADMIT, "21: Кхимера в бесплотном состоянии по брату — допуск (оба бесплотны)");
@@ -264,7 +264,7 @@ test("OW-COMBAT-CREATURE-TRAITS кейсы 21–22 (п. 7, [Ц16][Ц17][Ц20]): 
 
 test("OW-COMBAT-CREATURE-TRAITS кейс 23 (п. 7, [Ц20][Ц21][Ц22], D-138 «в»): по бесплотной Кхимере — только список книги", () => {
   const chim = chimera({}, { phase: true }, true);
-  assert.deepEqual(harmAdmission({ attacker: { traits: { psyker: 4 } }, target: chim, source: { psychic: false, force: true } }), ADMIT, "23: псайкер психосиловым мечом (force) — допуск");
+  assert.deepEqual(harmAdmission({ attacker: { traits: { psyker: true } }, target: chim, source: { psychic: false, force: true } }), ADMIT, "23: псайкер психосиловым мечом (force) — допуск");
   assert.deepEqual(harmAdmission({ attacker: { traits: {} }, target: chim, source: { psychic: false, force: true } }), NO_TARGET, "23: не-псайкер тем же мечом — в его руках оно обычное [Ц21]");
   assert.deepEqual(harmAdmission({ attacker: { traits: {} }, target: chim, source: { psychic: true, force: false } }), ADMIT, "23: урон психосилы — допуск");
   assert.deepEqual(harmAdmission({ attacker: GUARD, target: chim, source: PLAIN }), NO_TARGET, "23: освящённый болтер — освящённость допуска не даёт [Ц22]");
@@ -301,12 +301,18 @@ test("OW-COMBAT-CREATURE-TRAITS кейс 28 (п. 6, допущение 10): со
 test("OW-COMBAT-CREATURE-TRAITS кейс 29 (п. 7, «Ошибки данных»): source обязателен и boolean", () => {
   assert.throws(() => harmAdmission({ attacker: GUARD, target: BROTHER }), RangeError, "29: без source — RangeError");
   assert.throws(() => harmAdmission({ attacker: GUARD, target: BROTHER, source: { psychic: "yes", force: false } }), RangeError, "29: psychic не boolean — RangeError");
+  // B4 (ревью Q-253): потеря проверки source.force ловится тестом
+  assert.throws(() => harmAdmission({ attacker: { traits: {} }, target: BROTHER, source: { psychic: false, force: "yes" } }), RangeError, "29 (B4): force не boolean — RangeError");
+  // B6 (ревью Q-253): заданный не-boolean признак traits — ошибка данных, а не «есть признак»
+  assert.throws(() => harmAdmission({ attacker: { traits: { daemonic: "no" } }, target: BROTHER, source: PLAIN }), RangeError, "29 (B6): daemonic строкой — RangeError");
+  assert.throws(() => harmAdmission({ attacker: { traits: { psyker: "no" } }, target: BROTHER, source: { psychic: false, force: true } }), RangeError, "29 (B6): psyker строкой — RangeError");
+  assert.throws(() => phaseShiftGrant({ traits: { phase: "yes" } }), RangeError, "29 (B6): phase строкой в phaseShiftGrant — RangeError");
 });
 
 /* ───────────── п. 7 «Порядок»: маршрут получателя (кейсы 30–31, ревью Q-215 B1) ───────────── */
 
 test("OW-COMBAT-CREATURE-TRAITS кейс 30 (п. 7, DOUBLES-COMRADE, D-138 «г»): дубль 22 — брату без эффекта, псайкеру конвейер", () => {
-  const psyker = { traits: { psyker: 4 } }; // материальный псайкер — изначальная цель
+  const psyker = { traits: { psyker: true } }; // материальный псайкер — изначальная цель
   const route = resolveDouble({ roll: 22, target: 40, comrades: [{ inContact: true, reachable: true, protected: false }], totalHits: 2, rng: () => 0 });
   assert.deepEqual([route.comradeHits, route.comradeIndex, route.characterHits], [1, 0, 1], "30: попадание 1 — досягаемому товарищу, попадание 2 — изначальной цели");
   assert.deepEqual(harmAdmission({ attacker: SHOOTER, target: { traits: { incorporeal: true } }, source: PLAIN }), NO_TARGET,

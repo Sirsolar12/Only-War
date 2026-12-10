@@ -545,10 +545,67 @@ test("кейс 7g: группа хода неизменяема — RangeError �
     RangeError, "7g: невалидный group — max 0");
 });
 
+test("кейсы OR-01–OR-03 (ревью Q-255): строгая форма group и журнала приказов — ошибки данных", () => {
+  const MOM3 = { id: "machineDominion", kind: "specialty", servitors: true, group: { instance: "mom1", max: 3 } };
+  const give = (c, ot, order = MOM3) => giveOrder({ order, comrade: c, ordersThisTurn: ot, contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC });
+  // OR-01: group null — не «приказ без группы»
+  assert.throws(() => give(serv("S1"), [], { id: "machineDominion", kind: "specialty", servitors: true, group: null }),
+    RangeError, "OR-01: order.group null — RangeError");
+  // OR-02: ordersThisTurn null — не «пустой журнал» (история лимита не теряется)
+  const a = giveOrder({ order: { id: "flameOfFaith", kind: "specialty" }, comrade: other("A"), contact: { distance: 2 }, canDeliver: true });
+  assert.equal(a.ok, true);
+  assert.throws(() => giveOrder({ order: { id: "wordsOfInspiration", kind: "specialty" }, comrade: other("B"), ordersThisTurn: null, contact: { distance: 2 }, canDeliver: true }),
+    RangeError, "OR-02: ordersThisTurn null — RangeError");
+  // OR-02: журнал не массив (регрессия: удаление проверки массива проходило 60/60)
+  assert.throws(() => give(serv("S1"), { comrade: "S1", order: "x", kind: "specialty" }), RangeError, "OR-02: ordersThisTurn объект — RangeError");
+  // OR-02: элемент журнала — не запись-объект
+  for (const bad of [null, ["x"], "entry", 7]) {
+    assert.throws(() => give(serv("S1"), [bad]), RangeError, `OR-02: элемент журнала ${JSON.stringify(bad)} — RangeError`);
+  }
+  // OR-03: противоречивые записи одной группы в сохранённом журнале — RangeError (не только первая сверяется)
+  const MOM1 = { id: "machineDominion", kind: "specialty", servitors: true, group: { instance: "mom1", max: 1 } };
+  const conflictMax = [
+    { comrade: "S1", order: "machineDominion", kind: "specialty", group: { instance: "mom1", max: 3 } },
+    { comrade: "S2", order: "machineDominion", kind: "specialty", group: { instance: "mom1", max: 1 } },
+  ];
+  assert.throws(() => give(serv("S3"), conflictMax), RangeError, "OR-03: записи одной группы с разными max — RangeError");
+  const conflictOrder = [
+    { comrade: "S1", order: "machineDominion", kind: "specialty", group: { instance: "mom1", max: 3 } },
+    { comrade: "S2", order: "obstacleRemoval", kind: "specialty", group: { instance: "mom1", max: 3 } },
+  ];
+  assert.throws(() => give(serv("S3"), conflictOrder), RangeError, "OR-03: записи одной группы с разными order.id — RangeError");
+  // согласованное сохранённое состояние противоречивым не является (OR-03 не ломает 7d)
+  const consistent = [
+    { comrade: "S1", order: "machineDominion", kind: "specialty", group: { instance: "mom1", max: 3 } },
+    { comrade: "S2", order: "machineDominion", kind: "specialty", group: { instance: "mom1", max: 3 } },
+  ];
+  assert.equal(give(serv("S3"), consistent).ok, true, "OR-03: согласованный журнал принимается");
+  // max 1 исчерпан по согласованной записи — ORDER_LIMIT (сверка с единственной записью сохранена, 7g)
+  assert.equal(giveOrder({ order: MOM1, comrade: serv("S2"),
+    ordersThisTurn: [{ comrade: "S1", order: "machineDominion", kind: "specialty", group: { instance: "mom1", max: 1 } }],
+    contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC }).code, "ORDER_LIMIT", "OR-03: max 1 исчерпан — ORDER_LIMIT");
+});
+
+test("кейс OR-04 (ревью Q-255): повтор исполнителя при свободных местах — ORDER_LIMIT, до исчерпания max", () => {
+  const MOM = { id: "machineDominion", kind: "specialty", servitors: true, group: { instance: "mom1", max: 3 } };
+  const give = (c, ot) => giveOrder({ order: MOM, comrade: c, ordersThisTurn: ot, contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC });
+  const r1 = give(serv("S1"), []);
+  assert.equal(r1.ok, true, "OR-04: S1 принят");
+  assert.equal(give(serv("S1"), r1.ordersThisTurn).code, "ORDER_LIMIT", "OR-04: тот же S1 при свободных местах — ORDER_LIMIT (уникальность, не max)");
+  assert.equal(give(serv("S2"), r1.ordersThisTurn).ok, true, "OR-04: другой исполнитель при свободных местах — принят");
+});
+
 test("кейс 23c: canRun — runDespiteWounds 'scene' или поле отсутствует (B-057, Q-202 O2)", () => {
   assert.throws(() => canRun({ state: "wounded", runDespiteWounds: "battle" }), RangeError, "23c: 'battle' — RangeError");
   assert.throws(() => canRun({ state: "healthy", runDespiteWounds: true }), RangeError, "23c: true — RangeError");
   assert.equal(canRun({ state: "wounded" }), false, "23c: без гранта — false");
+});
+
+test("кейс OR-05 (ревью Q-255): canRun — state вне набора п. 0 — RangeError, как в checkComrade", () => {
+  assert.throws(() => canRun({ state: "bogus" }), RangeError, "OR-05: неизвестное состояние — RangeError");
+  assert.throws(() => canRun({}), RangeError, "OR-05: state отсутствует — RangeError");
+  assert.throws(() => canRun({ type: "ogryn", state: "wounded" }), RangeError, "OR-05: wounded вне набора четырёх состояний — RangeError");
+  assert.equal(canRun({ type: "ogryn", state: "lightlyWounded" }), true, "OR-05: lightlyWounded у огрина — бег разрешён");
 });
 
 test("кейс 23b: «Через „не могу“!» — раненый бежит, состояние не меняется [Ц35] (D-130 «б», B-051)", () => {

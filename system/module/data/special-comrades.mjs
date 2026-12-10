@@ -60,6 +60,20 @@ function checkHeal(heal) {
   isInt(heal.tests, "heal.tests");
 }
 
+/**
+ * Согласованность `heal` с состоянием (п. 0, ревью Q-253 B5): счётчик есть только у раненого
+ * (`lightlyWounded` / `heavilyWounded`) товарища с четырьмя состояниями. Проверка сочетания
+ * `state` / `hasFourStages` / `heal` выполняется **до** ранних выходов (ревью Q-254): `dead` или
+ * `healthy` с заданным `heal` — ошибка данных, а не «без изменений»/успешное лечение.
+ * @internal
+ */
+function checkHealConsistency(c) {
+  if (c.heal === undefined) return;
+  if (!hasFourStages(c) || (c.state !== "lightlyWounded" && c.state !== "heavilyWounded")) {
+    fail(`heal — только у раненого (lightlyWounded | heavilyWounded) товарища с четырьмя состояниями, state: ${c.state}`);
+  }
+}
+
 /** Удаление поля (иммутабельно): `heal`/`interdiction` удаляются при выздоровлении/смерти (п. 2.5, п. 3). */
 const without = (obj, key) => {
   const copy = { ...obj };
@@ -82,7 +96,7 @@ const without = (obj, key) => {
  *   отсутствие → `RangeError`, при `takeCover ≠ true` отсутствие → `false`; явный `false` и
  *   отсутствие различаются
  * @returns {{comrade: object, absorbed: boolean}} новое состояние товарища; `absorbed` — поле «Клипея» остановило попадание
- * @throws {RangeError} `gmInstantKill`/`stoppedByCover` не boolean; `stoppedByCover` не задан при `takeCover: true`; `state` вне набора п. 1
+ * @throws {RangeError} `gmInstantKill`/`stoppedByCover` не boolean; `stoppedByCover` не задан при `takeCover: true`; `state` вне набора п. 1; `heal` при `state` вне `lightlyWounded`/`heavilyWounded` или без четырёх состояний (п. 0, ревью Q-253 B5)
  */
 export function comradeHit(comrade, o = {}) {
   const c = comradeOf(comrade);
@@ -91,6 +105,7 @@ export function comradeHit(comrade, o = {}) {
   const four = hasFourStages(c); // проверяет и поле fourStages (п. 0)
   const states = four ? FOUR_STATES : COMMON_STATES;
   if (!states.includes(c.state)) fail(`comrade.state: ${c.state} (${states.join(" | ")})`);
+  checkHealConsistency(c); // п. 0 (B5): до ранних выходов п. 2.1–2.2 — `dead` с `heal` — ошибка данных
   let coverStopped = false;
   if (o.stoppedByCover !== undefined) {
     if (typeof o.stoppedByCover !== "boolean") fail(`stoppedByCover должен быть boolean: ${o.stoppedByCover}`);
@@ -122,11 +137,12 @@ export function comradeHit(comrade, o = {}) {
  * @rule OW-COMBAT-SPECIAL-COMRADES
  * @param {{comrade: object, dos: number}} p товарищ с четырьмя состояниями и счётчиком `heal`
  * @returns {{ok: boolean, code?: string, comrade?: object}}
- * @throws {RangeError} не `hasFourStages` или нет `heal` (обычный товарищ — `healWound` ORDERS); `dos`/`heal` вне контракта
+ * @throws {RangeError} несогласованный `heal` (п. 0, B5); не `hasFourStages` или нет `heal` (обычный товарищ — `healWound` ORDERS); `dos`/`heal` вне контракта
  */
 export function healMedicae(p = {}) {
   const c = comradeOf(p.comrade);
   const dos = isInt(p.dos, "dos");
+  checkHealConsistency(c); // п. 0 (B5): `healthy`/`dead` с `heal` — ошибка данных
   if (!hasFourStages(c) || !c.heal) fail("healMedicae — только раненый товарищ с четырьмя состояниями (обычный — healWound ORDERS п. 7)");
   checkHeal(c.heal);
   if (c.heal.tests >= c.heal.wounds) return { ok: false, code: "ALREADY_TREATED" };
@@ -138,15 +154,17 @@ export function healMedicae(p = {}) {
 
 /**
  * Прошло `days` дней (п. 3.3): `heal.days = max(0, days − days)`; 0 → `healthy`, `heal` удаляется.
- * Без счётчика (здоров, мёртв, обычный товарищ) — без изменений.
+ * Без счётчика (здоров, мёртв, обычный товарищ) — без изменений; согласованность заданного
+ * счётчика с состоянием проверяется **до** этого выхода (п. 0, ревью Q-253 B5).
  * @rule OW-COMBAT-SPECIAL-COMRADES
  * @param {{comrade: object, days: number}} p
  * @returns {object} товарищ (возможно, тот же объект — изменений нет)
- * @throws {RangeError} `days` не целое ≥ 0
+ * @throws {RangeError} `days` не целое ≥ 0; `heal` при `state` вне `lightlyWounded`/`heavilyWounded` или без четырёх состояний (п. 0, B5)
  */
 export function healTick(p = {}) {
   const days = isInt(p.days, "days");
   const c = comradeOf(p.comrade);
+  checkHealConsistency(c); // п. 0 (B5): до раннего выхода — `dead` с `heal` — ошибка данных, а не «без изменений»
   if (!c.heal) return c;
   checkHeal(c.heal);
   const left = Math.max(0, c.heal.days - days);

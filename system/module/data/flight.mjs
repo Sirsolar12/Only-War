@@ -177,15 +177,17 @@ export function altitudeAttack({ attackerAltitude, targetAltitude, kind, antiAir
  * @param {{meters: number, roll: number, gmModifier?: number, meterReductions?: Array<{source: string, value: number}>}} p
  *   `roll` — к10 (целое 1–10); `gmModifier` — поправка Мастера (гравитация, поверхность) [Ц11]
  * @returns {{raw: number, damageType: 'impact', armour: 0, pen: 0, zoneRoll: 'random'}} → `OW-COMBAT-DAMAGE`
- * @throws {RangeError} `roll` вне 1–10; `meters` не целое ≥ 0; `gmModifier` не целое; элемент
- *   `meterReductions` без `source` или с `value` не целым ≥ 0
+ * @throws {RangeError} `roll` вне 1–10; `meters` не целое ≥ 0; `gmModifier` не целое; `meterReductions`
+ *   задан и не массив (в т. ч. `null` — ревью Q-255 FL-01); элемент `meterReductions` без `source`
+ *   или с `value` не целым ≥ 0
  */
 export function fallDamage({ meters, roll, gmModifier, meterReductions } = {}) {
   if (!Number.isInteger(meters) || meters < 0) fail(`meters: ${meters} (целое ≥ 0)`);
   if (!Number.isInteger(roll) || roll < 1 || roll > 10) fail(`roll: ${roll} (целое 1–10)`);
   if (gmModifier !== undefined && !Number.isInteger(gmModifier)) fail(`gmModifier: ${gmModifier} (целое)`);
+  // FL-01 (ревью Q-255): явный null — не «поле отсутствует» — ошибка данных, а не пустой список
+  if (meterReductions !== undefined && !Array.isArray(meterReductions)) fail("meterReductions — массив [{ source, value }]");
   const reductions = meterReductions ?? [];
-  if (!Array.isArray(reductions)) fail("meterReductions — массив [{ source, value }]");
   let cut = 0;
   for (const [i, r] of reductions.entries()) {
     if (!r || typeof r !== "object" || Array.isArray(r) || !isStr(r.source)) fail(`meterReductions[${i}].source — непустая строка`);

@@ -109,6 +109,23 @@ test("OW-COMBAT-SPECIAL-COMRADES кейс 12 (п. 3.3, [Ц3]): healTick 7 — з
   assert.deepEqual([r.state, r.heal], ["healthy", undefined], "12: общий срок — healthy, heal удалён");
 });
 
+test("OW-COMBAT-SPECIAL-COMRADES B5 (п. 0, ревью Q-253/Q-254): heal вне раненого состояния — RangeError", () => {
+  // healTick: dead с heal — ошибка данных, а не «без изменений»/выздоровление
+  assert.throws(() => healTick({ comrade: { id: "o1", type: "ogryn", temporary: false, state: "dead",
+    heal: { days: 1, wounds: 1, tests: 0 } }, days: 1 }), RangeError, "B5: healTick dead с heal — RangeError");
+  // healMedicae: healthy с heal — ошибка, а не успешное лечение
+  assert.throws(() => healMedicae({ comrade: { id: "o1", type: "ogryn", temporary: false, state: "healthy",
+    heal: { days: 3, wounds: 1, tests: 0 } }, dos: 5 }), RangeError, "B5: healMedicae healthy с heal — RangeError");
+  // comradeHit: товарищ без четырёх состояний с heal — ошибка; и до ранних выходов (dead с heal)
+  assert.throws(() => comradeHit(COMMON({ heal: { days: 3, wounds: 1, tests: 0 } }), { stoppedByCover: false }),
+    RangeError, "B5: heal у обычного товарища (без четырёх состояний) — RangeError");
+  assert.throws(() => comradeHit(OGRYN({ state: "dead", heal: { days: 1, wounds: 1, tests: 0 } })),
+    RangeError, "B5: comradeHit dead с heal — RangeError до раннего выхода п. 2.1");
+  // здоровый огрин с heal в healTick — тоже несогласованное состояние
+  assert.throws(() => healTick({ comrade: OGRYN({ heal: { days: 2, wounds: 1, tests: 0 } }), days: 1 }),
+    RangeError, "B5: healTick healthy (четыре состояния) с heal — RangeError");
+});
+
 test("OW-COMBAT-SPECIAL-COMRADES п. 3.1: woundTerm — перезапуск срока (D-141 «б»)", () => {
   assert.deepEqual(woundTerm({ days: 2, wounds: 1, tests: 1 }), { days: 7, wounds: 2, tests: 1 }, "3.1: срок с 7, тесты учтены, wounds + 1");
   assert.deepEqual(woundTerm(undefined), { days: 7, wounds: 1, tests: 0 }, "3.1: первое ранение — {7, 1, 0}");
@@ -250,6 +267,19 @@ test("OW-COMBAT-SPECIAL-COMRADES кейс 33 (п. 8.2, D-014): цель и ав�
   const plain = K({ interdiction: { spent: false } });
   assert.deepEqual([interdictionTrigger({ comrade: plain, roll: 45, charge: false }).success,
     interdictionTrigger({ comrade: plain, roll: 2, charge: false }).success], [false, true], "33: без корпуса — цель 40: 45 провал, 02 успех");
+  // B3 (ревью Q-253): границы D-014 закреплены тестом — 01 при цели ≤ 0 успех, 100 при цели ≥ 100 провал
+  const down = K({ interdiction: { spent: false } });
+  assert.deepEqual([interdictionTrigger({ comrade: down, roll: 1, charge: false,
+    testModifiers: [{ source: "circumstance", value: -60 }] }).success,
+    interdictionTrigger({ comrade: down, roll: 2, charge: false,
+    testModifiers: [{ source: "circumstance", value: -60 }] }).success], [true, false],
+    "33 (B3): цель −20 (ББ 40 − 60): бросок 01 — успех по D-014, 02 — провал");
+  const up = K({ interdiction: { spent: false } });
+  assert.deepEqual([interdictionTrigger({ comrade: up, roll: 99, charge: false,
+    testModifiers: [{ source: "circumstance", value: 60 }] }).success,
+    interdictionTrigger({ comrade: up, roll: 100, charge: false,
+    testModifiers: [{ source: "circumstance", value: 60 }] }).success], [true, false],
+    "33 (B3): цель 100 (ББ 40 + 60): 99 — успех, бросок 100 — провал по D-014");
 });
 
 test("OW-COMBAT-SPECIAL-COMRADES кейс 34 (п. 8.2–8.3): мёртвый сервитор и истечение директивы", () => {

@@ -71,46 +71,20 @@
 
 ---
 
-## C-060 · открыта
-- Тип: исправления по ревью
-- Карточка: `rules-spec/08-combat/OW-COMBAT-TALENTS-MISC.md`, `rules-spec/08-combat/OW-COMBAT-SPECIAL-COMRADES.md`, `rules-spec/08-combat/OW-COMBAT-CREATURE-TRAITS.md`
+## C-063 · открыта
+- Тип: исправления по ревью (только тесты)
+- Карточка: `rules-spec/ui/OW-UI-ATTACK-SLICE.md` (пп. 3.2–3.3, 4)
 - Снимок: `HEAD ветки аналитика на момент взятия`
-- Ждёт: Q-254
-- Модуль: `system/module/data/special-comrades.mjs`, `system/module/data/creature-traits.mjs`; тесты `tests/rules/talents-misc.test.mjs`, `tests/rules/special-comrades.test.mjs`, `tests/rules/creature-traits.test.mjs`
-- Отчёт: `rules-spec/digests/2026-12-10-code-recheck-fixes-C-060.md`
+- Модуль: тесты `tests/foundry/slice-defence.test.mjs`, `tests/foundry/slice-templates.test.mjs`, `tests/foundry/slice-attacker.test.mjs` (код `system/**` не меняется)
+- Отчёт: `rules-spec/digests/2026-12-10-code-slice-tests-C-063.md`
 
 ### Задание
-Исправления по калибровочной перепроверке Q-253 (`rules-spec/digests/2026-12-10-engine-calibration-recheck.md`, замечания B2–B6 и «Ответ аналитика»). Пути в этой задаче заменяют шаблон из «Порядка для исполнителя». Замечание B1 (`@see`) в эту задачу **не входит** (бэклог B-063).
-1. **B2 — TALENTS-MISC:** тест `fireAdmission` с `attack.psychicFire: "yes"` → `RangeError` (сейчас проверен только `flame`). Код не меняется.
-2. **B3 — SPECIAL-COMRADES:** тест `interdictionTrigger` (кейс 33 или новый под ним) на границы D-014: бросок 01 при цели ≤ 0 — успех; бросок 100 при цели ≥ 100 — провал. Код не меняется.
-3. **B4 — CREATURE-TRAITS:** тест `harmAdmission` с `source.force: "yes"` → `RangeError`. Код не меняется.
-4. **B5 — SPECIAL-COMRADES п. 0 (уточнён):** `heal` у товарища с `state` вне `lightlyWounded` / `heavilyWounded` или без четырёх состояний (`hasFourStages`) → `RangeError` в `comradeHit`, `healMedicae`, `healTick` (общая проверка рядом с `checkHeal`, выполняется **до** ранних выходов: `dead` с `heal` — ошибка, а не «без изменений»; см. п. 0 карточки после ревью Q-254). Тесты: `healTick` с `state: 'dead'` и `heal` → `RangeError`; `healMedicae` с `state: 'healthy'` и `heal` → `RangeError`; товарищ без четырёх состояний с `heal` → `RangeError`.
-5. **B6 — CREATURE-TRAITS п. 0 (уточнён):** признаки `traits`, которые читает функция (`incorporeal`, `phase`, `daemonic`, `warpEntity`, `psyker`, `naturalWeapon`, `harmsMaterial`), — `undefined` = `false`, иное не-boolean → `RangeError`; убрать `Boolean(...)` в `harmAdmission`. `multipleArms` — **не** булев (целое Х ≥ 2 или `null`), его проверка не меняется (ревью Q-254 B1). Тесты: `daemonic: "no"` и `psyker: "no"` → `RangeError`; существующие тесты с `daemonic: 3` / `psyker: 4` — заменить на `true` (ожидаемые исходы не меняются). Сценарии `tests/scenarios/` не трогай; если какой-то сценарий передаёт не-boolean признак и падает — не правь его, опиши в отчёте.
-- Записи «**Код** (C-060): …» — по одной в конец «Журнала» каждой из трёх карточек; существующие строки не трогай; статусы и прочие поля карточек не меняй. `npm run -s check` — зелёный.
-- **Решения:** D-013…D-144 — правила.
-
-Отчёт пиши строго в указанный файл.
-
-## C-062 · открыта
-- Тип: исправления по ревью
-- Карточка: `rules-spec/08-combat/OW-COMBAT-FLIGHT.md`, `rules-spec/08-combat/OW-COMBAT-CRITICAL.md` (п. 8), `rules-spec/08-combat/OW-COMBAT-ORDERS.md` (п. 1.8, D-130, B-057)
-- Снимок: `HEAD ветки аналитика на момент взятия`
-- Модуль: `system/module/data/flight.mjs`, `system/module/data/char-damage.mjs`, `system/module/data/orders.mjs`; тесты `tests/rules/flight.test.mjs`, `tests/rules/char-damage.test.mjs`, `tests/rules/orders.test.mjs`
-- Отчёт: `rules-spec/digests/2026-12-10-code-period-recheck-fixes-C-062.md`
-
-### Задание
-Неблокирующие исправления по расширенной перепроверке Q-255 (`rules-spec/digests/2026-12-10-engine-period-recheck.md`, FL-01…OR-05). Механика не меняется — только строгость входов и тесты. Общее правило для этой задачи: **явный `null` — не «поле отсутствует»** (ошибка данных, если поле не объявлено в карточке как допускающее `null`); **массив — не объект-запись**.
-1. **FL-01:** `fallDamage` — `meterReductions: null` → `RangeError` (отсутствие поля — `[]`). Тест.
-2. **FL-02:** тест `altitudeAttack` с `gmAllowsHigh: "yes"` → `RangeError` (код не меняется).
-3. **CD-01:** записи `locks[i]` и `wounds` — массив → `RangeError`; тест на контейнер `locks` не-массив.
-4. **CD-02:** `applyCharDamage(state, n, null)` → `RangeError` (не нативный `TypeError`); отсутствие третьего аргумента — как раньше.
-5. **OR-01:** `order.group: null` → `RangeError`.
-6. **OR-02:** `ordersThisTurn: null` → `RangeError`; элемент журнала не объект (`null`, массив, примитив) → `RangeError`; тест на журнал не-массив.
-7. **OR-03:** записи журнала с одним `instance` и разными `order.id` / `max` → `RangeError` (противоречивое сохранённое состояние, п. 1.8).
-8. **OR-04:** отдельный тест: группа `max: 3`, принят S1, повтор S1 при свободных местах → `ORDER_LIMIT` (код не меняется).
-9. **OR-05:** `canRun` — `state` вне набора состояний ORDERS п. 0 → `RangeError` (та же проверка, что в `checkComrade`).
-- Существующие тесты и сценарии `tests/scenarios/` не меняются; если какой-то из них передаёт `null` вместо отсутствующего поля и падает — не правь его, опиши в отчёте.
-- Записи «**Код** (C-062): …» — по одной в конец «Журнала» каждой из трёх карточек. `npm run -s check` — зелёный.
+Тестовые пробелы из повторного ревью Q-256 (`rules-spec/digests/2026-12-10-slice-foundry-recheck2-e396ec86.md`, «Ответ аналитика»). Код системы не меняется. Каждый новый тест должен **падать**, если временно убрать проверяемую строку кода (проверь локально и перечисли в отчёте: мутация → тест упал).
+1. **F-11:** вызвать обработчики `reload` и `toggleJammed` листа (через `DebugActorSheet.DEFAULT_OPTIONS.actions` с подставным `this`) от пользователя `isGM: false` — `item.update` не вызван; от Мастера — вызван.
+2. **F-05:** две отмены одного сообщения подряд без `await`, при подставном `defender.update`, который **откладывает** изменение ран до следующего тика — `defender.update` вызван ровно один раз (мутация `undoInFlight` должна ронять тест).
+3. **F-09:** клик «⇄» во время обработки защиты — тест дожидается завершения всех обещаний (`message.update` подставной, с задержкой) и проверяет, что `flags.only-war.result` не изменился; мутация проверки `state` / `isDefenceInFlight` в `onSideButton` должна ронять тест.
+4. **F-03:** карточка атаки в состоянии `failed` после хука `renderChatMessageHTML` — нет ни `[data-defence]`, ни `[data-side]`.
+- Запись «**Код** (срез, C-063): …» — одна строка в конец «Журнала» карточки. `npm run -s check` — зелёный.
 - **Решения:** D-013…D-144 — правила.
 
 Отчёт пиши строго в указанный файл.
