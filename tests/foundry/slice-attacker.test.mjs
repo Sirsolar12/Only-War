@@ -4,7 +4,7 @@
  * с подставными `game` / `ui` / `Roll` / `ChatMessage` (без запуска Foundry, как в
  * `tests/system-init.test.mjs`). Пункт «сокет» — задача 4 (C-058).
  */
-/* global foundry, game, CONFIG */
+/* global foundry, game, CONFIG, canvas */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
@@ -44,7 +44,13 @@ globalThis.foundry = {
     sheets: { ActorSheetV2: class ActorSheetV2 {}, ItemSheetV2: class ItemSheetV2 {} },
     apps: {
       DocumentSheetConfig: {
-        registerSheet: (docName, scope, sheetClass, options) => registeredSheets.push({ docName, scope, sheetClass, options }),
+        // v14 (ревью Q-252 F-01): первый аргумент — класс документа; строки отклоняются
+        registerSheet: (documentClass, scope, sheetClass, options) => {
+          if (typeof documentClass !== "function") {
+            throw new TypeError("DocumentSheetConfig.registerSheet: ожидается класс документа");
+          }
+          registeredSheets.push({ documentClass, scope, sheetClass, options });
+        },
       }
     },
     handlebars: {
@@ -55,11 +61,18 @@ globalThis.foundry = {
 };
 globalThis.Handlebars = { registerHelper: () => {} };
 globalThis.Roll = MockRoll;
+let failCreate = null; // если задано — create бросает (F-07)
+const errors = []; // ui.notifications.error
+const consoleErrors = []; // console.error
 globalThis.ChatMessage = {
   getSpeaker: ({ actor }) => ({ alias: actor.name }),
-  create: async (data) => { createdMessages.push(data); return { id: "msg1", ...data }; },
+  create: async (data) => {
+    if (failCreate) throw failCreate;
+    createdMessages.push(data);
+    return { id: "msg1", ...data };
+  },
 };
-globalThis.ui = { notifications: { warn: (t) => warns.push(t), error: (t) => warns.push(t) } };
+globalThis.ui = { notifications: { warn: (t) => warns.push(t), error: (t) => errors.push(t) } };
 globalThis.canvas = { scene: { id: "scene1" }, grid: { measurePath: () => ({ distance: 50 }) } };
 
 // Подставной FormData: в браузере new FormData(HTMLFormElement) читает форму,
@@ -89,6 +102,7 @@ globalThis.game = {
 };
 
 const { startAttack } = await import("../../system/module/automation/attack-flow.mjs");
+const { defaultDistance, attackFormHTML } = await import("../../system/module/applications/dialogs/attack-dialog.mjs");
 await import("../../system/only-war.mjs");
 
 // Фикстуры: атакующий С, цель Ц, лазган Л — как в кейсах карточки (п. 2.1)
@@ -118,10 +132,11 @@ const weaponView = {
 };
 
 const actor = {
-  name: "Стрелок", uuid: "Actor.S", type: "character",
+  name: "Стрелок", uuid: "Actor.S", type: "character", isOwner: true,
   items: { get: (id) => item },
   sliceView: () => attackerView,
-  tokens: [{ scene: { id: "scene1" }, x: 0, y: 0 }],
+  // F-08: токены текущей сцены — getActiveTokens(); свойства Actor.tokens в v14 нет
+  getActiveTokens: () => [{ center: { x: 0, y: 0 } }],
 };
 const item = {
   name: "Лазган", id: "itemL", type: "weapon",
@@ -132,7 +147,7 @@ const item = {
 const defenderActor = {
   name: "Культист", uuid: "Actor.C", type: "npc",
   sliceView: () => defenderView,
-  tokens: [{ scene: { id: "scene1" }, x: 50, y: 0 }],
+  getActiveTokens: () => [{ center: { x: 50, y: 0 } }],
 };
 const targetToken = { actor: defenderActor };
 
@@ -155,9 +170,12 @@ function mockDialogInput(over = {}) {
 
 function reset() {
   warns.length = 0;
+  errors.length = 0;
+  consoleErrors.length = 0;
   createdMessages.length = 0;
   itemUpdates.length = 0;
   rollTotal = 14;
+  failCreate = null;
   game.user.targets = new Set([targetToken]);
   mockDialogInput({ distance: 50 });
 }
@@ -167,13 +185,13 @@ hooks.init();
 test("OW-UI-ATTACK-SLICE инициализация: классы документов, листы, настройка righteousFuryScope, шаблоны", () => {
   assert.equal(CONFIG.Actor.documentClass.name, "OnlyWarActor", "documentClass актёра");
   assert.equal(CONFIG.Item.documentClass.name, "OnlyWarItem", "documentClass предмета");
-  const actorSheet = registeredSheets.find((r) => r.docName === "Actor");
-  assert.ok(actorSheet, "лист актёра зарегистрирован");
+  const actorSheet = registeredSheets.find((r) => r.scope === "only-war" && r.documentClass.name === "Actor");
+  assert.ok(actorSheet, "лист актёра зарегистрирован классом foundry.documents.Actor");
   assert.equal(actorSheet.scope, "only-war", "scope");
   assert.deepEqual(actorSheet.options.types, ["character", "npc"], "типы character и npc");
   assert.equal(actorSheet.options.makeDefault, true, "makeDefault true");
-  const itemSheet = registeredSheets.find((r) => r.docName === "Item");
-  assert.ok(itemSheet, "лист предмета зарегистрирован");
+  const itemSheet = registeredSheets.find((r) => r.scope === "only-war" && r.documentClass.name === "Item");
+  assert.ok(itemSheet, "лист предмета зарегистрирован классом foundry.documents.Item");
   assert.deepEqual(itemSheet.options.types, ["weapon", "armour"], "типы weapon и armour");
   assert.equal(itemSheet.options.makeDefault, true, "makeDefault true (предмет)");
   assert.ok(settings.has("only-war.righteousFuryScope"), "настройка зарегистрирована");
@@ -268,4 +286,83 @@ test("OW-UI-ATTACK-SLICE startAttack: провал — state resolved, без к
   assert.deepEqual(flags.result.hitList, [], "hitList пуст");
   assert.deepEqual(itemUpdates, [{ "system.clip.value": 59, "system.jammed": false }],
     "списание при любом исходе (D-101 «г»)");
+});
+
+test("OW-UI-ATTACK-SLICE startAttack: не владелец (F-04) — предупреждение, без броска и списания", async () => {
+  reset();
+  actor.isOwner = false;
+  try {
+    const r = await startAttack(actor, item);
+    assert.equal(r, null, "выход без сообщения");
+    assert.equal(warns.length, 1, "одно предупреждение");
+    assert.ok(warns[0].startsWith("OW.Slice.notOwner"), "локализованный текст notOwner");
+    assert.equal(createdMessages.length, 0, "сообщения нет");
+    assert.equal(itemUpdates.length, 0, "обойма не менялась");
+  } finally {
+    actor.isOwner = true;
+  }
+});
+
+test("OW-UI-ATTACK-SLICE startAttack: два одновременных вызова (F-06) — второй заблокирован, обойма −1", async () => {
+  reset();
+  // По образцу C-059: два вызова без await — блокировка item.uuid берётся синхронно
+  const first = startAttack(actor, item);
+  const second = startAttack(actor, item);
+  assert.equal(await second, null, "второй вызов вышел без сообщения");
+  assert.ok(await first, "первый создал сообщение");
+  assert.equal(createdMessages.length, 1, "одно сообщение");
+  assert.deepEqual(itemUpdates, [{ "system.clip.value": 59, "system.jammed": false }], "обойма списана один раз");
+  assert.equal(warns.length, 0, "без предупреждений — тихий выход");
+});
+
+test("OW-UI-ATTACK-SLICE startAttack: сбой создания сообщения (F-07) — error, обойма не возвращается", async () => {
+  reset();
+  failCreate = new Error("сокет недоступен");
+  const originalError = console.error;
+  console.error = (...args) => consoleErrors.push(args);
+  try {
+    const r = await startAttack(actor, item);
+    assert.equal(r, null, "выход без сообщения");
+    assert.equal(errors.length, 1, "ui.notifications.error у атакующего");
+    assert.ok(errors[0].startsWith("OW.Slice.attackError"), "локализованный текст attackError");
+    assert.ok(consoleErrors.length >= 1, "console.error с результатом");
+    assert.ok(consoleErrors[0].join(" ").includes("обойма уже списана"), "журнал упоминает списание");
+    assert.deepEqual(itemUpdates, [{ "system.clip.value": 59, "system.jammed": false }],
+      "боезапас не возвращается — его правит Мастер (⚙️ A8, A9)");
+  } finally {
+    console.error = originalError;
+  }
+});
+
+test("OW-UI-ATTACK-SLICE defaultDistance (F-08): getActiveTokens().center через measurePath", () => {
+  reset();
+  assert.equal(defaultDistance(actor, defenderActor), 50, "расстояние из measurePath");
+  const measured = [];
+  canvas.grid.measurePath = (points) => { measured.push(points); return { distance: 42 }; };
+  try {
+    assert.equal(defaultDistance(actor, defenderActor), 42, "новое значение measurePath");
+    assert.deepEqual(measured[0], [{ x: 0, y: 0 }, { x: 50, y: 0 }], "центры обоих токенов");
+  } finally {
+    canvas.grid.measurePath = () => ({ distance: 50 });
+  }
+  // Свойство tokens не читается: актёр без getActiveTokens → null (в v14 Actor.tokens нет)
+  const without = { ...actor, getActiveTokens: undefined };
+  assert.equal(defaultDistance(without, defenderActor), null, "без токенов — null, поле пустое и обязательное");
+});
+
+test("OW-UI-ATTACK-SLICE attackFormHTML (п. 9): корень div.ow-attack-dialog, без вложенного <form>", () => {
+  const html = attackFormHTML({
+    weapon: { class: "basic" }, mode: "ranged",
+    actions: ["standardAttack", "calledShot"], distance: 50,
+  });
+  assert.ok(!html.includes("<form"), "внешнюю форму создаёт DialogV2 — вложенного <form> нет");
+  assert.ok(html.startsWith('<div class="only-war ow-attack-dialog">'), "корень — div.ow-attack-dialog");
+  assert.ok(html.includes('name="action"') && html.includes('name="distance"') && html.includes('name="otherModifier"'),
+    "поля AttackInput на месте");
+  assert.ok(html.endsWith("</div>"), "закрывается тем же div");
+  const melee = attackFormHTML({
+    weapon: { class: "melee" }, mode: "melee", actions: ["standardAttack"], distance: null,
+  });
+  assert.ok(!melee.includes('name="distance"'), "у ближнего боя поля расстояния нет");
+  assert.ok(melee.includes('name="engagedWithTarget" checked'), "вовлечённость по умолчанию для ближнего боя");
 });

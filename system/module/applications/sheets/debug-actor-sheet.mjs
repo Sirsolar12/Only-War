@@ -45,6 +45,7 @@ export class DebugActorSheet extends HandlebarsApplicationMixin(foundry.applicat
     const items = Array.from(this.actor.items ?? []);
     return {
       ...context,
+      isGM: game.user.isGM === true, // перезарядка/заклинивание — только Мастер (ревью Q-252 F-11)
       isNpc: this.actor.type === "npc",
       charKeys: ["ws", "bs", "s", "t", "ag", "int", "per", "wp", "fel"],
       characteristics: sys.characteristics,
@@ -69,14 +70,16 @@ export class DebugActorSheet extends HandlebarsApplicationMixin(foundry.applicat
     if (item) startAttack(this.actor, item);
   }
 
-  /** «Перезарядить» — ручная отладочная операция Мастера (⚙️ A8): обойма полная, без траты действия. @internal */
+  /** «Перезарядить» — ручная отладочная операция Мастера (⚙️ A8, ревью Q-252 F-11): обойма полная, без траты действия. @internal */
   static #onReload(event, button) {
+    if (game.user.isGM !== true) return;
     const item = this.actor.items.get(button.dataset.itemId);
     if (item?.system?.clip) item.update({ "system.clip.value": item.system.clip.max });
   }
 
-  /** Флажок «Заклинило» — ручная отладочная операция Мастера (⚙️ A7). @internal */
+  /** Флажок «Заклинило» — ручная отладочная операция Мастера (⚙️ A7, ревью Q-252 F-11). @internal */
   static #onToggleJammed(event, button) {
+    if (game.user.isGM !== true) return;
     const item = this.actor.items.get(button.dataset.itemId);
     if (item?.type === "weapon") item.update({ "system.jammed": button.checked === true });
   }

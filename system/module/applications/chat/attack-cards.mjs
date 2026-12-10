@@ -9,7 +9,7 @@
 
 import { switchSide, evasionChoices } from "../../automation/attack-slice.mjs";
 import { requestDefence } from "../../automation/attack-flow.mjs";
-import { undoDamage, renderAttackHTML } from "../../automation/socket.mjs";
+import { undoDamage, renderAttackHTML, isDefenceInFlight } from "../../automation/socket.mjs";
 
 const ARM_LEG = /^(left|right)(Arm|Leg)$/;
 
@@ -107,6 +107,10 @@ async function onDefenceButton(message, flag, defence) {
  * @internal
  */
 async function onSideButton(message, flag, hitId) {
+  // Ревью Q-252 F-09: state перечитывается из флагов сообщения, а не из snapshot кнопки;
+  // пока защита «в обработке», зоны менять нельзя — клик игнорируется
+  const state = message.flags?.["only-war"]?.state;
+  if (state !== "awaitingDefence" || isDefenceInFlight(message.id)) return;
   const result = switchSide(flag.result, hitId);
   const flagAfter = { ...flag, result };
   await message.update({ "flags.only-war.result": result, content: await renderAttackHTML(flagAfter) });

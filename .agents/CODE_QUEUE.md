@@ -91,31 +91,6 @@
 
 Отчёт пиши строго в указанный файл.
 
-## C-061 · открыта
-- Тип: исправления по ревью
-- Карточка: `rules-spec/ui/OW-UI-ATTACK-SLICE.md` (пп. 3.1–3.5, 4, ⚙️ A13 — правки аналитика от 2026-12-10, см. «Журнал»)
-- Снимок: `HEAD ветки аналитика на момент взятия`
-- Модуль: `system/only-war.mjs`, `system/module/automation/attack-flow.mjs`, `system/module/automation/socket.mjs`, `system/module/applications/chat/attack-cards.mjs`, `system/module/applications/dialogs/attack-dialog.mjs`, `system/module/applications/sheets/debug-actor-sheet.mjs`, `system/templates/actor/debug-sheet.hbs`, `system/templates/chat/attack.hbs`, `system/templates/chat/damage.hbs`, `system/lang/ru.json`, `system/lang/en.json`; тесты `tests/foundry/*.test.mjs`, `tests/system-init.test.mjs`
-- Отчёт: `rules-spec/digests/2026-12-10-code-slice-recheck-fixes-C-061.md`
-
-### Задание
-Исправления слоя Foundry по перепроверке Q-252 (`rules-spec/digests/2026-12-10-slice-foundry-recheck.md`, замечания F-01…F-11 и «Ответ аналитика»). Пути в этой задаче заменяют шаблон из «Порядка для исполнителя». Перечитай пп. 3.1–3.5 и 4 карточки целиком. Foundry v14 — по `.agents/FOUNDRY_V14_PITFALLS.md`; `tools/lint-v14.mjs` должен проходить.
-1. **F-01 (главное — без этого система не запустится):** `DocumentSheetConfig.registerSheet` получает **классы** документов (`foundry.documents.Actor` / `foundry.documents.Item` или `Actor` / `Item`), а не строки (PITFALLS, таблица замен). Подставной `registerSheet` в тестах должен отклонять не-класс (`typeof documentClass !== 'function'` → исключение) и проверять, что `init` дошёл до настроек и `registerChatCards`.
-2. **F-08:** `defaultDistance` — токены через `actor.getActiveTokens()` (первый токен, `center`), не `actor.tokens`. Тест с подставным `getActiveTokens()`.
-3. **F-04, F-06, F-07 — `startAttack` (п. 3.1 шаги 1 и 9):** проверка `actor.isOwner` на входе (иначе предупреждение, ничего не создаётся); модульный набор `item.uuid` «в обработке» — синхронно до первого `await`, снятие в `finally`; исключение после списания боезапаса — `console.error` с результатом, `ui.notifications.error`, боезапас не возвращается.
-4. **F-03 — `handleDefence` шаг 4.7:** флаг «раны записаны» после успешного `defender.update`; исключение после него → `state = 'failed'` (не `awaitingDefence`), `console.error` с `woundsBefore` / `woundsAfter` / id сообщения урона; восстановление `state` в `catch` — в своём `try/catch`. Шаблон `attack.hbs` и i18n — текст состояния `failed`; кнопок при `failed` нет (хук уже убирает их при `state !== 'awaitingDefence'` — проверь).
-5. **F-09 — «⇄»:** экспорт из `socket.mjs` (например, `isDefenceInFlight(messageId)`); обработчик «⇄» перечитывает актуальный `message.flags['only-war'].state` и проверяет блокировку — иначе игнор.
-6. **F-05 — `undoDamage`:** модульный набор `messageId` отмен «в обработке» (синхронно, `finally`); раны читаются после `fromUuid` прямо перед записью; ошибка `message.update` после отката — `console.error` + `ui.notifications.error`.
-7. **F-10:** `damage.hbs` — заменённая кость с индексом `0` отмечается (не использовать индекс как булево; например, хелпер или поле `replaced` на каждой кости, собранное в `renderDamageHTML`). Тест рендера с `replaceIndex: 0` (Handlebars из `node_modules`, если есть, иначе проверка собранных данных).
-8. **F-11:** «Перезарядить» и флажок «Заклинило» — только Мастеру: в шаблоне `{{#if isGM}}`, в обработчиках проверка `game.user.isGM`.
-9. **Диалог атаки:** `attackFormHTML()` — без вложенного `<form>` (внешнюю форму создаёт `DialogV2`); корневой элемент — `<div class="ow-attack-dialog">`.
-10. **F-02** — не исправляется (⚙️ A13 карточки); добавь в `registerSocket` комментарий со ссылкой на A13.
-- **Тесты** (дописать в `tests/foundry/`): каждый пункт 1–9 — минимум по одному тесту; для гонок — два вызова подряд без `await` между ними (по образцу C-059); для F-03 — исключение в `ChatMessage.create` после `defender.update` → `state 'failed'`, повторный `handleDefence` ничего не делает, `defender.update` вызван ровно один раз.
-- Запись «**Код** (срез, C-061): …» — одна строка в конец «Журнала» карточки; существующие строки, статус и прочие поля карточки не меняй. `npm run -s check` — зелёный.
-- **Решения:** D-013…D-144 — правила.
-
-Отчёт пиши строго в указанный файл.
-
 ## C-062 · открыта
 - Тип: исправления по ревью
 - Карточка: `rules-spec/08-combat/OW-COMBAT-FLIGHT.md`, `rules-spec/08-combat/OW-COMBAT-CRITICAL.md` (п. 8), `rules-spec/08-combat/OW-COMBAT-ORDERS.md` (п. 1.8, D-130, B-057)

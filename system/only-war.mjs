@@ -35,13 +35,14 @@ Hooks.once("init", () => {
   CONFIG.Actor.documentClass = OnlyWarActor;
   CONFIG.Item.documentClass = OnlyWarItem;
 
-  // Отладочные листы п. 4 (makeDefault: true; актёр — character и npc, предмет — weapon и armour)
-  foundry.applications.apps.DocumentSheetConfig.registerSheet("Actor", SYSTEM_ID, DebugActorSheet, {
+  // Отладочные листы п. 4 (makeDefault: true; актёр — character и npc, предмет — weapon и armour).
+  // v14: первый аргумент — класс документа, не строка (ревью Q-252 F-01)
+  foundry.applications.apps.DocumentSheetConfig.registerSheet(foundry.documents.Actor, SYSTEM_ID, DebugActorSheet, {
     label: "OW.Slice.sheet.actorLabel",
     types: ["character", "npc"],
     makeDefault: true,
   });
-  foundry.applications.apps.DocumentSheetConfig.registerSheet("Item", SYSTEM_ID, DebugItemSheet, {
+  foundry.applications.apps.DocumentSheetConfig.registerSheet(foundry.documents.Item, SYSTEM_ID, DebugItemSheet, {
     label: "OW.Slice.sheet.itemLabel",
     types: ["weapon", "armour"],
     makeDefault: true,
@@ -64,7 +65,9 @@ Hooks.once("init", () => {
 });
 
 Hooks.once("ready", async () => {
-  registerSocket(); // канал system.only-war — обработчик защиты у активного Мастера (п. 3.2 шаг 5)
+  // Канал system.only-war — обработчик защиты у активного Мастера (п. 3.2 шаг 5).
+  // Отправитель сокета не удостоверяется сервером (⚙️ A13 — доверие за столом; надёжный маршрут — фаза 6)
+  registerSocket();
   if (game.user.isActiveGM) await runMigrations();
   console.log(`${SYSTEM_ID} | ${game.i18n.localize("OW.Notify.Ready", { version: game.system.version })}`);
 });

@@ -29,8 +29,12 @@ globalThis.foundry = {
     sheets: { ActorSheetV2: class ActorSheetV2 {}, ItemSheetV2: class ItemSheetV2 {} },
     apps: {
       DocumentSheetConfig: {
-        registerSheet: (docName, scope, sheetClass, options) => {
-          (globalThis.__registeredSheets ??= []).push({ docName, scope, sheetClass, options });
+        // v14 (ревью Q-252 F-01): первый аргумент — класс документа; строки отклоняются
+        registerSheet: (documentClass, scope, sheetClass, options) => {
+          if (typeof documentClass !== "function") {
+            throw new TypeError("DocumentSheetConfig.registerSheet: ожидается класс документа");
+          }
+          (globalThis.__registeredSheets ??= []).push({ documentClass, scope, sheetClass, options });
         }
       }
     },
@@ -64,6 +68,19 @@ test("init регистрирует CONFIG.OW, модели и настройк�
   assert.ok(settings.has("only-war.systemMigrationVersion"));
   assert.ok(settings.has("only-war.righteousFuryScope"));
   assert.equal(game.settings.get("only-war", "righteousFuryScope"), "all");
+});
+
+test("registerSheet получает классы foundry.documents, не строки (Q-252 F-01)", () => {
+  const sheets = globalThis.__registeredSheets;
+  assert.deepEqual(sheets.map((r) => r.documentClass.name), ["Actor", "Item"]);
+  for (const { documentClass, sheetClass } of sheets) {
+    assert.equal(typeof documentClass, "function");
+    assert.equal(typeof sheetClass, "function");
+  }
+  assert.equal(globalThis.foundry.documents.Actor, sheets[0].documentClass);
+  assert.equal(globalThis.foundry.documents.Item, sheets[1].documentClass);
+  // строка вместо класса отклоняется моком, как в v14
+  assert.throws(() => globalThis.foundry.applications.apps.DocumentSheetConfig.registerSheet("Actor", "only-war", class {}, {}));
 });
 
 test("схемы моделей строятся", () => {

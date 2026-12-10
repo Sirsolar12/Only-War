@@ -556,7 +556,8 @@
         "jammed": "Jammed!",
         "hits": "Hits",
         "hit": "Hit {n}",
-        "noHits": "No hits"
+        "noHits": "No hits",
+        "failed": "Defence failed after wounds were recorded — check the wounds."
       },
       "defence": {
         "dodge": "Dodge",
@@ -586,7 +587,11 @@
       },
       "noActiveGM": "No active GM — defence is unavailable.",
       "defenceError": "Defence handling failed; the card state was restored.",
-      "undoBlocked": "The target's wounds changed after this damage — undo is impossible."
+      "undoBlocked": "The target's wounds changed after this damage — undo is impossible.",
+      "notOwner": "Only the actor's owner may attack.",
+      "attackError": "Attack aborted: message was not created. Ammo was already spent — fix the clip on the sheet.",
+      "defenceFailed": "Defence failed after wounds were recorded — check the target's wounds.",
+      "undoUpdateError": "Wounds were reverted, but the damage card could not be updated."
     },
     "ArmourType": {
       "primitive": {

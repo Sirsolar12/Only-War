@@ -25,7 +25,7 @@ export function attackFormHTML({ weapon, mode, actions, distance }) {
   const ranged = mode === "ranged";
   const heavy = weapon.class === "heavy";
   const melee = mode === "melee";
-  return `<form class="only-war ow-attack-dialog">
+  return `<div class="only-war ow-attack-dialog">
   <label>${L("OW.Slice.input.action")}<select name="action" data-action-value>${actionOptions}</select></label>
   ${ranged ? `<label>${L("OW.Slice.input.distance")}<input type="number" name="distance" min="0" step="any" value="${distance ?? ""}" ${distance === null ? "required" : ""}></label>` : ""}
   <label>${L("OW.Slice.input.aim")}<select name="aim">${aimOptions}</select></label>
@@ -33,7 +33,7 @@ export function attackFormHTML({ weapon, mode, actions, distance }) {
   <label><input type="checkbox" name="engagedWithTarget" ${melee ? "checked" : ""}> ${L("OW.Slice.input.engagedWithTarget")}</label>
   <label><input type="checkbox" name="engagedOther"> ${L("OW.Slice.input.engagedOther")}</label>
   <label>${L("OW.Slice.input.otherModifier")}<input type="number" name="otherModifier" value="0" step="1"></label>
-</form>`;
+</div>`;
 }
 
 /**
@@ -105,14 +105,12 @@ export async function showAttackDialog({ weapon, mode, actions, distance }) {
  * @returns {number|null} расстояние в метрах или `null`
  */
 export function defaultDistance(attackerDoc, defenderDoc) {
-  const tokens = (doc) => (Array.isArray(doc.tokens) ? doc.tokens : doc.tokens ? [...doc.tokens] : []);
-  const [at] = tokens(attackerDoc); // Actor.tokens — токены на текущей сцене
-  const [dt] = tokens(defenderDoc);
+  // v14: токены текущей сцены — getActiveTokens() (свойства Actor.tokens нет — ревью Q-252 F-08)
+  const [at] = attackerDoc.getActiveTokens?.() ?? [];
+  const [dt] = defenderDoc.getActiveTokens?.() ?? [];
   if (!canvas || !at || !dt) return null;
   try {
-    const from = at.center ?? { x: at.x, y: at.y };
-    const to = dt.center ?? { x: dt.x, y: dt.y };
-    const path = canvas.grid.measurePath([from, to]);
+    const path = canvas.grid.measurePath([at.center, dt.center]);
     return path?.distance ?? null;
   } catch {
     return null;

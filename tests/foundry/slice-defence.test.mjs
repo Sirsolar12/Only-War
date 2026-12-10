@@ -8,6 +8,7 @@
 /* global game */
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import HandlebarsLib from "handlebars";
 
 class Field { constructor(options) { this.options = options; } }
 
@@ -59,8 +60,16 @@ globalThis.foundry = {
     },
     handlebars: {
       loadTemplates: () => {},
-      renderTemplate: async (path, data) =>
-        `<div data-path="${path}" data-hits="${data.hits?.length ?? 0}" data-state="${data.state ?? ""}" data-undone="${data.undone ?? ""}"></div>`,
+      // Реальный Handlebars (ревью Q-252 F-10): шаблоны среза рендерятся по-настоящему,
+      // а не заглушкой — replaced-кость и state failed проверяются по HTML
+      renderTemplate: async (path, data) => {
+        const { readFileSync } = await import("node:fs");
+        // Foundry-путь `systems/only-war/X` → физический `system/X` репозитория
+        const file = path.replace(/^systems\/only-war\//, "system/");
+        const src = readFileSync(new URL(`../../${file}`, import.meta.url), "utf-8");
+        const html = HandlebarsLib.compile(src)(data);
+        return `<div data-path="${path}" data-hits="${data.hits?.length ?? 0}" data-state="${data.state ?? ""}" data-undone="${data.undone ?? ""}">${html}</div>`;
+      },
     },
   },
 };
@@ -71,7 +80,17 @@ globalThis.ChatMessage = {
 };
 globalThis.ui = { notifications: { warn: (t) => warns.push(t), error: (t) => errors.push(t) } };
 globalThis.Hooks = { once: (name, fn) => { hooks[name] = fn; }, on: () => {} };
-globalThis.Handlebars = { registerHelper: () => {} };
+globalThis.Handlebars = {
+  registerHelper: (name, fn) => HandlebarsLib.registerHelper(name, fn), // хелперы only-war — в реальный Handlebars
+};
+// Хелперы ядра Foundry, которых нет без запуска Foundry
+HandlebarsLib.registerHelper("localize", (key, opts) => game.i18n.localize(key, opts?.hash ?? {}));
+HandlebarsLib.registerHelper("concat", (...args) => args.slice(0, -1).join(""));
+HandlebarsLib.registerHelper("not", (v) => !v);
+HandlebarsLib.registerHelper("eq", (a, b) => a === b);
+HandlebarsLib.registerHelper("gt", (a, b) => a > b);
+HandlebarsLib.registerHelper("checked", (v) => (v ? "checked" : ""));
+HandlebarsLib.registerHelper("join", (arr, sep) => (arr ?? []).join(sep));
 
 // Подставной fromUuid (глобальный в v14)
 const actorRegistry = new Map();
@@ -157,7 +176,8 @@ function makeMessage(flag) {
   return msg;
 }
 
-const { handleDefence, undoDamage } = await import("../../system/module/automation/socket.mjs");
+const { handleDefence, undoDamage, renderDamageHTML, isDefenceInFlight } =
+  await import("../../system/module/automation/socket.mjs");
 await import("../../system/only-war.mjs");
 
 function reset(message) {
@@ -406,4 +426,215 @@ test("OW-UI-ATTACK-SLICE отмена урона: раны изменились 
   assert.ok(warns[0].startsWith("OW.Slice.undoBlocked"), "локализованный текст");
   assert.equal(defender.updates.length, 0, "раны не менялись");
   assert.equal(dmgMessage.updates.length, 0, "флаги не менялись");
+});
+
+test("OW-UI-ATTACK-SLICE F-03: сбой после записи ран — state failed, повторного урона нет", async () => {
+  const message = makeMessage(attackFlag);
+  reset(message);
+  diceQueue = [5, 5, 6, 3, 3, 3];
+  const originalCreate = globalThis.ChatMessage.create;
+  const consoleErrors = [];
+  const originalError = console.error;
+  console.error = (...args) => consoleErrors.push(args);
+  globalThis.ChatMessage.create = async () => { throw new Error("сокет недоступен"); };
+  try {
+    const r = await handleDefence({ messageId: "attackMsg", userId: "gm1", choice: { skill: null } });
+    assert.equal(r, null, "null при исключении");
+    assert.equal(message.flags["only-war"].state, "failed", "failed после успешной записи ран");
+    assert.deepEqual(defender.updates, [{ "system.wounds": { max: 10, damage: 6, crit: 0 } }],
+      "раны записаны один раз до сбоя");
+    assert.ok(errors.some((e) => e.startsWith("OW.Slice.defenceFailed")), "уведомление failed Мастеру");
+    const logged = consoleErrors.find((a) => a[2]?.woundsBefore !== undefined);
+    assert.ok(logged, "console.error с woundsBefore/woundsAfter/id сообщения урона");
+    assert.deepEqual(logged[2], {
+      woundsBefore: { max: 10, damage: 0, crit: 0 },
+      woundsAfter: { max: 10, damage: 6, crit: 0 },
+      damageMessageId: null, // сообщение урона не создано
+    }, "данные для журнала сбоя");
+    // Карточка атаки: текст failed, кнопок защиты нет
+    assert.ok(message.content.includes("OW.Slice.card.failed"), "текст failed в карточке");
+    assert.ok(!message.content.includes("data-defence"), "кнопок защиты при failed нет");
+    // Повторный handleDefence ничего не делает
+    globalThis.ChatMessage.create = originalCreate;
+    const r2 = await handleDefence({ messageId: "attackMsg", userId: "gm1", choice: { skill: null } });
+    assert.equal(r2, null, "failed игнорируется по шагу 4.1");
+    assert.equal(defender.updates.length, 1, "defender.update ровно один раз");
+    assert.equal(createdMessages.length, 0, "сообщение урона не создано повторно");
+  } finally {
+    console.error = originalError;
+    globalThis.ChatMessage.create = originalCreate;
+  }
+});
+
+test("OW-UI-ATTACK-SLICE F-03: сбой восстановления state не выходит из handleDefence", async () => {
+  const message = makeMessage(attackFlag);
+  reset(message);
+  const consoleErrors = [];
+  const originalError = console.error;
+  console.error = (...args) => consoleErrors.push(args);
+  const originalUpdate = message.update;
+  message.update = async (data) => { throw new Error("база недоступна"); }; // падает любое обновление
+  try {
+    const r = await handleDefence({ messageId: "attackMsg", userId: "gm1", choice: { skill: null } });
+    assert.equal(r, null, "handleDefence завершился null, не исключением");
+    assert.ok(consoleErrors.some((a) => a.join(" ").includes("не удалось восстановить")),
+      "ошибка восстановления записана в журнал");
+    assert.ok(errors.some((e) => e.startsWith("OW.Slice.defenceError")), "то же уведомление Мастеру");
+  } finally {
+    console.error = originalError;
+    message.update = originalUpdate;
+  }
+});
+
+test("OW-UI-ATTACK-SLICE F-09: isDefenceInFlight; «⇄» в окне обработки игнорируется", async () => {
+  // Сообщение с задержкой update: state в флагах ещё awaitingDefence, когда стоит блокировка
+  const flagCopy = JSON.parse(JSON.stringify(attackFlag));
+  const updates = [];
+  const message = {
+    id: "attackMsg", flags: { "only-war": flagCopy },
+    update: async (data) => {
+      await new Promise((resolve) => setImmediate(resolve)); // окно: state ещё не сменён
+      updates.push(data);
+      for (const [path, value] of Object.entries(data)) {
+        if (path === "content") { message.content = value; continue; }
+        const keys = path.split(".");
+        let node = message;
+        for (let i = 0; i < keys.length - 1; i++) node = node[keys[i]];
+        node[keys[keys.length - 1]] = value;
+      }
+      return message;
+    },
+  };
+  reset(message);
+  diceQueue = [5, 5, 6, 3, 3, 3];
+  // Подготовка карточки: кнопка «⇄» у h3 (рука, n=3)
+  const hookFns = [];
+  globalThis.Hooks.on = (name, fn) => hookFns.push(fn);
+  const { registerChatCards } = await import("../../system/module/applications/chat/attack-cards.mjs");
+  registerChatCards();
+  const sideButton = { dataset: { side: "1", hitId: "h3" }, removed: false, remove: () => { sideButton.removed = true; } };
+  const html = {
+    querySelectorAll: (sel) => (sel === "[data-defence]" ? [] : sel === "[data-side]" ? [sideButton] : []),
+    querySelector: () => null,
+    addEventListener: (kind, fn) => { html[kind] = fn; },
+  };
+  await hookFns[0](message, html);
+  assert.ok(html.click, "обработчик клика установлен");
+  // Запуск защиты: state в флагах ещё awaitingDefence, но блокировка уже стоит
+  const flight = handleDefence({ messageId: "attackMsg", userId: "gm1", choice: { skill: null } });
+  assert.equal(isDefenceInFlight("attackMsg"), true, "блокировка видна сразу после вызова");
+  assert.equal(message.flags["only-war"].state, "awaitingDefence", "state ещё не сменён (update отложен)");
+  html.click({ target: { closest: (sel) => (sel === "[data-side]" ? sideButton : null) } });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(message.flags["only-war"].result.hitList[2].zone, "leftArm", "зона h3 не сменилась в окне блокировки");
+  await flight;
+  assert.equal(isDefenceInFlight("attackMsg"), false, "блокировка снята в finally");
+  assert.equal(message.flags["only-war"].state, "resolved", "защита завершилась resolved");
+});
+
+test("OW-UI-ATTACK-SLICE F-09: «⇄» по state resolved игнорируется, при awaitingDefence — смена зоны", async () => {
+  const hookFns = [];
+  globalThis.Hooks.on = (name, fn) => hookFns.push(fn);
+  const { registerChatCards } = await import("../../system/module/applications/chat/attack-cards.mjs");
+  registerChatCards();
+  const mkHtml = (message) => {
+    const sideButton = { dataset: { side: "1", hitId: "h3" }, removed: false, remove: () => { sideButton.removed = true; } };
+    const html = {
+      querySelectorAll: (sel) => (sel === "[data-defence]" ? [] : sel === "[data-side]" ? [sideButton] : []),
+      querySelector: () => null,
+      button: sideButton,
+      addEventListener: (kind, fn) => { html[kind] = fn; },
+    };
+    return html;
+  };
+  // state resolved: хук удаляет кнопки и не ставит обработчик — зоны защищены
+  const resolved = makeMessage({ ...attackFlag, state: "resolved" });
+  reset(resolved);
+  const htmlR = mkHtml(resolved);
+  await hookFns[0](resolved, htmlR);
+  assert.equal(htmlR.click, undefined, "обработчик клика при resolved не установлен");
+  assert.equal(htmlR.button.removed, true, "кнопка «⇄» удалена");
+  assert.equal(resolved.updates.length, 0, "по resolved «⇄» не меняет зоны");
+  // state awaitingDefence: зона h3 сменилась, флаг result обновлён
+  const message = makeMessage(attackFlag);
+  reset(message);
+  const html = mkHtml(message);
+  await hookFns[0](message, html);
+  html.click({ target: { closest: (sel) => (sel === "[data-side]" ? html.button : null) } });
+  await new Promise((resolve) => setImmediate(resolve));
+  assert.equal(message.flags["only-war"].result.hitList[2].zone, "rightArm", "leftArm → rightArm");
+  assert.ok(message.updates.some((u) => u["flags.only-war.result"] !== undefined), "флаг result обновлён");
+  assert.ok(message.updates.some((u) => typeof u.content === "string"), "content перерисован");
+});
+
+test("OW-UI-ATTACK-SLICE F-05: две параллельные отмены — откат один раз", async () => {
+  const message = makeMessage(attackFlag);
+  reset(message);
+  diceQueue = [5, 5, 6, 3, 3, 3];
+  await handleDefence({ messageId: "attackMsg", userId: "gm1", choice: { skill: null } });
+  const dmgFlag = JSON.parse(JSON.stringify(createdMessages[0].flags["only-war"]));
+  const dmgMessage = { id: "msg1", flags: { "only-war": dmgFlag }, updates: [],
+    update: async (data) => { dmgMessage.updates.push(data); return dmgMessage; } };
+  defender.updates.length = 0;
+  // Два вызова без await: блокировка messageId берётся синхронно
+  const first = undoDamage(dmgMessage, dmgMessage.flags["only-war"]);
+  const second = undoDamage(dmgMessage, dmgMessage.flags["only-war"]);
+  const [r1, r2] = await Promise.all([first, second]);
+  assert.ok(r1, "первая отмена выполнена");
+  assert.equal(r2, null, "вторая отмена игнорируется (messageId в обработке)");
+  assert.deepEqual(defender.updates, [{ "system.wounds": { max: 10, damage: 0, crit: 0 } }], "откат ровно один");
+  assert.equal(dmgMessage.updates.length, 1, "сообщение обновлено один раз");
+});
+
+test("OW-UI-ATTACK-SLICE F-05: сбой обновления сообщения — раны уже возвращены, журнал и уведомление", async () => {
+  const message = makeMessage(attackFlag);
+  reset(message);
+  diceQueue = [5, 5, 6, 3, 3, 3];
+  await handleDefence({ messageId: "attackMsg", userId: "gm1", choice: { skill: null } });
+  const dmgFlag = JSON.parse(JSON.stringify(createdMessages[0].flags["only-war"]));
+  const consoleErrors = [];
+  const originalError = console.error;
+  console.error = (...args) => consoleErrors.push(args);
+  const dmgMessage = { id: "msg1", flags: { "only-war": dmgFlag }, updates: [],
+    update: async () => { throw new Error("сообщение недоступно"); } };
+  defender.updates.length = 0;
+  try {
+    const r = await undoDamage(dmgMessage, dmgMessage.flags["only-war"]);
+    assert.ok(r, "отмена завершается сообщением, не исключением");
+    assert.deepEqual(defender.updates, [{ "system.wounds": { max: 10, damage: 0, crit: 0 } }],
+      "раны уже возвращены");
+    assert.ok(consoleErrors.some((a) => a.join(" ").includes("сообщение не обновлено")), "console.error");
+    assert.ok(errors.some((e) => e.startsWith("OW.Slice.undoUpdateError")), "ui.notifications.error");
+    // Повторная отмена: раны уже 0, woundsAfter 6 — предупреждение canUndo
+    errors.length = 0;
+    const goodMessage = { id: "msg1", flags: { "only-war": dmgFlag }, updates: [],
+      update: async (data) => { goodMessage.updates.push(data); return goodMessage; } };
+    const r2 = await undoDamage(goodMessage, goodMessage.flags["only-war"]);
+    assert.equal(r2, null, "повторная отмена невозможна");
+    assert.ok(warns.some((w) => w.startsWith("OW.Slice.undoBlocked")), "предупреждение canUndo");
+    assert.equal(defender.updates.length, 1, "раны не тронуты второй раз");
+  } finally {
+    console.error = originalError;
+  }
+});
+
+test("OW-UI-ATTACK-SLICE F-10: replaced-кость при индексе 0 отмечается в карточке урона", async () => {
+  const flag = {
+    defenderName: "Культист", undone: false,
+    woundsBefore: { max: 10, damage: 0, crit: 0 }, woundsAfter: { max: 10, damage: 9, crit: 0 },
+    hits: [{ zone: "body", dice: [10, 2], replaceIndex: 0, raw: 12, pen: 0, tb: 3, dealt: 9,
+      fury: true, write: 9, critAdded: 0, critEffect: null, furyEffect: null }],
+  };
+  const html = await renderDamageHTML(flag);
+  assert.ok(html.includes('<span class="ow-die ow-die-replaced">10</span>'),
+    "первая кость (индекс 0) помечена replaced");
+  assert.ok(html.includes('<span class="ow-die">2</span>'), "вторая кость без пометки");
+  assert.equal((html.match(/ow-die-replaced/g) ?? []).length, 1, "помечена ровно одна кость");
+  // Без замены — пометок нет
+  const plain = await renderDamageHTML({ ...flag, hits: [{ ...flag.hits[0], replaceIndex: null, fury: false, furyEffect: null }] });
+  assert.ok(!plain.includes("ow-die-replaced"), "replaceIndex null — пометок нет");
+  // Замена в середине: индекс 1 из двух
+  const mid = await renderDamageHTML({ ...flag, hits: [{ ...flag.hits[0], replaceIndex: 1 }] });
+  assert.ok(mid.includes('<span class="ow-die ow-die-replaced">2</span>'), "индекс 1 помечен");
+  assert.ok(!mid.includes('<span class="ow-die ow-die-replaced">10</span>'), "первая кость чиста");
 });

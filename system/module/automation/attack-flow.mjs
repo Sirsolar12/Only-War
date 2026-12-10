@@ -16,6 +16,14 @@ import { handleDefence, renderAttackHTML } from "./socket.mjs";
 const warn = (key) => ui.notifications.warn(game.i18n.localize(key));
 
 /**
+ * `item.uuid` атак «в обработке» (п. 3.1 шаг 1, ревью Q-252 F-06): проверка и добавление —
+ * синхронно, до первого `await`; снимается в `finally`. Второй одновременный вызов `startAttack`
+ * того же оружия выходит без сообщения — две атаки не могут списать одну обойму.
+ * @rule OW-UI-ATTACK-SLICE
+ */
+const attacksInFlight = new Set();
+
+/**
  * Атака (п. 3.1): ровно одна цель (не сам атакующий, актёр `character`/`npc`) → пустой список
  * действий → диалог `AttackInput` → `checkAttack` до броска (отказ — локализованное
  * предупреждение, без броска и списания) → бросок `1d100` и `rng = CONFIG.Dice.randomUniform` →
@@ -27,6 +35,21 @@ const warn = (key) => ui.notifications.warn(game.i18n.localize(key));
  * @returns {Promise<object|null>} созданное сообщение или `null` (выход до сообщения)
  */
 export async function startAttack(actor, item) {
+  // Шаг 1 (ревью Q-252 F-04): атака выполняется на клиенте владельца атакующего;
+  // кнопка на листе — не защита доступа
+  if (actor.isOwner !== true) return warn("OW.Slice.notOwner"), null;
+  // Шаг 1: блокировка по item.uuid — синхронно, до первого await (ревью Q-252 F-06)
+  if (attacksInFlight.has(item.uuid)) return null;
+  attacksInFlight.add(item.uuid);
+  try {
+    return await startAttackInner(actor, item);
+  } finally {
+    attacksInFlight.delete(item.uuid);
+  }
+}
+
+/** Тело атаки после проверок входа (шаги 2–9). @internal */
+async function startAttackInner(actor, item) {
   // Шаг 2: ровно одна цель
   const targets = game.user.targets ?? new Set();
   if (targets.size !== 1) return warn("OW.Slice.noSingleTarget"), null;
@@ -65,12 +88,20 @@ export async function startAttack(actor, item) {
     state: result.hits > 0 ? "awaitingDefence" : "resolved",
     evasion: null, damageMessageId: null,
   };
-  return await ChatMessage.create({
-    speaker: ChatMessage.getSpeaker({ actor }),
-    rolls: [roll],
-    content: await renderAttackHTML(flag),
-    flags: { "only-war": flag },
-  });
+  // Шаг 9 (ревью Q-252 F-07): исключение рендера или создания — console.error с результатом,
+  // ui.notifications.error; боезапас не возвращается — его правит Мастер на листе (⚙️ A8, A9)
+  try {
+    return await ChatMessage.create({
+      speaker: ChatMessage.getSpeaker({ actor }),
+      rolls: [roll],
+      content: await renderAttackHTML(flag),
+      flags: { "only-war": flag },
+    });
+  } catch (error) {
+    console.error("only-war | startAttack: сообщение атаки не создано, обойма уже списана:", error, result);
+    ui.notifications.error(game.i18n.localize("OW.Slice.attackError"));
+    return null;
+  }
 }
 
 /**

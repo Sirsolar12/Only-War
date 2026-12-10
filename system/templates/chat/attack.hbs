@@ -45,4 +45,9 @@
     <button type="button" data-defence="take">{{localize "OW.Slice.defence.take"}}</button>
   </div>
   {{/if}}
+
+  {{!-- Состояние failed (п. 3.2 шаг 4.7): сбой после записи ран — кнопок нет, повторного урона нет --}}
+  {{#if (eq state "failed")}}
+  <p class="ow-failed">{{localize "OW.Slice.card.failed"}}</p>
+  {{/if}}
 </div>

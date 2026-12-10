@@ -17,6 +17,24 @@ import { resolveEvasion, resolveDamage, critText, canUndo } from "./attack-slice
  */
 const inFlight = new Set();
 
+/**
+ * Обрабатывается ли сейчас запрос защиты для этого сообщения (п. 3.2, ревью Q-252 F-09):
+ * обработчик «⇄» обязан проверить блокировку перед изменением зон.
+ * @rule OW-UI-ATTACK-SLICE
+ * @param {string} messageId id сообщения атаки
+ * @returns {boolean}
+ */
+export function isDefenceInFlight(messageId) {
+  return inFlight.has(messageId);
+}
+
+/**
+ * `messageId` отмен урона «в обработке» (п. 3.3, ревью Q-252 F-05): синхронная блокировка
+ * параллельных отмен одного сообщения; снимается в `finally`.
+ * @rule OW-UI-ATTACK-SLICE
+ */
+const undoInFlight = new Set();
+
 const ATTACK_TEMPLATE = "systems/only-war/templates/chat/attack.hbs";
 const DAMAGE_TEMPLATE = "systems/only-war/templates/chat/damage.hbs";
 
@@ -66,6 +84,9 @@ export async function renderAttackHTML(flag) {
 export async function renderDamageHTML(flag) {
   const hits = flag.hits.map((h) => ({
     ...h,
+    // Ревью Q-252 F-10: заменённая кость — поле `replaced` на каждой кости (индекс 0 —
+    // валиден; `and h.replaceIndex` в шаблоне считал 0 ложью)
+    dice: (h.dice ?? []).map((value, idx) => ({ value, replaced: idx === h.replaceIndex })),
     critEffect: h.critEffect ? critText(h.critEffect) : null,
     furyEffect: h.furyEffect ? critText(h.furyEffect) : null,
   }));
@@ -116,6 +137,9 @@ export async function handleDefence(data = {}) {
   if (inFlight.has(data.messageId)) return null;
   inFlight.add(data.messageId);
   const setFlag = (path, value) => message.update({ [`flags.only-war.${path}`]: value });
+  let woundsRecorded = false; // «раны записаны» (п. 3.2 шаг 4.7, ревью Q-252 F-03)
+  let applied = null; // результат resolveDamage — для console.error после сбоя
+  let damageId = null; // id сообщения урона, если оно создано
   try {
     const defender = await fromUuid(flag.defenderUuid);
     if (!defender || !senderAllowed(defender, data.userId)) return null; // шаг 4.2
@@ -157,6 +181,8 @@ export async function handleDefence(data = {}) {
         furyScope: game.settings.get("only-war", "righteousFuryScope"),
       });
       await defender.update({ "system.wounds": d.woundsAfter }); // автоматически, без подтверждения (D-144 «б»)
+      woundsRecorded = true; // после этого момента повтор защиты недопустим — только состояние failed
+      applied = d;
       damageMessage = await ChatMessage.create({
         speaker: ChatMessage.getSpeaker({ actor: defender }),
         content: await renderDamageHTML({ defenderName: defender.name, hits: d.hits,
@@ -165,6 +191,7 @@ export async function handleDefence(data = {}) {
           defenderUuid: flag.defenderUuid, defenderName: defender.name,
           hits: d.hits, woundsBefore: d.woundsBefore, woundsAfter: d.woundsAfter, undone: false } },
       });
+      damageId = damageMessage.id;
     }
     // шаг 6: сообщение атаки — resolved + перерисовка по новым флагам
     const flagAfter = { ...flag, state: "resolved", evasion, damageMessageId: damageMessage?.id ?? null };
@@ -175,10 +202,24 @@ export async function handleDefence(data = {}) {
       content: await renderAttackHTML(flagAfter),
     });
     return message;
-  } catch (error) { // шаг 7
-    console.error("only-war | handleDefence:", error);
-    await setFlag("state", "awaitingDefence");
-    ui.notifications.error(game.i18n.localize("OW.Slice.defenceError"));
+  } catch (error) { // шаг 7 (п. 3.2 шаг 4.7, ревью Q-252 F-03)
+    console.error("only-war | handleDefence:", error, {
+      woundsBefore: applied?.woundsBefore ?? null,
+      woundsAfter: applied?.woundsAfter ?? null,
+      damageMessageId: damageId,
+    });
+    // До записи ран — повтор разрешён (awaitingDefence); после — failed: повторного урона нет,
+    // раны откатываются кнопкой «Отменить» карточки урона, если она создана
+    const recoveryState = woundsRecorded ? "failed" : "awaitingDefence";
+    try { // обновление state защищено от собственного исключения (F-03)
+      await setFlag("state", recoveryState);
+      if (recoveryState === "failed") { // карточка показывает текст failed, кнопок защиты нет (п. 3.2 шаг 4.7)
+        await message.update({ content: await renderAttackHTML(message.flags["only-war"]) });
+      }
+    } catch (recoveryError) {
+      console.error("only-war | handleDefence: не удалось восстановить состояние карточки:", recoveryError);
+    }
+    ui.notifications.error(game.i18n.localize(recoveryState === "failed" ? "OW.Slice.defenceFailed" : "OW.Slice.defenceError"));
     return null;
   } finally {
     inFlight.delete(data.messageId); // шаг 4.1: снимается при любом исходе
@@ -210,14 +251,27 @@ export function registerSocket() {
  */
 export async function undoDamage(message, flag) {
   if (flag.undone === true || !game.user.isGM) return null; // п. 3.3: любой Мастер, не только активный
-  const defender = await fromUuid(flag.defenderUuid);
-  if (!defender) return null;
-  if (!canUndo({ current: defender.system.wounds, after: flag.woundsAfter })) {
-    ui.notifications.warn(game.i18n.localize("OW.Slice.undoBlocked")); // «Раны цели изменились…»
-    return null;
+  // Блокировка повторной отмены (п. 3.3, ревью Q-252 F-05): синхронно до первого await, снятие в finally
+  if (undoInFlight.has(message.id)) return null;
+  undoInFlight.add(message.id);
+  try {
+    const defender = await fromUuid(flag.defenderUuid);
+    if (!defender) return null;
+    // Раны читаются после fromUuid, непосредственно перед записью (F-05)
+    if (!canUndo({ current: defender.system.wounds, after: flag.woundsAfter })) {
+      ui.notifications.warn(game.i18n.localize("OW.Slice.undoBlocked")); // «Раны цели изменились…»
+      return null;
+    }
+    await defender.update({ "system.wounds": flag.woundsBefore });
+    const flagAfter = { ...flag, undone: true };
+    try {
+      await message.update({ "flags.only-war.undone": true, content: await renderDamageHTML(flagAfter) });
+    } catch (error) { // раны уже возвращены; повторная отмена получит предупреждение canUndo (F-05)
+      console.error("only-war | undoDamage: раны откачены, но сообщение не обновлено:", error);
+      ui.notifications.error(game.i18n.localize("OW.Slice.undoUpdateError"));
+    }
+    return message;
+  } finally {
+    undoInFlight.delete(message.id);
   }
-  await defender.update({ "system.wounds": flag.woundsBefore });
-  const flagAfter = { ...flag, undone: true };
-  await message.update({ "flags.only-war.undone": true, content: await renderDamageHTML(flagAfter) });
-  return message;
 }

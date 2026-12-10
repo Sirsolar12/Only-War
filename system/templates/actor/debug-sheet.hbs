@@ -50,11 +50,15 @@
     <li>
       <span class="ow-profile">{{w.name}}: {{localize "OW.Slice.profile" n=w.damage.n s=w.damage.s flat=w.damage.flat type=(localize (concat "OW.DamageType." w.damage.type ".label")) range=w.range pen=w.pen}}</span>
       <span class="ow-clip">{{localize "OW.Slice.clip" value=w.clip.value max=w.clip.max}}</span>
-      {{!-- Осечка — ручная отладочная операция Мастера (⚙️ A7), не поле формы --}}
+      {{#if ../isGM}}
+      {{!-- Осечка — ручная отладочная операция Мастера (⚙️ A7), не поле формы (F-11) --}}
       <label class="ow-checkbox"><input type="checkbox" data-action="toggleJammed" data-item-id="{{w.id}}" {{checked w.jammed}}> {{localize "OW.Slice.field.jammedDebug"}}</label>
+      {{/if}}
       <button type="button" data-action="attack" data-item-id="{{w.id}}">{{localize "OW.Slice.attack"}}</button>
-      {{!-- Перезарядить — ручная отладочная операция Мастера (⚙️ A8) --}}
+      {{#if ../isGM}}
+      {{!-- Перезарядить — ручная отладочная операция Мастера (⚙️ A8, F-11) --}}
       <button type="button" data-action="reload" data-item-id="{{w.id}}">{{localize "OW.Slice.reloadDebug"}}</button>
+      {{/if}}
       <button type="button" data-action="openItem" data-item-id="{{w.id}}">{{localize "OW.Slice.open"}}</button>
       <button type="button" data-action="deleteItem" data-item-id="{{w.id}}">{{localize "OW.Slice.delete"}}</button>
     </li>
