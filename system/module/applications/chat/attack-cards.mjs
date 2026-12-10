@@ -45,9 +45,9 @@ async function prepareAttackCard(message, flag, html) {
     sideButtons.forEach((b) => b.remove());
     return;
   }
-  // Права кнопок защиты (п. 3.2 п. 1): Мастер или владелец актёра-цели
+  // Права кнопок защиты (п. 3.2 п. 1): Мастер (любой, isGM) или владелец актёра-цели
   const defender = await fromUuid(flag.defenderUuid);
-  const canDefend = game.user.isActiveGM || (defender?.testUserPermission(game.user, "OWNER") === true);
+  const canDefend = game.user.isGM || (defender?.testUserPermission(game.user, "OWNER") === true);
   if (!canDefend) defenceButtons.forEach((b) => b.remove());
   else {
     // Разрешённые реакции по evasionChoices от свежего ActorView цели; запрещённая не показывается
@@ -56,8 +56,8 @@ async function prepareAttackCard(message, flag, html) {
     if (choices.dodge.allowed === false) html.querySelector('[data-defence="dodge"]')?.remove();
     if (choices.parry.allowed === false) html.querySelector('[data-defence="parry"]')?.remove();
   }
-  // «⇄» — только Мастеру и только у вторичного попадания (n ≥ 2) в руку или ногу
-  if (!game.user.isActiveGM) sideButtons.forEach((b) => b.remove());
+  // «⇄» — только Мастеру (любому, isGM) и только у вторичного попадания (n ≥ 2) в руку или ногу
+  if (!game.user.isGM) sideButtons.forEach((b) => b.remove());
   else sideButtons.forEach((b) => {
     const hit = flag.result.hitList.find((h) => h.hitId === b.dataset.hitId);
     const n = flag.result.hitList.findIndex((h) => h.hitId === b.dataset.hitId) + 1;
@@ -116,9 +116,13 @@ async function onSideButton(message, flag, hitId) {
 function prepareDamageCard(message, flag, html) {
   const undoButton = html.querySelector("[data-undo]");
   if (!undoButton) return;
-  if (flag.undone === true || !game.user.isActiveGM) { // п. 3.3: только Мастеру и при undone === false
+  if (flag.undone === true || !game.user.isGM) { // п. 3.3: любой Мастер (isGM) и при undone === false
     undoButton.remove();
     return;
   }
-  html.addEventListener("click", () => void undoDamage(message, flag));
+  // Обработчик срабатывает только по клику на саму кнопку «Отменить» (п. 3.3)
+  html.addEventListener("click", (event) => {
+    if (!event.target.closest("[data-undo]")) return;
+    void undoDamage(message, flag);
+  });
 }

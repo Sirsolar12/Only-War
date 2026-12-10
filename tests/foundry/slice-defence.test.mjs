@@ -82,7 +82,7 @@ const settings = new Map();
 let socketBound = null;
 globalThis.CONFIG = { Actor: { dataModels: {} }, Item: { dataModels: {} } };
 globalThis.game = {
-  user: { isActiveGM: true, id: "gm1" },
+  user: { isGM: true, isActiveGM: true, id: "gm1" },
   users: new Map([["gm1", { id: "gm1", isGM: true }], ["owner1", { id: "owner1", isGM: false }], ["other1", { id: "other1", isGM: false }]]),
   system: { version: "0.1.0" },
   i18n: { localize: (key, data) => `${key} ${JSON.stringify(data ?? {})}` },
@@ -274,6 +274,120 @@ test("OW-UI-ATTACK-SLICE отмена урона: canUndo true — раны woun
     "раны откачены на woundsBefore");
   assert.equal(dmgMessage.updates.some((u) => u["flags.only-war.undone"] === true), true, "undone true");
   assert.ok(dmgMessage.updates.at(-1).content.includes("templates/chat/damage.hbs"), "карточка перерисована");
+});
+
+test("OW-UI-ATTACK-SLICE C-059: два вызова handleDefence подряд — урон один раз, набор освобождён в finally", async () => {
+  const message = makeMessage(attackFlag);
+  reset(message);
+  diceQueue = [5, 5, 6, 3, 3, 3];
+  // Два вызова без await между ними: второй должен попасть в окно до смены флага и быть игнорирован
+  const first = handleDefence({ messageId: "attackMsg", userId: "gm1", choice: { skill: null } });
+  const second = handleDefence({ messageId: "attackMsg", userId: "gm1", choice: { skill: null } });
+  const [r1, r2] = await Promise.all([first, second]);
+  assert.ok(r1, "первый запрос обработан");
+  assert.equal(r2, null, "второй запрос игнорирован (messageId в обработке)");
+  assert.deepEqual(defender.updates, [{ "system.wounds": { max: 10, damage: 6, crit: 0 } }],
+    "раны обновлены ровно один раз");
+  assert.equal(createdMessages.length, 1, "сообщение урона ровно одно");
+  assert.equal(message.flags["only-war"].state, "resolved", "state resolved");
+  // Набор пуст после завершения: исключение в первом шаге позволяет обработать сообщение заново
+  const message2 = makeMessage({ ...attackFlag, state: "resolved" });
+  reset(message2);
+  const r3 = await handleDefence({ messageId: "attackMsg", userId: "gm1", choice: { skill: null } });
+  assert.equal(r3, null, "resolved — игнор по шагу 4.1, не по набору");
+  const originalSlice = defender.sliceView;
+  defender.sliceView = () => { throw new RangeError("фейковая ошибка"); }; // первый вызов упадёт
+  const m3 = makeMessage(attackFlag);
+  game.messages.set("attackMsg", m3);
+  const p1 = handleDefence({ messageId: "attackMsg", userId: "gm1", choice: { skill: null } });
+  const p2 = handleDefence({ messageId: "attackMsg", userId: "gm1", choice: { skill: null } });
+  const [e1, e2] = await Promise.all([p1, p2]);
+  assert.equal(e1, null, "первый упал и откатил state");
+  assert.equal(e2, null, "второй был в наборе — игнор");
+  assert.equal(m3.flags["only-war"].state, "awaitingDefence", "state откатан в awaitingDefence");
+  defender.sliceView = originalSlice;
+  diceQueue = [5, 5, 6, 3, 3, 3];
+  const r4 = await handleDefence({ messageId: "attackMsg", userId: "gm1", choice: { skill: null } });
+  assert.ok(r4, "третий вызов после отката обрабатывается — набор был освобождён в finally");
+  assert.equal(createdMessages.length, 1, "урон после повторной обработки создан");
+});
+
+test("OW-UI-ATTACK-SLICE C-059: неизвестный userId — запрос игнорируется", async () => {
+  const message = makeMessage(attackFlag);
+  reset(message);
+  const r = await handleDefence({ messageId: "attackMsg", userId: "ghost1", choice: { skill: null } });
+  assert.equal(r, null, "игнор");
+  assert.equal(message.updates.length, 0, "state не менялся");
+  assert.equal(defender.updates.length, 0, "раны не менялись");
+});
+
+test("OW-UI-ATTACK-SLICE C-059: клик вне [data-undo] не откатывает раны, клик по кнопке — откатывает", async () => {
+  const message = makeMessage(attackFlag);
+  reset(message);
+  diceQueue = [5, 5, 6, 3, 3, 3];
+  await handleDefence({ messageId: "attackMsg", userId: "gm1", choice: { skill: null } });
+  const dmgFlag = createdMessages[0].flags["only-war"];
+  const dmgMessage = { id: "msg1", flags: { "only-war": JSON.parse(JSON.stringify(dmgFlag)) }, updates: [],
+    update: async (data) => { dmgMessage.updates.push(data); return dmgMessage; } };
+  // Подставной html с обработчиками addEventListener и closest по data-атрибутам
+  const handlers = {};
+  const button = { dataset: { undo: "1" }, remove: () => {} };
+  const html = {
+    querySelector: (sel) => (sel === "[data-undo]" ? button : null),
+    addEventListener: (kind, fn) => { handlers[kind] = fn; },
+  };
+  // prepareCard вызывается через хук renderChatMessageHTML — проверяем сам обработчик карточки урона
+  const { registerChatCards } = await import("../../system/module/applications/chat/attack-cards.mjs");
+  const hookFns = [];
+  globalThis.Hooks.on = (name, fn) => hookFns.push(fn);
+  registerChatCards();
+  await hookFns[0](dmgMessage, html);
+  assert.ok(handlers.click, "обработчик клика установлен");
+  defender.updates.length = 0; // обновление ран от handleDefence не учитываем — проверяем только клики
+  // Клик по тексту карточки (target — обычный элемент без data-undo)
+  handlers.click({ target: { closest: () => null } });
+  assert.equal(defender.updates.length, 0, "клик вне кнопки — раны не менялись");
+  assert.equal(dmgMessage.updates.length, 0, "флаги не менялись");
+  // Клик по кнопке (target внутри [data-undo])
+  handlers.click({ target: { closest: (sel) => (sel === "[data-undo]" ? button : null) } });
+  await new Promise((resolve) => setImmediate(resolve)); // undoDamage асинхронный
+  assert.deepEqual(defender.updates.at(-1), { "system.wounds": { max: 10, damage: 0, crit: 0 } },
+    "клик по кнопке откатил раны");
+});
+
+test("OW-UI-ATTACK-SLICE C-059: не-активный Мастер (isGM true, isActiveGM false) видит кнопки", async () => {
+  const message = makeMessage(attackFlag);
+  reset(message);
+  game.user = { isGM: true, isActiveGM: false, id: "gm2" };
+  game.users.set("gm2", { id: "gm2", isGM: true });
+  // handleDefence при isGM без isActiveGM не запускается — запрос уходит сокетом (проверяем только видимость кнопок)
+  const hookFns2 = [];
+  globalThis.Hooks.on = (name, fn) => hookFns2.push(fn);
+  const { registerChatCards } = await import("../../system/module/applications/chat/attack-cards.mjs");
+  registerChatCards();
+  const mkButton = (attrs) => {
+    const el = { dataset: attrs, removed: false, remove: () => { el.removed = true; } };
+    return el;
+  };
+  const buttons = {
+    dodge: mkButton({ defence: "dodge" }), parry: mkButton({ defence: "parry" }), take: mkButton({ defence: "take" }),
+    side: mkButton({ side: "1", hitId: "h3" }), h1side: mkButton({ side: "1", hitId: "h1" }), h2side: mkButton({ side: "1", hitId: "h2" }),
+  };
+  const html = {
+    querySelectorAll: (sel) => (sel === "[data-defence]" ? [buttons.dodge, buttons.parry, buttons.take]
+      : sel === "[data-side]" ? [buttons.h1side, buttons.h2side, buttons.side] : []),
+    querySelector: () => null,
+    addEventListener: () => {},
+  };
+  await hookFns2[0](message, html);
+  assert.equal(buttons.dodge.removed, false, "«Уклонение» видна не-активному Мастеру");
+  assert.equal(buttons.parry.removed, false, "«Парирование» видна");
+  assert.equal(buttons.take.removed, false, "«Без защиты» видна");
+  assert.equal(buttons.side.removed, false, "«⇄» у h3 (рука, n=3) видна Мастеру");
+  assert.equal(buttons.h1side.removed, true, "«⇄» у h1 (первое попадание) удалена");
+  assert.equal(buttons.h2side.removed, true, "«⇄» у h2 (торс) удалена");
+  game.user = { isGM: true, isActiveGM: true, id: "gm1" }; // восстановить
+  reset(message);
 });
 
 test("OW-UI-ATTACK-SLICE отмена урона: раны изменились — предупреждение, ничего не меняется", async () => {

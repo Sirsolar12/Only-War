@@ -8,6 +8,15 @@
 
 import { resolveEvasion, resolveDamage, critText, canUndo } from "./attack-slice.mjs";
 
+/**
+ * `messageId` запросов защиты «в обработке» у активного Мастера (п. 3.2 шаг 4.1): проверка и
+ * добавление — синхронно, до первого `await` (флаг `state` меняется только после ответа сервера
+ * на `message.update`, поэтому сам по себе от двойного клика не защищает); запись снимается в
+ * `finally` — и при успехе, и при игноре по правам, и при исключении.
+ * @rule OW-UI-ATTACK-SLICE
+ */
+const inFlight = new Set();
+
 const ATTACK_TEMPLATE = "systems/only-war/templates/chat/attack.hbs";
 const DAMAGE_TEMPLATE = "systems/only-war/templates/chat/damage.hbs";
 
@@ -71,12 +80,13 @@ export async function renderDamageHTML(flag) {
 
 /**
  * Права отправителя запроса защиты (п. 3.2 шаг 4.2): Мастер или владелец актёра-цели.
+ * Неизвестный `userId` (`game.users.get` не нашёл) — запрос игнорируется.
  * @internal
  */
 function senderAllowed(defender, userId) {
-  const sender = game.users?.get?.(userId) ?? game.user;
-  if (sender?.isGM === true) return true;
+  const sender = game.users?.get?.(userId);
   if (sender == null) return false;
+  if (sender.isGM === true) return true;
   return defender.testUserPermission(sender, "OWNER") === true;
 }
 
@@ -101,11 +111,14 @@ function senderAllowed(defender, userId) {
 export async function handleDefence(data = {}) {
   const message = game.messages?.get?.(data.messageId);
   const flag = message?.flags?.["only-war"];
-  if (!message || !flag || flag.type !== "attack" || flag.state !== "awaitingDefence") return null; // шаг 1
-  const defender = await fromUuid(flag.defenderUuid);
-  if (!defender || !senderAllowed(defender, data.userId)) return null; // шаг 2
+  // Шаг 1 + 4.1: проверки и занятие messageId — синхронно, до первого await
+  if (!message || !flag || flag.type !== "attack" || flag.state !== "awaitingDefence") return null;
+  if (inFlight.has(data.messageId)) return null;
+  inFlight.add(data.messageId);
   const setFlag = (path, value) => message.update({ [`flags.only-war.${path}`]: value });
   try {
+    const defender = await fromUuid(flag.defenderUuid);
+    if (!defender || !senderAllowed(defender, data.userId)) return null; // шаг 4.2
     await setFlag("state", "resolving"); // шаг 3
     const defView = defender.sliceView();
     let remaining = flag.result.hitList.map((h) => h.hitId);
@@ -167,6 +180,8 @@ export async function handleDefence(data = {}) {
     await setFlag("state", "awaitingDefence");
     ui.notifications.error(game.i18n.localize("OW.Slice.defenceError"));
     return null;
+  } finally {
+    inFlight.delete(data.messageId); // шаг 4.1: снимается при любом исходе
   }
 }
 
@@ -194,7 +209,7 @@ export function registerSocket() {
  * @returns {Promise<object|null>} обновлённое сообщение или `null`
  */
 export async function undoDamage(message, flag) {
-  if (flag.undone === true || !game.user.isActiveGM) return null;
+  if (flag.undone === true || !game.user.isGM) return null; // п. 3.3: любой Мастер, не только активный
   const defender = await fromUuid(flag.defenderUuid);
   if (!defender) return null;
   if (!canUndo({ current: defender.system.wounds, after: flag.woundsAfter })) {
