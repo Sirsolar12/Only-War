@@ -89,6 +89,20 @@ export function optionalArray(v, name, fallback = []) {
 }
 
 /**
+ * Обязательный массив: любое значение, кроме массива (`undefined`, `null`, запись, примитив),
+ * — `RangeError`. Для необязательного поля используй `optionalArray`.
+ * @internal
+ * @param {*} v
+ * @param {string} name
+ * @returns {Array}
+ * @throws {RangeError}
+ */
+export function requireArray(v, name) {
+  if (!Array.isArray(v)) throw new RangeError(`${name} должен быть массивом: ${String(v)}`);
+  return v;
+}
+
+/**
  * Результат теста (OW-CORE-DEGREES).
  * @typedef {{success: boolean, dos: number, dof: number, extra: number}} TestResult
  */

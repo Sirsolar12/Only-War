@@ -89,9 +89,17 @@ async function startAttackInner(actor, item) {
     return null;
   }
   // Шаг 7: обойма и осечка — только дальний бой. ВНЕ перехвата ошибок данных (Q-257-1):
-  // исключение обновления предмета обрабатывается как раньше, блокировка снимается внешним finally
+  // исключение обновления предмета обрабатывается как раньше, блокировка снимается внешним finally.
+  // Q260-1 (C-070): v14 Document.update → Promise<this | undefined> — `undefined` (обновление
+  // отменено `_preUpdate`/хуком) останавливает атаку так же, как исключение: карточка не создаётся,
+  // ui.notifications.error «Ошибка данных», блокировка снимается внешним finally
   if (mode === "ranged") {
-    await item.update({ "system.clip.value": result.clipAfter, "system.jammed": result.weaponJammed });
+    const updated = await item.update({ "system.clip.value": result.clipAfter, "system.jammed": result.weaponJammed });
+    if (updated === undefined) {
+      console.error("only-war | startAttack: item.update вернул undefined (отмена _preUpdate/хуком) — атака остановлена");
+      ui.notifications.error(game.i18n.localize("OW.Slice.dataError", { message: "item update cancelled" }));
+      return null;
+    }
   }
   // Шаг 8: сообщение с карточкой атаки (content из шаблона по флагам п. 3.4)
   const flag = {

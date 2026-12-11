@@ -707,3 +707,45 @@ test("OW-COMBAT-JAMS #74a: order — расстояние до владельц�
   assert.deepEqual(clearJam({ method: "order", weapon: { ...jammedM36 }, comradeDistance: 5.01, comradeHears: true, sameSquad: true }).code,
     "REQUIREMENT", "74a: 5,01 м — REQUIREMENT");
 });
+
+// B-064 C-067 (D-146): необязательные формы входа — null/массив/строка вместо записи/boolean/массива — RangeError
+test("B-064 C-067: effectiveJamTraits — grants/traitChanges: null, [], строка — RangeError; отсутствие — прежнее поведение", () => {
+  const w = { id: "автоган" };
+  for (const bad of [null, [], "grants", 7]) {
+    assert.throws(() => effectiveJamTraits(w, bad), RangeError, `grants ${String(bad)} — RangeError`);
+  }
+  for (const bad of [null, "changes", 7]) {
+    assert.throws(() => effectiveJamTraits(w, {}, bad), RangeError, `traitChanges ${String(bad)} — RangeError`);
+  }
+  assert.deepEqual(effectiveJamTraits(w, undefined, undefined), effectiveJamTraits(w), "отсутствие — прежнее поведение");
+});
+
+test("B-064 C-067: resolveJam — grants/traitChanges/settings/ammoSpent: null и чужие формы — RangeError", () => {
+  const ctx = () => ({ kind: "single", weapon: { id: "автоган" }, roll: 50, testSuccess: true });
+  assert.throws(() => resolveJam({ ...ctx(), grants: null }), RangeError, "grants null — RangeError");
+  assert.throws(() => resolveJam({ ...ctx(), grants: [] }), RangeError, "grants [] — RangeError");
+  assert.throws(() => resolveJam({ ...ctx(), traitChanges: null }), RangeError, "traitChanges null — RangeError");
+  assert.throws(() => resolveJam({ ...ctx(), traitChanges: "x" }), RangeError, "traitChanges строка — RangeError");
+  assert.throws(() => resolveJam({ ...ctx(), settings: null }), RangeError, "settings null — RangeError");
+  assert.throws(() => resolveJam({ ...ctx(), settings: [] }), RangeError, "settings [] — RangeError");
+  assert.throws(() => resolveJam({ ...ctx(), ammoSpent: null }), RangeError, "ammoSpent null — RangeError");
+  // отсутствие — прежнее поведение (базовый контекст проходит)
+  assert.equal(resolveJam(ctx()).jammed, false, "без необязательных полей — прежний путь");
+});
+
+test("B-064 C-067: overheatEffect — target.tb/pieces/wearer: null и чужие формы — RangeError; applyJam — neverJam null; clearJam — turnState null", () => {
+  const base = () => ({ weapon: { id: "плазмаган", overheats: true, damage: { dice: { count: 1, sides: 10 }, flat: 7, type: "energy" } }, hands: "two", round: 1, rng: () => 0.99 });
+  assert.throws(() => overheatEffect({ ...base(), target: { tb: null } }), RangeError, "target.tb null — RangeError");
+  assert.throws(() => overheatEffect({ ...base(), target: { pieces: null } }), RangeError, "target.pieces null — RangeError");
+  assert.throws(() => overheatEffect({ ...base(), target: { pieces: {} } }), RangeError, "target.pieces запись — RangeError");
+  assert.throws(() => overheatEffect({ ...base(), target: { wearer: null } }), RangeError, "target.wearer null — RangeError");
+  assert.throws(() => overheatEffect({ ...base(), target: { wearer: [] } }), RangeError, "target.wearer массив — RangeError");
+  assert.throws(() => applyJam({ id: "автоган" }, { source: "sentry", protection: { neverJam: null, holyOilShotsLeft: 0 } }),
+    RangeError, "protection.neverJam null — RangeError");
+  const jammed = { id: "автоган", jammed: true, jam: { weaponId: "автоган", source: "attack", ammoLossOnClear: "all" } };
+  assert.throws(() => clearJam({ method: "oil", weapon: { ...jammed }, turnState: null }), RangeError, "turnState null — RangeError");
+  assert.throws(() => clearJam({ method: "oil", weapon: { ...jammed }, turnState: "x" }), RangeError, "turnState строка — RangeError");
+  // отсутствие target/turnState — прежнее поведение
+  assert.equal(overheatEffect(base()).dropped !== undefined, true, "без target — прежний путь");
+  assert.equal(clearJam({ method: "oil", weapon: { ...jammed } }).ok, true, "без turnState — прежний путь");
+});

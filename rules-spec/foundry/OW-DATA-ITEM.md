@@ -110,12 +110,12 @@ depends: [OW-DATA-ACTOR, OW-COMBAT-ARMOUR, OW-COMBAT-JAMS, OW-COMBAT-AMMO, OW-CO
 
 **Разбор и показ урона** — чистые функции в `system/module/data/item-damage.mjs` (`@rule OW-DATA-ITEM`):
 - `parseDamage(text)` → `{ n, s, flat, type, footnote }` из записи профиля [Ц2]:
-  - формат `<n>к<5|10>[±<flat>][ <Э|В|У|Р>][ *]`, пробелы вокруг знака и букв необязательны;
+  - формат `<n>к<5|10>[±<flat>]␣?<Э|В|У|Р>[␣?*]`: буква типа **обязательна**, необязательны только `±<flat>`, сноска `*` и пробелы (вокруг знака, перед буквой и перед `*`);
   - буква → `damageType`: Э → `energy`, В → `explosive`, У → `impact`, Р → `rending` [Ц1];
   - буква типа **обязательна**: у всех числовых записей урона в таблицах главы VI тип указан (ревью Q-261, B4); нет буквы → `RangeError`;
   - `*` → `footnote: true` (сноска к профилю; её смысл импорт переносит в описание или `qualities`);
   - всё прочее → `RangeError`: в том числе `*` вместо урона (гранатомёт, ракетная установка, миномёт — урон от боеприпаса), `-` (урона нет: болас, дымовая граната и т. п.) и рейтинг особенности «Взрыв (10+1к10)». Как хранить оружие «без урона» и «урон от боеприпаса» — импорт фазы 3 (B-065); подменять их `1к10` или нулём нельзя.
-- `formatDamage({ n, s, flat })` → строка «1к10+3», «2к10», «1к10-2». Лист показывает её и сокращение типа из `CONFIG.OW.damageTypes` [Ц2].
+- `formatDamage({ n, s, flat })` → строка «1к10+3», «2к10», «1к10-2» — **компонент** записи без типа; сам по себе он не вход `parseDamage` (лист добавляет к нему сокращение типа). Лист показывает её и сокращение типа из `CONFIG.OW.damageTypes` [Ц2].
 - Модель оружия кладёт `damage.formula = formatDamage(damage)` в `prepareDerivedData`.
 
 **Профиль оружия для движка — метод `OnlyWarItem#weaponProfile()`** (Q-262 B3). Возвращает новый объект:
@@ -208,7 +208,7 @@ depends: [OW-DATA-ACTOR, OW-COMBAT-ARMOUR, OW-COMBAT-JAMS, OW-COMBAT-AMMO, OW-CO
 | 9 | `reload {type:"multiFull", count:2}` / `{type:"none"}` / `{type:"half"}` | `2` / `"-"` / `"half"` | [Ц3], `reloadHalf` |
 | 10 | `qualities {notAQuality: null}` | отклонено | п. 2 |
 | 11 | `qualities {blast: 3}` (если `blast` в реестре) | `traits {blast: 3}` | [Ц4] |
-| 12 | Звериные шкуры: `ap 1`, `locations [rightArm, leftArm, body]`, `craftsmanship "common"` | `armourPiece()`: `{ap:1, zones:[rightArm,leftArm,body], type, layer, quality:"common", corrosion:{…нули}, erased:[]}` | [Ц6], п. 3 |
+| 12 | Звериные шкуры (Таблица 6-17, примитивная броня): `ap 1`, `locations [rightArm, leftArm, body]`, `type "primitive"`, `layer 0`, `craftsmanship "common"`, коррозии нет | `armourPiece()`: `{ap:1, zones:[rightArm,leftArm,body], type:"primitive", layer:0, quality:"common", corrosion:{все шесть зон: 0}, erased:[]}` | [Ц6], п. 3 |
 | 13 | armour `erased ["head"]`, `locations ["body"]` | отклонено | п. 3 |
 | 14 | ammo `catalogId "flash"` / `null` / `"xyz"` | принято / принято / отклонено | [Ц7] |
 | 15 | talent `tier 1`, `aptitudes ["ws","bs"]` на character с `["general","ag","finesse"]` | `cost` 600 | [Ц8], Таблица 3-18 |
@@ -227,6 +227,7 @@ depends: [OW-DATA-ACTOR, OW-COMBAT-ARMOUR, OW-COMBAT-JAMS, OW-COMBAT-AMMO, OW-CO
 | 28 | armour `locations ["body","head"]`, `erased ["head"]`; обновление только `locations: ["body"]` | отказ | п. 8 |
 | 29 | `qualities.notAQuality` при обновлении | ошибка, ключ не удалён молча | п. 2 |
 | 30 | ammo `catalogId null` — код, читающий каталог | `ammoById` не вызывается | п. 5 |
+| 31 | `armourPiece()` шкур из кейса 12 и флак-жилета `ap 3` (торс, `type "flak"`); `zoneArmour` по торсу для каждого отдельно с попаданием «Взрыв» вне центра (`hit {blast: true, inBlastCentre: false}`) | шкуры — ОБ 1, флак — ОБ 4 (+1 только у флака) | OW-COMBAT-ARMOUR п. 1, D-041, Q-264 B2 |
 
 ## Пробелы и решения
 - Урон полями и импорт «1к10+3 Э» — D-147. Строковая формула DATA_MODEL §5.2 не используется.

@@ -4,6 +4,8 @@
  * Ошибки правил возвращаются кодами (`{ code, index?, reason? }`), ошибки данных — `RangeError`.
  */
 
+import { requireObject, optionalObject, optionalArray } from "./validate.mjs";
+
 const T = (type, subtypes, extra = {}) => ({ type, subtypes, ...extra });
 /** Подтипы «по способу атаки»: добавляется `mode` действия (`melee` / `ranged`). */
 const BY_MODE = "byMode";
@@ -241,7 +243,8 @@ function resolveAction(a, i, turn, used) {
  * @returns {boolean}
  */
 export function effectiveSurprised(state, attackMode) {
-  const grants = state.grants ?? [];
+  state = requireObject(state, "state"); // B-064/C-067: null/массив/примитив — RangeError
+  const grants = optionalArray(state.grants, "state.grants"); // B-064/C-067: отсутствие → [], null/запись — RangeError
   if (!state.surprisedThisRound) return false;
   if (grants.some((g) => g.kind === "surpriseExempt" && g.scope === undefined)) return false;
   if (attackMode === "melee" && grants.some((g) => g.kind === "surpriseExempt" && g.scope === "meleeReactions")) return false;
@@ -696,9 +699,9 @@ function extraRights(state) {
  * @throws {RangeError} неизвестный вид реакции; нет `attackMode` при гранте со `scope`; неверные запреты
  */
 export function canReact(state, reaction) {
-  const grants = state.grants ?? [];
-  const bans = state.reactionBans ?? [];
-  if (!Array.isArray(bans)) fail("reactionBans — массив");
+  state = requireObject(state, "state"); // B-064/C-067: null/массив/примитив — RangeError
+  const grants = optionalArray(state.grants, "state.grants"); // B-064/C-067: отсутствие → [], null/запись — RangeError
+  const bans = optionalArray(state.reactionBans, "state.reactionBans");
   for (const b of bans) if (b.until !== undefined && !["round", "state"].includes(b.until)) fail(`reactionBans.until: ${b.until}`);
   for (const g of grants) if (g.kind === "extraEvasion" && g.until !== undefined && !["round", "nextTurn"].includes(g.until)) fail(`extraEvasion.until: ${g.until}`);
   const k = reaction?.kind;
@@ -764,7 +767,8 @@ export function canReact(state, reaction) {
 export function spendReaction(state, reaction) {
   const r = canReact(state, reaction);
   if (!r.ok) fail(`реакция недопустима: ${r.code}`);
-  const s = { ...state, usedExtra: [...(state.usedExtra ?? [])], evadedAttacks: [...(state.evadedAttacks ?? [])] };
+  const s = { ...state, usedExtra: [...optionalArray(state.usedExtra, "state.usedExtra")],
+    evadedAttacks: [...optionalArray(state.evadedAttacks, "state.evadedAttacks")] }; // B-064/C-067: null/запись — RangeError
   if (r.right === "normal") s.normalUsed = true; else s.usedExtra.push(r.right);
   if (reaction.kind === "evasion") s.evadedAttacks.push(reaction.attackId);
   return s;
@@ -778,14 +782,15 @@ export function spendReaction(state, reaction) {
  * @returns {object}
  */
 export function reactionRoundStart(state) {
-  const roundKeys = new Set((state.grants ?? []).filter((g) => g.kind === "extraEvasion" && (g.until ?? "round") === "round").map((g) => `extra:${g.source}`));
+  state = requireObject(state, "state"); // B-064/C-067
+  const roundKeys = new Set(optionalArray(state.grants, "state.grants").filter((g) => g.kind === "extraEvasion" && (g.until ?? "round") === "round").map((g) => `extra:${g.source}`));
   return {
     ...state,
     normalUsed: false,
     ownTurnDone: false,
     evadedAttacks: [],
-    usedExtra: (state.usedExtra ?? []).filter((k) => !roundKeys.has(k)),
-    reactionBans: (state.reactionBans ?? []).filter((b) => b.until === "state"),
+    usedExtra: optionalArray(state.usedExtra, "state.usedExtra").filter((k) => !roundKeys.has(k)),
+    reactionBans: optionalArray(state.reactionBans, "state.reactionBans").filter((b) => b.until === "state"),
   };
 }
 
@@ -798,14 +803,15 @@ export function reactionRoundStart(state) {
  * @returns {object}
  */
 export function reactionOwnTurnStart(state) {
-  const gone = new Set((state.grants ?? []).filter((g) => g.kind === "extraEvasion" && g.until === "nextTurn").map((g) => `extra:${g.source}`));
+  state = requireObject(state, "state"); // B-064/C-067
+  const gone = new Set(optionalArray(state.grants, "state.grants").filter((g) => g.kind === "extraEvasion" && g.until === "nextTurn").map((g) => `extra:${g.source}`));
   gone.add("stance");
   return {
     ...state,
     defensiveStance: false,
     allOut: false,
-    grants: (state.grants ?? []).filter((g) => !(g.kind === "extraEvasion" && g.until === "nextTurn")),
-    usedExtra: (state.usedExtra ?? []).filter((k) => !gone.has(k)),
+    grants: optionalArray(state.grants, "state.grants").filter((g) => !(g.kind === "extraEvasion" && g.until === "nextTurn")),
+    usedExtra: optionalArray(state.usedExtra, "state.usedExtra").filter((k) => !gone.has(k)),
   };
 }
 
@@ -863,9 +869,9 @@ export function attackTestModifiers(ctx) {
   if (ctx.guardedThisTurn) out.push({ source: "guarded", value: -10 });
   if (mode === "ranged" && ctx.heavy && !ctx.braced) {
     const burst = BURSTS.has(actionId);
-    if (!(burst && (ctx.grants ?? []).some((g) => g.kind === "heavyBurstUnbraced"))) out.push({ source: "heavyUnbraced", value: -30 });
+    if (!(burst && optionalArray(ctx.grants, "ctx.grants").some((g) => g.kind === "heavyBurstUnbraced"))) out.push({ source: "heavyUnbraced", value: -30 });
   }
-  const tg = ctx.target ?? {};
+  const tg = optionalObject(ctx.target, "ctx.target"); // B-064/C-067: отсутствие → {}, null/массив — RangeError
   if (tg.running) out.push({ source: "targetRunning", value: mode === "ranged" ? -20 : 20 });
   if (tg.defensiveStance && mode === "melee") out.push({ source: "targetDefensiveStance", value: -20 });
   if (tg.surprised && !ctx.attackerSurprised) out.push({ source: "surprise", value: 30 });
@@ -891,9 +897,10 @@ export function attackTestModifiers(ctx) {
  * @throws {RangeError} `pair` не boolean; событие пары без `attack: true`; контроль не объявлен
  */
 export function aimAfter(st, ev, o = {}) {
+  st = requireObject(st, "st"); // B-064/C-067: null/массив/примитив — RangeError
   const aim = st.aim ?? null;
   if (![null, 10, 20].includes(aim)) fail(`aim: ${aim}`);
-  const keep = { aim, overwatch: Boolean(st.overwatch), aimApplied: 0 };
+  const keep = { aim, overwatch: st.overwatch === true, aimApplied: 0 }; // B-064/C-067: без приведения
   const reset = { aim: null, overwatch: false, aimApplied: 0 };
   const applied = (id) => (aim && id !== "allOut" && !o.aimBonusSuppressed ? aim : 0);
   const pairFlag = () => {
@@ -942,9 +949,10 @@ const hasBurst = (w) => rofOf(w, "semi") > 0 || rofOf(w, "full") > 0;
  * @returns {{ok: boolean, code?: 'REQUIREMENT', reason?: string}}
  */
 export function canUseAction(id, ctx = {}) {
+  ctx = optionalObject(ctx, "ctx"); // B-064/C-067: отсутствие → {}, null/массив — RangeError
   const no = (reason) => ({ ok: false, code: "REQUIREMENT", reason });
-  const w = ctx.weapon ?? {};
-  const heavyBlock = (weapon) => weapon?.heavy && !weapon?.braced && !(ctx.grants ?? []).some((g) => g.kind === "heavyBurstUnbraced");
+  const w = optionalObject(ctx.weapon, "ctx.weapon");
+  const heavyBlock = (weapon) => weapon?.heavy && !weapon?.braced && !optionalArray(ctx.grants, "ctx.grants").some((g) => g.kind === "heavyBurstUnbraced");
   const meleeOk = ctx.unarmed || w.melee;
   switch (id) {
     case "semiAuto":
@@ -963,7 +971,7 @@ export function canUseAction(id, ctx = {}) {
       return ctx.overwatchAction === "standardAttack" ? { ok: true } : canUseAction(ctx.overwatchAction, { ...ctx, pairWeapon: undefined });
     case "swift":
     case "lightning":
-      if (!(ctx.talents ?? []).includes(id === "swift" ? "swiftAttack" : "lightningAttack")) return no("talent");
+      if (!optionalArray(ctx.talents, "ctx.talents").includes(id === "swift" ? "swiftAttack" : "lightningAttack")) return no("talent");
       if (!meleeOk) return no("melee");
       if (id === "lightning" && (w.unbalanced || w.unwieldy)) return no("unbalancedOrUnwieldy");
       return { ok: true };

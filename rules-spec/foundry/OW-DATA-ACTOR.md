@@ -188,7 +188,7 @@ depends: [OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-CORE-MOVEMENT, OW-CHAR-ADVAN
 1. Новый мир; создать персонажа и NPC через интерфейс и через консоль `Actor.create({name, type})` — без ошибок, у персонажа есть все умения с рангом 0.
 2. В консоли `actor.update({"system.skills.notASkill": {rank: 1}})` — ошибка, ключ не появился.
 3. `actor.update({"system.wounds.max": 5})` при `damage 8` — ошибка, значение не изменилось.
-4. Надеть два доспеха на торс с одинаковым слоем (шкуры ОБ 1, флак ОБ 3) — `armourAP.body` = 3, атака по торсу работает.
+4. Надеть два доспеха на торс с одинаковым слоем (шкуры ОБ 1 тип «примитивная», флак ОБ 3 тип «флак») — `armourAP.body` = 3, атака по торсу работает.
 5. NPC: статблок `body 3`, шлем `head 2` — `armourAP` торс 3, голова 2.
 6. Атака среза (стрелковая и ближняя) по персонажу и NPC работает как в сборке 0.1.3.
 
@@ -219,7 +219,7 @@ depends: [OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-CORE-MOVEMENT, OW-CHAR-ADVAN
 | 22 | npc: статблок все зоны 4, предметов нет | armourAP все 4; `sliceView().armour` — один псевдодоспех layer −1 | п. 5.7–5.8 |
 | 23 | npc: статблок все 0, предметов нет | armourAP все 0; `sliceView().armour` пуст | п. 5.7 |
 | 24 | `size: 0` / `size: 11` / `size: 4.5` | отклонено | п. 2 |
-| 25 | character: надеты шкуры `ap 1` (руки, торс) и флак-жилет `ap 3` (торс), оба хранимый `layer 0`, `sort` 100 и 200 | `armourPieces()` — слои 0 и 1; armourAP body 3, руки 1 | Q-261 B1, [Ц10] |
+| 25 | character: надеты шкуры `ap 1` (руки, торс, `type "primitive"`) и флак-жилет `ap 3` (торс, `type "flak"`), оба хранимый `layer 0`, `sort` 100 и 200 | `armourPieces()` — слои 0 и 1; armourAP body 3, руки 1 | Q-261 B1, [Ц10] |
 | 26 | npc из кейса 21 | псевдодоспех `{ap:{body:3}, zones:["body"], type:"other", layer:-1}` — без ключа `head` | Q-261 B2 |
 | 27 | актёр с `wounds.damage 8`; обновление только `wounds.max: 5` | `_preUpdate` бросает, `max` остался прежним | п. 6 |
 | 28 | character `fate {max:2, value:2}`; обновление только `fate.max: 1` | бросает | п. 6 |

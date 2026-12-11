@@ -7,6 +7,7 @@
  * ошибки данных — `RangeError` (карточка «Ошибки данных»).
  */
 import { resolveArmourHit, zoneArmour } from "./armour.mjs";
+import { optionalObject, optionalArray, optionalBool } from "./validate.mjs";
 import { rawDamage } from "./damage.mjs";
 import { furyTriggered } from "./righteous-fury.mjs";
 import { resolveDouble } from "./doubles-comrade.mjs";
@@ -20,10 +21,6 @@ const intGE = (v, name, min = 0) => {
 };
 const intAny = (v, name) => {
   if (!Number.isInteger(v)) throw new RangeError(`${name}: ${v} — целое`);
-  return v;
-};
-const bool = (v, name) => {
-  if (typeof v !== "boolean") throw new RangeError(`${name}: ${v} — требуется boolean`);
   return v;
 };
 
@@ -166,7 +163,7 @@ export function knockDownTargets(ctx) {
   if (via !== "half" && via !== "afterMove" && via !== "charge") throw new RangeError(`via "${via}" вне half|afterMove|charge`);
   const aim = ctx.aimBonus ?? 0;
   if (aim !== 0 && aim !== 10 && aim !== 20) throw new RangeError(`aimBonus ${aim} вне {0, 10, 20}`);
-  const ext = ctx.external ?? {}; // B-026: обе стороны external валидируются до ветвления — нецелое без защитника тоже ловится
+  const ext = optionalObject(ctx.external, "ctx.external"); // B-064/C-067: отсутствие → {}, null/массив — RangeError (B-026: валидация до ветвления)
   const extAttacker = intAny(ext.attacker ?? 0, "external.attacker");
   const extDefender = intAny(ext.defender ?? 0, "external.defender");
   const attackerTarget = testTarget(intGE(ctx.attackerStrength, "attackerStrength"), [
@@ -230,24 +227,24 @@ export function knockDownDamage(ctx) {
   if (!profile || typeof profile !== "object") throw new RangeError("profile: требуется полный профиль безоружного удара");
   intGE(sb, "sb");
   intGE(tb, "tb");
-  const unarmedFatigue = ctx.unarmedFatigue ?? false;
-  bool(unarmedFatigue, "unarmedFatigue");
-  const faces = ctx.faces ?? [];
-  if (!Array.isArray(faces) || faces.length !== 1) {
-    throw new RangeError(`faces: урон сбивания — одно попадание, получено ${Array.isArray(faces) ? faces.length : "не массив"}`);
+  const unarmedFatigue = optionalBool(ctx.unarmedFatigue, "ctx.unarmedFatigue"); // B-064/C-067: отсутствие → false, null/не-boolean — RangeError
+  const faces = optionalArray(ctx.faces, "ctx.faces"); // B-064/C-067: null/запись — RangeError; отсутствие → [] (длина проверяется ниже)
+  if (faces.length !== 1) {
+    throw new RangeError(`faces: урон сбивания — одно попадание, получено ${faces.length}`);
   }
   const faceValue = faces[0] ?? rollFace(ctx.rng, "rng");
   intGE(faceValue, "faces[0]", 1);
   const die = dieFromFace(profile, faceValue);
+  if (ctx.extraDamage !== undefined) intGE(ctx.extraDamage, "ctx.extraDamage"); // B-064/C-067: null — RangeError
   const raw = rawDamage({ dice: [die], flat: (profile.flat ?? 0) + (ctx.extraDamage ?? 0), addSb: true, sb });
   const arm = resolveArmourHit({
     zone: "body",
     raw: raw.raw,
     tb,
     hit: { penCover: 0, penArmour: 0, penArmourNoViscous: 0 },
-    pieces: ctx.pieces ?? [],
+    pieces: optionalArray(ctx.pieces, "ctx.pieces"), // B-064/C-067: отсутствие → [], null/запись — RangeError
   });
-  const fury = furyTriggered({ success: true, faces: [{ face: faceValue, origin: "rolled", furyEligible: true }], threshold: ctx.threshold ?? 10 });
+  const fury = furyTriggered({ success: true, faces: [{ face: faceValue, origin: "rolled", furyEligible: true }], threshold: ctx.threshold === undefined ? 10 : intGE(ctx.threshold, "ctx.threshold", 1) }); // B-064/C-067: null — RangeError
   return {
     face: faceValue,
     raw: raw.raw,
@@ -306,10 +303,9 @@ export function stunAttack(ctx) {
   const ws = intGE(ctx.ws, "ws");
   const sb = intGE(ctx.sb, "sb");
   const tb = intGE(ctx.tb, "tb");
-  const penA = intGE(ctx.penA ?? 0, "penA");
+  const penA = ctx.penA === undefined ? 0 : intGE(ctx.penA, "penA"); // B-064/C-067: null — RangeError
   const roll = intGE(ctx.roll, "roll", 1);
-  const mods = ctx.attackMods ?? [];
-  if (!Array.isArray(mods)) throw new RangeError("attackMods: требуется массив выходов attackTestModifiers");
+  const mods = optionalArray(ctx.attackMods, "ctx.attackMods"); // B-064/C-067: отсутствие → [], null/запись — RangeError
   const values = mods.map((m, i) => intGE(m?.value, `attackMods[${i}].value`, -1000));
   if (ctx.external !== undefined) values.push(intGE(ctx.external, "external", -1000));
   if (ctx.takedownTalent === true) values.push(20); // вторая часть «Нокдауна»: модификатор действия −20 не применяется
@@ -317,10 +313,10 @@ export function stunAttack(ctx) {
   const test = resolveRolledTest(roll, target);
   if (!test.success) return { target, hit: false, comradeHit: false, stun: null };
   if (ctx.evaded === true) return { target, hit: false, comradeHit: false, stun: null }; // снятое попадание — оглушения нет
-  const dbl = resolveDouble({ roll, target, comrades: ctx.comrades ?? [], totalHits: 1, rng: ctx.rng });
+  const dbl = resolveDouble({ roll, target, comrades: optionalArray(ctx.comrades, "ctx.comrades"), totalHits: 1, rng: ctx.rng });
   if (dbl.comradeHits === 1) return { target, hit: false, comradeHit: true, stun: null }; // D-069: последствий нет
   // обычная ветка: бросок оглушения
-  const zoneAP0 = zoneArmour({ zone: "head", pieces: ctx.pieces ?? [], hit: ctx.hit ?? {} }).zoneAP0;
+  const zoneAP0 = zoneArmour({ zone: "head", pieces: optionalArray(ctx.pieces, "ctx.pieces"), hit: optionalObject(ctx.hit, "ctx.hit") }).zoneAP0;
   const headAP = Math.max(0, zoneAP0 - penA);
   const faceValue = rollFace(ctx.rng ?? Math.random, "rng");
   const stunRoll = faceValue + sb;
@@ -330,7 +326,7 @@ export function stunAttack(ctx) {
     target,
     hit: true,
     comradeHit: false,
-    pieces: ctx.pieces ?? [], // текущая броня цели без изменений (коррозия этого попадания не считается)
+    pieces: optionalArray(ctx.pieces, "ctx.pieces"), // текущая броня цели без изменений (коррозия этого попадания не считается); null/запись — RangeError
     stun: {
       face: faceValue,
       stunRoll,
@@ -369,22 +365,21 @@ export function takedown(ctx) {
   const roll = intGE(ctx.roll, "roll", 1);
   const target = ws + attackMods;
   const test = resolveRolledTest(roll, target);
-  const hitCount = intGE(ctx.hits ?? 1, "hits", 1);
+  const hitCount = ctx.hits === undefined ? 1 : intGE(ctx.hits, "ctx.hits", 1); // B-064/C-067: null — RangeError
   const out = { target, hit: test.success, hits: hitCount, hitsDiscarded: false, prone: false, stunRounds: 0, damage: [] };
   if (!test.success) return out;
-  const weapon = ctx.weapon ?? {};
-  if (typeof weapon !== "object") throw new RangeError("weapon: требуется профиль оружия");
+  const weapon = optionalObject(ctx.weapon, "ctx.weapon"); // B-064/C-067: отсутствие → {}, null/массив — RangeError (профиль проверяет dieFromFace)
   const tb = intGE(ctx.tb, "tb");
-  const zones = ctx.zones ?? [];
+  const zones = optionalArray(ctx.zones, "ctx.zones"); // B-064/C-067: отсутствие → [], null/запись — RangeError
   if (zones.length === 0) {
     if (hitCount !== 1) throw new RangeError("zones: у нескольких попаданий — зона каждого (серию D-033 задаёт вызывающая цепочка атаки)");
   } else if (zones.length !== hitCount) {
     throw new RangeError("zones: по зоне на попадание");
   }
-  const faces = ctx.faces ?? [];
+  const faces = optionalArray(ctx.faces, "ctx.faces"); // B-064/C-067: отсутствие → [], null/запись — RangeError
   if (faces.length !== 0 && faces.length !== hitCount) throw new RangeError("faces: по грани на попадание или пусто");
-  let pieces = ctx.pieces ?? [];
-  let cover = ctx.cover ?? null;
+  let pieces = optionalArray(ctx.pieces, "ctx.pieces"); // B-064/C-067: отсутствие → [], null/запись — RangeError
+  let cover = ctx.cover ?? null; // cover: null разрешён карточкой ARMOUR («нет укрытия»)
   const damage = [];
   for (let h = 0; h < hitCount; h += 1) {
     const faceValue = faces.length !== 0 ? intGE(faces[h], `faces[${h}]`, 1) : rollFace(ctx.rng ?? Math.random, "rng");
@@ -394,7 +389,7 @@ export function takedown(ctx) {
       zone: zones.length !== 0 ? zones[h] : zoneForNumber(reverseRoll(roll)),
       raw: raw.raw,
       tb,
-      hit: { penCover: 0, penArmour: 0, penArmourNoViscous: 0, ...(ctx.hit ?? {}), ...(weapon.corrosive === true ? { corrosive: true } : {}) },
+      hit: { penCover: 0, penArmour: 0, penArmourNoViscous: 0, ...optionalObject(ctx.hit, "ctx.hit"), ...(weapon.corrosive === true ? { corrosive: true } : {}) },
       pieces,
       cover,
       corrosionRoll: ctx.corrosionRoll,

@@ -669,3 +669,15 @@ test("OW-COMBAT-EVASION п. 0: форма входа — RangeError до п. 1",
   assert.equal(evasionTest(35, 1).success, true, "01 — успех");
   assert.equal(evasionTest(35, 100).success, false, "100 — провал");
 });
+
+// B-064 C-067 (D-146): external — необязательный массив; null/запись/примитив — RangeError, отсутствие — прежнее поведение
+test("B-064 C-067: evasionTarget — external null/[]/строка — RangeError; отсутствие — прежнее поведение", () => {
+  const atk = attack({ attackerWeapon: { id: "автоган" }, hitList: hitsSC(1) });
+  const d = defender();
+  const choice = { skill: "dodge" };
+  for (const bad of [null, {}, "mods", 7]) {
+    assert.throws(() => evasionTarget(atk, d, choice, bad), RangeError, `external ${String(bad)} — RangeError`);
+  }
+  assert.equal(typeof evasionTarget(atk, d, choice).value, "number", "отсутствие — прежнее поведение");
+  assert.equal(typeof evasionTarget(atk, d, choice, []).value, "number", "пустой массив — прежнее поведение");
+});

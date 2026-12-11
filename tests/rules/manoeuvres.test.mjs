@@ -16,7 +16,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
-  feint, consumeFeintMark, manoeuvre, knockDown, knockDownVia, knockDownTargets, stunAttack, takedown,
+  feint, consumeFeintMark, manoeuvre, knockDown, knockDownVia, knockDownTargets, knockDownDamage, stunAttack, takedown,
 } from "../../system/module/data/manoeuvres.mjs";
 import { resolveOpposed } from "../../system/module/dice/opposed.mjs";
 import { attackTestModifiers, validateTurn } from "../../system/module/data/actions.mjs";
@@ -632,4 +632,32 @@ test("OW-COMBAT-MANOEUVRES #42: ошибки данных — RangeError ×8", (
     "penA −1");
   assert.throws(() => manoeuvre({ opposed: { winner: "a", outcome: "reroll", dos: 1 } }), RangeError, "winner при reroll");
   assert.throws(() => knockDown({ opposed: { winner: null, outcome: "draw" }, via: "half" }), RangeError, "outcome вне контракта");
+});
+
+// B-064 C-067 (D-146): формы входа ctx — null/массив/строка вместо записи/массива — RangeError; отсутствие — прежнее поведение
+test("B-064 C-067: knockDownTargets/knockDownDamage/stunAttack/takedown — external/pieces/hit/weapon/zones: null и чужие формы — RangeError", () => {
+  assert.throws(() => knockDownTargets({ attackerStrength: 30, external: null }), RangeError, "external null — RangeError");
+  assert.throws(() => knockDownTargets({ attackerStrength: 30, external: [] }), RangeError, "external [] — RangeError");
+  const kd = () => ({ profile: { dice: { count: 1, sides: 5 }, flat: -3, unarmedRules: true }, sb: 3, tb: 4, faces: [3] });
+  assert.throws(() => knockDownDamage({ ...kd(), pieces: null }), RangeError, "knockDownDamage pieces null — RangeError");
+  assert.throws(() => knockDownDamage({ ...kd(), unarmedFatigue: null }), RangeError, "unarmedFatigue null — RangeError");
+  assert.throws(() => knockDownDamage({ ...kd(), extraDamage: null }), RangeError, "extraDamage null — RangeError");
+  assert.throws(() => knockDownDamage({ ...kd(), threshold: null }), RangeError, "threshold null — RangeError");
+  const st = () => ({ weapon: "melee", ws: 30, sb: 3, tb: 4, roll: 50 });
+  assert.throws(() => stunAttack({ ...st(), attackMods: null }), RangeError, "attackMods null — RangeError");
+  assert.throws(() => stunAttack({ ...st(), attackMods: "x" }), RangeError, "attackMods строка — RangeError");
+  assert.throws(() => stunAttack({ ...st(), penA: null }), RangeError, "penA null — RangeError");
+  assert.throws(() => stunAttack({ ...st(), roll: 20, comrades: null }), RangeError, "comrades null — RangeError");
+  assert.throws(() => stunAttack({ ...st(), pieces: null, roll: 20 }), RangeError, "stunAttack pieces null — RangeError");
+  assert.throws(() => stunAttack({ ...st(), hit: null, roll: 20 }), RangeError, "stunAttack hit null — RangeError");
+  const td = () => ({ ws: 30, sb: 3, tb: 4, roll: 50, weapon: { dice: { count: 1, sides: 10 }, flat: 0 } });
+  assert.throws(() => takedown({ ...td(), weapon: null }), RangeError, "takedown weapon null — RangeError");
+  assert.throws(() => takedown({ ...td(), weapon: [] }), RangeError, "takedown weapon [] — RangeError");
+  assert.throws(() => takedown({ ...td(), zones: null }), RangeError, "zones null — RangeError");
+  assert.throws(() => takedown({ ...td(), faces: null }), RangeError, "faces null — RangeError");
+  assert.throws(() => takedown({ ...td(), pieces: null }), RangeError, "takedown pieces null — RangeError");
+  assert.throws(() => takedown({ ...td(), hit: null }), RangeError, "takedown hit null — RangeError");
+  assert.throws(() => takedown({ ...td(), hits: null }), RangeError, "hits null — RangeError");
+  // отсутствие — прежнее поведение
+  assert.equal(stunAttack({ ...st(), roll: 20 }).hit, true, "stunAttack без необязательных полей — прежний путь");
 });

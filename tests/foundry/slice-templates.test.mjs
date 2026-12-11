@@ -242,3 +242,41 @@ test("OW-UI-ATTACK-SLICE F-10: damage.hbs помечает replaced-кость �
   });
   assert.ok(!none.includes("ow-die-replaced"), "без замены пометок нет");
 });
+
+// Q260-2 (C-070): контракт v14 — и value, и selected у <select> — СТРОКИ (мутация «вернуть числовой контракт» роняет тест)
+test("OW-UI-ATTACK-SLICE Q260-2 (C-070): damageSizeChoices[].value и damageSizeSelected — строки", async () => {
+  const item = {
+    type: "weapon", name: "Кубатурное оружие",
+    system: { class: "melee", range: 0, rof: { single: true, semi: 0, full: 0 },
+      damage: { n: 1, s: 5, flat: 0, type: "impact" }, pen: 0, clip: { value: 0, max: 0 }, jammed: false },
+  };
+  const context = await contextOf(DebugItemSheet, item);
+  assert.ok(Array.isArray(context.damageSizeChoices) && context.damageSizeChoices.length === 2, "два варианта кубатуры");
+  for (const c of context.damageSizeChoices) {
+    assert.equal(typeof c.value, "string", `value «${c.value}» — строка (контракт selectOptions v14)`);
+  }
+  assert.equal(typeof context.damageSizeSelected, "string", "damageSizeSelected — строка");
+  assert.equal(context.damageSizeSelected, "5", "damage.s 5 → «5»");
+  // у брони damage нет — damageSizeSelected undefined, шаблон не должен упасть
+  const armourCtx = await contextOf(DebugItemSheet, {
+    type: "armour", name: "Флак", system: { ap: 4, locations: ["body"], type: "flak", layer: 0, equipped: true },
+  });
+  assert.equal(armourCtx.damageSizeSelected, undefined, "у брони damage нет — selected undefined");
+});
+
+// Q-259 (в, C-070): лист актёра — docName равен имени актёра, у поля имени есть required
+test("OW-UI-ATTACK-SLICE Q-259 (C-070): лист актёра — docName из актёра, имя required", async () => {
+  const actor = {
+    type: "character", name: "Сержант Келлер",
+    system: {
+      characteristics, wounds: { max: 10, damage: 0, crit: 0 }, fatigue: 0, size: 4,
+      skills: { dodge: { rank: 0 }, parry: { rank: 0 } },
+    },
+    items: [],
+  };
+  const context = await contextOf(DebugActorSheet, actor);
+  assert.equal(context.docName, "Сержант Келлер", "docName равен имени актёра (мутация: убрать docName — тест падает)");
+  const html = compileTemplate("templates/actor/debug-sheet.hbs")(context);
+  assert.ok(html.includes('<input type="text" name="name" value="Сержант Келлер" required>'),
+    "поле имени актёра: значение из docName и required (мутация: удалить required — тест падает)");
+});

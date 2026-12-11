@@ -749,3 +749,29 @@ test("OW-UI-ATTACK-SLICE F-03 (C-063): failed после хука renderChatMess
   }
   assert.ok(!html.click, "failed: обработчик клика не установлен");
 });
+
+// Q-259 (а, C-070): к5 с двумя и более костями — порядок d10 совпадает с dice по индексам
+// (мутация «развернуть массив d10» в resolveDamage роняет тест)
+test("OW-UI-ATTACK-SLICE Q-259 (C-070): к5, 2 кости — d10 по индексам совпадает с dice (гнев по исходной грани, D-014)", async () => {
+  const k5Weapon = { ...weaponView, id: "itemK5", damage: { n: 2, s: 5, flat: 0, type: "impact" } };
+  const flag = { ...attackFlag, weapon: k5Weapon,
+    result: { ...attackFlag.result, action: "standardAttack", hits: 1, hitList: [{ hitId: "h1", zone: "body" }] } };
+  const message = makeMessage(flag);
+  reset(message);
+  // h1: 2 кости урона (7, 3) + к10 гнева (9)
+  diceQueue = [7, 3, 9];
+  const r = await handleDefence({ messageId: "attackMsg", userId: "gm1", choice: { skill: null } });
+  assert.ok(r, "сообщение обработано");
+  const hits = createdMessages[0].flags["only-war"].hits;
+  assert.equal(hits.length, 1, "одно попадание");
+  assert.ok(Array.isArray(hits[0].d10), "у к5 d10 — массив исходных граней к10");
+  assert.deepEqual(hits[0].d10, [7, 3], "d10 — исходные грани к10 в порядке броска костей (мутация: reverse d10 — тест падает)");
+  assert.equal(hits[0].d10.length, hits[0].dice.length, "d10 по индексам соответствует dice: d10[i] — исходная грань к10 i-й кости");
+  for (let i = 0; i < hits[0].dice.length; i++) {
+    if (i !== hits[0].replaceIndex) {
+      // к5 (D-014): грань урона — половина исходной к10; d10[i] ∈ {2·dice[i]−1, 2·dice[i]} — тот же индекс
+      assert.ok(hits[0].d10[i] === 2 * hits[0].dice[i] || hits[0].d10[i] === 2 * hits[0].dice[i] - 1,
+        `d10[${i}]=${hits[0].d10[i]} — исходная к10 грани dice[${i}]=${hits[0].dice[i]} (порядок по индексам)`);
+    }
+  }
+});

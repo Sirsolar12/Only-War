@@ -477,3 +477,30 @@ test("OW-UI-ATTACK-SLICE Q257-1: item.update бросает RangeError посл�
     globalThis.Roll = originalRoll;
   }
 });
+
+test("OW-UI-ATTACK-SLICE Q260-1 (C-070): item.update → undefined (отмена _preUpdate) — атака остановлена как при ошибке, lock снят", async () => {
+  reset();
+  const cancelledItem = {
+    name: "Отменённый", id: "itemX", type: "weapon",
+    system: { clip: { value: 60, max: 60 }, jammed: false },
+    weaponView: () => weaponView,
+    update: async () => undefined, // v14 Document.update → Promise<this | undefined>
+  };
+  const rolls = [];
+  const originalRoll = globalThis.Roll;
+  globalThis.Roll = class extends originalRoll { async evaluate() { rolls.push(this.formula); return super.evaluate(); } };
+  try {
+    const r = await startAttack(actor, cancelledItem);
+    assert.equal(r, null, "атака остановлена: сообщение не создаётся");
+    assert.ok(rolls.includes("1d100"), "бросок уже был (отмена — после шага 6)");
+    assert.equal(errors.length, 1, "ui.notifications.error «Ошибка данных» (мутация: убрать проверку undefined — тест падает)");
+    assert.equal(createdMessages.length, 0, "карточка атаки не создана");
+    assert.deepEqual(itemUpdates, [], "обойма не списана повторно");
+    // Блокировка снята внешним finally: следующая атака тем же оружием проходит
+    const r2 = await startAttack(actor, item);
+    assert.ok(r2, "следующая атака проходит — attacksInFlight снят");
+    assert.equal(createdMessages.length, 1, "одно сообщение от второй атаки");
+  } finally {
+    globalThis.Roll = originalRoll;
+  }
+});

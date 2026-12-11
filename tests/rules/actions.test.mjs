@@ -865,3 +865,34 @@ test("OW-COMBAT-ACTIONS кейс 98: «Огневой натиск» — пол�
   assert.throws(() => attackTestModifiers({ id: "fullAuto", mode: "ranged", grantTestMod: "0" }), RangeError, "98д");
   assert.throws(() => turn([{ id: "move", grant: "x" }], { grants: [{ kind: "extraAction", id: "fullAuto", type: "free", subtypes: ["move"], source: "x", testMod: 0 }] }), RangeError, "98е");
 });
+
+// B-064 C-067 (D-146): формы входа state/ctx — null/массив/строка вместо записи/массива — RangeError; отсутствие — прежнее поведение
+test("B-064 C-067: реакции и состояние — state null/[]/строка, grants/reactionBans/usedExtra/evadedAttacks null — RangeError", () => {
+  const reaction = { kind: "evasion", attackId: "a1", attackMode: "ranged" };
+  for (const bad of [null, [], "state", 7]) {
+    assert.throws(() => canReact(bad, reaction), RangeError, `canReact state ${String(bad)} — RangeError`);
+    assert.throws(() => reactionRoundStart(bad), RangeError, `reactionRoundStart ${String(bad)} — RangeError`);
+    assert.throws(() => reactionOwnTurnStart(bad), RangeError, `reactionOwnTurnStart ${String(bad)} — RangeError`);
+    assert.throws(() => effectiveSurprised(bad), RangeError, `effectiveSurprised ${String(bad)} — RangeError`);
+  }
+  assert.throws(() => canReact({ grants: null }, reaction), RangeError, "state.grants null — RangeError");
+  assert.throws(() => canReact({ reactionBans: null }, reaction), RangeError, "state.reactionBans null — RangeError");
+  assert.throws(() => canReact({ reactionBans: "x" }, reaction), RangeError, "state.reactionBans строка — RangeError");
+  assert.throws(() => spendReaction({ grants: null }, reaction), RangeError, "spendReaction grants null — RangeError");
+  assert.throws(() => spendReaction({ evadedAttacks: null }, reaction), RangeError, "state.evadedAttacks null — RangeError");
+  assert.throws(() => reactionRoundStart({ usedExtra: null }), RangeError, "state.usedExtra null — RangeError");
+  // отсутствие — прежнее поведение
+  assert.deepEqual(canReact({}, reaction), { ok: true, right: "normal" }, "без необязательных полей — прежний путь");
+});
+
+test("B-064 C-067: attackTestModifiers/aimAfter/canUseAction — ctx.grants/target/weapon/talents: null и чужие формы — RangeError", () => {
+  assert.throws(() => attackTestModifiers({ id: "semiAuto", mode: "ranged", heavy: true, grants: null }), RangeError, "ctx.grants null — RangeError");
+  assert.throws(() => attackTestModifiers({ id: "standardAttack", mode: "ranged", target: null }), RangeError, "ctx.target null — RangeError");
+  assert.throws(() => attackTestModifiers({ id: "standardAttack", mode: "ranged", target: [] }), RangeError, "ctx.target массив — RangeError");
+  assert.throws(() => aimAfter(null, {}), RangeError, "aimAfter st null — RangeError");
+  assert.deepEqual(aimAfter({ aim: null }, { kind: "action", id: "move" }), { aim: null, overwatch: false, aimApplied: 0 }, "aimAfter без overwatch — прежнее поведение");
+  assert.throws(() => canUseAction("standardAttack", null), RangeError, "canUseAction ctx null — RangeError");
+  assert.throws(() => canUseAction("standardAttack", { weapon: null }), RangeError, "ctx.weapon null — RangeError");
+  assert.throws(() => canUseAction("swift", { talents: null, unarmed: true }), RangeError, "ctx.talents null — RangeError");
+  assert.deepEqual(canUseAction("standardAttack"), { ok: true }, "canUseAction без ctx — прежнее поведение");
+});

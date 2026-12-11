@@ -716,3 +716,19 @@ test("OW-COMBAT-ORDERS B-064/OR-03 (Q-258): вложенный group запис�
   // корректная запись группы принимается
   assert.equal(give(serv("S1"), []).ok, true, "OR-03: корректный group проходит");
 });
+
+// B-064 C-067 (остатки C-066, ответ аналитика в отчёте C-066): contact/task — необязательные записи
+test("B-064 C-067: contact/task — явный null/массив/примитив — RangeError, отсутствие — прежнее поведение", () => {
+  const c = serv("S1");
+  for (const bad of [null, [], "contact", 7]) {
+    assert.throws(() => giveOrder({ order: FIRE, comrade: c, contact: bad, canDeliver: true }),
+      (e) => e instanceof RangeError && /contact/.test(e.message), `contact ${String(bad)} — RangeError`);
+    assert.throws(() => giveOrder({ order: { id: "task", kind: "common" }, comrade: c, contact: { distance: 2 }, canDeliver: true, task: bad }),
+      (e) => e instanceof RangeError && /task/.test(e.message), `task ${String(bad)} — RangeError`);
+  }
+  // отсутствие — прежнее поведение: срабатывают прежние проверки contact.mjs / comradeTask
+  assert.throws(() => giveOrder({ order: FIRE, comrade: c, canDeliver: true }),
+    (e) => e instanceof RangeError && /distance/.test(e.message), "без contact — прежний путь (inContact)");
+  assert.throws(() => giveOrder({ order: { id: "task", kind: "common" }, comrade: c, contact: { distance: 2 }, canDeliver: true }),
+    (e) => e instanceof RangeError && /rounds/.test(e.message), "без task — прежний путь (comradeTask.rounds)");
+});

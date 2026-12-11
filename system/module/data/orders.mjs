@@ -9,7 +9,7 @@
  * `quality-onhit.mjs` п. 4 (C-036), один бросок на атаку; подавление — `suppression.mjs`.
  * @rule OW-COMBAT-ORDERS
  */
-import { optionalArray } from "./validate.mjs";
+import { optionalArray, optionalObject } from "./validate.mjs";
 import { inContact, orderContact, isMoveOrder } from "./contact.mjs";
 import { validateTurn, canActOutOfTurn, ACTION_CATALOG } from "./actions.mjs";
 import { magIsTracer } from "./ammo-special.mjs";
@@ -199,7 +199,8 @@ export function giveOrder(p = {}) {
     fail(`order.tier: ${order.tier} (simple | veteran) — обязателен для kind 'acquired'`);
   }
   const comrade = checkComrade(p.comrade);
-  const contact = p.contact ?? {};
+  // п. 0 (остатки C-066, ответ аналитика): contact — необязательная запись (отсутствие → {}), явный null/массив/примитив — RangeError
+  const contact = optionalObject(p.contact, "contact");
   isBool(p.canDeliver, "canDeliver");
   // OR-02 (ревью Q-255): явный null — не «поле отсутствует» (иначе тихо теряется история лимита);
   // элемент журнала — запись-объект (нативный TypeError на e.kind недопустим)
@@ -324,7 +325,8 @@ export function giveOrder(p = {}) {
   // п. 6: задача — только простая [Ц14]; длительность с помощниками [Ц13]
   let taskRounds;
   if (id === "task") {
-    const t = p.task ?? {};
+    // п. 0 (остатки C-066): task — необязательная запись (отсутствие → {}), явный null/массив/примитив — RangeError
+    const t = optionalObject(p.task, "task");
     const res = comradeTask({ rounds: t.rounds, helpers: t.helpers, testMod: t.testMod });
     if (!res.ok) return { ok: false, code: res.code };
     taskRounds = res.rounds;

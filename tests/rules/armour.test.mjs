@@ -358,3 +358,34 @@ test("OW-COMBAT-ARMOUR: кейсы 69l, 69m (ревью Q-141, D-125 «а»); Q-
     "неизменяемость: коррозия ветки A и износ укрытия состоялись в результате");
   assert.equal(JSON.stringify({ pieces: input.pieces, cover: input.cover }), snapshot, "неизменяемость: вход не изменён");
 });
+
+// B-064 C-067 (D-146): формы входа — null/массив/строка вместо записи/массива — RangeError; отсутствие — прежнее поведение
+test("B-064 C-067: permAP/isErased/syncErased — piece и piece.mods/corrosion/erased: null и чужие формы — RangeError", () => {
+  const piece = () => ({ zones: ["body"], ap: 4, corrosion: {}, erased: [], mods: [] });
+  for (const bad of [null, [], "flak", 7]) {
+    assert.throws(() => permAP(bad, "body"), RangeError, `piece ${String(bad)} — RangeError`);
+    assert.throws(() => isErased(bad, "body"), RangeError, `isErased piece ${String(bad)} — RangeError`);
+    assert.throws(() => syncErased(bad), RangeError, `syncErased piece ${String(bad)} — RangeError`);
+  }
+  assert.throws(() => permAP({ ...piece(), mods: null }, "body"), RangeError, "piece.mods null — RangeError");
+  assert.throws(() => permAP({ ...piece(), corrosion: null }, "body"), RangeError, "piece.corrosion null — RangeError");
+  assert.throws(() => isErased({ ...piece(), erased: null }, "body"), RangeError, "piece.erased null — RangeError");
+  assert.throws(() => permAP(piece(), "body", null), RangeError, "wearer null — RangeError");
+  assert.equal(permAP(piece(), "body"), 4, "отсутствие wearer/mods-пустые — прежнее поведение");
+  assert.equal(isErased(piece(), "body"), false, "isErased без коррозии — прежнее поведение");
+});
+
+test("B-064 C-067: burnAP/zoneArmour/resolveArmourHit/warpFilter — wearer/hit/pieces: null и чужие формы — RangeError", () => {
+  assert.throws(() => burnAP(null), RangeError, "burnAP wearer null — RangeError");
+  assert.throws(() => burnAP({ machine: null }), RangeError, "machine null — RangeError");
+  assert.equal(burnAP(), 0, "burnAP без wearer — прежнее поведение");
+  assert.throws(() => zoneArmour({ zone: "body", pieces: [], wearer: {}, hit: null }), RangeError, "hit null — RangeError");
+  assert.throws(() => resolveArmourHit({ zone: "body", raw: 3, tb: 0, hit: null, pieces: [], wearer: {} }), RangeError, "resolveArmourHit hit null — RangeError");
+  assert.throws(() => warpFilter({ pieces: null }), RangeError, "warpFilter pieces null — RangeError");
+  assert.throws(() => warpFilter({ pieces: [], wearer: null }), RangeError, "warpFilter wearer null — RangeError");
+  assert.equal(warpFilter({}).pieces.length, 0, "warpFilter без pieces — прежнее поведение");
+  // checkWearer: implants/shields/natural/machine null — RangeError (через zoneArmour)
+  assert.throws(() => zoneArmour({ zone: "body", pieces: [], wearer: { implants: null } }), RangeError, "wearer.implants null — RangeError");
+  assert.throws(() => zoneArmour({ zone: "body", pieces: [], wearer: { shields: "x" } }), RangeError, "wearer.shields строка — RangeError");
+  assert.throws(() => zoneArmour({ zone: "body", pieces: [], wearer: { natural: null } }), RangeError, "wearer.natural null — RangeError");
+});

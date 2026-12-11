@@ -4,7 +4,7 @@
  * Без запуска Foundry: глобальные объекты подменяются, как в `tests/system-init.test.mjs`.
  * Пункты «инициализация» и «сокет» — задачи 3 и 4.
  */
-/* global CONFIG */
+/* global CONFIG, CONST */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 
@@ -167,4 +167,39 @@ test("OW-UI-ATTACK-SLICE A15 (прогон 2): прототип токена н�
   const npc = Object.assign(new OnlyWarActor(), { type: "npc" });
   await npc._preCreate({ name: "Культист", type: "npc" }, {}, {});
   assert.equal(npc.patches, undefined, "у npc — умолчания Foundry");
+});
+
+// Q-259 (C-070, только тесты): частичный prototypeToken — заданное false сохраняется, добавляются только недостающие;
+// родительский _preCreate, вернувший false, отменяет создание без patch (мутации «проверять лишь корень prototypeToken»
+// и «удалить обработку super._preCreate === false» роняют тест)
+test("OW-UI-ATTACK-SLICE Q-259 (C-070): _preCreate character — частичный prototypeToken и вето родителя", async () => {
+  const partial = Object.assign(new OnlyWarActor(), { type: "character" });
+  await partial._preCreate({ prototypeToken: { sight: { enabled: false } } }, {}, {});
+  assert.deepEqual(partial.patches, [
+    { "prototypeToken.actorLink": true, "prototypeToken.disposition": CONST.TOKEN_DISPOSITIONS.FRIENDLY },
+  ], "sight.enabled: false сохранён, добавлены только недостающие (мутация: patch корневого prototypeToken — тест падает)");
+  assert.equal("prototypeToken.sight.enabled" in partial.patches[0], false, "sight.enabled: false не перезаписывается");
+
+  const vetoed = Object.assign(new OnlyWarActor(), { type: "character" });
+  const parent = Object.getPrototypeOf(Object.getPrototypeOf(vetoed)); // foundry.documents.Actor (подставной)
+  const original = parent._preCreate;
+  parent._preCreate = async () => false;
+  try {
+    const r = await vetoed._preCreate({}, {}, {});
+    assert.equal(r, false, "создание отменено (вето родителя)");
+    assert.equal(vetoed.patches, undefined, "без patch при вето (мутация: убрать проверку false — тест падает)");
+  } finally {
+    parent._preCreate = original;
+  }
+});
+
+// Q260-2 (C-070): путь разбора формы листа — в v14 строка из <select> приводится NumberField схемы
+// WeaponData (integer, choices [5, 10]) к числу; оффлайн-моки полей инертны — фиксируем контракт схемы
+test("OW-UI-ATTACK-SLICE Q260-2 (C-070): damage.s — NumberField (integer, choices [5,10]): строка «5»/«10» из формы → число", () => {
+  const sField = WeaponData.defineSchema().damage.options.s; // в моках SchemaField хранит поля в options
+  assert.ok(sField instanceof NumberField, "damage.s — NumberField (путь разбора submit листа)");
+  assert.equal(sField.options.integer, true, "integer: true — «5» → 5, не 5.0");
+  assert.equal(sField.options.nullable, false, "nullable: false — пустая форма не даёт null");
+  assert.deepEqual(sField.options.choices, [5, 10], "допустимы только 5 и 10");
+  assert.equal(sField.options.initial, 10, "умолчание к10");
 });

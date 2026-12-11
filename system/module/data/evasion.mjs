@@ -12,6 +12,7 @@
 import { resolveRolledTest } from "../dice/auto.mjs";
 import { sumModifiers } from "../dice/modifiers.mjs";
 import { skillRankModifier } from "./skills.mjs";
+import { optionalBool, optionalArray } from "./validate.mjs";
 
 const MODES = new Set(["melee", "ranged"]);
 const TARGETS = new Set(["self", "comrade"]);
@@ -36,7 +37,6 @@ const COUNTER_ATTACK_MODIFIER = -20;
 
 const fail = (msg) => { throw new RangeError(msg); };
 const isStr = (v) => typeof v === "string" && v.length > 0;
-const optBool = (v, name) => { if (v !== undefined && typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`); };
 const optInt = (v, name, lo, hi) => {
   if (v === undefined) return;
   if (!Number.isInteger(v) || v < lo || v > hi) fail(`${name} должен быть целым ${lo}…${hi}: ${v}`);
@@ -49,8 +49,8 @@ function assertAttack(a) {
   if (!isStr(a.id)) fail("attack.id — непустая строка");
   if (!isStr(a.attackerId)) fail("attack.attackerId — непустая строка");
   if (!MODES.has(a.mode)) fail(`attack.mode: ${a.mode} (melee | ranged)`);
-  optBool(a.area, "attack.area");
-  optBool(a.storm, "attack.storm");
+  optionalBool(a.area, "attack.area");
+  optionalBool(a.storm, "attack.storm");
   if (!Array.isArray(a.hitList)) fail("attack.hitList — массив");
   const seen = new Set();
   let comrade = 0;
@@ -71,7 +71,7 @@ function assertAttack(a) {
   const aw = a.attackerWeapon;
   if (aw) {
     if (aw.id !== undefined && !isStr(aw.id)) fail("attackerWeapon.id — непустая строка");
-    for (const f of ATTACKER_FLAGS) optBool(aw[f], `attackerWeapon.${f}`);
+    for (const f of ATTACKER_FLAGS) optionalBool(aw[f], `attackerWeapon.${f}`);
   }
   for (const k of ["noDodge", "noParry"]) {
     if (a[k] === undefined) continue;
@@ -90,10 +90,10 @@ function assertDefender(d) {
   if (d.agB !== undefined && (!Number.isInteger(d.agB) || d.agB < 0)) fail(`defender.agB должен быть целым ≥ 0: ${d.agB}`);
   if (d.skills !== undefined && (typeof d.skills !== "object" || d.skills === null)) fail("defender.skills — объект");
   for (const s of ["dodge", "parry"]) optInt(d.skills?.[s], `skills.${s}`, 0, 4);
-  for (const k of ["isComrade", "stunned", "frenzied", "surprised", "unaware", "hasNaturalWeapon"]) optBool(d[k], `defender.${k}`);
+  for (const k of ["isComrade", "stunned", "frenzied", "surprised", "unaware", "hasNaturalWeapon"]) optionalBool(d[k], `defender.${k}`);
   optInt(d.legsLost, "defender.legsLost", 0, 2);
   if (d.grants !== undefined && (typeof d.grants !== "object" || d.grants === null)) fail("defender.grants — объект");
-  for (const g of ["battleRage", "counterAttack"]) optBool(d.grants?.[g], `grants.${g}`);
+  for (const g of ["battleRage", "counterAttack"]) optionalBool(d.grants?.[g], `grants.${g}`);
   if (d.engagedWith !== undefined && (!Array.isArray(d.engagedWith) || !d.engagedWith.every(isStr))) fail("defender.engagedWith — массив строк");
   if (d.meleeWeapons !== undefined && !Array.isArray(d.meleeWeapons)) fail("defender.meleeWeapons — массив");
   const seenIds = new Set(); // B-025: дубликат id молча разрешался (бралось первое совпадение) — теперь ошибка данных
@@ -102,14 +102,14 @@ function assertDefender(d) {
     if (!isStr(w.id)) fail("meleeWeapons: id — непустая строка");
     if (seenIds.has(w.id)) fail(`meleeWeapons: дубликат id "${w.id}" — ошибка данных (B-025)`);
     seenIds.add(w.id);
-    optBool(w.canWield, "meleeWeapons[].canWield");
-    optBool(w.natural, "meleeWeapons[].natural");
+    optionalBool(w.canWield, "meleeWeapons[].canWield");
+    optionalBool(w.natural, "meleeWeapons[].natural");
     if (w.traits !== undefined && (typeof w.traits !== "object" || w.traits === null)) fail("meleeWeapons[].traits — объект");
-    for (const t of WEAPON_TRAITS) optBool(w.traits?.[t], `meleeWeapons[].traits.${t}`);
+    for (const t of WEAPON_TRAITS) optionalBool(w.traits?.[t], `meleeWeapons[].traits.${t}`);
   }
   if (d.evasionBonus !== undefined && !Number.isFinite(d.evasionBonus)) fail(`defender.evasionBonus должен быть числом (B-025): ${d.evasionBonus}`);
   if (d.state !== undefined && (typeof d.state !== "object" || d.state === null)) fail("defender.state — объект");
-  optBool(d.state?.counterAttackUsedThisTurn, "state.counterAttackUsedThisTurn");
+  optionalBool(d.state?.counterAttackUsedThisTurn, "state.counterAttackUsedThisTurn");
 }
 
 /** Производные счётчики попаданий по `hitList`: `hits = { self, comrade }` (п. 0). */
@@ -162,7 +162,7 @@ function areaAutoFail(attack, area, defender) {
   if (attack.area !== true) return false;
   if (!area || typeof area !== "object" || Array.isArray(area)) fail("area-атака: нужен объект { exitDistance, constrained? } (п. 0)");
   if (!Number.isFinite(area.exitDistance) || area.exitDistance < 0) fail(`area.exitDistance должен быть числом ≥ 0: ${area.exitDistance}`);
-  optBool(area.constrained, "area.constrained");
+  optionalBool(area.constrained, "area.constrained");
   if (!Number.isInteger(defender.agB) || defender.agB < 0) fail(`defender.agB (граница области в метрах) должен быть целым ≥ 0: ${defender.agB}`);
   return area.exitDistance > defender.agB || area.constrained === true;
 }
@@ -240,6 +240,7 @@ export function evasionOptions(attack, defender, area) {
 export function evasionTarget(attack, defender, choice, external = []) {
   assertAttack(attack);
   assertDefender(defender);
+  external = optionalArray(external, "external"); // B-064/C-067: отсутствие → [], явный null/запись/примитив — RangeError
   const hits = hitsOf(attack);
   const { skill, weaponId } = assertChoice(attack, defender, choice, hits);
   const characteristic = skill === "dodge" ? "ag" : "ws";
