@@ -66,3 +66,26 @@ test("lint-v14: текущие шаблоны системы — без ошиб
     .flatMap((f) => lintTemplate(readFileSync(f, "utf8"), allowed).map((x) => `${f}:${x.helper}`));
   assert.deepEqual(findings, [], "все помощники шаблонов — ядро v14 или система");
 });
+
+test("lint-v14: triple-stash и блок без аргументов — помощники (Q-257-3)", () => {
+  assert.deepEqual(lintTemplate("{{{unknown x}}}").map((p) => p.helper), ["unknown"],
+    "raw-output {{ { } }} — тот же runtime-сбой Missing helper, ловится");
+  assert.deepEqual(lintTemplate("{{{join a \", \"}}}").map((p) => p.helper), ["join"]);
+  assert.deepEqual(lintTemplate("{{#unknown}}x{{/unknown}}").map((p) => p.helper), ["unknown"],
+    "стратегия: блок без аргументов — помощник, если имя не блочная форма ядра");
+  assert.deepEqual(lintTemplate("{{#if}}x{{/if}}{{#each}}y{{/each}}{{#unless}}z{{/unless}}{{#with}}w{{/with}}"),
+    [], "if/unless/each/without... встроенные блочные формы ядра без аргументов — допустимы");
+  assert.deepEqual(lintTemplate("{{#list}}x{{/list}}").map((p) => p.helper), ["list"],
+    "путь-блок без точки считается помощником — в шаблонах среза не используется");
+});
+
+test("lint-v14: {{else if}} и явные безопасные формы — без находок (Q-257-4)", () => {
+  assert.deepEqual(lintTemplate("{{#if a}}A{{else if b}}B{{/if}}").map((p) => p.helper), [],
+    "валидная ветка else if (раньше — ложное срабатывание else)");
+  assert.deepEqual(lintTemplate("{{#if a}}A{{else unless b}}B{{/if}}"), []);
+  assert.deepEqual(lintTemplate("{{#each items}}A{{else each other}}B{{/each}}").map((p) => p.helper), []);
+  assert.deepEqual(lintTemplate("{{#if a}}A{{else unknown x}}B{{/if}}").map((p) => p.helper), ["unknown"],
+    "неизвестная ветка else — находка");
+  assert.deepEqual(lintTemplate("{{this}}{{else}}{{@index}}{{@last}}{{@root.x}}{{../x}}"), [],
+    "явные безопасные формы: this, else, @index, @last, @root.x, ../x");
+});

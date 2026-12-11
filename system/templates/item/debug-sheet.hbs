@@ -16,7 +16,7 @@
     <legend>{{localize "OW.Item.Weapon.FIELDS.damage.label"}}</legend>
     <label>{{localize "OW.Item.Weapon.FIELDS.damage.n.label"}}<input type="number" name="system.damage.n" value="{{system.damage.n}}" min="1"></label>
     <label>{{localize "OW.Item.Weapon.FIELDS.damage.s.label"}}
-      <select name="system.damage.s">{{selectOptions damageSizeChoices selected=system.damage.s}}</select>
+      <select name="system.damage.s">{{selectOptions damageSizeChoices selected=damageSizeSelected}}</select>
     </label>
     <label>{{localize "OW.Item.Weapon.FIELDS.damage.flat.label"}}<input type="number" name="system.damage.flat" value="{{system.damage.flat}}"></label>
     <label>{{localize "OW.Item.Weapon.FIELDS.damage.type.label"}}

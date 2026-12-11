@@ -63,6 +63,9 @@ export const CORE_HELPERS = new Set([
   "if", "unless", "each", "with", "lookup", "log",
 ]);
 
+/** Встроенные блочные формы ядра — блок без аргументов (`{{#if}}`) сам по себе не помощник (Q-257-3). */
+const CORE_BLOCKS = new Set(["if", "unless", "each", "with"]);
+
 /** Помощники, зарегистрированные системой (`Handlebars.registerHelper("имя", …)` в исходнике). */
 export function systemHelpers(onlyWarSource) {
   return new Set([...onlyWarSource.matchAll(/Handlebars\.registerHelper\(\s*["']([\w-]+)["']/g)].map((m) => m[1]));
@@ -81,17 +84,35 @@ export function lintTemplate(text, allowed = CORE_HELPERS) {
     .replace(/\{\{!--[\s\S]*?--\}\}/g, (m) => m.replace(/[^\n]/g, " "))
     .replace(/\{\{![^}]*\}\}/g, (m) => m.replace(/[^\n]/g, " "));
   cleaned.split("\n").forEach((line, i) => {
-    for (const m of line.matchAll(/\{\{[#/^]?\s*([^}]*?)\s*\}\}/g)) {
-      const expr = m[1];
+    // и обычный {{expr}}, и raw-output {{{expr}}} (Q-257-3: handlebars бросает Missing helper и на тройных)
+    for (const m of line.matchAll(/\{\{{?\s*([^{}]+?)\s*\}\}\}?/g)) {
+      let expr = m[1];
       // подвыражения: (name …)
       for (const sub of expr.matchAll(/\(([\w-]+)\b/g)) {
         if (!allowed.has(sub[1])) out.push({ line: i + 1, helper: sub[1] });
       }
-      const headMatch = /^([A-Za-z][\w.-]*)/.exec(expr);
+      // ветка {{else}} / {{else if b}} / {{else unless x}} / {{else each item}} (Q-257-4):
+      // имя после else проверяется по перечню как обычный вызов
+      const elseMatch = /^(else\b)\s*([\s\S]*)$/.exec(expr);
+      if (elseMatch && elseMatch[2].trim() === "") continue; // {{else}} — не помощник
+      if (elseMatch) expr = elseMatch[2];
+      // блок {{#name}} / {{^name}}; закрывающий {{/name}} — не помощник
+      const blockMatch = /^([#^])\s*([\s\S]+)$/.exec(expr);
+      const isBlock = Boolean(blockMatch);
+      if (isBlock) expr = blockMatch[2];
+      const headMatch = /^([A-Za-z_$][\w$.-]*)/.exec(expr);
       if (!headMatch) continue;
       const head = headMatch[1];
-      if (head.includes(".")) continue; // путь контекста: {{w.name}}, {{system.x}}
-      if (!expr.slice(headMatch[0].length).trim()) continue; // без аргументов — переменная или закрывающий блок
+      if (head.startsWith("@")) continue; // {{@index}}, {{@last}}, {{@root.x}}
+      if (head.includes(".")) continue; // путь контекста: {{w.name}}, {{system.x}}, {{this.x}}
+      if (head === "this") continue; // {{this}} — контекст, не помощник
+      const hasArgs = Boolean(expr.slice(headMatch[0].length).trim());
+      // Стратегия для блока без аргументов (Q-257-3): {{#unknown}} — помощник, если имя не
+      // встроенная блочная форма ядра (if/unless/each/with); блок по пути контекста (`{{#list}}`)
+      // в шаблонах среза не используется — такие имена считаются помощником (детерминированно
+      // ловит Missing helper; путь-блок нужно писать как `{{#each list}}`)
+      if (isBlock && !hasArgs && CORE_BLOCKS.has(head)) continue;
+      if (!hasArgs && !isBlock) continue; // переменная контекста: {{a}}, {{else}}
       if (!allowed.has(head)) out.push({ line: i + 1, helper: head });
     }
   });

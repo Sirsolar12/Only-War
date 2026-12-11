@@ -51,7 +51,7 @@ export async function startAttack(actor, item) {
 /** Тело атаки после проверок входа (шаги 2–9). @internal */
 async function startAttackInner(actor, item) {
   // Объявления, нужные шагам 8–9 и обработчику ошибок данных (C-059: до try)
-  let defender, weapon, attacker, input, roll, result; // нужны в шагах 8–9 и обработчике ошибок
+  let defender, weapon, attacker, input, roll, result, mode; // нужны в шагах 7–9 и обработчике ошибок
   try {
     // Шаг 2: ровно одна цель
     const targets = game.user.targets ?? new Set();
@@ -62,7 +62,7 @@ async function startAttackInner(actor, item) {
       return warn("OW.Slice.noSingleTarget"), null;
     }
     weapon = item.weaponView();
-    const mode = weapon.class === "melee" ? "melee" : "ranged";
+    mode = weapon.class === "melee" ? "melee" : "ranged";
     // Шаг 3: пустой список действий
     const actions = attackActions(weapon);
     if (actions.length === 0) return warn("OW.Slice.noActions"), null;
@@ -77,19 +77,21 @@ async function startAttackInner(actor, item) {
     roll = await new Roll("1d100").evaluate();
     const rng = () => CONFIG.Dice.randomUniform();
     result = resolveAttack({ attacker, weapon, defender: defender.sliceView(), input, roll: roll.total, rng });
-    // Шаг 7: обойма и осечка — только дальний бой
-    if (mode === "ranged") {
-      await item.update({ "system.clip.value": result.clipAfter, "system.jammed": result.weaponJammed });
-    }
   } catch (error) {
-    // Прогон 1 п. 5: RangeError из чистого модуля (checkAttack, resolveAttack) или видов
-    // (sliceView, weaponView) — ошибка данных: console.error и ui.notifications.error
-    // «Ошибка данных: <сообщение>», выход без последствий (до броска и списания);
-    // иные исключения — как раньше (необработанные)
+    // Прогон 1 п. 5, граница Q-257-1: перехват RangeError как «ошибки данных» — только для шагов
+    // до записи: виды (sliceView/weaponView), checkAttack, бросок, resolveAttack. console.error и
+    // ui.notifications.error «Ошибка данных: <сообщение>»; иные исключения — как раньше
+    // (необработанные). item.update шага 7 — вне этого перехвата: отказ обновления предмета
+    // после броска не маскируется под ошибку данных
     if (!(error instanceof RangeError)) throw error;
     console.error("only-war | startAttack: ошибка данных:", error);
     ui.notifications.error(game.i18n.localize("OW.Slice.dataError", { message: error.message }));
     return null;
+  }
+  // Шаг 7: обойма и осечка — только дальний бой. ВНЕ перехвата ошибок данных (Q-257-1):
+  // исключение обновления предмета обрабатывается как раньше, блокировка снимается внешним finally
+  if (mode === "ranged") {
+    await item.update({ "system.clip.value": result.clipAfter, "system.jammed": result.weaponJammed });
   }
   // Шаг 8: сообщение с карточкой атаки (content из шаблона по флагам п. 3.4)
   const flag = {

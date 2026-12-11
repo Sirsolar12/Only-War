@@ -39,12 +39,13 @@ HandlebarsLib.registerHelper("eq", (a, b) => a === b);
 HandlebarsLib.registerHelper("gt", (a, b) => a > b);
 HandlebarsLib.registerHelper("checked", (v) => (v ? "checked" : ""));
 HandlebarsLib.registerHelper("disabled", (v) => (v ? "disabled" : "")); // ядро v14 (PITFALLS §5)
-// `selectOptions` (PITFALLS §5): выбор в <select>; сравнение — по строкам (значения схемы могут быть числами)
+// `selectOptions` (PITFALLS §5, Q-257-2): по декларации v14 — value и selected строки,
+// БЕЗ неявного приведения (числовой selected выбор не даёт — ловится тестами ниже)
 HandlebarsLib.registerHelper("selectOptions", (choices, options) => {
   const { selected = "", localize = false } = options?.hash ?? {};
   const out = (choices ?? []).map(({ value, label }) => {
     const text = localize ? game.i18n.localize(label) : label;
-    const isSelected = String(value) === String(selected);
+    const isSelected = selected === value;
     return `<option value="${value}"${isSelected ? " selected" : ""}>${text}</option>`;
   });
   return new HandlebarsLib.SafeString(out.join(""));
@@ -108,9 +109,16 @@ test("OW-UI-ATTACK-SLICE C-064: лист предмета-оружия ренд�
   const html = compileTemplate("templates/item/debug-sheet.hbs")(context);
   assert.ok(html.includes('<option value="melee" selected>'), "class melee выбран");
   assert.ok(!html.includes('<option value="basic" selected>'), "basic не выбран");
-  assert.ok(html.includes('<option value="10" selected>'), "damage.s 10 выбран (число — строкой)");
+  assert.ok(html.includes('<option value="10" selected>'), "damage.s 10 выбран (контекст — строкой, Q-257-2)");
   assert.ok(html.includes('<option value="impact" selected>'), "damage.type impact выбран");
   assert.ok(!html.includes("Missing helper"), "без Missing helper");
+  // Q-257-2: второй вариант — к5; ровно один selected у кубатуры
+  const five = compileTemplate("templates/item/debug-sheet.hbs")(
+    await contextOf(DebugItemSheet, { ...item, system: { ...item.system, damage: { ...item.system.damage, s: 5 } } }));
+  assert.ok(five.includes('<option value="5" selected>'), "damage.s 5 выбран");
+  assert.ok(!five.includes('<option value="10" selected>'), "10 не выбран");
+  assert.equal((five.match(/name="system\.damage\.s"[^<]*<option value="\d+" selected>/g) ?? []).length, 1,
+    "ровно один selected в select кубатуры");
   // Прогон 2: имя предмета редактируется на листе
   assert.ok(html.includes('<input type="text" name="name" value="Новое оружие" required>'), "поле имени предмета");
   // Прогон 3: у Мастера обойма и осечка редактируются

@@ -41,7 +41,10 @@ export class DebugItemSheet extends HandlebarsApplicationMixin(foundry.applicati
       system: sys,
       classChoices: choiceList("weaponClasses"),
       damageTypeChoices: choiceList("damageTypes"),
-      damageSizeChoices: [{ value: 5, label: "к5" }, { value: 10, label: "к10" }],
+      // Q-257-2: контракт selectOptions v14 — строки и в value, и в selected (NumberField модели
+      // приводит строку из формы обратно в число)
+      damageSizeChoices: [{ value: "5", label: "к5" }, { value: "10", label: "к10" }],
+      damageSizeSelected: sys.damage?.s === undefined ? undefined : String(sys.damage.s),
       armourTypeChoices: choiceList("armourTypes"),
       locationChoices: Object.entries(CONFIG.OW.hitLocations ?? {}).map(([id, v]) => ({
         id,

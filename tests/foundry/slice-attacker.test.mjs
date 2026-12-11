@@ -450,3 +450,30 @@ test("OW-UI-ATTACK-SLICE прогон 2: «Отмена» в диалоге по
   mockDialogInput({ distance: 50 });
   assert.ok(await startAttack(actor, item), "следующая атака проходит");
 });
+
+test("OW-UI-ATTACK-SLICE Q257-1: item.update бросает RangeError после броска — не dataError, lock снят", async () => {
+  reset();
+  const failingItem = {
+    name: "Поломанный обоймой", id: "itemF", type: "weapon",
+    system: { clip: { value: 60, max: 60 }, jammed: false },
+    weaponView: () => weaponView,
+    update: async () => { throw new RangeError("update rejected"); },
+  };
+  const rolls = [];
+  const originalRoll = globalThis.Roll;
+  globalThis.Roll = class extends originalRoll { async evaluate() { rolls.push(this.formula); return super.evaluate(); } };
+  try {
+    // Шаг 7 вне перехвата ошибок данных: исключение обрабатывается как раньше (startAttack отклоняется)
+    await assert.rejects(() => startAttack(actor, failingItem), RangeError, "не маскируется");
+    assert.ok(rolls.includes("1d100"), "бросок уже был");
+    assert.equal(errors.length, 0, "нет ui.notifications.error «Ошибка данных» (мутация: вернуть update под try — тест падает)");
+    assert.equal(createdMessages.length, 0, "сообщения нет");
+    // Блокировка item.uuid снята внешним finally: следующая атака проходит
+    const r = await startAttack(actor, item);
+    assert.ok(r, "следующая атака тем же оружием проходит — attacksInFlight снят");
+    assert.equal(createdMessages.length, 1, "одно сообщение от второй атаки");
+    assert.deepEqual(itemUpdates, [{ "system.clip.value": 59, "system.jammed": false }], "обойма второй атаки списана");
+  } finally {
+    globalThis.Roll = originalRoll;
+  }
+});
