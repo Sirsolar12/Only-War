@@ -10,6 +10,7 @@
  * { tasteOfAsh })` без `neverDie` (п. 3.4).
  */
 
+import { requireObject } from "./validate.mjs";
 import { movementRates } from "./movement.mjs";
 import { spendFate } from "./fate.mjs";
 
@@ -105,14 +106,15 @@ export function ripperChargeShot({ endsInEnemyMeleeReach } = {}) {
  * @throws {RangeError} `attack.flame` / `attack.psychicFire` заданы и не boolean; `target.immune` не массив
  */
 export function fireAdmission({ target, attack } = {}) {
-  for (const [name, v] of [["flame", attack?.flame], ["psychicFire", attack?.psychicFire]]) {
+  // B-064/B2 (Q-258): attack — запись (null/массив — ошибка), target — запись (массив — ошибка)
+  const atk = attack === undefined ? {} : requireObject(attack, "attack");
+  const tgt = requireObject(target, "target");
+  for (const [name, v] of [["flame", atk.flame], ["psychicFire", atk.psychicFire]]) {
     if (v !== undefined && typeof v !== "boolean") fail(`attack.${name} должен быть boolean: ${v}`);
   }
-  if (target === null || typeof target !== "object" || !Array.isArray(target.immune)) {
-    fail(`target.immune должен быть массивом: ${target?.immune}`);
-  }
-  const fiery = attack?.flame === true || attack?.psychicFire === true;
-  return target.immune.includes("fire") && fiery ? { admitted: false, reason: "FIRE_IMMUNE" } : { admitted: true, reason: null };
+  if (!Array.isArray(tgt.immune)) fail(`target.immune должен быть массивом: ${tgt.immune}`);
+  const fiery = atk.flame === true || atk.psychicFire === true;
+  return tgt.immune.includes("fire") && fiery ? { admitted: false, reason: "FIRE_IMMUNE" } : { admitted: true, reason: null };
 }
 
 /* ───────────── п. 3: «Неубиваемый» [Ц4][Ц5] (D-140 «в», «г», B-038) ───────────── */

@@ -46,6 +46,49 @@ export function requireInt(v, name, min = 0) {
 }
 
 /**
+ * Синоним `requireObject` (B-064, C-066): обязательный объект-запись — не `null`, не массив.
+ * @internal
+ * @param {*} v
+ * @param {string} name
+ * @returns {object}
+ * @throws {RangeError}
+ */
+export function requireRecord(v, name) {
+  return requireObject(v, name);
+}
+
+/**
+ * Необязательная запись (B-064, C-066): `undefined` → `fallback`; явный `null`, массив или
+ * примитив — `RangeError` (явный `null` — не «поле отсутствует», D-146).
+ * @internal
+ * @param {*} v
+ * @param {string} name
+ * @param {object} [fallback={}]
+ * @returns {object}
+ * @throws {RangeError}
+ */
+export function optionalObject(v, name, fallback = {}) {
+  if (v === undefined) return fallback;
+  return requireObject(v, name);
+}
+
+/**
+ * Необязательный массив (B-064, C-066): `undefined` → `fallback`; явный `null`, запись или
+ * примитив — `RangeError`.
+ * @internal
+ * @param {*} v
+ * @param {string} name
+ * @param {Array} [fallback=[]]
+ * @returns {Array}
+ * @throws {RangeError}
+ */
+export function optionalArray(v, name, fallback = []) {
+  if (v === undefined) return fallback;
+  if (v === null || !Array.isArray(v)) throw new RangeError(`${name} должен быть массивом: ${String(v)}`);
+  return v;
+}
+
+/**
  * Результат теста (OW-CORE-DEGREES).
  * @typedef {{success: boolean, dos: number, dof: number, extra: number}} TestResult
  */

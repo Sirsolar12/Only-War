@@ -397,3 +397,23 @@ test("OW-COMBAT-SPECIAL-COMRADES п. 5 (D-139 «е» [Ц8]): данные ББ �
   assert.deepEqual([clypeusWS(K()), clypeusWS(K({ praetorian: true })), clypeusWS(K({ praetorian: true, state: "heavilyWounded" }))], [40, 55, 55], "5: ранение ББ не меняет");
   assert.deepEqual(CLYPEUS_GLADIUS, { id: "clypeusGladius", mode: "melee", damage: { dice: 1, faces: 10, flat: 10, addSb: false }, damageType: "energy", pen: 5, traits: { powerField: true, shocking: true } }, "5: 1к10+10 Э без бонуса Силы, БП 5, «Силовое поле», «Шоковое»");
 });
+
+test("OW-COMBAT-SPECIAL-COMRADES B-064/B5 (Q-258): heal null/массив/примитив — RangeError во всех трёх функциях", () => {
+  const badHeal = [null, [], "heal", 5];
+  for (const heal of badHeal) {
+    assert.throws(() => healTick({ comrade: OGRYN({ state: "lightlyWounded", heal }), days: 1 }), RangeError,
+      `B5: healTick heal ${JSON.stringify(heal)} — RangeError`);
+    assert.throws(() => comradeHit(OGRYN({ state: "lightlyWounded", heal }), { stoppedByCover: false }), RangeError,
+      `B5: comradeHit heal ${JSON.stringify(heal)} — RangeError`);
+    assert.throws(() => healMedicae({ comrade: OGRYN({ state: "lightlyWounded", heal }), dos: 5 }), RangeError,
+      `B5: healMedicae heal ${JSON.stringify(heal)} — RangeError`);
+  }
+  // woundTerm: null/массив — RangeError; отсутствие — первое ранение { days: 7, wounds: 1, tests: 0 }
+  assert.throws(() => woundTerm(null), RangeError, "B5: woundTerm null — RangeError");
+  assert.throws(() => woundTerm([]), RangeError, "B5: woundTerm массив — RangeError");
+  assert.deepEqual(woundTerm(), { days: 7, wounds: 1, tests: 0 }, "B5: woundTerm() без счётчика — первое ранение");
+  // testModifiers null/запись — RangeError (раньше null молча давал пустой список)
+  const pr = K({ interdiction: { spent: false } });
+  assert.throws(() => interdictionTrigger({ comrade: pr, roll: 35, charge: false, testModifiers: null }), RangeError, "B5: testModifiers null");
+  assert.throws(() => interdictionTrigger({ comrade: pr, roll: 35, charge: false, testModifiers: {} }), RangeError, "B5: testModifiers запись");
+});

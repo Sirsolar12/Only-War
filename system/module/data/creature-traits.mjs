@@ -11,6 +11,8 @@
  * модификаторы теста умения.
  */
 
+import { requireObject } from "./validate.mjs";
+
 const fail = (msg) => { throw new RangeError(msg); };
 const isStr = (v) => typeof v === "string" && v.length > 0;
 
@@ -74,7 +76,8 @@ function armHolding(arms, id) {
  */
 function styleTalent(c, group, arms) {
   const items = group.map((id) => arms[armHolding(arms, id)]);
-  const t = c.talents ?? {};
+  // B-064 (D-146): talents — запись; явный null/массив — ошибка (отсутствие — {} для немногорукого)
+  const t = c.talents === undefined ? {} : requireObject(c.talents, "talents");
   if (t.bladeDancer === true && items.every((w) => w.mode === "melee" && w.oneHanded === true && w.traits?.balanced === true)) return "bladeDancer";
   if (group.length === 2) {
     if (t.gunslinger === true && items.every((w) => w.weaponClass === "pistol")) return "gunslinger";
@@ -93,8 +96,11 @@ function styleTalent(c, group, arms) {
  * @throws {RangeError} `traits.incorporeal`/`traits.phase` заданы и не boolean (п. 0, ревью Q-253 B6)
  */
 export function isIncorporeal(c) {
-  const t = c?.traits ?? {};
-  if (t && typeof t === "object") boolTraitsOk(t, ["incorporeal", "phase"]);
+  // B-064/B6 (Q-258): traits — запись (null/массив — ошибка данных); заданный не-boolean признак
+  // (включая daemonic/psyker — Q-258, числа) — ошибка
+  const t = c?.traits === undefined ? {} : c.traits;
+  requireObject(t, "traits");
+  boolTraitsOk(t, ["incorporeal", "phase", "daemonic", "psyker"]);
   return t.incorporeal === true || (t.phase === true && c.phased === true);
 }
 

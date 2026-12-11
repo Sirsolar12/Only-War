@@ -700,3 +700,19 @@ test("кейс 37 (D-141 «в»): directive не расходует квоту s
   assert.equal(giveOrder({ order: { id: "gladiusUltra", kind: "directive", servitors: true }, comrade: serv("s1", { servitorKind: "clypeus", temporary: true }), contact: { distance: 2 }, canDeliver: true, canHear: true, exec: SA_EXEC }).code,
     "ORDER_NOT_ALLOWED", "37: directive временному сервитору — ORDER_NOT_ALLOWED");
 });
+
+test("OW-COMBAT-ORDERS B-064/OR-03 (Q-258): вложенный group записи журнала — запись { instance, max }", () => {
+  const MOM = { id: "machineDominion", kind: "specialty", servitors: true, group: { instance: "mom1", max: 3 } };
+  const give = (c, ot) => giveOrder({ order: MOM, comrade: c, ordersThisTurn: ot, contact: { distance: 2 }, canDeliver: true, exec: SA_EXEC });
+  const badGroup = [null, [], "mom1", 3, {}];
+  for (const group of badGroup) {
+    assert.throws(() => give(serv("S1"), [{ comrade: "S1", order: "machineDominion", kind: "specialty", group }]),
+      RangeError, `OR-03: group записи журнала ${JSON.stringify(group)} — RangeError`);
+  }
+  assert.throws(() => give(serv("S1"), [{ comrade: "S1", order: "machineDominion", kind: "specialty", group: { instance: "", max: 3 } }]),
+    RangeError, "OR-03: пустой instance — RangeError");
+  assert.throws(() => give(serv("S1"), [{ comrade: "S1", order: "machineDominion", kind: "specialty", group: { instance: "mom1", max: 0 } }]),
+    RangeError, "OR-03: max 0 — RangeError");
+  // корректная запись группы принимается
+  assert.equal(give(serv("S1"), []).ok, true, "OR-03: корректный group проходит");
+});

@@ -380,3 +380,15 @@ test("OW-COMBAT-CREATURE-TRAITS кейс 36: ошибки данных — Range
   assert.throws(() => autostabilized({ creature: guardA, weapon: { id: "AC", weaponClass: "heavy", gravSuspensor: 1 } }), RangeError, "36: gravSuspensor 1");
   assert.throws(() => autostabilized({ creature: mutantA, weapon: { id: "HS", weaponClass: "heavy" } }), RangeError, "36: thirdArm + тяжёлое без allHandsOnWeapon");
 });
+
+test("OW-COMBAT-CREATURE-TRAITS B-064/B6 (Q-258): isIncorporeal — traits null/массив и числа — RangeError", () => {
+  assert.throws(() => isIncorporeal({ traits: null }), RangeError, "B6: traits null — RangeError");
+  assert.throws(() => isIncorporeal({ traits: [] }), RangeError, "B6: traits массив — RangeError");
+  assert.throws(() => isIncorporeal({ traits: "incorporeal" }), RangeError, "B6: traits строка — RangeError");
+  assert.throws(() => isIncorporeal({ traits: { daemonic: 3 } }), RangeError, "B6: daemonic числом — RangeError");
+  assert.throws(() => isIncorporeal({ traits: { psyker: 4 } }), RangeError, "B6: psyker числом — RangeError");
+  assert.equal(isIncorporeal({ traits: { incorporeal: true } }), true, "B6: bool-признаки работают");
+  assert.equal(isIncorporeal({ traits: {} }), false, "B6: без признаков — false");
+  // harmAdmission по-прежнему ловит числа в daemonic/psyker (проверка Q-253 B6 на месте)
+  assert.throws(() => harmAdmission({ attacker: { traits: { daemonic: 3 } }, target: BROTHER, source: PLAIN }), RangeError, "B6: harmAdmission — daemonic числом");
+});

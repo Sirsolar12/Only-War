@@ -13,6 +13,7 @@
  */
 
 import { validateTurn } from "./actions.mjs";
+import { optionalObject, optionalArray } from "./validate.mjs";
 import { giveOrder, hasFourStages, HEAL_DAYS } from "./orders.mjs";
 import { applyComradeHit } from "./doubles-comrade.mjs";
 import { inContact } from "./contact.mjs";
@@ -47,8 +48,8 @@ export { hasFourStages };
  * @returns {{days: number, wounds: number, tests: number}}
  */
 export function woundTerm(heal) {
-  const h = heal ?? {};
-  if (typeof h !== "object" || Array.isArray(h)) fail("heal — счётчик { days, wounds, tests }");
+  // B-064 (D-146): heal — необязательная запись; явный null/массив — ошибка данных, не «первое ранение»
+  const h = optionalObject(heal, "heal");
   return { days: HEAL_DAYS, wounds: isInt(h.wounds ?? 0, "heal.wounds") + 1, tests: isInt(h.tests ?? 0, "heal.tests") };
 }
 
@@ -69,6 +70,8 @@ function checkHeal(heal) {
  */
 function checkHealConsistency(c) {
   if (c.heal === undefined) return;
+  // B-064/B5 (Q-258): явный null/массив/примитив вместо счётчика — ошибка данных, а не «без изменений»
+  checkHeal(c.heal);
   if (!hasFourStages(c) || (c.state !== "lightlyWounded" && c.state !== "heavilyWounded")) {
     fail(`heal — только у раненого (lightlyWounded | heavilyWounded) товарища с четырьмя состояниями, state: ${c.state}`);
   }
@@ -339,8 +342,7 @@ export function interdictionTrigger(p = {}) {
   const c = comradeOf(p.comrade);
   if (!Number.isInteger(p.roll) || p.roll < 1 || p.roll > 100) fail(`бросок к100 должен быть целым 1–100: ${p.roll}`);
   if (typeof p.charge !== "boolean") fail(`charge должен быть boolean: ${p.charge}`);
-  const mods = p.testModifiers ?? [];
-  if (!Array.isArray(mods)) fail(`testModifiers должен быть массивом: ${p.testModifiers}`);
+  const mods = optionalArray(p.testModifiers, "testModifiers"); // B-064: null — не «пустой список»
   for (const m of mods) {
     if (!m || typeof m !== "object" || Array.isArray(m) || !isStr(m.source) || typeof m.value !== "number" || !Number.isFinite(m.value)) {
       fail("testModifiers — элементы { source, value }");

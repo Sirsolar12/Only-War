@@ -9,6 +9,7 @@
  * `quality-onhit.mjs` п. 4 (C-036), один бросок на атаку; подавление — `suppression.mjs`.
  * @rule OW-COMBAT-ORDERS
  */
+import { optionalArray } from "./validate.mjs";
 import { inContact, orderContact, isMoveOrder } from "./contact.mjs";
 import { validateTurn, canActOutOfTurn, ACTION_CATALOG } from "./actions.mjs";
 import { magIsTracer } from "./ammo-special.mjs";
@@ -206,6 +207,12 @@ export function giveOrder(p = {}) {
   if (!Array.isArray(ordersThisTurn)) fail("ordersThisTurn — массив");
   for (const [i, e] of ordersThisTurn.entries()) {
     if (!e || typeof e !== "object" || Array.isArray(e)) fail(`ordersThisTurn[${i}] — запись приказа { kind, order, comrade, group? }`);
+    // OR-03 (Q-258): вложенный group записи журнала — запись с instance/max, а не произвольное значение
+    if (e.group !== undefined) {
+      if (!e.group || typeof e.group !== "object" || Array.isArray(e.group)) fail(`ordersThisTurn[${i}].group — объект { instance, max }`);
+      isStr(e.group.instance, `ordersThisTurn[${i}].group.instance`);
+      isInt(e.group.max, `ordersThisTurn[${i}].group.max`, 1);
+    }
   }
   const id = order.id;
 
@@ -441,8 +448,7 @@ export function repositionOutOfTurn({ actionCaps = [] } = {}) {
  * @throws {RangeError} невалидные гранты, `testIndex`, `bonus`/`meleeBonus`
  */
 export function applicableOrders(p = {}) {
-  const grants = p.grants ?? [];
-  if (!Array.isArray(grants)) fail("grants — массив");
+  const grants = optionalArray(p.grants, "grants"); // B-064: null — не «пустой список»
   if (p.testIndex !== undefined) isInt(p.testIndex, "testIndex", 0); // номер слота действия теста
   const contacts = p.contacts ?? {};
   if (!contacts || typeof contacts !== "object" || Array.isArray(contacts)) fail("contacts — объект {executor: вход inContact}");

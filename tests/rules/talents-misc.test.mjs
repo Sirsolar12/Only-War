@@ -423,3 +423,13 @@ test("OW-COMBAT-TALENTS-MISC кейс 42: quickDrawGrants — повтор id / 
   assert.throws(() => quickDrawGrants({ items: [{ id: "A", mode: "melee", oneHanded: "yes" }] }), RangeError, "42: oneHanded 'yes'");
   assert.throws(() => quickDrawGrants({ items: "A" }), RangeError, "42: items не массив");
 });
+
+test("OW-COMBAT-TALENTS-MISC B-064/B2 (Q-258): fireAdmission — attack и target строго записи", () => {
+  // attack: null / массив — RangeError (раньше null молча давал «не огонь»)
+  assert.throws(() => fireAdmission({ target: { immune: [] }, attack: null }), RangeError, "B2: attack null");
+  assert.throws(() => fireAdmission({ target: { immune: [] }, attack: [] }), RangeError, "B2: attack массив");
+  // target: массив (даже с immune) — RangeError
+  assert.throws(() => fireAdmission({ target: Object.assign([], { immune: ["fire"] }), attack: {} }), RangeError, "B2: target массив");
+  // отсутствие attack — «не огонь» (поле необязательное)
+  assert.deepEqual(fireAdmission({ target: { immune: ["fire"] } }), { admitted: true, reason: null }, "B2: без attack — допуск");
+});

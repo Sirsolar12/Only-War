@@ -29,6 +29,8 @@ jobs:
       BASE: https://github.com/${{ github.repository }}/releases/download/dev
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false # токен не остаётся в git config для npm ci и тестов (Q259-1)
       - uses: actions/setup-node@v4
         with:
           node-version: 22

@@ -5,7 +5,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { optionalBool, requireObject, requireInt, assertTestResult } from "../../system/module/data/validate.mjs";
+import { optionalBool, requireObject, requireInt, assertTestResult, requireRecord, optionalObject, optionalArray } from "../../system/module/data/validate.mjs";
 import { applyAssistDegrees, resolveAssistance } from "../../system/module/dice/assist.mjs";
 import { applyUnnaturalDegrees, unnaturalValue } from "../../system/module/data/unnatural.mjs";
 import { fateExtraDegree, canFateReroll } from "../../system/module/data/fate.mjs";
@@ -90,4 +90,32 @@ test("requireObject / requireInt / optionalBool (ревью N4)", () => {
   assert.equal(optionalBool(undefined, "v", true), true);
   assert.equal(optionalBool(true, "v"), true);
   assert.equal(optionalBool(false, "v", true), false);
+});
+
+// B-064 (C-066): новые помощники; тесты выше восстановлены аналитиком — C-066 их ошибочно удалила.
+test("B-064 C-066: requireRecord — объект-запись, не null и не массив (синоним requireObject)", () => {
+  const rec = { a: 1 };
+  assert.equal(requireRecord(rec, "x"), rec, "синоним requireObject: возвращает тот же объект");
+  assert.deepEqual(requireRecord({ a: 1 }, "x"), { a: 1 });
+  for (const bad of [null, [], "rec", 7, undefined]) {
+    assert.throws(() => requireRecord(bad, "x"), RangeError, `requireRecord ${String(bad)} — RangeError`);
+  }
+});
+
+test("B-064 C-066: optionalObject — undefined → fallback; null/массив/примитив — RangeError", () => {
+  assert.deepEqual(optionalObject(undefined, "x"), {}, "отсутствие → {}");
+  assert.deepEqual(optionalObject(undefined, "x", { days: 7 }), { days: 7 }, "отсутствие → fallback");
+  assert.deepEqual(optionalObject({ a: 1 }, "x"), { a: 1 }, "запись проходит");
+  for (const bad of [null, [], "rec", 7]) {
+    assert.throws(() => optionalObject(bad, "x"), RangeError, `optionalObject ${String(bad)} — RangeError`);
+  }
+});
+
+test("B-064 C-066: optionalArray — undefined → fallback; null/запись/примитив — RangeError", () => {
+  assert.deepEqual(optionalArray(undefined, "x"), [], "отсутствие → []");
+  assert.deepEqual(optionalArray(undefined, "x", [1]), [1], "отсутствие → fallback");
+  assert.deepEqual(optionalArray([1], "x"), [1], "массив проходит");
+  for (const bad of [null, {}, "list", 7]) {
+    assert.throws(() => optionalArray(bad, "x"), RangeError, `optionalArray ${String(bad)} — RangeError`);
+  }
 });

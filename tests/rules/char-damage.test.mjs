@@ -180,3 +180,12 @@ test("OW-COMBAT-CRITICAL CD-02 (ревью Q-255): options null — RangeError, 
   assert.equal(r.damage, 1, "CD-02: без options — урон без порции");
   assert.equal(r.locks, undefined, "CD-02: locks не появляются");
 });
+
+test("OW-COMBAT-CRITICAL B-064/CD-01 (Q-258): lock/options как массив — RangeError (мутации Array.isArray ловятся)", () => {
+  // lock — массив с присвоенными полями: раньше проходил typeof === "object"
+  assert.throws(() => applyCharDamage(C(35), 1, { lock: Object.assign([], { source: "x", until: "event" }) }),
+    RangeError, "CD-01: lock массив — RangeError");
+  // options массив — RangeError (раньше typeof === "object" без Array.isArray)
+  assert.throws(() => applyCharDamage(C(35), 1, []), RangeError, "CD-02: options массив — RangeError");
+  assert.throws(() => applyCharDamage(C(35), 1, "lock"), RangeError, "CD-02: options строка — RangeError");
+});
