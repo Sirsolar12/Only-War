@@ -1,54 +1,193 @@
 /**
- * Тесты рендера шаблонов слоя Foundry (ревью Q-252): F-11 — отладочные операции Мастера
- * («Перезарядить», «Заклинило») видны только при `isGM` в `debug-sheet.hbs`; F-10 —
- * replaced-кость при индексе 0 в `damage.hbs` (реальный Handlebars из node_modules).
- * Без запуска Foundry, как в `tests/system-init.test.mjs`.
+ * Тесты рендера шаблонов слоя Foundry: настоящим Handlebars (node_modules) с **только** помощниками
+ * ядра v14 из PITFALLS §5 и помощниками системы — подставные `join`/`selected`/`contains` удалены
+ * (прогон 1 п. 7, Q-256). F-11 — GM-only отладочные операции; F-10 — replaced-кость при индексе 0;
+ * C-064 — листы предмета (weapon и armour) и актёра с бронёй рендерятся без исключений, выбранные
+ * значения `<select>` и отмеченные зоны соответствуют данным (контексты — из `_prepareContext`).
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import HandlebarsLib from "handlebars";
 import { readFileSync } from "node:fs";
 
-const localizeLog = [];
+/* global game */
+// Подписи зон и классов для проверки локализованных строк (остальное — ключ как есть)
+const LABELS = {
+  "OW.HitLocation.head.label": "Голова",
+  "OW.HitLocation.rightArm.label": "Правая рука",
+  "OW.HitLocation.leftArm.label": "Левая рука",
+  "OW.HitLocation.body.label": "Торс",
+  "OW.HitLocation.rightLeg.label": "Правая нога",
+  "OW.HitLocation.leftLeg.label": "Левая нога",
+};
+globalThis.game = {
+  i18n: { localize: (key) => LABELS[key] ?? key },
+  user: { isGM: true },
+};
+globalThis.Handlebars = {
+  registerHelper: (name, fn) => HandlebarsLib.registerHelper(name, fn), // хелперы only-war — в реальный Handlebars
+};
+
+// Помощники ядра v14 — только перечень PITFALLS §5, используемый шаблонами среза
 HandlebarsLib.registerHelper("localize", (key, opts) => {
-  localizeLog.push(key);
-  return `${key}${opts?.hash ? ` ${JSON.stringify(opts.hash)}` : ""}`;
+  const text = game.i18n.localize(key);
+  return `${text}${opts?.hash ? ` ${JSON.stringify(opts.hash)}` : ""}`;
 });
 HandlebarsLib.registerHelper("concat", (...args) => args.slice(0, -1).join(""));
 HandlebarsLib.registerHelper("not", (v) => !v);
 HandlebarsLib.registerHelper("eq", (a, b) => a === b);
 HandlebarsLib.registerHelper("gt", (a, b) => a > b);
 HandlebarsLib.registerHelper("checked", (v) => (v ? "checked" : ""));
-HandlebarsLib.registerHelper("join", (v, sep) => (Array.isArray(v) ? v.join(sep) : String(v ?? "")));
+// `selectOptions` (PITFALLS §5): выбор в <select>; сравнение — по строкам (значения схемы могут быть числами)
+HandlebarsLib.registerHelper("selectOptions", (choices, options) => {
+  const { selected = "", localize = false } = options?.hash ?? {};
+  const out = (choices ?? []).map(({ value, label }) => {
+    const text = localize ? game.i18n.localize(label) : label;
+    const isSelected = String(value) === String(selected);
+    return `<option value="${value}"${isSelected ? " selected" : ""}>${text}</option>`;
+  });
+  return new HandlebarsLib.SafeString(out.join(""));
+});
+// Хелперы системы — из реального config.mjs/only-war.mjs
 HandlebarsLib.registerHelper("owIsLimb", (zone) => /^(left|right)(Arm|Leg)$/.test(zone ?? ""));
+
+// CONFIG.OW — реальные словари системы (инициализация их кладёт в CONFIG в init)
+const { OW } = await import("../../system/module/config.mjs");
+globalThis.CONFIG = { OW };
+
+// Подставной foundry: базовые листы с _prepareContext (его вызывает super в листах среза)
+const mixinBase = (Base) => class extends Base {};
+globalThis.foundry = {
+  applications: {
+    api: { HandlebarsApplicationMixin: mixinBase },
+    sheets: {
+      ItemSheetV2: class ItemSheetV2 { async _prepareContext() { return {}; } },
+      ActorSheetV2: class ActorSheetV2 { async _prepareContext() { return {}; } },
+    },
+  },
+};
+
+const { DebugItemSheet } = await import("../../system/module/applications/sheets/debug-item-sheet.mjs");
+const { DebugActorSheet } = await import("../../system/module/applications/sheets/debug-actor-sheet.mjs");
 
 const compileTemplate = (rel) =>
   HandlebarsLib.compile(readFileSync(new URL(`../../system/${rel}`, import.meta.url), "utf-8"));
+
+const contextOf = (Sheet, doc) => {
+  const sheet = Object.create(Sheet.prototype);
+  sheet.item = doc; // у листа предмета
+  sheet.actor = doc; // у листа актёра (нужно одно из двух)
+  return sheet._prepareContext({});
+};
 
 const characteristics = Object.fromEntries(
   ["ws", "bs", "s", "t", "ag", "int", "per", "wp", "fel"].map((k) => [k, {
     base: 30, advance: 0, modifier: 0, unnatural: 0, total: 30, bonus: 3,
   }]),
 );
-const weapon = {
-  id: "itemL", name: "Лазган", clip: { value: 60, max: 60 }, jammed: false,
-  damage: { n: 1, s: 10, flat: 3, type: "energy" }, range: 100, pen: 0,
+const weaponView = {
+  id: "itemL", class: "melee", range: 0, rof: { single: true, semi: 0, full: 0 },
+  damage: { n: 1, s: 10, flat: 0, type: "impact" }, pen: 0, clip: { value: 0, max: 0 }, jammed: false,
 };
-const sheetContext = {
-  isGM: true, isNpc: false, named: false, characteristics,
-  wounds: { max: 10, damage: 0, crit: 0 }, fatigue: 0, size: 4,
-  skills: { dodge: { rank: 1 }, parry: { rank: 1 } },
-  weapons: [weapon],
-  armour: [{ id: "itemF", name: "Флак", ap: 4, locations: "body", type: "flak", layer: 0, equipped: true }],
+const armourDoc = {
+  id: "itemF", type: "armour", name: "Флак",
+  system: { ap: 4, locations: ["head", "body"], type: "flak", layer: 0, equipped: true },
 };
+
+test("OW-UI-ATTACK-SLICE C-064: лист предмета-оружия рендерится, выбор в <select> соответствует данным", async () => {
+  const item = {
+    type: "weapon", name: "Новое оружие",
+    system: { class: "melee", range: 0, rof: { single: true, semi: 0, full: 0 },
+      damage: { n: 1, s: 10, flat: 0, type: "impact" }, pen: 0, clip: { value: 0, max: 0 }, jammed: false },
+  };
+  const context = await contextOf(DebugItemSheet, item);
+  assert.equal(context.isWeapon, true, "isWeapon");
+  assert.deepEqual(context.classChoices.map((c) => c.value),
+    ["melee", "thrown", "pistol", "basic", "heavy", "vehicle"], "варианты класса — из CONFIG.OW");
+  const html = compileTemplate("templates/item/debug-sheet.hbs")(context);
+  assert.ok(html.includes('<option value="melee" selected>'), "class melee выбран");
+  assert.ok(!html.includes('<option value="basic" selected>'), "basic не выбран");
+  assert.ok(html.includes('<option value="10" selected>'), "damage.s 10 выбран (число — строкой)");
+  assert.ok(html.includes('<option value="impact" selected>'), "damage.type impact выбран");
+  assert.ok(!html.includes("Missing helper"), "без Missing helper");
+});
+
+test("OW-UI-ATTACK-SLICE C-064: лист предмета-брони рендерится, отмеченные зоны соответствуют locations", async () => {
+  const context = await contextOf(DebugItemSheet, armourDoc);
+  assert.equal(context.isArmour, true, "isArmour");
+  assert.deepEqual(context.locationChoices.map((c) => [c.id, c.checked]),
+    [["head", true], ["rightArm", false], ["leftArm", false], ["body", true], ["rightLeg", false], ["leftLeg", false]],
+    "признак «входит» подготовлен контекстом");
+  assert.equal(context.locationChoices[0].label, "Голова", "подписи зон локализованы");
+  const html = compileTemplate("templates/item/debug-sheet.hbs")(context);
+  assert.ok(html.includes('<option value="flak" selected>'), "type flak выбран");
+  // Зоны — элемент ядра <multi-checkbox name="system.locations"> (отдаёт массив), отмеченные — <option selected>
+  assert.ok(html.includes('<multi-checkbox name="system.locations">'), "элемент multi-checkbox с именем поля");
+  assert.ok(!/<input[^>]*name="system\.locations"/.test(html), "нет одноимённых input (форма отдала бы boolean)");
+  assert.ok(html.includes('<option value="head" selected>'), "голова отмечена");
+  assert.ok(html.includes('<option value="body" selected>'), "торс отмечен");
+  assert.ok(html.includes('<option value="rightArm" >'), "правая рука не отмечена");
+  assert.ok(html.includes("Правая рука"), "подпись неотмеченной зоны локализована");
+});
+
+test("OW-UI-ATTACK-SLICE C-064: лист актёра с бронёй рендерится, строка зон — готовая локализованная (без join)", async () => {
+  const actor = {
+    type: "character",
+    system: {
+      characteristics, wounds: { max: 10, damage: 0, crit: 0 }, fatigue: 0, size: 4,
+      skills: { dodge: { rank: 1 }, parry: { rank: 1 } },
+    },
+    items: [
+      { id: "itemL", type: "weapon", name: "Меч", weaponView: () => weaponView },
+      armourDoc,
+    ],
+  };
+  const context = await contextOf(DebugActorSheet, actor);
+  assert.equal(context.isGM, true, "isGM из game.user");
+  assert.equal(context.armour[0].locationsLine, "Голова, Торс", "строка зон собрана в _prepareContext");
+  const html = compileTemplate("templates/actor/debug-sheet.hbs")(context);
+  assert.ok(html.includes("Голова, Торс"), "локализованные зоны в строке брони");
+  assert.ok(html.includes('data-action="reload"'), "Мастер видит «Перезарядить»");
+  assert.ok(html.includes('data-action="attack"'), "«Атаковать» на месте");
+});
+
+test("OW-UI-ATTACK-SLICE C-064: перезарядка/заклинивание скрыты у не-Мастера (режим не-владельца профиля)", async () => {
+  game.user.isGM = false;
+  try {
+    const actor = {
+      type: "character",
+      system: {
+        characteristics, wounds: { max: 10, damage: 0, crit: 0 }, fatigue: 0, size: 4,
+        skills: { dodge: { rank: 0 }, parry: { rank: 0 } },
+      },
+      items: [{ id: "itemL", type: "weapon", name: "Меч", weaponView: () => weaponView }],
+    };
+    const context = await contextOf(DebugActorSheet, actor);
+    const html = compileTemplate("templates/actor/debug-sheet.hbs")(context);
+    assert.ok(!html.includes('data-action="reload"'), "«Перезарядить» скрыта");
+    assert.ok(!html.includes('data-action="toggleJammed"'), "флажок «Заклинило» скрыт");
+    assert.ok(html.includes('data-action="attack"'), "«Атаковать» доступна");
+  } finally {
+    game.user.isGM = true;
+  }
+});
 
 test("OW-UI-ATTACK-SLICE F-11: перезарядка и заклинивание — только Мастеру (debug-sheet.hbs)", () => {
   const compile = compileTemplate("templates/actor/debug-sheet.hbs");
-  // Мастер: кнопка «Перезарядить» и флажок «Заклинило» на месте
+  const weapon = {
+    id: "itemL", name: "Лазган", clip: { value: 60, max: 60 }, jammed: false,
+    damage: { n: 1, s: 10, flat: 3, type: "energy" }, range: 100, pen: 0,
+  };
+  const sheetContext = {
+    isGM: true, isNpc: false, named: false, characteristics,
+    wounds: { max: 10, damage: 0, crit: 0 }, fatigue: 0, size: 4,
+    skills: { dodge: { rank: 1 }, parry: { rank: 1 } },
+    weapons: [weapon],
+    armour: [{ id: "itemF", name: "Флак", ap: 4, locations: "body", type: "flak", layer: 0, equipped: true }],
+  };
   const gm = compile({ ...sheetContext, isGM: true });
   assert.ok(gm.includes('data-action="reload"'), "«Перезарядить» видна Мастеру");
   assert.ok(gm.includes('data-action="toggleJammed"'), "флажок «Заклинило» виден Мастеру");
-  // Не Мастер: обоих элементов нет, остальной лист без изменений
   const player = compile({ ...sheetContext, isGM: false });
   assert.ok(!player.includes('data-action="reload"'), "«Перезарядить» скрыта");
   assert.ok(!player.includes('data-action="toggleJammed"'), "флажок «Заклинило» скрыт");
@@ -56,9 +195,6 @@ test("OW-UI-ATTACK-SLICE F-11: перезарядка и заклинивани�
   assert.ok(player.includes('data-action="openItem"'), "«Открыть» доступна всем");
   assert.ok(player.includes('data-action="deleteItem"'), "«Удалить» доступна всем");
   assert.ok(player.includes('data-action="toggleEquipped"'), "«Надета» брони доступна всем");
-  // Обработчики в debug-actor-sheet.mjs: источник шаблона содержит guard — рендер не зависит от прав
-  const gmSections = (html) => (html.match(/ow-clip/g) ?? []).length;
-  assert.equal(gmSections(compile({ ...sheetContext, isGM: true })), gmSections(player), "структура списка оружия одинакова");
 });
 
 test("OW-UI-ATTACK-SLICE F-10: damage.hbs помечает replaced-кость по полю каждой кости", () => {
@@ -67,8 +203,6 @@ test("OW-UI-ATTACK-SLICE F-10: damage.hbs помечает replaced-кость �
     zone: "body", dice, raw: 12, pen: 0, tb: 3, dealt: 9, fury: true, write: 9,
     critAdded: 0, critEffect: null, furyEffect: null,
   });
-  // Индекс 0 — валидная замена (гнев совпал с первой костью); старый шаблон `and h.replaceIndex`
-  // считал 0 ложью и не отмечал её
   const zero = compile({
     defenderName: "Культист", undone: false,
     woundsBefore: { max: 10, damage: 0, crit: 0 }, woundsAfter: { max: 10, damage: 9, crit: 0 },

@@ -55,12 +55,66 @@ export function lintText(text) {
   return out;
 }
 
+/** Помощники Handlebars ядра v14 (PITFALLS §5, проверены в Foundry пользователем 2026-12-10) + встроенные. */
+export const CORE_HELPERS = new Set([
+  "localize", "checked", "disabled", "concat", "ifThen", "numberFormat", "numberInput",
+  "object", "radioBoxes", "selectOptions", "formInput", "formGroup", "filePicker", "rangePicker",
+  "editor", "eq", "ne", "lt", "lte", "gt", "gte", "and", "or", "not",
+  "if", "unless", "each", "with", "lookup", "log",
+]);
+
+/** Помощники, зарегистрированные системой (`Handlebars.registerHelper("имя", …)` в исходнике). */
+export function systemHelpers(onlyWarSource) {
+  return new Set([...onlyWarSource.matchAll(/Handlebars\.registerHelper\(\s*["']([\w-]+)["']/g)].map((m) => m[1]));
+}
+
+/**
+ * Проверка шаблона (прогон 1 п. 6): каждый используемый помощник — `{{name …}}`, `{{#name …}}`,
+ * `(name …)` — должен быть в перечне ядра v14 (PITFALLS §5) или зарегистрирован системой; иначе
+ * в настоящем Foundry шаблон падает с `Missing helper`. Переменные контекста (`{{w.name}}`,
+ * `{{a}}`) помощниками не считаются: без аргументов и/или точечный путь.
+ * @returns {Array<{line: number, helper: string}>}
+ */
+export function lintTemplate(text, allowed = CORE_HELPERS) {
+  const out = [];
+  const cleaned = text // комментарии — пробелами (нумерация строк сохраняется)
+    .replace(/\{\{!--[\s\S]*?--\}\}/g, (m) => m.replace(/[^\n]/g, " "))
+    .replace(/\{\{![^}]*\}\}/g, (m) => m.replace(/[^\n]/g, " "));
+  cleaned.split("\n").forEach((line, i) => {
+    for (const m of line.matchAll(/\{\{[#/^]?\s*([^}]*?)\s*\}\}/g)) {
+      const expr = m[1];
+      // подвыражения: (name …)
+      for (const sub of expr.matchAll(/\(([\w-]+)\b/g)) {
+        if (!allowed.has(sub[1])) out.push({ line: i + 1, helper: sub[1] });
+      }
+      const headMatch = /^([A-Za-z][\w.-]*)/.exec(expr);
+      if (!headMatch) continue;
+      const head = headMatch[1];
+      if (head.includes(".")) continue; // путь контекста: {{w.name}}, {{system.x}}
+      if (!expr.slice(headMatch[0].length).trim()) continue; // без аргументов — переменная или закрывающий блок
+      if (!allowed.has(head)) out.push({ line: i + 1, helper: head });
+    }
+  });
+  return out;
+}
+
 if (import.meta.url === `file://${process.argv[1]}`) {
   const dir = path.resolve(ROOT, process.argv[2] ?? "system");
+  const allowed = new Set([
+    ...CORE_HELPERS,
+    ...systemHelpers(fs.readFileSync(path.join(ROOT, "system", "only-war.mjs"), "utf8")),
+  ]);
   let n = 0;
-  for (const f of walk(dir)) for (const p of lintText(fs.readFileSync(f, "utf8"))) {
-    n++;
-    console.error(`✗ ${path.relative(ROOT, f)}:${p.line}: ${p.why} → ${p.fix}\n    ${p.text}`);
+  for (const f of walk(dir)) {
+    const text = fs.readFileSync(f, "utf8");
+    for (const p of lintText(text)) {
+      n++;
+      console.error(`✗ ${path.relative(ROOT, f)}:${p.line}: ${p.why} → ${p.fix}\n    ${p.text}`);
+    }
+    if (f.endsWith(".hbs")) for (const p of lintTemplate(text, allowed)) {
+      n++;
+      console.error(`✗ ${path.relative(ROOT, f)}:${p.line}: помощник "${p.helper}" отсутствует в ядре v14 и не зарегистрирован системой → selectOptions или подготовка в _prepareContext (PITFALLS §5)`);
+    }
   }
   if (n) { console.error(`\nНарушений v14: ${n}`); process.exit(1); }
   console.error("lint-v14: OK");

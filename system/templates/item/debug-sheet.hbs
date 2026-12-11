@@ -2,11 +2,7 @@
 <div class="only-war ow-debug-item">
   {{#if isWeapon}}
   <label>{{localize "OW.Item.Weapon.FIELDS.class.label"}}
-    <select name="system.class">
-      {{#each (owChoices "weaponClasses") as |pair|}}
-      <option value="{{pair.id}}" {{selected (eq pair.id ../system.class)}}>{{localize pair.label}}</option>
-      {{/each}}
-    </select>
+    <select name="system.class">{{selectOptions classChoices selected=system.class localize=true}}</select>
   </label>
   <label>{{localize "OW.Item.Weapon.FIELDS.range.label"}}<input type="number" name="system.range" value="{{system.range}}" min="0"></label>
   <fieldset>
@@ -19,18 +15,11 @@
     <legend>{{localize "OW.Item.Weapon.FIELDS.damage.label"}}</legend>
     <label>{{localize "OW.Item.Weapon.FIELDS.damage.n.label"}}<input type="number" name="system.damage.n" value="{{system.damage.n}}" min="1"></label>
     <label>{{localize "OW.Item.Weapon.FIELDS.damage.s.label"}}
-      <select name="system.damage.s">
-        <option value="5" {{selected (eq system.damage.s 5)}}>к5</option>
-        <option value="10" {{selected (eq system.damage.s 10)}}>к10</option>
-      </select>
+      <select name="system.damage.s">{{selectOptions damageSizeChoices selected=system.damage.s}}</select>
     </label>
     <label>{{localize "OW.Item.Weapon.FIELDS.damage.flat.label"}}<input type="number" name="system.damage.flat" value="{{system.damage.flat}}"></label>
     <label>{{localize "OW.Item.Weapon.FIELDS.damage.type.label"}}
-      <select name="system.damage.type">
-        {{#each (owChoices "damageTypes") as |pair|}}
-        <option value="{{pair.id}}" {{selected (eq pair.id ../system.damage.type)}}>{{localize pair.label}}</option>
-        {{/each}}
-      </select>
+      <select name="system.damage.type">{{selectOptions damageTypeChoices selected=system.damage.type localize=true}}</select>
     </label>
   </fieldset>
   <label>{{localize "OW.Item.Weapon.FIELDS.pen.label"}}<input type="number" name="system.pen" value="{{system.pen}}" min="0"></label>
@@ -42,19 +31,20 @@
   {{#if isArmour}}
   <label>{{localize "OW.Item.Armour.FIELDS.ap.label"}}<input type="number" name="system.ap" value="{{system.ap}}" min="0"></label>
   <label>{{localize "OW.Item.Armour.FIELDS.type.label"}}
-    <select name="system.type">
-      {{#each (owChoices "armourTypes") as |pair|}}
-      <option value="{{pair.id}}" {{selected (eq pair.id ../system.type)}}>{{localize pair.label}}</option>
-      {{/each}}
-    </select>
+    <select name="system.type">{{selectOptions armourTypeChoices selected=system.type localize=true}}</select>
   </label>
   <label>{{localize "OW.Item.Armour.FIELDS.layer.label"}}<input type="number" name="system.layer" value="{{system.layer}}"></label>
   <label class="ow-checkbox"><input type="checkbox" name="system.equipped" {{checked system.equipped}}> {{localize "OW.Item.Armour.FIELDS.equipped.label"}}</label>
   <fieldset>
     <legend>{{localize "OW.Item.Armour.FIELDS.locations.label"}}</legend>
-    {{#each (owChoices "hitLocations") as |pair|}}
-    <label class="ow-checkbox"><input type="checkbox" name="system.locations" value="{{pair.id}}" {{checked (contains ../system.locations pair.id)}}> {{localize pair.label}}</label>
-    {{/each}}
+    {{!-- PITFALLS §5: помощника contains в v14 нет — признак «входит» готовит _prepareContext.
+         Элемент ядра <multi-checkbox> отдаёт форме массив значений (system.locations — ArrayField);
+         одноимённые <input type="checkbox"> форма отдаёт как checked (boolean), а не value. --}}
+    <multi-checkbox name="system.locations">
+      {{#each locationChoices as |c|}}
+      <option value="{{c.id}}" {{#if c.checked}}selected{{/if}}>{{c.label}}</option>
+      {{/each}}
+    </multi-checkbox>
   </fieldset>
   {{/if}}
 </div>

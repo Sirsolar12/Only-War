@@ -14,7 +14,7 @@ export class DebugActorSheet extends HandlebarsApplicationMixin(foundry.applicat
   /** @internal */
   static DEFAULT_OPTIONS = {
     classes: ["only-war", "sheet", "actor", "debug-actor"],
-    position: { width: 560 },
+    position: { width: 560, height: 700 }, // прокрутка (PITFALLS §5, прогон 1 п. 2)
     window: { resizable: true, contentClasses: ["standard-form"] },
     form: { submitOnChange: true },
     actions: {
@@ -60,6 +60,9 @@ export class DebugActorSheet extends HandlebarsApplicationMixin(foundry.applicat
       armour: items.filter((it) => it.type === "armour").map((it) => ({
         id: it.id, name: it.name, ap: it.system.ap, locations: it.system.locations,
         type: it.system.type, layer: it.system.layer, equipped: it.system.equipped,
+        // PITFALLS §5 (прогон 1 п. 1): помощника join в v14 нет — готовая строка локализованных зон
+        locationsLine: (it.system.locations ?? [])
+          .map((id) => game.i18n.localize(CONFIG.OW.hitLocations?.[id]?.label ?? id)).join(", "),
       })),
     };
   }
@@ -106,6 +109,8 @@ export class DebugActorSheet extends HandlebarsApplicationMixin(foundry.applicat
   static #onNewWeapon() {
     this.actor.createEmbeddedDocuments("Item", [{
       type: "weapon", name: game.i18n.localize("OW.Slice.newWeapon"),
+      // Прогон 1 п. 4: корректный профиль ближнего оружия (умолчания модели class 'basic' не трогаем — C-055)
+      system: { class: "melee", range: 0 },
     }]);
   }
 

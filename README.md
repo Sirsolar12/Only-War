@@ -5,7 +5,9 @@ Foundry VTT AI Only War System
 
 Код системы лежит в [`system/`](system/system.json) (id `only-war`). Сейчас готов каркас (фаза 0 из [`ROADMAP.md`](.agents/ROADMAP.md)).
 
-**Подключить к Foundry v14** (папка должна называться `only-war`):
+**Установить в Foundry v14 (сборка разработки, обновляется сама):** «Игровые системы» → «Установить систему» → «URL манифеста»: `https://github.com/Sirsolar12/Only-War/releases/download/dev/system.json`. Сборку после каждого изменения `system/` выкладывает [`dev-build.yml`](.github/workflows/dev-build.yml) в пре-релиз `dev`; обновление — кнопкой «Обновить» в списке систем.
+
+**Подключить рабочую копию к Foundry v14** (папка должна называться `only-war`):
 
 ```bash
 # Linux / macOS

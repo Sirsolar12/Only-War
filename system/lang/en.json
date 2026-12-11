@@ -589,9 +589,10 @@
       "defenceError": "Defence handling failed; the card state was restored.",
       "undoBlocked": "The target's wounds changed after this damage — undo is impossible.",
       "notOwner": "Only the actor's owner may attack.",
-      "attackError": "Attack aborted: message was not created. Ammo was already spent — fix the clip on the sheet.",
       "defenceFailed": "Defence failed after wounds were recorded — check the target's wounds.",
-      "undoUpdateError": "Wounds were reverted, but the damage card could not be updated."
+      "undoUpdateError": "Wounds were reverted, but the damage card could not be updated.",
+      "attackError": "Attack aborted: message was not created. Ammo was already spent — fix the clip on the sheet.",
+      "dataError": "Data error: {message}"
     },
     "ArmourType": {
       "primitive": {

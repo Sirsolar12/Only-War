@@ -50,33 +50,46 @@ export async function startAttack(actor, item) {
 
 /** Тело атаки после проверок входа (шаги 2–9). @internal */
 async function startAttackInner(actor, item) {
-  // Шаг 2: ровно одна цель
-  const targets = game.user.targets ?? new Set();
-  if (targets.size !== 1) return warn("OW.Slice.noSingleTarget"), null;
-  const [token] = targets;
-  const defender = token.actor;
-  if (!defender || (defender.type !== "character" && defender.type !== "npc") || defender === actor) {
-    return warn("OW.Slice.noSingleTarget"), null;
-  }
-  const weapon = item.weaponView();
-  const mode = weapon.class === "melee" ? "melee" : "ranged";
-  // Шаг 3: пустой список действий
-  const actions = attackActions(weapon);
-  if (actions.length === 0) return warn("OW.Slice.noActions"), null;
-  const attacker = actor.sliceView();
-  // Шаг 4: диалог; отмена — выход без последствий
-  const input = await showAttackDialog({ weapon, mode, actions, distance: mode === "ranged" ? defaultDistance(actor, defender) : null });
-  if (!input) return null;
-  // Шаг 5: проверка до броска — отказ: предупреждение с локализованным кодом, без броска и списания
-  const chk = checkAttack({ attacker, weapon, defender: defender.sliceView(), input });
-  if (!chk.ok) return warn(`OW.Slice.code.${chk.code}`), null;
-  // Шаг 6: бросок и разрешение
-  const roll = await new Roll("1d100").evaluate();
-  const rng = () => CONFIG.Dice.randomUniform();
-  const result = resolveAttack({ attacker, weapon, defender: defender.sliceView(), input, roll: roll.total, rng });
-  // Шаг 7: обойма и осечка — только дальний бой
-  if (mode === "ranged") {
-    await item.update({ "system.clip.value": result.clipAfter, "system.jammed": result.weaponJammed });
+  // Объявления, нужные шагам 8–9 и обработчику ошибок данных (C-059: до try)
+  let defender, weapon, attacker, input, roll, result; // нужны в шагах 8–9 и обработчике ошибок
+  try {
+    // Шаг 2: ровно одна цель
+    const targets = game.user.targets ?? new Set();
+    if (targets.size !== 1) return warn("OW.Slice.noSingleTarget"), null;
+    const [token] = targets;
+    defender = token.actor;
+    if (!defender || (defender.type !== "character" && defender.type !== "npc") || defender === actor) {
+      return warn("OW.Slice.noSingleTarget"), null;
+    }
+    weapon = item.weaponView();
+    const mode = weapon.class === "melee" ? "melee" : "ranged";
+    // Шаг 3: пустой список действий
+    const actions = attackActions(weapon);
+    if (actions.length === 0) return warn("OW.Slice.noActions"), null;
+    attacker = actor.sliceView();
+    // Шаг 4: диалог; отмена — выход без последствий
+    input = await showAttackDialog({ weapon, mode, actions, distance: mode === "ranged" ? defaultDistance(actor, defender) : null });
+    if (!input) return null;
+    // Шаг 5: проверка до броска — отказ: предупреждение с локализованным кодом, без броска и списания
+    const chk = checkAttack({ attacker, weapon, defender: defender.sliceView(), input });
+    if (!chk.ok) return warn(`OW.Slice.code.${chk.code}`), null;
+    // Шаг 6: бросок и разрешение
+    roll = await new Roll("1d100").evaluate();
+    const rng = () => CONFIG.Dice.randomUniform();
+    result = resolveAttack({ attacker, weapon, defender: defender.sliceView(), input, roll: roll.total, rng });
+    // Шаг 7: обойма и осечка — только дальний бой
+    if (mode === "ranged") {
+      await item.update({ "system.clip.value": result.clipAfter, "system.jammed": result.weaponJammed });
+    }
+  } catch (error) {
+    // Прогон 1 п. 5: RangeError из чистого модуля (checkAttack, resolveAttack) или видов
+    // (sliceView, weaponView) — ошибка данных: console.error и ui.notifications.error
+    // «Ошибка данных: <сообщение>», выход без последствий (до броска и списания);
+    // иные исключения — как раньше (необработанные)
+    if (!(error instanceof RangeError)) throw error;
+    console.error("only-war | startAttack: ошибка данных:", error);
+    ui.notifications.error(game.i18n.localize("OW.Slice.dataError", { message: error.message }));
+    return null;
   }
   // Шаг 8: сообщение с карточкой атаки (content из шаблона по флагам п. 3.4)
   const flag = {

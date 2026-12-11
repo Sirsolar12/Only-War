@@ -72,7 +72,7 @@
   <ul class="ow-items">
     {{#each armour as |a|}}
     <li>
-      <span>{{a.name}}: {{localize "OW.Slice.armourLine" ap=a.ap type=(localize (concat "OW.ArmourType." a.type ".label")) locations=(join a.locations ", ")}}</span>
+      <span>{{a.name}}: {{localize "OW.Slice.armourLine" ap=a.ap type=(localize (concat "OW.ArmourType." a.type ".label")) locations=a.locationsLine}}</span>
       <label class="ow-checkbox"><input type="checkbox" data-action="toggleEquipped" data-item-id="{{a.id}}" {{checked a.equipped}}> {{localize "OW.Slice.field.equipped"}}</label>
       <button type="button" data-action="openItem" data-item-id="{{a.id}}">{{localize "OW.Slice.open"}}</button>
       <button type="button" data-action="deleteItem" data-item-id="{{a.id}}">{{localize "OW.Slice.delete"}}</button>

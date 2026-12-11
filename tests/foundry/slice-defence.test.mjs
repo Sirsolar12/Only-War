@@ -90,7 +90,7 @@ HandlebarsLib.registerHelper("not", (v) => !v);
 HandlebarsLib.registerHelper("eq", (a, b) => a === b);
 HandlebarsLib.registerHelper("gt", (a, b) => a > b);
 HandlebarsLib.registerHelper("checked", (v) => (v ? "checked" : ""));
-HandlebarsLib.registerHelper("join", (arr, sep) => (arr ?? []).join(sep));
+
 
 // Подставной fromUuid (глобальный в v14)
 const actorRegistry = new Map();

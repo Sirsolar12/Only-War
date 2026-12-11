@@ -405,3 +405,29 @@ test("OW-UI-ATTACK-SLICE F-11 (C-063): обработчики reload/toggleJamme
     delete game.user.isGM; // вернуть mock к состоянию без isGM
   }
 });
+
+test("OW-UI-ATTACK-SLICE C-064 (п. 5): RangeError из видов — «Ошибка данных», без броска и списания", async () => {
+  reset();
+  const badItem = {
+    name: "Поломанный", id: "itemB", type: "weapon",
+    system: { clip: { value: 60, max: 60 }, jammed: false },
+    weaponView: () => { throw new RangeError("range — число > 0: 0"); },
+    update: async (data) => itemUpdates.push(data),
+  };
+  const r = await startAttack(actor, badItem);
+  assert.equal(r, null, "выход без сообщения");
+  assert.equal(errors.length, 1, "ui.notifications.error");
+  assert.ok(errors[0].startsWith("OW.Slice.dataError"), "новый ключ dataError");
+  assert.ok(errors[0].includes("range — число > 0: 0"), "текст «Ошибка данных: <сообщение>»");
+  assert.equal(itemUpdates.length, 0, "обойма не списана");
+  assert.equal(createdMessages.length, 0, "сообщения нет");
+  // Иные исключения — как раньше (необработанные): startAttack отклоняется
+  const crashItem = {
+    name: "Крах", id: "itemC", type: "weapon",
+    system: { clip: { value: 60, max: 60 }, jammed: false },
+    weaponView: () => { throw new TypeError("не объект"); },
+    update: async (data) => itemUpdates.push(data),
+  };
+  await assert.rejects(() => startAttack(actor, crashItem), TypeError, "не RangeError — как раньше");
+  assert.equal(itemUpdates.length, 0, "и при крахе обойма не тронута");
+});

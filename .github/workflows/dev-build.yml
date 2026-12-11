@@ -1,0 +1,55 @@
+name: Dev build (Foundry)
+
+# Канал разработки: после каждого пуша в ветку разработки (или main) с изменениями системы
+# прогоняет проверки, собирает only-war.zip с растущей версией 0.1.<номер сборки> и выкладывает
+# его и system.json в пре-релиз `dev`. Foundry, установивший систему по манифесту
+# https://github.com/Sirsolar12/Only-War/releases/download/dev/system.json, видит обновление
+# в «Настройка → Игровые системы» (кнопка «Обновить»).
+
+on:
+  push:
+    branches: [main, "arena/921d72fd-only-war"]
+    paths: ["system/**", ".github/workflows/dev-build.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dev-build
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Проверки и сборка dev
+    runs-on: ubuntu-latest
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE: https://github.com/${{ github.repository }}/releases/download/dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Проверки (линтер, тесты, локализация, карточки)
+        run: npm run -s check
+      - name: Сборка only-war.zip
+        run: |
+          VERSION="0.1.${GITHUB_RUN_NUMBER}"
+          echo "VERSION=$VERSION" >> "$GITHUB_ENV"
+          mkdir -p dist
+          cp -r system dist/only-war
+          jq --arg v "$VERSION" --arg m "$BASE/system.json" --arg d "$BASE/only-war.zip" \
+            '.version = $v | .manifest = $m | .download = $d' system/system.json > dist/only-war/system.json
+          cp dist/only-war/system.json dist/system.json
+          (cd dist/only-war && zip -qr ../only-war.zip .)
+      - name: Публикация в пре-релиз dev
+        run: |
+          NOTES="Сборка $VERSION · ветка ${GITHUB_REF_NAME} · коммит ${GITHUB_SHA::8}. Манифест для Foundry: $BASE/system.json"
+          if ! gh release view dev >/dev/null 2>&1; then
+            gh release create dev --prerelease --target "$GITHUB_SHA" --title "Dev build" --notes "$NOTES"
+          fi
+          gh release upload dev dist/only-war.zip dist/system.json --clobber
+          gh release edit dev --prerelease --title "Dev build $VERSION" --notes "$NOTES"

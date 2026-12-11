@@ -10,7 +10,7 @@ export class DebugItemSheet extends HandlebarsApplicationMixin(foundry.applicati
   /** @internal */
   static DEFAULT_OPTIONS = {
     classes: ["only-war", "sheet", "item", "debug-item"],
-    position: { width: 480 },
+    position: { width: 480, height: 560 }, // прокрутка (PITFALLS §5, прогон 1 п. 2)
     window: { resizable: true, contentClasses: ["standard-form"] },
     form: { submitOnChange: true },
   };
@@ -21,16 +21,29 @@ export class DebugItemSheet extends HandlebarsApplicationMixin(foundry.applicati
   };
 
   /**
-   * Контекст шаблона: `isWeapon` / `isArmour` и снимок `system` предмета.
+   * Контекст шаблона: `isWeapon` / `isArmour`, снимок `system` предмета, варианты `<select>` и
+   * признаки зон брони. Помощников `selected`/`contains` в v14 нет (PITFALLS §5, прогон 1 п. 1) —
+   * варианты для `selectOptions` и `locationChoices` собирает контекст.
    * @rule OW-UI-ATTACK-SLICE
    */
   async _prepareContext(options) {
     const context = await super._prepareContext(options);
+    const sys = this.item.system;
+    const choiceList = (name) => Object.entries(CONFIG.OW[name] ?? {}).map(([value, v]) => ({ value, label: v.label }));
     return {
       ...context,
       isWeapon: this.item.type === "weapon",
       isArmour: this.item.type === "armour",
-      system: this.item.system,
+      system: sys,
+      classChoices: choiceList("weaponClasses"),
+      damageTypeChoices: choiceList("damageTypes"),
+      damageSizeChoices: [{ value: 5, label: "к5" }, { value: 10, label: "к10" }],
+      armourTypeChoices: choiceList("armourTypes"),
+      locationChoices: Object.entries(CONFIG.OW.hitLocations ?? {}).map(([id, v]) => ({
+        id,
+        label: game.i18n.localize(v.label),
+        checked: (sys.locations ?? []).includes(id), // входит ли зона в брони
+      })),
     };
   }
 }
