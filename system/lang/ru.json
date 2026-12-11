@@ -516,6 +516,7 @@
         "armour": "Броня"
       },
       "field": {
+        "name": "Имя",
         "base": "База",
         "advance": "Прибавка",
         "modifier": "Модиф.",

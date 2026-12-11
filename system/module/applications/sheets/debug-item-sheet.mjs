@@ -32,6 +32,7 @@ export class DebugItemSheet extends HandlebarsApplicationMixin(foundry.applicati
     const choiceList = (name) => Object.entries(CONFIG.OW[name] ?? {}).map(([value, v]) => ({ value, label: v.label }));
     return {
       ...context,
+      docName: this.item.name, // поле имени (п. 4, прогон 2)
       isWeapon: this.item.type === "weapon",
       isArmour: this.item.type === "armour",
       system: sys,

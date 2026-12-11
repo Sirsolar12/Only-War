@@ -431,3 +431,22 @@ test("OW-UI-ATTACK-SLICE C-064 (п. 5): RangeError из видов — «Оши�
   await assert.rejects(() => startAttack(actor, crashItem), TypeError, "не RangeError — как раньше");
   assert.equal(itemUpdates.length, 0, "и при крахе обойма не тронута");
 });
+
+test("OW-UI-ATTACK-SLICE прогон 2: «Отмена» в диалоге по семантике v14 (null → идентификатор кнопки) — тихий выход", async () => {
+  reset();
+  // v14 DialogV2.wait: результат обработчика ?? action кнопки (декларация OneButtonReturnType)
+  foundry.applications.api.DialogV2.wait = async (cfg) => {
+    const button = cfg.buttons.find((b) => b.action === "cancel");
+    return (await button.callback(null, { form: { entries: [] } })) ?? button.action;
+  };
+  const r = await startAttack(actor, item);
+  assert.equal(r, null, "выход без сообщения");
+  assert.equal(warns.length, 0, "без предупреждений");
+  assert.equal(errors.length, 0, "без «Ошибка данных»");
+  assert.equal(consoleErrors.length, 0, "без console.error");
+  assert.equal(createdMessages.length, 0, "сообщения нет");
+  assert.equal(itemUpdates.length, 0, "обойма не менялась");
+  // повторная атака после отмены не заблокирована
+  mockDialogInput({ distance: 50 });
+  assert.ok(await startAttack(actor, item), "следующая атака проходит");
+});

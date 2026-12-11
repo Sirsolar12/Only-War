@@ -1,5 +1,6 @@
 {{!-- Отладочный лист предмета (OW-UI-ATTACK-SLICE п. 4): weapon и armour, поля п. 1.2–1.3 --}}
 <div class="only-war ow-debug-item">
+  <label>{{localize "OW.Slice.field.name"}}<input type="text" name="name" value="{{docName}}" required></label>
   {{#if isWeapon}}
   <label>{{localize "OW.Item.Weapon.FIELDS.class.label"}}
     <select name="system.class">{{selectOptions classChoices selected=system.class localize=true}}</select>

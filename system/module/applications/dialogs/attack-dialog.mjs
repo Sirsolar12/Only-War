@@ -91,7 +91,10 @@ export async function showAttackDialog({ weapon, mode, actions, distance }) {
       },
     ],
   };
-  return await foundry.applications.api.DialogV2.wait(cfg);
+  const result = await foundry.applications.api.DialogV2.wait(cfg);
+  // v14: обработчик вернул null → wait отдаёт идентификатор кнопки ("cancel"); закрытие окна → null.
+  // Всё, что не объект AttackInput, — отмена (п. 3.1 шаг 4, прогон 2).
+  return result && typeof result === "object" ? result : null;
 }
 
 /**

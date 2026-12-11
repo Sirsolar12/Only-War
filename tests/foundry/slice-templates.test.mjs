@@ -110,6 +110,8 @@ test("OW-UI-ATTACK-SLICE C-064: лист предмета-оружия ренд�
   assert.ok(html.includes('<option value="10" selected>'), "damage.s 10 выбран (число — строкой)");
   assert.ok(html.includes('<option value="impact" selected>'), "damage.type impact выбран");
   assert.ok(!html.includes("Missing helper"), "без Missing helper");
+  // Прогон 2: имя предмета редактируется на листе
+  assert.ok(html.includes('<input type="text" name="name" value="Новое оружие" required>'), "поле имени предмета");
 });
 
 test("OW-UI-ATTACK-SLICE C-064: лист предмета-брони рендерится, отмеченные зоны соответствуют locations", async () => {
@@ -149,6 +151,8 @@ test("OW-UI-ATTACK-SLICE C-064: лист актёра с бронёй ренде
   assert.ok(html.includes("Голова, Торс"), "локализованные зоны в строке брони");
   assert.ok(html.includes('data-action="reload"'), "Мастер видит «Перезарядить»");
   assert.ok(html.includes('data-action="attack"'), "«Атаковать» на месте");
+  // Прогон 2: имя актёра редактируется на листе
+  assert.ok(html.includes('name="name" value="'), "поле имени актёра");
 });
 
 test("OW-UI-ATTACK-SLICE C-064: перезарядка/заклинивание скрыты у не-Мастера (режим не-владельца профиля)", async () => {

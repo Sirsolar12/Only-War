@@ -19,8 +19,13 @@ class HTMLField extends Field {}
 globalThis.foundry = {
   data: { fields: { SchemaField, NumberField, StringField, BooleanField, ArrayField, HTMLField } },
   abstract: { TypeDataModel: class TypeDataModel {} },
-  documents: { Actor: class Actor {}, Item: class Item {} },
+  documents: { Actor: class Actor {
+    async _preCreate() { return undefined; }
+    updateSource(patch) { (this.patches ??= []).push(patch); }
+  }, Item: class Item {} },
+  utils: { getProperty: (o, p) => p.split(".").reduce((v, k) => (v == null ? undefined : v[k]), o) },
 };
+globalThis.CONST = { TOKEN_DISPOSITIONS: { FRIENDLY: 1 } };
 import { OW } from "../../system/module/config.mjs";
 globalThis.CONFIG = { OW };
 
@@ -149,4 +154,17 @@ test("OW-UI-ATTACK-SLICE виды: weaponView у не-оружия — RangeErro
   const doc = Object.create(OnlyWarItem.prototype);
   Object.assign(doc, { id: "arm", type: "armour", system: {} });
   assert.throws(() => doc.weaponView(), RangeError, "armour не даёт WeaponView");
+});
+
+test("OW-UI-ATTACK-SLICE A15 (прогон 2): прототип токена нового character — зрение, связь, дружественный", async () => {
+  const pc = Object.assign(new OnlyWarActor(), { type: "character" });
+  await pc._preCreate({ name: "Стрелок", type: "character" }, {}, {});
+  assert.deepEqual(pc.patches, [{ "prototypeToken.sight.enabled": true, "prototypeToken.actorLink": true,
+    "prototypeToken.disposition": 1 }]);
+  const given = Object.assign(new OnlyWarActor(), { type: "character" });
+  await given._preCreate({ prototypeToken: { sight: { enabled: false }, actorLink: false, disposition: -1 } }, {}, {});
+  assert.equal(given.patches, undefined, "явно переданные поля не перезаписываются");
+  const npc = Object.assign(new OnlyWarActor(), { type: "npc" });
+  await npc._preCreate({ name: "Культист", type: "npc" }, {}, {});
+  assert.equal(npc.patches, undefined, "у npc — умолчания Foundry");
 });

@@ -5,6 +5,24 @@
  */
 export class OnlyWarActor extends foundry.documents.Actor {
   /**
+   * Прототип токена нового персонажа (п. 1.4, ⚙️ A15): зрение включено, токен связан с актёром,
+   * дружественный. Явно переданные в данных создания поля не перезаписываются. У `npc` — умолчания Foundry.
+   * @rule OW-UI-ATTACK-SLICE
+   */
+  async _preCreate(data, options, user) {
+    const allowed = await super._preCreate(data, options, user);
+    if (allowed === false) return false;
+    if (this.type !== "character") return allowed;
+    const given = (path) => foundry.utils.getProperty(data, `prototypeToken.${path}`) !== undefined;
+    const patch = {};
+    if (!given("sight.enabled")) patch["prototypeToken.sight.enabled"] = true;
+    if (!given("actorLink")) patch["prototypeToken.actorLink"] = true;
+    if (!given("disposition")) patch["prototypeToken.disposition"] = CONST.TOKEN_DISPOSITIONS.FRIENDLY;
+    if (Object.keys(patch).length) this.updateSource(patch);
+    return allowed;
+  }
+
+  /**
    * Вид `ActorView` (п. 2.1): итоговые характеристики, бонусы, сверхъестественные ступени, раны,
    * ранги «Уклонения»/«Парирования», надетая броня с зонами, оружие ближнего боя.
    * `named` — только у `npc` (D-035), у `character` всегда `false`.

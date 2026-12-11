@@ -45,6 +45,7 @@ export class DebugActorSheet extends HandlebarsApplicationMixin(foundry.applicat
     const items = Array.from(this.actor.items ?? []);
     return {
       ...context,
+      docName: this.actor.name, // поле имени (п. 4, прогон 2)
       isGM: game.user.isGM === true, // перезарядка/заклинивание — только Мастер (ревью Q-252 F-11)
       isNpc: this.actor.type === "npc",
       charKeys: ["ws", "bs", "s", "t", "ag", "int", "per", "wp", "fel"],

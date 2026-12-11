@@ -516,6 +516,7 @@
         "armour": "Armour"
       },
       "field": {
+        "name": "Name",
         "base": "Base",
         "advance": "Advance",
         "modifier": "Modif.",
