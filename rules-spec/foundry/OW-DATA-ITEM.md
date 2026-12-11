@@ -6,7 +6,7 @@ phase: 1
 verified_by:
 code: []
 tests: []
-depends: [OW-DATA-ACTOR, OW-COMBAT-ARMOUR, OW-COMBAT-AMMO, OW-COMBAT-AMMO-SPECIAL, OW-COMBAT-DAMAGE, OW-TALENT-COST, OW-UI-ATTACK-SLICE]
+depends: [OW-DATA-ACTOR, OW-COMBAT-ARMOUR, OW-COMBAT-JAMS, OW-COMBAT-AMMO, OW-COMBAT-AMMO-SPECIAL, OW-COMBAT-DAMAGE, OW-TALENT-COST, OW-UI-ATTACK-SLICE]
 ---
 
 # Фаза 1: модели предметов и `system.rules`
@@ -78,11 +78,6 @@ depends: [OW-DATA-ACTOR, OW-COMBAT-ARMOUR, OW-COMBAT-AMMO, OW-COMBAT-AMMO-SPECIA
 
 [Ц8]
 
-> [!quote] Only War — Книга правил/06 Арсенал/22 Низкотехнологичное оружие.md
-> | Импровизированное | Ближнего боя | - | 1к10-2 | 0 | Огриноустойчивое., Несбалансиро- |  | - | - |
-
-[Ц9]
-
 ## Формализация
 
 ### 0. Объём (D-147)
@@ -108,45 +103,56 @@ depends: [OW-DATA-ACTOR, OW-COMBAT-ARMOUR, OW-COMBAT-AMMO, OW-COMBAT-AMMO-SPECIA
 
 Добавить:
 - `reload` — `SchemaField({ type: StringField(choices: ["none","half","full","multiFull"], initial: "full"), count: intField(2, {min:2}) })` [Ц3]. `count` читается только при `multiFull` (запись книги «2 ПД» → `count: 2`).
-- `qualities` — `TypedObjectField(NumberField({ integer, nullable: true, initial: null }))`. Ключ — id особенности из реестра `CONFIG.OW.weaponQualities`, значение — X особенности «(Х)» или `null` [Ц4]. Неизвестный ключ — ошибка проверки (`validateKey`).
+- `qualities` — `TypedObjectField(NumberField({ integer, nullable: true, initial: null }))`. Ключ — id особенности из реестра `CONFIG.OW.weaponQualities`, значение — X особенности «(Х)» или `null` [Ц4]. Неизвестный ключ — ошибка: `validateKey` **бросает** `RangeError`, а не возвращает `false` (в v14 `false` молча удаляет ключ; Q-262 B1).
 - `rules` — п. 7.
 
-Реестр `CONFIG.OW.weaponQualities`: ключи — ровно те id особенностей, которые модули движка читают из `weapon.traits` (`grep` по `system/module/data/*.mjs` и `system/module/automation/*.mjs`). Подписи — названия заметок `06 Арсенал/Особенности оружия/`. Полный список «id → заметка» — в отчёте исполнителя; ревьюер сверяет его с хранилищем.
+Реестр `CONFIG.OW.weaponQualities`: ключи — id особенностей **оружия**, которые читают модули движка — вложенно (`weapon.traits.<id>`) или плоско (`weapon.<id>`, например `reliable`, `twinLinked`, `spray`, `blast`; Q-262 B3). Признаки существ (`daemonic`, `incorporeal`, `multipleArms`, …) сюда не входят. Подписи — названия заметок `06 Арсенал/Особенности оружия/`. Полный список «id → заметка» — в отчёте исполнителя; ревьюер сверяет его с хранилищем.
 
 **Разбор и показ урона** — чистые функции в `system/module/data/item-damage.mjs` (`@rule OW-DATA-ITEM`):
 - `parseDamage(text)` → `{ n, s, flat, type, footnote }` из записи профиля [Ц2]:
   - формат `<n>к<5|10>[±<flat>][ <Э|В|У|Р>][ *]`, пробелы вокруг знака и букв необязательны;
   - буква → `damageType`: Э → `energy`, В → `explosive`, У → `impact`, Р → `rending` [Ц1];
-  - нет буквы → `type: null`, тип задаёт импорт (например «1к10-2» у импровизированного оружия [Ц9]);
+  - буква типа **обязательна**: у всех числовых записей урона в таблицах главы VI тип указан (ревью Q-261, B4); нет буквы → `RangeError`;
   - `*` → `footnote: true` (сноска к профилю; её смысл импорт переносит в описание или `qualities`);
-  - всё прочее (например «Взрыв (3+1к10)») → `RangeError`.
+  - всё прочее → `RangeError`: в том числе `*` вместо урона (гранатомёт, ракетная установка, миномёт — урон от боеприпаса), `-` (урона нет: болас, дымовая граната и т. п.) и рейтинг особенности «Взрыв (10+1к10)». Как хранить оружие «без урона» и «урон от боеприпаса» — импорт фазы 3 (B-065); подменять их `1к10` или нулём нельзя.
 - `formatDamage({ n, s, flat })` → строка «1к10+3», «2к10», «1к10-2». Лист показывает её и сокращение типа из `CONFIG.OW.damageTypes` [Ц2].
 - Модель оружия кладёт `damage.formula = formatDamage(damage)` в `prepareDerivedData`.
 
-**Адаптер к движку** (метод модели, используется атакой и тестами): `reload` → `"-"` / `"half"` / `"full"` / `count` (`reloadHalf` в `ammo.mjs`); `qualities` → объект `traits` `{ id: X ?? true }`.
+**Профиль оружия для движка — метод `OnlyWarItem#weaponProfile()`** (Q-262 B3). Возвращает новый объект:
+- все поля `weaponView()` среза без изменений;
+- `reload`: `none` → `"-"`, `half` → `"half"`, `full` → `"full"`, `multiFull` → `count` (форма входа `reloadHalf` в `ammo.mjs`);
+- `quality` = `craftsmanship` (форма входа `effectiveJamTraits` в `jams.mjs`);
+- `traits` = `{ <id>: X ?? true }` из `qualities`.
+
+`weaponView()` и `attack-flow` в фазе 1 **не меняются**: срез работает как прежде. Модули движка читают особенности в разных формах (вложенно и плоско, `blast` — булево или число); проекции профиля под каждого потребителя и подключение к атаке — карточка атаки фазы 4 (B-066). В фазе 1 тесты проверяют только вывод `weaponProfile()`.
 
 ### 3. `armour`
 Поля среза без изменений: `ap`, `locations`, `type`, `layer`, `equipped` [Ц6]. Плюс `physical` и:
 - `corrosion` — `zoneIntsField()` (из `OW-DATA-ACTOR` п. 1): накопленная коррозия по зонам (D-043, D-049);
 - `erased` — `SetField(StringField({ choices: CONFIG.OW.hitLocations }))`: зоны, стёртые коррозией;
-- `validateJoint`: каждая зона из `erased` есть в `locations`;
+- инвариант (п. 8): каждая зона из `erased` есть в `locations`;
 - `rules` — п. 7.
 
-В доспех движка (`pieces`, в `sliceView` и в `armourAP` актёра) добавить `quality: craftsmanship`, `corrosion`, `erased` (как массив). Остальное — как в срезе. При `craftsmanship: "common"`, нулевой коррозии и пустом `erased` результат совпадает со срезом.
+- **Доспех для движка — метод `OnlyWarItem#armourPiece()`**: `{ ap, zones: [...new Set(locations)], type, layer, quality: craftsmanship, corrosion, erased: [...erased] }`. Слой здесь — хранимый; итоговую нумерацию слоёв на актёре делает `OnlyWarActor#armourPieces()` (`OW-DATA-ACTOR` п. 5.7). При `craftsmanship: "common"`, нулевой коррозии и пустом `erased` ОБ совпадает со срезом.
+- **Фиксация стирания** (Q-261 B3; OW-COMBAT-ARMOUR п. 1, D-049): стёртая коррозией зона не восстанавливается без ремонта, даже если постоянный ОБ потом снова вырос. Поэтому при каждом изменении составляющих постоянного ОБ (`ap`, `craftsmanship`, `type`, `locations`, `corrosion`) итог проходит через `syncErased(armourPiece(итог), wearer)` из `armour.mjs`, и новые зоны `erased` записываются **в том же обновлении**:
+  - путь обновления — `OnlyWarItem._preUpdate(changes)`: итог = слияние `_source.system` и `changes.system` (как в `OW-DATA-ACTOR` п. 6); если `syncErased` добавил зоны, в `changes.system.erased` кладётся полный новый список;
+  - путь создания — `_preCreate` с `updateSource`;
+  - `wearer` в фазе 1 — `{}`: составляющие ОБ от владельца («Бронник» и т. п.) появятся с автоматизацией талантов (фаза 11); тогда же пересинхронизация брони при смене талантов актёра. До этого `wearer`-зависимые стирания не фиксируются (ограничение объёма, ⚙️ A17);
+  - ремонт (снятие `erased` и обнуление `corrosion`) — отдельное действие фазы 4; ручная правка Мастером на листе отладки — допустима.
 
 ### 4. `gear`
 `physical` + `description` + `rules`. Других полей в фазе 1 нет.
 
 ### 5. `ammo`
 `physical` + `description` + `rules` и:
-- `catalogId` — `StringField({ nullable: true, initial: null, choices: Object.keys(AMMO_CATALOG) })` из `ammo-special.mjs`. `null` — обычные боеприпасы, иначе — строка Таблицы 6-15 [Ц7].
+- `catalogId` — `StringField({ nullable: true, initial: null, choices: Object.keys(AMMO_CATALOG) })` из `ammo-special.mjs`. `null` — обычные боеприпасы, иначе — id каталога особых боеприпасов карточки OW-COMBAT-AMMO-SPECIAL (Таблица 6-15 [Ц7] и профили Mk XVI). Код, читающий `catalogId`, обходит каталог при `null`: `ammoById(null)` бросает `RangeError`.
 
 Совместимость с оружием и зарядка — фаза 4 (функции `canLoad`/`loadSpecialAmmo` уже есть). Здесь только хранение.
 
 ### 6. `talent` и `trait`
 `talent`:
 - `tier` — `intField(1, {min:1, max:3})` [Ц8];
-- `aptitudes` — `ArrayField(StringField({ choices: CONFIG.OW.aptitudes }))`, ровно 2 элемента (`validateJoint`) [Ц8];
+- `aptitudes` — `ArrayField(StringField({ choices: CONFIG.OW.aptitudes }), { min: 2, max: 2 })`, ровно 2 элемента; то же — инвариант п. 8 [Ц8];
 - `prerequisites` — `StringField({ blank: true })`, текст книги («Ловкость 30»); машиночитаемые требования — фаза 7;
 - `specialization` — `StringField({ blank: true })` («Владение оружием (Лаз)»);
 - `stackable` — `BooleanField`;
@@ -163,25 +169,30 @@ depends: [OW-DATA-ACTOR, OW-COMBAT-ARMOUR, OW-COMBAT-AMMO, OW-COMBAT-AMMO-SPECIA
 
 - `CONFIG.OW.ruleTypes` = `modifier`, `situational`, `note` (ROADMAP фаза 1), подписи в `lang/*.json`.
 - `stage` — `choices: ["test", "damage", "penetration", "initiative"]`, начальное `"test"` (AUTOMATION.md §4, строка `modifier`).
-- Чистая функция `validateRule(rule)` бросает `RangeError` на нарушении. Модель предмета вызывает её для каждого элемента в `validateJoint`:
+- Чистая функция `validateRule(rule)` бросает `RangeError` на нарушении. Её вызывает для каждого элемента `rules` проверка инвариантов предмета (п. 8):
   - `modifier`, `situational`: `value` — целое, не `null`; `selector` не пуст и подходит под грамматику ниже;
   - `situational`: `mode` ∈ {`toggle`, `prompt`}; `modifier`: `mode` = `always`;
   - `note`: `label` не пуст; `value` = `null`;
   - `predicate` и `options` — объекты, не массивы и не `null`; их содержимое в фазе 1 не проверяется (вычисляет фаза 2).
-- **Грамматика селектора фазы 1** (AUTOMATION.md §4):
+- **Грамматика селектора фазы 1** — подмножество AUTOMATION.md §4; остальные селекторы (`weapon:group`, `power`, `fear`, …) добавляются вместе с полями и фазами, которые их дают:
   - `test`, `attack`, `attack:melee`, `attack:ranged`, `initiative`;
   - `characteristic:<id>` (id из `CONFIG.OW.characteristics`);
   - `skill:<id>` и `skill:<id>:<ключ специализации>` (id из `SKILLS`; специализация допустима только у специализированного умения);
   - `weapon:class:<id>` (из `CONFIG.OW.weaponClasses`), `weapon:quality:<id>` (из `CONFIG.OW.weaponQualities`).
   - Иное — `RangeError`.
 
-### 8. Проверки входа и тесты
-- Пределы и типы — схема (`min`/`max`/`integer`/`choices`, `nullable: false`, кроме полей, где `null` разрешён явно). Неверное значение отклоняется при `create`/`update`, без молчаливой обрезки (B-064, пункт 10 «Ревью кода»).
-- Тесты:
-  - `tests/foundry/data-item.test.mjs` — схемы, `validateKey`/`validateJoint`, производные, адаптер к движку (обвязка как в `tests/foundry/slice-models.test.mjs`);
+### 8. Проверки входа, инварианты, регистрация и тесты
+- **Поля.** Пределы и типы — схема (`min`/`max`/`integer`/`choices`, `required: true`, `nullable: false`, кроме полей, где `null` разрешён явно). `weight` — `required: true` явно (у `NumberField` v14 по умолчанию не обязателен и nullable). `SetField`/`ArrayField` — без `dropInvalidElements`. Неверное значение — отказ, а не обрезка (B-064, пункт 10 «Ревью кода»).
+- **Инварианты** — чистая функция `assertItemSystem(type, system)` в `system/module/data/model-checks.mjs` (`@rule OW-DATA-ITEM`): `erased ⊆ locations`, ровно две склонности таланта, `validateRule` для каждого элемента `rules`. Вызывается в `validateJoint` модели (создание) и в `OnlyWarItem._preUpdate` на слиянии `_source.system` и `changes.system` (обновление; Q-262 B2) — как у актёра (`OW-DATA-ACTOR` п. 6). Порядок в `_preUpdate`: сначала `syncErased` (п. 3), затем `assertItemSystem`.
+- **Регистрация** (Q-262): типы `gear`, `ammo`, `talent`, `trait` — в `system/system.json` (`documentTypes.Item`, `htmlFields: ["description"]`), в `CONFIG.Item.dataModels`, подписи типов в `lang/*.json`; лист отладки предмета открывает все шесть типов (поля нового типа — минимально, как у среза).
+- **Тесты:**
+  - `tests/foundry/data-item.test.mjs` — схемы, `validateKey`, `weaponProfile()`, `armourPiece()`, `syncErased` в `_preUpdate`, `_preUpdate` с инвариантами, `cost` таланта; обвязка — как в `OW-DATA-ACTOR` п. 7;
+  - `tests/data/model-checks.test.mjs` — `assertItemSystem`;
   - `tests/data/item-damage.test.mjs` — `parseDamage`/`formatDamage`;
-  - `tests/data/rules.test.mjs` — `validateRule`.
-- Тесты среза остаются зелёными. Менять в них можно только создание фикстур.
+  - `tests/data/rules.test.mjs` — `validateRule`;
+  - `tests/manifest.test.mjs` — новые типы и `htmlFields`.
+- **Тесты среза** остаются зелёными; допустимые изменения ожиданий — только перечисленные в `OW-DATA-ACTOR` п. 7.
+- **Ручная проверка в Foundry** — чек-лист `OW-DATA-ACTOR` п. 8 и дополнительно: создать по предмету каждого из шести типов через интерфейс; оружию задать особенность и перезарядку «2 ПД» — сохраняются; доспеху `best`, коррозия торса 3 при ОБ 3, затем `common` — торс в `erased`, затем снова `best` — торс остаётся в `erased`.
 
 ## Тест-кейсы
 | # | Вход | Ожидается | Основание |
@@ -189,15 +200,15 @@ depends: [OW-DATA-ACTOR, OW-COMBAT-ARMOUR, OW-COMBAT-AMMO, OW-COMBAT-AMMO-SPECIA
 | 1 | `parseDamage("1к10+3 Э")` | `{n:1, s:10, flat:3, type:"energy", footnote:false}` | [Ц1], [Ц2] |
 | 2 | `parseDamage("2к10 В")` | `{n:2, s:10, flat:0, type:"explosive", footnote:false}` | [Ц1] |
 | 3 | `parseDamage("1к5+2 У")` | `{n:1, s:5, flat:2, type:"impact", footnote:false}` | [Ц1], D-014 |
-| 4 | `parseDamage("1к10-2")` | `{n:1, s:10, flat:-2, type:null, footnote:false}` | [Ц9] |
+| 4 | `parseDamage("1к10-2 У")` / `parseDamage("1к10-2")` | `{n:1, s:10, flat:-2, type:"impact", footnote:false}` / `RangeError` | п. 2 |
 | 5 | `parseDamage("3к10 Э *")` | `{n:3, s:10, flat:0, type:"energy", footnote:true}` | п. 2 |
-| 6 | `parseDamage("1к6+1 Э")`, `parseDamage("Взрыв (3+1к10)")`, `parseDamage("")` | `RangeError` | п. 2 |
-| 7 | `formatDamage` для кейсов 1, 2, 4 | «1к10+3», «2к10», «1к10-2» | п. 2 |
-| 8 | Лазган М36: `reload {type:"full"}`, `qualities {reliable: null}` | адаптер: `reload "full"`, `traits {reliable: true}` | [Ц2], [Ц3] |
+| 6 | `parseDamage("1к6+1 Э")`, `parseDamage("Взрыв (10+1к10)")`, `parseDamage("")`, `parseDamage("*")`, `parseDamage("-")` | `RangeError` | п. 2 |
+| 7 | `formatDamage` для кейсов 1, 2, 4 (первый вариант) | «1к10+3», «2к10», «1к10-2» | п. 2 |
+| 8 | Лазган М36: `reload {type:"full"}`, `qualities {reliable: null}`, `craftsmanship "common"` | `weaponProfile()`: `reload "full"`, `traits {reliable: true}`, `quality "common"` | [Ц2], [Ц3] |
 | 9 | `reload {type:"multiFull", count:2}` / `{type:"none"}` / `{type:"half"}` | `2` / `"-"` / `"half"` | [Ц3], `reloadHalf` |
 | 10 | `qualities {notAQuality: null}` | отклонено | п. 2 |
 | 11 | `qualities {blast: 3}` (если `blast` в реестре) | `traits {blast: 3}` | [Ц4] |
-| 12 | Звериные шкуры: `ap 1`, `locations [rightArm, leftArm, body]`, `craftsmanship "common"` | доспех движка `{ap:1, zones:[rightArm,leftArm,body], quality:"common", corrosion:{…нули}, erased:[]}` | [Ц6], п. 3 |
+| 12 | Звериные шкуры: `ap 1`, `locations [rightArm, leftArm, body]`, `craftsmanship "common"` | `armourPiece()`: `{ap:1, zones:[rightArm,leftArm,body], type, layer, quality:"common", corrosion:{…нули}, erased:[]}` | [Ц6], п. 3 |
 | 13 | armour `erased ["head"]`, `locations ["body"]` | отклонено | п. 3 |
 | 14 | ammo `catalogId "flash"` / `null` / `"xyz"` | принято / принято / отклонено | [Ц7] |
 | 15 | talent `tier 1`, `aptitudes ["ws","bs"]` на character с `["general","ag","finesse"]` | `cost` 600 | [Ц8], Таблица 3-18 |
@@ -210,15 +221,23 @@ depends: [OW-DATA-ACTOR, OW-COMBAT-ARMOUR, OW-COMBAT-AMMO, OW-COMBAT-AMMO-SPECIA
 | 22 | rule `{type:"note", label:"OW.Note.X", value:null}` / `{type:"note", label:""}` | принято / отклонено | п. 7 |
 | 23 | selector `skill:commonLore:imperialGuard` / `skill:dodge:x` / `skill:nope` / `weapon:group:las` | принято / отклонено / отклонено / отклонено | п. 7 |
 | 24 | rule `{type:"handler", …}` | отклонено (тип не в реестре фазы 1) | п. 7 |
-| 25 | `weight: -1` / `quantity: 1.5` | отклонено | п. 1 |
+| 25 | `weight: -1` / `quantity: 1.5` / `weight: null` | отклонено | п. 1, п. 8 |
+| 26 | Флак-жилет `ap 3` (торс), `best`, `corrosion.body 3`, `erased []`; обновление `craftsmanship: "common"`; затем обновление `craftsmanship: "best"` | после первого: `erased ["body"]` в том же обновлении; после второго: `erased ["body"]` остаётся | Q-261 B3, D-049 |
+| 27 | talent с `["ws","bs"]`; обновление только `aptitudes: ["ws"]` | отказ, склонности прежние | п. 8 |
+| 28 | armour `locations ["body","head"]`, `erased ["head"]`; обновление только `locations: ["body"]` | отказ | п. 8 |
+| 29 | `qualities.notAQuality` при обновлении | ошибка, ключ не удалён молча | п. 2 |
+| 30 | ammo `catalogId null` — код, читающий каталог | `ammoById` не вызывается | п. 5 |
 
 ## Пробелы и решения
 - Урон полями и импорт «1к10+3 Э» — D-147. Строковая формула DATA_MODEL §5.2 не используется.
-- Сноска `*` в профиле ([Ц9] и гранаты «3к10 Э *»): смысл у каждой сноски свой; разбирает импорт фазы 3, здесь только признак `footnote`.
+- Сноска `*` после числового урона (гербицидные граната и мина «3к10 Э *», силовой кулак «2к10 Э *»): смысл у каждой сноски свой; разбирает импорт фазы 3, здесь только признак `footnote`.
+- B-065: оружие «без урона» (`-`) и «урон от боеприпаса» (`*`) — представление и импорт в фазе 3.
+- B-066: разные формы особенностей оружия у модулей движка (вложенно/плоско, `blast` булево/число) — проекции профиля в карточке атаки фазы 4.
+- ⚙️ A17 (аналитик): `syncErased` в фазе 1 с `wearer = {}`; стирания от составляющих владельца — с автоматизацией талантов (фаза 11).
 - ❓ Открытых вопросов нет.
 
 ## Ловушки памяти
 - Тип урона — одна буква из четырёх: Э, В, У, Р [Ц1]. Других типов нет.
-- У части профилей тип не указан [Ц9] — это не ошибка записи.
+- У всех числовых записей урона главы VI тип указан; там, где конвертер разорвал строку таблицы (импровизированное оружие), буква стоит на следующей строке — это повреждение хранилища, а не профиль без типа.
 - Качество есть у **всех** предметов [Ц5], а не только у оружия.
 - Талант покупается по двум склонностям и уровню [Ц8]; универсальная склонность учитывается всегда (`OW-DATA-ACTOR`).

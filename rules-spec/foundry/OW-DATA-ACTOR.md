@@ -93,7 +93,7 @@ depends: [OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-CORE-MOVEMENT, OW-CHAR-ADVAN
 
 ### 0. Объём и отступления от DATA_MODEL (D-147)
 - Типы актёров фазы 1 — только `character` и `npc`. Товарищ — фаза 8, техника — фаза 12 (D-147).
-- **Миграции нет.** Схемы среза не переносятся, `migrateData` не пишется: пользователь пересоздаёт тестовый мир (D-147). Поля среза, которые остаются, сохраняют имя и смысл, чтобы работали код среза и его тесты.
+- **Миграции нет.** Схемы среза не переносятся, `migrateData` не пишется: пользователь пересоздаёт тестовый мир (D-147). Поля среза, которые остаются, сохраняют имя и смысл. Совместимость старого мира **не гарантируется**; какое именно сообщение покажет Foundry на старом мире, карточка не обещает (Q-262).
 - `size` — **целое 1–10**, начальное 4 (как в срезе, `movement.mjs` и Таблица 5-6 [Ц9]). `StringField` из DATA_MODEL §4.1 не используется (D-147, аналитик).
 - В схеме умения **не хранятся** `characteristic` и `specialist` (в отличие от DATA_MODEL §4.3). Они берутся из `SKILLS` (`system/module/data/skills.mjs`), чтобы данные мира не расходились с движком.
 - Не входят в фазу 1: `psy` (фаза 9), `regiment`/`specialty` (фаза 7), `comrade` (фаза 8), журнал `advances` (B-060), `tier`/`fear` у NPC (фазы 10–11). Поля для них не создавать.
@@ -117,11 +117,11 @@ depends: [OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-CORE-MOVEMENT, OW-CHAR-ADVAN
 | `wounds` | `woundsField()` | как в срезе: `max`, `damage`, `crit` (D-022, [Ц6]) |
 | `fatigue` | `intField(0, {min:0})` | уровни усталости |
 | `size` | `intField(4, {min:1, max:10})` | Таблица 5-6 [Ц9] |
-| `skills` | `TypedObjectField(skillField())` | ключ — id из `SKILLS`; неизвестный ключ — ошибка проверки (`validateKey`) |
+| `skills` | `TypedObjectField(skillField())` | ключ — id из `SKILLS`; неизвестный ключ — ошибка: `validateKey` **бросает** `RangeError` (возврат `false` в v14 молча удаляет ключ — так нельзя, Q-262 B1) |
 
 - **Начальное значение `skills`** — запись для каждого id из `SKILLS`: `{ rank: 0, modifier: 0, specialities: {} }`. Отсутствующий ключ (например, у документа, созданного с неполным `skills`) читается как ранг 0. `getSkillRank` уже так работает.
-- **Специализированное умение** (`SKILLS[id].specialist === true`): ранги хранятся только в `specialities.<ключ>`. Каждая специализация — отдельное умение (OW-SKILL-LIST). Ключ — произвольный slug, `label` — название для листа («Имперская Гвардия»). `rank > 0` на корне специализированного умения — ошибка проверки документа (`validateJoint`) [Ц5].
-- **Совместная проверка (`validateJoint`)**: `wounds.damage ≤ wounds.max` (D-022: обычный урон 0…max; сверх — `crit`).
+- **Специализированное умение** (`SKILLS[id].specialist === true`): ранги хранятся только в `specialities.<ключ>`. Каждая специализация — отдельное умение (OW-SKILL-LIST). Ключ — произвольный slug, `label` — название для листа («Имперская Гвардия»). `rank > 0` на корне специализированного умения — нарушение инварианта (п. 6) [Ц5].
+- **Инвариант** (п. 6): `wounds.damage ≤ wounds.max` (D-022: обычный урон 0…max; сверх — `crit`).
 
 ### 3. `character`
 Поля `base-actor` и дополнительно:
@@ -134,7 +134,7 @@ depends: [OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-CORE-MOVEMENT, OW-CHAR-ADVAN
 | `insanity` | `intField(0, {min:0})` | только хранение; правила — фаза 10 |
 | `corruption` | `intField(0, {min:0})` | только хранение; правила — фаза 10 |
 
-- `validateJoint`: `fate.value ≤ fate.max`; каждое `fate.temporary[i].burnable === false` (D-027; иначе `assertFate` движка бросит при расчёте).
+- Инварианты (п. 6): `fate.value ≤ fate.max`; каждое `fate.temporary[i].burnable === false` (D-027; иначе `assertFate` движка бросит при расчёте).
 - Универсальная склонность есть у всех [Ц3]: производные расчёты (п. 5.5) используют `aptitudes ∪ {"general"}`, даже если `general` убрали из хранимого набора.
 
 ### 4. `npc`
@@ -143,7 +143,7 @@ depends: [OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-CORE-MOVEMENT, OW-CHAR-ADVAN
 - `armour` — `zoneIntsField()`: ОБ по зонам числами, как в статблоке (D-147).
 
 ### 5. Производные значения
-Считаются в `prepareDerivedData` модели (п. 5.1–5.5) и в `OnlyWarActor.prepareDerivedData()` после подготовки предметов (п. 5.6). Хранимые поля не меняются. Каждое значение — вызов функции движка, без собственной арифметики.
+Считаются в `prepareDerivedData` модели (п. 5.1–5.6) и в `OnlyWarActor.prepareDerivedData()` после подготовки предметов (п. 5.7–5.8). Хранимые поля не меняются. Каждое значение — вызов функции движка, без собственной арифметики.
 
 1. **Характеристики** — как в срезе: `c.total = characteristicTotal(base, advance, modifier)`, `c.bonus = unnaturalBonus(max(0, total), unnatural)` [Ц1].
 2. **Умения** — для каждого id из `SKILLS`:
@@ -159,19 +159,38 @@ depends: [OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-CORE-MOVEMENT, OW-CHAR-ADVAN
    - `c.advanceCost = characteristicAdvanceCost(countMatchingAptitudes(CHARACTERISTIC_APTITUDES[k], apt), c.advance)`, `null` после четвёртого уровня (OW-CHAR-ADVANCE, Таблица 3-14);
    - `s.nextCost` (у обычного умения и у каждой специализации) = `skillRankCost(countMatchingAptitudes(SKILLS[id].aptitudes, apt), rank)`, `null` при ранге 4 (OW-SKILL-COST, Таблица 3-16). У корня специализированного — `null`;
    - здесь `apt = aptitudes ∪ {"general"}` (п. 3).
-7. **Броня по зонам** (`OnlyWarActor.prepareDerivedData()`, после предметов): `system.armourAP.<зона> = zoneArmour({ zone, pieces }).zoneAP0` для каждой из шести зон (OW-COMBAT-ARMOUR, [Ц10]). Состав `pieces`:
-   - надетые предметы `armour` (`equipped === true`, непустые `locations`) — как в `sliceView` среза;
-   - у `npc` — дополнительно **псевдодоспех статблока** (D-147): `{ ap: {<зона>: n}, zones: [зоны с n > 0], type: "other", layer: L }`, где `L = (наименьший layer среди предметов) − 1`, а без предметов `L = −1`. Если все числа 0, псевдодоспеха нет. Наибольший ОБ на зоне выбирает сама `zoneArmour` [Ц10].
-8. **`sliceView()`** перевести на новую схему: `skills.dodge/parry` = `getSkillRank(system.skills, "dodge"/"parry")`; в `armour` у `npc` — тот же псевдодоспех (п. 5.7). Остальные поля вида не меняются, поэтому тесты среза остаются зелёными.
+7. **Доспехи для движка — метод `OnlyWarActor#armourPieces()`** (единственный источник `pieces` для п. 5.8 и п. 5.9):
+   - берутся надетые предметы `armour` (`equipped === true`, непустые `locations`);
+   - **слои нумеруются заново** (Q-261 B1): предметы сортируются по хранимому `system.layer`, затем по `sort`, затем по `id`, и получают `layer` = 0, 1, 2, … по порядку. Хранимый `layer` — только ключ порядка «внутренний → внешний» (D-043: больший `layer` — внешний), его уникальность не требуется. Так два надетых предмета с умолчанием `layer: 0` на общей зоне дают законный вход `zoneArmour`;
+   - форма доспеха предмета — `OW-DATA-ITEM` п. 3 (`ap`, `zones`, `type`, `layer`, `quality`, `corrosion`, `erased`);
+   - у `npc` — дополнительно **псевдодоспех статблока** (D-147): `{ ap: {<зона>: n}, zones: [<зона>], type: "other", layer: -1 }`, где **и** `ap`, **и** `zones` строятся из одного набора — зон с `n > 0` (Q-261 B2: ключ `ap` вне `zones` — ошибка данных у `zoneArmour`). Если все числа 0, псевдодоспеха нет. Он всегда самый внутренний (`-1` меньше любого слоя предмета).
+8. **Броня по зонам** (`OnlyWarActor.prepareDerivedData()`, после предметов): `system.armourAP.<зона> = zoneArmour({ zone, pieces: armourPieces() }).zoneAP0` для каждой из шести зон. Наибольший ОБ на зоне выбирает сама `zoneArmour` (OW-COMBAT-ARMOUR, [Ц10]).
+9. **`sliceView()`** перевести на новую схему: `skills.dodge/parry` = `getSkillRank(system.skills, "dodge"/"parry")`; `armour` = `armourPieces()`. Форма доспеха в виде **меняется** (новые поля и перенумерация слоёв); остальные поля вида — нет.
 
-### 6. Проверки входа (B-064, пункт 10 «Ревью кода»)
-- Пределы и типы задаёт схема (`min`/`max`/`integer`/`choices`, `nullable: false`). Неверное значение отклоняется Foundry при `create`/`update`, а не обрезается молча.
-- Совместные условия — п. 2, п. 3 (`validateJoint`).
-- Расчёт производных не глотает исключения движка: ошибка данных видна в консоли (документ при этом не должен «ломать» весь мир — `try/catch` только на уровне `OnlyWarActor.prepareDerivedData` с `console.error` и `null` в производных этого актёра).
+### 6. Проверки входа и инварианты (B-064, пункт 10 «Ревью кода»)
+- **Поля.** Пределы и типы задаёт схема (`min`/`max`/`integer`/`choices`, `required: true`, `nullable: false`). `SetField`/`ArrayField` — без `dropInvalidElements`: неверный элемент — отказ, а не молчаливое удаление. `validateKey` у `TypedObjectField` бросает, а не возвращает `false` (п. 2).
+- **Инварианты** (межполевые условия п. 2–3) — чистая функция `assertActorSystem(type, system)` в `system/module/data/model-checks.mjs` (`@rule OW-DATA-ACTOR`), бросает `RangeError`. Вызывается в двух местах:
+  - `validateJoint` модели — путь создания;
+  - `OnlyWarActor._preUpdate(changes, options, user)` — путь обновления: итог = `foundry.utils.mergeObject(this._source.system, changes.system ?? {}, { inplace: false, performDeletions: true })`, затем `assertActorSystem`; ошибка пробрасывается, обновление не сохраняется. Причина: в v14 `validateJoint` не гарантирован для частичного обновления (Q-262 B2). Пример: у актёра `wounds.damage 8` обновление только `wounds.max: 5` — отказ.
+- Расчёт производных не глотает исключения движка: ошибка данных видна в консоли. Чтобы один испорченный актёр не ломал мир, `try/catch` только на уровне `OnlyWarActor.prepareDerivedData`: `console.error` и `null` в производных этого актёра.
 
 ### 7. Тесты
-- `tests/foundry/data-actor.test.mjs` на той же обвязке, что `tests/foundry/slice-models.test.mjs`: схема (поля, пределы, начальные значения, `validateKey`, `validateJoint`) и все тест-кейсы ниже.
-- Тесты среза (`tests/foundry/slice-*.test.mjs`, `tests/automation/attack-slice.test.mjs`) — зелёные без изменения ожиданий. Изменять в них можно только создание фикстур под новую схему `skills`.
+- `tests/foundry/data-actor.test.mjs` и `tests/data/model-checks.test.mjs`: схема (поля, пределы, начальные значения), `validateKey`, `assertActorSystem`, `_preUpdate` и все тест-кейсы ниже.
+- **Обвязка** (Q-262 B5): моки `foundry.data.fields` в тестах расширить классами `TypedObjectField` (вызывает `validateKey` для каждого ключа; исключение пробрасывается) и `SetField` (даёт `Set`), `ArrayField` с `min`/`max`. Общий помощник обвязки `validateSystem(Model, data)` проходит поля схемы и затем `validateJoint`. Это эмуляция: настоящее поведение Foundry подтверждает ручная проверка п. 8.
+- **Тесты среза** (`tests/foundry/slice-*.test.mjs`, `tests/automation/attack-slice.test.mjs`) остаются зелёными. Разрешено менять только (Q-262 B4):
+  - создание фикстур под новую схему `skills`;
+  - точные списки ключей схем актёра/оружия/брони (`slice-models.test.mjs`) — на новые списки;
+  - ожидаемую форму доспеха в `sliceView` (`slice-models.test.mjs`) — на форму п. 5.7.
+  Остальные ожидания среза не меняются.
+
+### 8. Ручная проверка в Foundry (пользователь, сборка dev; D-145)
+Агенты Foundry не запускают. Чек-лист для пользователя — в отчёте исполнителя, по пунктам:
+1. Новый мир; создать персонажа и NPC через интерфейс и через консоль `Actor.create({name, type})` — без ошибок, у персонажа есть все умения с рангом 0.
+2. В консоли `actor.update({"system.skills.notASkill": {rank: 1}})` — ошибка, ключ не появился.
+3. `actor.update({"system.wounds.max": 5})` при `damage 8` — ошибка, значение не изменилось.
+4. Надеть два доспеха на торс с одинаковым слоем (шкуры ОБ 1, флак ОБ 3) — `armourAP.body` = 3, атака по торсу работает.
+5. NPC: статблок `body 3`, шлем `head 2` — `armourAP` торс 3, голова 2.
+6. Атака среза (стрелковая и ближняя) по персонажу и NPC работает как в сборке 0.1.3.
 
 ## Тест-кейсы
 | # | Вход | Ожидается | Основание |
@@ -200,15 +219,20 @@ depends: [OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-CORE-MOVEMENT, OW-CHAR-ADVAN
 | 22 | npc: статблок все зоны 4, предметов нет | armourAP все 4; `sliceView().armour` — один псевдодоспех layer −1 | п. 5.7–5.8 |
 | 23 | npc: статблок все 0, предметов нет | armourAP все 0; `sliceView().armour` пуст | п. 5.7 |
 | 24 | `size: 0` / `size: 11` / `size: 4.5` | отклонено | п. 2 |
+| 25 | character: надеты шкуры `ap 1` (руки, торс) и флак-жилет `ap 3` (торс), оба хранимый `layer 0`, `sort` 100 и 200 | `armourPieces()` — слои 0 и 1; armourAP body 3, руки 1 | Q-261 B1, [Ц10] |
+| 26 | npc из кейса 21 | псевдодоспех `{ap:{body:3}, zones:["body"], type:"other", layer:-1}` — без ключа `head` | Q-261 B2 |
+| 27 | актёр с `wounds.damage 8`; обновление только `wounds.max: 5` | `_preUpdate` бросает, `max` остался прежним | п. 6 |
+| 28 | character `fate {max:2, value:2}`; обновление только `fate.max: 1` | бросает | п. 6 |
+| 29 | `skills.notASkill` при создании и при обновлении | ошибка, ключ не удалён молча | п. 2, п. 6 |
 
 ## Пробелы и решения
 - Объём фазы, урон полями, броня NPC, отказ от миграции — D-147.
-- ⚙️ A16 (аналитик): коррозия псевдодоспеха статблока NPC в фазе 1 не хранится — у него нет полей `corrosion`/`erased`. Если понадобится, решается вместе с атакой из фазы 4.
+- ⚙️ A16 (аналитик): коррозия псевдодоспеха статблока NPC в фазе 1 не хранится — у него нет полей `corrosion`/`erased`. Это ограничение объёма, а не правило: в фазе 1 «Коррозийное» не применяется. До подключения коррозии (фаза 4) нужно решить, считается ли статблок носимым ОБ, и хранить его состояние так, чтобы коррозия не сбрасывалась при пересборке (Q-261).
 - ❓ Открытых вопросов нет.
 
 ## Ловушки памяти
 - Бонус — десятки итоговой характеристики плюс сверхъестественные ступени; считает `unnaturalBonus`, а не `Math.floor` в модели [Ц1].
 - Универсальная склонность есть у всех [Ц3], даже если её нет в хранимом наборе.
 - Специализированное умение без обучения не бросается вовсе [Ц5]; −20 за неподготовленность — только для обычных.
-- Несколько доспехов на зоне не складываются — берётся наибольший [Ц10]; это же правило для статблока NPC (D-147).
+- Несколько доспехов на зоне не складываются — берётся наибольший [Ц10]; это же правило для статблока NPC (D-147). Носить несколько доспехов на одной зоне законно: одинаковый хранимый слой — не ошибка, слои нумерует `armourPieces()`.
 - Штраф усталости −10 не зависит от числа уровней [Ц8].

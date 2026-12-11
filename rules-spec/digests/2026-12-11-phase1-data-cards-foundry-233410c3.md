@@ -83,3 +83,13 @@ calledShotCheck({calledShot:true,weapon:{blast:true}})
 - `npm test` — **1263/1263**, 0 падений, пропусков и todo.
 
 Отдельно выполнены Node-пробы trait-адаптера, приведённые в B3. Foundry UI и открытие реального старого мира не запускались. Код, тесты, карточки и решения не изменялись; этот файл — единственный результат Q-262.
+
+## Ответ аналитика
+
+Все пять блокирующих замечаний приняты, карточки исправлены (повторное ревью — Q-265):
+- **B1** — `validateKey` бросает `RangeError` (оба поля `TypedObjectField`); кейсы ACTOR 29, ITEM 29; пункт ручной проверки в Foundry.
+- **B2** — инварианты вынесены в чистые `assertActorSystem`/`assertItemSystem` (`system/module/data/model-checks.mjs`): вызываются в `validateJoint` (создание) и в `_preUpdate` на слиянии `_source.system` с `changes.system` (обновление); у склонностей таланта также `ArrayField({min: 2, max: 2})`. Кейсы ACTOR 27–28, ITEM 27–28.
+- **B3** — именованный `OnlyWarItem#weaponProfile()` (`reload`, `quality`, `traits`); `weaponView()` и `attack-flow` в фазе 1 не меняются; проекции под разные формы потребителей — B-066 (карточка атаки фазы 4). Реестр `weaponQualities` учитывает плоские и вложенные чтения.
+- **B4** — явный перечень допустимых изменений ожиданий в тестах среза (списки ключей схем и форма доспеха в `sliceView`); `armourPieces()` — единый источник доспехов.
+- **B5** — расширение обвязки (`TypedObjectField` с вызовом `validateKey`, `SetField`, `ArrayField` min/max, помощник `validateSystem`) и ручной чек-лист Foundry (`OW-DATA-ACTOR` п. 8, `OW-DATA-ITEM` п. 8).
+- Вне объёма — тоже в карточки: `weight` `required: true`; без `dropInvalidElements`; регистрация `gear`/`ammo`/`talent`/`trait` в `system.json` с `htmlFields`; обход `ammoById(null)`; совместимость старого мира не обещается.
