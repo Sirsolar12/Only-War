@@ -115,19 +115,3 @@
 
 Отчёт пиши строго в указанный файл.
 
-## C-071 · открыта
-- Тип: B-064 — доработка группы 1 по ревью Q-263 (D-146)
-- Карточка: `OW-COMBAT-TALENTS-MISC`, `OW-COMBAT-SPECIAL-COMRADES`, `OW-COMBAT-CREATURE-TRAITS`, `OW-COMBAT-CRITICAL`, `OW-COMBAT-ORDERS`, `OW-COMBAT-FLIGHT`, `OW-COMBAT-JAMS`
-- Снимок: `HEAD ветки аналитика на момент взятия`
-- Модуль: `system/module/data/{validate,talents-misc,special-comrades,creature-traits,char-damage,orders,flight,jams}.mjs`; тесты — соответствующие `tests/rules/*.test.mjs` (только дописывать)
-- Отчёт: `rules-spec/digests/2026-12-11-code-b064-group1-rework-C-071.md`
-
-### Задание
-Отчёт ревью: `rules-spec/digests/2026-12-11-code-review-C-066.md` (Q-263) с «Ответом аналитика» — решения по каждому вопросу там.
-1. `validate.mjs`: `requireBool(v, name)` — строго `true`/`false`, иначе `RangeError` (JSDoc, `@internal`); тест дописать в конец `tests/rules/validate.test.mjs`.
-2. Замечания Q-263 №2–№7 — **каждое воспроизведение** из отчёта должно давать `RangeError` (тест на каждое; мутации — локально): talents-misc (`fireAdmission` без `attack` — теперь отказ, исправь закреплявший допуск тест C-066; `agilityTest`, `actionCheck` с проверкой `ok`, `quickDrawGrants`, верхние аргументы), special-comrades (`gladiusUltra.contact`; `woundTerm` — `wounds`/`tests`: `undefined` → 0, `null` → отказ), creature-traits (`c`, `phased`, `talents` и флаги, `arms`, `group` отсутствует → отказ, `null` — разрешён; `seriesTargetCheck`, `ctx`), char-damage (`c` и `mods` записи), orders (все пункты №6, `p` — запись), flight (`fallDamage`, `altitudeChange`).
-3. `jams.mjs` `weapon.fallbackProfile`: явный `null` → `RangeError`, отсутствие — нет запасного профиля (ответ аналитика в отчёте C-067).
-- **Механика не меняется:** на корректном входе результаты прежние; существующие ожидания не правятся (кроме теста допуска `fireAdmission` без `attack`). Запись «**Код** (B-064, C-071)» — одна строка в «Журнал» каждой затронутой карточки. `npm run -s check` — зелёный.
-- **Решения:** D-013…D-147 — правила.
-
-Отчёт пиши строго в указанный файл.

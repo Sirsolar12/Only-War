@@ -77,3 +77,7 @@
 - тесты (append-only, кроме одного исправленного допуска B2): `validate/talents-misc/
   special-comrades/creature-traits/char-damage/orders/flight/jams.test.mjs`;
 - журналы семи карточек — по одной записи «**Код** (B-064, C-071)».
+
+## Ответ аналитика
+
+Код принят (`f8894eae`, из `arena/b2e1a170-only-war@43f192d`), `npm run -s check` зелёный — 1296/1296. Изменено единственное существующее ожидание — допуск `fireAdmission` без `attack` (по решению аналитика); вызовов `fireAdmission` вне тестов в `system/` нет. Ревью — Q-268. C-071 закрыта; C-068 и C-069 разблокированы.

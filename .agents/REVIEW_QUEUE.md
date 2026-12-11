@@ -145,16 +145,19 @@
 
 Отчёт пиши строго в указанный файл.
 
-## Q-267 · открыта
-- Тип: ревью карточки
-- Карточка: `rules-spec/foundry/OW-DATA-ACTOR.md`, `rules-spec/foundry/OW-DATA-ITEM.md`
-- Снимок: `a8e9caa3`
-- Отчёт: `rules-spec/digests/2026-12-11-phase1-data-cards-rereview2-a8e9caa3.md`
+## Q-268 · открыта
+- Тип: повторное ревью кода
+- Карточка: `OW-COMBAT-TALENTS-MISC`, `OW-COMBAT-SPECIAL-COMRADES`, `OW-COMBAT-CREATURE-TRAITS`, `OW-COMBAT-CRITICAL`, `OW-COMBAT-ORDERS`, `OW-COMBAT-FLIGHT`, `OW-COMBAT-JAMS` (C-071, B-064)
+- Снимок: `f8894eae`
+- Исполнитель: arena/b2e1a170-only-war@43f192d
+- Отчёт: `rules-spec/digests/2026-12-11-code-rereview-C-071.md`
 
 ### Задание
-**Повторное ревью (объём: исправления и diff)** — только часть правил, исходный код не читай. Дифф: `git diff c0b53267 a8e9caa3 -- rules-spec/foundry`. Прошлый отчёт с «Ответом аналитика»: `rules-spec/digests/2026-12-11-phase1-data-cards-rereview-c0b53267.md`.
-1. Закрыты ли B1 (грамматика урона: буква обязательна) и B2 (типы шкур и флака в фикстурах, кейс ITEM 31 — пересчитай по OW-COMBAT-ARMOUR).
-2. Исправления не сломали остальной текст карточек.
+**Повторное ревью кода** (объём: исправления замечаний Q-263 и diff). Дифф: `git diff 680766f3 f8894eae -- system tests`. Прошлый отчёт с «Ответом аналитика»: `rules-spec/digests/2026-12-11-code-review-C-066.md`; отчёт исполнителя: `rules-spec/digests/2026-12-11-code-b064-group1-rework-C-071.md`.
+1. Каждое воспроизведение замечаний №1–№7 Q-263 теперь даёт `RangeError`; тесты ловят откат (мутации — локально).
+2. Решения аналитика соблюдены: `woundTerm` (`undefined` → 0, `null` → отказ); `fireAdmission` без `attack` — отказ; `group: null` разрешён; `fallbackProfile: null` — отказ.
+3. Механика на корректном входе не изменилась (сравнение с базой); единственное изменённое ожидание — допуск `fireAdmission` без `attack`.
+4. `requireBool`; нет новых мест того же класса в изменённых функциях.
 - **Решения:** D-013…D-147 — правила.
 
 Отчёт пиши строго в указанный файл.
