@@ -366,3 +366,42 @@ test("OW-UI-ATTACK-SLICE attackFormHTML (п. 9): корень div.ow-attack-dial
   assert.ok(!melee.includes('name="distance"'), "у ближнего боя поля расстояния нет");
   assert.ok(melee.includes('name="engagedWithTarget" checked'), "вовлечённость по умолчанию для ближнего боя");
 });
+
+test("OW-UI-ATTACK-SLICE F-11 (C-063): обработчики reload/toggleJammed — только Мастер (поведение, не шаблон)", async () => {
+  // Лист из регистрации init (registeredSheets); обработчики — приватные статики через DEFAULT_OPTIONS.actions
+  const actorSheet = registeredSheets.find((r) => r.scope === "only-war" && r.documentClass.name === "Actor");
+  const actions = actorSheet.sheetClass.DEFAULT_OPTIONS.actions;
+  assert.equal(typeof actions.reload, "function", "action reload зарегистрирован");
+  assert.equal(typeof actions.toggleJammed, "function", "action toggleJammed зарегистрирован");
+  const itemUpdates = [];
+  const weaponItem = {
+    id: "w1", type: "weapon", system: { clip: { value: 0, max: 60 }, jammed: false },
+    update: async (data) => itemUpdates.push(data),
+  };
+  const fakeThis = { actor: { items: { get: (id) => (id === "w1" ? weaponItem : null) } } };
+  const button = { dataset: { itemId: "w1" } };
+  const flush = async () => { for (let i = 0; i < 3; i++) await new Promise((r) => setImmediate(r)); };
+  // Не Мастер: item.update не вызван
+  game.user.isGM = false;
+  try {
+    actions.reload.call(fakeThis, {}, button);
+    actions.toggleJammed.call(fakeThis, {}, button);
+    await flush();
+    assert.equal(itemUpdates.length, 0, "не Мастер — item.update не вызван (мутация guard-ов падает здесь)");
+    // Мастер: reload — полная обойма; toggleJammed — jammed true/false
+    game.user.isGM = true;
+    actions.reload.call(fakeThis, {}, button);
+    await flush();
+    assert.deepEqual(itemUpdates.at(-1), { "system.clip.value": 60 }, "Мастер — reload списывает полную обойму");
+    // флажок «Заклинило» — checkbox: обработчик читает button.checked (не состояние предмета)
+    actions.toggleJammed.call(fakeThis, {}, { ...button, checked: true });
+    await flush();
+    assert.deepEqual(itemUpdates.at(-1), { "system.jammed": true }, "Мастер — toggleJammed checked → true");
+    actions.toggleJammed.call(fakeThis, {}, { ...button, checked: false });
+    await flush();
+    assert.deepEqual(itemUpdates.at(-1), { "system.jammed": false }, "Мастер — toggleJammed unchecked → false");
+    assert.equal(itemUpdates.length, 3, "ровно три update от Мастера");
+  } finally {
+    delete game.user.isGM; // вернуть mock к состоянию без isGM
+  }
+});

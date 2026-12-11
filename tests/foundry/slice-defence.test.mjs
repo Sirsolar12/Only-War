@@ -176,7 +176,7 @@ function makeMessage(flag) {
   return msg;
 }
 
-const { handleDefence, undoDamage, renderDamageHTML, isDefenceInFlight } =
+const { handleDefence, undoDamage, renderDamageHTML, renderAttackHTML, isDefenceInFlight } =
   await import("../../system/module/automation/socket.mjs");
 await import("../../system/only-war.mjs");
 
@@ -637,4 +637,110 @@ test("OW-UI-ATTACK-SLICE F-10: replaced-кость при индексе 0 от�
   const mid = await renderDamageHTML({ ...flag, hits: [{ ...flag.hits[0], replaceIndex: 1 }] });
   assert.ok(mid.includes('<span class="ow-die ow-die-replaced">2</span>'), "индекс 1 помечен");
   assert.ok(!mid.includes('<span class="ow-die ow-die-replaced">10</span>'), "первая кость чиста");
+});
+
+test("OW-UI-ATTACK-SLICE F-05 (C-063): две отмены без await с отложенным update — defender.update ровно один раз", async () => {
+  // Раны применяются mock-ом только на следующем тике: без undoInFlight обе отмены проходят
+  // canUndo до применения (воспроизведение Q-256, мутант if (false) роняет тест)
+  const message = makeMessage(attackFlag);
+  reset(message);
+  diceQueue = [5, 5, 6, 3, 3, 3];
+  await handleDefence({ messageId: "attackMsg", userId: "gm1", choice: { skill: null } });
+  const dmgFlag = JSON.parse(JSON.stringify(createdMessages[0].flags["only-war"]));
+  const dmgMessage = { id: "msg1", flags: { "only-war": dmgFlag }, updates: [],
+    update: async (data) => { dmgMessage.updates.push(data); return dmgMessage; } };
+  const originalUpdate = defender.update;
+  defender.update = async (data) => {
+    await new Promise((resolve) => setImmediate(resolve)); // отложенное применение ран
+    defender.updates.push(data);
+    Object.assign(defender.system.wounds, data["system.wounds"]);
+  };
+  defender.updates.length = 0;
+  try {
+    const first = undoDamage(dmgMessage, dmgMessage.flags["only-war"]);
+    const second = undoDamage(dmgMessage, dmgMessage.flags["only-war"]);
+    const [r1, r2] = await Promise.all([first, second]);
+    for (let i = 0; i < 3; i++) await new Promise((resolve) => setImmediate(resolve)); // применить update
+    assert.ok(r1, "первая отмена выполнена");
+    assert.equal(r2, null, "вторая отмена игнорируется по undoInFlight (мутация if (false) — две записи)");
+    assert.equal(defender.updates.length, 1, "defender.update вызван ровно один раз");
+    assert.deepEqual(defender.updates[0], { "system.wounds": { max: 10, damage: 0, crit: 0 } }, "откат на woundsBefore");
+  } finally {
+    defender.update = originalUpdate;
+  }
+});
+
+test("OW-UI-ATTACK-SLICE F-09 (C-063): «⇄» при обработке защиты — после завершения всех обещаний result не изменился", async () => {
+  // message.update отложен: state и content применяются после тика; тест дожидается
+  // и защиты, и очереди обновлений (мутация state/isDefenceInFlight-check в onSideButton роняет тест)
+  const flagCopy = JSON.parse(JSON.stringify(attackFlag));
+  const message = {
+    id: "attackMsg", flags: { "only-war": flagCopy },
+    update: async (data) => {
+      await new Promise((resolve) => setImmediate(resolve));
+      for (const [path, value] of Object.entries(data)) {
+        if (path === "content") { message.content = value; continue; }
+        const keys = path.split(".");
+        let node = message;
+        for (let i = 0; i < keys.length - 1; i++) node = node[keys[i]];
+        node[keys[keys.length - 1]] = value;
+      }
+      return message;
+    },
+  };
+  reset(message);
+  diceQueue = [5, 5, 6, 3, 3, 3];
+  const hookFns = [];
+  globalThis.Hooks.on = (name, fn) => hookFns.push(fn);
+  const { registerChatCards } = await import("../../system/module/applications/chat/attack-cards.mjs");
+  registerChatCards();
+  const sideButton = { dataset: { side: "1", hitId: "h3" }, removed: false, remove: () => { sideButton.removed = true; } };
+  const html = {
+    querySelectorAll: (sel) => (sel === "[data-defence]" ? [] : sel === "[data-side]" ? [sideButton] : []),
+    querySelector: () => null,
+    addEventListener: (kind, fn) => { html[kind] = fn; },
+  };
+  await hookFns[0](message, html);
+  const flight = handleDefence({ messageId: "attackMsg", userId: "gm1", choice: { skill: null } });
+  html.click({ target: { closest: (sel) => (sel === "[data-side]" ? sideButton : null) } }); // клик в окне обработки
+  await flight; // защита завершена
+  for (let i = 0; i < 4; i++) await new Promise((resolve) => setImmediate(resolve)); // все отложенные update применены
+  assert.equal(message.flags["only-war"].state, "resolved", "защита завершилась");
+  assert.equal(message.flags["only-war"].result.hitList[2].zone, "leftArm",
+    "flags.only-war.result не изменился — зоны фиксируются с началом обработки защиты");
+  assert.equal(message.flags["only-war"].result.hitList[2].hitId, "h3", "список попаданий тот же");
+});
+
+test("OW-UI-ATTACK-SLICE F-03 (C-063): failed после хука renderChatMessageHTML — нет data-defence и нет data-side", async () => {
+  const flag = { ...attackFlag, state: "failed" };
+  const message = makeMessage(flag);
+  reset(message);
+  message.content = await renderAttackHTML(message.flags["only-war"]); // реальный Handlebars
+  // Шаблон при failed не рендерит блок защиты, но разметку «⇄» у вторичного попадания в конечность —
+  // рендерит: из отрисованной карточки её убирает именно хук (Q-256)
+  assert.ok(!message.content.includes("data-defence"), "шаблон failed без блока защиты");
+  assert.ok(message.content.includes("data-side"), "шаблон failed содержит разметку «⇄» у h3");
+  const hookFns = [];
+  globalThis.Hooks.on = (name, fn) => hookFns.push(fn);
+  const { registerChatCards } = await import("../../system/module/applications/chat/attack-cards.mjs");
+  registerChatCards();
+  const mkButton = (attrs) => {
+    const el = { dataset: attrs, removed: false, remove: () => { el.removed = true; } };
+    return el;
+  };
+  const buttons = {
+    dodge: mkButton({ defence: "dodge" }), parry: mkButton({ defence: "parry" }), take: mkButton({ defence: "take" }),
+    side: mkButton({ side: "1", hitId: "h3" }), h1side: mkButton({ side: "1", hitId: "h1" }), h2side: mkButton({ side: "1", hitId: "h2" }),
+  };
+  const html = {
+    querySelectorAll: (sel) => (sel === "[data-defence]" ? [buttons.dodge, buttons.parry, buttons.take]
+      : sel === "[data-side]" ? [buttons.h1side, buttons.h2side, buttons.side] : []),
+    querySelector: () => null,
+    addEventListener: () => {},
+  };
+  await hookFns[0](message, html);
+  for (const [name, b] of Object.entries(buttons)) {
+    assert.equal(b.removed, true, `failed: кнопка ${name} удалена из DOM`);
+  }
+  assert.ok(!html.click, "failed: обработчик клика не установлен");
 });
