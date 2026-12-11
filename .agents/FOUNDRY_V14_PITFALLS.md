@@ -58,6 +58,8 @@ DataModel._initialize → system.prepareBaseData() → actor.prepareBaseData()
 - Обработчики подключаются через `data-action="rollSkill"` в шаблоне. Сигнатура: `static #onRollSkill(event, target)`, `this` — лист. Ручной `addEventListener` вешай только в `_onRender` и только на элементы, которые пересоздаются.
 - Drag & drop предметов уже реализован в `ActorSheetV2` (`class="draggable"` + `data-item-id`). Свою логику дропа делай через `_onDropItem` и т. п.
 - Лист режима «только чтение» и для владельца: проверяй `this.isEditable`.
+- **Помощники Handlebars (проверено в Foundry v14 пользователем, 2026-12-10).** Ядро регистрирует: `localize`, `checked`, `disabled`, `concat`, `ifThen`, `numberFormat`, `numberInput`, `object`, `radioBoxes`, `selectOptions`, `formInput`, `formGroup`, `filePicker`, `rangePicker`, `editor` (декларации `foundry.applications.handlebars`) и сравнения `eq`, `ne`, `lt`, `lte`, `gt`, `gte`, `and`, `or`, `not`; плюс встроенные Handlebars (`if`, `unless`, `each`, `with`, `lookup`, `log`). **Нет** `selected`, `join`, `contains`, `includes` и других «привычных» помощников — шаблон падает с `Missing helper`. Выбор в `<select>` — `{{selectOptions choices selected=value localize=true}}`; списки и признаки «входит ли» — готовить в `_prepareContext`. Свой помощник — только `Handlebars.registerHelper` в `init` с префиксом `ow`. В тестах с настоящим Handlebars регистрировать **только** этот перечень и помощники системы — подставной `join` в тестах скрыл ошибку среза.
+- **Прокрутка листа.** Содержимое окна ApplicationV2 само не прокручивается: задай `position.height` и в CSS системы `overflow-y: auto` для корня части (или `.window-content` своего класса листа); иначе нижняя часть листа недоступна.
 - Не храни состояние UI в документе. Свёрнутые секции, фильтры и т. п. держи в полях класса или во флагах пользователя.
 
 ## 6. Броски и чат
@@ -105,6 +107,7 @@ await roll.toMessage(
 | `effect.changes.push(...)`, `mode: 2` | AE v1 | `system.changes`, `type: "add"` |
 | `canvas.templates.createTemplate(...)`, `MeasuredTemplate.create` | Удалено | Regions |
 | `actor.update({ "system.-=foo": null })` | Устаревший синтаксис | `{ "system.foo": _del }` из `foundry.data.operators` |
+| `{{selected (eq a b)}}`, `{{join list ", "}}`, `{{contains list x}}` | Таких помощников в v14 нет (`Missing helper`) | `selectOptions`; строки и флаги — в `_prepareContext` |
 | `game.i18n.format("OW.X", data)` | Слито в `localize` | `game.i18n.localize("OW.X", data)` |
 | `item.update(...)` внутри `prepareDerivedData` | Бесконечный цикл, гонки | Вычислять и не сохранять |
 | Хук `updateActor` без проверки `userId` | Действие выполняется у каждого клиента | `if (userId !== game.user.id) return;` |

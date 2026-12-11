@@ -70,3 +70,24 @@
 - Замечания ревью кода уходят исполнителю новой задачей C «исправления по Q-NNN». **Аналитик код не правит.**
 
 ---
+
+## C-064 · открыта
+- Тип: исправления по ручной проверке пользователя (Foundry v14, прогон 1)
+- Карточка: `rules-spec/ui/OW-UI-ATTACK-SLICE.md` (п. 3.1, п. 4)
+- Снимок: `HEAD ветки аналитика на момент взятия`
+- Модуль: `system/templates/item/debug-sheet.hbs`, `system/templates/actor/debug-sheet.hbs`, `system/module/applications/sheets/debug-item-sheet.mjs`, `system/module/applications/sheets/debug-actor-sheet.mjs`, `system/module/automation/attack-flow.mjs`, `system/styles/only-war.css`, `system/lang/ru.json`, `system/lang/en.json`, `tools/lint-v14.mjs`; тесты `tests/foundry/*.test.mjs`, `tests/tools/*.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-10-code-slice-foundry-run1-C-064.md`
+
+### Задание
+**Срочно — первые ошибки из настоящего Foundry v14.** Результаты прогона и тексты ошибок — `.agents/SLICE_FOUNDRY_CHECK.md`, раздел «Прогоны → Прогон 1». Перечень помощников Handlebars v14 — `.agents/FOUNDRY_V14_PITFALLS.md` §5 (добавлен аналитиком; помощников `selected`, `join`, `contains` в v14 нет). Пути в этой задаче заменяют шаблон из «Порядка для исполнителя».
+1. **Шаблоны без несуществующих помощников.** `item/debug-sheet.hbs`: все `{{selected (eq …)}}` → `{{selectOptions …}}` (варианты — из `owChoices`/`CONFIG.OW` или словаря, собранного в `_prepareContext`; `localize=true`); `{{checked (contains …)}}` для зон брони → признак, собранный в `_prepareContext` (например, `locationChoices: [{ id, label, checked }]`). `actor/debug-sheet.hbs`: `(join a.locations ", ")` → готовая строка зон брони из `_prepareContext` (локализованные подписи зон).
+2. **Сохранение зон брони.** Поле `system.locations` — `ArrayField` (`data/item/armour.mjs:25`). Убедись, что отметка нескольких зон на листе предмета сохраняется массивом и снятие всех отметок не ломает документ (например, `<multi-checkbox name="system.locations">` ядра v14 или `formInput` поля схемы; если выбираешь иной способ — опиши в отчёте как допущение для ручной проверки).
+3. **Прокрутка.** Листы актёра и предмета: `position.height` (например, 700 и 560) и в `only-war.css` — `overflow-y: auto` для корня части листа (PITFALLS §5); окно по-прежнему изменяет размер.
+4. **Данные нового оружия.** «Новое оружие» создаёт **корректный** профиль: `class: 'melee'`, `range: 0` (ближнее оружие с дальностью 0 допустимо); дальнее оружие пользователь делает на листе предмета. Значения по умолчанию модели (`class 'basic'`, `range 0`) не трогай — это данные модели C-055.
+5. **Ошибка данных не должна быть необработанной.** `startAttack`: `RangeError` из чистого модуля (`checkAttack`, `resolveAttack`) или из видов (`sliceView`, `weaponView`) — до броска и списания: `console.error`, `ui.notifications.error` с текстом «Ошибка данных: <сообщение>» (новый ключ i18n), выход без последствий. Иные исключения — как раньше.
+6. **Защита от повтора — статическая проверка.** `tools/lint-v14.mjs`: проверка шаблонов `system/templates/**/*.hbs` — каждый используемый помощник (`{{name …}}`, `{{#name …}}`, `(name …)`) должен быть из перечня PITFALLS §5 или зарегистрирован системой в `only-war.mjs` (`owChoices`, `owIsLimb`, …); иначе ошибка линтера с файлом и строкой. Переменные контекста (`{{w.name}}`, `{{system.x}}`) — не помощники: отличай по наличию аргументов или по списку. Тест инструмента: шаблон с `{{join a ", "}}` → ошибка; текущие шаблоны после п. 1 → без ошибок.
+7. **Тесты с настоящим Handlebars** (`tests/foundry/slice-templates.test.mjs` и др.): регистрировать **только** помощники из перечня PITFALLS §5 и помощники системы; убрать подставные `join`/`selected`/`contains`. Отрендерить лист предмета (оружие и броня) и лист актёра **с бронёй** — без исключений; выбранные значения `<select>` и отмеченные зоны соответствуют данным.
+- Запись «**Код** (срез, C-064): …» — одна строка в конец «Журнала» карточки. `npm run -s check` — зелёный.
+- **Решения:** D-013…D-144 — правила.
+
+Отчёт пиши строго в указанный файл.
