@@ -33,6 +33,9 @@ export class DebugItemSheet extends HandlebarsApplicationMixin(foundry.applicati
     return {
       ...context,
       docName: this.item.name, // поле имени (п. 4, прогон 2)
+      // Заряды в обойме и осечка — ручные операции Мастера (⚙️ A7, A8): у остальных поля отключены
+      // (отключённые поля форма не отправляет) — прогон 3
+      isGM: game.user.isGM === true,
       isWeapon: this.item.type === "weapon",
       isArmour: this.item.type === "armour",
       system: sys,

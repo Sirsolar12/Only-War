@@ -86,7 +86,8 @@ export async function renderDamageHTML(flag) {
     ...h,
     // Ревью Q-252 F-10: заменённая кость — поле `replaced` на каждой кости (индекс 0 —
     // валиден; `and h.replaceIndex` в шаблоне считал 0 ложью)
-    dice: (h.dice ?? []).map((value, idx) => ({ value, replaced: idx === h.replaceIndex })),
+    dice: (h.dice ?? []).map((value, idx) => ({ value, replaced: idx === h.replaceIndex,
+      d10: h.d10?.[idx] ?? null })), // к5: исходная грань к10 — по ней гнев (D-014, прогон 3)
     critEffect: h.critEffect ? critText(h.critEffect) : null,
     furyEffect: h.furyEffect ? critText(h.furyEffect) : null,
   }));

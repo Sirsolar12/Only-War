@@ -38,6 +38,7 @@ HandlebarsLib.registerHelper("not", (v) => !v);
 HandlebarsLib.registerHelper("eq", (a, b) => a === b);
 HandlebarsLib.registerHelper("gt", (a, b) => a > b);
 HandlebarsLib.registerHelper("checked", (v) => (v ? "checked" : ""));
+HandlebarsLib.registerHelper("disabled", (v) => (v ? "disabled" : "")); // ядро v14 (PITFALLS §5)
 // `selectOptions` (PITFALLS §5): выбор в <select>; сравнение — по строкам (значения схемы могут быть числами)
 HandlebarsLib.registerHelper("selectOptions", (choices, options) => {
   const { selected = "", localize = false } = options?.hash ?? {};
@@ -112,6 +113,18 @@ test("OW-UI-ATTACK-SLICE C-064: лист предмета-оружия ренд�
   assert.ok(!html.includes("Missing helper"), "без Missing helper");
   // Прогон 2: имя предмета редактируется на листе
   assert.ok(html.includes('<input type="text" name="name" value="Новое оружие" required>'), "поле имени предмета");
+  // Прогон 3: у Мастера обойма и осечка редактируются
+  assert.ok(/name="system\.clip\.value"[^>]*min="0" >/.test(html), "clip.value у Мастера не отключено");
+  assert.ok(/name="system\.jammed"\s*>/.test(html), "jammed у Мастера не отключено");
+  // …у не-Мастера отключены (отключённые поля форма не отправляет; ⚙️ A7, A8)
+  game.user.isGM = false;
+  try {
+    const ctxP = await contextOf(DebugItemSheet, item);
+    const htmlP = compileTemplate("templates/item/debug-sheet.hbs")(ctxP);
+    assert.ok(/name="system\.clip\.value"[^>]*disabled>/.test(htmlP), "clip.value у Игрока отключено");
+    assert.ok(/name="system\.jammed"[^>]*disabled>/.test(htmlP), "jammed у Игрока отключено");
+    assert.ok(!/name="system\.clip\.max"[^>]*disabled/.test(htmlP), "clip.max у Игрока доступно");
+  } finally { game.user.isGM = true; }
 });
 
 test("OW-UI-ATTACK-SLICE C-064: лист предмета-брони рендерится, отмеченные зоны соответствуют locations", async () => {

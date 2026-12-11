@@ -297,7 +297,7 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 10. Запись попадания:
 
     ```
-    { hitId, zone, dice: q.dice, replaceIndex, raw, pen: p.armour, tb: q.tb, dealt: a.dealtTotal,
+    { hitId, zone, dice: q.dice, d10 /* к5: исходные грани к10 (rolls.dice), иначе null */, replaceIndex, raw, pen: p.armour, tb: q.tb, dealt: a.dealtTotal,
       fury: fury.fury, write: fury.write, normal: hd.normal, critAdded: hd.critAdded,
       critEffect: hd.effect, furyEffect, woundsAfter: w }
     ```
@@ -405,7 +405,7 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
   - число попаданий и зоны; у вторичных попаданий в руку или ногу — кнопка «⇄» для Мастера до защиты (п. 3.2);
   - после защиты — навык, цель, бросок, ступени, снятые попадания.
 - Карточка урона: по каждому попаданию —
-  - зона, кости (заменённая отмечена — одна на всю атаку), сырой урон, ББ, БВ, итоговый урон;
+  - зона, кости (заменённая отмечена — одна на всю атаку; у к5 рядом исходная грань к10 — `d10` записи попадания, по ней определяется гнев, D-014), сырой урон, ББ, БВ, итоговый урон;
   - «Праведный гнев» с записанным числом;
   - раны до и после, добавленный критический урон;
   - для `critEffect` и `furyEffect` — заголовок и текст строки по `critText`;
@@ -429,7 +429,7 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
   - кнопки «Новое оружие» и «Новая броня».
 
   Действия задаются через `static DEFAULT_OPTIONS.actions`.
-- **Лист предмета** `applications/sheets/debug-item-sheet.mjs`: `HandlebarsApplicationMixin(ItemSheetV2)` для `weapon` и `armour`: имя предмета (`name`, ввод; прогон 2) и все поля из п. 1.2 и п. 1.3.
+- **Лист предмета** `applications/sheets/debug-item-sheet.mjs`: `HandlebarsApplicationMixin(ItemSheetV2)` для `weapon` и `armour`: имя предмета (`name`, ввод; прогон 2) и все поля из п. 1.2 и п. 1.3. Поля `clip.value` и `jammed` у не-Мастера отключены (⚙️ A7, A8; прогон 3).
 - **Настройка** `righteousFuryScope`: мир, `config: true`, choices `all` / `pcAndNamed`, по умолчанию `all` (D-035, `ARCHITECTURE.md` §6) [Ц4]. Регистрируется в `settings.mjs`.
 - **Локализация:** все строки идут через ключи `OW.Slice.*`, `OW.Setting.righteousFuryScope.*` и подписи полей в `lang/ru.json` и `lang/en.json`; ключи совпадают (`npm run i18n:check`).
 - **Стили** — минимальные, в `styles/only-war.css`, с префиксом класса `.only-war`.
@@ -601,3 +601,4 @@ depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-CORE-AUTO-SUCCESS-FAILURE, OW-
 - 2026-12-10 — **Код** (срез, C-063): тестовые пробелы Q-256 (только тесты, код не менялся) — F-11: обработчики `reload`/`toggleJammed` через `DebugActorSheet.DEFAULT_OPTIONS.actions` с подставным `this` — при `isGM: false` `item.update` не вызван, при Мастере — вызван (`tests/foundry/slice-attacker.test.mjs`, поведение, а не только шаблон); F-05: две отмены одного сообщения без `await` с mock-`defender.update`, откладывающим применение ран на тик — `defender.update` ровно один раз (мутация `undoInFlight` → две записи, тест роняется); F-09: клик «⇄» в окне обработки защиты — тест дожидается завершения защиты и всех отложенных `message.update` и проверяет неизменность `flags.only-war.result` (мутация проверки `state`/`isDefenceInFlight` в `onSideButton` роняет тест); F-03: карточка в состоянии `failed` после хука `renderChatMessageHTML` — хук удаляет из DOM и `[data-defence]`, и `[data-side]` (шаблон failed рендерит разметку «⇄» без блока защиты — убирает именно хук). Мутации проверены локально (по одной, с восстановлением): F-11 guard-ы `if (false)` → тест упал; F-05 `if (undoInFlight…)` → `if (false)` → упал; F-09 удаление guard-а `onSideButton` → упал; F-03 хук без удаления side-кнопок → упал. Проверка — npm run check 1251/1251.
 - 2026-12-10 — **Код** (срез, C-064): исправления по прогону 1 настоящей v14 — `item/debug-sheet.hbs`: помощников `selected`/`contains` в v14 нет — выбор `<select>` через `selectOptions` (варианты `classChoices`/`damageTypeChoices`/`damageSizeChoices`/`armourTypeChoices` собирает `_prepareContext` DebugItemSheet из `CONFIG.OW`, `localize=true`), зоны брони — `locationChoices` с признаком `checked` из контекста и одноимённые чекбоксы `system.locations` (FormDataExtended собирает массив — ArrayField; снятие всех отметок не отправляет поле, документ не ломается); `actor/debug-sheet.hbs`: `(join …)` → готовая строка `locationsLine` из `_prepareContext` (локализованные подписи зон); листы — `position.height` (700/560) и `overflow-y: auto` для корня частей (PITFALLS §5); «Новое оружие» — профиль `class: 'melee'`, `range: 0` (умолчания модели не тронуты); `startAttack` — `RangeError` из чистого модуля и видов (шаги 2–7) до броска и списания: `console.error` + `ui.notifications.error` «Ошибка данных: <сообщение>» (ключ `OW.Slice.dataError`), иные исключения — как раньше; `tools/lint-v14.mjs` — статическая проверка шаблонов: каждый помощник (`{{name …}}`/`{{#name …}}`/`(name …)`) — из перечня PITFALLS §5 или зарегистрирован в `only-war.mjs`, иначе ошибка с файлом и строкой (пути контекста без аргументов не считаются); тесты: настоящим Handlebars с **только** перечнем §5 и помощниками системы (`join`/`selected`/`contains` убраны), рендер листа предмета (weapon/armour) и листа актёра с бронёй из `_prepareContext` — выбранные значения и отмеченные зоны соответствуют данным, тест инструмента (`{{join a ", "}}` → ошибка; текущие шаблоны — без ошибок), тест ошибки данных. Проверка — npm run check 1258/1258, lint-v14: OK (260 ключей).
 - 2026-12-11 — по прогону 2 пользователя в Foundry v14: п. 3.1 шаг 4 — нерезультат-объект `DialogV2.wait` = отмена («Отмена» давала «Ошибка данных: input — объект AttackInput»); п. 4 — поле имени на листах актёра и предмета; п. 1.4 и ⚙️ A15 — прототип токена `character` (зрение, связь, дружественный). Код — аналитик, ревью — Q-259.
+- 2026-12-11 — по прогону 3: п. 2.6 шаг 10 и п. 3.5 — у к5 запись попадания хранит исходные грани к10 (`d10`), карточка урона показывает их рядом с костью (гнев по грани 10 не виден по «5»); п. 4 — на листе предмета `clip.value` и `jammed` у не-Мастера отключены (⚙️ A7, A8: Игрок отмечал осечку через лист предмета). Код — аналитик, ревью — Q-259.

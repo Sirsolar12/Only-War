@@ -24,9 +24,9 @@
     </label>
   </fieldset>
   <label>{{localize "OW.Item.Weapon.FIELDS.pen.label"}}<input type="number" name="system.pen" value="{{system.pen}}" min="0"></label>
-  <label>{{localize "OW.Item.Weapon.FIELDS.clip.value.label"}}<input type="number" name="system.clip.value" value="{{system.clip.value}}" min="0"></label>
+  <label>{{localize "OW.Item.Weapon.FIELDS.clip.value.label"}}<input type="number" name="system.clip.value" value="{{system.clip.value}}" min="0" {{disabled (not isGM)}}></label>
   <label>{{localize "OW.Item.Weapon.FIELDS.clip.max.label"}}<input type="number" name="system.clip.max" value="{{system.clip.max}}" min="0"></label>
-  <label class="ow-checkbox"><input type="checkbox" name="system.jammed" {{checked system.jammed}}> {{localize "OW.Item.Weapon.FIELDS.jammed.label"}}</label>
+  <label class="ow-checkbox"><input type="checkbox" name="system.jammed" {{checked system.jammed}} {{disabled (not isGM)}}> {{localize "OW.Item.Weapon.FIELDS.jammed.label"}}</label>
   {{/if}}
 
   {{#if isArmour}}

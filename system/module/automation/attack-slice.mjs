@@ -431,7 +431,7 @@ export function resolveDamage({ result, weapon, attacker, defender, hitIds, roll
     const hd = resolveHitDamage({ wounds: w, n: fury.write, attack: { kind: result.mode, damageType: weapon.damage.type, zone } });
     w = hd.wounds;
     const furyEffect = fury.critRoll === null ? null : critTable({ damageType: weapon.damage.type, zone, total: fury.critRoll });
-    hits.push({ hitId, zone, dice: q[hitId].dice, replaceIndex, raw, pen: p.armour, tb: q[hitId].tb, dealt: a.dealtTotal,
+    hits.push({ hitId, zone, dice: q[hitId].dice, d10: weapon.damage.s === 5 ? [...rolls[hitId].dice] : null, replaceIndex, raw, pen: p.armour, tb: q[hitId].tb, dealt: a.dealtTotal,
       fury: fury.fury, write: fury.write, normal: hd.normal, critAdded: hd.critAdded,
       critEffect: hd.effect, furyEffect, woundsAfter: w });
   }

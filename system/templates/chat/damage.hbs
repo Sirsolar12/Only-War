@@ -9,7 +9,7 @@
     <h4>{{localize (concat "OW.HitLocation." h.zone ".label")}}</h4>
     <p>
       {{localize "OW.Slice.damage.dice"}}:
-      {{#each h.dice as |d|}}<span class="ow-die{{#if d.replaced}} ow-die-replaced{{/if}}">{{d.value}}</span>{{#unless @last}}, {{/unless}}{{/each}}
+      {{#each h.dice as |d|}}<span class="ow-die{{#if d.replaced}} ow-die-replaced{{/if}}">{{d.value}}{{#if d.d10}} <small class="ow-d10">({{localize "OW.Slice.damage.d10" face=d.d10}})</small>{{/if}}</span>{{#unless @last}}, {{/unless}}{{/each}}
       — {{localize "OW.Slice.damage.raw"}}: {{h.raw}} ({{localize "OW.Slice.damage.pen"}} {{h.pen}}, {{localize "OW.Slice.damage.tb"}} {{h.tb}}) → {{localize "OW.Slice.damage.dealt"}}: {{h.dealt}}
     </p>
     {{#if h.fury}}<p class="ow-fury">{{localize "OW.Slice.damage.fury" write=h.write}}</p>{{/if}}

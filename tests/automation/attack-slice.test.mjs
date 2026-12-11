@@ -449,6 +449,9 @@ test("OW-UI-ATTACK-SLICE кейс 31: замена грани 10 у к5 — гн
   const d = dmg(r, weapon, attacker, defender, ["h1"], { h1: { dice: [10], critD10: 5 } });
   const h = d.hits[0];
   assert.deepEqual(h.dice, [5], "кость к5 = 5 (10 / 2 с округлением вверх)");
+  assert.deepEqual(h.d10, [10], "к5: исходная грань к10 сохранена (карточка урона, прогон 3)");
+  const h9 = dmg(r, weapon, attacker, defender, ["h1"], { h1: { dice: [9], critD10: 5 } }).hits[0];
+  assert.deepEqual([h9.dice, h9.d10, h9.fury], [[5], [9], false], "грань 9: к5 = 5, но гнева нет (D-014)");
   assert.equal(h.replaceIndex, 0, "замена выгодна (7 > 5)");
   assert.equal(h.raw, 10, "raw 10 (7 + 0 + БС 3)");
   assert.equal(h.dealt, 3, "dealt 3 (10 − 3 − 4)");

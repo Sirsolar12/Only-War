@@ -576,6 +576,7 @@
         "title": "Damage",
         "wounds": "wounds {before} → {after}, critical damage {crit}",
         "dice": "Dice",
+        "d10": "d10: {face}",
         "replaced": "replaced",
         "raw": "raw damage",
         "pen": "Pen",

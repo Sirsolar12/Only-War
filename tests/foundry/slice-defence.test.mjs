@@ -637,6 +637,11 @@ test("OW-UI-ATTACK-SLICE F-10: replaced-кость при индексе 0 от�
   const mid = await renderDamageHTML({ ...flag, hits: [{ ...flag.hits[0], replaceIndex: 1 }] });
   assert.ok(mid.includes('<span class="ow-die ow-die-replaced">2</span>'), "индекс 1 помечен");
   assert.ok(!mid.includes('<span class="ow-die ow-die-replaced">10</span>'), "первая кость чиста");
+  // Прогон 3: у к5 рядом исходная грань к10 (по ней гнев, D-014); у к10 — нет
+  const d5 = await renderDamageHTML({ ...flag, hits: [{ ...flag.hits[0], dice: [5], d10: [9], replaceIndex: null }] });
+  assert.ok(d5.includes('ow-d10'), "к5: грань к10 показана");
+  assert.ok(/>5 <small class="ow-d10">\([^)]*9[^)]*\)<\/small>/.test(d5), "к5 = 5, исходная грань 9");
+  assert.ok(!html.includes("ow-d10"), "к10: грани не дублируются");
 });
 
 test("OW-UI-ATTACK-SLICE F-05 (C-063): две отмены без await с отложенным update — defender.update ровно один раз", async () => {
