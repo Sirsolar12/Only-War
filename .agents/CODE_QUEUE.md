@@ -71,37 +71,16 @@
 
 ---
 
-## C-066 · открыта
-- Тип: B-064 — строгие проверки входа (механический проход, D-146)
-- Карточка: карточки-владельцы модулей (`@rule` в начале каждого файла)
-- Снимок: `HEAD ветки аналитика на момент взятия`
-- Модуль: `system/module/data/validate.mjs`, `talents-misc.mjs`, `special-comrades.mjs`, `creature-traits.mjs`, `char-damage.mjs`, `orders.mjs`, `flight.mjs` (все в `system/module/data/`); тесты `tests/rules/validate.test.mjs`; тесты — соответствующие `tests/rules/*.test.mjs`
-- Отчёт: `rules-spec/digests/2026-12-11-code-b064-validate-C-066.md`
-
-### Задание
-1. **Помощники в `validate.mjs`** (JSDoc, `@internal`, тесты в `tests/rules/validate.test.mjs` на каждую форму): `requireRecord(v, name)` — объект-запись (не `null`, не массив; синоним `requireObject` допустим — тогда опиши); `optionalObject(v, name, fallback = {})` — `undefined` → `fallback`, иначе запись; `requireArray(v, name)` — массив; `optionalArray(v, name, fallback = [])` — `undefined` → `fallback`, иначе массив. Существующие `optionalBool`, `requireObject`, `requireInt` не меняй.
-2. **Остатки ревью Q-258** (`rules-spec/digests/2026-12-11-code-recheck-fixes-C-060-C-062.md`, «Ответ аналитика»): `fireAdmission` — `attack: null`/массив и массив вместо `target` → `RangeError` (B2); `healTick`/`comradeHit` — `heal: null` → `RangeError` (B5); `isIncorporeal` — `traits: null`/массив → `RangeError`, числа в `daemonic`/`psyker` → `RangeError` с тестом (B6); тесты на массивы в `assertLockParam` и `options` `applyCharDamage` (CD-01, CD-02 — код уже верен, нужны тесты, ловящие удаление `Array.isArray`); `orders` — вложенный `group` записи журнала проверяется как запись с `instance`/`max` (OR-03). Каждое — тест + мутация.
-3. Затем полный проход по шаблонам в этих шести модулях.
-
-**Общие правила прохода B-064 (D-146).**
-- Помощники — только из `system/module/data/validate.mjs` (C-066 добавляет их; в C-067…C-069 — пользуйся ими, новых не заводи без описания в отчёте).
-- Контракт поля берётся из карточки (раздел «Формализация», формы входа) и JSDoc экспорта: поле **необязательное** → `undefined` даёт значение по умолчанию, а `null`, массив вместо записи, строка вместо boolean — `RangeError`; поле, для которого карточка или JSDoc **разрешает `null`** как значение (например, `replaceIndex: null`, `range: null`, `distance: null`), — `null` допустим, не ломай его. Сомнение — не меняй, запиши в отчёт как вопрос аналитику.
-- Шаблоны для поиска: `?? []`, `?? {}`, `!= null` / `== null` перед проверкой типа, `typeof x === "object"` без `Array.isArray`, `Boolean(`. Каждое место — либо исправление, либо строка в отчёте «оставлено: почему» (таблица `файл:строка → решение`).
-- **Механика не меняется:** все существующие тесты проходят без правки ожиданий; новые тесты — только на отказ (`RangeError`) для исправленных форм: по одному тесту на экспорт с перечислением форм (`null`, `[]`, строка). Проверь мутацией 3+ исправленных условий (вернуть старое — тест падает) и перечисли их в отчёте.
-- Карточки не меняешь; запись «**Код** (B-064, C-NNN): …» — одна строка в конец «Журнала» каждой затронутой карточки. `npm run -s check` — зелёный.
-- **Решения:** D-013…D-146 — правила.
-
-Отчёт пиши строго в указанный файл.
-
 ## C-067 · открыта
 - Тип: B-064 — строгие проверки входа (механический проход, D-146)
 - Карточка: карточки-владельцы модулей (`@rule` в начале каждого файла)
 - Снимок: `HEAD ветки аналитика на момент взятия`
-- Ждёт: C-066
 - Модуль: `jams.mjs`, `evasion.mjs`, `armour.mjs`, `actions.mjs`, `manoeuvres.mjs` (все в `system/module/data/`); тесты — соответствующие `tests/rules/*.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-11-code-b064-group2-C-067.md`
 
 ### Задание
+0. **Остатки C-066** (сначала, отдельным блоком тестов): (а) добавь в `validate.mjs` `requireArray(v, name)` — массив, иначе `RangeError` (JSDoc, `@internal`); тесты — **дописать** в конец `tests/rules/validate.test.mjs`, существующие тесты файла не трогать; (б) `orders.mjs:201,326`: `p.contact ?? {}`, `p.task ?? {}` → `optionalObject` (явный `null`/массив/примитив → `RangeError`, отсутствие → `{}`; ответ аналитика в отчёте C-066), тест на отказ.
+
 Проход B-064 по пяти модулям с наибольшим числом шаблонов (оценка по `grep`: jams ≈ 45, evasion ≈ 29, armour ≈ 28, actions ≈ 27, manoeuvres ≈ 26 мест — часть из них корректна).
 
 **Общие правила прохода B-064 (D-146).**
@@ -118,7 +97,7 @@
 - Тип: B-064 — строгие проверки входа (механический проход, D-146)
 - Карточка: карточки-владельцы модулей (`@rule` в начале каждого файла)
 - Снимок: `HEAD ветки аналитика на момент взятия`
-- Ждёт: C-066
+- Ждёт: C-067
 - Модуль: `conditions.mjs`, `two-weapon.mjs`, `ammo.mjs`, `unarmed-grapple.mjs`, `suppression.mjs`, `fire.mjs`, `quality-damage.mjs`, `ammo-special.mjs` (все в `system/module/data/`); тесты — соответствующие `tests/rules/*.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-11-code-b064-group3-C-068.md`
 
@@ -139,7 +118,7 @@
 - Тип: B-064 — строгие проверки входа (механический проход, D-146)
 - Карточка: карточки-владельцы модулей (`@rule` в начале каждого файла)
 - Снимок: `HEAD ветки аналитика на момент взятия`
-- Ждёт: C-066
+- Ждёт: C-067
 - Модуль: `circumstances.mjs`, `quality-area.mjs`, `critical-effects.mjs`, `quality-onhit.mjs`, `quality-indirect.mjs`, `penetration.mjs`, `quality-use.mjs`, `damage.mjs`, `unnatural.mjs`, `initiative.mjs`, `doubles-comrade.mjs`, `contact.mjs`, `skills.mjs`, `righteous-fury.mjs`, `movement.mjs`, `fate.mjs`, `critical.mjs`, `wounds.mjs`, `crit-rows/*.mjs` (в `system/module/data/`) и `system/module/automation/attack-slice.mjs`; тесты — соответствующие `tests/rules/*.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-11-code-b064-group4-C-069.md`
 
@@ -153,5 +132,22 @@
 - **Механика не меняется:** все существующие тесты проходят без правки ожиданий; новые тесты — только на отказ (`RangeError`) для исправленных форм: по одному тесту на экспорт с перечислением форм (`null`, `[]`, строка). Проверь мутацией 3+ исправленных условий (вернуть старое — тест падает) и перечисли их в отчёте.
 - Карточки не меняешь; запись «**Код** (B-064, C-NNN): …» — одна строка в конец «Журнала» каждой затронутой карточки. `npm run -s check` — зелёный.
 - **Решения:** D-013…D-146 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## C-070 · открыта
+- Тип: исправления по ревью кода (Q-259, Q-260)
+- Карточка: `rules-spec/ui/OW-UI-ATTACK-SLICE.md`
+- Снимок: `HEAD ветки аналитика на момент взятия`
+- Модуль: `system/module/automation/attack-flow.mjs`; тесты `tests/foundry/slice-attacker.test.mjs`, `tests/foundry/slice-templates.test.mjs`, `tests/foundry/slice-models.test.mjs`, `tests/automation/attack-slice.test.mjs`, `tests/foundry/slice-defence.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-11-code-slice-review-fixes-C-070.md`
+
+### Задание
+Отчёты: `rules-spec/digests/2026-12-11-code-review-C-065.md` (Q-260) и `rules-spec/digests/2026-12-11-slice-foundry-run2-fixes.md` (Q-259), оба с «Ответом аналитика».
+1. **Q260-1:** `startAttack` — если `await item.update(...)` вернул `undefined` (обновление отменено `_preUpdate`/хуком; v14 `Document.update` → `Promise<this | undefined>`), атака останавливается так же, как при исключении: карточка не создаётся, `ui.notifications.error` с ключом `OW.Slice.dataError` (или новым ключом в `lang/*.json` — опиши), блокировка снимается. Тест: мок `item.update = async () => undefined` → нет сообщения, есть уведомление, следующая атака проходит. Мутация (без проверки результата) должна ронять тест.
+2. **Q260-2:** тест листа оружия явно проверяет `typeof value === "string"` у каждого `damageSizeChoices` и `typeof damageSizeSelected === "string"`; плюс тест разбора отправленной формы со строкой `"5"`/`"10"` → в `damage.s` число 5/10 (через тот же путь, что использует лист). Мутация «вернуть числовой контракт» должна ронять тест.
+3. **Q-259, только тесты (код не меняется):** (а) к5 с двумя и более костями — порядок `d10` совпадает с `dice` по индексам (мутация «развернуть массив `d10`» ронять); (б) `_preCreate` персонажа: частичный `prototypeToken` (`sight.enabled: false` задан, остальное нет) — сохраняется `false`, добавляются только недостающие; родительский `_preCreate`, вернувший `false`, отменяет создание без patch; (в) лист актёра: в контексте `docName` равен имени актёра, у поля имени есть `required`.
+- Код слайса, кроме п. 1, не меняешь. Запись «**Код** (C-070): …» — одна строка в «Журнал» карточки. `npm run -s check` — зелёный.
+- **Решения:** D-013…D-147 — правила.
 
 Отчёт пиши строго в указанный файл.
