@@ -749,3 +749,13 @@ test("B-064 C-067: overheatEffect — target.tb/pieces/wearer: null и чужи�
   assert.equal(overheatEffect(base()).dropped !== undefined, true, "без target — прежний путь");
   assert.equal(clearJam({ method: "oil", weapon: { ...jammed } }).ok, true, "без turnState — прежний путь");
 });
+
+// Q-263 п. 3 (C-071, ответ аналитика в отчёте C-067): fallbackProfile — необязательная запись;
+// явный null/массив — RangeError, отсутствие — «нет запасного профиля»
+test("OW-COMBAT-JAMS Q-263 п. 3 (C-071): weapon.fallbackProfile — null — RangeError, отсутствие — прежнее поведение", () => {
+  const weapon = (over = {}) => ({ id: "силовой меч", powered: "power", fallbackProfile: { id: "меч" }, ...over });
+  const ctx = (w) => ({ kind: "melee", weapon: w, roll: 50 });
+  assert.throws(() => resolveJam(ctx(weapon({ fallbackProfile: null }))), RangeError, "fallbackProfile null — RangeError (мутация «вернуть !== null» падает)");
+  assert.throws(() => resolveJam(ctx(weapon({ fallbackProfile: [] }))), RangeError, "fallbackProfile массив — RangeError");
+  assert.equal(resolveJam(ctx({ id: "автоган" })).jammed !== undefined, true, "без fallbackProfile — прежнее поведение");
+});

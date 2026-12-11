@@ -1,3 +1,5 @@
+import { requireRecord } from "./validate.mjs";
+
 /**
  * Полёт: высоты (`ground`/`nap`/`low`/`high`), смена высоты, обязательное движение в воздухе,
  * внезапное прекращение полёта, атаки между высотами и урон от падения (OW-COMBAT-FLIGHT).
@@ -57,7 +59,10 @@ export function flightRules() {
  * @throws {RangeError} высота/`flight` вне словаря; `from` недопустима для `flight` (противоречивые
  *   данные); `move` без `actionType` ∈ {half, full}
  */
-export function altitudeChange({ from, to, actionId, actionType, flight = null } = {}) {
+export function altitudeChange(o = {}) {
+  // Q-263 №7 (C-071): верхний аргумент — запись (null/декорированный массив — RangeError)
+  o = requireRecord(o, "altitudeChange");
+  const { from, to, actionId, actionType, flight = null } = o;
   altitudeOf(from, "from");
   altitudeOf(to, "to");
   flightOf(flight, "flight");
@@ -181,7 +186,10 @@ export function altitudeAttack({ attackerAltitude, targetAltitude, kind, antiAir
  *   задан и не массив (в т. ч. `null` — ревью Q-255 FL-01); элемент `meterReductions` без `source`
  *   или с `value` не целым ≥ 0
  */
-export function fallDamage({ meters, roll, gmModifier, meterReductions } = {}) {
+export function fallDamage(o = {}) {
+  // Q-263 №7 (C-071): верхний аргумент — запись (null/декорированный массив — RangeError)
+  o = requireRecord(o, "fallDamage");
+  const { meters, roll, gmModifier, meterReductions } = o;
   if (!Number.isInteger(meters) || meters < 0) fail(`meters: ${meters} (целое ≥ 0)`);
   if (!Number.isInteger(roll) || roll < 1 || roll > 10) fail(`roll: ${roll} (целое 1–10)`);
   if (gmModifier !== undefined && !Number.isInteger(gmModifier)) fail(`gmModifier: ${gmModifier} (целое)`);

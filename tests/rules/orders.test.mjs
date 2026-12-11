@@ -732,3 +732,53 @@ test("B-064 C-067: contact/task — явный null/массив/примити�
   assert.throws(() => giveOrder({ order: { id: "task", kind: "common" }, comrade: c, contact: { distance: 2 }, canDeliver: true }),
     (e) => e instanceof RangeError && /rounds/.test(e.message), "без task — прежний путь (comradeTask.rounds)");
 });
+
+// Q-263 №6 (C-071): все пункты замечания — воспроизведения ревью дают RangeError
+test("OW-COMBAT-ORDERS B-064/Q-263 (C-071): order/contact/task-записи, булевы флаги, обязательные grants/contacts/insanity/corruption", () => {
+  const com = { id: "C", type: "common", temporary: false, state: "healthy", turn: { actions: [] } };
+  assert.throws(() => giveOrder({ order: Object.assign([], { id: "fire", kind: "common" }), comrade: com, contact: { distance: 2 }, canDeliver: true }),
+    RangeError, "order-массив — RangeError (Q-263 №6)");
+  assert.throws(() => giveOrder({ order: { id: "fire", kind: "common" }, comrade: com, contact: Object.assign([], { distance: 2 }), canDeliver: true }),
+    RangeError, "contact-массив — RangeError");
+  assert.throws(() => giveOrder({ order: { id: "other", kind: "general" }, comrade: com, contact: null, canDeliver: true }),
+    RangeError, "contact null на общем приказе — RangeError (не ok:true)");
+  assert.throws(() => giveOrder(null), RangeError, "giveOrder(null) — RangeError (не TypeError)");
+  assert.throws(() => giveOrder(Object.assign([], { order: { id: "fire", kind: "common" }, comrade: com, contact: { distance: 2 }, canDeliver: true })),
+    RangeError, "giveOrder p-массив — RangeError");
+  assert.throws(() => giveOrder({ order: { id: "task", kind: "common" }, comrade: com, contact: { distance: 2 }, canDeliver: true, task: Object.assign([], { rounds: 4 }) }),
+    RangeError, "task-массив — RangeError");
+  assert.throws(() => giveOrder({ order: { id: "fire", kind: "common" }, comrade: com, contact: { distance: 2 }, canDeliver: true, task: null }),
+    RangeError, "task null — RangeError (мутация «вернуть ?? {}» падает)");
+  assert.throws(() => giveOrder({ order: { id: "fire", kind: "common" }, comrade: com, contact: { distance: 2 }, canDeliver: true, turnIndex: null }),
+    RangeError, "turnIndex null — RangeError (не 0)");
+  assert.throws(() => giveOrder({ order: { id: "fire", kind: "common" }, comrade: com, contact: { distance: 2, gmControlled: "yes" }, canDeliver: true }),
+    RangeError, "contact.gmControlled строка — RangeError");
+  assert.equal(giveOrder({ order: { id: "fire", kind: "specialty" }, comrade: { ...com, type: "servitor", servitorKind: "combat" }, contact: { distance: 2 }, canDeliver: true, round: 1 }).code,
+    "ORDER_NOT_ALLOWED", "сервитор без servitors — прежний путь (код, не бросок)");
+  assert.throws(() => giveOrder({ order: { id: "fire", kind: "specialty", servitors: "yes" }, comrade: { ...com, type: "servitor", servitorKind: "combat" }, contact: { distance: 2 }, canDeliver: true, round: 1 }),
+    RangeError, "order.servitors строка — RangeError");
+  assert.throws(() => giveOrder({ order: { id: "takeCover", kind: "common" }, comrade: com, contact: { distance: 2 }, canDeliver: true, coverReachable: "yes", round: 1 }),
+    RangeError, "coverReachable строка — RangeError (не NO_COVER)");
+  assert.throws(() => comradeTask({ rounds: 4, helpers: null }), RangeError, "helpers null — RangeError (не 0)");
+  assert.throws(() => comradeTask(Object.assign([], { rounds: 4 })), RangeError, "comradeTask p-массив — RangeError");
+  assert.throws(() => comradeFear({ pcPassed: false, fearImmune: null }), RangeError, "fearImmune null — RangeError (не false)");
+  assert.deepEqual(comradeFear({ pcPassed: false }), { acts: false, panic: true, shockRow: "81-00" }, "без fearImmune — прежнее поведение");
+  assert.throws(() => comradeResolveRound({}), RangeError, "insanity/corruption отсутствуют — RangeError (обязательные)");
+  assert.deepEqual(comradeResolveRound({ insanity: 6, corruption: 6 }), { dead: false }, "с полями — прежнее поведение");
+  assert.throws(() => applicableOrders({ contacts: {} }), RangeError, "grants отсутствуют — RangeError (обязательные)");
+  assert.throws(() => applicableOrders({ grants: [] }), RangeError, "contacts отсутствуют — RangeError (обязательные)");
+  assert.throws(() => applicableOrders({ grants: null, contacts: {} }), RangeError, "grants null — RangeError");
+  assert.throws(() => applicableOrders({ grants: [Object.assign([], { kind: "fireOrder" })], contacts: { C: { distance: 2 } }, testKind: "ranged" }),
+    RangeError, "grant-массив — RangeError");
+  assert.throws(() => applicableOrders({ grants: [], contacts: { C: Object.assign([], { distance: 2 }) } }), RangeError, "contacts.C-массив — RangeError");
+  const foGrant = { kind: "fireOrder", bonus: 5, afterIndex: 0, executor: "C", until: "endOfTurn" };
+  assert.throws(() => applicableOrders({ grants: [foGrant], contacts: { C: { distance: 2 } }, testKind: "ranged", testIndex: 0, tracer: "yes" }),
+    RangeError, "tracer строка — RangeError (не false)");
+  assert.throws(() => applicableOrders({ grants: [foGrant], contacts: { C: Object.assign([], { distance: 2 }) }, testKind: "ranged", testIndex: 0 }),
+    RangeError, "contacts.C-массив (используемый исполнитель) — RangeError");
+  assert.throws(() => applicableOrders(null), RangeError, "applicableOrders(null) — RangeError");
+  assert.throws(() => applicableOrders(Object.assign([], { grants: [], contacts: {} })), RangeError, "applicableOrders p-массив — RangeError");
+  assert.deepEqual(applicableOrders({ grants: [], contacts: {} }).testModifiers, [], "пустые grants/contacts — прежний результат");
+  assert.throws(() => takeCoverNow(Object.assign([], { takeCover: true }), 1), RangeError, "takeCoverNow comrade-массив — RangeError");
+  assert.throws(() => fireOrderCount([Object.assign([], { kind: "fireOrder" })]), RangeError, "fireOrderCount элемент-массив — RangeError");
+});

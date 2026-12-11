@@ -417,3 +417,21 @@ test("OW-COMBAT-SPECIAL-COMRADES B-064/B5 (Q-258): heal null/массив/при
   assert.throws(() => interdictionTrigger({ comrade: pr, roll: 35, charge: false, testModifiers: null }), RangeError, "B5: testModifiers null");
   assert.throws(() => interdictionTrigger({ comrade: pr, roll: 35, charge: false, testModifiers: {} }), RangeError, "B5: testModifiers запись");
 });
+
+// Q-263 №3 (C-071): gladiusUltra — contact-запись и верхний p; woundTerm — wounds/tests: undefined → 0, null → RangeError
+test("OW-COMBAT-SPECIAL-COMRADES B-064/Q-263 (C-071): gladiusUltra contact/p, woundTerm heal.wounds/tests", () => {
+  assert.throws(() => gladiusUltra({ comrade: K(), pcTurn: { actions: [] }, canDeliver: true, canHear: true, targetInReach: true,
+    contact: Object.assign([], { distance: 1 }) }), RangeError, "gladiusUltra contact-массив — RangeError (Q-263 №3)");
+  assert.throws(() => gladiusUltra(Object.assign([], { comrade: K(), pcTurn: { actions: [] }, contact: { distance: 1 },
+    canDeliver: true, canHear: true, targetInReach: true })), RangeError, "gladiusUltra p-массив — RangeError");
+  assert.throws(() => gladiusUltra(null), RangeError, "gladiusUltra(null) — RangeError (не TypeError)");
+  // корректный контакт — прежний путь: бонус +10 при контакте
+  const ok = gladiusUltra({ comrade: K(), pcTurn: { actions: [] }, contact: { distance: 1 }, canDeliver: true, canHear: true, targetInReach: true });
+  assert.deepEqual(ok.attack.testModifiers, [{ source: "gladiusUltra", value: 10 }], "контакт в 1 м — бонус +10");
+  // woundTerm: отсутствие счётчиков — 0 (первое ранение), явный null — RangeError (ruling аналитика)
+  assert.deepEqual(woundTerm(undefined), { days: 7, wounds: 1, tests: 0 }, "без heal — прежнее поведение");
+  assert.deepEqual(woundTerm({ days: 2, wounds: 1, tests: 1 }), { days: 7, wounds: 2, tests: 1 }, "с heal — прежнее поведение");
+  assert.throws(() => woundTerm({ wounds: null }), RangeError, "heal.wounds null — RangeError (мутация «вернуть ?? 0» падает)");
+  assert.throws(() => woundTerm({ tests: null }), RangeError, "heal.tests null — RangeError");
+  assert.deepEqual(woundTerm({}), { days: 7, wounds: 1, tests: 0 }, "пустой heal — счётчики отсутствуют → 0");
+});

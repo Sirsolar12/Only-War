@@ -5,7 +5,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { optionalBool, requireObject, requireInt, assertTestResult, requireRecord, optionalObject, optionalArray, requireArray } from "../../system/module/data/validate.mjs";
+import { optionalBool, requireObject, requireInt, assertTestResult, requireRecord, optionalObject, optionalArray, requireArray, requireBool } from "../../system/module/data/validate.mjs";
 import { applyAssistDegrees, resolveAssistance } from "../../system/module/dice/assist.mjs";
 import { applyUnnaturalDegrees, unnaturalValue } from "../../system/module/data/unnatural.mjs";
 import { fateExtraDegree, canFateReroll } from "../../system/module/data/fate.mjs";
@@ -126,5 +126,13 @@ test("B-064 C-067: requireArray — обязательный массив; undef
   assert.deepEqual(requireArray([], "x"), [], "пустой массив проходит");
   for (const bad of [undefined, null, {}, "list", 7]) {
     assert.throws(() => requireArray(bad, "x"), RangeError, `requireArray ${String(bad)} — RangeError`);
+  }
+});
+
+test("B-064 C-071: requireBool — строго true/false; undefined/null/строка/число — RangeError", () => {
+  assert.equal(requireBool(true, "x"), true, "true проходит");
+  assert.equal(requireBool(false, "x"), false, "false проходит");
+  for (const bad of [undefined, null, "true", 1, 0]) {
+    assert.throws(() => requireBool(bad, "x"), RangeError, `requireBool ${String(bad)} — RangeError`);
   }
 });

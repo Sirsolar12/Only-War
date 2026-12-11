@@ -103,6 +103,20 @@ export function requireArray(v, name) {
 }
 
 /**
+ * Обязательный boolean строго двух значений: `true` или `false`; `null`, строки, числа,
+ * `undefined` — `RangeError`. Для необязательного флага используй `optionalBool`.
+ * @internal
+ * @param {*} v
+ * @param {string} name
+ * @returns {boolean}
+ * @throws {RangeError}
+ */
+export function requireBool(v, name) {
+  if (v !== true && v !== false) throw new RangeError(`${name} должен быть boolean: ${String(v)}`);
+  return v;
+}
+
+/**
  * Результат теста (OW-CORE-DEGREES).
  * @typedef {{success: boolean, dos: number, dof: number, extra: number}} TestResult
  */

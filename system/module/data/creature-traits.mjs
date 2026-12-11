@@ -11,7 +11,7 @@
  * модификаторы теста умения.
  */
 
-import { requireObject } from "./validate.mjs";
+import { requireObject, requireRecord, optionalObject, optionalBool } from "./validate.mjs";
 
 const fail = (msg) => { throw new RangeError(msg); };
 const isStr = (v) => typeof v === "string" && v.length > 0;
@@ -47,14 +47,20 @@ function multiArmsOf(traits) {
 
 /** Руки многорукого `arms`: объект, ключей ровно Х («Ошибки данных»); `null` — пустая рука. */
 function armsOf(c, x) {
-  const arms = c.arms ?? null;
-  if (x !== null && (!arms || typeof arms !== "object" || Array.isArray(arms) || Object.keys(arms).length !== x)) {
+  // Q-263 №4 (C-071): arms — запись { [armId]: item | null } и при отсутствии «Многорукого»;
+  // явный null/массив — RangeError (отсутствие — {} для чтения)
+  const arms = c.arms === undefined ? null : requireObject(c.arms, "creature.arms");
+  if (x !== null && (!arms || Object.keys(arms).length !== x)) {
     fail(`arms: ключей ${arms ? Object.keys(arms).length : "нет"}, «Многорукое (${x})» — ровно ${x}`);
   }
   return arms ?? {};
 }
 
-const ambiOf = (c) => c?.talents?.ambidextrous === true;
+const ambiOf = (c) => {
+  // Q-263 №4 (C-071): talents — запись (null/массив — RangeError), ambidextrous — boolean (строка — RangeError)
+  const t = optionalObject(c.talents, "creature.talents");
+  return optionalBool(t.ambidextrous, "talents.ambidextrous") === true;
+};
 
 /**
  * Рука (ключ `arms`), в которой лежит предмет с id `id`: значения `arms` — предметы с собственными
@@ -78,6 +84,10 @@ function styleTalent(c, group, arms) {
   const items = group.map((id) => arms[armHolding(arms, id)]);
   // B-064 (D-146): talents — запись; явный null/массив — ошибка (отсутствие — {} для немногорукого)
   const t = c.talents === undefined ? {} : requireObject(c.talents, "talents");
+  // Q-263 №4 (C-071): флаги талантов — boolean; строка/null — RangeError (не тихий «нет таланта»)
+  optionalBool(t.bladeDancer, "talents.bladeDancer");
+  optionalBool(t.gunslinger, "talents.gunslinger");
+  optionalBool(t.sidearm, "talents.sidearm");
   if (t.bladeDancer === true && items.every((w) => w.mode === "melee" && w.oneHanded === true && w.traits?.balanced === true)) return "bladeDancer";
   if (group.length === 2) {
     if (t.gunslinger === true && items.every((w) => w.weaponClass === "pistol")) return "gunslinger";
@@ -96,12 +106,15 @@ function styleTalent(c, group, arms) {
  * @throws {RangeError} `traits.incorporeal`/`traits.phase` заданы и не boolean (п. 0, ревью Q-253 B6)
  */
 export function isIncorporeal(c) {
+  // Q-263 №4 (C-071): c — запись существа (null/массив/строка — RangeError, не false через c?.traits)
+  c = requireRecord(c, "creature");
   // B-064/B6 (Q-258): traits — запись (null/массив — ошибка данных); заданный не-boolean признак
   // (включая daemonic/psyker — Q-258, числа) — ошибка
-  const t = c?.traits === undefined ? {} : c.traits;
-  requireObject(t, "traits");
+  const t = requireObject(c.traits === undefined ? {} : c.traits, "traits");
   boolTraitsOk(t, ["incorporeal", "phase", "daemonic", "psyker"]);
-  return t.incorporeal === true || (t.phase === true && c.phased === true);
+  // Q-263 №4 (C-071): phased — boolean (JSDoc/карточка); строка/null — RangeError
+  const phased = optionalBool(c.phased, "phased");
+  return t.incorporeal === true || (t.phase === true && phased === true);
 }
 
 /**
@@ -135,7 +148,10 @@ export function multiArmGrant(creature) {
   const x = multiArmsOf(c.traits);
   if (x === null) fail("multiArmGrant — только для многорукого (traits.multipleArms)");
   const arms = armsOf(c, x);
-  if (c.talents?.twoWeaponMelee !== true) return { grant: null, reason: "NO_TALENT" };
+  // Q-263 №4 (C-071): talents — запись (null/массив — RangeError, не NO_TALENT); twoWeaponMelee — boolean
+  const talents = optionalObject(c.talents, "creature.talents");
+  optionalBool(talents.twoWeaponMelee, "talents.twoWeaponMelee");
+  if (talents.twoWeaponMelee !== true) return { grant: null, reason: "NO_TALENT" };
   const items = Object.keys(arms)
     .filter((k) => arms[k] !== null && arms[k].mode === "melee" && arms[k].oneHanded === true)
     .map((k) => {
@@ -161,6 +177,7 @@ export function multiArmGrant(creature) {
  * @throws {RangeError} `item` не в `arms`; `group` короче 2 или без `item`; нет `dominantArm` (или вне `arms`) без «Амбидекстрии», когда нужна рука
  */
 export function multiArmModifiers(ctx = {}) {
+  ctx = requireRecord(ctx, "multiArmModifiers"); // Q-263 №4 (C-071): null/декорированный массив — RangeError
   const c = creatureOf(ctx.creature, "creature");
   const x = multiArmsOf(c.traits);
   const arms = armsOf(c, x);
@@ -172,7 +189,10 @@ export function multiArmModifiers(ctx = {}) {
     dominant = c.dominantArm;
   }
   const offHand = () => (!ambi && dominant !== itemArm ? [{ source: "offHand", value: -20 }] : []);
-  if (ctx.group === null || ctx.group === undefined) return offHand();
+  // Q-263 №4 (C-071): group — обязательное поле (JSDoc); null разрешён карточкой (одиночная атака),
+  // отсутствие — RangeError (D-146: обязательное поле без значения)
+  if (ctx.group === undefined) fail("group — обязателен: массив из ≥ 2 id или null (одиночная атака)");
+  if (ctx.group === null) return offHand();
   if (!Array.isArray(ctx.group) || ctx.group.length < 2 || !ctx.group.includes(ctx.item)) {
     fail("group — массив из ≥ 2 id предметов этой серии/пары, включающий item");
   }
@@ -196,8 +216,9 @@ export function multiArmModifiers(ctx = {}) {
  */
 export function seriesTargetCheck(attacks) {
   if (!Array.isArray(attacks) || attacks.length === 0) fail("attacks — непустой массив атак серии");
-  for (const a of attacks) {
-    if (!a || !isStr(a.item) || !isStr(a.target)) fail("атака серии: item и target обязательны");
+  for (const raw of attacks) {
+    const a = requireRecord(raw, "attacks[]"); // Q-263 №4 (C-071): элемент — запись (декорированный массив — RangeError)
+    if (!isStr(a.item) || !isStr(a.target)) fail("атака серии: item и target обязательны");
     if (typeof a.engagedWithTarget !== "boolean") fail(`engagedWithTarget должен быть boolean: ${a.engagedWithTarget}`);
   }
   return { result: attacks.every((a) => a.engagedWithTarget) ? "ok" : "TWO_WEAPON_TARGET" };

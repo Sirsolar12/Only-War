@@ -10,7 +10,7 @@
  * { tasteOfAsh })` без `neverDie` (п. 3.4).
  */
 
-import { requireObject } from "./validate.mjs";
+import { requireObject, requireRecord, requireBool } from "./validate.mjs";
 import { movementRates } from "./movement.mjs";
 import { spendFate } from "./fate.mjs";
 
@@ -50,12 +50,16 @@ export function ripperChargeGrant() {
  *   `roughTerrain: true` без `agilityTest`
  */
 export function ripperChargeMove(o = {}) {
+  // Q-263 №2 (C-071): верхний аргумент — запись (null/декорированный массив — RangeError)
+  o = requireRecord(o, "ripperChargeMove");
   const { metres, B, towardEnemy, roughTerrain, agilityTest } = o;
   if (!Number.isFinite(metres) || metres < 0) fail(`metres должен быть числом ≥ 0: ${metres}`);
   optBool(towardEnemy, "towardEnemy");
   const rough = optBool(roughTerrain, "roughTerrain");
-  if (rough && (agilityTest === null || typeof agilityTest !== "object" || typeof agilityTest.success !== "boolean")) {
-    fail("roughTerrain: true требует agilityTest — результат теста Ловкости { success: boolean }");
+  if (rough) {
+    // Q-263 №2 (C-071): agilityTest — запись { success: boolean }; массив (даже с success) — RangeError
+    const at = requireObject(agilityTest, "agilityTest");
+    if (typeof at.success !== "boolean") fail(`agilityTest.success должен быть boolean: ${at.success}`);
   }
   const rates = movementRates(B, { difficultTerrain: rough }); // натиск 3B; B ≤ 0 → 2; ×½ (D-141 «е»)
   if (towardEnemy !== true) return { ok: false, code: "NOT_TOWARD_ENEMY" }; // [Ц1]: по прямой к врагу
@@ -105,9 +109,13 @@ export function ripperChargeShot({ endsInEnemyMeleeReach } = {}) {
  * @returns {{admitted: boolean, reason: "FIRE_IMMUNE"|null}}
  * @throws {RangeError} `attack.flame` / `attack.psychicFire` заданы и не boolean; `target.immune` не массив
  */
-export function fireAdmission({ target, attack } = {}) {
-  // B-064/B2 (Q-258): attack — запись (null/массив — ошибка), target — запись (массив — ошибка)
-  const atk = attack === undefined ? {} : requireObject(attack, "attack");
+export function fireAdmission(o = {}) {
+  // Q-263 №2 (C-071): верхний аргумент — запись (null/массив — RangeError, не TypeError при деструктуризации)
+  o = requireRecord(o, "fireAdmission");
+  const { target, attack } = o;
+  // B-064/B2 (Q-258); Q-263 №2 (C-071): карточка задаёт { target, attack } без «необязательно» —
+  // отсутствие attack — RangeError; обе записи: null/массив — RangeError
+  const atk = requireObject(attack, "attack");
   const tgt = requireObject(target, "target");
   for (const [name, v] of [["flame", atk.flame], ["psychicFire", atk.psychicFire]]) {
     if (v !== undefined && typeof v !== "boolean") fail(`attack.${name} должен быть boolean: ${v}`);
@@ -169,9 +177,10 @@ export function neverDie(o = {}) {
   if (inCombat === false) return { ok: false, code: "NOT_IN_COMBAT" };
   if (active.includes(category)) return { ok: false, code: "ALREADY_ACTIVE" }; // одна категория на бой
   if (incapacitated) return { ok: false, code: "INCAPACITATED" }; // ревью Q-225 B1, кейс 36
-  if (actionCheck === null || typeof actionCheck !== "object") fail("actionCheck — результат ACTIONS (validateTurn / canActOutOfTurn)");
-  if (actionCheck.ok === false) {
-    return { ok: false, code: actionCheck.errors?.[0]?.code ?? actionCheck.code }; // ревью Q-221 B3, кейс 29
+  const chk = requireObject(actionCheck, "actionCheck"); // Q-263 №2 (C-071): null/массив — RangeError
+  requireBool(chk.ok, "actionCheck.ok"); // Q-263 №2 (C-071): ok — boolean результата ACTIONS
+  if (chk.ok === false) {
+    return { ok: false, code: chk.errors?.[0]?.code ?? chk.code }; // ревью Q-221 B3, кейс 29
   }
   const spent = spendFate(fate, { pool, index, thresholds, d10 }); // ревью Q-221 B4, кейсы 30, 38
   if (spent === null) return { ok: false, code: "NO_FATE" };
@@ -197,12 +206,16 @@ export function neverDie(o = {}) {
  * @throws {RangeError} `items` не массив; элемент без непустого `id`; повтор `id`;
  *   `oneHanded` задан и не boolean
  */
-export function quickDrawGrants({ items } = {}) {
+export function quickDrawGrants(o = {}) {
+  // Q-263 №2 (C-071): верхний аргумент — запись (null/декорированный массив — RangeError)
+  o = requireRecord(o, "quickDrawGrants");
+  const { items } = o;
   if (!Array.isArray(items)) fail(`items должен быть массивом: ${items}`);
   const seen = new Set();
   const grants = [];
-  for (const it of items) {
-    if (!it || typeof it !== "object" || typeof it.id !== "string" || it.id.length === 0) fail(`item.id должен быть непустой строкой: ${it?.id}`);
+  for (const raw of items) {
+    const it = requireRecord(raw, "items[]"); // Q-263 №2 (C-071): элемент — запись (декорированный массив — RangeError)
+    if (typeof it.id !== "string" || it.id.length === 0) fail(`item.id должен быть непустой строкой: ${it?.id}`);
     if (it.oneHanded !== undefined && typeof it.oneHanded !== "boolean") fail(`item.oneHanded должен быть boolean: ${it.oneHanded}`);
     if (seen.has(it.id)) fail(`повтор item.id: ${it.id}`);
     seen.add(it.id);

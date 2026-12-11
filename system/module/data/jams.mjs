@@ -10,7 +10,7 @@
  */
 import { rawDamage } from "./damage.mjs";
 import { resolveArmourHit } from "./armour.mjs";
-import { optionalArray, optionalObject, optionalBool } from "./validate.mjs";
+import { optionalArray, optionalObject, optionalBool, requireObject } from "./validate.mjs";
 
 const QUALITIES = ["poor", "common", "good", "best"];
 const INTEGRATED = ["connected", "disconnected"];
@@ -100,9 +100,9 @@ function assertWeapon(w) {
     assertAmmoProfile(w.ammoProfile);
   }
   assertDamageProfile(w.damage, "weapon.damage");
-  if (w.fallbackProfile !== undefined && w.fallbackProfile !== null && (typeof w.fallbackProfile !== "object" || Array.isArray(w.fallbackProfile))) {
-    fail("weapon.fallbackProfile — объект (п. 5: силовое → низкотехнологичное того же типа)");
-  }
+  // Q-263 п. 3 (C-071, ответ аналитика в отчёте C-067): fallbackProfile — необязательная запись;
+  // явный null и массив — RangeError (null ≠ «нет запасного профиля» — для этого просто не задаётся)
+  if (w.fallbackProfile !== undefined) requireObject(w.fallbackProfile, "weapon.fallbackProfile");
   if (w.jam !== undefined && w.jam !== null) assertJamObj(w.jam);
 }
 

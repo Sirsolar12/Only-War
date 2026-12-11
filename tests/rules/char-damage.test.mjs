@@ -189,3 +189,16 @@ test("OW-COMBAT-CRITICAL B-064/CD-01 (Q-258): lock/options как массив �
   assert.throws(() => applyCharDamage(C(35), 1, []), RangeError, "CD-02: options массив — RangeError");
   assert.throws(() => applyCharDamage(C(35), 1, "lock"), RangeError, "CD-02: options строка — RangeError");
 });
+
+// Q-263 №5 (C-071): c и mods — записи; декорированный массив/null — RangeError
+test("OW-COMBAT-CRITICAL B-064/Q-263 (C-071): assertCharState/currentCharValue — c и mods — записи", () => {
+  assert.throws(() => assertCharState(Object.assign([], { base: 35, permLoss: 0, damage: 0 })),
+    RangeError, "assertCharState c-массив — RangeError (мутация «убрать requireRecord» падает)");
+  assert.throws(() => assertCharState(null), RangeError, "assertCharState(null) — RangeError (не TypeError)");
+  assert.throws(() => currentCharValue({ base: 35, permLoss: 0, damage: 0 }, Object.assign([], { halved: true })),
+    RangeError, "mods-массив — RangeError");
+  assert.throws(() => currentCharValue({ base: 35, permLoss: 0, damage: 0 }, null), RangeError, "mods null — RangeError (не TypeError)");
+  assert.throws(() => currentCharValue(null), RangeError, "c null — RangeError");
+  assert.equal(currentCharValue({ base: 35, permLoss: 0, damage: 0 }), 35, "без mods — прежнее поведение");
+  assert.equal(currentCharValue({ base: 35, permLoss: 0, damage: 0 }, { halved: true }), 18, "halved — прежнее поведение");
+});

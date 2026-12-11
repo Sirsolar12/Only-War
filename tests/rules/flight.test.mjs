@@ -182,3 +182,15 @@ test("OW-COMBAT-FLIGHT п. 0: словари высот, способносте�
   assert.deepEqual(r.surface, ["ground", "nap"], "п. 4: наземная группа [Ц2], D-137 «б»");
   assert.deepEqual(r.level, { ground: 0, nap: 1, low: 2, high: 3 }, "п. 0: уровни");
 });
+
+// Q-263 №7 (C-071): верхние аргументы fallDamage/altitudeChange — записи (декорированный массив — RangeError)
+test("OW-COMBAT-FLIGHT B-064/Q-263 (C-071): fallDamage/altitudeChange — верхняя запись", () => {
+  assert.throws(() => fallDamage(Object.assign([], { meters: 1, roll: 5 })), RangeError, "fallDamage p-массив — RangeError (Q-263 №7)");
+  assert.throws(() => fallDamage(null), RangeError, "fallDamage(null) — RangeError (не TypeError)");
+  assert.equal(fallDamage({ meters: 1, roll: 5 }).raw, 6, "корректный вход — прежнее поведение");
+  assert.throws(() => altitudeChange(Object.assign([], { from: "ground", to: "nap", actionId: "move", actionType: "half", flight: "hoverer" })),
+    RangeError, "altitudeChange p-массив — RangeError (мутация «убрать requireRecord» падает)");
+  assert.throws(() => altitudeChange(null), RangeError, "altitudeChange(null) — RangeError");
+  assert.deepEqual(altitudeChange({ from: "ground", to: "nap", actionId: "move", actionType: "half", flight: "hoverer" }),
+    { ok: true, levels: 1 }, "корректный вход — прежнее поведение");
+});

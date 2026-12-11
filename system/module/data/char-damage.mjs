@@ -7,6 +7,7 @@
  * порции с последней добавленной; `charSet { permanent }` (`damage = 0`) удаляет все порции.
  */
 
+import { requireObject, requireRecord } from "./validate.mjs";
 import { characteristicBonus } from "./characteristics.mjs";
 
 const CHARS = new Set(["ws", "bs", "s", "t", "ag", "int", "per", "wp", "fel"]);
@@ -54,7 +55,8 @@ function assertLockParam(lock) {
  * @throws {RangeError} нарушен инвариант
  */
 export function assertCharState(c) {
-  int(c?.base, "base");
+  c = requireRecord(c, "characteristic"); // Q-263 №5 (C-071): null/массив — RangeError (не TypeError/int от undefined)
+  int(c.base, "base");
   int(c.permLoss, "permLoss");
   int(c.damage, "damage");
   if (c.permLoss > c.base) throw new RangeError(`permLoss ${c.permLoss} больше base ${c.base}`);
@@ -87,7 +89,9 @@ const lockSum = (c) => (c.locks ?? []).reduce((s, l) => s + l.amount, 0);
  * @returns {number}
  * @throws {RangeError} одновременно `halved` и `setValue` — порядок карточкой не задан
  */
-export function currentCharValue(c, { halved = false, setValue = null } = {}) {
+export function currentCharValue(c, mods = {}) {
+  mods = requireObject(mods, "mods"); // Q-263 №5 (C-071): null/массив — RangeError, отсутствие — {}
+  const { halved = false, setValue = null } = mods;
   assertCharState(c);
   if (halved && setValue !== null) throw new RangeError("charHalve вместе с временным charSet — порядок карточкой не задан");
   if (setValue !== null) return int(setValue, "charSet.value");

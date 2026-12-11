@@ -13,7 +13,7 @@
  */
 
 import { validateTurn } from "./actions.mjs";
-import { optionalObject, optionalArray } from "./validate.mjs";
+import { optionalObject, optionalArray, requireRecord, requireObject } from "./validate.mjs";
 import { giveOrder, hasFourStages, HEAL_DAYS } from "./orders.mjs";
 import { applyComradeHit } from "./doubles-comrade.mjs";
 import { inContact } from "./contact.mjs";
@@ -50,7 +50,13 @@ export { hasFourStages };
 export function woundTerm(heal) {
   // B-064 (D-146): heal — необязательная запись; явный null/массив — ошибка данных, не «первое ранение»
   const h = optionalObject(heal, "heal");
-  return { days: HEAL_DAYS, wounds: isInt(h.wounds ?? 0, "heal.wounds") + 1, tests: isInt(h.tests ?? 0, "heal.tests") };
+  // Q-263 №3 (C-071, ruling аналитика): `?? 0` формулы — умолчание ОТСУТСТВУЮЩЕГО счётчика
+  // (первое ранение); явный null — RangeError (D-146: null ≠ отсутствие)
+  return {
+    days: HEAL_DAYS,
+    wounds: isInt(h.wounds === undefined ? 0 : h.wounds, "heal.wounds") + 1,
+    tests: isInt(h.tests === undefined ? 0 : h.tests, "heal.tests"),
+  };
 }
 
 /** Целостность счётчика `heal` (п. 0): `{ days, wounds, tests }`, целые ≥ 0 — только у раненого с четырьмя состояниями. */
@@ -261,8 +267,10 @@ const checkClypeus = (comrade) => {
  * @throws {RangeError} ошибки данных товарища/контакта, `canHear` не boolean, `targetInReach` не boolean, `pcTurn` без `actions`
  */
 export function gladiusUltra(p = {}) {
+  p = requireRecord(p, "gladiusUltra"); // Q-263 №3 (C-071): null/декорированный массив — RangeError
   const notAllowed = checkClypeus(p.comrade);
   if (notAllowed) return notAllowed;
+  const contact = requireObject(p.contact, "contact"); // Q-263 №3 (C-071): массив вместо записи — RangeError
   if (typeof p.targetInReach !== "boolean") fail(`targetInReach должен быть boolean: ${p.targetInReach}`);
   if (!p.targetInReach) return { ok: false, code: "NO_TARGET" }; // п. 7.2 [Ц13]
   const pc = attackOrderCheck(p.pcTurn); // п. 7.3: отказ → его код, до ORDERS
@@ -271,7 +279,7 @@ export function gladiusUltra(p = {}) {
     order: { id: "gladiusUltra", kind: "directive", servitors: true },
     comrade: p.comrade,
     ordersThisTurn: p.ordersThisTurn,
-    contact: p.contact,
+    contact,
     canDeliver: p.canDeliver,
     canHear: p.canHear,
     turnIndex: p.turnIndex,
@@ -286,7 +294,7 @@ export function gladiusUltra(p = {}) {
       action: "standardAttack",
       mode: "melee",
       ws: clypeusWS(p.comrade),
-      testModifiers: inContact(p.contact ?? { distance: 0 }) ? [{ source: "gladiusUltra", value: 10 }] : [], // п. 7.5 [Ц13]
+      testModifiers: inContact(contact) ? [{ source: "gladiusUltra", value: 10 }] : [], // п. 7.5 [Ц13]
       weapon: CLYPEUS_GLADIUS,
     },
   };
@@ -305,15 +313,17 @@ export function gladiusUltra(p = {}) {
  * @throws {RangeError} ошибки данных товарища/контакта, `pcTurn` без `actions`
  */
 export function interdiction(p = {}) {
+  p = requireRecord(p, "interdiction"); // Q-263 №3 (C-071, общее правило): null/декорированный массив — RangeError
   const notAllowed = checkClypeus(p.comrade);
   if (notAllowed) return notAllowed;
+  const contact = requireObject(p.contact, "contact"); // Q-263 №3 (C-071, общее правило): массив — RangeError
   const pc = directiveCheck(p.pcTurn); // п. 8.1: отказ → его код, до ORDERS (ревью Q-217 B2)
   if (!pc.ok) return pc;
   const r = giveOrder({
     order: { id: "interdiction", kind: "directive", servitors: true },
     comrade: p.comrade,
     ordersThisTurn: p.ordersThisTurn,
-    contact: p.contact,
+    contact,
     canDeliver: p.canDeliver,
     round: p.round,
     exec: { id: "other", type: "full", subtypes: [] },

@@ -430,6 +430,31 @@ test("OW-COMBAT-TALENTS-MISC B-064/B2 (Q-258): fireAdmission — attack и targe
   assert.throws(() => fireAdmission({ target: { immune: [] }, attack: [] }), RangeError, "B2: attack массив");
   // target: массив (даже с immune) — RangeError
   assert.throws(() => fireAdmission({ target: Object.assign([], { immune: ["fire"] }), attack: {} }), RangeError, "B2: target массив");
-  // отсутствие attack — «не огонь» (поле необязательное)
-  assert.deepEqual(fireAdmission({ target: { immune: ["fire"] } }), { admitted: true, reason: null }, "B2: без attack — допуск");
+  // Q-263 №2 (C-071): карточка задаёт { target, attack } без «необязательно» — отсутствие attack — RangeError
+  // (замена прежнего допуска C-066, закреплённого ошибочно)
+  assert.throws(() => fireAdmission({ target: { immune: ["fire"] } }), RangeError, "B2 (C-071): без attack — RangeError");
+});
+
+// Q-263 №2 (C-071): верхние аргументы-записи и формы полей — декорированные массивы и null — RangeError
+test("OW-COMBAT-TALENTS-MISC B-064/Q-263 (C-071): верхние записи и поля — null/декорированный массив — RangeError", () => {
+  assert.throws(() => fireAdmission(null), RangeError, "fireAdmission(null) — RangeError (не TypeError)");
+  assert.throws(() => fireAdmission(Object.assign([], { target: { immune: [] }, attack: { flame: true } })),
+    RangeError, "fireAdmission декорированный массив — RangeError");
+  assert.throws(() => ripperChargeMove(null), RangeError, "ripperChargeMove(null) — RangeError");
+  assert.throws(() => ripperChargeMove(Object.assign([], { metres: 1, B: 3, towardEnemy: true })),
+    RangeError, "ripperChargeMove декорированный массив — RangeError");
+  assert.throws(() => ripperChargeMove({ metres: 1, B: 3, towardEnemy: true, roughTerrain: true,
+    agilityTest: Object.assign([], { success: true }) }), RangeError, "agilityTest-массив — RangeError (Q-263 №2)");
+  assert.throws(() => ripperChargeMove({ metres: 1, B: 3, towardEnemy: true, roughTerrain: true, agilityTest: { success: "yes" } }),
+    RangeError, "agilityTest.success не boolean — RangeError");
+  assert.equal(ripperChargeMove({ metres: 1, B: 3, towardEnemy: true }).ok, true, "без roughTerrain — прежний путь");
+  assert.throws(() => neverDie({ category: "wounds", inCombat: true, active: [], incapacitated: false,
+    actionCheck: [], fate: { max: 1, value: 1, temporary: [] } }), RangeError, "actionCheck [] — RangeError");
+  assert.throws(() => neverDie({ category: "wounds", inCombat: true, active: [], incapacitated: false,
+    actionCheck: { ok: "no" }, fate: { max: 1, value: 1, temporary: [] } }), RangeError, "actionCheck.ok не boolean — RangeError");
+  assert.throws(() => quickDrawGrants({ items: [Object.assign([], { id: "A", mode: "melee", oneHanded: true })] }),
+    RangeError, "items[] декорированный массив — RangeError");
+  assert.throws(() => quickDrawGrants(null), RangeError, "quickDrawGrants(null) — RangeError");
+  assert.throws(() => fireAdmission({ target: { immune: ["fire"] }, attack: undefined }), RangeError,
+    "отсутствие attack — RangeError (мутация «вернуть умолчание {}» падает здесь)");
 });

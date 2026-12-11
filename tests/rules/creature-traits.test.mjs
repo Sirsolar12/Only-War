@@ -392,3 +392,28 @@ test("OW-COMBAT-CREATURE-TRAITS B-064/B6 (Q-258): isIncorporeal — traits null/
   // harmAdmission по-прежнему ловит числа в daemonic/psyker (проверка Q-253 B6 на месте)
   assert.throws(() => harmAdmission({ attacker: { traits: { daemonic: 3 } }, target: BROTHER, source: PLAIN }), RangeError, "B6: harmAdmission — daemonic числом");
 });
+
+// Q-263 №4 (C-071): запись существа/флаги/group/элементы — по воспроизведениям ревью
+test("OW-COMBAT-CREATURE-TRAITS B-064/Q-263 (C-071): c/phased/talents/arms/group/seriesTargetCheck — RangeError", () => {
+  assert.throws(() => isIncorporeal(null), RangeError, "isIncorporeal(null) — RangeError (не false)");
+  assert.throws(() => isIncorporeal([]), RangeError, "isIncorporeal([]) — RangeError");
+  assert.throws(() => isIncorporeal({ traits: { phase: true }, phased: "yes" }), RangeError, "phased строка — RangeError");
+  assert.throws(() => isIncorporeal({ traits: { phase: true }, phased: null }), RangeError, "phased null — RangeError");
+  assert.equal(isIncorporeal({ traits: { phase: true }, phased: true }), true, "phased true — прежний путь");
+  assert.equal(isIncorporeal({ traits: { incorporeal: true } }), true, "без phased — прежний путь");
+  const g = { traits: { multipleArms: 2 }, arms: { L: { id: "A", mode: "melee", oneHanded: true }, R: { id: "B", mode: "melee", oneHanded: true } }, dominantArm: "R" };
+  assert.throws(() => multiArmGrant({ ...g, talents: null }), RangeError, "talents null — RangeError (не NO_TALENT)");
+  assert.throws(() => multiArmGrant({ ...g, talents: Object.assign([], { twoWeaponMelee: true }) }), RangeError, "talents-массив — RangeError");
+  assert.throws(() => multiArmGrant({ ...g, talents: { twoWeaponMelee: "yes" } }), RangeError, "twoWeaponMelee строка — RangeError");
+  assert.deepEqual(multiArmGrant(g), { grant: null, reason: "NO_TALENT" }, "без talents — прежнее поведение");
+  assert.throws(() => multiArmModifiers({ creature: { traits: {}, arms: Object.assign([], { L: { id: "A", mode: "melee", oneHanded: true }, R: { id: "B", mode: "melee", oneHanded: true } }), dominantArm: "R" }, item: "A", group: null }),
+    RangeError, "arms-массив у немногорукого — RangeError (Q-263 №4)");
+  assert.throws(() => multiArmModifiers({ creature: { traits: { multipleArms: 2 }, arms: g.arms, dominantArm: "R" }, item: "A" }),
+    RangeError, "group отсутствует — RangeError (обязательное; null разрешён)");
+  assert.throws(() => multiArmModifiers(Object.assign([], { creature: g, item: "A", group: null })), RangeError, "ctx-массив — RangeError");
+  assert.throws(() => multiArmModifiers({ creature: { ...g, talents: { ambidextrous: "yes" } }, item: "A", group: null }),
+    RangeError, "ambidextrous строка — RangeError");
+  assert.throws(() => seriesTargetCheck([Object.assign([], { item: "A", target: "T", engagedWithTarget: true })]),
+    RangeError, "attacks[] декорированный массив — RangeError");
+  assert.equal(seriesTargetCheck([{ item: "A", target: "T", engagedWithTarget: true }]).result, "ok", "запись — прежний путь");
+});

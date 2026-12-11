@@ -9,7 +9,7 @@
  * `quality-onhit.mjs` п. 4 (C-036), один бросок на атаку; подавление — `suppression.mjs`.
  * @rule OW-COMBAT-ORDERS
  */
-import { optionalArray, optionalObject } from "./validate.mjs";
+import { optionalObject, requireRecord, requireObject, requireArray, optionalBool } from "./validate.mjs";
 import { inContact, orderContact, isMoveOrder } from "./contact.mjs";
 import { validateTurn, canActOutOfTurn, ACTION_CATALOG } from "./actions.mjs";
 import { magIsTracer } from "./ammo-special.mjs";
@@ -191,16 +191,19 @@ function checkComrade(c) {
  * @throws {RangeError} невалидные `order`, `comrade`, `contact`, `canDeliver`, `task`
  */
 export function giveOrder(p = {}) {
-  const order = p.order ?? {};
+  p = requireRecord(p, "giveOrder"); // Q-263 №6 (C-071): null/декорированный массив — RangeError
+  const order = requireRecord(p.order, "order"); // Q-263 №6 (C-071): массив-запись — RangeError (не «распаковка»)
   isStr(order.id, "order.id");
   if (!["common", "specialty", "general", "acquired", "directive"].includes(order.kind)) fail(`order.kind: ${order.kind} (common | specialty | general | acquired | directive)`);
   // п. 0 (D-132): приобретаемые приказы «Молота Императора» — kind 'acquired' с tier simple|veteran
   if (order.kind === "acquired" && !["simple", "veteran"].includes(order.tier)) {
     fail(`order.tier: ${order.tier} (simple | veteran) — обязателен для kind 'acquired'`);
   }
+  optionalBool(order.servitors, "order.servitors"); // Q-263 №6 (C-071): строка/null — RangeError (не ORDER_NOT_ALLOWED)
   const comrade = checkComrade(p.comrade);
   // п. 0 (остатки C-066, ответ аналитика): contact — необязательная запись (отсутствие → {}), явный null/массив/примитив — RangeError
   const contact = optionalObject(p.contact, "contact");
+  optionalBool(contact.gmControlled, "contact.gmControlled"); // Q-263 №6 (C-071): строка — RangeError (CONTACT п. 5)
   isBool(p.canDeliver, "canDeliver");
   // OR-02 (ревью Q-255): явный null — не «поле отсутствует» (иначе тихо теряется история лимита);
   // элемент журнала — запись-объект (нативный TypeError на e.kind недопустим)
@@ -322,16 +325,18 @@ export function giveOrder(p = {}) {
     const t = resolveRolledTest(isInt(p.commandRoll, "commandRoll", 1, 100), target);
     if (!t.success) return { ok: false, code: "COMMAND_FAILED", test: { target, roll: p.commandRoll, dos: 0, dof: t.dof } }; // приказ не отдан
   }
+  // Q-263 №6 (C-071): task — необязательная запись; заданный null/массив — RangeError при любом приказе
+  const taskInput = p.task === undefined ? undefined : optionalObject(p.task, "task");
   // п. 6: задача — только простая [Ц14]; длительность с помощниками [Ц13]
   let taskRounds;
   if (id === "task") {
-    // п. 0 (остатки C-066): task — необязательная запись (отсутствие → {}), явный null/массив/примитив — RangeError
-    const t = optionalObject(p.task, "task");
+    const t = taskInput ?? {};
     const res = comradeTask({ rounds: t.rounds, helpers: t.helpers, testMod: t.testMod });
     if (!res.ok) return { ok: false, code: res.code };
     taskRounds = res.rounds;
   }
   // п. 4: укрытия в прямой досягаемости нет — NO_COVER, действие не тратится (вывод)
+  optionalBool(p.coverReachable, "coverReachable"); // Q-263 №6 (C-071): строка/null — RangeError (не NO_COVER)
   if (id === "takeCover" && p.coverReachable !== true) return { ok: false, code: "NO_COVER" };
   // п. 7 [Ц15]: раненый не бегает (грант «Через „не могу“!» [Ц35] снимает запрет — D-130 «б»)
   if (id === "run" && !canRun(comrade)) return { ok: false, code: "COMRADE_WOUNDED" };
@@ -361,7 +366,7 @@ export function giveOrder(p = {}) {
     turn2 = { ...turn, actions: [...turn.actions, exec] };
   }
 
-  const turnIndex = p.turnIndex ?? 0;
+  const turnIndex = p.turnIndex === undefined ? 0 : isInt(p.turnIndex, "turnIndex", 0); // Q-263 №6 (C-071): null — RangeError
   const round = p.round;
   const updated = { ...comrade, turn: turn2 };
   const entry = { comrade: comrade.id, order: id, kind: order.kind }; // журнал — только принятые
@@ -450,18 +455,21 @@ export function repositionOutOfTurn({ actionCaps = [] } = {}) {
  * @throws {RangeError} невалидные гранты, `testIndex`, `bonus`/`meleeBonus`
  */
 export function applicableOrders(p = {}) {
-  const grants = optionalArray(p.grants, "grants"); // B-064: null — не «пустой список»
+  p = requireRecord(p, "applicableOrders"); // Q-263 №6 (C-071): null/декорированный массив — RangeError
+  const grants = requireArray(p.grants, "grants"); // Q-263 №6 (C-071): grants обязательны — отсутствие/null/запись — RangeError
   if (p.testIndex !== undefined) isInt(p.testIndex, "testIndex", 0); // номер слота действия теста
-  const contacts = p.contacts ?? {};
-  if (!contacts || typeof contacts !== "object" || Array.isArray(contacts)) fail("contacts — объект {executor: вход inContact}");
+  const contacts = requireObject(p.contacts, "contacts"); // Q-263 №6 (C-071): contacts обязательны — запись
+  // Q-263 №6 (C-071): каждая запись контакта — запись (массив — RangeError сразу, не лениво при обращении)
+  for (const [k, c] of Object.entries(contacts)) requireObject(c, `contacts[${k}]`);
   const inContactNow = (executorId) => {
     const c = contacts[executorId];
     return c !== undefined ? inContact(c) : false; // D-112 «б»: контакт в момент теста
   };
   const fires = [];
   const frays = [];
-  for (const g of grants) {
-    if (!g || typeof g !== "object" || typeof g.kind !== "string") fail("grants: каждый грант — объект со строковым kind");
+  for (const raw of grants) {
+    const g = requireRecord(raw, "grants[]"); // Q-263 №6 (C-071): элемент — запись (декорированный массив — RangeError)
+    if (typeof g.kind !== "string") fail("grants: каждый грант — объект со строковым kind");
     if (g.kind === "fireOrder") {
       if (p.testKind !== "ranged") continue; // [Ц9]: ко всем тестам Дальнего боя
       isInt(g.afterIndex, "grant.afterIndex", 0);
@@ -478,7 +486,7 @@ export function applicableOrders(p = {}) {
   const out = { testModifiers: [], grants: frays };
   if (fires.length > 0) {
     const best = Math.max(...fires.map((g) => isInt(g.bonus, "grant.bonus", 0))); // D-123 «а»
-    const tracer = (p.tracer === true || magIsTracer(p.mag ?? null)) ? TRACER_BONUS : 0; // [Ц31], Q-161
+    const tracer = (optionalBool(p.tracer, "tracer") === true || magIsTracer(p.mag ?? null)) ? TRACER_BONUS : 0; // [Ц31], Q-161; Q-263 №6 (C-071): строка — RangeError
     out.testModifiers.push({ source: "fireOrder", value: best + tracer });
   }
   if (p.testKind === "melee" && frays.length > 0) {
@@ -498,7 +506,7 @@ export function applicableOrders(p = {}) {
  */
 export function fireOrderCount(grants) {
   if (!Array.isArray(grants)) fail("grants — массив");
-  return grants.filter((g) => g?.kind === "fireOrder").length;
+  return grants.filter((g) => requireRecord(g, "grants[]").kind === "fireOrder").length; // Q-263 №6 (C-071): элемент — запись
 }
 
 /* ───────────── п. 4: «В укрытие!» ───────────── */
@@ -517,7 +525,7 @@ export function fireOrderCount(grants) {
  */
 export function takeCoverNow(comrade, round) {
   isInt(round, "round", 1);
-  if (!comrade || typeof comrade !== "object") fail("comrade должен быть объектом");
+  requireRecord(comrade, "comrade"); // Q-263 №6 (C-071): null/декорированный массив — RangeError
   if (comrade.takeCover === true) return true; // уже действует (со следующего раунда приказа)
   if (comrade.inCover === true && comrade.takeCoverFrom !== undefined && round >= comrade.takeCoverFrom) return true;
   return false;
@@ -581,7 +589,7 @@ export function ratlingHiding(p = {}) {
  */
 export function comradeFear(p = {}) {
   isBool(p.pcPassed, "pcPassed");
-  const fearImmune = isBool(p.fearImmune ?? false, "fearImmune");
+  const fearImmune = optionalBool(p.fearImmune, "fearImmune"); // Q-263 №6 (C-071): null — RangeError (не false)
   if (fearImmune) return { acts: true, panic: false, shockRow: null }; // [Ц6]
   return { acts: p.pcPassed, panic: !p.pcPassed, shockRow: p.pcPassed ? null : "81-00" }; // [Ц5]
 }
@@ -595,8 +603,9 @@ export function comradeFear(p = {}) {
  * @throws {RangeError} очки не целые ≥ 0
  */
 export function comradeResolveRound(p = {}) {
-  const insanity = isInt(p.insanity ?? 0, "insanity", 0);
-  const corruption = isInt(p.corruption ?? 0, "corruption", 0);
+  // Q-263 №6 (C-071): insanity/corruption обязательны по JSDoc — отсутствие → RangeError (не 0)
+  const insanity = isInt(p.insanity, "insanity", 0);
+  const corruption = isInt(p.corruption, "corruption", 0);
   return { dead: insanity >= 10 || corruption >= 10 }; // D-110 «в», раздельно
 }
 
@@ -615,8 +624,9 @@ export function comradeResolveRound(p = {}) {
  * @throws {RangeError} невалидные `rounds`, `helpers`, `testMod`
  */
 export function comradeTask(p = {}) {
+  p = requireRecord(p, "comradeTask"); // Q-263 №6 (C-071): null/декорированный массив — RangeError
   const rounds = isInt(p.rounds, "rounds", 1);
-  const helpers = isInt(p.helpers ?? 0, "helpers", 0);
+  const helpers = p.helpers === undefined ? 0 : isInt(p.helpers, "helpers", 0); // Q-263 №6 (C-071): null — RangeError
   if (p.testMod !== undefined) {
     if (typeof p.testMod !== "number" || !Number.isFinite(p.testMod)) fail(`testMod должен быть числом: ${p.testMod}`);
     if (p.testMod <= 0) return { ok: false, code: "TASK_TOO_HARD" }; // [Ц14]
