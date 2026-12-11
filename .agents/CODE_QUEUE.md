@@ -91,3 +91,21 @@
 - **Решения:** D-013…D-144 — правила.
 
 Отчёт пиши строго в указанный файл.
+
+## C-065 · открыта
+- Тип: исправления по ревью кода Q-257
+- Карточка: `rules-spec/ui/OW-UI-ATTACK-SLICE.md` (п. 3.1, п. 4)
+- Снимок: `HEAD ветки аналитика на момент взятия`
+- Модуль: `system/module/automation/attack-flow.mjs`, `system/module/applications/sheets/debug-item-sheet.mjs`, `system/templates/item/debug-sheet.hbs`, `tools/lint-v14.mjs`; тесты `tests/foundry/slice-attacker.test.mjs`, `tests/foundry/slice-templates.test.mjs`, `tests/tools/lint-v14.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-11-code-review-fixes-C-065.md`
+
+### Задание
+Замечания ревью `rules-spec/digests/2026-12-11-slice-foundry-run1-fixes-78430f44.md` (Q257-1…Q257-4) и «Ответ аналитика» в нём. Q257-5 исправил аналитик — не трогай `.github/`. Пути в этой задаче заменяют шаблон из «Порядка для исполнителя».
+1. **Q257-1:** в `startAttackInner` перехват `RangeError` как «ошибки данных» — только для шагов до записи (виды `sliceView`/`weaponView`, `checkAttack`, бросок, `resolveAttack`). `item.update` шага 7 — вне этого перехвата: его исключение обрабатывается как раньше (не `OW.Slice.dataError`). Блокировка `attacksInFlight` снимается при любом исходе. Тест: `item.update` бросает `RangeError` после броска → нет `dataError`, исключение не маскируется, блокировка снята (следующая атака проходит); мутация — вернуть `item.update` под перехват → тест падает.
+2. **Q257-2:** `damageSizeChoices` — `value` строками (`"5"`, `"10"`), `selected` — строкой (`String(system.damage.s)` в контексте, например `damageSizeSelected`); тестовый `selectOptions` — по декларации v14 без неявного приведения; проверить выбор и `5`, и `10`. Сохранение не меняется (`NumberField` приводит строку из формы).
+3. **Q257-3:** `lintTemplate` разбирает `{{{…}}}`; блок без аргументов `{{#name}}` — помощник, если имя не путь контекста и не в перечне блоков ядра (`if`, `unless`, `each`, `with`) — выбери стратегию, опиши в отчёте, покрой тестом.
+4. **Q257-4:** `{{else if x}}` / `{{else unless x}}` / `{{else each …}}` — ветка, имя после `else` проверяется по перечню; явные безопасные формы в тесте: `this`, `else`, `@index`, `@last`, `@root.x`, `../x`.
+- Текущие шаблоны после изменений — без находок линтера; запись «**Код** (срез, C-065): …» — одна строка в конец «Журнала» карточки. `npm run -s check` — зелёный.
+- **Решения:** D-013…D-145 — правила.
+
+Отчёт пиши строго в указанный файл.
