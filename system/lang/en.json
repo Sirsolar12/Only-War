@@ -1,0 +1,845 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Character",
+      "npc": "NPC"
+    },
+    "Item": {
+      "weapon": "Weapon",
+      "armour": "Armour",
+      "gear": "Gear",
+      "talent": "Talent",
+      "trait": "Trait",
+      "ammo": "Ammo"
+    }
+  },
+  "OW": {
+    "Characteristic": {
+      "ws": {
+        "label": "Weapon Skill",
+        "abbr": "WS"
+      },
+      "bs": {
+        "label": "Ballistic Skill",
+        "abbr": "BS"
+      },
+      "s": {
+        "label": "Strength",
+        "abbr": "S"
+      },
+      "t": {
+        "label": "Toughness",
+        "abbr": "T"
+      },
+      "ag": {
+        "label": "Agility",
+        "abbr": "Ag"
+      },
+      "int": {
+        "label": "Intelligence",
+        "abbr": "Int"
+      },
+      "per": {
+        "label": "Perception",
+        "abbr": "Per"
+      },
+      "wp": {
+        "label": "Willpower",
+        "abbr": "WP"
+      },
+      "fel": {
+        "label": "Fellowship",
+        "abbr": "Fel"
+      }
+    },
+    "Skill": {
+      "acrobatics": {
+        "label": "Acrobatics"
+      },
+      "athletics": {
+        "label": "Athletics"
+      },
+      "awareness": {
+        "label": "Awareness"
+      },
+      "security": {
+        "label": "Security"
+      },
+      "survival": {
+        "label": "Survival"
+      },
+      "interrogation": {
+        "label": "Interrogation"
+      },
+      "forbiddenLore": {
+        "label": "Forbidden Lore"
+      },
+      "intimidate": {
+        "label": "Intimidate"
+      },
+      "command": {
+        "label": "Command"
+      },
+      "sleightOfHand": {
+        "label": "Sleight of Hand"
+      },
+      "logic": {
+        "label": "Logic"
+      },
+      "medicae": {
+        "label": "Medicae"
+      },
+      "navigate": {
+        "label": "Navigate"
+      },
+      "charm": {
+        "label": "Charm"
+      },
+      "deceive": {
+        "label": "Deceive"
+      },
+      "commonLore": {
+        "label": "Common Lore"
+      },
+      "parry": {
+        "label": "Parry"
+      },
+      "scrutiny": {
+        "label": "Scrutiny"
+      },
+      "psyniscience": {
+        "label": "Psyniscience"
+      },
+      "trade": {
+        "label": "Trade"
+      },
+      "inquiry": {
+        "label": "Inquiry"
+      },
+      "stealth": {
+        "label": "Stealth"
+      },
+      "techUse": {
+        "label": "Tech-Use"
+      },
+      "commerce": {
+        "label": "Commerce"
+      },
+      "dodge": {
+        "label": "Dodge"
+      },
+      "operate": {
+        "label": "Operate"
+      },
+      "scholasticLore": {
+        "label": "Scholastic Lore"
+      },
+      "linguistics": {
+        "label": "Linguistics"
+      }
+    },
+    "Aptitude": {
+      "general": {
+        "label": "General"
+      },
+      "ws": {
+        "label": "Weapon Skill"
+      },
+      "bs": {
+        "label": "Ballistic Skill"
+      },
+      "s": {
+        "label": "Strength"
+      },
+      "t": {
+        "label": "Toughness"
+      },
+      "ag": {
+        "label": "Agility"
+      },
+      "int": {
+        "label": "Intelligence"
+      },
+      "per": {
+        "label": "Perception"
+      },
+      "wp": {
+        "label": "Willpower"
+      },
+      "fel": {
+        "label": "Fellowship"
+      },
+      "defence": {
+        "label": "Defence"
+      },
+      "knowledge": {
+        "label": "Knowledge"
+      },
+      "finesse": {
+        "label": "Finesse"
+      },
+      "leadership": {
+        "label": "Leadership"
+      },
+      "offence": {
+        "label": "Offence"
+      },
+      "social": {
+        "label": "Social"
+      },
+      "fieldcraft": {
+        "label": "Fieldcraft"
+      },
+      "psyker": {
+        "label": "Psyker"
+      },
+      "tech": {
+        "label": "Tech"
+      }
+    },
+    "HitLocation": {
+      "head": {
+        "label": "Head"
+      },
+      "rightArm": {
+        "label": "Right Arm"
+      },
+      "leftArm": {
+        "label": "Left Arm"
+      },
+      "body": {
+        "label": "Body"
+      },
+      "rightLeg": {
+        "label": "Right Leg"
+      },
+      "leftLeg": {
+        "label": "Left Leg"
+      }
+    },
+    "DamageType": {
+      "energy": {
+        "label": "Energy",
+        "abbr": "E"
+      },
+      "explosive": {
+        "label": "Explosive",
+        "abbr": "X"
+      },
+      "impact": {
+        "label": "Impact",
+        "abbr": "I"
+      },
+      "rending": {
+        "label": "Rending",
+        "abbr": "R"
+      }
+    },
+    "WeaponClass": {
+      "melee": {
+        "label": "Melee"
+      },
+      "thrown": {
+        "label": "Thrown"
+      },
+      "pistol": {
+        "label": "Pistol"
+      },
+      "basic": {
+        "label": "Basic"
+      },
+      "heavy": {
+        "label": "Heavy"
+      },
+      "vehicle": {
+        "label": "Vehicle"
+      }
+    },
+    "Availability": {
+      "ubiquitous": {
+        "label": "Ubiquitous"
+      },
+      "abundant": {
+        "label": "Abundant"
+      },
+      "plentiful": {
+        "label": "Plentiful"
+      },
+      "common": {
+        "label": "Common"
+      },
+      "average": {
+        "label": "Average"
+      },
+      "scarce": {
+        "label": "Scarce"
+      },
+      "rare": {
+        "label": "Rare"
+      },
+      "veryRare": {
+        "label": "Very Rare"
+      },
+      "extremelyRare": {
+        "label": "Extremely Rare"
+      },
+      "nearUnique": {
+        "label": "Near Unique"
+      },
+      "unique": {
+        "label": "Unique"
+      }
+    },
+    "Craftsmanship": {
+      "poor": {
+        "label": "Poor"
+      },
+      "common": {
+        "label": "Common"
+      },
+      "good": {
+        "label": "Good"
+      },
+      "best": {
+        "label": "Best"
+      }
+    },
+    "WeaponQuality": {
+      "razorSharp": {
+        "label": "Razor Sharp"
+      },
+      "blast": {
+        "label": "Blast (X)"
+      },
+      "hallucinogenic": {
+        "label": "Hallucinogenic (X)"
+      },
+      "flexible": {
+        "label": "Flexible"
+      },
+      "unwieldy": {
+        "label": "Unwieldy"
+      },
+      "smoke": {
+        "label": "Smoking (X)"
+      },
+      "crippling": {
+        "label": "Crippling (X)"
+      },
+      "corrosive": {
+        "label": "Corrosive"
+      },
+      "lance": {
+        "label": "Lance"
+      },
+      "maximal": {
+        "label": "Maximal"
+      },
+      "melta": {
+        "label": "Melta"
+      },
+      "indirect": {
+        "label": "Indirect (X)"
+      },
+      "reliable": {
+        "label": "Reliable"
+      },
+      "unreliable": {
+        "label": "Unreliable"
+      },
+      "unbalanced": {
+        "label": "Unbalanced"
+      },
+      "defensive": {
+        "label": "Defensive"
+      },
+      "concussive": {
+        "label": "Concussive (X)"
+      },
+      "flame": {
+        "label": "Flame"
+      },
+      "ogrynProof": {
+        "label": "Ogryn-Proof"
+      },
+      "snare": {
+        "label": "Snare (X)"
+      },
+      "sanctified": {
+        "label": "Sanctified"
+      },
+      "overheats": {
+        "label": "Overheats"
+      },
+      "recharge": {
+        "label": "Recharge"
+      },
+      "primitive": {
+        "label": "Primitive (X)"
+      },
+      "proven": {
+        "label": "Proven (X)"
+      },
+      "force": {
+        "label": "Force"
+      },
+      "scatter": {
+        "label": "Scatter"
+      },
+      "tearing": {
+        "label": "Tearing"
+      },
+      "felling": {
+        "label": "Felling (X)"
+      },
+      "spray": {
+        "label": "Spray"
+      },
+      "balanced": {
+        "label": "Balanced"
+      },
+      "powerField": {
+        "label": "Power Field"
+      },
+      "twinLinked": {
+        "label": "Twin-linked"
+      },
+      "toxic": {
+        "label": "Toxic (X)"
+      },
+      "accurate": {
+        "label": "Accurate"
+      },
+      "shocking": {
+        "label": "Shocking"
+      },
+      "storm": {
+        "label": "Storm"
+      },
+      "haywire": {
+        "label": "Haywire (X)"
+      }
+    },
+    "RuleType": {
+      "modifier": {
+        "label": "Modifier"
+      },
+      "situational": {
+        "label": "Situational"
+      },
+      "note": {
+        "label": "Note"
+      }
+    },
+    "ActionType": {
+      "full": {
+        "label": "Full"
+      },
+      "half": {
+        "label": "Half"
+      },
+      "free": {
+        "label": "Free"
+      },
+      "reaction": {
+        "label": "Reaction"
+      }
+    },
+    "Difficulty": {
+      "trivial": {
+        "label": "Trivial"
+      },
+      "elementary": {
+        "label": "Elementary"
+      },
+      "simple": {
+        "label": "Simple"
+      },
+      "easy": {
+        "label": "Easy"
+      },
+      "routine": {
+        "label": "Routine"
+      },
+      "ordinary": {
+        "label": "Ordinary"
+      },
+      "challenging": {
+        "label": "Challenging"
+      },
+      "difficult": {
+        "label": "Difficult"
+      },
+      "hard": {
+        "label": "Hard"
+      },
+      "veryHard": {
+        "label": "Very Hard"
+      },
+      "arduous": {
+        "label": "Arduous"
+      },
+      "punishing": {
+        "label": "Punishing"
+      },
+      "hellish": {
+        "label": "Hellish"
+      }
+    },
+    "Actor": {
+      "Character": {
+        "FIELDS": {
+          "biography": {
+            "label": "Biography"
+          },
+          "notes": {
+            "label": "Notes"
+          }
+        }
+      },
+      "Npc": {
+        "FIELDS": {
+          "notes": {
+            "label": "Notes"
+          }
+        }
+      }
+    },
+    "Item": {
+      "Base": {
+        "FIELDS": {
+          "description": {
+            "label": "Description"
+          }
+        }
+      },
+      "Weapon": {
+        "FIELDS": {
+          "class": {
+            "label": "Class"
+          },
+          "range": {
+            "label": "Range, m"
+          },
+          "rof": {
+            "label": "Fire modes",
+            "single": {
+              "label": "Single shot"
+            },
+            "semi": {
+              "label": "Semi-auto burst"
+            },
+            "full": {
+              "label": "Full-auto burst"
+            }
+          },
+          "damage": {
+            "label": "Damage",
+            "n": {
+              "label": "Dice"
+            },
+            "s": {
+              "label": "Die"
+            },
+            "flat": {
+              "label": "Flat"
+            },
+            "type": {
+              "label": "Type"
+            }
+          },
+          "pen": {
+            "label": "Penetration"
+          },
+          "clip": {
+            "value": {
+              "label": "Rounds"
+            },
+            "max": {
+              "label": "Clip"
+            }
+          },
+          "jammed": {
+            "label": "Jammed (debug)"
+          },
+          "reload": {
+            "label": "Reload",
+            "none": {
+              "label": "None"
+            },
+            "half": {
+              "label": "Half action"
+            },
+            "full": {
+              "label": "Full action"
+            },
+            "multiFull": {
+              "label": "Multiple full actions"
+            },
+            "count": {
+              "label": "Full actions count"
+            }
+          }
+        }
+      },
+      "Armour": {
+        "FIELDS": {
+          "ap": {
+            "label": "Armour (AP)"
+          },
+          "locations": {
+            "label": "Locations"
+          },
+          "type": {
+            "label": "Type"
+          },
+          "layer": {
+            "label": "Layer"
+          },
+          "equipped": {
+            "label": "Equipped"
+          }
+        }
+      },
+      "Physical": {
+        "FIELDS": {
+          "quantity": {
+            "label": "Quantity"
+          },
+          "weight": {
+            "label": "Weight, kg"
+          },
+          "availability": {
+            "label": "Availability"
+          },
+          "craftsmanship": {
+            "label": "Craftsmanship"
+          },
+          "equipped": {
+            "label": "Equipped"
+          }
+        }
+      },
+      "Ammo": {
+        "FIELDS": {
+          "catalogId": {
+            "label": "Special ammo (Table 6-15)"
+          },
+          "catalogIdNone": {
+            "label": "Common"
+          }
+        }
+      },
+      "Talent": {
+        "FIELDS": {
+          "tier": {
+            "label": "Tier"
+          },
+          "aptitudes": {
+            "label": "Aptitudes (exactly 2)"
+          },
+          "prerequisites": {
+            "label": "Prerequisites"
+          },
+          "specialization": {
+            "label": "Specialization"
+          },
+          "stackable": {
+            "label": "Stackable"
+          }
+        }
+      },
+      "Trait": {
+        "FIELDS": {
+          "category": {
+            "label": "Category"
+          },
+          "value": {
+            "label": "Value (X)"
+          }
+        },
+        "CATEGORY": {
+          "creature": {
+            "label": "Creature"
+          },
+          "regiment": {
+            "label": "Regiment"
+          },
+          "vehicle": {
+            "label": "Vehicle"
+          }
+        }
+      },
+      "Gear": {
+        "FIELDS": {
+          "description": {
+            "label": "Description"
+          }
+        }
+      }
+    },
+    "Setting": {
+      "systemMigrationVersion": {
+        "name": "Data migration version"
+      },
+      "righteousFuryScope": {
+        "name": "Righteous Fury",
+        "hint": "Who triggers Righteous Fury: all attackers — or only player characters and important/named NPCs (D-035).",
+        "all": "All attackers",
+        "pcAndNamed": "PCs and important NPCs only"
+      }
+    },
+    "Notify": {
+      "Ready": "Only War system loaded (version {version})."
+    },
+    "Slice": {
+      "attackTitle": "Attack",
+      "attack": "Attack",
+      "cancel": "Cancel",
+      "noSingleTarget": "Select exactly one target — a character or NPC actor, not the attacker itself.",
+      "noActions": "This weapon has no attack actions in the slice.",
+      "newWeapon": "New weapon",
+      "newArmour": "New armour",
+      "open": "Open",
+      "delete": "Delete",
+      "reloadDebug": "Reload (debug)",
+      "profile": "{n}d{s}+{flat} {type}, R {range}, Pen {pen}",
+      "clip": "clip {value}/{max}",
+      "armourLine": "AP {ap}, {type} ({locations})",
+      "action": {
+        "standardAttack": "Standard Attack",
+        "semiAuto": "Semi-Auto Burst",
+        "fullAuto": "Full Auto Burst"
+      },
+      "code": {
+        "MODE": "The weapon has no such fire mode.",
+        "JAMMED": "The weapon is jammed — clear it first (GM debug operation).",
+        "NOT_ENGAGED": "A melee attack requires a target in engagement (or adjacent and unconscious).",
+        "ENGAGED_RANGED": "While engaged, only pistols can be fired.",
+        "OUT_OF_RANGE": "The target is out of range (more than 4 × range).",
+        "NO_AMMO": "Not enough rounds in the clip for this fire mode.",
+        "REQUIREMENT": "Action unavailable: a full-auto burst with heavy weapons requires bracing."
+      },
+      "source": {
+        "action": "action",
+        "aim": "aim",
+        "heavyUnbraced": "heavy unbraced",
+        "range": "range",
+        "size": "target size",
+        "fatigue": "fatigue",
+        "other": "other"
+      },
+      "sheet": {
+        "actorLabel": "Only War: debug actor sheet",
+        "itemLabel": "Only War: debug item sheet",
+        "characteristics": "Characteristics",
+        "other": "Wounds, fatigue, size, skills",
+        "weapons": "Weapons",
+        "armour": "Armour",
+        "characterExtras": "Phase 1 — character"
+      },
+      "field": {
+        "name": "Name",
+        "base": "Base",
+        "advance": "Advance",
+        "modifier": "Modif.",
+        "unnatural": "Unnat.",
+        "total": "Total",
+        "bonus": "Bonus",
+        "woundsMax": "Wounds (max)",
+        "woundsDamage": "Wounds (damage)",
+        "woundsCrit": "Critical damage",
+        "fatigue": "Fatigue",
+        "size": "Size",
+        "dodge": "Dodge",
+        "parry": "Parry",
+        "named": "Important NPC",
+        "jammedDebug": "Jammed (debug)",
+        "equipped": "Equipped",
+        "experienceTotal": "Experience (total)",
+        "experienceSpent": "Experience (spent)",
+        "fateMax": "Fate (maximum)",
+        "fateValue": "Fate (permanent)",
+        "insanity": "Insanity (phase 10)",
+        "corruption": "Corruption (phase 10)",
+        "aptitudes": "Aptitudes",
+        "npcArmour": "Statblock AP by zone (D-147)"
+      },
+      "input": {
+        "action": "Action",
+        "distance": "Distance, m",
+        "aim": "Aim",
+        "braced": "Braced (heavy weapon)",
+        "engagedWithTarget": "Engaged with target",
+        "engagedOther": "Engaged with another enemy",
+        "otherModifier": "Other modifier"
+      },
+      "card": {
+        "title": "Attack",
+        "modifiers": "Test modifiers",
+        "capped": "±60 cap reached",
+        "test": "Test",
+        "target": "Target",
+        "roll": "roll",
+        "success": "success",
+        "failure": "failure",
+        "dos": "degrees of success",
+        "dof": "degrees of failure",
+        "jammed": "Jammed!",
+        "hits": "Hits",
+        "hit": "Hit {n}",
+        "noHits": "No hits",
+        "failed": "Defence failed after wounds were recorded — check the wounds."
+      },
+      "defence": {
+        "dodge": "Dodge",
+        "parry": "Parry",
+        "take": "Take the hit",
+        "parryChoose": "Choose a weapon to parry with",
+        "sideHint": "Switch hit location side"
+      },
+      "evasionBlock": {
+        "title": "Evasion",
+        "skill": "Skill",
+        "negated": "Hits negated"
+      },
+      "damage": {
+        "title": "Damage",
+        "wounds": "wounds {before} → {after}, critical damage {crit}",
+        "dice": "Dice",
+        "d10": "d10: {face}",
+        "replaced": "replaced",
+        "raw": "raw damage",
+        "pen": "Pen",
+        "tb": "TB",
+        "dealt": "total",
+        "fury": "Righteous Fury! Recorded: {write}",
+        "critAdded": "Critical damage",
+        "manual": "The GM applies the effects manually.",
+        "undo": "Undo"
+      },
+      "noActiveGM": "No active GM — defence is unavailable.",
+      "defenceError": "Defence handling failed; the card state was restored.",
+      "undoBlocked": "The target's wounds changed after this damage — undo is impossible.",
+      "notOwner": "Only the actor's owner may attack.",
+      "defenceFailed": "Defence failed after wounds were recorded — check the target's wounds.",
+      "undoUpdateError": "Wounds were reverted, but the damage card could not be updated.",
+      "attackError": "Attack aborted: message was not created. Ammo was already spent — fix the clip on the sheet.",
+      "dataError": "Data error: {message}"
+    },
+    "ArmourType": {
+      "primitive": {
+        "label": "Primitive"
+      },
+      "flak": {
+        "label": "Flak"
+      },
+      "carapace": {
+        "label": "Carapace"
+      },
+      "other": {
+        "label": "Other"
+      }
+    }
+  }
+}

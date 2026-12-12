@@ -1,0 +1,119 @@
+{{!-- Отладочный лист актёра (OW-UI-ATTACK-SLICE п. 4): общий для character и npc --}}
+<div class="only-war ow-debug-actor">
+  <label>{{localize "OW.Slice.field.name"}}<input type="text" name="name" value="{{docName}}" required></label>
+  <h3>{{localize "OW.Slice.sheet.characteristics"}}</h3>
+  <table class="ow-characteristics">
+    <thead>
+      <tr>
+        <th></th>
+        <th>{{localize "OW.Slice.field.base"}}</th>
+        <th>{{localize "OW.Slice.field.advance"}}</th>
+        <th>{{localize "OW.Slice.field.modifier"}}</th>
+        <th>{{localize "OW.Slice.field.unnatural"}}</th>
+        <th>{{localize "OW.Slice.field.total"}}</th>
+        <th>{{localize "OW.Slice.field.bonus"}}</th>
+      </tr>
+    </thead>
+    <tbody>
+      {{#each charKeys as |key|}}
+      <tr>
+        <th>{{localize (concat "OW.Characteristic." key ".abbr")}}</th>
+        {{#with (lookup ../characteristics key) as |c|}}
+        <td><input type="number" name="system.characteristics.{{key}}.base" value="{{c.base}}" min="0" max="100"></td>
+        <td><input type="number" name="system.characteristics.{{key}}.advance" value="{{c.advance}}" min="0" max="4"></td>
+        <td><input type="number" name="system.characteristics.{{key}}.modifier" value="{{c.modifier}}"></td>
+        <td><input type="number" name="system.characteristics.{{key}}.unnatural" value="{{c.unnatural}}" min="0"></td>
+        <td>{{c.total}}</td>
+        <td>{{c.bonus}}</td>
+        {{/with}}
+      </tr>
+      {{/each}}
+    </tbody>
+  </table>
+
+  <h3>{{localize "OW.Slice.sheet.other"}}</h3>
+  <div class="ow-grid">
+    <label>{{localize "OW.Slice.field.woundsMax"}}<input type="number" name="system.wounds.max" value="{{wounds.max}}" min="0"></label>
+    <label>{{localize "OW.Slice.field.woundsDamage"}}<input type="number" name="system.wounds.damage" value="{{wounds.damage}}" min="0"></label>
+    <label>{{localize "OW.Slice.field.woundsCrit"}}<input type="number" name="system.wounds.crit" value="{{wounds.crit}}" min="0"></label>
+    <label>{{localize "OW.Slice.field.fatigue"}}<input type="number" name="system.fatigue" value="{{fatigue}}" min="0"></label>
+    <label>{{localize "OW.Slice.field.size"}}<input type="number" name="system.size" value="{{size}}" min="1" max="10"></label>
+    <label>{{localize "OW.Slice.field.dodge"}}<input type="number" name="system.skills.dodge.rank" value="{{skills.dodge.rank}}" min="0" max="4"></label>
+    <label>{{localize "OW.Slice.field.parry"}}<input type="number" name="system.skills.parry.rank" value="{{skills.parry.rank}}" min="0" max="4"></label>
+    {{#if isNpc}}
+    <label class="ow-checkbox"><input type="checkbox" name="system.named" {{checked named}}> {{localize "OW.Slice.field.named"}}</label>
+    {{/if}}
+  </div>
+
+  {{#if isCharacter}}
+  {{!-- OW-DATA-ACTOR п. 3: минимальные поля фазы 1 (temporary судьбы и правила — фазы 2/10) --}}
+  <h3>{{localize "OW.Slice.sheet.characterExtras"}}</h3>
+  <div class="ow-grid">
+    <label>{{localize "OW.Slice.field.experienceTotal"}}<input type="number" name="system.experience.total" value="{{experience.total}}" min="0"></label>
+    <label>{{localize "OW.Slice.field.experienceSpent"}}<input type="number" name="system.experience.spent" value="{{experience.spent}}" min="0"></label>
+    <label>{{localize "OW.Slice.field.fateMax"}}<input type="number" name="system.fate.max" value="{{fate.max}}" min="0" max="5"></label>
+    <label>{{localize "OW.Slice.field.fateValue"}}<input type="number" name="system.fate.value" value="{{fate.value}}" min="0"></label>
+    <label>{{localize "OW.Slice.field.insanity"}}<input type="number" name="system.insanity" value="{{insanity}}" min="0"></label>
+    <label>{{localize "OW.Slice.field.corruption"}}<input type="number" name="system.corruption" value="{{corruption}}" min="0"></label>
+  </div>
+  <fieldset>
+    <legend>{{localize "OW.Slice.field.aptitudes"}}</legend>
+    {{!-- PITFALLS §5: SetField — элемент ядра <multi-checkbox> отдаёт форме массив значений;
+         признак «входит» готовит _prepareContext (помощника contains в v14 нет). --}}
+    <multi-checkbox name="system.aptitudes">
+      {{#each aptitudeChoices as |c|}}
+      <option value="{{c.id}}" {{#if c.checked}}selected{{/if}}>{{c.label}}</option>
+      {{/each}}
+    </multi-checkbox>
+  </fieldset>
+  {{/if}}
+
+  {{#if isNpc}}
+  {{!-- OW-DATA-ACTOR п. 4: ОБ статблока по зонам (D-147); псевдодоспех строит armourPieces() --}}
+  <fieldset>
+    <legend>{{localize "OW.Slice.field.npcArmour"}}</legend>
+    {{#each npcArmour as |z|}}
+    <label>{{z.label}}<input type="number" name="system.armour.{{z.id}}" value="{{z.value}}" min="0"></label>
+    {{/each}}
+  </fieldset>
+  {{/if}}
+
+  <h3>{{localize "OW.Slice.sheet.weapons"}}</h3>
+  <ul class="ow-items">
+    {{#each weapons as |w|}}
+    <li>
+      <span class="ow-profile">{{w.name}}: {{localize "OW.Slice.profile" n=w.damage.n s=w.damage.s flat=w.damage.flat type=(localize (concat "OW.DamageType." w.damage.type ".label")) range=w.range pen=w.pen}}</span>
+      <span class="ow-clip">{{localize "OW.Slice.clip" value=w.clip.value max=w.clip.max}}</span>
+      {{#if ../isGM}}
+      {{!-- Осечка — ручная отладочная операция Мастера (⚙️ A7), не поле формы (F-11) --}}
+      <label class="ow-checkbox"><input type="checkbox" data-action="toggleJammed" data-item-id="{{w.id}}" {{checked w.jammed}}> {{localize "OW.Slice.field.jammedDebug"}}</label>
+      {{/if}}
+      <button type="button" data-action="attack" data-item-id="{{w.id}}">{{localize "OW.Slice.attack"}}</button>
+      {{#if ../isGM}}
+      {{!-- Перезарядить — ручная отладочная операция Мастера (⚙️ A8, F-11) --}}
+      <button type="button" data-action="reload" data-item-id="{{w.id}}">{{localize "OW.Slice.reloadDebug"}}</button>
+      {{/if}}
+      <button type="button" data-action="openItem" data-item-id="{{w.id}}">{{localize "OW.Slice.open"}}</button>
+      <button type="button" data-action="deleteItem" data-item-id="{{w.id}}">{{localize "OW.Slice.delete"}}</button>
+    </li>
+    {{/each}}
+  </ul>
+  <div class="ow-actions-row">
+    <button type="button" data-action="newWeapon">{{localize "OW.Slice.newWeapon"}}</button>
+  </div>
+
+  <h3>{{localize "OW.Slice.sheet.armour"}}</h3>
+  <ul class="ow-items">
+    {{#each armour as |a|}}
+    <li>
+      <span>{{a.name}}: {{localize "OW.Slice.armourLine" ap=a.ap type=(localize (concat "OW.ArmourType." a.type ".label")) locations=a.locationsLine}}</span>
+      <label class="ow-checkbox"><input type="checkbox" data-action="toggleEquipped" data-item-id="{{a.id}}" {{checked a.equipped}}> {{localize "OW.Slice.field.equipped"}}</label>
+      <button type="button" data-action="openItem" data-item-id="{{a.id}}">{{localize "OW.Slice.open"}}</button>
+      <button type="button" data-action="deleteItem" data-item-id="{{a.id}}">{{localize "OW.Slice.delete"}}</button>
+    </li>
+    {{/each}}
+  </ul>
+  <div class="ow-actions-row">
+    <button type="button" data-action="newArmour">{{localize "OW.Slice.newArmour"}}</button>
+  </div>
+</div>

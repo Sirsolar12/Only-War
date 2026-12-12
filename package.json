@@ -1,0 +1,29 @@
+{
+  "name": "only-war-foundry",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Only War (Warhammer 40,000 Roleplay) для Foundry VTT v14: система, правила для ИИ-агентов, хранилища правил",
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "lint": "eslint system tools tests && node tools/lint-v14.mjs",
+    "test": "node --test \"tests/**/*.test.mjs\"",
+    "i18n:check": "node tools/i18n-check.mjs",
+    "rules:check": "node tools/rules/check-rules.mjs",
+    "rules:coverage": "node tools/rules/check-rules.mjs --coverage",
+    "tables:build": "node tools/rules/extract-tables.mjs",
+    "tables:check": "node tools/rules/extract-tables.mjs --check",
+    "check": "npm run lint && npm test && npm run i18n:check && npm run rules:check && npm run tables:check",
+    "pack": "node tools/packs.mjs pack",
+    "unpack": "node tools/packs.mjs unpack"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@foundryvtt/foundryvtt-cli": "^3.0.5",
+    "eslint": "^10.16.0",
+    "globals": "^17.15.0",
+    "handlebars": "^4.7.10"
+  }
+}

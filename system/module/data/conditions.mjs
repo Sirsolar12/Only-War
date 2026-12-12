@@ -1,0 +1,792 @@
+/**
+ * OW-COMBAT-CONDITIONS — состояния персонажа: кровотечение, слепота/глухота, бесполезные конечности
+ * и риск их потери, ампутация, падение, удушье, вакуум, потеря сознания (карточка
+ * `rules-spec/08-combat/OW-COMBAT-CONDITIONS.md`, снимок 5711117). Экземпляры эффектов создаёт
+ * `OW-COMBAT-CRITICAL` (`critical-effects.mjs`, `crit-rows.mjs` — `critRowEffects` с
+ * `origin.applicationId`); здесь — что состояния делают и как снимаются. Урон состояний маршрутизируется
+ * по `OW-COMBAT-CRITICAL` п. 0 (`wounds.mjs` splitDamage, `critical.mjs` critTable), броня состояний
+ * (падение — «никакая, БВ вычитается»; вакуум — «ни броня, ни БВ») учитывается здесь. Огонь —
+ * `OW-COMBAT-FIRE` (вход вызывающей стороны). Все функции чистые; ошибки данных — `RangeError`.
+ */
+import { testTarget } from "../dice/modifiers.mjs";
+import { resolveRolledTest, resolveForcedTest } from "../dice/auto.mjs";
+import { d5FromD10, splitDamage, assertWounds } from "./wounds.mjs";
+import { critIncrement, critTable } from "./critical.mjs";
+import { critRowEffects } from "./crit-rows.mjs";
+import { skillTestTarget } from "./skills.mjs";
+import { applyFatigue } from "./fatigue.mjs";
+import { zoneForNumber } from "./hit-location.mjs";
+import { characteristicBonus } from "./characteristics.mjs";
+import { requireRecord, requireArray, optionalObject, optionalArray } from "./validate.mjs";
+
+const fail = (msg) => { throw new RangeError(msg); };
+const intGE = (v, name, min = 0) => {
+  if (!Number.isInteger(v) || v < min) fail(`${name}: ${v} — целое ≥ ${min}`);
+  return v;
+};
+const numGE = (v, name, min = 0) => {
+  if (typeof v !== "number" || !Number.isFinite(v) || v < min) fail(`${name}: ${v} — число ≥ ${min}`);
+  return v;
+};
+const num = (v, name) => {
+  if (typeof v !== "number" || !Number.isFinite(v)) fail(`${name}: ${v} — конечное число (отсчёт часов: раунды/минуты)`);
+  return v;
+};
+const int100 = (v, name) => {
+  intGE(v, name, 1);
+  if (v > 100) fail(`${name}: ${v} — целое 1–100`);
+  return v;
+};
+const d10face = (v, name) => intGE(v, name, 1) > 10 ? fail(`${name}: ${v} — грань к10 1–10`) : v;
+const optBool = (v, name) => {
+  if (v !== undefined && typeof v !== "boolean") fail(`${name}: ${v} — требуется boolean`);
+  return v === true;
+};
+
+/* ───────────── п. 0: иммунитеты ───────────── */
+
+/**
+ * Иммунитет к состоянию (п. 0): `immune[]` — из особенностей, мутаций, снаряжения
+ * (`breath` — «Машина»/«Неумирающее», `vacuum` — то же, `bleeding` — мутация).
+ * @rule OW-COMBAT-CONDITIONS
+ * @internal
+ * @param {string[]} immune
+ * @param {string} kind
+ * @returns {boolean}
+ */
+function hasImmunity(immune, kind) {
+  if (!Array.isArray(immune)) fail("immune: требуется массив");
+  return immune.includes(kind);
+}
+
+/* ───────────── п. 1: кровотечение ───────────── */
+
+/**
+ * Остановка кровотечения (п. 1.1–1.2, D-106 «а»/«б»): тест «Медики» — самопомощь (своё ход,
+ * без затраты действия, в сознании): −10, если других действий в ходу не было, −30, если были;
+ * помощь другого (полное действие, в контакте): −10. Перевязочный пакет +30 и прочие модификаторы —
+ * `modifiers` вызывающей стороны. Успех → `stopBleeding` (п. 1.3: снимаются все экземпляры —
+ * `stopAllBleeding`). Предел ±60 — D-016.
+ * @rule OW-COMBAT-CONDITIONS
+ * @see Only War — Книга правил/08 Бой/Состояния/Кровотечение.md — с. 256: трудный (−10) / очень сложный (−30) тест
+ * @param {{characteristic: number, rank?: number, modifiers?: number[], roll: number,
+ *   self?: boolean, acted?: boolean}} ctx
+ * @returns {{target: number, success: boolean, dos: number, dof: number, stopBleeding: boolean}}
+ * @throws {RangeError} вход не по контракту
+ */
+export function bleedingHelp(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  const { characteristic, roll, self, acted } = ctx;
+  intGE(characteristic, "characteristic");
+  int100(roll, "roll");
+  const rank0 = ctx.rank === undefined ? 1 : intGE(ctx.rank, "rank", 0);
+  if (rank0 > 4) fail(`rank: ${rank0} — целое 0–4`);
+  const mods = [...optionalArray(ctx.modifiers, "ctx.modifiers")];
+  if (self === true) mods.push(acted === true ? -30 : -10); // [Ц1], D-106 «а»
+  else mods.push(-10); // D-106 «б»
+  const target = skillTestTarget(characteristic, rank0, mods).target;
+  const test = resolveRolledTest(roll, target);
+  return { target, success: test.success, dos: test.dos, dof: test.dof, stopBleeding: test.success };
+}
+
+/**
+ * Бросок смерти от кровотечения (п. 1.4, D-106 «а»): в конце хода пострадавшего, если кровотечение
+ * не остановлено, к100; 01–10 → смерть (`OW-COMBAT-CRITICAL` п. 7). «Крепкий орешек» [Ц3]: два к100,
+ * смерть — только если оба 01–10. Один бросок в раунд независимо от числа экземпляров;
+ * `skipBleedRoll` (приказ полевых хирургеонов) — броска нет.
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{rolls?: number[], dieHard?: boolean, skipBleedRoll?: boolean}} ctx
+ * @returns {{rolled: boolean, died: boolean}}
+ * @throws {RangeError} броски не к100; «Крепкий орешек» без двух бросков
+ */
+export function bleedingDeathRoll(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  if (ctx.skipBleedRoll === true) return { rolled: false, died: false };
+  const rolls = ctx.rolls;
+  if (!Array.isArray(rolls) || rolls.length === 0) fail("rolls: непустой массив бросков к100");
+  for (const [i, r] of rolls.entries()) int100(r, `rolls[${i}]`);
+  const dieHard = optBool(ctx.dieHard, "dieHard");
+  if (dieHard && rolls.length !== 2) fail("dieHard: нужны два броска («Крепкий орешек») [Ц3]");
+  const died = dieHard ? rolls.every((r) => r <= 10) : rolls.some((r) => r <= 10);
+  return { rolled: true, died };
+}
+
+/* ───────────── п. 4.1: экземпляры bleeding и недублирование ───────────── */
+
+/**
+ * Наложение кровотечения с недублированием (п. 4.1, ревью Q-138/Q-141/Q-145): `effect` — наложенный
+ * эффект `{ kind: 'bleeding', source?, origin? }` (для прямой ампутации — `bleedingOfEffect`).
+ * Иммунитет `bleeding` (п. 0) — не накладывается. Эффект с крит-происхождением (`origin.applicationId`)
+ * не создаёт экземпляра, если в момент наложения действует bleeding с тем же `origin.applicationId`
+ * (конкретное применение строки; ампутационное и явное bleeding строки, в любом порядке; surgical —
+ * с origin исходной строки); иначе — новый независимый экземпляр. Без крит-происхождения (психосила,
+ * москиты, «Кровопийца») — всегда новый экземпляр. `instances` — список действующих экземпляров.
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{instances?: object[], effect: object, immune?: string[]}} ctx
+ * @returns {{instances: object[], applied: boolean}}
+ * @throws {RangeError} `effect` не bleeding; экземпляры не массив
+ */
+export function applyBleeding(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  const { effect } = ctx;
+  if (!effect || effect.kind !== "bleeding") fail(`effect: kind должен быть bleeding: ${effect?.kind}`);
+  const instances = optionalArray(ctx.instances, "ctx.instances");
+  if (!Array.isArray(optionalArray(ctx.instances, "ctx.instances"))) fail("instances: требуется массив");
+  if (hasImmunity(optionalArray(ctx.immune, "ctx.immune"), "bleeding")) return { instances, applied: false }; // п. 0
+  const appId = effect.origin?.applicationId;
+  if (appId !== undefined && instances.some((i) => i?.origin?.applicationId === appId)) {
+    return { instances, applied: false }; // то же применение строки — дубля нет
+  }
+  instances.push(effect);
+  return { instances, applied: true };
+}
+
+/**
+ * Кровотечение от потери части (п. 4.1): bleeding эффекта строки, наложившей потерю
+ * (`amputation`/`limbLossProcedure` — тот же `origin`).
+ * @rule OW-COMBAT-CONDITIONS
+ * @internal
+ * @param {{kind: string, source?: string, origin?: object}} effect
+ * @returns {{kind: 'bleeding', source: string, origin?: object}}
+ */
+export function bleedingOfEffect(effect) {
+  effect = requireRecord(effect, "effect"); // Q-263 (C-068): null/массив — RangeError
+  return { kind: "bleeding", source: effect.source ?? "crit", ...(effect.origin ? { origin: effect.origin } : {}) };
+}
+
+/**
+ * Остановка кровотечения (п. 1.3): снимаются все экземпляры (одно состояние — одна перевязка).
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {object[]} instances
+ * @returns {object[]} пустой список
+ * @throws {RangeError} экземпляры не массив
+ */
+export function stopAllBleeding(instances) {
+  requireArray(instances, "instances"); // Q-263 (C-068): null/запись — RangeError
+  return [];
+}
+
+/* ───────────── п. 2: слепота и глухота ───────────── */
+
+/**
+ * Слепота (п. 2, [Ц4]): тесты ДБ и тесты с тегом `sightBased` — автопровал без броска
+ * (`OW-CORE-AUTO-SUCCESS-FAILURE`); ББ и `sightAided` — −30, с «Боем вслепую» [Ц23] (D-130 «в»,
+ * B-039) при атаке оружием ближнего боя — ополовиненное с округлением вверх **−15** (`blindFighting`
+ * и `meleeAttack` — bool; «Парирование» и прочие тесты ББ — по-прежнему −30, кейс 2g). Штраф темноты
+ * к слепому не применяется (D-131 «б» — `self.blind` в CIRCUMSTANCES п. 4.3, кейс 2h). Тег — от карточки умения.
+ * Оба входа `blindFighting` / `meleeAttack` необязательны (по умолчанию `false`); заданное
+ * не-boolean значение (в т. ч. `null`) — `RangeError`, как у `self.blind` (B-057, кейс 2i).
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{kind?: 'melee'|'ranged'|null, tag?: 'sightBased'|'sightAided'|null, base: number,
+ *   blindFighting?: boolean, meleeAttack?: boolean}} ctx
+ * @returns {{autoFail: boolean, target?: number, test?: object}}
+ * @throws {RangeError} `base` не целое ≥ 0; `blindFighting`/`meleeAttack` заданы и не boolean
+ */
+export function blindnessTest(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  const { kind, tag } = ctx;
+  intGE(ctx.base, "base");
+  for (const [name, v] of [["blindFighting", ctx.blindFighting], ["meleeAttack", ctx.meleeAttack]]) {
+    if (v !== undefined && typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`);
+  }
+  const autoFail = kind === "ranged" || tag === "sightBased";
+  if (autoFail) return { autoFail: true, test: resolveForcedTest({ success: false }) };
+  // «Бой вслепую» [Ц23] (D-130 «в», B-039): только атака оружием ближнего боя (meleeAttack —
+  // не «Парирование» и не прочие тесты ББ) — −30 ополовинивается с округлением вверх: −15 (2g)
+  const mod = ctx.blindFighting === true && ctx.meleeAttack === true ? -15 : -30;
+  return { autoFail: false, target: testTarget(ctx.base, [mod]).target }; // [Ц4]
+}
+
+/**
+ * Глухота (п. 2, [Ц5]): тесты с тегом `hearingBased` — автопровал; остальное — без изменений.
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{tag?: 'hearingBased'|null}} ctx
+ * @returns {{autoFail: boolean, test?: object}}
+ */
+export function deafnessTest(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  if (ctx.tag === "hearingBased") return { autoFail: true, test: resolveForcedTest({ success: false }) };
+  return { autoFail: false };
+}
+
+/* ───────────── п. 3: бесполезная конечность и риск потери ───────────── */
+
+const PART_BY_LIMB = { rightArm: "arm", leftArm: "arm", rightLeg: "leg", leftLeg: "leg" };
+
+/**
+ * Часть конечности по умолчанию: вся конечность зоны (`arm`/`leg`) — когда строка не задаёт `part`.
+ * @rule OW-COMBAT-CONDITIONS
+ * @internal
+ */
+function defaultPart(limb) {
+  const p = PART_BY_LIMB[limb];
+  if (!p) fail(`limb: ${limb} — конечность зоны (rightArm|leftArm|rightLeg|leftLeg)`);
+  return p;
+}
+
+function assertEffect(effect) {
+  if (!effect || typeof effect !== "object" || effect.kind !== "limbLossTest") {
+    fail("effect: эффект limbLossTest строки крита");
+  }
+  if (effect.limb === undefined) fail("effect.limb: конечность зоны обязательна");
+}
+
+/**
+ * Тест потери конечности (`limbLossTest`, п. 3, D-084 «б», [Ц6]): Выносливость + `effect.mod`
+ * + бонусы (`bonuses`: помощь персонажа с «Медикой» +20, «Мастер-хирургеон» +20), предел ±60 (D-016).
+ * Успех → `limbUseless { limb, part, duration: weeks(1к5+1) }` (часть — та, которую проверяли, или
+ * вся конечность зоны) + `onSuccess` строки. Провал → `limbLossProcedure { limb, part }` (операция).
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{effect: object, toughness: number, modifiers?: number[], roll: number, weeksD10?: number}} ctx
+ * @returns {{outcome: 'limbUseless'|'limbLossProcedure', instance?: object, procedure?: object, onSuccess?: object[], target: number}}
+ * @throws {RangeError} эффект не по контракту; `weeksD10` не грань к10 при успехе
+ */
+export function limbLossResolve(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  const { effect } = ctx;
+  assertEffect(effect);
+  intGE(ctx.toughness, "toughness");
+  int100(ctx.roll, "roll");
+  const mods = [effect.mod ?? 0, ...optionalArray(ctx.modifiers, "ctx.modifiers")];
+  const target = testTarget(ctx.toughness, mods).target;
+  const test = resolveRolledTest(ctx.roll, target);
+  const part = effect.part ?? defaultPart(effect.limb);
+  if (test.success) {
+    const weeksD10 = ctx.weeksD10 === undefined ? fail("weeksD10: грань к10 для 1к5+1 недель") : d10face(ctx.weeksD10, "weeksD10");
+    return {
+      outcome: "limbUseless",
+      target,
+      instance: {
+        kind: "limbUseless", limb: effect.limb, part, duration: { weeks: d5FromD10(weeksD10) + 1 }, // [Ц6]
+        ...(effect.origin ? { origin: effect.origin } : {}),
+      },
+      onSuccess: effect.onSuccess ?? [],
+    };
+  }
+  return {
+    outcome: "limbLossProcedure",
+    target,
+    procedure: {
+      kind: "limbLossProcedure", limb: effect.limb, part,
+      ...(effect.origin ? { origin: effect.origin } : {}),
+    },
+  };
+}
+
+/**
+ * Штрафы отсутствующей (бесполезной) части на время эффекта (п. 3, ревью Q-109) — строка `part`
+ * таблицы п. 4: `hand` → щит можно примотать; `arm` → нельзя; `foot` → «Уклонение» доступно;
+ * `leg` → недоступно. Скорость — ÷2 вверх ([Ц12]). Держать предметы бесполезной частью нельзя.
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{part: 'hand'|'arm'|'foot'|'leg', dominantHand?: boolean, halfMove?: number}} ctx
+ * @returns {{twoHandsTests?: number, twoHandedWeapon?: boolean, strapShield?: boolean, wsPenalty?: number,
+ *   halfMove?: number, moveActions?: number, mobilityTests?: number, evasion?: boolean}}
+ * @throws {RangeError} `part` вне множества; `halfMove` не число ≥ 0 для foot/leg
+ */
+export function uselessLimbPenalties(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  const { part } = ctx;
+  if (!["hand", "arm", "foot", "leg"].includes(part)) fail(`part: ${part} вне hand|arm|foot|leg`);
+  const dominant = optBool(ctx.dominantHand, "dominantHand");
+  if (part === "hand" || part === "arm") {
+    return {
+      twoHandsTests: -20, // [Ц9]
+      twoHandedWeapon: false,
+      strapShield: part === "hand", // [Ц9] против [Ц10]
+      ...(dominant ? { wsPenalty: -20 } : {}),
+    };
+  }
+  const halfMove = numGE(ctx.halfMove, "halfMove");
+  const base = { halfMove: Math.ceil(halfMove / 2), moveActions: -20, mobilityTests: -20 }; // [Ц12]
+  return part === "foot" ? { ...base, evasion: true } : { ...base, evasion: false }; // [Ц12] против [Ц13]
+}
+
+/* ───────────── п. 3 / п. 4: операция и ампутация ───────────── */
+
+function assertProcedure(effect) {
+  if (!effect || typeof effect !== "object" || effect.kind !== "limbLossProcedure") {
+    fail("effect: эффект limbLossProcedure (п. 3)");
+  }
+  if (effect.limb === undefined) fail("effect.limb: конечность зоны обязательна");
+}
+
+/**
+ * Операция (п. 3, шаги 1–4; D-114 «е», D-106 «ж», ревью Q-131): без медика — откладывается
+ * (`limbUseless {…, duration: 'untilSurgery'}`, D-114 «е»). С медиком — полное действие [Ц7],
+ * тест «Медики» −10 [Ц6], предел ±60. Успех → `amputation { part, surgical: true }`; провал →
+ * ампутация **и** 1к10 режущего без брони и БВ в конечность [Ц6] (D-106 «ж») → `OW-COMBAT-CRITICAL`
+ * п. 0: излишек — Таблица режущих критов этой конечности (`applicationId` — новое применение,
+ * `critRowEffects`); праведного гнева нет (не атака). Если пациент жив после урона — шаг 4: один раз
+ * bleeding с `origin` строки, создавшей операцию (недублирование — п. 4.1); умер — ничего.
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{effect: object, instances?: object[], immune?: string[],
+ *   medic?: {characteristic: number, rank?: number, modifiers?: number[]}, roll?: number,
+ *   damageD10?: number, wounds?: object, applicationId?: string}} ctx
+ * @returns {object} отложенная операция или результат шагов 1–4 (см. описание)
+ * @throws {RangeError} эффект/вход не по контракту; ранение не по форме; `applicationId` без медика при провале
+ */
+export function limbLossProcedure(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  const { effect } = ctx;
+  assertProcedure(effect);
+  const part = effect.part ?? defaultPart(effect.limb);
+  if (!ctx.medic) { // D-114 «е»: операция откладывается
+    return {
+      deferred: true,
+      limbUseless: {
+        kind: "limbUseless", limb: effect.limb, part, duration: "untilSurgery",
+        ...(effect.origin ? { origin: effect.origin } : {}),
+      },
+      instances: optionalArray(ctx.instances, "ctx.instances"), // ампутации и нового кровотечения пока нет
+    };
+  }
+  int100(ctx.roll, "roll");
+  const medic = ctx.medic;
+  intGE(medic.characteristic, "medic.characteristic");
+  const rank = medic.rank === undefined ? 1 : intGE(medic.rank, "medic.rank", 0);
+  if (rank > 4) fail(`medic.rank: ${rank} — целое 0–4`);
+  const target = skillTestTarget(medic.characteristic, rank, [-10, ...optionalArray(medic.modifiers, "medic.modifiers")]).target; // [Ц6]
+  const test = resolveRolledTest(ctx.roll, target);
+  const amputation = { part, side: amputationSide(effect), surgical: true }; // сторона — из limb эффекта (ревью Q-170)
+  if (test.success) {
+    // шаг 4: пациент жив (урона нет) → один раз bleeding (п. 4.1)
+    const { instances, applied } = applyBleeding({
+      instances: optionalArray(ctx.instances, "ctx.instances"),
+      effect: bleedingOfEffect(effect),
+      immune: optionalArray(ctx.immune, "ctx.immune"),
+    });
+    return { outcome: "operated", amputation, target, instances, bleedingApplied: applied };
+  }
+  // шаг 3: провал → ампутация + 1к10 режущего без брони и БВ (D-106 «ж»)
+  const d10 = damageD10(ctx.damageD10);
+  const wounds = ctx.wounds;
+  assertWounds(wounds);
+  const { normal, overflow } = splitDamage(wounds, d10);
+  const critAdded = critIncrement({ overflow, attack: { kind: "other" } }); // не атака — талантов нет
+  const critTotal = wounds.crit + critAdded;
+  let tableId = null;
+  let row = null;
+  let rowEffects = [];
+  let died = false;
+  if (critTotal >= 1) {
+    ({ tableId, row } = critTable({ damageType: "rending", zone: effect.limb, total: critTotal }));
+    const appId = ctx.applicationId;
+    if (typeof appId !== "string" || appId.length === 0) fail("applicationId: непустая строка (новое применение строки)");
+    rowEffects = critRowEffects({ tableId, row, applicationId: appId }, { zone: effect.limb });
+    died = rowEffects.some((e) => e.kind === "death"); // п. 7 OW-COMBAT-CRITICAL (прямые эффекты строки)
+  }
+  let instances = optionalArray(ctx.instances, "ctx.instances");
+  let bleedingApplied = false;
+  if (!died) { // шаг 4: только живому
+    ({ instances, applied: bleedingApplied } = applyBleeding({
+      instances, effect: bleedingOfEffect(effect), immune: optionalArray(ctx.immune, "ctx.immune"),
+    }));
+  }
+  return { outcome: "failedOperation", amputation, target, normal, overflow, critAdded, critTotal, tableId, row, rowEffects, died, instances, bleedingApplied };
+}
+
+const damageD10 = (v) => (v === undefined ? fail("damageD10: грань к10 урона операции") : d10face(v, "damageD10"));
+
+/* ───────────── п. 4: ампутация — последствия ───────────── */
+
+/**
+ * Постоянные последствия ампутации (п. 4.4, [Ц8]–[Ц13]; бионика заменяет — карточка бионики).
+ * `hand`/`arm`: −20 тестам обеих рук, двуручное нельзя, щит приматывается только при `hand`;
+ * ведущая кисть — −20 к ББ, −10 за каждые 100 опыта (до 0) [Ц9]. `eye`: сама ДБ −10 (бонус
+ * пересчитывается, D-106 «г»), −20 тестам со зрением; второй глаз → `blind permanent` [Ц11].
+ * `foot`/`leg`: скорость ÷2 вверх, −20 передвижению и подвижности; нога — «Уклонение» недоступно;
+ * обе ноги — передвижение 0 [Ц12][Ц13].
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{part: 'hand'|'arm'|'eye'|'foot'|'leg', dominantHand?: boolean, xpSpent?: number,
+ *   bs?: number, halfMove?: number, bothLegs?: boolean, secondEye?: boolean}} ctx
+ * @returns {object} последствия по строке `part` (см. описание)
+ * @throws {RangeError} `part` вне множества; недостающие входы строки
+ */
+export function amputationEffects(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  const { part } = ctx;
+  if (!["hand", "arm", "eye", "foot", "leg"].includes(part)) fail(`part: ${part} вне hand|arm|eye|foot|leg`);
+  const dominant = optBool(ctx.dominantHand, "dominantHand");
+  if (part === "hand" || part === "arm") {
+    const xp = intGE(ctx.xpSpent ?? 0, "xpSpent");
+    return {
+      part,
+      twoHandsTests: -20, // [Ц9]
+      twoHandedWeapon: false,
+      strapShield: part === "hand", // [Ц9] против [Ц10]
+      ...(dominant ? { wsPenalty: Math.min(0, -20 + Math.floor(xp / 100) * 10) } : {}), // [Ц9]
+    };
+  }
+  if (part === "eye") {
+    const bs = intGE(ctx.bs, "bs");
+    const newBs = Math.max(0, bs - 10); // D-106 «г»: сама характеристика [Ц11]
+    const second = optBool(ctx.secondEye, "secondEye");
+    return {
+      part,
+      charLoss: { char: "bs", amount: 10 },
+      bs: newBs,
+      bsBonus: characteristicBonus(newBs),
+      sightTests: -20,
+      ...(second ? { blind: { kind: "blind", duration: "permanent" } } : {}), // [Ц11]
+    };
+  }
+  const halfMove = numGE(ctx.halfMove, "halfMove");
+  const both = optBool(ctx.bothLegs, "bothLegs");
+  const base = { part, halfMove: both ? 0 : Math.ceil(halfMove / 2), moveActions: -20, mobilityTests: -20 };
+  return part === "foot" ? { ...base, evasion: true } : { ...base, evasion: false }; // [Ц12]/[Ц13]
+}
+
+const GROUPS = { hand: "armSide", arm: "armSide", foot: "legSide", leg: "legSide" };
+const SIZE = { hand: 0, arm: 1, foot: 0, leg: 1 };
+
+/**
+ * Потеря части, включённой в уже потерянную **той же стороны** (кисть, затем рука той же стороны), заменяет прежнюю,
+ * не складывается (п. 4.4, вывод); обратное — прежняя (большая) сохраняется. Прочие части
+ * добавляются; обе кисти/стопы — решает Мастер [Ц9][Ц12] (здесь не проверяется).
+ * Список потерянных частей — `[{ part, side }]` (ревью Q-168 O1, кейс 29h): `side` ∈ {left, right} обязателен
+ * для `hand`/`arm`/`foot`/`leg` (из зоны попадания строки крита или явно названной конечности), для `eye`
+ * необязателен (важно только число потерянных глаз). Поглощение меньшей части — только на той же стороне:
+ * перекрёстная потеря (правая кисть, затем левая рука) сохраняет обе записи.
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {Array<{part: string, side?: string}>} existing потерянные части
+ * @param {{part: string, side?: string}} entry новая потерянная часть
+ * @returns {Array<{part: string, side?: string}>} обновлённый список
+ * @throws {RangeError} список/часть/сторона не по контракту
+ */
+export function mergeAmputations(existing, entry) {
+  requireArray(existing, "existing"); // Q-263 (C-068): null/запись — RangeError
+  const list = existing.map((e, i) => ampEntry(e, `existing[${i}]`));
+  const add = ampEntry(entry, "entry");
+  const group = GROUPS[add.part];
+  if (!group) return list.some((p) => p.part === "eye") ? list : [...list, add];
+  const same = list.filter((p) => GROUPS[p.part] === group && p.side === add.side);
+  if (same.some((p) => SIZE[p.part] >= SIZE[add.part])) return list; // уже потеряно не меньше на той же стороне
+  return [...list.filter((p) => !(GROUPS[p.part] === group && p.side === add.side)), add];
+}
+
+/** Стороны конечностей (`side` ∈ {left, right}, ревью Q-168 O1). */
+const SIDES = new Set(["left", "right"]);
+
+/**
+ * Сторона ампутации (п. 4, ревью Q-170): из сохранённой `limb` эффекта (`limbLossProcedure` — шаги 2–3)
+ * или из зоны попадания строки крита (`limb: 'hit'` → `zone` `rightArm`/`leftArm`/`rightLeg`/`leftLeg`);
+ * преобразование зоны в сторону — `right*` → `right`, `left*` → `left`. Для частей головы (`eye`/`ear`,
+ * `limb: null` и без зоны) — `undefined` (важно только число потерянных). `origin.applicationId` и
+ * порядок кровотечения не меняются.
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {object} effect эффект ампутации (`{ limb, zone? }`)
+ * @param {string} [zone] зона попадания строки (если не в самом эффекте)
+ * @returns {'left'|'right'|undefined}
+ * @throws {RangeError} конечность/зона без стороны у limb-части, `limb: 'hit'` без зоны
+ */
+export function amputationSide(effect, zone) {
+  effect = requireRecord(effect, "effect"); // Q-263 (C-068): null/массив — RangeError (не тихая head-ветка)
+  const limb = effect.limb; // Q-263 (C-068): effect — запись (без опциональной цепочки)
+  const z = limb === undefined || limb === null ? zone : limb; // limb — источник; без limb — зона строки
+  if (z === undefined || z === null) return undefined; // head-части (eye/ear) — сторона не важна (п. 4)
+  if (typeof z !== "string") fail(`limb/zone: ${z} (строка)`);
+  if (SIDES.has(z)) return z; // уже нормализованная сторона
+  if (z === "hit") {
+    const hitZone = zone ?? effect.zone; // зона попадания строки крита
+    if (hitZone === undefined) fail("amputation строки крита: limb 'hit' требует зоны попадания (п. 4, ревью Q-170)");
+    return amputationSide({ limb: hitZone });
+  }
+  if (z.startsWith("right")) return "right";
+  if (z.startsWith("left")) return "left";
+  fail(`сторона ампутации: конечность ${z} без стороны (right* | left*, п. 4)`);
+}
+
+/** Валидация записи `[{part, side}]`: `side` обязателен для hand/arm/foot/leg, для eye — нет (кейс 29h). @internal */
+function ampEntry(e, name) {
+  if (!e || typeof e !== "object" || Array.isArray(e)) fail(`${name}: требуется {part, side?}`);
+  const { part } = e;
+  if (!Object.hasOwn(SIZE, part) && part !== "eye") fail(`${name}.part: ${part} вне hand|arm|foot|leg|eye`);
+  if (part === "eye") {
+    if (e.side !== undefined && !SIDES.has(e.side)) fail(`${name}.side: ${e.side} (left | right)`);
+    return e.side !== undefined ? { part, side: e.side } : { part };
+  }
+  if (!SIDES.has(e.side)) fail(`${name}.side обязателен для ${part} (из зоны попадания, left | right): ${e.side}`);
+  return { part, side: e.side };
+}
+
+/**
+ * Культя и задержка исцеления (пп. 4.2–4.3, [Ц8]): уход медика — заживает без теста (D-114 «ж»);
+ * иначе к100 ≤ 20 — заживает сама, иначе смерть через `daysD10` дней; восстановление урона —
+ * `delayD10 + 2` дней в обоих случаях.
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{medicCare?: boolean, d100?: number, daysD10?: number, delayD10: number}} ctx
+ * @returns {{heals: boolean, deathInDays?: number, healDelayDays: number}}
+ * @throws {RangeError} вход не по контракту
+ */
+export function stumpCare(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  const delay = d10face(ctx.delayD10, "delayD10");
+  const healDelayDays = delay + 2; // [Ц8]
+  if (ctx.medicCare === true) return { heals: true, healDelayDays }; // D-114 «ж»
+  int100(ctx.d100, "d100");
+  const daysD10 = ctx.daysD10 === undefined ? fail("daysD10: грань к10 (срок смерти)") : d10face(ctx.daysD10, "daysD10");
+  if (ctx.d100 <= 20) return { heals: true, healDelayDays }; // [Ц8]
+  return { heals: false, deathInDays: daysD10, healDelayDays };
+}
+
+/* ───────────── п. 5: падение ───────────── */
+
+/**
+ * Урон от падения (п. 5, [Ц14]): `h = max(0, ⌊metres⌋ − (catfall ? agB : 0))` [Ц15] (неполный метр
+ * не считается); `raw = 1к10 + h + gmMod − Σ fallReduce` («Амортизация» −1к5), при `fallCap` —
+ * min(raw, бросок cap) (левитационная катушка); `fallImmune` → урона нет. Тип ударный; зона —
+ * к100 по Таблице 8-3 без перестановки. Броня — никакая (включая «Машину»), БВ вычитается
+ * (D-106 «з», сверхъестественная Выносливость — в tb вызывающей стороны): `n = max(0, raw − tb)`.
+ * `n > 0` → OW-COMBAT-CRITICAL п. 0 (ударные криты, выпавшая зона); праведного гнева нет.
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{metres: number, catfall?: boolean, agB?: number, gmMod?: number, fallReduce?: number[],
+ *   fallCap?: number, fallImmune?: boolean, d10: number, zoneRoll: number, tb: number, wounds: object}} ctx
+ * @returns {{immune?: boolean, h: number|null, raw: number, zone?: string|null, n: number,
+ *   normal?: number, overflow?: number, critTotal?: number, tableId?: string, row?: number}}
+ * @throws {RangeError} вход не по контракту
+ */
+export function fallDamage(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  const metres = numGE(ctx.metres, "metres");
+  const d10 = d10face(ctx.d10, "d10");
+  int100(ctx.zoneRoll, "zoneRoll");
+  const tb = intGE(ctx.tb, "tb");
+  const wounds = ctx.wounds;
+  assertWounds(wounds);
+  if (optBool(ctx.fallImmune, "fallImmune")) return { immune: true, h: null, raw: 0, n: 0 };
+  const catfall = optBool(ctx.catfall, "catfall");
+  const agB = catfall ? intGE(ctx.agB, "agB") : 0;
+  const reduce = optionalArray(ctx.fallReduce, "ctx.fallReduce"); // Q-263 (C-068): null/запись — RangeError
+  const gmMod = ctx.gmMod ?? 0;
+  if (!Number.isInteger(gmMod)) fail(`gmMod должен быть целым любого знака [Ц14] (ревью Q-168 O4, кейс 19a): ${gmMod}`);
+  let raw = d10 + Math.max(0, Math.floor(metres) - agB) + gmMod;
+  const h = Math.max(0, Math.floor(metres) - agB);
+  raw = Math.max(0, raw - reduce.reduce((a, b) => a + numGE(b, "fallReduce[]"), 0));
+  if (ctx.fallCap !== undefined) raw = Math.min(raw, intGE(ctx.fallCap, "fallCap"));
+  const zone = zoneForNumber(ctx.zoneRoll); // Таблица 8-3 без перестановки
+  const n = Math.max(0, raw - tb); // броня — никакая, БВ вычитается (D-106 «з»)
+  const out = { h, raw, zone, n };
+  if (n > 0) {
+    const { normal, overflow } = splitDamage(wounds, n);
+    const critAdded = critIncrement({ overflow, attack: { kind: "other" } });
+    const critTotal = wounds.crit + critAdded;
+    Object.assign(out, { normal, overflow, critTotal });
+    if (critTotal >= 1) {
+      const { tableId, row } = critTable({ damageType: null, zone, total: critTotal }); // ударные
+      Object.assign(out, { tableId, row });
+    }
+  }
+  return out;
+}
+
+/* ───────────── п. 6: удушье ───────────── */
+
+/**
+ * Задержка дыхания (п. 6, [Ц16], D-118 «е»): единый запас `limit = БВ`; `conserve` расходует
+ * 1 в минуту, `active` — ½ в раунд. Иммунитет `breath` (п. 0) — состояния нет.
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{mode: 'conserve'|'active', t: number, tb: number, immune?: string[], start?: number}} ctx
+ * @returns {{state: object|null, immune?: boolean}}
+ * @throws {RangeError} вход не по контракту
+ */
+export function startBreathHold(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  if (hasImmunity(optionalArray(ctx.immune, "ctx.immune"), "breath")) return { state: null, immune: true }; // [Ц20][Ц21]
+  const mode = ctx.mode;
+  if (mode !== "conserve" && mode !== "active") fail(`mode: ${mode} вне conserve|active`);
+  intGE(ctx.t, "t");
+  intGE(ctx.tb, "tb", 1);
+  return {
+    state: {
+      kind: "breathHold", mode, t: ctx.t, tb: ctx.tb, limit: ctx.tb, spent: 0,
+      ...(ctx.start === undefined ? {} : { start: num(ctx.start, "start") }),
+      oxygen: false,
+    },
+  };
+}
+
+/**
+ * Шаг задержки (п. 6): каждую минуту (`conserve`) / каждый раунд (`active`) тест Выносливости +0
+ * (со всеми штрафами — `modifiers`); штраф −10 за усталость добавляет **вызывающая сторона** через
+ * `modifiers` (B-028 O3 — модуль сам усталость в тест не прибавляет); провал → +1 усталости
+ * (`OW-COMBAT-FATIGUE`: без сознания при усталости сверх БВ на `max(1, 10 − БВ)` минут, D-106 «д»).
+ * `spent` += 1 (conserve) / 0.5 (active); `spent ≥ limit` без кислорода → без сознания немедленно,
+ * независимо от усталости [Ц16]. Смена режима посреди задержки ничего не пересчитывает (D-118 «е»).
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{state: object, roll: number, modifiers?: number[], fatigue?: number}} ctx
+ * @returns {{state: object, target: number, success: boolean, spent: number, exhausted: boolean,
+ *   fatigue: number, unconscious: boolean, minutes?: number}}
+ * @throws {RangeError} состояние/вход не по контракту
+ */
+export function breathHoldTick(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  const s = ctx.state;
+  if (!s || s.kind !== "breathHold") fail("state: состояние breathHold (п. 6)");
+  int100(ctx.roll, "roll");
+  const fatigue0 = intGE(ctx.fatigue ?? 0, "fatigue");
+  const step = s.mode === "conserve" ? 1 : 0.5; // D-118 «е»
+  const spent = s.spent + step;
+  const target = testTarget(s.t, optionalArray(ctx.modifiers, "ctx.modifiers")).target;
+  const test = resolveRolledTest(ctx.roll, target);
+  let fatigue = fatigue0;
+  let unconscious = false;
+  let minutes;
+  if (!test.success) {
+    const f = applyFatigue(s.tb, fatigue, 1);
+    fatigue = f.fatigue;
+    unconscious = f.unconscious;
+    minutes = f.minutes;
+  }
+  const exhausted = spent >= s.limit;
+  if (exhausted) { unconscious = true; minutes = undefined; } // [Ц16] — немедленно, независимо от усталости
+  return { state: { ...s, spent }, target, success: test.success, spent, exhausted, fatigue, unconscious, minutes };
+}
+
+/**
+ * Смена режима задержки (п. 6, D-118 «е»): `spent` сохраняется, меняется только скорость расхода.
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{state: object, mode: 'conserve'|'active'}} ctx
+ * @returns {{state: object}}
+ * @throws {RangeError} состояние/режим не по контракту
+ */
+export function switchBreathMode(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  const s = ctx.state;
+  if (!s || s.kind !== "breathHold") fail("state: состояние breathHold (п. 6)");
+  if (ctx.mode !== "conserve" && ctx.mode !== "active") fail(`mode: ${ctx.mode} вне conserve|active`);
+  return { state: { ...s, mode: ctx.mode } }; // spent не трогаем
+}
+
+/**
+ * Появился кислород (п. 6): состояние снимается; усталость остаётся (у вызывающей стороны).
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{state: object}} ctx
+ * @returns {{state: null}}
+ */
+export function breathOxygen(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  if (!ctx.state || ctx.state.kind !== "breathHold") fail("state: состояние breathHold (п. 6)");
+  return { state: null };
+}
+
+/**
+ * Таймер смерти удушья (п. 6, ревью Q-109/Q-118): запускается в первый момент, когда одновременно
+ * персонаж без сознания (любая причина) и лишён кислорода: `deathStart = max(unconsciousSince,
+ * breathHoldStart)`, `deathAt = deathStart + БВ` единиц текущего режима (минут/раундов).
+ * Уже бессознательный, попавший без воздуха, — отсчёт с начала задержки. Исчерпание запаса позже
+ * таймер не перезапускает. Кислород до `deathAt` — смерти нет.
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{tb: number, mode: 'conserve'|'active', breathHoldStart?: number|null,
+ *   unconsciousSince?: number|null}} ctx
+ * @returns {{deathStart: number|null, deathAt: number|null, units: 'minutes'|'rounds'|null}}
+ * @throws {RangeError} вход не по контракту
+ */
+export function breathDeathTimer(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  intGE(ctx.tb, "tb", 1);
+  const mode = ctx.mode;
+  if (mode !== "conserve" && mode !== "active") fail(`mode: ${mode} вне conserve|active`);
+  const units = mode === "conserve" ? "minutes" : "rounds";
+  const hold = ctx.breathHoldStart ?? null;
+  const out = ctx.unconsciousSince ?? null;
+  if (out === null || hold === null) return { deathStart: null, deathAt: null, units: null };
+  const deathStart = Math.max(out, hold);
+  return { deathStart, deathAt: deathStart + ctx.tb, units }; // [Ц16]
+}
+
+/* ───────────── п. 7: вакуум ───────────── */
+
+/**
+ * Вакуум (п. 7, [Ц17][Ц18]): `vacuum ∈ immune` («Машина», «Неумирающее») или герметичный пустотный
+ * костюм с запасом воздуха [Ц19] → не действует. Безопасный период: `sudden` — БВ раундов,
+ * `gradual` — 2 × БВ раундов. После него (без воздуха) запускается удушье (`breathHold active`, п. 6).
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{mode: 'sudden'|'gradual', t: number, tb: number, immune?: string[], suitAir?: boolean,
+ *   openSpace?: boolean, round?: number}} ctx
+ * @returns {{active: boolean, state?: object, immune?: boolean, suit?: boolean}}
+ * @throws {RangeError} вход не по контракту
+ */
+export function startVacuum(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  if (hasImmunity(optionalArray(ctx.immune, "ctx.immune"), "vacuum")) return { active: false, immune: true }; // [Ц20][Ц21]
+  const mode = ctx.mode; // B-028 O5: валидация mode до проверки suitAir — ошибка данных не маскируется состоянием костюма
+  if (mode !== "sudden" && mode !== "gradual") fail(`mode: ${mode} вне sudden|gradual`);
+  if (optBool(ctx.suitAir, "suitAir")) return { active: false, suit: true }; // [Ц19]
+  intGE(ctx.t, "t");
+  intGE(ctx.tb, "tb", 1);
+  const round = ctx.round === undefined ? 0 : numGE(ctx.round, "round");
+  return {
+    active: true,
+    state: { kind: "vacuum", mode, t: ctx.t, tb: ctx.tb, since: round, openSpace: optBool(ctx.openSpace, "openSpace") },
+  };
+}
+
+/**
+ * Раунд в вакууме (п. 7): безопасный период — ничего. После него: без воздуха — удушье
+ * (`breathHoldNeeded` — вызывающая сторона запускает `breathHold active`); в конце каждого раунда
+ * декомпрессия `1к10` (`sudden`) / `1к5` (`gradual`) взрывного урона — независимо от кислорода;
+ * в открытом космосе — тест Выносливости +0, провал → `1к10` энергетического урона. Урон — ни
+ * броня, ни БВ [Ц17] → `n = raw`; зона — торс (вывод); излишек — Таблицы взрывных/энергетических
+ * критов; праведного гнева нет.
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{state: object, round: number, hasAir?: boolean, decompressionD10: number,
+ *   coldRoll?: number, coldD10?: number, wounds: object, modifiers?: number[]}} ctx
+ * @returns {{breathHoldNeeded: boolean, decompression: object|null, cold: object|null}}
+ * @throws {RangeError} состояние/вход не по контракту
+ */
+export function vacuumRound(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  const s = ctx.state;
+  if (!s || s.kind !== "vacuum") fail("state: состояние vacuum (п. 7)");
+  const round = numGE(ctx.round, "round");
+  const wounds = ctx.wounds;
+  assertWounds(wounds);
+  const safe = s.mode === "sudden" ? s.tb : s.tb * 2; // [Ц17][Ц18]
+  if (round <= s.since + safe) return { breathHoldNeeded: false, decompression: null, cold: null };
+  const breathHoldNeeded = optBool(ctx.hasAir, "hasAir") === false; // D-106 «е»: п. 6 запускается
+  const d10 = d10face(ctx.decompressionD10, "decompressionD10");
+  const raw = s.mode === "sudden" ? d10 : d5FromD10(d10); // [Ц17] / [Ц18]
+  const { normal, overflow } = splitDamage(wounds, raw);
+  const critAdded = critIncrement({ overflow, attack: { kind: "other" } });
+  const critTotal = wounds.crit + critAdded;
+  const decompression = { raw, n: raw, normal, overflow, critTotal }; // ни броня, ни БВ [Ц17], зона — торс
+  if (critTotal >= 1) {
+    const { tableId, row } = critTable({ damageType: "explosive", zone: "body", total: critTotal });
+    Object.assign(decompression, { tableId, row });
+  }
+  let cold = null;
+  if (s.openSpace && ctx.coldRoll !== undefined) {
+    int100(ctx.coldRoll, "coldRoll");
+    const target = testTarget(s.t, optionalArray(ctx.modifiers, "ctx.modifiers")).target;
+    const test = resolveRolledTest(ctx.coldRoll, target);
+    if (!test.success) {
+      const cd = coldD10(ctx.coldD10);
+      const c = splitDamage(wounds, cd);
+      const cTotal = wounds.crit + critIncrement({ overflow: c.overflow, attack: { kind: "other" } });
+      cold = { failed: true, raw: cd, n: cd, normal: c.normal, overflow: c.overflow, critTotal: cTotal };
+      if (cTotal >= 1) {
+        const { tableId, row } = critTable({ damageType: "energy", zone: "body", total: cTotal });
+        Object.assign(cold, { tableId, row });
+      }
+    } else cold = { failed: false, target };
+  }
+  return { breathHoldNeeded, decompression, cold };
+}
+
+const coldD10 = (v) => (v === undefined ? fail("coldD10: грань к10 урона холода") : d10face(v, "coldD10"));
+
+/* ───────────── п. 8: потеря сознания (сводка) ───────────── */
+
+/**
+ * Потеря сознания (п. 8, [Ц22]): длительность из эффекта, по умолчанию 10 минут; действий нет,
+ * персонаж беспомощен (`OW-COMBAT-CIRCUMSTANCES` п. 5). Оглушение — `OW-COMBAT-CRITICAL` п. 5
+ * (сводка, здесь не дублируется).
+ * @rule OW-COMBAT-CONDITIONS
+ * @param {{duration?: object}} ctx
+ * @returns {{duration: object, helpless: boolean}}
+ */
+export function lossOfConsciousness(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  const d = ctx?.duration ?? { minutes: 10 }; // [Ц22]
+  return { duration: d, helpless: true };
+}

@@ -1,0 +1,845 @@
+{
+  "TYPES": {
+    "Actor": {
+      "character": "Персонаж",
+      "npc": "NPC"
+    },
+    "Item": {
+      "weapon": "Оружие",
+      "armour": "Броня",
+      "gear": "Снаряжение",
+      "talent": "Талант",
+      "trait": "Особенность",
+      "ammo": "Боеприпасы"
+    }
+  },
+  "OW": {
+    "Characteristic": {
+      "ws": {
+        "label": "Ближний бой",
+        "abbr": "ББ"
+      },
+      "bs": {
+        "label": "Дальний бой",
+        "abbr": "ДБ"
+      },
+      "s": {
+        "label": "Сила",
+        "abbr": "Сил"
+      },
+      "t": {
+        "label": "Выносливость",
+        "abbr": "Вын"
+      },
+      "ag": {
+        "label": "Ловкость",
+        "abbr": "Лов"
+      },
+      "int": {
+        "label": "Интеллект",
+        "abbr": "Инт"
+      },
+      "per": {
+        "label": "Восприятие",
+        "abbr": "Вос"
+      },
+      "wp": {
+        "label": "Сила Воли",
+        "abbr": "СВ"
+      },
+      "fel": {
+        "label": "Товарищество",
+        "abbr": "Тов"
+      }
+    },
+    "Skill": {
+      "acrobatics": {
+        "label": "Акробатика"
+      },
+      "athletics": {
+        "label": "Атлетика"
+      },
+      "awareness": {
+        "label": "Бдительность"
+      },
+      "security": {
+        "label": "Безопасность"
+      },
+      "survival": {
+        "label": "Выживание"
+      },
+      "interrogation": {
+        "label": "Допрос"
+      },
+      "forbiddenLore": {
+        "label": "Запретное знание"
+      },
+      "intimidate": {
+        "label": "Запугивание"
+      },
+      "command": {
+        "label": "Командование"
+      },
+      "sleightOfHand": {
+        "label": "Ловкость рук"
+      },
+      "logic": {
+        "label": "Логика"
+      },
+      "medicae": {
+        "label": "Медика"
+      },
+      "navigate": {
+        "label": "Навигация"
+      },
+      "charm": {
+        "label": "Обаяние"
+      },
+      "deceive": {
+        "label": "Обман"
+      },
+      "commonLore": {
+        "label": "Обыденное знание"
+      },
+      "parry": {
+        "label": "Парирование"
+      },
+      "scrutiny": {
+        "label": "Проницательность"
+      },
+      "psyniscience": {
+        "label": "Психическое чутьё"
+      },
+      "trade": {
+        "label": "Ремесло"
+      },
+      "inquiry": {
+        "label": "Сбор информации"
+      },
+      "stealth": {
+        "label": "Скрытность"
+      },
+      "techUse": {
+        "label": "Технология"
+      },
+      "commerce": {
+        "label": "Торговля"
+      },
+      "dodge": {
+        "label": "Уклонение"
+      },
+      "operate": {
+        "label": "Управление"
+      },
+      "scholasticLore": {
+        "label": "Учёное знание"
+      },
+      "linguistics": {
+        "label": "Язык"
+      }
+    },
+    "Aptitude": {
+      "general": {
+        "label": "Универсальная"
+      },
+      "ws": {
+        "label": "Ближний бой"
+      },
+      "bs": {
+        "label": "Дальний бой"
+      },
+      "s": {
+        "label": "Сила"
+      },
+      "t": {
+        "label": "Выносливость"
+      },
+      "ag": {
+        "label": "Ловкость"
+      },
+      "int": {
+        "label": "Интеллект"
+      },
+      "per": {
+        "label": "Восприятие"
+      },
+      "wp": {
+        "label": "Сила Воли"
+      },
+      "fel": {
+        "label": "Товарищество"
+      },
+      "defence": {
+        "label": "Защита"
+      },
+      "knowledge": {
+        "label": "Знания"
+      },
+      "finesse": {
+        "label": "Искусность"
+      },
+      "leadership": {
+        "label": "Лидерство"
+      },
+      "offence": {
+        "label": "Нападение"
+      },
+      "social": {
+        "label": "Общение"
+      },
+      "fieldcraft": {
+        "label": "Полевые навыки"
+      },
+      "psyker": {
+        "label": "Псайкерство"
+      },
+      "tech": {
+        "label": "Техника"
+      }
+    },
+    "HitLocation": {
+      "head": {
+        "label": "Голова"
+      },
+      "rightArm": {
+        "label": "Правая рука"
+      },
+      "leftArm": {
+        "label": "Левая рука"
+      },
+      "body": {
+        "label": "Торс"
+      },
+      "rightLeg": {
+        "label": "Правая нога"
+      },
+      "leftLeg": {
+        "label": "Левая нога"
+      }
+    },
+    "DamageType": {
+      "energy": {
+        "label": "Энергетический",
+        "abbr": "Э"
+      },
+      "explosive": {
+        "label": "Взрывной",
+        "abbr": "В"
+      },
+      "impact": {
+        "label": "Ударный",
+        "abbr": "У"
+      },
+      "rending": {
+        "label": "Резаный",
+        "abbr": "Р"
+      }
+    },
+    "WeaponClass": {
+      "melee": {
+        "label": "Ближнего боя"
+      },
+      "thrown": {
+        "label": "Метательное"
+      },
+      "pistol": {
+        "label": "Пистолет"
+      },
+      "basic": {
+        "label": "Основное"
+      },
+      "heavy": {
+        "label": "Тяжёлое"
+      },
+      "vehicle": {
+        "label": "Станковое"
+      }
+    },
+    "Availability": {
+      "ubiquitous": {
+        "label": "Повсеместный"
+      },
+      "abundant": {
+        "label": "Изобильный"
+      },
+      "plentiful": {
+        "label": "Распространённый"
+      },
+      "common": {
+        "label": "Обычный"
+      },
+      "average": {
+        "label": "Средний"
+      },
+      "scarce": {
+        "label": "Скудный"
+      },
+      "rare": {
+        "label": "Редкий"
+      },
+      "veryRare": {
+        "label": "Очень редкий"
+      },
+      "extremelyRare": {
+        "label": "Чрезвычайно редкий"
+      },
+      "nearUnique": {
+        "label": "Почти уникальный"
+      },
+      "unique": {
+        "label": "Уникальный"
+      }
+    },
+    "Craftsmanship": {
+      "poor": {
+        "label": "Плохое"
+      },
+      "common": {
+        "label": "Обычное"
+      },
+      "good": {
+        "label": "Хорошее"
+      },
+      "best": {
+        "label": "Лучшее"
+      }
+    },
+    "WeaponQuality": {
+      "razorSharp": {
+        "label": "Бритвенной остроты (Razor Sharp)"
+      },
+      "blast": {
+        "label": "Взрыв (Х) (Blast (X))"
+      },
+      "hallucinogenic": {
+        "label": "Галлюциногенное (Х) (Hallucinogenic (X))"
+      },
+      "flexible": {
+        "label": "Гибкое (Flexible)"
+      },
+      "unwieldy": {
+        "label": "Громоздкое (Unwieldy)"
+      },
+      "smoke": {
+        "label": "Дымовое (Х) (Smoking (X))"
+      },
+      "crippling": {
+        "label": "Калечащее (Х) (Crippling (X))"
+      },
+      "corrosive": {
+        "label": "Коррозийное (Corrosive)"
+      },
+      "lance": {
+        "label": "Лэнс (Lance)"
+      },
+      "maximal": {
+        "label": "Максимальный режим (Maximal)"
+      },
+      "melta": {
+        "label": "Мельта (Melta)"
+      },
+      "indirect": {
+        "label": "Навесное (Х) (Indirect (X))"
+      },
+      "reliable": {
+        "label": "Надёжное (Reliable)"
+      },
+      "unreliable": {
+        "label": "Ненадёжное (Unreliable)"
+      },
+      "unbalanced": {
+        "label": "Несбалансированное (Unbalanced)"
+      },
+      "defensive": {
+        "label": "Оборонительное (Defensive)"
+      },
+      "concussive": {
+        "label": "Оглушающее (Х) (Concussive (X))"
+      },
+      "flame": {
+        "label": "Огненное (Flame)"
+      },
+      "ogrynProof": {
+        "label": "Огриноустойчивое (Ogryn-Proof)"
+      },
+      "snare": {
+        "label": "Опутывающее (Х) (Snare (X))"
+      },
+      "sanctified": {
+        "label": "Освященное (Sanctified)"
+      },
+      "overheats": {
+        "label": "Перегревающееся (Overheats)"
+      },
+      "recharge": {
+        "label": "Перезарядка (Recharge)"
+      },
+      "primitive": {
+        "label": "Примитивное (Х) (Primitive (X))"
+      },
+      "proven": {
+        "label": "Проверенное (Х) (Proven (X))"
+      },
+      "force": {
+        "label": "Психосиловое (Force)"
+      },
+      "scatter": {
+        "label": "Разброс (Scatter)"
+      },
+      "tearing": {
+        "label": "Разрывное (Tearing)"
+      },
+      "felling": {
+        "label": "Разящее (Х) (Felling (X))"
+      },
+      "spray": {
+        "label": "Распыляющее (Spray)"
+      },
+      "balanced": {
+        "label": "Сбалансированное (Balanced)"
+      },
+      "powerField": {
+        "label": "Силовое поле (Power Field)"
+      },
+      "twinLinked": {
+        "label": "Спаренное (Twin-linked)"
+      },
+      "toxic": {
+        "label": "Токсичное (Х) (Toxic (X))"
+      },
+      "accurate": {
+        "label": "Точное (Accurate)"
+      },
+      "shocking": {
+        "label": "Шоковое (Shocking)"
+      },
+      "storm": {
+        "label": "Штурмовое (Storm)"
+      },
+      "haywire": {
+        "label": "Электромагнитное (Х) (Haywire (X))"
+      }
+    },
+    "RuleType": {
+      "modifier": {
+        "label": "Модификатор"
+      },
+      "situational": {
+        "label": "Ситуативный"
+      },
+      "note": {
+        "label": "Заметка"
+      }
+    },
+    "ActionType": {
+      "full": {
+        "label": "Полное"
+      },
+      "half": {
+        "label": "Частичное"
+      },
+      "free": {
+        "label": "Свободное"
+      },
+      "reaction": {
+        "label": "Реакция"
+      }
+    },
+    "Difficulty": {
+      "trivial": {
+        "label": "Тривиальный"
+      },
+      "elementary": {
+        "label": "Элементарный"
+      },
+      "simple": {
+        "label": "Очень лёгкий"
+      },
+      "easy": {
+        "label": "Лёгкий"
+      },
+      "routine": {
+        "label": "Рутинный"
+      },
+      "ordinary": {
+        "label": "Простой"
+      },
+      "challenging": {
+        "label": "Средний"
+      },
+      "difficult": {
+        "label": "Трудный"
+      },
+      "hard": {
+        "label": "Сложный"
+      },
+      "veryHard": {
+        "label": "Очень сложный"
+      },
+      "arduous": {
+        "label": "Напряжённый"
+      },
+      "punishing": {
+        "label": "Изнурительный"
+      },
+      "hellish": {
+        "label": "Адский"
+      }
+    },
+    "Actor": {
+      "Character": {
+        "FIELDS": {
+          "biography": {
+            "label": "Биография"
+          },
+          "notes": {
+            "label": "Заметки"
+          }
+        }
+      },
+      "Npc": {
+        "FIELDS": {
+          "notes": {
+            "label": "Заметки"
+          }
+        }
+      }
+    },
+    "Item": {
+      "Base": {
+        "FIELDS": {
+          "description": {
+            "label": "Описание"
+          }
+        }
+      },
+      "Weapon": {
+        "FIELDS": {
+          "class": {
+            "label": "Класс"
+          },
+          "range": {
+            "label": "Дальность, м"
+          },
+          "rof": {
+            "label": "Режимы стрельбы",
+            "single": {
+              "label": "Одиночный"
+            },
+            "semi": {
+              "label": "Короткая очередь"
+            },
+            "full": {
+              "label": "Длинная очередь"
+            }
+          },
+          "damage": {
+            "label": "Урон",
+            "n": {
+              "label": "Костей"
+            },
+            "s": {
+              "label": "Кость"
+            },
+            "flat": {
+              "label": "Фикс."
+            },
+            "type": {
+              "label": "Тип"
+            }
+          },
+          "pen": {
+            "label": "Бронебойность"
+          },
+          "clip": {
+            "value": {
+              "label": "Патронов"
+            },
+            "max": {
+              "label": "Обойма"
+            }
+          },
+          "jammed": {
+            "label": "Заклинило (отладка)"
+          },
+          "reload": {
+            "label": "Перезарядка",
+            "none": {
+              "label": "Нет"
+            },
+            "half": {
+              "label": "Полдействия"
+            },
+            "full": {
+              "label": "Полное действие"
+            },
+            "multiFull": {
+              "label": "Несколько полных действий"
+            },
+            "count": {
+              "label": "Число полных действий"
+            }
+          }
+        }
+      },
+      "Armour": {
+        "FIELDS": {
+          "ap": {
+            "label": "Броня (ББ)"
+          },
+          "locations": {
+            "label": "Зоны"
+          },
+          "type": {
+            "label": "Тип"
+          },
+          "layer": {
+            "label": "Слой"
+          },
+          "equipped": {
+            "label": "Надета"
+          }
+        }
+      },
+      "Physical": {
+        "FIELDS": {
+          "quantity": {
+            "label": "Количество"
+          },
+          "weight": {
+            "label": "Вес, кг"
+          },
+          "availability": {
+            "label": "Доступность"
+          },
+          "craftsmanship": {
+            "label": "Качество"
+          },
+          "equipped": {
+            "label": "Носится"
+          }
+        }
+      },
+      "Ammo": {
+        "FIELDS": {
+          "catalogId": {
+            "label": "Особые боеприпасы (Таблица 6-15)"
+          },
+          "catalogIdNone": {
+            "label": "Обычные"
+          }
+        }
+      },
+      "Talent": {
+        "FIELDS": {
+          "tier": {
+            "label": "Уровень"
+          },
+          "aptitudes": {
+            "label": "Склонности (ровно 2)"
+          },
+          "prerequisites": {
+            "label": "Требования"
+          },
+          "specialization": {
+            "label": "Специализация"
+          },
+          "stackable": {
+            "label": "Складывается"
+          }
+        }
+      },
+      "Trait": {
+        "FIELDS": {
+          "category": {
+            "label": "Категория"
+          },
+          "value": {
+            "label": "Значение (Х)"
+          }
+        },
+        "CATEGORY": {
+          "creature": {
+            "label": "Существа"
+          },
+          "regiment": {
+            "label": "Полка"
+          },
+          "vehicle": {
+            "label": "Техники"
+          }
+        }
+      },
+      "Gear": {
+        "FIELDS": {
+          "description": {
+            "label": "Описание"
+          }
+        }
+      }
+    },
+    "Setting": {
+      "systemMigrationVersion": {
+        "name": "Версия миграции данных"
+      },
+      "righteousFuryScope": {
+        "name": "Праведный гнев",
+        "hint": "Кто вызывает праведный гнев: все атакующие — или только ИП и важные/именные NPC (D-035).",
+        "all": "Все атакующие",
+        "pcAndNamed": "Только ИП и важные NPC"
+      }
+    },
+    "Notify": {
+      "Ready": "Система Only War загружена (версия {version})."
+    },
+    "Slice": {
+      "attackTitle": "Атака",
+      "attack": "Атаковать",
+      "cancel": "Отмена",
+      "noSingleTarget": "Выбери ровно одну цель — актёр типа «персонаж» или «NPC», не сам атакующий.",
+      "noActions": "Это оружие не имеет доступных действий атаки в срезе.",
+      "newWeapon": "Новое оружие",
+      "newArmour": "Новая броня",
+      "open": "Открыть",
+      "delete": "Удалить",
+      "reloadDebug": "Перезарядить (отладка)",
+      "profile": "{n}к{s}+{flat} {type}, Д {range}, ББ {pen}",
+      "clip": "обойма {value}/{max}",
+      "armourLine": "ББ {ap}, {type} ({locations})",
+      "action": {
+        "standardAttack": "Стандартная атака",
+        "semiAuto": "Короткая очередь",
+        "fullAuto": "Длинная очередь"
+      },
+      "code": {
+        "MODE": "У оружия нет такого режима стрельбы.",
+        "JAMMED": "Оружие заклинило — сначала снимите осечку (отладочная операция Мастера).",
+        "NOT_ENGAGED": "Ближняя атака возможна только по цели в контакте (или рядом без сознания).",
+        "ENGAGED_RANGED": "Из ближнего боя стрелять можно только пистолетом.",
+        "OUT_OF_RANGE": "Цель вне дальности оружия (более 4 × дальность).",
+        "NO_AMMO": "В обойме не хватает патронов для этого режима огня.",
+        "REQUIREMENT": "Действие недоступно: длинная очередь из тяжёлого оружия — только установленного."
+      },
+      "source": {
+        "action": "действие",
+        "aim": "прицел",
+        "heavyUnbraced": "тяжёлое без установки",
+        "range": "дистанция",
+        "size": "размер цели",
+        "fatigue": "усталость",
+        "other": "прочее"
+      },
+      "sheet": {
+        "actorLabel": "Only War: отладочный лист актёра",
+        "itemLabel": "Only War: отладочный лист предмета",
+        "characteristics": "Характеристики",
+        "other": "Раны, усталость, размер, умения",
+        "weapons": "Оружие",
+        "armour": "Броня",
+        "characterExtras": "Фаза 1 — персонаж"
+      },
+      "field": {
+        "name": "Имя",
+        "base": "База",
+        "advance": "Прибавка",
+        "modifier": "Модиф.",
+        "unnatural": "Сверхъест.",
+        "total": "Итог",
+        "bonus": "Бонус",
+        "woundsMax": "Раны (макс.)",
+        "woundsDamage": "Раны (урон)",
+        "woundsCrit": "Критический урон",
+        "fatigue": "Усталость",
+        "size": "Размер",
+        "dodge": "Уклонение",
+        "parry": "Парирование",
+        "named": "Важный NPC",
+        "jammedDebug": "Заклинило (отладка)",
+        "equipped": "Надета",
+        "experienceTotal": "Опыт (всего)",
+        "experienceSpent": "Опыт (потрачено)",
+        "fateMax": "Судьба (максимум)",
+        "fateValue": "Судьба (постоянные)",
+        "insanity": "Безумие (фаза 10)",
+        "corruption": "Развращённость (фаза 10)",
+        "aptitudes": "Склонности",
+        "npcArmour": "ОБ статблока по зонам (D-147)"
+      },
+      "input": {
+        "action": "Действие",
+        "distance": "Дистанция, м",
+        "aim": "Прицел",
+        "braced": "Установлено (тяжёлое оружие)",
+        "engagedWithTarget": "В контакте с целью",
+        "engagedOther": "В контакте с другим противником",
+        "otherModifier": "Прочий модификатор"
+      },
+      "card": {
+        "title": "Атака",
+        "modifiers": "Модификаторы теста",
+        "capped": "Предел ±60 достигнут",
+        "test": "Тест",
+        "target": "Цель",
+        "roll": "бросок",
+        "success": "успех",
+        "failure": "провал",
+        "dos": "ступени успеха",
+        "dof": "ступени провала",
+        "jammed": "Осечка!",
+        "hits": "Попадания",
+        "hit": "Попадание {n}",
+        "noHits": "Попаданий нет",
+        "failed": "Защита прервана после записи ран — проверьте раны."
+      },
+      "defence": {
+        "dodge": "Уклонение",
+        "parry": "Парирование",
+        "take": "Без защиты",
+        "parryChoose": "Выбор оружия для парирования",
+        "sideHint": "Переключить сторону попадания"
+      },
+      "evasionBlock": {
+        "title": "Избегание",
+        "skill": "Навык",
+        "negated": "Снято попаданий"
+      },
+      "damage": {
+        "title": "Урон",
+        "wounds": "раны {before} → {after}, критический урон {crit}",
+        "dice": "Кости",
+        "d10": "к10: {face}",
+        "replaced": "заменена",
+        "raw": "сырой урон",
+        "pen": "ББ",
+        "tb": "БВ",
+        "dealt": "итог",
+        "fury": "Праведный гнев! Записано: {write}",
+        "critAdded": "Критический урон",
+        "manual": "Эффекты накладывает Мастер вручную.",
+        "undo": "Отменить"
+      },
+      "noActiveGM": "Нет активного Мастера — защита недоступна.",
+      "defenceError": "Ошибка обработки защиты; состояние карточки восстановлено.",
+      "undoBlocked": "Раны цели изменились после этого урона — отмена невозможна.",
+      "notOwner": "Атаковать может только владелец актёра.",
+      "defenceFailed": "Защита прервана после записи ран — проверьте раны цели.",
+      "undoUpdateError": "Раны возвращены, но карточку урона не удалось обновить.",
+      "attackError": "Атака прервана: сообщение не создано. Боезапас уже списан — исправьте обойму на листе.",
+      "dataError": "Ошибка данных: {message}"
+    },
+    "ArmourType": {
+      "primitive": {
+        "label": "Примитивная"
+      },
+      "flak": {
+        "label": "Флак"
+      },
+      "carapace": {
+        "label": "Карапас"
+      },
+      "other": {
+        "label": "Иная"
+      }
+    }
+  }
+}
