@@ -110,24 +110,6 @@
 
 ---
 
-## Q-265 · открыта
-- Тип: ревью кода
-- Карточка: `rules-spec/foundry/OW-DATA-ACTOR.md`, `rules-spec/foundry/OW-DATA-ITEM.md`
-- Снимок: `c0b53267`
-- Отчёт: `rules-spec/digests/2026-12-11-phase1-data-cards-foundry-rereview-c0b53267.md`
-
-### Задание
-**Повторное ревью стыков с Foundry v14 и движком** (объём: исправления и diff) двух карточек фазы 1 до написания кода. Дифф: `git diff 233410c3 c0b53267 -- rules-spec/foundry`. Прошлый отчёт с «Ответом аналитика»: `rules-spec/digests/2026-12-11-phase1-data-cards-foundry-233410c3.md`.
-1. B1: `validateKey`, который бросает, — действительно отклоняет документ в v14 (а не удаляет ключ и не роняет весь мир при загрузке).
-2. B2: `assertActorSystem`/`assertItemSystem` в `_preUpdate` на слиянии `_source.system` и `changes.system`: форма `changes` в v14 `_preUpdate` (развёрнутая, ключи `-=`/`==`), `mergeObject` с `performDeletions`; проброс исключения из `_preUpdate` — штатный отказ обновления; порядок с `syncErased` в `_preUpdate` предмета (изменение `changes` допустимо).
-3. B3: `weaponProfile()` — поля и формы входа `reloadHalf`, `effectiveJamTraits`; `weaponView()`/`attack-flow` не меняются.
-4. B4: `armourPieces()` (перенумерация слоёв, псевдодоспех) — проходит `checkPieces`/`zoneArmour`; перечень допустимых изменений тестов среза достаточен и не шире нужного.
-5. B5: обвязка тестов и ручной чек-лист (`OW-DATA-ACTOR` п. 8, `OW-DATA-ITEM` п. 8) — достаточны для заявленных обещаний.
-6. Регистрация новых типов (`system.json`, `htmlFields`, `CONFIG.Item.dataModels`, лист отладки).
-- **Решения:** D-013…D-147 — правила.
-
-Отчёт пиши строго в указанный файл.
-
 ## Q-266 · открыта
 - Тип: ревью кода
 - Карточка: `OW-COMBAT-JAMS`, `OW-COMBAT-EVASION`, `OW-COMBAT-ARMOUR`, `OW-COMBAT-ACTIONS`, `OW-COMBAT-MANOEUVRES`, `OW-COMBAT-ORDERS` (C-067, B-064); `rules-spec/ui/OW-UI-ATTACK-SLICE.md` (C-070)
@@ -158,6 +140,24 @@
 2. Решения аналитика соблюдены: `woundTerm` (`undefined` → 0, `null` → отказ); `fireAdmission` без `attack` — отказ; `group: null` разрешён; `fallbackProfile: null` — отказ.
 3. Механика на корректном входе не изменилась (сравнение с базой); единственное изменённое ожидание — допуск `fireAdmission` без `attack`.
 4. `requireBool`; нет новых мест того же класса в изменённых функциях.
+- **Решения:** D-013…D-147 — правила.
+
+Отчёт пиши строго в указанный файл.
+
+## Q-269 · открыта
+- Тип: ревью кода
+- Карточка: владельцы модулей групп 3 и 4 B-064 (C-068, C-069; список — в отчётах исполнителя), в том числе `OW-UI-ATTACK-SLICE` (`attack-slice.mjs`)
+- Снимок: `6b59b672`
+- Исполнитель: arena/b2e1a170-only-war@1032579
+- Отчёт: `rules-spec/digests/2026-12-11-code-review-C-068-C-069.md`
+
+### Задание
+**Ревью кода** B-064, группы 3 и 4. Дифф: `git diff 3c4499d5 6b59b672 -- system tests`. Отчёты исполнителя: `rules-spec/digests/2026-12-11-code-b064-group3-C-068.md`, `…-group4-C-069.md` (с «Ответом аналитика»). Мерки — те же, что в Q-263 (`rules-spec/digests/2026-12-11-code-review-C-066.md` с ответом аналитика).
+1. Верхние записи — `requireRecord`/`optionalObject` до деструктуризации; массив-запись, `null`, строка → `RangeError`, а не TypeError или молчаливый успех.
+2. Флаги — `requireBool`/`optionalBool`; массивы — `requireArray`/`optionalArray`; `null` ≠ отсутствие (D-146). Найди места того же класса, которые исполнитель пропустил; таблица «оставлено» в отчётах — проверь каждое обоснование по карточке.
+3. Механика на корректном входе не изменилась; существующие ожидания тестов не правились (только дописывание). Мутации исполнителя — воспроизведи выборочно.
+4. `attack-slice.mjs`: изменены только входы `checkAttack`/`resolveAttack`; срез (D-145) на корректном входе ведёт себя прежне.
+- Вопросы исполнителя (`comradeOf`, `rollEffectDice`) уже решены и поставлены в C-072 — не дублируй.
 - **Решения:** D-013…D-147 — правила.
 
 Отчёт пиши строго в указанный файл.
