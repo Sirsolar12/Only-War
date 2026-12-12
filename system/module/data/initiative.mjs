@@ -243,7 +243,7 @@ export function surpriseRoundActors(p = {}) {
   p.actors.forEach((a, i) => {
     if (!isObj(a) || !isStr(a.id)) fail(`actors[${i}] должен быть объектом { id, surprised, grants? }`);
     isBool(a.surprised, `actors[${i}].surprised`);
-    const eff = effectiveSurprised({ surprisedThisRound: a.surprised, grants: a.grants ?? [] }); // ACTIONS п. 2.1
+    const eff = effectiveSurprised({ surprisedThisRound: a.surprised, grants: a.grants === undefined ? [] : a.grants }); // ACTIONS п. 2.1; Q-269 R5/C-078: grants null — RangeError в effectiveSurprised
     (eff ? skip : acts).push(a.id);
   });
   return { acts, skip, surpriseBonusApplied: true }; // D-080 «в», Q-161

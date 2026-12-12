@@ -16,7 +16,7 @@ import { optionalObject } from "./validate.mjs";
 
 const fail = (m) => { throw new RangeError(`${m} (OW-COMBAT-CIRCUMSTANCES)`); };
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-const optBool = (v, name) => { if (v !== undefined && v !== null && typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`); };
+const optBool = (v, name) => { if (v !== undefined && typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`); };
 const intGte = (v, name, min) => { if (!Number.isInteger(v) || v < min) fail(`${name} должен быть целым ≥ ${min}: ${v}`); return v; };
 
 /** Все элементы — объекты со строковым `kind` (форма грантов `actions.mjs`). */

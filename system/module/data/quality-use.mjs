@@ -17,7 +17,7 @@ const fail = (m) => { throw new RangeError(`${m} (OW-COMBAT-QUALITY-USE)`); };
 /** Объект (не массив, не null). @internal */
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 /** Необязательный boolean: не undefined/null → обязан быть boolean. @internal */
-const optBool = (v, name) => { if (v !== undefined && v !== null && typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`); return v === true; };
+const optBool = (v, name) => { if (v !== undefined && typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`); return v === true; };
 /** Необязательная непустая строка. @internal */
 const optStr = (v, name) => { if (v !== undefined && v !== null && (typeof v !== "string" || v.length === 0)) fail(`${name} — непустая строка: ${v}`); return v; };
 /** Целое ≥ min. @internal */

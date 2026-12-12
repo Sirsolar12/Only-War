@@ -93,7 +93,7 @@ export function isDouble(roll) {
 export function resolveDouble(ctx = {}) {
   ctx = optionalObject(ctx, "resolveDouble"); // Q-263 (C-069): null/массив — RangeError
   const { roll, target, rng } = ctx;
-  const totalHits = ctx.totalHits ?? 1;
+  const totalHits = ctx.totalHits === undefined ? 1 : ctx.totalHits; // Q-269 R5/C-078: null ≠ умолчание (D-146)
   if (!Number.isInteger(totalHits) || totalHits < 1) throw new RangeError(`totalHits должен быть целым ≥ 1: ${totalHits}`);
   const comrades = ctx.comrades === undefined ? [] : ctx.comrades; // Q-263 (C-069): null — RangeError
   if (!Array.isArray(comrades)) throw new RangeError(`comrades должен быть массивом: ${comrades}`);
