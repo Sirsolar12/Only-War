@@ -4,7 +4,7 @@
  * Ошибки правил возвращаются кодами (`{ code, index?, reason? }`), ошибки данных — `RangeError`.
  */
 
-import { requireObject, optionalObject, optionalArray } from "./validate.mjs";
+import { requireObject, optionalObject, optionalArray, optionalBool, requireRecord } from "./validate.mjs";
 
 const T = (type, subtypes, extra = {}) => ({ type, subtypes, ...extra });
 /** Подтипы «по способу атаки»: добавляется `mode` действия (`melee` / `ranged`). */
@@ -87,6 +87,7 @@ const sameSet = (a, b) => a.length === b.length && a.every((x) => b.includes(x))
  * @throws {RangeError} неизвестное действие; `evasion` без `skill` `'dodge'`/`'parry'`; `subtypes` не массив при `INPUT`
  */
 export function catalogSubtypes(id, a) {
+  a = requireRecord(a, "catalogSubtypes.a"); // Q-266 R4: null/массив — RangeError
   const c = ACTION_CATALOG[id];
   if (!c) fail(`неизвестное действие ${id}`);
   if (c.subtypesBySkill) {
@@ -94,6 +95,7 @@ export function catalogSubtypes(id, a) {
     if (!by) fail(`${id}: подтип по умению — нужен skill 'dodge' | 'parry': ${a?.skill}`);
     return [...by];
   }
+  optionalBool(a.concentration, "catalogSubtypes.a.concentration"); // Q-266 R4/C-076: флаг — boolean при заданном (D-149)
   if (c.subtypes === INPUT) {
     if (a.subtypes !== undefined && !Array.isArray(a.subtypes)) fail(`${id}: subtypes — массив`);
     return [...(a.subtypes ?? [])];
@@ -178,6 +180,7 @@ function checkExtendedStart(a) {
 function resolveAction(a, i, turn, used) {
   if (!a || typeof a !== "object" || Array.isArray(a) || !isStr(a.id)) fail(`действие ${i}: нет непустого строкового id (запись)`);
   if (a.mode !== undefined && !MODES.has(a.mode)) fail(`действие ${i}: mode ${a.mode}`);
+  if (a.item !== undefined && !isStr(a.item)) fail(`действие ${i}: item — непустая строка`); // Q-266 R4/C-076: предмет (п. 4)
   // поля приёмов (п. 11)
   if (a.replaceAttack !== undefined && (a.replaceAttack !== "knockDown" || a.id !== "charge")) fail("replaceAttack — только 'knockDown' у charge");
   const meleeAttack = (a.id === "standardAttack" && a.mode === "melee") || (a.id === "charge" && a.replaceAttack === undefined);
@@ -242,9 +245,51 @@ function resolveAction(a, i, turn, used) {
  * @param {'melee'|'ranged'} [attackMode]
  * @returns {boolean}
  */
+/** Элемент грантов состояния — запись со строковым kind; заданные поля — своих типов (Q-266 R4, D-149). */
+function assertStateGrants(grants, name = "state.grants") {
+  for (const g of optionalArray(grants, name)) {
+    if (!g || typeof g !== "object" || Array.isArray(g) || !isStr(g.kind)) fail(`${name}: грант — запись { kind: string }`);
+    for (const k of ["source", "scope", "until", "type", "id"]) if (g[k] !== undefined && !isStr(g[k])) fail(`${name}: ${g.kind}.${k} — непустая строка`);
+    if (g.until !== undefined && !["round", "nextTurn", "state"].includes(g.until)) fail(`${name}: ${g.kind}.until: ${g.until} (round | nextTurn | state)`);
+    if (g.subtypes !== undefined && (!Array.isArray(g.subtypes) || !g.subtypes.every(isStr))) fail(`${name}: ${g.kind}.subtypes — массив строк`);
+  }
+}
+
+/** Форма состояния реакции (п. 3) — до семантических возвратов (D-149). */
+function assertReactionState(state) {
+  for (const k of ["isComrade", "ownTurn", "ownTurnDone", "surprisedThisRound", "defensiveStance", "allOut", "normalUsed"]) {
+    optionalBool(state[k], `state.${k}`); // Q-266 R4: флаги состояния — boolean при заданном, не truthy
+  }
+  assertStateGrants(state.grants);
+  const bans = optionalArray(state.reactionBans, "state.reactionBans");
+  for (const b of bans) {
+    if (!b || typeof b !== "object" || Array.isArray(b)) fail("state.reactionBans: запрет — запись");
+    if (!isStr(b.source)) fail("state.reactionBans: source — непустая строка"); // Q-266 R4/C-076: { source, until } (п. 3)
+    if (b.until !== undefined && !["round", "state"].includes(b.until)) fail(`reactionBans.until: ${b.until}`);
+  }
+  for (const name of ["usedExtra", "evadedAttacks"]) {
+    for (const x of optionalArray(state[name], `state.${name}`)) if (!isStr(x)) fail(`state.${name}: элементы — непустые строки`);
+  }
+  if (state.lastAttack !== undefined) {
+    const la = state.lastAttack;
+    if (!la || typeof la !== "object" || Array.isArray(la)) fail("state.lastAttack — запись { attackId, id, success }");
+    // заданные поля — своих типов (id обязателен только у lastAttack «Неистового натиска» — ветка сама)
+    if (la.attackId !== undefined && !isStr(la.attackId)) fail("state.lastAttack: attackId — непустая строка");
+    if (la.id !== undefined && !isStr(la.id)) fail("state.lastAttack: id — непустая строка");
+    if (la.success !== undefined && typeof la.success !== "boolean") fail("state.lastAttack.success — boolean");
+    if (la.mode !== undefined && !MODES.has(la.mode)) fail(`state.lastAttack.mode: ${la.mode}`);
+  }
+  if (state.actionsSinceAttack !== undefined && (!Number.isInteger(state.actionsSinceAttack) || state.actionsSinceAttack < 0)) {
+    fail(`state.actionsSinceAttack должен быть целым ≥ 0: ${String(state.actionsSinceAttack)}`);
+  }
+}
+
 export function effectiveSurprised(state, attackMode) {
   state = requireObject(state, "state"); // B-064/C-067: null/массив/примитив — RangeError
   const grants = optionalArray(state.grants, "state.grants"); // B-064/C-067: отсутствие → [], null/запись — RangeError
+  assertStateGrants(grants); // Q-266 R4: элементы грантов — записи { kind: string }
+  optionalBool(state.surprisedThisRound, "state.surprisedThisRound"); // Q-266 R4: boolean, не truthy
+  if (attackMode !== undefined && !MODES.has(attackMode)) fail(`attackMode: ${attackMode} (melee | ranged)`); // Q-266 R4/C-076: п. 3
   if (!state.surprisedThisRound) return false;
   if (grants.some((g) => g.kind === "surpriseExempt" && g.scope === undefined)) return false;
   if (attackMode === "melee" && grants.some((g) => g.kind === "surpriseExempt" && g.scope === "meleeReactions")) return false;
@@ -407,14 +452,24 @@ function movementAfterStandUpRequired(standUpAction, t) {
  * @throws {RangeError} ошибки данных карточки
  */
 export function validateTurn(turn) {
+  if (!turn || typeof turn !== "object" || Array.isArray(turn)) fail("turn — запись { actions, ... }"); // Q-266 R4/C-076: декорированный массив вместо записи (D-149)
   const t = { grants: [], extended: null, sustain: null, actionCaps: [], abandonExtended: false, compulsion: null, ...turn };
   if (!Array.isArray(t.actions)) fail("actions — массив");
   validateGrants(t.grants);
   if (!SUSTAIN.has(t.sustain)) fail(`sustain: ${t.sustain}`);
   if (!Array.isArray(t.actionCaps)) fail("actionCaps — массив");
   for (const c of t.actionCaps) {
+    if (!c || typeof c !== "object" || Array.isArray(c)) fail("actionCaps: элемент — запись { source, cap, only? }"); // Q-266 R4
+    if (!isStr(c.source)) fail("actionCaps.source — непустая строка"); // Q-266 R4/C-076: { source, cap, only? } (п. 2a)
     if (!["none", "oneHalf", "all"].includes(c?.cap)) fail(`actionCaps.cap: ${c?.cap} (none | oneHalf | all)`); // 'all' — D-133, B-049
     if (c.only !== undefined && (!Array.isArray(c.only) || !c.only.every(isStr))) fail("actionCaps.only — массив строк");
+  }
+  optionalBool(t.abandonExtended, "abandonExtended"); // Q-266 R4/C-076: флаг — boolean при заданном
+  if (t.extended !== undefined && t.extended !== null) { // п. 6: форма заданного длительного действия (D-149)
+    if (!t.extended || typeof t.extended !== "object" || Array.isArray(t.extended)) fail("extended — запись { id, instance, halfActionsLeft, subtypes }");
+    if (!isStr(t.extended.id) || !isStr(t.extended.instance)) fail("extended.id/instance — непустые строки");
+    if (!Number.isInteger(t.extended.halfActionsLeft) || t.extended.halfActionsLeft < 0) fail("extended.halfActionsLeft — целое ≥ 0"); // Q-266 R4/C-076
+    if (!Array.isArray(t.extended.subtypes) || !t.extended.subtypes.every(isStr)) fail("extended.subtypes — массив строк");
   }
   const comp = t.compulsion ?? null;
   if (comp !== null) {
@@ -634,6 +689,8 @@ export function canActOutOfTurn(p = {}) {
   const actionCaps = p.actionCaps === undefined ? [] : p.actionCaps;
   if (!Array.isArray(actionCaps)) fail("actionCaps — массив");
   for (const c of actionCaps) {
+    if (!c || typeof c !== "object" || Array.isArray(c)) fail("actionCaps: элемент — запись { source, cap, only? }"); // Q-266 R4
+    if (!isStr(c.source)) fail("actionCaps.source — непустая строка"); // Q-266 R4/C-076: { source, cap, only? } (п. 2a)
     if (!["none", "oneHalf", "all"].includes(c?.cap)) fail(`actionCaps.cap: ${c?.cap} (none | oneHalf | all)`);
     if (c.only !== undefined && (!Array.isArray(c.only) || !c.only.every(isStr))) fail("actionCaps.only — массив строк");
   }
@@ -652,10 +709,26 @@ export function canActOutOfTurn(p = {}) {
  *   ограничения этого раунда (п. 2a; долг «Спасителя» `cap: 'all'` — весь раунд, кейс 87)
  * @returns {{ok: boolean, errors: Array<{code: string, reason?: string}>, delayedHalf: boolean}}
  */
-export function useDelayedAction({ delayedHalf, turnActions, action, grants = [], actionCaps = [] }) {
+export function useDelayedAction(p = {}) {
+  p = requireRecord(p, "useDelayedAction"); // Q-266 R4: null/декорированный массив — RangeError
+  const { delayedHalf, turnActions, action, grants = [], actionCaps = [] } = p;
+  if (typeof delayedHalf !== "boolean") fail("delayedHalf должен быть boolean"); // форма заданного — до возвратов (D-149)
+  if (!Array.isArray(turnActions)) fail("turnActions — массив");
+  validateGrants(grants); // Q-266 R4/C-076: форма заданного — до ранних возвратов (D-149)
+  if (!action || typeof action !== "object" || Array.isArray(action) || !isStr(action.id)) fail("action: запись с непустым строковым id"); // Q-266 R4/C-076: форма до возвратов (D-149)
+  if (action.mode !== undefined && !MODES.has(action.mode)) fail(`действие 0: mode ${action.mode}`); // Q-266 R4/C-076: форма до CAPPED (D-149)
+  if (!Array.isArray(actionCaps)) fail("actionCaps — массив"); // B-064/C-067: null/запись — RangeError (Q-266 R4/C-076)
+  for (const [i, a] of turnActions.entries()) { // форма элементов — до CAPPED-возврата (D-149); разрешение — ниже
+    if (!a || typeof a !== "object" || Array.isArray(a) || !isStr(a.id)) fail(`действие ${i}: нет непустого строкового id (запись)`);
+  }
+  for (const c of actionCaps) { // форма actionCaps — до возвратов (D-149); лимит применяет canActOutOfTurn
+    if (!c || typeof c !== "object" || Array.isArray(c)) fail("actionCaps: элемент — запись { source, cap, only? }");
+    if (!isStr(c.source)) fail("actionCaps.source — непустая строка"); // Q-266 R4/C-076: { source, cap, only? } (п. 2a)
+    if (!["none", "oneHalf", "all"].includes(c?.cap)) fail(`actionCaps.cap: ${c?.cap} (none | oneHalf | all)`);
+    if (c.only !== undefined && (!Array.isArray(c.only) || !c.only.every(isStr))) fail("actionCaps.only — массив строк");
+  }
   if (!delayedHalf) return { ok: false, errors: [{ code: "REQUIREMENT", reason: "noDelayedRight" }], delayedHalf: false };
   if (!canActOutOfTurn({ actionCaps }).ok) return { ok: false, errors: [{ code: "CAPPED" }], delayedHalf: true }; // право сохранено
-  validateGrants(grants);
   const used = new Set();
   const t = { grants, extended: null };
   const r = resolveAction(action, 0, t, used);
@@ -702,11 +775,16 @@ function extraRights(state) {
  */
 export function canReact(state, reaction) {
   state = requireObject(state, "state"); // B-064/C-067: null/массив/примитив — RangeError
+  assertReactionState(state); // Q-266 R4/D-149: форма состояния — до семантических возвратов
   const grants = optionalArray(state.grants, "state.grants"); // B-064/C-067: отсутствие → [], null/запись — RangeError
   const bans = optionalArray(state.reactionBans, "state.reactionBans");
   for (const b of bans) if (b.until !== undefined && !["round", "state"].includes(b.until)) fail(`reactionBans.until: ${b.until}`);
   for (const g of grants) if (g.kind === "extraEvasion" && g.until !== undefined && !["round", "nextTurn"].includes(g.until)) fail(`extraEvasion.until: ${g.until}`);
-  const k = reaction?.kind;
+  if (!reaction || typeof reaction !== "object" || Array.isArray(reaction)) fail("reaction — запись { kind, skill?, attackId, attackMode? }"); // Q-266 R4/C-076: форма реакции (D-149)
+  const k = reaction.kind;
+  if (!isStr(k)) fail(`reaction.kind: ${k}`); // п. 3: kind обязателен
+  if ((k === "evasion" || k === "furiousAssault") && reaction.attackId !== undefined && !isStr(reaction.attackId)) fail(`reaction.attackId: ${reaction.attackId} — непустая строка`); // Q-266 R4/C-076: при заданном
+  if (k === "evasion" && reaction.skill !== undefined && !["dodge", "parry"].includes(reaction.skill)) fail(`reaction.skill: ${reaction.skill} (dodge | parry)`); // п. 3
   let extraGrant = null;
   if (k === "furiousAssault") {
     if (!grants.some((g) => g.kind === "furiousAssault")) fail("«Неистовый натиск» без гранта");
@@ -772,7 +850,10 @@ export function spendReaction(state, reaction) {
   const s = { ...state, usedExtra: [...optionalArray(state.usedExtra, "state.usedExtra")],
     evadedAttacks: [...optionalArray(state.evadedAttacks, "state.evadedAttacks")] }; // B-064/C-067: null/запись — RangeError
   if (r.right === "normal") s.normalUsed = true; else s.usedExtra.push(r.right);
-  if (reaction.kind === "evasion") s.evadedAttacks.push(reaction.attackId);
+  if (reaction.kind === "evasion") {
+    if (!isStr(reaction.attackId)) fail("reaction.attackId: обязателен для расхода избегания (п. 3)"); // Q-266 R4/C-076: читается всегда (D-149)
+    s.evadedAttacks.push(reaction.attackId);
+  }
   return s;
 }
 
@@ -785,6 +866,7 @@ export function spendReaction(state, reaction) {
  */
 export function reactionRoundStart(state) {
   state = requireObject(state, "state"); // B-064/C-067
+  assertReactionState(state); // Q-266 R4/D-149: элементы grants/usedExtra/reactionBans — записи
   const roundKeys = new Set(optionalArray(state.grants, "state.grants").filter((g) => g.kind === "extraEvasion" && (g.until ?? "round") === "round").map((g) => `extra:${g.source}`));
   return {
     ...state,
@@ -806,6 +888,7 @@ export function reactionRoundStart(state) {
  */
 export function reactionOwnTurnStart(state) {
   state = requireObject(state, "state"); // B-064/C-067
+  assertReactionState(state); // Q-266 R4/D-149: элементы grants/usedExtra — записи
   const gone = new Set(optionalArray(state.grants, "state.grants").filter((g) => g.kind === "extraEvasion" && g.until === "nextTurn").map((g) => `extra:${g.source}`));
   gone.add("stance");
   return {
@@ -843,10 +926,26 @@ const BURSTS = new Set(["semiAuto", "fullAuto", "suppressingFire"]);
  * @throws {RangeError} `replaceAttack`; неизвестное действие; нет `mode`; неверный `aim`
  */
 export function attackTestModifiers(ctx) {
+  ctx = requireRecord(ctx, "ctx"); // Q-266 R4: декорированный массив вместо записи — RangeError
   const { id } = ctx;
   if (ctx.replaceAttack !== undefined) fail("натиск со сбиванием — тест Силы (OW-COMBAT-MANOEUVRES), не атака");
-  if (id === "furiousAssault") {
+  // D-149/Q-266 R4: форма заданных полей — до веток (aim/overwatchAction/mode/флаги/списки)
+  for (const k of ["guardedThisTurn", "aimBonusSuppressed", "heavy", "braced", "attackerSurprised"]) optionalBool(ctx[k], `ctx.${k}`);
+  if (ctx.mode !== undefined && !MODES.has(ctx.mode)) fail(`mode: ${ctx.mode} (melee | ranged)`);
+  if (ctx.overwatchAction !== undefined && !(["standardAttack", "semiAuto", "fullAuto"].includes(ctx.overwatchAction))) {
+    fail(`overwatch: выбранное действие ${ctx.overwatchAction}`);
+  }
+  assertStateGrants(ctx.grants, "ctx.grants"); // элементы — записи { kind: string }
+  if (ctx.originalModifiers !== undefined) {
     if (!Array.isArray(ctx.originalModifiers)) fail("furiousAssault: нужен список первоначальной атаки");
+    for (const [i, m] of ctx.originalModifiers.entries()) {
+      if (!m || typeof m !== "object" || Array.isArray(m) || !isStr(m.source) || !Number.isFinite(m.value)) {
+        fail(`originalModifiers[${i}] — { source: строка, value: число }`);
+      }
+    }
+  }
+  if (id === "furiousAssault") {
+    if (ctx.originalModifiers === undefined) fail("furiousAssault: нужен список первоначальной атаки");
     return ctx.originalModifiers.map((m) => ({ ...m }));
   }
   const aim = ctx.aim ?? null;
@@ -874,9 +973,12 @@ export function attackTestModifiers(ctx) {
     if (!(burst && optionalArray(ctx.grants, "ctx.grants").some((g) => g.kind === "heavyBurstUnbraced"))) out.push({ source: "heavyUnbraced", value: -30 });
   }
   const tg = optionalObject(ctx.target, "ctx.target"); // B-064/C-067: отсутствие → {}, null/массив — RangeError
-  if (tg.running) out.push({ source: "targetRunning", value: mode === "ranged" ? -20 : 20 });
-  if (tg.defensiveStance && mode === "melee") out.push({ source: "targetDefensiveStance", value: -20 });
-  if (tg.surprised && !ctx.attackerSurprised) out.push({ source: "surprise", value: 30 });
+  optionalBool(tg.running, "ctx.target.running"); // Q-266 R4: флаги цели — boolean при заданном
+  optionalBool(tg.defensiveStance, "ctx.target.defensiveStance");
+  optionalBool(tg.surprised, "ctx.target.surprised");
+  if (tg.running === true) out.push({ source: "targetRunning", value: mode === "ranged" ? -20 : 20 });
+  if (tg.defensiveStance === true && mode === "melee") out.push({ source: "targetDefensiveStance", value: -20 });
+  if (tg.surprised === true && !ctx.attackerSurprised) out.push({ source: "surprise", value: 30 });
   return out;
 }
 
@@ -900,6 +1002,15 @@ export function attackTestModifiers(ctx) {
  */
 export function aimAfter(st, ev, o = {}) {
   st = requireObject(st, "st"); // B-064/C-067: null/массив/примитив — RangeError
+  o = optionalObject(o, "o"); // Q-266 R4: null/массив — RangeError
+  optionalBool(st.overwatch, "st.overwatch"); // Q-266 R4: boolean при заданном, не truthy
+  optionalBool(o.lockOn, "o.lockOn");
+  optionalBool(o.aimBonusSuppressed, "o.aimBonusSuppressed");
+  ev = requireRecord(ev, "ev"); // Q-266 R4: декорированный массив вместо события — RangeError
+  if (ev.free !== undefined && typeof ev.free !== "boolean") fail(`ev.free: ${ev.free} — boolean`);
+  if (ev.attack !== undefined && typeof ev.attack !== "boolean") fail(`ev.attack: ${ev.attack} — boolean`);
+  if (ev.id !== undefined && !isStr(ev.id)) fail("ev.id — непустая строка");
+  if (ev.skill !== undefined && !(["dodge", "parry"].includes(ev.skill))) fail(`ev.skill: ${ev.skill} (dodge | parry)`);
   const aim = st.aim ?? null;
   if (![null, 10, 20].includes(aim)) fail(`aim: ${aim}`);
   const keep = { aim, overwatch: st.overwatch === true, aimApplied: 0 }; // B-064/C-067: без приведения
@@ -914,6 +1025,7 @@ export function aimAfter(st, ev, o = {}) {
       if (![10, 20].includes(ev.value)) fail(`прицел: ${ev.value}`);
       return { aim: ev.value, overwatch: false, aimApplied: 0 };
     case "action":
+      if (!isStr(ev.id)) fail("ev.id — непустая строка"); // п. 4.2: { kind: 'action', id, ... } — id обязателен (Q-266 R4/C-076)
       if (ev.free) return keep;
       if (pairFlag() && ev.attack !== true) fail("пара: одно событие { kind: 'action', attack: true, pair: true } (п. 4.2)");
       if (ev.id === "overwatch") return { aim, overwatch: true, aimApplied: 0 };
@@ -953,8 +1065,31 @@ const hasBurst = (w) => rofOf(w, "semi") > 0 || rofOf(w, "full") > 0;
 export function canUseAction(id, ctx = {}) {
   ctx = optionalObject(ctx, "ctx"); // B-064/C-067: отсутствие → {}, null/массив — RangeError
   const no = (reason) => ({ ok: false, code: "REQUIREMENT", reason });
+  // D-149/Q-266 R4: форма заданных полей — до семантических возвратов REQUIREMENT
+  assertStateGrants(ctx.grants, "ctx.grants"); // элементы грантов — записи { kind: string }
+  if (ctx.unarmed !== undefined && typeof ctx.unarmed !== "boolean") fail(`ctx.unarmed: ${ctx.unarmed} — boolean`);
+  if (ctx.pairWeapon !== undefined) optionalObject(ctx.pairWeapon, "ctx.pairWeapon");
+  if (ctx.overwatchAction !== undefined && !(["standardAttack", "semiAuto", "fullAuto"].includes(ctx.overwatchAction))) {
+    fail(`overwatch: выбранное действие ${ctx.overwatchAction}`);
+  }
+  for (const k of ["distance", "chargeMax"]) {
+    if (ctx[k] !== undefined && (typeof ctx[k] !== "number" || !Number.isFinite(ctx[k]))) fail(`ctx.${k} должен быть числом: ${String(ctx[k])}`);
+  }
+  if (ctx.talents !== undefined) {
+    if (!Array.isArray(ctx.talents) || !ctx.talents.every(isStr)) fail("ctx.talents — массив строк");
+  }
   const w = optionalObject(ctx.weapon, "ctx.weapon");
-  const heavyBlock = (weapon) => weapon?.heavy && !weapon?.braced && !optionalArray(ctx.grants, "ctx.grants").some((g) => g.kind === "heavyBurstUnbraced");
+  for (const k of ["melee", "heavy", "braced", "unbalanced", "unwieldy"]) optionalBool(w[k], `ctx.weapon.${k}`); // Q-266 R4: флаги — boolean
+  if (w.rof !== undefined) {
+    if (!w.rof || typeof w.rof !== "object" || Array.isArray(w.rof)) fail("ctx.weapon.rof — запись { single, semi, full }");
+    for (const k of ["single", "semi", "full"]) {
+      // Q-266 R4/C-076: значение режима — число выстрелов (целое ≥ 0), флаг доступности (boolean, данные UI)
+      // или null («режима нет», данные arsenal — tests/rules/ammo-special, tests/scenarios/decisions)
+      const v = w.rof[k];
+      if (v !== undefined && v !== null && typeof v !== "boolean" && (!Number.isInteger(v) || v < 0)) fail(`ctx.weapon.rof.${k}: ${v} — boolean, null или целое ≥ 0`);
+    }
+  }
+  const heavyBlock = (weapon) => weapon?.heavy === true && weapon?.braced !== true && !optionalArray(ctx.grants, "ctx.grants").some((g) => g.kind === "heavyBurstUnbraced");
   const meleeOk = ctx.unarmed || w.melee;
   switch (id) {
     case "semiAuto":
@@ -1015,6 +1150,7 @@ const HITS_TABLE = {
  * @throws {RangeError} сочетание вне таблицы п. 6, ошибки данных
  */
 export function actionHits(id, ctx) {
+  ctx = requireRecord(ctx, "ctx"); // Q-266 R4: декорированный массив вместо записи — RangeError
   if (ctx.replaceAttack !== undefined) fail("натиск со сбиванием: попаданий нет (OW-COMBAT-MANOEUVRES)");
   const modes = HITS_TABLE[id];
   if (!modes) fail(`${id}: очереди и прочие — не этой функцией`);

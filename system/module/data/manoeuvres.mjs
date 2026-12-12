@@ -7,7 +7,7 @@
  * ошибки данных — `RangeError` (карточка «Ошибки данных»).
  */
 import { resolveArmourHit, zoneArmour } from "./armour.mjs";
-import { optionalObject, optionalArray, optionalBool } from "./validate.mjs";
+import { optionalObject, optionalArray, optionalBool, requireRecord } from "./validate.mjs";
 import { rawDamage } from "./damage.mjs";
 import { furyTriggered } from "./righteous-fury.mjs";
 import { resolveDouble } from "./doubles-comrade.mjs";
@@ -36,7 +36,7 @@ function rollFace(rng, name = "rng") {
 function dieFromFace(profile, faceValue) {
   intGE(faceValue, "face", 1);
   const capped = profile.primitive !== undefined ? Math.min(faceValue, intGE(profile.primitive, "primitive", 1)) : faceValue;
-  const sides = profile.sides ?? 10;
+  const sides = profile.sides === undefined ? 10 : profile.sides; // D-146: явный null ≠ отсутствие (к10 — природное/без оружия)
   intGE(sides, "profile.sides", 1);
   return Math.ceil((capped * sides) / 10);
 }
@@ -52,7 +52,8 @@ function dieFromFace(profile, faceValue) {
  * @throws {RangeError} `opposed` не по контракту
  */
 export function opposedResult(opposed) {
-  if (!opposed || typeof opposed !== "object") throw new RangeError("opposed: требуется объект");
+  opposed = requireRecord(opposed, "opposed"); // Q-266 R5: декорированный массив — RangeError
+  if (!Object.hasOwn(opposed, "winner")) throw new RangeError("opposed.winner: обязателен ('a' | 'b' | null)"); // Q-266 R5/C-076: JSDoc {winner, outcome, dos?}, явный null ≠ отсутствие (D-146)
   const { winner, outcome, dos } = opposed;
   if (outcome !== "win" && outcome !== "bothFailed" && outcome !== "reroll") {
     throw new RangeError(`opposed.outcome "${outcome}" вне win|bothFailed|reroll`);
@@ -81,13 +82,14 @@ export function opposedResult(opposed) {
  * @throws {RangeError} метка без attackerId/targetId/turnId; scope вне nextStandard|combined; combined без attackId
  */
 export function feint(ctx) {
-  if (!ctx || typeof ctx !== "object") throw new RangeError("feint: требуется объект ctx");
+  ctx = requireRecord(ctx, "ctx"); // Q-266 R5: декорированный массив — RangeError
   for (const k of ["attackerId", "targetId", "turnId"]) {
     if (typeof ctx[k] !== "string" || ctx[k].length === 0) throw new RangeError(`feint.${k}: требуется непустая строка`);
   }
+  if (ctx.via !== undefined && (typeof ctx.via !== "string" || ctx.via.length === 0)) throw new RangeError("feint.via: непустая строка"); // D-149: форма заданного
   const { result, winnerDos } = opposedResult(ctx.opposed);
   if (result !== "attackerWon") return { result, winnerDos, mark: undefined };
-  const scope = ctx.scope ?? "nextStandard";
+  const scope = ctx.scope === undefined ? "nextStandard" : ctx.scope; // D-146: явный null ≠ отсутствие
   if (scope !== "nextStandard" && scope !== "combined") throw new RangeError(`feint.scope "${scope}" вне nextStandard|combined`);
   if (scope === "combined" && (typeof ctx.attackId !== "string" || ctx.attackId.length === 0)) {
     throw new RangeError("feint: метка scope 'combined' требует attackId");
@@ -111,8 +113,25 @@ export function feint(ctx) {
  * @throws {RangeError} `mark`/`attack.id` не по контракту
  */
 export function consumeFeintMark(mark, attack) {
-  if (!mark || typeof mark !== "object") throw new RangeError("mark: требуется объект");
-  if (typeof attack?.id !== "string" || attack.id.length === 0) throw new RangeError("attack.id: требуется непустая строка");
+  mark = requireRecord(mark, "mark"); // Q-266 R5: null/декорированный массив — RangeError
+  if (typeof mark.scope !== "string" || !(["nextStandard", "combined"].includes(mark.scope))) {
+    throw new RangeError(`mark.scope "${mark.scope}" вне nextStandard|combined`);
+  }
+  if (mark.used !== undefined && typeof mark.used !== "boolean") throw new RangeError(`mark.used: ${mark.used} — boolean`);
+  for (const k of ["attackerId", "targetId", "turnId"]) {
+    if (typeof mark[k] !== "string" || mark[k].length === 0) throw new RangeError(`mark.${k}: требуется непустая строка`);
+  }
+  if (mark.scope === "combined" && (typeof mark.attackId !== "string" || mark.attackId.length === 0)) {
+    throw new RangeError("mark scope 'combined': требуется attackId");
+  }
+  attack = requireRecord(attack, "attack");
+  if (typeof attack.id !== "string" || attack.id.length === 0) throw new RangeError("attack.id: требуется непустая строка");
+  // D-149: форма заданных полей attack — до семантических возвратов idle
+  for (const k of ["targetId", "attackId"]) if (attack[k] !== undefined && (typeof attack[k] !== "string" || attack[k].length === 0)) throw new RangeError(`attack.${k}: непустая строка`);
+  for (const k of ["attackerId", "turnId"]) {
+    if (attack[k] !== undefined && (typeof attack[k] !== "string" || attack[k].length === 0)) throw new RangeError(`attack.${k}: непустая строка`);
+  }
+  if (attack.attackIndex !== undefined && !Number.isInteger(attack.attackIndex)) throw new RangeError(`attack.attackIndex: ${attack.attackIndex} — целое`);
   const idle = { protected: false, noDodge: [], noParry: [], mark };
   if (mark.used === true || attack.turnId !== mark.turnId || attack.attackerId !== mark.attackerId) return idle;
   let match;
@@ -137,7 +156,8 @@ export function consumeFeintMark(mark, attack) {
  * @throws {RangeError} `opposed` не по контракту
  */
 export function manoeuvre(ctx) {
-  const { result, winnerDos } = opposedResult(ctx?.opposed);
+  ctx = requireRecord(ctx, "ctx"); // Q-266 R5: null/декорированный массив — RangeError
+  const { result, winnerDos } = opposedResult(ctx.opposed);
   return {
     result,
     winnerDos,
@@ -158,14 +178,15 @@ export function manoeuvre(ctx) {
  * @throws {RangeError} `via` вне half|afterMove|charge; `aimBonus` вне {0, 10, 20}; характеристика не целое ≥ 0; `external` — не целое
  */
 export function knockDownTargets(ctx) {
-  if (!ctx || typeof ctx !== "object") throw new RangeError("knockDownTargets: требуется объект ctx");
-  const via = ctx.via ?? "half";
+  ctx = requireRecord(ctx, "ctx"); // Q-266 R5: null/декорированный массив — RangeError
+  const via = ctx.via === undefined ? "half" : ctx.via; // D-146: явный null ≠ отсутствие
   if (via !== "half" && via !== "afterMove" && via !== "charge") throw new RangeError(`via "${via}" вне half|afterMove|charge`);
-  const aim = ctx.aimBonus ?? 0;
+  const aim = ctx.aimBonus === undefined ? 0 : ctx.aimBonus; // D-146: явный null ≠ отсутствие
   if (aim !== 0 && aim !== 10 && aim !== 20) throw new RangeError(`aimBonus ${aim} вне {0, 10, 20}`);
+  optionalBool(ctx.defenderSturdy, "ctx.defenderSturdy"); // Q-266 R5: boolean, не truthy
   const ext = optionalObject(ctx.external, "ctx.external"); // B-064/C-067: отсутствие → {}, null/массив — RangeError (B-026: валидация до ветвления)
-  const extAttacker = intAny(ext.attacker ?? 0, "external.attacker");
-  const extDefender = intAny(ext.defender ?? 0, "external.defender");
+  const extAttacker = ext.attacker === undefined ? 0 : intAny(ext.attacker, "external.attacker"); // D-146: null — RangeError
+  const extDefender = ext.defender === undefined ? 0 : intAny(ext.defender, "external.defender");
   const attackerTarget = testTarget(intGE(ctx.attackerStrength, "attackerStrength"), [
     via === "half" ? 0 : 10,
     aim,
@@ -190,16 +211,18 @@ export function knockDownTargets(ctx) {
  * @throws {RangeError} `via`/`aimBonus` вне множеств; `opposed` не по контракту
  */
 export function knockDown(ctx) {
-  if (!ctx || typeof ctx !== "object") throw new RangeError("knockDown: требуется объект ctx");
-  const via = ctx.via ?? "half";
+  ctx = requireRecord(ctx, "ctx"); // Q-266 R5: null/декорированный массив — RangeError
+  const via = ctx.via === undefined ? "half" : ctx.via; // D-146: явный null ≠ отсутствие
   if (via !== "half" && via !== "afterMove" && via !== "charge") throw new RangeError(`via "${via}" вне half|afterMove|charge`);
   if (ctx.aimBonus !== undefined && ctx.aimBonus !== 0 && ctx.aimBonus !== 10 && ctx.aimBonus !== 20) {
     throw new RangeError(`aimBonus ${ctx.aimBonus} вне {0, 10, 20}`);
   }
+  optionalBool(ctx.damageChosen, "ctx.damageChosen"); // Q-266 R5: boolean, не truthy
+  assertKnockDownDamageForm(ctx); // D-149: форма полей урона — до семантических возвратов
   const { result, winnerDos } = opposedResult(ctx.opposed);
   if (result === "attackerWon") {
     const out = { result, winnerDos, targetProne: true, attackerProne: false, damageOption: winnerDos >= 2 };
-    if (ctx.damageChosen === true) out.damage = knockDownDamage(ctx);
+    if (ctx.damageChosen === true) out.damage = knockDownDamage(ctx); // форма проверена до веток (D-149)
     return out;
   }
   if (result === "defenderWon") {
@@ -221,10 +244,35 @@ export function knockDown(ctx) {
  * @returns {{face: number, raw: number, dealt: number, dealtTotal: number, fury: boolean, fatigue: number, pieces: object[]}}
  * @throws {RangeError} профиль/sb/tb не по контракту; `unarmedFatigue` не boolean; `faces` не одна грань
  */
+/** Форма полей урона сбивания — при заданном, до семантических возвратов (Q-266 R5/D-149). */
+function assertKnockDownDamageForm(ctx) {
+  if (ctx.profile !== undefined) {
+    const profile = ctx.profile;
+    if (!profile || typeof profile !== "object" || Array.isArray(profile)) throw new RangeError("profile: требуется полный профиль безоружного удара");
+    if (profile.primitive !== undefined) intGE(profile.primitive, "profile.primitive", 1);
+    if (profile.sides !== undefined) intGE(profile.sides, "profile.sides", 1);
+    if (profile.flat !== undefined) intAny(profile.flat, "profile.flat"); // flat может быть отрицательным (1к5−3+БС)
+    if (profile.unarmedRules !== undefined && typeof profile.unarmedRules !== "boolean") throw new RangeError("profile.unarmedRules — boolean");
+    if (profile.type !== undefined && (typeof profile.type !== "string" || profile.type.length === 0)) throw new RangeError("profile.type: непустая строка"); // Q-266 R5/C-076: полный профиль (п. 5)
+  }
+  if (ctx.sb !== undefined) intGE(ctx.sb, "sb");
+  if (ctx.tb !== undefined) intGE(ctx.tb, "tb");
+  optionalArray(ctx.pieces, "ctx.pieces");
+  optionalBool(ctx.unarmedFatigue, "ctx.unarmedFatigue");
+  if (ctx.threshold !== undefined) intGE(ctx.threshold, "ctx.threshold", 1);
+  if (ctx.extraDamage !== undefined) intGE(ctx.extraDamage, "ctx.extraDamage");
+  if (ctx.rng !== undefined && typeof ctx.rng !== "function") throw new RangeError("rng: требуется функция"); // D-149: null — RangeError
+  if (ctx.faces !== undefined) {
+    const fs = optionalArray(ctx.faces, "ctx.faces");
+    for (const [i, f] of fs.entries()) if (f !== undefined) intGE(f, `faces[${i}]`, 1); // null в грани — RangeError (R5)
+  }
+}
+
 export function knockDownDamage(ctx) {
-  if (!ctx || typeof ctx !== "object") throw new RangeError("knockDownDamage: требуется объект ctx");
+  ctx = requireRecord(ctx, "ctx"); // Q-266 R5: null/декорированный массив — RangeError
+  assertKnockDownDamageForm(ctx);
   const { profile, sb, tb } = ctx;
-  if (!profile || typeof profile !== "object") throw new RangeError("profile: требуется полный профиль безоружного удара");
+  if (profile === undefined) throw new RangeError("profile: требуется полный профиль безоружного удара");
   intGE(sb, "sb");
   intGE(tb, "tb");
   const unarmedFatigue = optionalBool(ctx.unarmedFatigue, "ctx.unarmedFatigue"); // B-064/C-067: отсутствие → false, null/не-boolean — RangeError
@@ -232,7 +280,7 @@ export function knockDownDamage(ctx) {
   if (faces.length !== 1) {
     throw new RangeError(`faces: урон сбивания — одно попадание, получено ${faces.length}`);
   }
-  const faceValue = faces[0] ?? rollFace(ctx.rng, "rng");
+  const faceValue = faces[0] === undefined ? rollFace(ctx.rng, "rng") : faces[0]; // D-146: faces: [null] — RangeError, не подмена RNG (R5)
   intGE(faceValue, "faces[0]", 1);
   const die = dieFromFace(profile, faceValue);
   if (ctx.extraDamage !== undefined) intGE(ctx.extraDamage, "ctx.extraDamage"); // B-064/C-067: null — RangeError
@@ -269,8 +317,13 @@ export function knockDownDamage(ctx) {
 export function knockDownVia(turnActions, i) {
   if (!Array.isArray(turnActions)) throw new RangeError("turnActions: требуется массив");
   intGE(i, "i");
+  for (const [j, x] of turnActions.entries()) {
+    if (!x || typeof x !== "object" || Array.isArray(x)) throw new RangeError(`turnActions[${j}]: действие — запись`);
+    if (typeof x.id !== "string" || x.id.length === 0) throw new RangeError(`turnActions[${j}]: id — непустая строка`);
+    if (x.type !== undefined && typeof x.type !== "string") throw new RangeError(`turnActions[${j}]: type — строка`);
+  }
   const a = turnActions[i];
-  if (!a || typeof a !== "object") throw new RangeError(`turnActions[${i}]: действия нет`);
+  if (!a) throw new RangeError(`turnActions[${i}]: действия нет`);
   if (a.id === "charge" && a.replaceAttack === "knockDown") return "charge";
   if (a.id !== "knockDown") {
     throw new RangeError(`turnActions[${i}]: сбивание — knockDown или charge с replaceAttack: 'knockDown'`);
@@ -298,17 +351,26 @@ export function knockDownVia(turnActions, i) {
  * @throws {RangeError} характеристика/`penA`/`roll` не по контракту
  */
 export function stunAttack(ctx) {
-  if (!ctx || typeof ctx !== "object") throw new RangeError("stunAttack: требуется объект ctx");
-  if (ctx.weapon !== "melee" && ctx.weapon !== "unarmed") return { target: undefined, hit: false, code: "REQUIREMENT" };
+  ctx = requireRecord(ctx, "ctx"); // Q-266 R5: null/декорированный массив — RangeError
+  // D-149: форма всего заданного входа — до семантического REQUIREMENT по weapon
   const ws = intGE(ctx.ws, "ws");
   const sb = intGE(ctx.sb, "sb");
   const tb = intGE(ctx.tb, "tb");
   const penA = ctx.penA === undefined ? 0 : intGE(ctx.penA, "penA"); // B-064/C-067: null — RangeError
   const roll = intGE(ctx.roll, "roll", 1);
+  optionalBool(ctx.takedownTalent, "ctx.takedownTalent"); // Q-266 R5: boolean, не truthy
+  optionalBool(ctx.evaded, "ctx.evaded");
+  if (ctx.rng !== undefined && typeof ctx.rng !== "function") throw new RangeError("rng: требуется функция"); // null — RangeError (R5)
   const mods = optionalArray(ctx.attackMods, "ctx.attackMods"); // B-064/C-067: отсутствие → [], null/запись — RangeError
-  const values = mods.map((m, i) => intGE(m?.value, `attackMods[${i}].value`, -1000));
+  const values = mods.map((m, i) => {
+    if (!m || typeof m !== "object" || Array.isArray(m)) throw new RangeError(`attackMods[${i}] — запись { source, value }`); // Q-266 R5/C-076: выход attackTestModifiers
+    if (typeof m.source !== "string" || m.source.length === 0) throw new RangeError(`attackMods[${i}].source: непустая строка`); // Q-266 R5/C-076 (D-149)
+    return intGE(m.value, `attackMods[${i}].value`, -1000);
+  });
   if (ctx.external !== undefined) values.push(intGE(ctx.external, "external", -1000));
   if (ctx.takedownTalent === true) values.push(20); // вторая часть «Нокдауна»: модификатор действия −20 не применяется
+  if (typeof ctx.weapon !== "string") throw new RangeError("stunAttack.weapon: требуется строка 'melee' | 'unarmed'"); // Q-266 R5/C-076: форма weapon до REQUIREMENT (D-149)
+  if (ctx.weapon !== "melee" && ctx.weapon !== "unarmed") return { target: undefined, hit: false, code: "REQUIREMENT" };
   const target = testTarget(ws, values).target;
   const test = resolveRolledTest(roll, target);
   if (!test.success) return { target, hit: false, comradeHit: false, stun: null };
@@ -353,12 +415,38 @@ export function stunAttack(ctx) {
  * @throws {RangeError} `action` не standardAttack/charge; `replaceAttack`; `attackMods` не целое; зоны/грани не по контракту; `defender`/`toughRoll` при пробитии
  */
 export function takedown(ctx) {
-  if (!ctx || typeof ctx !== "object") throw new RangeError("takedown: требуется объект ctx");
+  ctx = requireRecord(ctx, "ctx"); // Q-266 R5: null/декорированный массив — RangeError
+  // D-149: форма всего заданного входа — до семантической ветки action
+  if (ctx.replaceAttack !== undefined) throw new RangeError("takedown: replaceAttack несовместим с «Нокдауном» (ACTIONS п. 2.11)");
+  optionalObject(ctx.weapon, "ctx.weapon");
+  if (ctx.weapon !== undefined) {
+    if (ctx.weapon.flat !== undefined) intGE(ctx.weapon.flat, "ctx.weapon.flat");
+    if (ctx.weapon.sides !== undefined) intGE(ctx.weapon.sides, "weapon.sides", 1); // Q-266 R5/C-076: форма профиля до веток (D-149)
+    if (ctx.weapon.primitive !== undefined) intGE(ctx.weapon.primitive, "weapon.primitive", 1); // Q-266 R5/C-076 (D-149)
+    if (ctx.weapon.type !== undefined && (typeof ctx.weapon.type !== "string" || ctx.weapon.type.length === 0)) {
+      throw new RangeError("weapon.type: непустая строка"); // Q-266 R5/C-076: профиль урона (п. 5)
+    }
+    optionalBool(ctx.weapon.corrosive, "ctx.weapon.corrosive");
+  }
+  if (ctx.sb !== undefined) intGE(ctx.sb, "sb");
+  intGE(ctx.tb, "tb"); // Q-266 R5/C-076: tb обязателен — форма до ветки action и возвратов (D-149)
+  if (ctx.external !== undefined) intGE(ctx.external, "external", -1000);
+  if (ctx.corrosionRoll !== undefined) intGE(ctx.corrosionRoll, "corrosionRoll", 1);
+  if (ctx.rng !== undefined && typeof ctx.rng !== "function") throw new RangeError("rng: требуется функция"); // null — RangeError (R5)
+  if (ctx.defender !== undefined) {
+    const d = ctx.defender;
+    if (!d || typeof d !== "object" || Array.isArray(d) || !Number.isInteger(d.t)) throw new RangeError("defender: требуется {t, sturdy}");
+    optionalBool(d.sturdy, "defender.sturdy");
+  }
+  if (ctx.toughRoll !== undefined) intGE(ctx.toughRoll, "toughRoll", 1);
+  optionalArray(ctx.zones, "ctx.zones");
+  optionalArray(ctx.faces, "ctx.faces");
+  optionalArray(ctx.pieces, "ctx.pieces");
+  optionalObject(ctx.hit, "ctx.hit");
   const { action } = ctx;
   if (action !== "standardAttack" && action !== "charge") {
     throw new RangeError(`takedown: action "${action}" — только melee standardAttack или charge (D-069)`);
   }
-  if (ctx.replaceAttack !== undefined) throw new RangeError("takedown: replaceAttack несовместим с «Нокдауном» (ACTIONS п. 2.11)");
   const ws = intGE(ctx.ws, "ws");
   const attackMods = ctx.attackMods;
   if (!Number.isInteger(attackMods)) throw new RangeError(`attackMods: ${attackMods} — требуется целое`);
