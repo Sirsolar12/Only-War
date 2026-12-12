@@ -71,39 +71,20 @@
 
 ---
 
-## C-079 · открыта
-- Тип: фаза 1 — правки по ревью Q-270 и D-149
-- Карточка: `rules-spec/foundry/OW-DATA-ITEM.md`, `rules-spec/foundry/OW-DATA-ACTOR.md`
-- Снимок: `10082cff`
-- Модуль: `system/module/data/{item-damage,rules,model-checks}.mjs`, `system/module/data/item/*`, `system/module/data/actor/base-actor.mjs` (и другие места проверки id по реестрам фазы 1), `tests/helpers/ow-foundry.mjs`, `tests/foundry/data-{item,actor}.test.mjs`, `tests/data/*.test.mjs`
-- Отчёт: `rules-spec/digests/2026-12-11-code-phase1-fixes-C-079.md`
-
-### Задание
-Отчёт ревью: `rules-spec/digests/2026-12-11-code-review-C-072-C-073.md` (Q-270) с «Ответом аналитика»; решения — D-149.
-1. **R1:** каждая проверка id по реестру в коде фазы 1 — `Object.hasOwn(registry, id)` или `Set`. Места: `qualities.validateKey`, типы и селекторы `rules.mjs`, `assertItemSystem` (зоны, склонности), `skills.validateKey` актёра, склонности актёра. Найди и остальные (`grep` по `CONFIG.OW.`/`SKILLS[`). Кейсы ITEM 38, ACTOR 32.
-2. **R2:** мок `SetField` даёт `new Set()` (ветка `SetField` раньше `ArrayField`), `HTMLField` — начальное `""`; сверь с декларациями v14 (14_371). Регрессия: `validateSystem` для каждого из шести типов предметов и для `character`/`npc` на входе **без** `description`/`erased` проходит, начальные значения — как в v14.
-3. **R3:** тест `ammoById(null)` переименовать в проверку функции каталога. Кейс 30 в карточке отложен (B-066); номер «30» из имени теста убрать.
-4. **D-149:** кейсы ITEM 36 (склонности различны — схема или инвариант) и 37 (`parseDamage`: безопасные целые, `n` ≥ 1).
-5. **Стоимость таланта** — кейсы ITEM 15–17 повторить на настоящей модели актёра C-074: талант как вложенный предмет `character` со склонностями, у `npc` и без актёра — `null`.
-6. В отчёте — **единый чек-лист ручной проверки Foundry** для пользователя: объедини чек-листы отчётов C-073 и C-074 и добавь пункты по R1 (`toString` как особенность и умение — ошибка).
-- Механика не меняется; ожидания тестов не правятся, кроме имени теста R3. Строка «**Код** (C-079)» в «Журнал» обеих карточек. `npm run -s check` — зелёный.
-- **Решения:** D-013…D-149 — правила.
-
-Отчёт пиши строго в указанный файл.
-
-## C-080 · открыта
-- Тип: B-064 — фаззер D-148, группа 1: исключения по D-149
-- Карточка: `OW-COMBAT-SPECIAL-COMRADES`, `OW-COMBAT-ORDERS`, `OW-COMBAT-JAMS`, `OW-COMBAT-CREATURE-TRAITS`, `OW-COMBAT-TALENTS-MISC` (владельцы по `@rule`)
+## C-081 · открыта
+- Тип: фаза 1 — правки по ревью Q-271 (C-074)
+- Карточка: `rules-spec/foundry/OW-DATA-ACTOR.md`
 - Снимок: `HEAD ветки аналитика на момент взятия`
-- Модуль: `tests/contracts/*.contract.test.mjs` группы 1; `system/module/data/{special-comrades,orders,jams,creature-traits,talents-misc}.mjs`
-- Отчёт: `rules-spec/digests/2026-12-11-code-b064-fuzz-group1-fix-C-080.md`
+- Модуль: `system/module/applications/sheets/debug-actor-sheet.mjs`, `system/module/documents/actor.mjs`, `system/module/data/fields.mjs` (пустая строка в конце), `tests/helpers/ow-foundry.mjs`, `tests/foundry/data-actor.test.mjs`, `tests/foundry/slice-templates.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-11-code-phase1-actor-fixes-C-081.md`
 
 ### Задание
-Ответ аналитика в `rules-spec/digests/2026-12-11-code-b064-fuzz-group1-C-075.md` и D-149.
-1. Пройди **все** `union` и `optional` в контрактах группы 1. Пометка без основания в JSDoc или карточке («не читается в этой ветке», «ранний возврат», «не задан») — убрать. Код исправить так, чтобы форма всего входа проверялась до ранних возвратов. Известные места: `special-comrades` (`days` при `HEAL_DAYS`, `interdiction` при `NO_TARGET`, Клипей), `orders` (`ratlingHiding` для не-ратлинга, `playingDead`), `jams` (бросок без `rng`/`target`), `creature-traits` (`dominantArm`), `talents-misc` (`fate`).
-2. Если поле действительно необязательно в этой ветке по карточке — исправь JSDoc, сославшись на пункт карточки, и оставь `optional` с этим основанием.
-3. В отчёте — таблица «было/стало» по каждой пометке с основанием.
-- Механика на корректном входе не меняется; существующие ожидания не правятся. Строка «**Код** (B-064, D-149, C-080)» в «Журнал» затронутых карточек. `npm run -s check` — зелёный.
+**Сначала шаг 1 «Порядка для исполнителя»** — синхронизация с веткой аналитика: прошлая ветка отставала, см. ответ в отчёте C-079. Отчёт ревью: `rules-spec/digests/2026-12-11-code-review-C-074.md` (Q-271) с «Ответом аналитика».
+1. **R1:** лист отладки персонажа работает с `aptitudes` как с `Set`: членство через `has` или нормализацию iterable. Регрессия — контекст листа с `aptitudes: new Set(["general","ws"])`: отмечены ровно эти склонности; сохранение формы даёт допустимый набор.
+2. **R2:** `armourPieces()` сортирует по хранимому `system.layer`, затем по документному `Item.sort`, затем по `id`. Фикстура кейса 25 — `sort` на уровне Item, порядок id обратный порядку `sort`; проверить слои `armourPieces()` и `sliceView().armour`.
+3. **Мок `mergeObject`:** эмуляция `ForcedReplacement`/`==` по декларациям v14 (14_371, `helpers.d.mts`). Тест `_preUpdate` с заменой вложенного значения (например, `specialities` целиком): итог, который проверяет `assertActorSystem`, — замена, а не слияние.
+4. В отчёте — дополнения к единому чек-листу C-079: открыть лист персонажа, отметить или снять склонность; порядок брони по `sort`; замена вложенного значения через `Actor.update`.
+- Механика не меняется. Существующие ожидания не правятся, кроме фикстуры кейса 25 (форма `sort`). Строка «**Код** (C-081)» в «Журнал» карточки. `npm run -s check` — зелёный.
 - **Решения:** D-013…D-149 — правила.
 
 Отчёт пиши строго в указанный файл.
