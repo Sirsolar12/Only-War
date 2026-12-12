@@ -1,18 +1,26 @@
 /**
- * Оружие среза Foundry (OW-UI-ATTACK-SLICE п. 1.2, D-144): класс, дистанция, режимы стрельбы,
- * структурный урон (`n`, `s`, `flat`, `type` — ⚙️ A5, расходится с `DATA_MODEL.md` §5.2; конвертер
- * формул — фаза 1), бронебойность, обойма, флажок осечки. Класс переезжает из `base-item.mjs`.
+ * Оружие Foundry (`OW-DATA-ITEM` п. 2; поля среза `OW-UI-ATTACK-SLICE` п. 1.2, D-144 — без
+ * изменений): класс, дистанция, режимы стрельбы, структурный урон (`n`, `s`, `flat`, `type` —
+ * ⚙️ A5, D-147: урон отдельными полями, строковой формулы нет), бронебойность, обойма, флажок
+ * осечки. Добавлено в фазе 1: `reload`, `qualities`, `rules` и миксин `physical`.
+ * @rule OW-DATA-ITEM
  * @rule OW-UI-ATTACK-SLICE
- * @internal каркас схемы, механики не содержит
  */
 import { BaseItemData } from "./base-item.mjs";
 import { intField } from "../fields.mjs";
+import { physicalFields } from "./physical.mjs";
+import { rulesField } from "../rules.mjs";
+import { formatDamage } from "../item-damage.mjs";
+import { assertItemSystem } from "../model-checks.mjs";
 
-const { BooleanField, NumberField, SchemaField, StringField } = foundry.data.fields;
+const { BooleanField, NumberField, SchemaField, StringField, TypedObjectField } = foundry.data.fields;
 
 /**
- * Схема оружия среза: класс, дистанция, режимы, структурный урон, ББ, обойма, осечка (п. 1.2).
- * @internal каркас схемы, механики не содержит
+ * Схема оружия: поля среза + `reload`, `qualities`, `physical`, `rules` (п. 2).
+ * `qualities` — карта «id особенности из `CONFIG.OW.weaponQualities` → X или `null`»; неизвестный
+ * ключ — ошибка: `validateKey` бросает `RangeError` (в v14 `false` молча удаляет ключ — так
+ * нельзя, Q-262 B1).
+ * @rule OW-DATA-ITEM
  */
 export class WeaponData extends BaseItemData {
   static LOCALIZATION_PREFIXES = ["OW.Item.Weapon"];
@@ -40,6 +48,43 @@ export class WeaponData extends BaseItemData {
         max: intField(0, { min: 0 }),
       }),
       jammed: new BooleanField({ required: true, initial: false }),
+      // Перезарядка [Ц3]: «2 ПД» → { type: "multiFull", count: 2 }; `count` читается только при multiFull.
+      reload: new SchemaField({
+        type: new StringField({ required: true, initial: "full", choices: ["none", "half", "full", "multiFull"] }),
+        count: intField(2, { min: 2 }),
+      }),
+      // Ключ — id особенности из CONFIG.OW.weaponQualities, значение — X или null [Ц4]. Неизвестный
+      // ключ — ошибка: validateKey бросает RangeError (в v14 явный возврат false молча удаляет
+      // ключ — так нельзя, Q-262 B1; TypedObjectField.Options.validateKey).
+      qualities: new TypedObjectField(
+        new NumberField({ required: true, nullable: true, integer: true, initial: null }),
+        { validateKey: (key) => {
+          if (!CONFIG.OW.weaponQualities[key]) {
+            throw new RangeError(`system.qualities: неизвестная особенность оружия «${key}» (реестр CONFIG.OW.weaponQualities)`);
+          }
+        } },
+      ),
+      ...physicalFields(),
+      rules: rulesField(), // п. 7
     };
+  }
+
+  /**
+   * Производное: `damage.formula` — показ урона без типа («1к10+3»), компонент записи [Ц2].
+   * @rule OW-DATA-ITEM
+   */
+  prepareDerivedData() {
+    this.damage.formula = formatDamage(this.damage);
+  }
+
+  /**
+   * Инварианты предмета — `assertItemSystem` (п. 8); путь создания.
+   * @rule OW-DATA-ITEM
+   * @param {object} data источник
+   * @throws {RangeError} нарушен инвариант
+   */
+  static validateJoint(data) {
+    super.validateJoint(data);
+    assertItemSystem("weapon", data);
   }
 }

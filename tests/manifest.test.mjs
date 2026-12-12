@@ -39,6 +39,14 @@ test("documentTypes совпадают с ACTOR_MODELS / ITEM_MODELS", () => {
   assert.deepEqual(keysOf("ITEM_MODELS"), Object.keys(manifest.documentTypes.Item).sort());
 });
 
+test("documentTypes.Item — шесть типов фазы 1 с htmlFields description (OW-DATA-ITEM п. 8, D-147)", () => {
+  assert.deepEqual(Object.keys(manifest.documentTypes.Item).sort(),
+    ["ammo", "armour", "gear", "talent", "trait", "weapon"]);
+  for (const [type, cfg] of Object.entries(manifest.documentTypes.Item)) {
+    assert.deepEqual(cfg.htmlFields, ["description"], `${type}.htmlFields`);
+  }
+});
+
 test("htmlFields объявлены как HTMLField в моделях", () => {
   const dataSrc = fs.readdirSync(path.join(SYS, "module/data"), { recursive: true })
     .filter(f => f.endsWith(".mjs"))

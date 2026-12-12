@@ -35,7 +35,8 @@ Hooks.once("init", () => {
   CONFIG.Actor.documentClass = OnlyWarActor;
   CONFIG.Item.documentClass = OnlyWarItem;
 
-  // Отладочные листы п. 4 (makeDefault: true; актёр — character и npc, предмет — weapon и armour).
+  // Отладочные листы п. 4 (makeDefault: true; актёр — character и npc, предмет — все шесть типов
+  // фазы 1: OW-DATA-ITEM п. 8, Q-262).
   // v14: первый аргумент — класс документа, не строка (ревью Q-252 F-01)
   foundry.applications.apps.DocumentSheetConfig.registerSheet(foundry.documents.Actor, SYSTEM_ID, DebugActorSheet, {
     label: "OW.Slice.sheet.actorLabel",
@@ -44,7 +45,7 @@ Hooks.once("init", () => {
   });
   foundry.applications.apps.DocumentSheetConfig.registerSheet(foundry.documents.Item, SYSTEM_ID, DebugItemSheet, {
     label: "OW.Slice.sheet.itemLabel",
-    types: ["weapon", "armour"],
+    types: ["weapon", "armour", "gear", "ammo", "talent", "trait"],
     makeDefault: true,
   });
 

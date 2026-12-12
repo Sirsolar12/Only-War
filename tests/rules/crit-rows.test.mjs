@@ -475,3 +475,13 @@ test("OW-COMBAT-CRITICAL B-064/C-069: critRowEffects/rollEffectDice — null и 
   assert.throws(() => critRowEffects({ tableId: "table-8-16", row: 3, applicationId: "a1" }, null), RangeError, "critRowEffects opts null — RangeError");
   assert.deepEqual(rollEffectDice({ kind: "stun" }, () => 5, {}), { kind: "stun" }, "корректный вход — прежнее поведение");
 });
+
+// B-064 C-072 (ответ аналитика C-069): effect — запись (requireRecord до чтения полей)
+test("OW-COMBAT-CRITICAL C-072: rollEffectDice effect — null/массив/строка — RangeError", () => {
+  const d10 = () => 5;
+  assert.throws(() => rollEffectDice(null, d10), (e) => e instanceof RangeError && e.message.includes("effect должен быть объектом"), "effect null — RangeError формы (мутация «вернуть старый отказ» падает)");
+  assert.throws(() => rollEffectDice(Object.assign([], { kind: "stun" }), d10), RangeError, "effect-массив — RangeError");
+  assert.throws(() => rollEffectDice("stun", d10), RangeError, "effect-строка — RangeError");
+  assert.deepEqual(rollEffectDice({ kind: "stun" }, d10), { kind: "stun" }, "корректный вход — прежнее поведение");
+  assert.throws(() => rollEffectDice({ kind: "chance", effects: [] }, d10), RangeError, "условный — прежний отказ «сначала разрешить ветви»");
+});

@@ -1,4 +1,16 @@
-{{!-- Отладочный лист предмета (OW-UI-ATTACK-SLICE п. 4): weapon и armour, поля п. 1.2–1.3 --}}
+{{#*inline "itemPhysical"}}
+<label>{{localize "OW.Item.Physical.FIELDS.quantity.label"}}<input type="number" name="system.quantity" value="{{system.quantity}}" min="0"></label>
+<label>{{localize "OW.Item.Physical.FIELDS.weight.label"}}<input type="number" name="system.weight" value="{{system.weight}}" min="0" step="0.1"></label>
+<label>{{localize "OW.Item.Physical.FIELDS.availability.label"}}
+  <select name="system.availability">{{selectOptions availabilityChoices selected=system.availability localize=true}}</select>
+</label>
+<label>{{localize "OW.Item.Physical.FIELDS.craftsmanship.label"}}
+  <select name="system.craftsmanship">{{selectOptions craftsmanshipChoices selected=system.craftsmanship localize=true}}</select>
+</label>
+{{/inline}}
+
+{{!-- Отладочный лист предмета (OW-UI-ATTACK-SLICE п. 4; OW-DATA-ITEM п. 8 — все шесть типов фазы 1,
+      поля нового типа минимальные). Правила system.rules в фазе 1 не редактируются (п. 7). --}}
 <div class="only-war ow-debug-item">
   <label>{{localize "OW.Slice.field.name"}}<input type="text" name="name" value="{{docName}}" required></label>
   {{#if isWeapon}}
@@ -27,6 +39,17 @@
   <label>{{localize "OW.Item.Weapon.FIELDS.clip.value.label"}}<input type="number" name="system.clip.value" value="{{system.clip.value}}" min="0" {{disabled (not isGM)}}></label>
   <label>{{localize "OW.Item.Weapon.FIELDS.clip.max.label"}}<input type="number" name="system.clip.max" value="{{system.clip.max}}" min="0"></label>
   <label class="ow-checkbox"><input type="checkbox" name="system.jammed" {{checked system.jammed}} {{disabled (not isGM)}}> {{localize "OW.Item.Weapon.FIELDS.jammed.label"}}</label>
+  {{!-- Перезарядка [Ц3]: «2 ПД» → multiFull + count; особенности (system.qualities) в фазе 1 правят
+        через консоль — карта «id → X или null» (OW-DATA-ITEM п. 2). --}}
+  <fieldset>
+    <legend>{{localize "OW.Item.Weapon.FIELDS.reload.label"}}</legend>
+    <label>{{localize "OW.Item.Weapon.FIELDS.reload.label"}}
+      <select name="system.reload.type">{{selectOptions reloadChoices selected=system.reload.type localize=true}}</select>
+    </label>
+    <label>{{localize "OW.Item.Weapon.FIELDS.reload.count.label"}}<input type="number" name="system.reload.count" value="{{system.reload.count}}" min="2"></label>
+  </fieldset>
+  {{> itemPhysical}}
+  <label class="ow-checkbox"><input type="checkbox" name="system.equipped" {{checked system.equipped}}> {{localize "OW.Item.Physical.FIELDS.equipped.label"}}</label>
   {{/if}}
 
   {{#if isArmour}}
@@ -47,5 +70,34 @@
       {{/each}}
     </multi-checkbox>
   </fieldset>
+  {{> itemPhysical}}
+  {{/if}}
+
+  {{!-- OW-DATA-ITEM пп. 4–6: минимальные поля новых типов (physical — п. 1). --}}
+  {{#if isGear}}
+  {{> itemPhysical}}
+  {{/if}}
+
+  {{#if isAmmo}}
+  {{> itemPhysical}}
+  <label>{{localize "OW.Item.Ammo.FIELDS.catalogId.label"}}
+    <select name="system.catalogId">{{selectOptions ammoCatalogChoices selected=system.catalogId}}</select>
+  </label>
+  {{/if}}
+
+  {{#if isTalent}}
+  <label>{{localize "OW.Item.Talent.FIELDS.tier.label"}}<input type="number" name="system.tier" value="{{system.tier}}" min="1" max="3"></label>
+  <label>{{localize "OW.Item.Talent.FIELDS.aptitudes.label"}}<input type="text" name="system.aptitudes.0" value="{{aptitude0}}"></label>
+  <label><input type="text" name="system.aptitudes.1" value="{{aptitude1}}"></label>
+  <label>{{localize "OW.Item.Talent.FIELDS.prerequisites.label"}}<input type="text" name="system.prerequisites" value="{{system.prerequisites}}"></label>
+  <label>{{localize "OW.Item.Talent.FIELDS.specialization.label"}}<input type="text" name="system.specialization" value="{{system.specialization}}"></label>
+  <label class="ow-checkbox"><input type="checkbox" name="system.stackable" {{checked system.stackable}}> {{localize "OW.Item.Talent.FIELDS.stackable.label"}}</label>
+  {{/if}}
+
+  {{#if isTrait}}
+  <label>{{localize "OW.Item.Trait.FIELDS.category.label"}}
+    <select name="system.category">{{selectOptions traitCategoryChoices selected=system.category localize=true}}</select>
+  </label>
+  <label>{{localize "OW.Item.Trait.FIELDS.value.label"}}<input type="number" name="system.value" value="{{system.value}}"></label>
   {{/if}}
 </div>

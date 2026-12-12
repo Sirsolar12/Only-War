@@ -435,3 +435,11 @@ test("OW-COMBAT-SPECIAL-COMRADES B-064/Q-263 (C-071): gladiusUltra contact/p, wo
   assert.throws(() => woundTerm({ tests: null }), RangeError, "heal.tests null — RangeError");
   assert.deepEqual(woundTerm({}), { days: 7, wounds: 1, tests: 0 }, "пустой heal — счётчики отсутствуют → 0");
 });
+
+// B-064 C-072 (ответ аналитика C-068): comrade — явный null не «товарища нет» (модуль уже требовал запись — правило зафиксировано тестом)
+test("OW-COMBAT-SPECIAL-COMRADES C-072: comrade null/массив — RangeError (comradeHit), корректный вход — прежнее поведение", () => {
+  assert.throws(() => comradeHit(null), (e) => e instanceof RangeError && e.message.includes("comrade должен быть объектом"), "comrade null — RangeError формы");
+  assert.throws(() => comradeHit(Object.assign([], { state: "healthy" })), RangeError, "comrade-массив — RangeError");
+  const r = comradeHit(OGRYN(), {});
+  assert.equal(r.comrade.state, "lightlyWounded", "корректный вход — прежнее поведение (огрин: healthy → lightlyWounded)");
+});

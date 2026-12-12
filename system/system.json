@@ -68,6 +68,11 @@
           "description"
         ]
       },
+      "ammo": {
+        "htmlFields": [
+          "description"
+        ]
+      },
       "talent": {
         "htmlFields": [
           "description"

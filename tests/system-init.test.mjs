@@ -20,6 +20,9 @@ globalThis.foundry = {
       StringField: class StringField extends Field {},
       BooleanField: class BooleanField extends Field {},
       ArrayField: class ArrayField extends Field {},
+      SetField: class SetField extends Field {},
+      ObjectField: class ObjectField extends Field {},
+      TypedObjectField: class TypedObjectField extends Field {},
     }
   },
   abstract: { TypeDataModel: class TypeDataModel {} },
@@ -64,7 +67,8 @@ test("init регистрирует CONFIG.OW, модели и настройк�
   hooks.init();
   assert.ok(CONFIG.OW.characteristics.ws);
   assert.deepEqual(Object.keys(CONFIG.Actor.dataModels).sort(), ["character", "npc"]);
-  assert.deepEqual(Object.keys(CONFIG.Item.dataModels).sort(), ["armour", "gear", "talent", "trait", "weapon"]);
+  assert.deepEqual(Object.keys(CONFIG.Item.dataModels).sort(),
+    ["ammo", "armour", "gear", "talent", "trait", "weapon"]); // шесть типов фазы 1 (D-147)
   assert.ok(settings.has("only-war.systemMigrationVersion"));
   assert.ok(settings.has("only-war.righteousFuryScope"));
   assert.equal(game.settings.get("only-war", "righteousFuryScope"), "all");
@@ -86,8 +90,10 @@ test("registerSheet получает классы foundry.documents, не стр
 test("схемы моделей строятся", () => {
   assert.deepEqual(Object.keys(CONFIG.Actor.dataModels.character.defineSchema()),
     ["biography", "notes", "characteristics", "wounds", "fatigue", "size", "skills"]);
+  // Фаза 1 (OW-DATA-ITEM п. 2): поля среза + reload, qualities, physical, rules
   assert.deepEqual(Object.keys(CONFIG.Item.dataModels.weapon.defineSchema()),
-    ["description", "class", "range", "rof", "damage", "pen", "clip", "jammed"]);
+    ["description", "class", "range", "rof", "damage", "pen", "clip", "jammed",
+      "reload", "qualities", "quantity", "weight", "availability", "craftsmanship", "equipped", "rules"]);
 });
 
 test("ready у ГМа записывает версию миграции", async () => {

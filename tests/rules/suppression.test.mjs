@@ -335,3 +335,15 @@ test("OW-COMBAT-SUPPRESSION B-064/C-068: верхние записи, grants/ext
   assert.throws(() => pinningTest({ source: "overwatch", wp: 40 }), RangeError, "без rolls — прежнее поведение (нужен бросок)");
   assert.deepEqual(pinnedState({ inCover: true, coverNearby: true }).constraint, "stayInCover", "корректный вход — прежнее поведение");
 });
+
+// B-064 C-072 (ответ аналитика C-068): comrade — отсутствие поля = «товарища нет», явный null — RangeError
+test("OW-COMBAT-SUPPRESSION C-072: comrade undefined — «товарища нет»; comrade null/массив — RangeError (pinningTest)", () => {
+  const r = pinningTest({ wp: 40, source: "suppressingFire", burstMode: "semiAuto", rolls: [30] });
+  assert.equal(r.comrade, null, "comrade отсутствует — «товарища нет» (null) — прежнее поведение");
+  assert.throws(() => pinningTest({ wp: 40, source: "suppressingFire", burstMode: "semiAuto", rolls: [30], comrade: null }),
+    (e) => e instanceof RangeError && e.message.includes("comrade должен быть объектом"), "comrade null — RangeError формы (мутация «вернуть null-толерантность» падает)");
+  assert.throws(() => pinningTest({ wp: 40, source: "suppressingFire", burstMode: "semiAuto", rolls: [30], comrade: [] }),
+    RangeError, "comrade-массив — RangeError");
+  assert.throws(() => pinningTest({ wp: 40, source: "suppressingFire", burstMode: "semiAuto", rolls: [30], comrade: Object.assign([], { inArea: true }) }),
+    RangeError, "декорированный массив — RangeError");
+});

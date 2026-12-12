@@ -14,10 +14,13 @@ class NumberField extends Field {}
 class StringField extends Field {}
 class BooleanField extends Field {}
 class ArrayField extends Field {}
+class SetField extends Field {}
+class ObjectField extends Field {}
+class TypedObjectField extends Field {}
 class HTMLField extends Field {}
 
 globalThis.foundry = {
-  data: { fields: { SchemaField, NumberField, StringField, BooleanField, ArrayField, HTMLField } },
+  data: { fields: { SchemaField, NumberField, StringField, BooleanField, ArrayField, SetField, ObjectField, TypedObjectField, HTMLField } },
   abstract: { TypeDataModel: class TypeDataModel {} },
   documents: { Actor: class Actor {
     async _preCreate() { return undefined; }
@@ -51,10 +54,13 @@ test("OW-UI-ATTACK-SLICE модели: named есть только у NpcData", 
 });
 
 test("OW-UI-ATTACK-SLICE модели: ключи схем п. 1 (предметы)", () => {
+  // Фаза 1 (OW-DATA-ITEM пп. 1–2, D-147): поля среза без изменений + reload, qualities, physical, rules
   assert.deepEqual(Object.keys(WeaponData.defineSchema()),
-    ["description", "class", "range", "rof", "damage", "pen", "clip", "jammed"], "WeaponData");
+    ["description", "class", "range", "rof", "damage", "pen", "clip", "jammed",
+      "reload", "qualities", "quantity", "weight", "availability", "craftsmanship", "equipped", "rules"], "WeaponData");
+  // Фаза 1 (OW-DATA-ITEM п. 3): поля среза без изменений + corrosion, erased, physical, rules
   assert.deepEqual(Object.keys(ArmourData.defineSchema()),
-    ["description", "ap", "locations", "type", "layer", "equipped"], "ArmourData");
+    ["description", "ap", "locations", "type", "layer", "quantity", "weight", "availability", "craftsmanship", "equipped", "corrosion", "erased", "rules"], "ArmourData");
 });
 
 test("OW-UI-ATTACK-SLICE производные: base 35, advance 2, modifier −5, unnatural 1 → total 40, bonus 5", () => {

@@ -83,7 +83,7 @@ function resolveRolls(rolls, grants, target) {
  * все признаки — явно (false не подставляется, как в `OW-COMBAT-DOUBLES-COMRADE`).
  */
 function comradeOf(comrade) {
-  if (comrade === undefined || comrade === null) return null;
+  if (comrade === undefined) return null; // «товарища нет» — только отсутствие поля (ответ аналитика C-068; явный null — RangeError)
   if (!comrade || typeof comrade !== "object" || Array.isArray(comrade)) fail("comrade должен быть объектом { inArea, pinned, immune, autoPass, engaged }");
   for (const k of ["inArea", "pinned", "immune", "autoPass", "engaged"]) {
     if (typeof comrade[k] !== "boolean") fail(`comrade.${k} обязателен и должен быть boolean (не подставлять false): ${comrade[k]}`);

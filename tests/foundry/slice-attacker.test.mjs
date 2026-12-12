@@ -192,7 +192,7 @@ test("OW-UI-ATTACK-SLICE инициализация: классы докумен
   assert.equal(actorSheet.options.makeDefault, true, "makeDefault true");
   const itemSheet = registeredSheets.find((r) => r.scope === "only-war" && r.documentClass.name === "Item");
   assert.ok(itemSheet, "лист предмета зарегистрирован классом foundry.documents.Item");
-  assert.deepEqual(itemSheet.options.types, ["weapon", "armour"], "типы weapon и armour");
+  assert.deepEqual(itemSheet.options.types, ["weapon", "armour", "gear", "ammo", "talent", "trait"], "типы — все шесть предметов фазы 1 (OW-DATA-ITEM п. 8)");
   assert.equal(itemSheet.options.makeDefault, true, "makeDefault true (предмет)");
   assert.ok(settings.has("only-war.righteousFuryScope"), "настройка зарегистрирована");
   assert.equal(game.settings.get("only-war", "righteousFuryScope"), "all", "по умолчанию all");

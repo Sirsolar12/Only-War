@@ -9,7 +9,8 @@
       "armour": "Броня",
       "gear": "Снаряжение",
       "talent": "Талант",
-      "trait": "Особенность"
+      "trait": "Особенность",
+      "ammo": "Боеприпасы"
     }
   },
   "OW": {
@@ -303,6 +304,133 @@
         "label": "Лучшее"
       }
     },
+    "WeaponQuality": {
+      "razorSharp": {
+        "label": "Бритвенной остроты (Razor Sharp)"
+      },
+      "blast": {
+        "label": "Взрыв (Х) (Blast (X))"
+      },
+      "hallucinogenic": {
+        "label": "Галлюциногенное (Х) (Hallucinogenic (X))"
+      },
+      "flexible": {
+        "label": "Гибкое (Flexible)"
+      },
+      "unwieldy": {
+        "label": "Громоздкое (Unwieldy)"
+      },
+      "smoke": {
+        "label": "Дымовое (Х) (Smoking (X))"
+      },
+      "crippling": {
+        "label": "Калечащее (Х) (Crippling (X))"
+      },
+      "corrosive": {
+        "label": "Коррозийное (Corrosive)"
+      },
+      "lance": {
+        "label": "Лэнс (Lance)"
+      },
+      "maximal": {
+        "label": "Максимальный режим (Maximal)"
+      },
+      "melta": {
+        "label": "Мельта (Melta)"
+      },
+      "indirect": {
+        "label": "Навесное (Х) (Indirect (X))"
+      },
+      "reliable": {
+        "label": "Надёжное (Reliable)"
+      },
+      "unreliable": {
+        "label": "Ненадёжное (Unreliable)"
+      },
+      "unbalanced": {
+        "label": "Несбалансированное (Unbalanced)"
+      },
+      "defensive": {
+        "label": "Оборонительное (Defensive)"
+      },
+      "concussive": {
+        "label": "Оглушающее (Х) (Concussive (X))"
+      },
+      "flame": {
+        "label": "Огненное (Flame)"
+      },
+      "ogrynProof": {
+        "label": "Огриноустойчивое (Ogryn-Proof)"
+      },
+      "snare": {
+        "label": "Опутывающее (Х) (Snare (X))"
+      },
+      "sanctified": {
+        "label": "Освященное (Sanctified)"
+      },
+      "overheats": {
+        "label": "Перегревающееся (Overheats)"
+      },
+      "recharge": {
+        "label": "Перезарядка (Recharge)"
+      },
+      "primitive": {
+        "label": "Примитивное (Х) (Primitive (X))"
+      },
+      "proven": {
+        "label": "Проверенное (Х) (Proven (X))"
+      },
+      "force": {
+        "label": "Психосиловое (Force)"
+      },
+      "scatter": {
+        "label": "Разброс (Scatter)"
+      },
+      "tearing": {
+        "label": "Разрывное (Tearing)"
+      },
+      "felling": {
+        "label": "Разящее (Х) (Felling (X))"
+      },
+      "spray": {
+        "label": "Распыляющее (Spray)"
+      },
+      "balanced": {
+        "label": "Сбалансированное (Balanced)"
+      },
+      "powerField": {
+        "label": "Силовое поле (Power Field)"
+      },
+      "twinLinked": {
+        "label": "Спаренное (Twin-linked)"
+      },
+      "toxic": {
+        "label": "Токсичное (Х) (Toxic (X))"
+      },
+      "accurate": {
+        "label": "Точное (Accurate)"
+      },
+      "shocking": {
+        "label": "Шоковое (Shocking)"
+      },
+      "storm": {
+        "label": "Штурмовое (Storm)"
+      },
+      "haywire": {
+        "label": "Электромагнитное (Х) (Haywire (X))"
+      }
+    },
+    "RuleType": {
+      "modifier": {
+        "label": "Модификатор"
+      },
+      "situational": {
+        "label": "Ситуативный"
+      },
+      "note": {
+        "label": "Заметка"
+      }
+    },
     "ActionType": {
       "full": {
         "label": "Полное"
@@ -433,6 +561,24 @@
           },
           "jammed": {
             "label": "Заклинило (отладка)"
+          },
+          "reload": {
+            "label": "Перезарядка",
+            "none": {
+              "label": "Нет"
+            },
+            "half": {
+              "label": "Полдействия"
+            },
+            "full": {
+              "label": "Полное действие"
+            },
+            "multiFull": {
+              "label": "Несколько полных действий"
+            },
+            "count": {
+              "label": "Число полных действий"
+            }
           }
         }
       },
@@ -452,6 +598,82 @@
           },
           "equipped": {
             "label": "Надета"
+          }
+        }
+      },
+      "Physical": {
+        "FIELDS": {
+          "quantity": {
+            "label": "Количество"
+          },
+          "weight": {
+            "label": "Вес, кг"
+          },
+          "availability": {
+            "label": "Доступность"
+          },
+          "craftsmanship": {
+            "label": "Качество"
+          },
+          "equipped": {
+            "label": "Носится"
+          }
+        }
+      },
+      "Ammo": {
+        "FIELDS": {
+          "catalogId": {
+            "label": "Особые боеприпасы (Таблица 6-15)"
+          },
+          "catalogIdNone": {
+            "label": "Обычные"
+          }
+        }
+      },
+      "Talent": {
+        "FIELDS": {
+          "tier": {
+            "label": "Уровень"
+          },
+          "aptitudes": {
+            "label": "Склонности (ровно 2)"
+          },
+          "prerequisites": {
+            "label": "Требования"
+          },
+          "specialization": {
+            "label": "Специализация"
+          },
+          "stackable": {
+            "label": "Складывается"
+          }
+        }
+      },
+      "Trait": {
+        "FIELDS": {
+          "category": {
+            "label": "Категория"
+          },
+          "value": {
+            "label": "Значение (Х)"
+          }
+        },
+        "CATEGORY": {
+          "creature": {
+            "label": "Существа"
+          },
+          "regiment": {
+            "label": "Полка"
+          },
+          "vehicle": {
+            "label": "Техники"
+          }
+        }
+      },
+      "Gear": {
+        "FIELDS": {
+          "description": {
+            "label": "Описание"
           }
         }
       }

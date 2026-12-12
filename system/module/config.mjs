@@ -57,6 +57,25 @@ export const OW = Object.freeze({
   /** Качество снаряжения. */
   craftsmanship: dict("Craftsmanship", ["poor", "common", "good", "best"]),
 
+  /**
+   * Особенности оружия (06 Арсенал/07, заметки «06 Арсенал/Особенности оружия/»). Ключи — id,
+   * которые читают модули движка плоско (`weapon.<id>`) или вложенно (`weapon.traits.<id>`);
+   * признаки существ (`daemonic`, `incorporeal`, `multipleArms`, …) — не здесь (OW-DATA-ITEM п. 2,
+   * Q-262 B3). Значение — `X` особенности «(Х)» или `null`. «Неточное» (Inaccurate) движок не
+   * читает — в реестре его нет. Полный список «id → заметка» — в отчёте исполнителя C-073.
+   * @rule OW-DATA-ITEM
+   */
+  weaponQualities: dict("WeaponQuality", [
+    "razorSharp", "blast", "hallucinogenic", "flexible", "unwieldy", "smoke", "crippling",
+    "corrosive", "lance", "maximal", "melta", "indirect", "reliable", "unreliable", "unbalanced",
+    "defensive", "concussive", "flame", "ogrynProof", "snare", "sanctified", "overheats",
+    "recharge", "primitive", "proven", "force", "scatter", "tearing", "felling", "spray",
+    "balanced", "powerField", "twinLinked", "toxic", "accurate", "shocking", "storm", "haywire",
+  ]),
+
+  /** Типы элементов правил `system.rules` (AUTOMATION.md §4; в фазе 1 — три из одиннадцати). @rule OW-DATA-ITEM */
+  ruleTypes: dict("RuleType", ["modifier", "situational", "note"]),
+
   /** Типы действий. */
   actionTypes: dict("ActionType", ["full", "half", "free", "reaction"]),
 

@@ -6,7 +6,7 @@ import { ENERGY_ROWS } from "./crit-rows/energy.mjs";
 import { EXPLOSIVE_ROWS } from "./crit-rows/explosive.mjs";
 import { IMPACT_ROWS } from "./crit-rows/impact.mjs";
 import { RENDING_ROWS } from "./crit-rows/rending.mjs";
-import { optionalObject } from "./validate.mjs";
+import { optionalObject, requireRecord } from "./validate.mjs";
 
 const ROWS = { ...ENERGY_ROWS, ...EXPLOSIVE_ROWS, ...IMPACT_ROWS, ...RENDING_ROWS };
 const LIMB_TABLES = new Set(["table-8-7", "table-8-10", "table-8-11", "table-8-14", "table-8-15", "table-8-18", "table-8-19", "table-8-22"]);
@@ -123,6 +123,7 @@ const SET_CONDITIONS = { ">": (a, b) => a > b, ">=": (a, b) => a >= b, "<": (a, 
  * @throws {RangeError} условный эффект; неверные кости; нет `current` для условного `charSet`
  */
 export function rollEffectDice(effect, d10, opts = {}) {
+  effect = requireRecord(effect, "effect"); // C-072 (ответ аналитика C-069): null/массив/строка — RangeError до чтения полей
   opts = optionalObject(opts, "rollEffectDice.opts"); // Q-263 (C-069): null/массив — RangeError
   if (CONDITIONAL.has(effect.kind)) throw new RangeError(`${effect.kind}: сначала разрешить ветви`);
   if (effect.kind === "area" || effect.kind === "hazard") return effect;

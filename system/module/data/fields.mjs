@@ -39,3 +39,13 @@ export const woundsField = () => new SchemaField({
   damage: intField(0, { min: 0 }),
   crit: intField(0, { min: 0 }),
 });
+
+/**
+ * Целые по зонам попадания: `{ head, rightArm, leftArm, body, rightLeg, leftLeg }`, каждое —
+ * `intField(0, {min: 0})` (`OW-DATA-ACTOR` п. 1; в C-073 — коррозия брони `OW-DATA-ITEM` п. 3).
+ * @rule OW-DATA-ACTOR
+ * @returns {SchemaField}
+ */
+export const zoneIntsField = () => new SchemaField(Object.fromEntries(
+  Object.keys(CONFIG.OW.hitLocations).map((z) => [z, intField(0, { min: 0 })]),
+));

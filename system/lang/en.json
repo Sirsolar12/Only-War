@@ -9,7 +9,8 @@
       "armour": "Armour",
       "gear": "Gear",
       "talent": "Talent",
-      "trait": "Trait"
+      "trait": "Trait",
+      "ammo": "Ammo"
     }
   },
   "OW": {
@@ -303,6 +304,133 @@
         "label": "Best"
       }
     },
+    "WeaponQuality": {
+      "razorSharp": {
+        "label": "Razor Sharp"
+      },
+      "blast": {
+        "label": "Blast (X)"
+      },
+      "hallucinogenic": {
+        "label": "Hallucinogenic (X)"
+      },
+      "flexible": {
+        "label": "Flexible"
+      },
+      "unwieldy": {
+        "label": "Unwieldy"
+      },
+      "smoke": {
+        "label": "Smoking (X)"
+      },
+      "crippling": {
+        "label": "Crippling (X)"
+      },
+      "corrosive": {
+        "label": "Corrosive"
+      },
+      "lance": {
+        "label": "Lance"
+      },
+      "maximal": {
+        "label": "Maximal"
+      },
+      "melta": {
+        "label": "Melta"
+      },
+      "indirect": {
+        "label": "Indirect (X)"
+      },
+      "reliable": {
+        "label": "Reliable"
+      },
+      "unreliable": {
+        "label": "Unreliable"
+      },
+      "unbalanced": {
+        "label": "Unbalanced"
+      },
+      "defensive": {
+        "label": "Defensive"
+      },
+      "concussive": {
+        "label": "Concussive (X)"
+      },
+      "flame": {
+        "label": "Flame"
+      },
+      "ogrynProof": {
+        "label": "Ogryn-Proof"
+      },
+      "snare": {
+        "label": "Snare (X)"
+      },
+      "sanctified": {
+        "label": "Sanctified"
+      },
+      "overheats": {
+        "label": "Overheats"
+      },
+      "recharge": {
+        "label": "Recharge"
+      },
+      "primitive": {
+        "label": "Primitive (X)"
+      },
+      "proven": {
+        "label": "Proven (X)"
+      },
+      "force": {
+        "label": "Force"
+      },
+      "scatter": {
+        "label": "Scatter"
+      },
+      "tearing": {
+        "label": "Tearing"
+      },
+      "felling": {
+        "label": "Felling (X)"
+      },
+      "spray": {
+        "label": "Spray"
+      },
+      "balanced": {
+        "label": "Balanced"
+      },
+      "powerField": {
+        "label": "Power Field"
+      },
+      "twinLinked": {
+        "label": "Twin-linked"
+      },
+      "toxic": {
+        "label": "Toxic (X)"
+      },
+      "accurate": {
+        "label": "Accurate"
+      },
+      "shocking": {
+        "label": "Shocking"
+      },
+      "storm": {
+        "label": "Storm"
+      },
+      "haywire": {
+        "label": "Haywire (X)"
+      }
+    },
+    "RuleType": {
+      "modifier": {
+        "label": "Modifier"
+      },
+      "situational": {
+        "label": "Situational"
+      },
+      "note": {
+        "label": "Note"
+      }
+    },
     "ActionType": {
       "full": {
         "label": "Full"
@@ -433,6 +561,24 @@
           },
           "jammed": {
             "label": "Jammed (debug)"
+          },
+          "reload": {
+            "label": "Reload",
+            "none": {
+              "label": "None"
+            },
+            "half": {
+              "label": "Half action"
+            },
+            "full": {
+              "label": "Full action"
+            },
+            "multiFull": {
+              "label": "Multiple full actions"
+            },
+            "count": {
+              "label": "Full actions count"
+            }
           }
         }
       },
@@ -452,6 +598,82 @@
           },
           "equipped": {
             "label": "Equipped"
+          }
+        }
+      },
+      "Physical": {
+        "FIELDS": {
+          "quantity": {
+            "label": "Quantity"
+          },
+          "weight": {
+            "label": "Weight, kg"
+          },
+          "availability": {
+            "label": "Availability"
+          },
+          "craftsmanship": {
+            "label": "Craftsmanship"
+          },
+          "equipped": {
+            "label": "Equipped"
+          }
+        }
+      },
+      "Ammo": {
+        "FIELDS": {
+          "catalogId": {
+            "label": "Special ammo (Table 6-15)"
+          },
+          "catalogIdNone": {
+            "label": "Common"
+          }
+        }
+      },
+      "Talent": {
+        "FIELDS": {
+          "tier": {
+            "label": "Tier"
+          },
+          "aptitudes": {
+            "label": "Aptitudes (exactly 2)"
+          },
+          "prerequisites": {
+            "label": "Prerequisites"
+          },
+          "specialization": {
+            "label": "Specialization"
+          },
+          "stackable": {
+            "label": "Stackable"
+          }
+        }
+      },
+      "Trait": {
+        "FIELDS": {
+          "category": {
+            "label": "Category"
+          },
+          "value": {
+            "label": "Value (X)"
+          }
+        },
+        "CATEGORY": {
+          "creature": {
+            "label": "Creature"
+          },
+          "regiment": {
+            "label": "Regiment"
+          },
+          "vehicle": {
+            "label": "Vehicle"
+          }
+        }
+      },
+      "Gear": {
+        "FIELDS": {
+          "description": {
+            "label": "Description"
           }
         }
       }
