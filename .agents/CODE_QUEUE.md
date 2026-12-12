@@ -71,50 +71,40 @@
 
 ---
 
-## C-074 · открыта
-- Тип: фаза 1 — модели данных актёров (D-147)
-- Карточка: `rules-spec/foundry/OW-DATA-ACTOR.md` (verified)
-- Снимок: `6b59b672`
-- Модуль: `system/module/data/actor/*`, `system/module/data/{fields,model-checks}.mjs`, `system/module/documents/actor.mjs`, `system/module/config.mjs`, `system/lang/*.json`, лист отладки актёра; тесты — по карточке п. 7
-- Отчёт: `rules-spec/digests/2026-12-11-code-phase1-actor-C-074.md`
+## C-079 · открыта
+- Тип: фаза 1 — правки по ревью Q-270 и D-149
+- Карточка: `rules-spec/foundry/OW-DATA-ITEM.md`, `rules-spec/foundry/OW-DATA-ACTOR.md`
+- Снимок: `10082cff`
+- Модуль: `system/module/data/{item-damage,rules,model-checks}.mjs`, `system/module/data/item/*`, `system/module/data/actor/base-actor.mjs` (и другие места проверки id по реестрам фазы 1), `tests/helpers/ow-foundry.mjs`, `tests/foundry/data-{item,actor}.test.mjs`, `tests/data/*.test.mjs`
+- Отчёт: `rules-spec/digests/2026-12-11-code-phase1-fixes-C-079.md`
 
 ### Задание
-Реализуй карточку `OW-DATA-ACTOR` целиком (обвязка и `model-checks.mjs` уже есть после C-073 — см. «Примечания для C-074» в `rules-spec/digests/2026-12-11-code-phase1-item-C-073.md`; снимок кода — HEAD ветки аналитика на момент взятия): схемы `character` и `npc`, производные в `prepareDerivedData` функциями движка, `armourPieces()` (перенумерация слоёв, псевдодоспех NPC на слое −1), `sliceView()` на новой схеме, `assertActorSystem` в `validateJoint` и в `OnlyWarActor._preUpdate`, `validateKey` бросает.
-1. **Все 31 тест-кейс** карточки — тестами; номер кейса в имени теста.
-2. **`_preUpdate`:** `foundry.utils.mergeObject(..., { inplace: false, applyOperators: true })` — не `performDeletions` (устарело в v14). Кейс 30: удаление ключа оператором удаления Foundry — итог без ключа. Форму оператора сверь с декларациями v14 и опиши в отчёте.
-3. **Тесты среза** — меняются только три пункта из п. 7 карточки; остальные ожидания не трогать. Атака среза на корректном входе работает как раньше.
-4. `try/catch` — только в `OnlyWarActor.prepareDerivedData` (п. 6).
-5. В отчёте — **чек-лист ручной проверки в Foundry** по п. 8 (пункты 1–8) для пользователя.
-- Миграции нет (D-147). Строка «**Код** (C-074)» в «Журнал» карточки; `code:`/`tests:` во фронтматтере — заполни (статус не меняй). `npm run -s check` — зелёный.
-- **Решения:** D-013…D-147 — правила.
+Отчёт ревью: `rules-spec/digests/2026-12-11-code-review-C-072-C-073.md` (Q-270) с «Ответом аналитика»; решения — D-149.
+1. **R1:** каждая проверка id по реестру в коде фазы 1 — `Object.hasOwn(registry, id)` или `Set`. Места: `qualities.validateKey`, типы и селекторы `rules.mjs`, `assertItemSystem` (зоны, склонности), `skills.validateKey` актёра, склонности актёра. Найди и остальные (`grep` по `CONFIG.OW.`/`SKILLS[`). Кейсы ITEM 38, ACTOR 32.
+2. **R2:** мок `SetField` даёт `new Set()` (ветка `SetField` раньше `ArrayField`), `HTMLField` — начальное `""`; сверь с декларациями v14 (14_371). Регрессия: `validateSystem` для каждого из шести типов предметов и для `character`/`npc` на входе **без** `description`/`erased` проходит, начальные значения — как в v14.
+3. **R3:** тест `ammoById(null)` переименовать в проверку функции каталога. Кейс 30 в карточке отложен (B-066); номер «30» из имени теста убрать.
+4. **D-149:** кейсы ITEM 36 (склонности различны — схема или инвариант) и 37 (`parseDamage`: безопасные целые, `n` ≥ 1).
+5. **Стоимость таланта** — кейсы ITEM 15–17 повторить на настоящей модели актёра C-074: талант как вложенный предмет `character` со склонностями, у `npc` и без актёра — `null`.
+6. В отчёте — **единый чек-лист ручной проверки Foundry** для пользователя: объедини чек-листы отчётов C-073 и C-074 и добавь пункты по R1 (`toString` как особенность и умение — ошибка).
+- Механика не меняется; ожидания тестов не правятся, кроме имени теста R3. Строка «**Код** (C-079)» в «Журнал» обеих карточек. `npm run -s check` — зелёный.
+- **Решения:** D-013…D-149 — правила.
 
 Отчёт пиши строго в указанный файл.
 
-## C-075 · открыта
-- Тип: B-064 — контрактный фаззер (D-148) и группа 1
-- Карточка: владельцы модулей по `@rule`: `OW-COMBAT-TALENTS-MISC`, `OW-COMBAT-SPECIAL-COMRADES`, `OW-COMBAT-CREATURE-TRAITS`, `OW-COMBAT-CRITICAL`, `OW-COMBAT-ORDERS`, `OW-COMBAT-FLIGHT`, `OW-COMBAT-JAMS`
+## C-080 · открыта
+- Тип: B-064 — фаззер D-148, группа 1: исключения по D-149
+- Карточка: `OW-COMBAT-SPECIAL-COMRADES`, `OW-COMBAT-ORDERS`, `OW-COMBAT-JAMS`, `OW-COMBAT-CREATURE-TRAITS`, `OW-COMBAT-TALENTS-MISC` (владельцы по `@rule`)
 - Снимок: `HEAD ветки аналитика на момент взятия`
-- Модуль: `tests/helpers/contract-fuzz.mjs` (новый), `tests/contracts/*.contract.test.mjs` (новые), `system/module/data/{validate,talents-misc,special-comrades,creature-traits,char-damage,orders,flight,jams}.mjs`
-- Отчёт: `rules-spec/digests/2026-12-11-code-b064-fuzz-group1-C-075.md`
+- Модуль: `tests/contracts/*.contract.test.mjs` группы 1; `system/module/data/{special-comrades,orders,jams,creature-traits,talents-misc}.mjs`
+- Отчёт: `rules-spec/digests/2026-12-11-code-b064-fuzz-group1-fix-C-080.md`
 
 ### Задание
-Прочитай D-148 в `.agents/DECISIONS.md` — это спецификация фаззера.
-1. **Фаззер** `tests/helpers/contract-fuzz.mjs`: `fuzzContract(fn, { name, calls, optional, nullable, union })`.
-   - `calls` — массив корректных вызовов (массивы аргументов).
-   - Пути — строки вида `0.attack.damage.flat`, `1.items.0.mode`.
-   - Каждый корректный вызов выполняется на глубоко замороженной копии.
-   - Мутации — ровно по D-148; ожидается `RangeError`, а `TypeError`, другое исключение или успех — падение с понятным сообщением: путь, мутация, что получено.
-   - `nullable`/`union` — объекты «путь → основание» (карточка, п. или JSDoc); основание обязательно.
-   - Собственные тесты фаззера (`tests/helpers/contract-fuzz.test.mjs`): ловит каждую из мутаций на модельной функции, уважает `optional`/`nullable`/`union`, ловит изменение входа.
-2. **Контракты** всех экспортов восьми модулей — `tests/contracts/<модуль>.contract.test.mjs`. Списки `optional`/`nullable`/`union` бери из JSDoc и карточки. Где JSDoc неполон или неточен, исправь JSDoc по карточке; где неясно — вопрос аналитику.
-3. **Исправь код** так, чтобы фаззер проходил. Отдельно убедись, что закрыты воспроизведения из отчётов:
-   - `rules-spec/digests/2026-12-11-code-rereview-C-071.md` (Q-268): R1–R5 и тесты-защиты `interdiction`;
-   - `rules-spec/digests/2026-12-11-code-review-C-067-C-070.md` (Q-266): R1 `jams` (полный `ammoProfile`) и R6 `orders`.
-   - `giveOrder`: `contact` необязателен только у `kind: "general"`; JSDoc поправить (D-148).
-4. В отчёте: число экспортов и примеров по модулям, полные списки `nullable`/`union` с основаниями, найденные фаззером места (до исправления — какая мутация), мутации проверок (откат ловится).
-- **Механика не меняется** (D-146): на корректном входе результаты прежние; существующие ожидания тестов не правятся. Если фаззер находит форму, которую карточка/JSDoc не описывает однозначно, — не угадывай: занеси в отчёт «Вопрос аналитику» и пометь пример `skip` с этой ссылкой.
-- Запись «**Код** (B-064, D-148, C-075)» — одна строка в «Журнал» каждой затронутой карточки. `npm run -s check` — зелёный.
-- **Решения:** D-013…D-148 — правила.
+Ответ аналитика в `rules-spec/digests/2026-12-11-code-b064-fuzz-group1-C-075.md` и D-149.
+1. Пройди **все** `union` и `optional` в контрактах группы 1. Пометка без основания в JSDoc или карточке («не читается в этой ветке», «ранний возврат», «не задан») — убрать. Код исправить так, чтобы форма всего входа проверялась до ранних возвратов. Известные места: `special-comrades` (`days` при `HEAL_DAYS`, `interdiction` при `NO_TARGET`, Клипей), `orders` (`ratlingHiding` для не-ратлинга, `playingDead`), `jams` (бросок без `rng`/`target`), `creature-traits` (`dominantArm`), `talents-misc` (`fate`).
+2. Если поле действительно необязательно в этой ветке по карточке — исправь JSDoc, сославшись на пункт карточки, и оставь `optional` с этим основанием.
+3. В отчёте — таблица «было/стало» по каждой пометке с основанием.
+- Механика на корректном входе не меняется; существующие ожидания не правятся. Строка «**Код** (B-064, D-149, C-080)» в «Журнал» затронутых карточек. `npm run -s check` — зелёный.
+- **Решения:** D-013…D-149 — правила.
 
 Отчёт пиши строго в указанный файл.
 
@@ -122,7 +112,6 @@
 - Тип: B-064 — фаззер D-148, группа 2
 - Карточка: `OW-COMBAT-EVASION`, `OW-COMBAT-ARMOUR`, `OW-COMBAT-ACTIONS`, `OW-COMBAT-MANOEUVRES`
 - Снимок: `HEAD ветки аналитика на момент взятия`
-- Ждёт: C-075
 - Модуль: `tests/contracts/*.contract.test.mjs`, `system/module/data/{evasion,armour,actions,manoeuvres}.mjs`
 - Отчёт: `rules-spec/digests/2026-12-11-code-b064-fuzz-group2-C-076.md`
 
@@ -131,6 +120,7 @@
 1. Контракты всех экспортов четырёх модулей — `tests/contracts/<модуль>.contract.test.mjs`; списки `optional`/`nullable`/`union` по JSDoc и карточке.
 2. Исправь код так, чтобы фаззер проходил; отдельно — воспроизведения R2–R5 из `rules-spec/digests/2026-12-11-code-review-C-067-C-070.md` (Q-266): декорированные массивы в `evasion`, верхние записи и `syncErased`/`wearer`/`permAP`/`warpFilter` в `armour`, флаги и `grants[]` в `actions`, `faces: [null]`, `rng: null`, флаги и записи в `manoeuvres`.
 3. Отчёт — по образцу C-075.
+- **`union`/`optional`** — только по JSDoc или карточке; «не читается в ветке» не основание — форма всего входа проверяется до ранних возвратов (D-149). Проверки id по реестрам — `Object.hasOwn` (D-149).
 - **Механика не меняется** (D-146): на корректном входе результаты прежние; существующие ожидания тестов не правятся. Если фаззер находит форму, которую карточка/JSDoc не описывает однозначно, — не угадывай: занеси в отчёт «Вопрос аналитику» и пометь пример `skip` с этой ссылкой.
 - Запись «**Код** (B-064, D-148, C-076)» — одна строка в «Журнал» каждой затронутой карточки. `npm run -s check` — зелёный.
 - **Решения:** D-013…D-148 — правила.
@@ -141,7 +131,6 @@
 - Тип: B-064 — фаззер D-148, группа 3
 - Карточка: `OW-COMBAT-CONDITIONS`, `OW-COMBAT-TWO-WEAPON`, `OW-COMBAT-AMMO`, `OW-COMBAT-UNARMED-GRAPPLE`, `OW-COMBAT-SUPPRESSION`, `OW-COMBAT-FIRE`, `OW-COMBAT-QUALITY-DAMAGE`, `OW-COMBAT-AMMO-SPECIAL`
 - Снимок: `HEAD ветки аналитика на момент взятия`
-- Ждёт: C-075
 - Модуль: `tests/contracts/*.contract.test.mjs`, `system/module/data/{conditions,two-weapon,ammo,unarmed-grapple,suppression,fire,quality-damage,ammo-special}.mjs`
 - Отчёт: `rules-spec/digests/2026-12-11-code-b064-fuzz-group3-C-077.md`
 
@@ -151,6 +140,7 @@
 1. Контракты всех экспортов восьми модулей; списки по JSDoc и карточке.
 2. Исправь код так, чтобы фаззер проходил; отдельно — воспроизведения R2–R4 и R6 из `rules-spec/digests/2026-12-11-code-review-C-068-C-069.md` (Q-269) для этих модулей. `ammo.mods.add` — необязательная запись, `remove` — необязательный `string[]`, `null` → `RangeError` (D-148).
 3. Отчёт — по образцу C-075.
+- **`union`/`optional`** — только по JSDoc или карточке; «не читается в ветке» не основание — форма всего входа проверяется до ранних возвратов (D-149). Проверки id по реестрам — `Object.hasOwn` (D-149).
 - **Механика не меняется** (D-146): на корректном входе результаты прежние; существующие ожидания тестов не правятся. Если фаззер находит форму, которую карточка/JSDoc не описывает однозначно, — не угадывай: занеси в отчёт «Вопрос аналитику» и пометь пример `skip` с этой ссылкой.
 - Запись «**Код** (B-064, D-148, C-077)» — одна строка в «Журнал» каждой затронутой карточки. `npm run -s check` — зелёный.
 - **Решения:** D-013…D-148 — правила.
@@ -161,7 +151,6 @@
 - Тип: B-064 — фаззер D-148, группа 4 и остальные модули движка
 - Карточка: владельцы модулей по `@rule` (группа C-069 и перечисленные ниже)
 - Снимок: `HEAD ветки аналитика на момент взятия`
-- Ждёт: C-075
 - Модуль: `tests/contracts/*.contract.test.mjs`; модули группы C-069 — `system/module/data/{circumstances,quality-area,critical-effects,quality-onhit,quality-indirect,penetration,quality-use,damage,initiative,doubles-comrade,contact,skills,righteous-fury,movement,fate,critical,wounds,crit-rows}.mjs`, `system/module/automation/attack-slice.mjs` (только экспорты); остальные — `system/module/data/{advancement,burst-hits,characteristics,fatigue,hit-location,unnatural,item-damage,rules,model-checks}.mjs`, `system/module/dice/*.mjs`
 - Отчёт: `rules-spec/digests/2026-12-11-code-b064-fuzz-group4-C-078.md`
 
@@ -171,6 +160,7 @@
 2. Исправь код так, чтобы фаззер проходил. Отдельно закрой воспроизведения R3 (`circumstances`, `quality-area`, `quality-use`; `ammo` — в C-077) и R5 из `rules-spec/digests/2026-12-11-code-review-C-068-C-069.md` (Q-269), а также тест R7 (`quality-area`) — его заменяет контракт.
 3. Если модуль большой и задача не влезает в один ход — сдай часть модулей с явным списком «не сделано» в отчёте; аналитик поставит остаток отдельной задачей.
 4. Отчёт — по образцу C-075.
+- **`union`/`optional`** — только по JSDoc или карточке; «не читается в ветке» не основание — форма всего входа проверяется до ранних возвратов (D-149). Проверки id по реестрам — `Object.hasOwn` (D-149).
 - **Механика не меняется** (D-146): на корректном входе результаты прежние; существующие ожидания тестов не правятся. Если фаззер находит форму, которую карточка/JSDoc не описывает однозначно, — не угадывай: занеси в отчёт «Вопрос аналитику» и пометь пример `skip` с этой ссылкой.
 - Запись «**Код** (B-064, D-148, C-078)» — одна строка в «Журнал» каждой затронутой карточки. `npm run -s check` — зелёный.
 - **Решения:** D-013…D-148 — правила.
