@@ -245,6 +245,18 @@ function resolveAction(a, i, turn, used) {
  * @param {'melee'|'ranged'} [attackMode]
  * @returns {boolean}
  */
+export function effectiveSurprised(state, attackMode) {
+  state = requireObject(state, "state"); // B-064/C-067: null/массив/примитив — RangeError
+  const grants = optionalArray(state.grants, "state.grants"); // B-064/C-067: отсутствие → [], null/запись — RangeError
+  assertStateGrants(grants); // Q-266 R4: элементы грантов — записи { kind: string }
+  optionalBool(state.surprisedThisRound, "state.surprisedThisRound"); // Q-266 R4: boolean, не truthy
+  if (attackMode !== undefined && !MODES.has(attackMode)) fail(`attackMode: ${attackMode} (melee | ranged)`); // Q-266 R4/C-076: п. 3
+  if (!state.surprisedThisRound) return false;
+  if (grants.some((g) => g.kind === "surpriseExempt" && g.scope === undefined)) return false;
+  if (attackMode === "melee" && grants.some((g) => g.kind === "surpriseExempt" && g.scope === "meleeReactions")) return false;
+  return true;
+}
+
 /** Элемент грантов состояния — запись со строковым kind; заданные поля — своих типов (Q-266 R4, D-149). */
 function assertStateGrants(grants, name = "state.grants") {
   for (const g of optionalArray(grants, name)) {
@@ -282,18 +294,6 @@ function assertReactionState(state) {
   if (state.actionsSinceAttack !== undefined && (!Number.isInteger(state.actionsSinceAttack) || state.actionsSinceAttack < 0)) {
     fail(`state.actionsSinceAttack должен быть целым ≥ 0: ${String(state.actionsSinceAttack)}`);
   }
-}
-
-export function effectiveSurprised(state, attackMode) {
-  state = requireObject(state, "state"); // B-064/C-067: null/массив/примитив — RangeError
-  const grants = optionalArray(state.grants, "state.grants"); // B-064/C-067: отсутствие → [], null/запись — RangeError
-  assertStateGrants(grants); // Q-266 R4: элементы грантов — записи { kind: string }
-  optionalBool(state.surprisedThisRound, "state.surprisedThisRound"); // Q-266 R4: boolean, не truthy
-  if (attackMode !== undefined && !MODES.has(attackMode)) fail(`attackMode: ${attackMode} (melee | ranged)`); // Q-266 R4/C-076: п. 3
-  if (!state.surprisedThisRound) return false;
-  if (grants.some((g) => g.kind === "surpriseExempt" && g.scope === undefined)) return false;
-  if (attackMode === "melee" && grants.some((g) => g.kind === "surpriseExempt" && g.scope === "meleeReactions")) return false;
-  return true;
 }
 
 /* ——— п. 12: принуждение галлюцинации (D-132 «д», D-133, D-134 «г», D-135) ——— */

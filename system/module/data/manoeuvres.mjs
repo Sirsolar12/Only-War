@@ -244,30 +244,6 @@ export function knockDown(ctx) {
  * @returns {{face: number, raw: number, dealt: number, dealtTotal: number, fury: boolean, fatigue: number, pieces: object[]}}
  * @throws {RangeError} профиль/sb/tb не по контракту; `unarmedFatigue` не boolean; `faces` не одна грань
  */
-/** Форма полей урона сбивания — при заданном, до семантических возвратов (Q-266 R5/D-149). */
-function assertKnockDownDamageForm(ctx) {
-  if (ctx.profile !== undefined) {
-    const profile = ctx.profile;
-    if (!profile || typeof profile !== "object" || Array.isArray(profile)) throw new RangeError("profile: требуется полный профиль безоружного удара");
-    if (profile.primitive !== undefined) intGE(profile.primitive, "profile.primitive", 1);
-    if (profile.sides !== undefined) intGE(profile.sides, "profile.sides", 1);
-    if (profile.flat !== undefined) intAny(profile.flat, "profile.flat"); // flat может быть отрицательным (1к5−3+БС)
-    if (profile.unarmedRules !== undefined && typeof profile.unarmedRules !== "boolean") throw new RangeError("profile.unarmedRules — boolean");
-    if (profile.type !== undefined && (typeof profile.type !== "string" || profile.type.length === 0)) throw new RangeError("profile.type: непустая строка"); // Q-266 R5/C-076: полный профиль (п. 5)
-  }
-  if (ctx.sb !== undefined) intGE(ctx.sb, "sb");
-  if (ctx.tb !== undefined) intGE(ctx.tb, "tb");
-  optionalArray(ctx.pieces, "ctx.pieces");
-  optionalBool(ctx.unarmedFatigue, "ctx.unarmedFatigue");
-  if (ctx.threshold !== undefined) intGE(ctx.threshold, "ctx.threshold", 1);
-  if (ctx.extraDamage !== undefined) intGE(ctx.extraDamage, "ctx.extraDamage");
-  if (ctx.rng !== undefined && typeof ctx.rng !== "function") throw new RangeError("rng: требуется функция"); // D-149: null — RangeError
-  if (ctx.faces !== undefined) {
-    const fs = optionalArray(ctx.faces, "ctx.faces");
-    for (const [i, f] of fs.entries()) if (f !== undefined) intGE(f, `faces[${i}]`, 1); // null в грани — RangeError (R5)
-  }
-}
-
 export function knockDownDamage(ctx) {
   ctx = requireRecord(ctx, "ctx"); // Q-266 R5: null/декорированный массив — RangeError
   assertKnockDownDamageForm(ctx);
@@ -302,6 +278,30 @@ export function knockDownDamage(ctx) {
     fatigue: 1 + (unarmedFatigue ? 1 : 0),
     pieces: arm.pieces,
   };
+}
+
+/** Форма полей урона сбивания — при заданном, до семантических возвратов (Q-266 R5/D-149). */
+function assertKnockDownDamageForm(ctx) {
+  if (ctx.profile !== undefined) {
+    const profile = ctx.profile;
+    if (!profile || typeof profile !== "object" || Array.isArray(profile)) throw new RangeError("profile: требуется полный профиль безоружного удара");
+    if (profile.primitive !== undefined) intGE(profile.primitive, "profile.primitive", 1);
+    if (profile.sides !== undefined) intGE(profile.sides, "profile.sides", 1);
+    if (profile.flat !== undefined) intAny(profile.flat, "profile.flat"); // flat может быть отрицательным (1к5−3+БС)
+    if (profile.unarmedRules !== undefined && typeof profile.unarmedRules !== "boolean") throw new RangeError("profile.unarmedRules — boolean");
+    if (profile.type !== undefined && (typeof profile.type !== "string" || profile.type.length === 0)) throw new RangeError("profile.type: непустая строка"); // Q-266 R5/C-076: полный профиль (п. 5)
+  }
+  if (ctx.sb !== undefined) intGE(ctx.sb, "sb");
+  if (ctx.tb !== undefined) intGE(ctx.tb, "tb");
+  optionalArray(ctx.pieces, "ctx.pieces");
+  optionalBool(ctx.unarmedFatigue, "ctx.unarmedFatigue");
+  if (ctx.threshold !== undefined) intGE(ctx.threshold, "ctx.threshold", 1);
+  if (ctx.extraDamage !== undefined) intGE(ctx.extraDamage, "ctx.extraDamage");
+  if (ctx.rng !== undefined && typeof ctx.rng !== "function") throw new RangeError("rng: требуется функция"); // D-149: null — RangeError
+  if (ctx.faces !== undefined) {
+    const fs = optionalArray(ctx.faces, "ctx.faces");
+    for (const [i, f] of fs.entries()) if (f !== undefined) intGE(f, `faces[${i}]`, 1); // null в грани — RangeError (R5)
+  }
 }
 
 /**
