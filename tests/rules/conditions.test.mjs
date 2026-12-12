@@ -627,3 +627,28 @@ test("OW-COMBAT-CONDITIONS кейс 2i: blindFighting/meleeAttack — bool ил�
   assert.equal(blindnessTest({ kind: "melee", tag: null, base: 50 }).target, 20, "2i: оба не заданы — как без таланта (цель 20)");
   assert.throws(() => blindnessTest({ kind: "melee", tag: null, base: 50, blindFighting: null, meleeAttack: true }), RangeError, "2i: null — тоже не boolean");
 });
+
+// B-064 C-068 (D-146 + критерии Q-263): верхние аргументы-записи и массивы — null/декорированный массив — RangeError
+test("OW-COMBAT-CONDITIONS B-064/C-068: верхние записи, массивы-поля, effect-записи — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { characteristic: 40, roll: 50 }), "ctx", 7]) {
+    assert.throws(() => bleedingHelp(bad), RangeError, `bleedingHelp ${String(typeof bad)} — RangeError`);
+    assert.throws(() => deafnessTest(bad), RangeError, `deafnessTest ${String(typeof bad)} — RangeError`);
+    assert.throws(() => uselessLimbPenalties(bad), RangeError, `uselessLimbPenalties ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => bleedingHelp({ characteristic: 40, roll: 50, modifiers: null }), RangeError, "modifiers null — RangeError");
+  assert.throws(() => applyBleeding({ effect: { kind: "bleeding" }, instances: null }), RangeError, "instances null — RangeError");
+  assert.throws(() => applyBleeding({ effect: { kind: "bleeding" }, instances: { a: 1 } }), RangeError, "instances запись — RangeError");
+  assert.throws(() => applyBleeding({ effect: { kind: "bleeding" }, immune: "x" }), RangeError, "immune строка — RangeError");
+  assert.throws(() => bleedingDeathRoll({ rolls: null }), RangeError, "rolls null — RangeError");
+  assert.throws(() => limbLossResolve({ effect: { kind: "limbLossTest" }, toughness: 40, roll: 50, modifiers: [] }), () => true, "пустой modifiers — прежний путь");
+  assert.throws(() => bleedingOfEffect(null), RangeError, "bleedingOfEffect(null) — RangeError");
+  assert.throws(() => bleedingOfEffect(Object.assign([], { source: "crit" })), RangeError, "bleedingOfEffect массив — RangeError");
+  assert.throws(() => stopAllBleeding(null), RangeError, "stopAllBleeding(null) — RangeError");
+  assert.throws(() => mergeAmputations(null, { part: "eye" }), RangeError, "mergeAmputations existing null — RangeError");
+  assert.throws(() => amputationSide(null), RangeError, "amputationSide(null) — RangeError (не тихая head-ветка)");
+  assert.throws(() => fallDamage({ metres: 2, d10: 3, zoneRoll: 50, tb: 4, fallReduce: null }), RangeError, "fallReduce null — RangeError");
+  assert.throws(() => fallDamage(null), RangeError, "fallDamage(null) — RangeError");
+  assert.equal(deafnessTest({ tag: "hearingBased" }).autoFail, true, "корректный вход — прежнее поведение");
+  assert.equal(deafnessTest().autoFail, false, "без ctx — прежнее поведение ({})");
+  assert.deepEqual(stopAllBleeding([{ kind: "bleeding" }]), [], "массив — прежнее поведение");
+});

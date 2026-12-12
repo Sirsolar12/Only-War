@@ -1,9 +1,9 @@
 ---
 id: OW-DATA-ACTOR
 title: Фаза 1 — модели данных актёров (character, npc) и производные значения (интеграционная карточка)
-status: draft
+status: verified
 phase: 1
-verified_by:
+verified_by: "независимые проверяющие (Arena Agent Mode): правила — Q-261, Q-264, Q-267 (PASS на a8e9caa3); стыки с Foundry v14 — Q-262, Q-265 (без блокеров на c0b53267), 2026-12-11"
 code: []
 tests: []
 depends: [OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-CORE-MOVEMENT, OW-CHAR-ADVANCE, OW-CHAR-WOUNDS, OW-CHAR-FATE, OW-SKILL-LIST, OW-SKILL-RANKS, OW-SKILL-COST, OW-COMBAT-FATIGUE, OW-COMBAT-ARMOUR, OW-UI-ATTACK-SLICE]
@@ -171,11 +171,11 @@ depends: [OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-CORE-MOVEMENT, OW-CHAR-ADVAN
 - **Поля.** Пределы и типы задаёт схема (`min`/`max`/`integer`/`choices`, `required: true`, `nullable: false`). `SetField`/`ArrayField` — без `dropInvalidElements`: неверный элемент — отказ, а не молчаливое удаление. `validateKey` у `TypedObjectField` бросает, а не возвращает `false` (п. 2).
 - **Инварианты** (межполевые условия п. 2–3) — чистая функция `assertActorSystem(type, system)` в `system/module/data/model-checks.mjs` (`@rule OW-DATA-ACTOR`), бросает `RangeError`. Вызывается в двух местах:
   - `validateJoint` модели — путь создания;
-  - `OnlyWarActor._preUpdate(changes, options, user)` — путь обновления: итог = `foundry.utils.mergeObject(this._source.system, changes.system ?? {}, { inplace: false, performDeletions: true })`, затем `assertActorSystem`; ошибка пробрасывается, обновление не сохраняется. Причина: в v14 `validateJoint` не гарантирован для частичного обновления (Q-262 B2). Пример: у актёра `wounds.damage 8` обновление только `wounds.max: 5` — отказ.
+  - `OnlyWarActor._preUpdate(changes, options, user)` — путь обновления: итог = `foundry.utils.mergeObject(this._source.system, changes.system ?? {}, { inplace: false, applyOperators: true })`, затем `assertActorSystem`. В v14 опция `performDeletions` устарела и переименована в `applyOperators` (Q-265) — старое имя не использовать. Слияние должно обрабатывать операторы обновления Foundry (удаление и замена ключа) так же, как их применит сам документ: итог, который проверяет `assertActorSystem`, — это будущее состояние, без удалённых ключей (кейс 30); ошибка пробрасывается, обновление не сохраняется. Причина: в v14 `validateJoint` не гарантирован для частичного обновления (Q-262 B2). Пример: у актёра `wounds.damage 8` обновление только `wounds.max: 5` — отказ.
 - Расчёт производных не глотает исключения движка: ошибка данных видна в консоли. Чтобы один испорченный актёр не ломал мир, `try/catch` только на уровне `OnlyWarActor.prepareDerivedData`: `console.error` и `null` в производных этого актёра.
 
 ### 7. Тесты
-- `tests/foundry/data-actor.test.mjs` и `tests/data/model-checks.test.mjs`: схема (поля, пределы, начальные значения), `validateKey`, `assertActorSystem`, `_preUpdate` и все тест-кейсы ниже.
+- `tests/foundry/data-actor.test.mjs` и `tests/data/model-checks.test.mjs`: схема (поля, пределы, начальные значения), `validateKey`, `assertActorSystem`, `_preUpdate` (в том числе на изменениях с оператором удаления ключа — кейс 30) и все тест-кейсы ниже.
 - **Обвязка** (Q-262 B5): моки `foundry.data.fields` в тестах расширить классами `TypedObjectField` (вызывает `validateKey` для каждого ключа; исключение пробрасывается) и `SetField` (даёт `Set`), `ArrayField` с `min`/`max`. Общий помощник обвязки `validateSystem(Model, data)` проходит поля схемы и затем `validateJoint`. Это эмуляция: настоящее поведение Foundry подтверждает ручная проверка п. 8.
 - **Тесты среза** (`tests/foundry/slice-*.test.mjs`, `tests/automation/attack-slice.test.mjs`) остаются зелёными. Разрешено менять только (Q-262 B4):
   - создание фикстур под новую схему `skills`;
@@ -191,6 +191,8 @@ depends: [OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-CORE-MOVEMENT, OW-CHAR-ADVAN
 4. Надеть два доспеха на торс с одинаковым слоем (шкуры ОБ 1 тип «примитивная», флак ОБ 3 тип «флак») — `armourAP.body` = 3, атака по торсу работает.
 5. NPC: статблок `body 3`, шлем `head 2` — `armourAP` торс 3, голова 2.
 6. Атака среза (стрелковая и ближняя) по персонажу и NPC работает как в сборке 0.1.3.
+7. Персонажу добавить специализацию «Общие знания (Имперская Гвардия)» с рангом 1, затем удалить её (через интерфейс или консоль оператором удаления ключа v14) — удаление сохраняется, ошибок нет, ключа нет.
+8. В консоли `actor.update({"system.aptitudes": ["general", "notAnAptitude"]})` — ошибка, склонности прежние (неверный элемент не отброшен молча).
 
 ## Тест-кейсы
 | # | Вход | Ожидается | Основание |
@@ -224,6 +226,8 @@ depends: [OW-CORE-CHAR-BONUS, OW-CORE-UNNATURAL, OW-CORE-MOVEMENT, OW-CHAR-ADVAN
 | 27 | актёр с `wounds.damage 8`; обновление только `wounds.max: 5` | `_preUpdate` бросает, `max` остался прежним | п. 6 |
 | 28 | character `fate {max:2, value:2}`; обновление только `fate.max: 1` | бросает | п. 6 |
 | 29 | `skills.notASkill` при создании и при обновлении | ошибка, ключ не удалён молча | п. 2, п. 6 |
+| 30 | character с `skills.commonLore.specialities.imperialGuard {rank 1}`; обновление, удаляющее эту специализацию оператором удаления ключа Foundry | `_preUpdate` проверяет итог без ключа, обновление принято | п. 6, Q-265 |
+| 31 | `aptitudes ["general", "notAnAptitude"]` при создании и при обновлении | отказ; элемент не отброшен молча | п. 6, Q-265 |
 
 ## Пробелы и решения
 - Объём фазы, урон полями, броня NPC, отказ от миграции — D-147.

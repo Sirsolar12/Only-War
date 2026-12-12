@@ -464,3 +464,23 @@ test("OW-COMBAT-QUALITY-ONHIT кейс 36 (п. 0, п. 6, [Ц12], ревью Q-21
   const b = concussiveHit({ hit: true, x: 1, dealt: 4, sb: 3, t: 35, roll: 40, immune: ["stun"] });
   assert.deepEqual([b.applied, b.noTest, b.prone], [true, true, true], "36: dealt 4 > БС 3 — теста нет, сбит с ног (порог сбивания при иммунитете)");
 });
+
+// B-064 C-069 (критерии Q-263): верхние записи, immune/mods, флаги — null и чужие формы — RangeError
+test("OW-COMBAT-QUALITY-ONHIT B-064/C-069: верхние записи, p.immune, p.mods, флаги vehicle/autoIgnite/hitGas — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { hit: true }), "p", 7]) {
+    assert.throws(() => toxicHit(bad), RangeError, `toxicHit ${String(typeof bad)} — RangeError`);
+    assert.throws(() => flameIgnite(bad), RangeError, `flameIgnite ${String(typeof bad)} — RangeError`);
+    assert.throws(() => orderDie(bad), RangeError, `orderDie ${String(typeof bad)} — RangeError`);
+    assert.throws(() => applyOnHit(bad), RangeError, `applyOnHit ${String(typeof bad)} — RangeError`);
+    assert.throws(() => vehicleFireTest(bad), RangeError, `vehicleFireTest ${String(typeof bad)} — RangeError`);
+    assert.throws(() => hallucinogenicHit(bad), RangeError, `hallucinogenicHit ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => toxicHit({ hit: true, received: 1, x: 1, t: 30, roll: 10, immune: null }), RangeError, "immune null — RangeError (мутация «вернуть ?? []» падает)");
+  assert.throws(() => toxicHit({ hit: true, received: 1, x: 1, t: 30, roll: 10, mods: null }), RangeError, "mods null — RangeError (мутация «вернуть []» падает)");
+  assert.throws(() => flameIgnite({ hit: true, flame: true, t: 30, roll: 10, vehicle: null }), RangeError, "vehicle null — RangeError (мутация «вернуть === true» падает)");
+  assert.throws(() => flameIgnite({ hit: true, flame: true, t: 30, roll: 10, autoIgnite: "да" }), RangeError, "autoIgnite строка — RangeError");
+  assert.throws(() => hallucinogenicHit({ hit: true, x: 1, t: 30, roll: 10, hitGas: null }), RangeError, "hitGas null — RangeError");
+  assert.throws(() => hallucinogenicHit({ hit: true, x: 1, t: 30, roll: 10, breathing: null }), RangeError, "breathing null — RangeError");
+  assert.equal(orderDie({ landed: true, source: "weapon", flame: true, target: null }), null, "target: null — условий нет — прежнее поведение");
+  assert.equal(orderDie({ landed: true, source: "weapon", flame: true }), null, "target отсутствует — условий нет — прежнее поведение");
+});

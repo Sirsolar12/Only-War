@@ -476,3 +476,23 @@ test("OW-COMBAT-CIRCUMSTANCES кейс 37 (D-132 «г», D-133): запреты 
   assert.deepEqual(attackPermission({ ...base, attackBans: [{ source: "overlooked", until: "turn" }, { source: "playDead", until: "state" }] }),
     { ok: false, code: "TARGET_DETERRED" }, "37: остался overlooked — TARGET_DETERRED");
 });
+
+// B-064 C-069 (критерии Q-263): верхние записи и поля — null/чужие формы — RangeError
+test("OW-COMBAT-CIRCUMSTANCES B-064/C-069: верхние записи, bans/grants/enemies, self/env, bonus — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { distance: 2 }), "p", 7]) {
+    assert.throws(() => rangeBand(bad), RangeError, `rangeBand ${String(typeof bad)} — RangeError`);
+    assert.throws(() => attackPermission(bad), RangeError, `attackPermission ${String(typeof bad)} — RangeError`);
+    assert.throws(() => resolveOpposedVsHelpless(bad), RangeError, `resolveOpposedVsHelpless ${String(typeof bad)} — RangeError`);
+    assert.throws(() => circumstanceModifiers(bad), RangeError, `circumstanceModifiers ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => attackPermission({ kind: "ranged", attackBans: null }), RangeError, "attackBans null — RangeError (мутация «вернуть ?? []» падает)");
+  assert.throws(() => attackPermission({ kind: "ranged", grants: null }), RangeError, "grants null — RangeError");
+  assert.throws(() => circumstanceModifiers({ test: "meleeAttack", self: null }), RangeError, "self null — RangeError (мутация «вернуть ?? {}» падает)");
+  assert.throws(() => circumstanceModifiers({ test: "meleeAttack", env: null }), RangeError, "env null — RangeError");
+  assert.throws(() => circumstanceModifiers({ test: "meleeAttack", env: { weatherValue: null } }), RangeError, "weatherValue null — RangeError (мутация «вернуть ?? -20» падает)");
+  assert.throws(() => resolveOpposedVsHelpless({ auto: { dos: 2 }, other: { success: false, dos: 0, bonus: null } }), RangeError, "other.bonus null — RangeError (мутация «вернуть ?? 0» падает)");
+  assert.throws(() => isEngaged({ hostile: true }, null), RangeError, "enemies null — RangeError (мутация «вернуть ?? []» падает)");
+  const r = resolveOpposedVsHelpless({ auto: { dos: 2 }, other: { success: false, dos: 0 } });
+  assert.deepEqual(r, { winner: "a", outcome: "win", dos: 2 }, "корректный вход — прежнее поведение");
+  assert.deepEqual(rangeBand({ distance: 1, range: 10 }).band, "pointBlank", "в упор — прежнее поведение");
+});

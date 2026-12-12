@@ -240,3 +240,22 @@ test("OW-COMBAT-QUALITY-USE #13: Башковитый с «Хваткими па
   assert.deepEqual(canWield(savvy, heavyBolter, savvyGrants), { ok: false, code: "CLUMSY" }, "13: heavy «Хваткими пальцами» не покрывается");
   assert.deepEqual(canWield(savvy, heavyBolter, gunnerGrants), { ok: true }, "13: «Бешеный стрелок» пушкаря покрывает heavy (только дистанционное)");
 });
+
+// B-064 C-069 (критерии Q-263): верхние записи, grants, reloadAdjust — null и чужие формы — RangeError;
+// jam: null — «осечки нет» (JSDoc object|null) — прежнее поведение
+test("OW-COMBAT-QUALITY-USE B-064/C-069: верхние записи, grants/clumsyExempt.classes, reloadAdjust — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { weapon: { twinLinked: true } }), "p", 7]) {
+    assert.throws(() => twinLinkedModifiers(bad), RangeError, `twinLinkedModifiers ${String(typeof bad)} — RangeError`);
+    assert.throws(() => twinLinkedHits(bad), RangeError, `twinLinkedHits ${String(typeof bad)} — RangeError`);
+    assert.throws(() => twinLinkedReload(bad), RangeError, `twinLinkedReload ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => canWield(null, {}), RangeError, "canWield actor null — RangeError");
+  assert.throws(() => canWield({ clumsy: true }, {}, null), RangeError, "grants null — RangeError (мутация «вернуть ?? {}» падает)");
+  assert.throws(() => canWield({ clumsy: true }, {}, Object.assign([], { clumsyExempt: { classes: ["basic"] } })), RangeError, "grants-массив — RangeError");
+  assert.throws(() => canWield({ clumsy: true }, {}, { clumsyExempt: { classes: null } }), RangeError, "clumsyExempt.classes null — RangeError (мутация «вернуть ?? []» падает)");
+  assert.throws(() => twinLinkedReload({ weapon: { twinLinked: true, reload: "full" }, reloadAdjust: null }), RangeError, "reloadAdjust null — RangeError (мутация «вернуть []» падает)");
+  assert.deepEqual(twinLinkedHits({ weapon: { twinLinked: true }, barrelsFiring: 2, hits: 1, dos: 2, jam: null }), { hits: 2, extra: 1 }, "jam: null — «осечки нет» — прежнее поведение");
+  const r = twinLinkedHits({ weapon: { twinLinked: true }, barrelsFiring: 2, hits: 1, dos: 2 });
+  assert.deepEqual(r, { hits: 2, extra: 1 }, "корректный вход — прежнее поведение");
+  assert.deepEqual(twinLinkedModifiers({ weapon: { twinLinked: true }, barrelsFiring: 2 }).testModifiers, [{ source: "twinLinked", value: 20 }], "+20 — прежнее поведение");
+});

@@ -146,3 +146,4 @@ depends: [OW-CORE-DEGREES]
 ## Ловушки памяти
 - «Трата без расхода» [Ц11][Ц12] не распространяется на сжигание.
 - Сжигание — не трата: оно уменьшает максимум [Ц4]; текущее постоянное значение уменьшается, только если оказалось больше нового максимума, а разовые очки не затрагиваются (D-027).
+- 2026-12-11 — **Код** (B-064, C-069): `fate.mjs` по Q-263 — `assertFate(f)` → `requireObject` (null/массив — `RangeError`); элемент `temporary[]` — запись; opts `spendFate`/`canFateReroll`/`fateHeal`/`addTemporaryFate` → `optionalObject` (null — `RangeError`); `rerolledByFate`/`aidingResilience` → `optionalBool`. Append-тест в `tests/rules/wounds-fate.test.mjs`; 11 тестов; отчёт `rules-spec/digests/2026-12-11-code-b064-group4-C-069.md`.

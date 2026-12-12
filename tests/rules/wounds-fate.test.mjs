@@ -195,3 +195,25 @@ test("OW-CHAR-WOUNDS: тест-кейсы 7–10 (splitDamage / commitDamage, OW
   assert.throws(() => splitDamage(W(10, 5), -1), RangeError);
   assert.throws(() => splitDamage(W(10, 11), 1), RangeError, "неверное состояние");
 });
+
+// B-064 C-069 (критерии Q-263): состояния ран/судьбы и opts — null/чужие формы — RangeError
+test("OW-CHAR-WOUNDS/FATE B-064/C-069: wounds/fate — записи; opts spendFate/addTemporaryFate/canFateReroll/fateHeal — null и чужие формы — RangeError", () => {
+  const w = { max: 12, damage: 5, crit: 0 };
+  for (const bad of [null, Object.assign([], w), "w", 7]) {
+    assert.throws(() => assertWounds(bad), RangeError, `assertWounds ${String(typeof bad)} — RangeError`);
+    assert.throws(() => splitDamage(bad, 3), RangeError, `splitDamage ${String(typeof bad)} — RangeError`);
+    assert.throws(() => applyDamage(bad, 3), RangeError, `applyDamage ${String(typeof bad)} — RangeError`);
+    assert.throws(() => assertFate(bad), RangeError, `assertFate ${String(typeof bad)} — RangeError`);
+  }
+  const f = { max: 3, value: 2, temporary: [] };
+  assert.throws(() => spendFate(f, null), RangeError, "spendFate opts null — RangeError");
+  assert.throws(() => spendFate(f, { thresholds: null }), RangeError, "thresholds null — RangeError (мутация «вернуть []» падает)");
+  assert.throws(() => addTemporaryFate(f, null), RangeError, "addTemporaryFate opts null — RangeError");
+  assert.throws(() => addTemporaryFate(f, { source: 7 }), RangeError, "source не строка — RangeError");
+  assert.throws(() => canFateReroll({ success: false, dos: 0, dof: 2, extra: 0 }, null), RangeError, "canFateReroll opts null — RangeError");
+  assert.throws(() => canFateReroll({ success: false, dos: 0, dof: 2, extra: 0 }, { rerolledByFate: null }), RangeError, "rerolledByFate null — RangeError");
+  assert.throws(() => fateHeal(w, 7, null), RangeError, "fateHeal opts null — RangeError");
+  assert.throws(() => assertFate({ max: 3, value: 2, temporary: [Object.assign([], { source: "s", expires: "scene", burnable: false })] }), RangeError, "temporary[]-элемент-массив — RangeError");
+  assert.equal(spendFate(f, {}).deducted, true, "корректный вход — прежнее поведение");
+  assert.equal(fateHeal(w, 9).wounds.damage, 0, "1к5 (9 → 5) — 5 → 0, не ниже 0 — прежнее поведение");
+});

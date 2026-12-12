@@ -12,6 +12,7 @@
 import { reloadHalf } from "./ammo.mjs";
 
 /** Ошибка данных карточки. @internal */
+import { optionalObject, optionalArray } from "./validate.mjs";
 const fail = (m) => { throw new RangeError(`${m} (OW-COMBAT-QUALITY-USE)`); };
 /** Объект (не массив, не null). @internal */
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
@@ -35,7 +36,8 @@ const intGE = (v, name, min) => { if (!Number.isInteger(v) || v < min) fail(`${n
  * @returns {{testModifiers: Array<{source: 'twinLinked', value: 20}>}}
  * @throws {RangeError} неверные входы
  */
-export function twinLinkedModifiers({ weapon, barrelsFiring, spray = false } = {}) {
+export function twinLinkedModifiers(p = {}) {
+  const { weapon, barrelsFiring, spray = false } = optionalObject(p, "twinLinkedModifiers"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!isObj(weapon)) fail("weapon — объект профиля");
   optBool(weapon.twinLinked, "weapon.twinLinked");
   optBool(spray, "spray");
@@ -59,7 +61,8 @@ export function twinLinkedModifiers({ weapon, barrelsFiring, spray = false } = {
  * @returns {{hits: number, extra: number}} итоговые попадания и добавленные «Спаренным»
  * @throws {RangeError} неверные входы
  */
-export function twinLinkedHits({ weapon, barrelsFiring, hits, dos, jam = null } = {}) {
+export function twinLinkedHits(p = {}) {
+  const { weapon, barrelsFiring, hits, dos, jam = null } = optionalObject(p, "twinLinkedHits"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!isObj(weapon)) fail("weapon — объект профиля");
   optBool(weapon.twinLinked, "weapon.twinLinked");
   optBool(weapon.storm, "weapon.storm");
@@ -86,11 +89,13 @@ export function twinLinkedHits({ weapon, barrelsFiring, hits, dos, jam = null } 
  * @returns {{halfActions: number, type: string|null, grant: object|null}}
  * @throws {RangeError} у профиля нет «Спаренного»; неверный профиль/корректировки
  */
-export function twinLinkedReload({ weapon, carefulCare = false, accelerated = false, rapidReload = false, reloadAdjust = [] } = {}) {
+export function twinLinkedReload(p = {}) {
+  const { weapon, carefulCare = false, accelerated = false, rapidReload = false, reloadAdjust = [] } = optionalObject(p, "twinLinkedReload"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
+  const adjust = optionalArray(reloadAdjust, "p.reloadAdjust"); // Q-263 (C-069): null/запись — RangeError, отсутствие — []
   if (!isObj(weapon)) fail("weapon — объект профиля");
   if (weapon.twinLinked !== true) fail("twinLinkedReload: у профиля нет особенности «Спаренное» [Ц1]");
   if (weapon.reload === 0) return { halfActions: 0, type: "free", grant: null }; // свободная (0) остаётся 0 (п. 3)
-  return reloadHalf({ weapon, twinLinked: true, carefulCare, accelerated, rapidReload, reloadAdjust }); // D-098 «е»
+  return reloadHalf({ weapon, twinLinked: true, carefulCare, accelerated, rapidReload, reloadAdjust: adjust }); // D-098 «е»
 }
 
 /**
@@ -113,18 +118,20 @@ export function twinLinkedReload({ weapon, carefulCare = false, accelerated = fa
  * @throws {RangeError} неверные входы
  */
 export function canWield(actor, weapon, grants = {}) {
+  grants = optionalObject(grants, "canWield.grants"); // Q-263 (C-069): null — RangeError (не «нет грантов»), массив — RangeError
   if (!isObj(actor)) fail("actor — объект персонажа");
   if (!isObj(weapon)) fail("weapon — объект профиля");
   if (grants !== null && !isObj(grants)) fail("grants — объект грантов владельца или отсутствует");
   optBool(actor.clumsy, "actor.clumsy");
   optBool(weapon.ogrynProof, "weapon.ogrynProof");
   optStr(weapon.class, "weapon.class");
-  const exempt = grants?.clumsyExempt;
+  const exempt = grants.clumsyExempt;
   if (exempt !== undefined && !isObj(exempt)) fail("grants.clumsyExempt — {classes: []} (п. 4)");
   if (exempt !== undefined && !Array.isArray(exempt.classes)) fail("grants.clumsyExempt.classes — массив классов (п. 4)");
-  for (const c of exempt?.classes ?? []) optStr(c, "grants.clumsyExempt.classes[]");
+  const exemptClasses = exempt === undefined ? [] : exempt.classes; // Q-263 (C-069): null — RangeError
+  for (const c of optionalArray(exemptClasses, "grants.clumsyExempt.classes")) optStr(c, "grants.clumsyExempt.classes[]");
   if (actor.clumsy !== true) return { ok: true }; // без «Неуклюжего» ограничений нет [Ц2]
   if (weapon.ogrynProof === true) return { ok: true }; // [Ц2] — «без штрафов», по общим правилам
-  if ((exempt?.classes ?? []).includes(weapon.class)) return { ok: true }; // грант владельца (п. 4)
+  if (exemptClasses.includes(weapon.class)) return { ok: true }; // грант владельца (п. 4)
   return { ok: false, code: "CLUMSY" }; // [Ц3] — «не могут использовать»: полный запрет
 }

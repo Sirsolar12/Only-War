@@ -114,3 +114,4 @@ depends: [OW-CORE-CHAR-BONUS]
 
 ## Ловушки памяти
 - Бег = 6 × БЛ, натиск = 3 × БЛ, а не «бег = 3 × полная скорость».
+- 2026-12-11 — **Код** (B-064, C-069): `movement.mjs` по Q-263 — `movementBase`/`movementRates` opts → `optionalObject` (null/массив — `RangeError`); `difficultTerrain` → `optionalBool`; `isDifficultTerrain(t)` → `optionalObject`; `quadrupedLegs: null` — «не четвероногое» — не тронуто. Append-тест в `tests/rules/movement-unnatural.test.mjs`; 10 тестов; `unnatural.mjs` не тронут (уже по Q-263); отчёт `rules-spec/digests/2026-12-11-code-b064-group4-C-069.md`.

@@ -461,3 +461,17 @@ test("OW-COMBAT-CRIT-IMPACT кейс 14d (D-129 «а», D-134 «а», ACTIONS п
   assert.deepEqual(extraAttackAllowed({ actionCaps: [{ source: "pinned", cap: "oneHalf" }] }), { ok: true }, "14d: oneHalf — не мешает");
   assert.throws(() => extraAttackAllowed({ actionCaps: [{ source: "s1" }] }), RangeError, "14d: элемент без cap — RangeError (контракт п. 2a)");
 });
+
+// B-064 C-069 (критерии Q-263): верхние записи и opts — null/чужие формы — RangeError
+test("OW-COMBAT-CRITICAL B-064/C-069: critRowEffects/rollEffectDice — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { tableId: "table-8-16" }), "p", 7]) {
+        if (bad === null || typeof bad === "string" || typeof bad === "number") {
+      assert.throws(() => critRowEffects(bad), (e) => e instanceof RangeError && e.message.includes("critRowEffects должен быть объектом"), `critRowEffects ${String(typeof bad)} — RangeError формы`);
+    } else {
+      assert.throws(() => critRowEffects(bad), RangeError, `critRowEffects ${String(typeof bad)} — RangeError`);
+    }
+    assert.throws(() => rollEffectDice({ kind: "stun" }, () => 5, bad), RangeError, `rollEffectDice opts ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => critRowEffects({ tableId: "table-8-16", row: 3, applicationId: "a1" }, null), RangeError, "critRowEffects opts null — RangeError");
+  assert.deepEqual(rollEffectDice({ kind: "stun" }, () => 5, {}), { kind: "stun" }, "корректный вход — прежнее поведение");
+});

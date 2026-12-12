@@ -158,3 +158,20 @@ test("OW-SKILL-COST: сохранённый или целевой ранг вн�
     }
   }
 });
+
+// B-064 C-069 (критерии Q-263): skills/флаги/opts — null/чужие формы — RangeError
+test("OW-SKILL-LIST B-064/C-069: skills, purchase, opts.rankInCap, modifiers — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { "awareness": { rank: 1 } }), "skills", 7]) {
+    assert.throws(() => getSkillRank(bad, "awareness"), RangeError, `getSkillRank ${String(typeof bad)} — RangeError`);
+    assert.throws(() => purchaseSkillRank(bad, ["t"], { id: "awareness", toRank: 1 }), RangeError, `purchaseSkillRank ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => purchaseSkillRank({}, ["t"], null), RangeError, "purchase null — RangeError");
+  assert.throws(() => purchaseSkillRank({}, ["t"], Object.assign([], { id: "awareness", toRank: 1 })), RangeError, "purchase-массив — RangeError");
+  assert.throws(() => skillTestTarget(30, 1, null), RangeError, "modifiers null — RangeError (мутация «вернуть []» падает)");
+  assert.throws(() => skillTestTarget(30, 1, [], null), RangeError, "opts null — RangeError");
+  assert.throws(() => skillTestTarget(30, 1, [], { rankInCap: "да" }), RangeError, "rankInCap строка — RangeError");
+  assert.throws(() => canTestSkill(null, 1), RangeError, "skillData null — RangeError");
+  assert.throws(() => canTestSkill({ specialist: "да" }, 1), RangeError, "specialist строка — RangeError");
+  assert.equal(getSkillRank({}, "awareness"), 0, "не изученное — прежнее поведение");
+  assert.deepEqual(skillTestTarget(30, 1).target, 30, "корректный вход — прежнее поведение");
+});

@@ -823,3 +823,26 @@ test("OW-COMBAT-UNARMED-GRAPPLE кейс 52 (п. 4.2, D-132 «е», D-133 «д»
     profile: p, tb: 3, face: 5, pieces: [] });
   assert.deepEqual(noWrestler.hit.raw, 8, "52: без «Борца» — 5 + 3");
 });
+
+// B-064 C-068 (критерии Q-263): верхние записи и вложенные записи — null/декорированный массив — RangeError
+test("OW-COMBAT-UNARMED-GRAPPLE B-064/C-068: верхние записи, стороны, naturalProfile, pieces — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { engaged: true }), "ctx", 7]) {
+    assert.throws(() => unarmedAttack(bad), RangeError, `unarmedAttack ${String(typeof bad)} — RangeError`);
+    assert.throws(() => grappleAttempt(bad), RangeError, `grappleAttempt ${String(typeof bad)} — RangeError`);
+    assert.throws(() => controllerAction(bad), RangeError, `controllerAction ${String(typeof bad)} — RangeError`);
+    assert.throws(() => victimAction(bad), RangeError, `victimAction ${String(typeof bad)} — RangeError`);
+    assert.throws(() => unarmedProfile(bad), RangeError, `unarmedProfile ${String(typeof bad)} — RangeError`);
+    assert.throws(() => unarmedHitEffects(bad), RangeError, `unarmedHitEffects ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => unarmedAttack({ engaged: true, attacker: null, defender: { weapon: true } }), RangeError, "attacker null — RangeError");
+  assert.throws(() => unarmedAttack({ engaged: true, attacker: {}, defender: [] }), RangeError, "defender-массив — RangeError");
+  assert.throws(() => unarmedProfile({ naturalWeapon: true, naturalProfile: null }), RangeError, "naturalProfile null — RangeError");
+  assert.throws(() => unarmedProfile({ naturalWeapon: true, naturalProfile: Object.assign([], { sides: 10, flat: 0 }) }), RangeError, "naturalProfile-массив — RangeError");
+  assert.throws(() => grappleAttempt({ engaged: true, ws: 30, roll: 50, attack: null }), (e) => e instanceof RangeError && e.message.includes("ctx.attack должен быть"), "attack null — RangeError формы (мутация «вернуть ?? {}» даёт другой отказ — падает)");
+  assert.throws(() => unarmedFatigue(null, 3, 4), RangeError, "unarmedFatigue profile null — RangeError");
+  assert.throws(() => grappleState({}, null), RangeError, "grappleState flags null — RangeError");
+  assert.throws(() => attackModifierAgainstGrappled({ controllerId: "A", victimId: "B" }, "B", null), RangeError, "opts null — RangeError");
+  assert.throws(() => validateGrappleTurn(null, "controller"), RangeError, "validateGrappleTurn turn null — RangeError");
+  assert.throws(() => controllerAction({ self: null, grapple: {} }), RangeError, "controllerAction self null — RangeError");
+  assert.equal(unarmedAttack({ engaged: true, attacker: { weapon: true }, defender: {} }).modifier, 0, "корректный вход — прежнее поведение");
+});

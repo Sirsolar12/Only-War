@@ -4,6 +4,7 @@
 import table41 from "./tables/table-4-1.mjs";
 import { SKILL_RANK_IN_CAP, testTarget } from "../dice/modifiers.mjs";
 import { countMatchingAptitudes, skillRankCost } from "./advancement.mjs";
+import { optionalObject, optionalArray, optionalBool, requireObject } from "./validate.mjs";
 
 const skill = (characteristic, aptitudes, specialist = false) =>
   Object.freeze({ characteristic, aptitudes: Object.freeze(aptitudes), specialist });
@@ -76,8 +77,9 @@ export function skillRankModifier(rank) {
  * @throws {RangeError} ранг вне 0…4 или нецелый
  */
 export function canTestSkill(skillData, rank) {
+  const d = requireObject(skillData, "skillData"); // Q-263 (C-069): null/массив — RangeError
   assertRank(rank);
-  return !(skillData.specialist && rank < 1);
+  return !(optionalBool(d.specialist, "skillData.specialist") && rank < 1); // Q-263 (C-069): не boolean — RangeError
 }
 
 /**
@@ -91,11 +93,14 @@ export function canTestSkill(skillData, rank) {
  * @param {{rankInCap?: boolean}} [opts]
  * @throws {RangeError} ранг вне 0…4 или нецелый
  */
-export function skillTestTarget(characteristicValue, rank, modifiers = [], { rankInCap = SKILL_RANK_IN_CAP } = {}) {
+export function skillTestTarget(characteristicValue, rank, modifiers = [], o = {}) {
+  const rankInCap = optionalBool(o?.rankInCap, "skillTestTarget.opts.rankInCap", SKILL_RANK_IN_CAP); // Q-263 (C-069): opts — запись (optionalObject ниже), флаг — boolean
+  optionalObject(o, "skillTestTarget.opts");
+  const mods = optionalArray(modifiers, "modifiers"); // Q-263 (C-069): null/запись — RangeError
   const rankMod = skillRankModifier(rank);
   return rankInCap
-    ? testTarget(characteristicValue, [rankMod, ...modifiers])
-    : testTarget(characteristicValue, modifiers, [rankMod]);
+    ? testTarget(characteristicValue, [rankMod, ...mods])
+    : testTarget(characteristicValue, mods, [rankMod]);
 }
 
 /**
@@ -108,6 +113,7 @@ export function skillTestTarget(characteristicValue, rank, modifiers = [], { ran
  * @throws {RangeError} специализированное умение без специализации; неизвестное умение; сохранённый ранг не целое 0…4
  */
 export function getSkillRank(skills, id, speciality) {
+  requireObject(skills, "skills"); // Q-263 (C-069): null/массив — RangeError
   const def = SKILLS[id];
   if (!def) throw new RangeError(`неизвестное умение: ${id}`);
   if (def.specialist && !speciality) throw new RangeError(`умение ${id} специализированное: нужна специализация`);
@@ -127,7 +133,9 @@ export function getSkillRank(skills, id, speciality) {
  *   при отказе `skills` — тот же исходный объект
  * @throws {RangeError} ошибка данных: неизвестное умение, сохранённый ранг не целое 0…4, целевой ранг не целое 0…5
  */
-export function purchaseSkillRank(skills, aptitudes, { id, speciality, toRank }) {
+export function purchaseSkillRank(skills, aptitudes, o) {
+  const { id, speciality, toRank } = optionalObject(o, "purchaseSkillRank.purchase"); // Q-263 (C-069): null/массив — RangeError
+  requireObject(skills, "skills"); // Q-263 (C-069)
   const def = SKILLS[id];
   if (!def) throw new RangeError(`неизвестное умение: ${id}`);
   if (def.specialist && !speciality) return { ok: false, reason: "specialityRequired", skills };
@@ -138,7 +146,7 @@ export function purchaseSkillRank(skills, aptitudes, { id, speciality, toRank })
   if (toRank !== current + 1) return { ok: false, reason: "notNextRank", skills };
   const cost = skillRankCost(countMatchingAptitudes(def.aptitudes, aptitudes), current);
   if (typeof cost !== "number") throw new RangeError(`нет цены ранга ${toRank} умения ${id}`);
-  const next = structuredClone(skills ?? {});
+  const next = structuredClone(skills); // Q-263 (C-069): skills обязателен (requireObject выше)
   const entry = (next[id] ??= { rank: 0 });
   if (def.specialist) {
     entry.specialities ??= {};

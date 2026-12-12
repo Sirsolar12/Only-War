@@ -12,6 +12,8 @@ const SIZE_MOD = { 1: -30, 2: -20, 3: -10, 4: 0, 5: 10, 6: 20, 7: 30, 8: 40, 9: 
 const TERRAINS = ["none", "difficult", "veryDifficult"];
 const HIDDEN_IN = ["none", "darkness", "obscured"];
 
+import { optionalObject } from "./validate.mjs";
+
 const fail = (m) => { throw new RangeError(`${m} (OW-COMBAT-CIRCUMSTANCES)`); };
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const optBool = (v, name) => { if (v !== undefined && v !== null && typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`); };
@@ -19,8 +21,8 @@ const intGte = (v, name, min) => { if (!Number.isInteger(v) || v < min) fail(`${
 
 /** Все элементы — объекты со строковым `kind` (форма грантов `actions.mjs`). */
 function assertGrants(list, name) {
-  if (list === undefined || list === null) return [];
-  if (!Array.isArray(list)) fail(`${name} — массив грантов`);
+  if (list === undefined) return [];
+  if (!Array.isArray(list)) fail(`${name} — массив грантов`); // Q-263 (C-069): null — RangeError
   for (const g of list) if (!isObj(g) || typeof g.kind !== "string") fail(`${name}: каждый грант — объект со строковым kind`);
   return list;
 }
@@ -47,7 +49,8 @@ function assertDescriptors(list, name) {
  *   `shortRange` — геометрическая короткая дистанция для `OW-COMBAT-PENETRATION` («Мельта»), не зависит от `pistolInMelee`
  * @throws {RangeError} distance < 0, range ≤ 0, неверные флаги/гранты
  */
-export function rangeBand({ distance, range, attackerEngaged, pistol, scatter, grants } = {}) {
+export function rangeBand(p = {}) {
+  const { distance, range, attackerEngaged, pistol, scatter, grants } = optionalObject(p, "rangeBand"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (typeof distance !== "number" || !Number.isFinite(distance) || distance < 0) fail(`distance — число ≥ 0: ${distance}`);
   if (typeof range !== "number" || !Number.isFinite(range) || range <= 0) fail(`range — число > 0: ${range}`);
   optBool(attackerEngaged, "attackerEngaged");
@@ -87,7 +90,8 @@ export function rangeBand({ distance, range, attackerEngaged, pistol, scatter, g
  * @returns {{ok: true}|{ok: false, code: 'TARGET_DETERRED'|'NOT_ENGAGED'|'ENGAGED_RANGED'|'OUT_OF_RANGE'}}
  * @throws {RangeError} kind не melee/ranged, неверные флаги/гранты/запреты
  */
-export function attackPermission({ kind, attackerEngaged, engagedWithTarget, targetAdjacentUnconscious, pistol, band, grants, attackBans } = {}) {
+export function attackPermission(p = {}) {
+  const { kind, attackerEngaged, engagedWithTarget, targetAdjacentUnconscious, pistol, band, grants, attackBans } = optionalObject(p, "attackPermission"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (kind !== "melee" && kind !== "ranged") fail(`kind: ${kind} (melee | ranged)`);
   optBool(attackerEngaged, "attackerEngaged");
   optBool(engagedWithTarget, "engagedWithTarget");
@@ -95,7 +99,7 @@ export function attackPermission({ kind, attackerEngaged, engagedWithTarget, tar
   optBool(pistol, "pistol");
   // Запрет выбора цели от владельца (п. 2, D-132 «г», B-056/B-052): непустой список пары
   // атакующий–цель → TARGET_DETERRED, проверяется первым; элементы { source, until: 'turn' | 'state' }
-  const bans = attackBans ?? [];
+  const bans = attackBans === undefined ? [] : attackBans; // Q-263 (C-069): null — RangeError (не «нет запретов»)
   if (!Array.isArray(bans)) fail(`attackBans должен быть массивом: ${bans}`);
   bans.forEach((b, i) => {
     if (!b || typeof b !== "object" || Array.isArray(b) || typeof b.source !== "string" || b.source.length === 0) {
@@ -143,8 +147,9 @@ export function engaged(a, b) {
  */
 export function isEngaged(x, enemies) {
   if (!isObj(x)) fail("isEngaged: x — объект");
-  assertDescriptors(enemies ?? [], "enemies");
-  return (enemies ?? []).some((e) => engaged(x, e));
+  const es = enemies === undefined ? [] : enemies; // Q-263 (C-069): null — RangeError (не «врагов нет»)
+  assertDescriptors(es, "enemies");
+  return es.some((e) => engaged(x, e));
 }
 
 /**
@@ -157,7 +162,7 @@ export function isEngaged(x, enemies) {
  */
 export function meleeParticipants(target, enemies) {
   if (!isObj(target)) fail("meleeParticipants: target — объект");
-  const es = assertDescriptors(enemies ?? [], "enemies");
+  const es = assertDescriptors(enemies === undefined ? [] : enemies, "enemies"); // Q-263 (C-069): null — RangeError
   return [target, ...es.filter((e) => engaged(target, e))];
 }
 
@@ -177,7 +182,8 @@ export function meleeParticipants(target, enemies) {
  *   `dos` — собственные ступени победителя (у стороны с автоуспехом — `degrees`)
  * @throws {RangeError} неверная форма сторон
  */
-export function resolveOpposedVsHelpless({ auto, other } = {}) {
+export function resolveOpposedVsHelpless(p = {}) {
+  const { auto, other } = optionalObject(p, "resolveOpposedVsHelpless"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!isObj(auto) || !isObj(other)) fail("нужны { auto: {dos, bonus}, other: {success, dos, bonus} }");
   intGte(auto.dos, "auto.dos", 1);
   if (auto.bonus !== undefined) intGte(auto.bonus, "auto.bonus", 0);
@@ -185,13 +191,15 @@ export function resolveOpposedVsHelpless({ auto, other } = {}) {
   if (bAuto && other.success !== true) fail("other.auto: true — только при other.success: true (п. 5)");
   if (bAuto) intGte(other.dos, "other.dos", 1); // ступени автоуспеха другой стороны — её degrees ≥ 1
   if (!bAuto && typeof other.success !== "boolean") fail("other.success должен быть boolean");
-  intGte(other.dos ?? 0, "other.dos", 0);
-  intGte(other.bonus ?? 0, "other.bonus", 0);
+  const otherBonus = other.bonus === undefined ? 0 : other.bonus; // Q-263 (C-069): null — RangeError (intGte ниже)
+  intGte(other.dos === undefined ? 0 : other.dos, "other.dos", 0);
+  intGte(otherBonus, "other.bonus", 0);
   if (!bAuto && !other.success) return { winner: "a", outcome: "win", dos: auto.dos }; // шаг 2
   if (other.dos > auto.dos) return { winner: "b", outcome: "win", dos: other.dos }; // шаг 3
   if (other.dos < auto.dos) return { winner: "a", outcome: "win", dos: auto.dos };
-  if ((other.bonus ?? 0) > (auto.bonus ?? 0)) return { winner: "b", outcome: "win", dos: other.dos }; // шаг 3, bonus
-  if ((auto.bonus ?? 0) > (other.bonus ?? 0)) return { winner: "a", outcome: "win", dos: auto.dos };
+  const autoBonus = auto.bonus === undefined ? 0 : auto.bonus; // Q-263 (C-069): null — RangeError
+  if (otherBonus > autoBonus) return { winner: "b", outcome: "win", dos: other.dos }; // шаг 3, bonus
+  if (autoBonus > otherBonus) return { winner: "a", outcome: "win", dos: auto.dos };
   if (bAuto) return { winner: null, outcome: "gmDecision" }; // шаг 4, D-127 «г»: автоуспех у обеих — полная ничья, Мастер
   return { winner: "a", outcome: "win", dos: auto.dos }; // шаг 4, D-127 «г»: полная ничья dos и bonus — побеждает сторона с автоуспехом
 }
@@ -217,7 +225,7 @@ export function resolveOpposedVsHelpless({ auto, other } = {}) {
  *   `attacker.wsBonus` не целое ≥ 0 (когда нужен), неверные перечисления/гранты
  */
 export function circumstanceModifiers(input = {}) {
-  if (!isObj(input)) fail("вход должен быть объектом");
+  input = optionalObject(input, "circumstanceModifiers"); // Q-263 (C-069): null/массив — RangeError
   const { test } = input;
   const isMelee = MELEE_TESTS.includes(test);
   const vsTarget = VS_TARGET_TESTS.includes(test);
@@ -230,15 +238,15 @@ export function circumstanceModifiers(input = {}) {
     return out; // огонь на подавление (D-081 «в») или иной вид теста — модификаторов условий нет
   }
 
-  const self = input.self ?? {};
+  const self = input.self === undefined ? {} : input.self; // Q-263 (C-069): null — RangeError (не «без условий»)
   if (!isObj(self)) fail("self должен быть объектом");
   optBool(self.prone, "self.prone"); optBool(self.highGround, "self.highGround"); optBool(self.blind, "self.blind");
   if (self.terrain !== undefined && !TERRAINS.includes(self.terrain)) fail(`self.terrain: ${self.terrain}`);
   if (self.hiddenIn !== undefined && !HIDDEN_IN.includes(self.hiddenIn)) fail(`self.hiddenIn: ${self.hiddenIn}`);
-  const env = input.env ?? {};
+  const env = input.env === undefined ? {} : input.env; // Q-263 (C-069): null — RangeError
   if (!isObj(env)) fail("env должен быть объектом");
   optBool(env.darkness, "env.darkness"); optBool(env.weather, "env.weather");
-  const weatherValue = env.weatherValue ?? -20; // по умолчанию −20 [Ц32]
+  const weatherValue = env.weatherValue === undefined ? -20 : env.weatherValue; // по умолчанию −20 [Ц32]; Q-263 (C-069): null — RangeError (intGte ниже)
   intGte(weatherValue, "env.weatherValue", -1000); // целое
   if (weatherValue > 0) fail(`env.weatherValue — целое ≤ 0: ${weatherValue}`);
 

@@ -14,6 +14,8 @@
  * `pointBlankFlame`. Эффекты двух типов не складываются — один `special` на магазин [Ц1].
  */
 
+import { optionalObject, optionalArray, optionalBool } from "./validate.mjs";
+
 const fail = (m) => { throw new RangeError(`${m} (OW-COMBAT-AMMO-SPECIAL)`); };
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const isStr = (v) => typeof v === "string" && v.length > 0;
@@ -111,7 +113,8 @@ export function ammoById(id) {
  * @returns {{ok: boolean, code?: "AMMO_SPECIAL_FORBIDDEN"|"AMMO_TYPE"}}
  * @throws {RangeError} невалидные `weapon`/`ammo`
  */
-export function canLoad(p = {}) {
+export function canLoad(p) {
+  p = optionalObject(p, "canLoad"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const weapon = assertWeapon(p.weapon);
   const ammo = ammoById(p.ammo);
   const forbid = weapon.noSpecialAmmo;
@@ -160,14 +163,14 @@ export function applyAmmo(profile, ammo) {
   if (!isObj(profile)) fail(`profile должен быть объектом профиля: ${profile}`);
   const a = ammoById(ammo);
   if (a.kind !== "modifier") fail(`applyAmmo: боеприпас ${a.id} — тип 'profile' (applyAmmoProfile)`);
-  const m = a.mods ?? {};
+  const m = optionalObject(a.mods, "ammo.mods"); // Q-263 (C-068): null/массив — RangeError, отсутствие — {}
   const p = { ...profile };
   if (!isObj(p.damage) && (m.damageFlat !== undefined || m.damageType !== undefined)) fail("profile.damage — объект { dice, flat, type }");
   if (m.damageFlat !== undefined) p.damage = { ...p.damage, flat: (p.damage.flat ?? 0) + m.damageFlat };
   if (m.damageType !== undefined) p.damage = { ...p.damage, type: m.damageType };
   if (m.vsMachine !== undefined) p.vsMachine = (p.vsMachine ?? 0) + m.vsMachine;
-  if (m.penAdds !== undefined) p.adds = [...(p.adds ?? []), ...m.penAdds];
-  if (m.penFloors !== undefined) p.floors = [...(p.floors ?? []), ...m.penFloors];
+  if (m.penAdds !== undefined) p.adds = [...optionalArray(p.adds, "profile.adds"), ...m.penAdds]; // Q-263 (C-068): null — RangeError
+  if (m.penFloors !== undefined) p.floors = [...optionalArray(p.floors, "profile.floors"), ...m.penFloors]; // Q-263 (C-068): null — RangeError
   for (const [k, v] of Object.entries(m.add ?? {})) {
     if (!TRAIT_KEYS.includes(k)) fail(`mods.add: неизвестная особенность ${k}`);
     if (p[k] !== undefined && p[k] !== null && p[k] !== false) { /* уже есть — без изменений (вывод п. 2) */ }
@@ -182,7 +185,7 @@ export function applyAmmo(profile, ammo) {
   if (m.igniteMod !== undefined) p.igniteMod = (p.igniteMod ?? 0) + m.igniteMod;
   if (m.burningWpMod !== undefined) p.burningWpMod = (p.burningWpMod ?? 0) + m.burningWpMod;
   if (m.onDamage !== undefined) p.onDamage = m.onDamage;
-  if (m.hitFlags !== undefined) p.hitFlags = [...new Set([...(p.hitFlags ?? []), ...m.hitFlags])];
+  if (m.hitFlags !== undefined) p.hitFlags = [...new Set([...optionalArray(p.hitFlags, "profile.hitFlags"), ...m.hitFlags])]; // Q-263 (C-068): null — RangeError
   if (m.sprayJamFaces !== undefined) p.sprayJamFaces = m.sprayJamFaces;
   if (m.pointBlankFlame === true) p.pointBlankFlame = true;
   if (p.loseTearingForeign === true && p.tearing != null && a.id !== p.nativeAmmo) delete p.tearing; // [Ц24]
@@ -240,12 +243,13 @@ export function blindRounds(dof) {
  * @returns {{bleeding: boolean, mark: boolean}}
  * @throws {RangeError} `dealt` не число ≥ 0, флаги не boolean
  */
-export function bloodletterHit(p = {}) {
+export function bloodletterHit(p) {
+  p = optionalObject(p, "bloodletterHit"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const { dealt } = p;
   if (typeof dealt !== "number" || !Number.isFinite(dealt) || dealt < 0) fail(`dealt: ${dealt} (число ≥ 0)`);
-  isBool(p.demonic ?? false, "demonic");
-  isBool(p.machine ?? false, "machine");
-  const applies = dealt > 0 && p.demonic !== true && p.machine !== true;
+  const demonic = optionalBool(p.demonic, "p.demonic"); // Q-263 (C-068): null/строка — RangeError
+  const machine = optionalBool(p.machine, "p.machine");
+  const applies = dealt > 0 && demonic !== true && machine !== true;
   return { bleeding: applies, mark: applies };
 }
 
@@ -261,11 +265,12 @@ export function bloodletterHit(p = {}) {
  * @returns {number}
  * @throws {RangeError} `raw` не число ≥ 0, `marked`/`fromAttack` не boolean
  */
-export function bloodletterRaw(raw, p = {}) {
+export function bloodletterRaw(raw, p) {
+  p = optionalObject(p, "bloodletterRaw"); // Q-263 (C-068): null/массив — RangeError
   if (typeof raw !== "number" || !Number.isFinite(raw) || raw < 0) fail(`raw: ${raw} (число ≥ 0)`);
+  const fromAttack = optionalBool(p.fromAttack, "p.fromAttack", true); // Q-263 (C-068): null/строка — RangeError
   isBool(p.marked, "marked");
-  isBool(p.fromAttack ?? true, "fromAttack");
-  return p.marked === true && (p.fromAttack ?? true) ? raw + 2 : raw;
+  return p.marked === true && fromAttack ? raw + 2 : raw;
 }
 
 /**
@@ -279,7 +284,8 @@ export function bloodletterRaw(raw, p = {}) {
  * @returns {number} ступени с прибавкой трассеров
  * @throws {RangeError} `dos0` не целое ≥ 0, `longBurst` не boolean
  */
-export function tracerDos(dos0, p = {}) {
+export function tracerDos(dos0, p) {
+  p = optionalObject(p, "tracerDos"); // Q-263 (C-068): null/массив — RangeError
   if (!Number.isInteger(dos0) || dos0 < 0) fail(`dos0: ${dos0} (целое ≥ 0)`);
   isBool(p.longBurst, "longBurst");
   return p.longBurst ? dos0 + Math.ceil(dos0 / 2) : dos0;
@@ -294,7 +300,8 @@ export function tracerDos(dos0, p = {}) {
  * @returns {boolean}
  * @throws {RangeError} `profile` не объект, `pointBlank` не boolean
  */
-export function tracerFlame(p = {}) {
+export function tracerFlame(p) {
+  p = optionalObject(p, "tracerFlame"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   if (!isObj(p.profile)) fail("profile должен быть объектом");
   isBool(p.pointBlank, "pointBlank");
   return p.profile.pointBlankFlame === true && p.pointBlank;
@@ -309,10 +316,11 @@ export function tracerFlame(p = {}) {
  * @returns {number} `raw` с прибавкой
  * @throws {RangeError} `raw` не число, `machine` не boolean
  */
-export function vsMachineRaw(raw, p = {}) {
+export function vsMachineRaw(raw, p) {
+  p = optionalObject(p, "vsMachineRaw"); // Q-263 (C-068): null/массив — RangeError
   if (typeof raw !== "number" || !Number.isFinite(raw) || raw < 0) fail(`raw: ${raw} (число ≥ 0)`);
-  isBool(p.machine ?? false, "machine");
-  const bonus = (isObj(p.profile) && typeof p.profile.vsMachine === "number" && (p.machine ?? false)) ? p.profile.vsMachine : 0;
+  const machine = optionalBool(p.machine, "p.machine"); // Q-263 (C-068): null/строка — RangeError
+  const bonus = (isObj(p.profile) && typeof p.profile.vsMachine === "number" && machine) ? p.profile.vsMachine : 0;
   return raw + bonus;
 }
 

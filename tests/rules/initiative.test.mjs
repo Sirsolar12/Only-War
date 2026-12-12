@@ -249,3 +249,24 @@ test("OW-COMBAT-INITIATIVE Q-182 O3: endOfRound — элемент effects не 
   const r = endOfRound({ effects: [{ expire: "endOfRound" }, { expire: "startOfRound" }] });
   assert.deepEqual([r.expired.length, r.effects.length], [1, 1], "объекты обрабатываются как раньше (кейс 20)");
 });
+
+// B-064 C-069 (критерии Q-263): верхние записи и поля — null/чужие формы — RangeError
+test("OW-COMBAT-INITIATIVE B-064/C-069: верхние записи, fate/choose/surprised — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { roll: 3 }), "p", 7]) {
+    assert.throws(() => rollInitiative(bad), RangeError, `rollInitiative ${String(typeof bad)} — RangeError`);
+    assert.throws(() => initiativeOrder(bad), RangeError, `initiativeOrder ${String(typeof bad)} — RangeError`);
+    assert.throws(() => roomBreach(bad), RangeError, `roomBreach ${String(typeof bad)} — RangeError`);
+    assert.throws(() => endOfRound(bad), RangeError, `endOfRound ${String(typeof bad)} — RangeError`);
+    assert.throws(() => riderAndMount(bad), RangeError, `riderAndMount ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => adjustInitiative(null), RangeError, "adjustInitiative null — RangeError");
+  assert.throws(() => addParticipant(null), RangeError, "addParticipant null — RangeError");
+  assert.throws(() => gmReinitiative(null), RangeError, "gmReinitiative null — RangeError");
+  assert.throws(() => surpriseRoundActors(null), RangeError, "surpriseRoundActors null — RangeError");
+  assert.throws(() => rollInitiative({ roll: 3, agB: 1, fate: null }), RangeError, "fate null — RangeError (мутация «вернуть === true» падает)");
+  assert.throws(() => rollInitiative({ roll: 3, agB: 1, choose: null }), RangeError, "choose null — RangeError (мутация «вернуть ?? max» падает)");
+  assert.throws(() => gmReinitiative({ actors: [{ id: "a", agB: 1, roll: 3 }], rolls: { a: 4 }, surprised: null }), RangeError, "surprised null — RangeError (мутация «вернуть ?? []» падает)");
+  assert.throws(() => riderAndMount({ rider: { id: "r", init: 5 }, mountId: null }), RangeError, "mountId null — RangeError (мутация «вернуть ?? default» падает)");
+  assert.equal(rollInitiative({ roll: 3, agB: 1 }).init, 4, "корректный вход — прежнее поведение");
+  assert.equal(riderAndMount({ rider: { id: "r", init: 5 } }).mount.id, "r-mount", "mountId без умолчания — прежнее поведение");
+});

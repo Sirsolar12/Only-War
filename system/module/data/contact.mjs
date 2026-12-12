@@ -9,6 +9,7 @@
  * им поставляется только `inContact`.
  */
 import { validateTurn } from "./actions.mjs";
+import { optionalObject, optionalArray, requireObject } from "./validate.mjs";
 
 const fail = (msg) => { throw new RangeError(msg); };
 
@@ -48,7 +49,8 @@ export function isMoveOrder(id) {
  * @returns {number} радиус контакта, м (≥ 5)
  * @throws {RangeError} `rangeMods` не массив или элемент без строки `source` / числа `range ≥ 5`
  */
-export function contactRange(rangeMods = []) {
+export function contactRange(rangeMods) {
+  rangeMods = optionalArray(rangeMods, "rangeMods"); // Q-263 (C-069): null/запись — RangeError, отсутствие — []
   if (!Array.isArray(rangeMods)) fail(`rangeMods должен быть массивом: ${rangeMods}`);
   let range = BASE_RANGE;
   rangeMods.forEach((m, i) => {
@@ -75,7 +77,7 @@ export function contactRange(rangeMods = []) {
  * @throws {RangeError} `distance` не число ≥ 0 (включая NaN), `solidBarrier` не boolean, `rangeMods` невалидны
  */
 export function inContact(p = {}) {
-  const { distance, solidBarrier = false } = p;
+  const { distance, solidBarrier = false } = optionalObject(p, "inContact"); // Q-263 (C-069): null/массив — RangeError
   if (typeof distance !== "number" || !Number.isFinite(distance) || distance < 0) fail(`distance: ${distance} (число ≥ 0)`);
   if (typeof solidBarrier !== "boolean") fail(`solidBarrier должен быть boolean: ${solidBarrier}`);
   return distance <= contactRange(p.rangeMods) && !solidBarrier;
@@ -102,7 +104,7 @@ export function inContact(p = {}) {
  * @throws {RangeError} любой из флагов не boolean
  */
 export function orderContact(p = {}) {
-  const { gmControlled = false, requiresContact = true, deliverOutOfContact = false } = p;
+  const { gmControlled = false, requiresContact = true, deliverOutOfContact = false } = optionalObject(p, "orderContact"); // Q-263 (C-069): null/массив — RangeError
   if (typeof gmControlled !== "boolean") fail(`gmControlled должен быть boolean: ${gmControlled}`);
   if (typeof requiresContact !== "boolean") fail(`requiresContact должен быть boolean: ${requiresContact}`);
   if (typeof deliverOutOfContact !== "boolean") fail(`deliverOutOfContact должен быть boolean: ${deliverOutOfContact}`);
@@ -129,8 +131,9 @@ export function orderContact(p = {}) {
  * @throws {RangeError} `inContact` не boolean
  */
 export function directTarget(p = {}) {
-  if (typeof p.inContact !== "boolean") fail(`inContact должен быть boolean: ${p.inContact}`);
-  return p.inContact ? { canTargetDirectly: false, code: "COMRADE_PROTECTED" } : { canTargetDirectly: true };
+  const q = optionalObject(p, "directTarget"); // Q-263 (C-069): null/массив — RangeError
+  if (typeof q.inContact !== "boolean") fail(`inContact должен быть boolean: ${q.inContact}`);
+  return q.inContact ? { canTargetDirectly: false, code: "COMRADE_PROTECTED" } : { canTargetDirectly: true };
 }
 
 /**
@@ -165,7 +168,7 @@ export function directTarget(p = {}) {
  *   `comrade.state` отсутствует при `run`, `comrade.turn` невалиден
  */
 export function followMove(p = {}) {
-  const { endDistance, gmControlled = false, comrade } = p;
+  const { endDistance, gmControlled = false, comrade } = optionalObject(p, "followMove"); // Q-263 (C-069): null/массив — RangeError
   if (typeof p.moveId !== "string" || p.moveId.length === 0) fail(`moveId: ${p.moveId} — id действия передвижения персонажа обязателен (D-129 «б»)`);
   if (!inContact(p)) return { ok: false, code: "NOT_IN_CONTACT" }; // контакт в момент траты (до перемещения), [Ц5]
   if (typeof gmControlled !== "boolean") fail(`gmControlled должен быть boolean: ${gmControlled}`);
@@ -190,7 +193,8 @@ export function followMove(p = {}) {
       if (comrade.state === "wounded" || comrade.state === "heavilyWounded") return { ok: false, code: "COMRADE_WOUNDED" }; // отстаёт
     }
   }
-  const turn = comrade.turn ?? { actions: [] };
+  const turn = comrade.turn === undefined ? { actions: [] } : comrade.turn; // Q-263 (C-069): null — RangeError (не «нет действий»)
+  requireObject(turn, "comrade.turn"); // Q-263 (C-069): декорированный массив — RangeError
   if (!Array.isArray(turn.actions)) fail(`comrade.turn.actions — массив: ${turn.actions}`);
   const action = { id: "followMove", type: "half" };
   const res = validateTurn({ ...turn, actions: [...turn.actions, action] }); // бюджет товарища по ACTIONS
@@ -216,7 +220,7 @@ export function followMove(p = {}) {
  * @throws {RangeError} как `followMove`; `disabled` не boolean
  */
 export function autoFollow(p = {}) {
-  const { disabled = false, ...rest } = p;
+  const { disabled = false, ...rest } = optionalObject(p, "autoFollow"); // Q-263 (C-069): null/массив — RangeError
   if (typeof disabled !== "boolean") fail(`disabled должен быть boolean: ${disabled}`);
   if (disabled) return { ok: false, code: "AUTO_FOLLOW_OFF" }; // приказ «иначе» — до отмены [Ц14]
   return followMove(rest);

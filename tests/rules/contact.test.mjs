@@ -282,3 +282,21 @@ test("OW-COMBAT-CONTACT кейс 27 (D-132): followMove — притворяющ
   assert.deepEqual(followMove({ moveId: "move", distance: 3, endDistance: 4, comrade: { turn: free, playingDead: false } }).ok, true, "27: false — следует");
   assert.throws(() => followMove({ moveId: "move", distance: 3, endDistance: 4, comrade: { turn: free, playingDead: "yes" } }), RangeError, "27: не boolean — RangeError");
 });
+
+// B-064 C-069 (критерии Q-263): верхние записи и comrade — null/чужие формы — RangeError
+test("OW-COMBAT-CONTACT B-064/C-069: верхние записи, rangeMods, comrade.turn — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { distance: 2 }), "p", 7]) {
+    assert.throws(() => inContact(bad), RangeError, `inContact ${String(typeof bad)} — RangeError`);
+    assert.throws(() => orderContact(bad), RangeError, `orderContact ${String(typeof bad)} — RangeError`);
+    assert.throws(() => directTarget(bad), RangeError, `directTarget ${String(typeof bad)} — RangeError`);
+    assert.throws(() => followMove(bad), RangeError, `followMove ${String(typeof bad)} — RangeError`);
+    assert.throws(() => autoFollow(bad), RangeError, `autoFollow ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => contactRange(null), RangeError, "contactRange null — RangeError (мутация «вернуть []» падает)");
+  assert.throws(() => inContact({ distance: 2, rangeMods: null }), RangeError, "rangeMods null — RangeError");
+  assert.throws(() => followMove({ moveId: "move", distance: 2, endDistance: 2, comrade: { turn: null } }), RangeError, "comrade.turn null — RangeError (мутация «вернуть ?? {actions: []}» падает)");
+  assert.throws(() => followMove({ moveId: "move", distance: 2, endDistance: 2, comrade: Object.assign([], { turn: { actions: [] } }) }), RangeError, "comrade-массив — RangeError");
+  assert.equal(inContact({ distance: 2 }), true, "корректный вход — прежнее поведение");
+  assert.equal(contactRange(), 5, "без rangeMods — прежнее поведение");
+  assert.deepEqual(directTarget({ inContact: true }), { canTargetDirectly: false, code: "COMRADE_PROTECTED" }, "прямой выбор в контакте — прежнее поведение");
+});

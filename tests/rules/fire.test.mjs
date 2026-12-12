@@ -429,3 +429,26 @@ test("OW-COMBAT-FIRE кейсы 21j–21m: «Вкус пепла» и «Неуб
   assert.throws(() => burningTurn({ burning: ignite({ source: flamethrower }).burning, d10: 8, ...GUARD, fatigue: 0, canAct: true, tasteOfAsh: "да" }), RangeError, "tasteOfAsh — boolean");
   assert.throws(() => burningTurn({ burning: ignite({ source: flamethrower }).burning, d10: 8, ...GUARD, fatigue: 0, canAct: true, neverDie: 1 }), RangeError, "neverDie — boolean");
 });
+
+// B-064 C-068 (критерии Q-263): верхние записи и поля-массивы/записи — null/чужие формы — RangeError
+test("OW-COMBAT-FIRE B-064/C-068: верхние записи, wearer/immune/extraDamage/faces/wpMods/mods — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { burning: null }), "ctx", 7]) {
+    assert.throws(() => ignite(bad), RangeError, `ignite ${String(typeof bad)} — RangeError`);
+    assert.throws(() => exposureCheck(bad), RangeError, `exposureCheck ${String(typeof bad)} — RangeError`);
+    assert.throws(() => exposureDamage(bad), RangeError, `exposureDamage ${String(typeof bad)} — RangeError`);
+    assert.throws(() => extinguish(bad), RangeError, `extinguish ${String(typeof bad)} — RangeError`);
+    assert.throws(() => extinguishOther(bad), RangeError, `extinguishOther ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => burningTurn(null), RangeError, "burningTurn null — RangeError");
+  const st = { sources: [{ kind: "fire", flame: false, extraDamage: [], wpMod: 0, extinguishBase: -20 }], mods: { extraDamage: [], wpMod: 0, extinguishBase: -20 } };
+  assert.throws(() => exposureDamage({ wearer: null, d10: 5, tb: 3, wounds: { damage: 9, max: 12, crit: 0 } }), RangeError, "wearer null — RangeError (мутация «вернуть ?? {}» падает)");
+  assert.throws(() => ignite({ immune: null, source: { kind: "fire" } }), RangeError, "immune null — RangeError");
+  assert.throws(() => ignite({ source: { kind: "fire", extraDamage: null } }), RangeError, "source.extraDamage null — RangeError (мутация «вернуть ?? []» падает)");
+  assert.throws(() => burningTurn({ burning: st, d10: 4, tb: 2, wounds: { damage: 9, max: 12, crit: 0 }, extraFaces: null }), RangeError, "extraFaces null — RangeError");
+  assert.throws(() => burningTurn({ burning: st, d10: 4, tb: 2, wounds: { damage: 9, max: 12, crit: 0 }, wearer: null }), RangeError, "burningTurn wearer null — RangeError");
+  assert.throws(() => burningTurn({ burning: st, d10: 4, tb: 2, wounds: { damage: 9, max: 12, crit: 0 }, fatigue: 0, canAct: true, wp: 30, wpRoll: 10, wpMods: null }), RangeError, "wpMods null — RangeError (мутация «вернуть ?? []» падает)");
+  assert.throws(() => extinguish({ burning: st, agility: 30, roll: 10, mods: null }), RangeError, "extinguish mods null — RangeError (мутация «вернуть ?? []» падает)");
+  assert.throws(() => extinguishOther({ burning: st, agility: 30, roll: 10, mods: null }), RangeError, "extinguishOther mods null — RangeError");
+  assert.deepEqual(ignite({ source: { kind: "fire" } }).applied, true, "корректный вход — прежнее поведение");
+  assert.deepEqual(exposureCheck({ inFireLastRound: true, inFireThisRound: true, agility: 40, roll: 20 }).needed, true, "проверка воздействия — прежнее поведение");
+});

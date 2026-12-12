@@ -10,7 +10,8 @@ import { critRowEffects, rollEffectDice } from "../../system/module/data/crit-ro
 import { resolveHitDamage } from "../../system/module/data/critical.mjs";
 import {
   effectCategory, filterCritEffects, settleCritEffects, isSuppressed,
-  roundEndPoint, isEffectActive, exclusiveGroup, effectiveInstances, critTestPenalties, effectiveChar
+  roundEndPoint, isEffectActive, exclusiveGroup, effectiveInstances, critTestPenalties, effectiveChar,
+  extraAttackAllowed, recurringRiskStep
 } from "../../system/module/data/critical-effects.mjs";
 import { zeroCharEffect } from "../../system/module/data/char-damage.mjs";
 
@@ -350,4 +351,25 @@ test("OW-COMBAT-CRITICAL кейс 49: effectiveChar — паралич по эф
 test("OW-COMBAT-CRITICAL: neverDieWounds/combatStart — границы", () => {
   assert.throws(() => effectiveChar({ base: 30, permLoss: 0, damage: 0 }, { neverDieWounds: "да", combatStart: 30 }), RangeError, "neverDieWounds — boolean");
   assert.throws(() => effectiveChar({ base: 30, permLoss: 0, damage: 0 }, { neverDieWounds: true }), RangeError, "combatStart обязателен при активном гранте");
+});
+
+// B-064 C-069 (критерии Q-263): верхние записи и opts — null/чужие формы — RangeError
+test("OW-COMBAT-CRITICAL B-064/C-069: верхние записи, effectiveChar.c/opts, extraAttackAllowed — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { neverDieWounds: false }), "o", 7]) {
+    assert.throws(() => effectiveChar({ base: 30, permLoss: 0, damage: 0 }, bad), RangeError, `effectiveChar opts ${String(typeof bad)} — RangeError`);
+    assert.throws(() => extraAttackAllowed(bad), RangeError, `extraAttackAllowed ${String(typeof bad)} — RangeError`);
+    if (!Array.isArray(bad)) {
+      assert.throws(() => critTestPenalties(bad, "ws"), RangeError, `critTestPenalties instances ${String(typeof bad)} — RangeError`);
+    }
+  }
+  assert.throws(() => filterCritEffects(null), RangeError, "filterCritEffects effects null — RangeError");
+  assert.throws(() => filterCritEffects("p"), RangeError, "filterCritEffects effects строка — RangeError");
+  assert.throws(() => isSuppressed(null), RangeError, "isSuppressed instance null — прежний отказ (RangeError «неизвестный вид»)");
+  assert.throws(() => effectiveChar(null, { neverDieWounds: false }), RangeError, "effectiveChar c null — RangeError (мутация «вернуть ?? {}» падает)");
+  assert.throws(() => isSuppressed({ kind: "stun", source: "crit" }, null), RangeError, "isSuppressed ctx null — RangeError (мутация «вернуть ?? {}» падает)");
+  assert.throws(() => critTestPenalties([], "ws", null), RangeError, "critTestPenalties ctx null — RangeError");
+  assert.throws(() => recurringRiskStep({ kind: "recurringChance", per: "round", pct: 20, effects: [] }, null, () => ({ hit: false })), RangeError, "recurringRiskStep ctx null — RangeError");
+  assert.throws(() => filterCritEffects(null), RangeError, "effects null — RangeError");
+  assert.deepEqual(effectiveChar({ base: 30, permLoss: 0, damage: 5 }, { neverDieWounds: false }), 25, "корректный вход — прежнее поведение");
+  assert.deepEqual(extraAttackAllowed({}).ok, true, "без долгов — прежнее поведение");
 });

@@ -6,6 +6,7 @@
 
 import { canActOutOfTurn } from "./actions.mjs";
 import { currentCharValue } from "./char-damage.mjs";
+import { optionalObject } from "./validate.mjs";
 
 const CATEGORY = {
   fatigue: "fatigue",
@@ -114,7 +115,8 @@ function filterTree(effects, keep) {
  * @returns {object[]} отфильтрованный список; условные эффекты — с явными ветвями (`limbLossTest.expanded`)
  */
 export function filterCritEffects(effects, f = {}) {
-  if (!Array.isArray(effects)) throw new RangeError("эффекты строки — массив");
+  if (!Array.isArray(effects)) throw new RangeError("эффекты строки — массив"); // Q-263 (C-069): null — RangeError
+  f = optionalObject(f, "filterCritEffects.f"); // Q-263 (C-069): null/массив — RangeError
   if (f.ignoreCritEffects) return [];
   const nightmare = f.nightmare && !(f.attack?.psychic || f.attack?.forceWeapon || f.attack?.sanctified);
   const allowed = (cat) => {
@@ -206,6 +208,7 @@ export function settleCritEffects(effects, decide, apply) {
  * @returns {boolean}
  */
 export function isSuppressed(instance, ctx = {}) {
+  ctx = optionalObject(ctx, "isSuppressed.ctx"); // Q-263 (C-069): null/массив — RangeError
   if (ctx.ignoreCritEffects && instance.source === "crit") return true;
   const cat = effectCategory(instance);
   if (ctx.stimm && (cat === "char" || cat === "stun")) return true;
@@ -243,6 +246,8 @@ export function isSuppressed(instance, ctx = {}) {
  * @throws {RangeError} `neverDieWounds` не boolean; `combatStart` не задан при активном гранте
  */
 export function effectiveChar(c, o = {}) {
+  o = optionalObject(o, "effectiveChar.opts"); // Q-263 (C-069): null/массив — RangeError
+  c = optionalObject(c, "effectiveChar.c"); // Q-263 (C-069): null/массив — RangeError
   if (typeof o.neverDieWounds !== "boolean") throw new RangeError(`neverDieWounds должен быть boolean: ${o.neverDieWounds}`);
   const current = currentCharValue(c, { halved: o.halved, setValue: o.setValue });
   if (!o.neverDieWounds) return current;
@@ -379,6 +384,8 @@ export function effectiveInstances(instances, clock) {
  * @throws {RangeError} неизвестный `scope` у неподавленного экземпляра
  */
 export function critTestPenalties(instances, char, ctx = {}) {
+  ctx = optionalObject(ctx, "critTestPenalties.ctx"); // Q-263 (C-069): null/массив — RangeError
+  if (!Array.isArray(instances)) throw new RangeError("instances — массив экземпляров"); // Q-263 (C-069): null/запись — RangeError
   if (typeof char !== "string" || !char) throw new RangeError(`характеристика: ${char}`);
   const CHARS = new Set(["ws", "bs", "s", "t", "ag", "int", "per", "wp", "fel"]);
   const out = [];
@@ -430,6 +437,7 @@ export function critDeath(settled) {
  * @throws {RangeError} не экземпляр риска; неизвестное событие; неверный исход
  */
 export function recurringRiskStep(instance, ctx, decide) {
+  ctx = optionalObject(ctx, "recurringRiskStep.ctx"); // Q-263 (C-069): null/массив — RangeError
   if (instance?.kind !== "recurringChance" || !RISK_PER.has(instance.per)) throw new RangeError("нужен экземпляр recurringChance");
   if (!["turnEnd", "reaction"].includes(ctx?.event)) throw new RangeError(`событие: ${ctx?.event}`);
   const due = instance.per === "turnEnd"
@@ -455,7 +463,8 @@ export function recurringRiskStep(instance, ctx, decide) {
  * @returns {{ok: true} | {ok: false, code: 'CAPPED'}}
  * @throws {RangeError} `actionCaps` не по контракту ACTIONS п. 2a
  */
-export function extraAttackAllowed({ actionCaps } = {}) {
+export function extraAttackAllowed(p = {}) {
+  const { actionCaps } = optionalObject(p, "extraAttackAllowed"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   const r = canActOutOfTurn({ actionCaps });
   return r.ok ? { ok: true } : { ok: false, code: r.code }; // CAPPED — единственный код canActOutOfTurn
 }

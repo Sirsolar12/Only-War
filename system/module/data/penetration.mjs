@@ -3,6 +3,8 @@
  * раздельные значения против укрытия и против брони зоны. Вычитание — OW-COMBAT-ARMOUR.
  */
 
+import { optionalObject, requireObject } from "./validate.mjs";
+
 const isInt = (v, min = -Infinity) => Number.isInteger(v) && v >= min;
 const int = (v, name, min = -Infinity) => {
   if (!isInt(v, min)) throw new RangeError(`${name} должен быть целым${min > -Infinity ? ` ≥ ${min}` : ""}: ${v}`);
@@ -13,7 +15,8 @@ const bool = (v, name) => {
   return v;
 };
 const intList = (v, name, min) => {
-  if (!Array.isArray(v)) throw new RangeError(`${name} должен быть массивом`);
+  if (v === undefined) return [];
+  if (!Array.isArray(v)) throw new RangeError(`${name} должен быть массивом`); // Q-263 (C-069): null/запись — RangeError
   v.forEach((x, i) => int(x, `${name}[${i}]`, min));
   return v;
 };
@@ -39,11 +42,14 @@ const intList = (v, name, min) => {
  *   bonus: number, cover: number, armour: number|null, armourNoViscous: number|null}}
  * @throws {RangeError} ошибки данных карточки
  */
-export function hitPenetration({ profile, traits = {}, dos, shortRange = false, bonuses = [], escalation = null, hitIndex, route = "normal", target } = {}) {
-  if (!profile || typeof profile !== "object") throw new RangeError("profile обязателен");
+export function hitPenetration(p = {}) {
+  const { profile, dos, shortRange = false, escalation = null, hitIndex, route = "normal", target } = optionalObject(p, "hitPenetration"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
+  const traits = optionalObject(p.traits, "p.traits"); // Q-263 (C-069): null/массив — RangeError, отсутствие — {}
+  const bonuses = p.bonuses === undefined ? [] : p.bonuses; // null/запись — RangeError внутри intList
+  requireObject(profile, "profile"); // Q-263 (C-069): декорированный массив — RangeError
   const table = int(profile.table, "profile.table", 0);
-  const floors = intList(profile.floors ?? [], "profile.floors", 0);
-  const adds = intList(profile.adds ?? [], "profile.adds");
+  const floors = intList(profile.floors, "profile.floors", 0); // Q-263 (C-069): null — RangeError
+  const adds = intList(profile.adds, "profile.adds"); // Q-263 (C-069): null — RangeError
   const lance = bool(traits.lance ?? false, "traits.lance");
   const melta = bool(traits.melta ?? false, "traits.melta");
   const razorSharp = bool(traits.razorSharp ?? false, "traits.razorSharp");
@@ -51,7 +57,7 @@ export function hitPenetration({ profile, traits = {}, dos, shortRange = false, 
   bool(shortRange, "shortRange");
   intList(bonuses, "bonuses", 0);
   if (escalation !== null) {
-    if (typeof escalation !== "object") throw new RangeError("escalation: null или { perHit, max }");
+    if (typeof escalation !== "object" || Array.isArray(escalation)) throw new RangeError("escalation: null или { perHit, max }"); // Q-263 (C-069): массив — RangeError
     int(escalation.perHit, "escalation.perHit", 0);
     int(escalation.max, "escalation.max", 0);
     if (hitIndex === undefined) throw new RangeError("hitIndex обязателен при escalation");
@@ -61,7 +67,7 @@ export function hitPenetration({ profile, traits = {}, dos, shortRange = false, 
   if (route === "coverOnly" && target !== undefined) throw new RangeError("coverOnly: у товарища нет зоны и брони — target недопустим");
   let halvePen = false, zoneViscous = false;
   if (route === "normal") {
-    if (!target || typeof target !== "object") throw new RangeError("target обязателен при route normal");
+    if (!target || typeof target !== "object" || Array.isArray(target)) throw new RangeError("target обязателен при route normal"); // Q-263 (C-069): декорированный массив — RangeError
     halvePen = bool(target.halvePen, "target.halvePen");
     zoneViscous = bool(target.zoneViscous, "target.zoneViscous");
   }

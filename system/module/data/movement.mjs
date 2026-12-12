@@ -3,7 +3,7 @@
  */
 import table14 from "./tables/table-1-4.mjs";
 import table56 from "./tables/table-5-6.mjs";
-import { optionalBool } from "./validate.mjs";
+import { optionalBool, optionalObject } from "./validate.mjs";
 
 const cell = s => (String(s).trim() === "½" ? 0.5 : Number(s));
 
@@ -40,7 +40,8 @@ export function sizeMovementModifier(size) {
  * @param {{quadrupedLegs?: number|null}} [opts] число ног существа с особенностью «Четвероногое» (чётное ≥ 4)
  * @throws {RangeError} неверные данные
  */
-export function movementBase(agilityBonus, size = 4, { quadrupedLegs = null } = {}) {
+export function movementBase(agilityBonus, size = 4, opts = {}) {
+  const { quadrupedLegs = null } = optionalObject(opts, "movementBase.opts"); // Q-263 (C-069): null/массив — RangeError
   if (!Number.isInteger(agilityBonus) || agilityBonus < 0) throw new RangeError(`БЛ должен быть целым ≥ 0: ${agilityBonus}`);
   let b = agilityBonus + sizeMovementModifier(size);
   if (quadrupedLegs !== null) {
@@ -65,9 +66,10 @@ export function movementBase(agilityBonus, size = 4, { quadrupedLegs = null } = 
  *   chargeRunTest: {characteristic: "ag", difficulty: number, onFailure: "fall"} | null}}
  * @throws {RangeError} B не целое; difficultTerrain не boolean
  */
-export function movementRates(base, { difficultTerrain } = {}) {
+export function movementRates(base, opts = {}) {
+  const { difficultTerrain: dtRaw } = optionalObject(opts, "movementRates.opts"); // Q-263 (C-069): null/массив — RangeError
   if (!Number.isInteger(base)) throw new RangeError(`база скорости должна быть целым: ${base}`);
-  difficultTerrain = optionalBool(difficultTerrain, "difficultTerrain");
+  const difficultTerrain = optionalBool(dtRaw, "difficultTerrain");
   const b = Math.max(0, base);
   const row = b <= 10 ? ROWS.get(b) : { half: b, full: 2 * b, charge: 3 * b, run: 6 * b };
   const k = difficultTerrain ? 0.5 : 1;
@@ -86,7 +88,8 @@ export function movementRates(base, { difficultTerrain } = {}) {
  * @returns {boolean}
  * @throws {RangeError} флаг не boolean
  */
-export function isDifficultTerrain({ difficult, crowdOnly, crowdImmune } = {}) {
+export function isDifficultTerrain(t = {}) {
+  const { difficult, crowdOnly, crowdImmune } = optionalObject(t, "isDifficultTerrain"); // Q-263 (C-069): null/массив — RangeError
   const d = optionalBool(difficult, "difficult");
   const only = optionalBool(crowdOnly, "crowdOnly");
   const immune = optionalBool(crowdImmune, "crowdImmune");

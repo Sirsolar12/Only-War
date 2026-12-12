@@ -84,3 +84,22 @@ test("OW-COMBAT-RIGHTEOUS-FURY: кейсы 17, 30, 36 (ошибки данных
   assert.throws(() => fury([F(0)]), RangeError, "грань вне 1–10");
   assert.throws(() => furyAllowedFor("some"), RangeError);
 });
+
+// B-064 C-069 (критерии Q-263): верхние записи и вложенные записи — null/чужие формы — RangeError
+test("OW-COMBAT-RIGHTEOUS-FURY B-064/C-069: верхние записи, attacker/target, faces — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { success: true }), "p", 7]) {
+    assert.throws(() => furyTriggered(bad), RangeError, `furyTriggered ${String(typeof bad)} — RangeError`);
+    assert.throws(() => furyCritRoll(bad), RangeError, `furyCritRoll ${String(typeof bad)} — RangeError`);
+    assert.throws(() => resolveFury(bad), RangeError, `resolveFury ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => resolveFury({ success: true, faces: [F(10)], dealt: 6, attacker: null }), RangeError, "attacker null — RangeError");
+  assert.throws(() => resolveFury({ success: true, faces: [F(10)], dealt: 6, target: null }), RangeError, "target null — RangeError");
+  assert.throws(() => furyAllowedFor("pcAndNamed", null), RangeError, "furyAllowedFor attacker null — RangeError");
+  assert.throws(() => furyAllowedFor("pcAndNamed", { isPC: "да" }), RangeError, "isPC строка — RangeError (мутация «вернуть Boolean()» падает)");
+  assert.throws(() => furyAllowedFor("pcAndNamed", { touchedByFates: null }), RangeError, "touchedByFates null — RangeError (мутация «вернуть ?? 0» падает)");
+  assert.throws(() => resolveFury({ success: true, faces: [F(10)], dealt: 6, minionDeath: true, target: { isMinion: "да" } }), RangeError, "isMinion строка — RangeError");
+  assert.throws(() => resolveFury({ success: true, faces: [null], dealt: 6 }), RangeError, "faces[0] null — RangeError");
+  assert.equal(furyAllowedFor("pcAndNamed", {}), false, "без признаков — прежнее поведение");
+  assert.equal(furyAllowedFor("pcAndNamed", { touchedByFates: 2 }), true, "touchedByFates > 0 — прежнее поведение");
+  assert.equal(furyTriggered({ success: true, faces: [F(10)] }), true, "корректный вход — прежнее поведение");
+});

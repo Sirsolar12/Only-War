@@ -186,3 +186,18 @@ test("OW-COMBAT-DOUBLES-COMRADE кейс 27: protected сильнее притв
   assert.deepEqual(resolveDouble({ roll: 11, target: 45, comrades: [P], rng: seq(0.9) }), HIT_CHARACTER(true), "27: «11» при protected — в персонажа");
   assert.deepEqual(resolveDouble({ roll: 33, target: 45, comrades: [P], rng: seq(0.9) }), HIT_CHARACTER(true), "27: «33» — в персонажа");
 });
+
+// B-064 C-069 (критерии Q-263): верхние записи и opts — null/чужие формы — RangeError;
+// comrades: undefined — «товарищей нет» — прежнее поведение
+test("OW-COMBAT-DOUBLES-COMRADE B-064/C-069: верхние записи, applyComradeHit.opts — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { roll: 11 }), "ctx", 7]) {
+    assert.throws(() => resolveDouble(bad), RangeError, `resolveDouble ${String(typeof bad)} — RangeError`);
+    assert.throws(() => blastComrades(bad), RangeError, `blastComrades ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => resolveDouble({ roll: 11, target: 30, comrades: null }), RangeError, "comrades null — RangeError (мутация «вернуть ?? []» падает)");
+  assert.throws(() => applyComradeHit("healthy", null), RangeError, "applyComradeHit opts null — RangeError");
+  assert.throws(() => applyComradeHit("healthy", { gmInstantKill: null }), RangeError, "gmInstantKill null — RangeError");
+  assert.throws(() => blastComrades({ comrades: null }), RangeError, "blastComrades comrades null — RangeError");
+  assert.deepEqual(resolveDouble({ roll: 11, target: 30 }).comradeHits, 0, "без comrades — прежнее поведение (попадание в персонажа)");
+  assert.equal(applyComradeHit("wounded", {}), "dead", "корректный вход — прежнее поведение");
+});

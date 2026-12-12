@@ -70,3 +70,21 @@ test("OW-COMBAT-DAMAGE: кейс 11 и прочие ошибки данных", 
   assert.throws(() => rawDamage({ dice: [3, 4], dicePools: ["weapon"] }), RangeError, "длина пулов");
   assert.throws(() => rawDamage({ dice: [3], dicePools: ["psy"] }), RangeError, "неизвестный пул");
 });
+
+// B-064 C-069 (критерии Q-263): верхние записи и элементы — null/чужие формы — RangeError;
+// replaceIndex: null / primitive / proven: null — «нет замены / нет рейтинга» (JSDoc) — прежнее поведение
+test("OW-COMBAT-DAMAGE B-064/C-069: верхние записи, dice/dicePools/hits[] — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { dos: 2 }), "p", 7]) {
+    assert.throws(() => replacedDieValue(bad), RangeError, `replacedDieValue ${String(typeof bad)} — RangeError`);
+    assert.throws(() => rawDamage(bad), RangeError, `rawDamage ${String(typeof bad)} — RangeError`);
+    assert.throws(() => dealtDamage(bad), RangeError, `dealtDamage ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => rawDamage({ dice: null }), RangeError, "dice null — RangeError");
+  assert.throws(() => rawDamage({ dice: [5], dicePools: null }), RangeError, "dicePools null — RangeError (мутация «вернуть ?? default» падает)");
+  assert.throws(() => attackDamage([null]), RangeError, "hits[0] null — RangeError");
+  assert.throws(() => attackDamage([Object.assign([], { dice: [5] })]), RangeError, "hits[0]-массив — RangeError");
+  assert.equal(rawDamage({ dice: [5], replaceIndex: null }).replaced, false, "replaceIndex: null — «нет замены» — прежнее поведение");
+  assert.equal(rawDamage({ dice: [5], primitive: null, proven: null }).raw, 5, "primitive/proven: null — прежнее поведение");
+  assert.deepEqual(rawDamage({ dice: [5] }).values, [5], "корректный вход — прежнее поведение");
+  assert.deepEqual(dealtDamage({ raw: 10, pen: 2, armour: 5, tb: 3 }), { effectiveArmour: 3, dealt: 4 }, "dealtDamage — прежнее поведение");
+});

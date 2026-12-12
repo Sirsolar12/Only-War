@@ -134,3 +134,23 @@ test("OW-COMBAT-PENETRATION: кейсы 37, 47a, 52 (ошибки данных)"
   assert.throws(() => meltaMasteryBonus(0), RangeError);
   assert.throws(() => hammerBlowBonus(-1), RangeError);
 });
+
+// B-064 C-069 (критерии Q-263): верхняя запись и поля — null/чужие формы — RangeError;
+// dos: null — «теста нет» (JSDoc number|null) — прежнее поведение
+test("OW-COMBAT-PENETRATION B-064/C-069: p/traits — записи; floors/adds/bonuses — массивы; escalation/target — записи — null и чужие формы — RangeError", () => {
+  const profile = { table: 4 };
+  for (const bad of [null, Object.assign([], { profile }), "p", 7]) {
+    assert.throws(() => hitPenetration(bad), RangeError, `hitPenetration ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => hitPenetration({ profile: null }), RangeError, "profile null — RangeError");
+  assert.throws(() => hitPenetration({ profile: Object.assign([], { table: 4 }) }), RangeError, "profile-массив — RangeError");
+  assert.throws(() => hitPenetration({ profile, traits: null }), RangeError, "traits null — RangeError (мутация «вернуть {}» падает)");
+  assert.throws(() => hitPenetration({ profile: { table: 4, floors: null }, dos: 2, route: "coverOnly" }), (e) => e instanceof RangeError && e.message.includes("profile.floors должен быть массивом"), "profile.floors null — RangeError формы (мутация «вернуть []» даёт другой отказ — падает)");
+  assert.throws(() => hitPenetration({ profile: { table: 4, adds: null }, dos: 2, route: "coverOnly" }), RangeError, "profile.adds null — RangeError");
+  assert.throws(() => hitPenetration({ profile, bonuses: null }), RangeError, "bonuses null — RangeError");
+  assert.throws(() => hitPenetration({ profile, dos: null, escalation: Object.assign([], { perHit: 1, max: 2 }), hitIndex: 1 }), RangeError, "escalation-массив — RangeError");
+  assert.throws(() => hitPenetration({ profile, dos: 2, target: Object.assign([], { halvePen: false, zoneViscous: false }) }), RangeError, "target-массив — RangeError");
+  const r = hitPenetration({ profile, dos: null, route: "coverOnly" });
+  assert.equal(r.armour, null, "dos: null — «теста нет» — прежнее поведение");
+  assert.deepEqual(hitPenetration({ profile, dos: 3, route: "coverOnly" }).cover, 4, "корректный вход — прежнее поведение");
+});

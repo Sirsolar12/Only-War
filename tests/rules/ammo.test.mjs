@@ -517,3 +517,20 @@ test("OW-COMBAT-AMMO п. 4а: начало — только персонажем
   // вклад в другое оружие при активном счётчике — RangeError (вызывающая обязана сбросить)
   assert.throws(() => loaderReload({ action: { contributor: "pc", type: "half" }, item: "автоган", counter: { item: "лазпушка", left: 2, pcTurn: 1 }, turn: 1, n: 1 }), RangeError);
 });
+
+// B-064 C-068 (критерии Q-263): верхние аргументы-записи — null/декорированный массив/примитив — RangeError
+test("OW-COMBAT-AMMO B-064/C-068: верхние записи — null/массив — RangeError, отсутствие — прежнее поведение", () => {
+  const weapon = { class: "basic", rof: { single: true, semi: 3, full: null }, reload: "full", damage: { n: 1, s: 10 }, clip: { value: 10, max: 30 } };
+  for (const bad of [null, Object.assign([], { weapon }), "ammo", 7]) {
+    assert.throws(() => ammoCost(bad), RangeError, `ammoCost ${String(typeof bad)} — RangeError`);
+    assert.throws(() => reloadHalf(bad), RangeError, `reloadHalf ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => reloadHalf({ weapon, reloadAdjust: null }),
+    RangeError, "reloadAdjust null — RangeError (мутация «вернуть ?? []» падает)");
+  assert.throws(() => loaderReload({ action: { contributor: "comrade", type: "half" }, item: "I", counter: { item: "I", left: 2, pcTurn: 1 },
+    turn: 1, n: 1, loader: Object.assign([], { inContact: true }) }), RangeError, "loader-массив — RangeError");
+  assert.throws(() => loaderReload({ action: { contributor: "comrade", type: "half" }, item: "I", counter: { item: "I", left: 2, pcTurn: 1 },
+    turn: 1, n: 1, loader: null }), RangeError, "loader null — RangeError");
+  assert.deepEqual(ammoCost({ weapon, mode: "single" }), { ok: true, cost: 1 }, "корректный вход — прежнее поведение");
+  assert.equal(reloadHalf({ weapon }).halfActions, 2, "без корректировок — прежнее поведение (full → 2)");
+});

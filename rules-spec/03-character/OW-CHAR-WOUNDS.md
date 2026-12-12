@@ -114,3 +114,4 @@ depends: [OW-COMBAT-DAMAGE]
 
 ## Журнал
 - **Код конвейера** (2026-12-05, после утверждения сводки фазы 4): `splitDamage` / `commitDamage` — стык `OW-COMBAT-CRITICAL` п. 0; кейсы 7–10 (8 = CRITICAL кейс 31). Повторная проверка — Q-133.
+- 2026-12-11 — **Код** (B-064, C-069): `wounds.mjs` по Q-263 — `assertWounds(w)` → `requireObject` (null/декорированный массив — `RangeError`, не TypeError от `w?.max`); остальные функции — через `assertWounds`. Append-тест в `tests/rules/wounds-fate.test.mjs`; 11 тестов; отчёт `rules-spec/digests/2026-12-11-code-b064-group4-C-069.md`.

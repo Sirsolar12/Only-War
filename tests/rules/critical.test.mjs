@@ -179,3 +179,22 @@ test("OW-COMBAT-CRITICAL кейс 46 (п. 0, D-133 «в»/«г», D-134 «в»):
   const f = resolveHitDamage({ wounds: W(0), n: 2, attack: knife, target: { tempWounds: 1, firstDamageGuard: true } });
   assert.deepEqual([f.received, f.absorbed, f.normal, f.firstDamageGuardUsed], [1, 1, 0, true], "46: коррозийный излишек тоже после медали");
 });
+
+// B-064 C-069 (критерии Q-263): верхние записи и вложенные записи — null/чужие формы — RangeError;
+// damageType: null — «ударный» (JSDoc) — прежнее поведение
+test("OW-COMBAT-CRITICAL B-064/C-069: верхние записи, attacker.talents, attack — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { overflow: 1 }), "p", 7]) {
+    assert.throws(() => critIncrement(bad), RangeError, `critIncrement ${String(typeof bad)} — RangeError`);
+    assert.throws(() => critTable(bad), RangeError, `critTable ${String(typeof bad)} — RangeError`);
+    assert.throws(() => resolveHitDamage(bad), RangeError, `resolveHitDamage ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => critIncrement({ overflow: 1, attack: null }), RangeError, "attack null — RangeError");
+  assert.throws(() => critIncrement({ overflow: 1, attack: Object.assign([], { kind: "melee" }) }), RangeError, "attack-массив — RangeError");
+  assert.throws(() => critIncrement({ overflow: 1, attack: { kind: "melee" }, attacker: null }), RangeError, "attacker null — RangeError");
+  assert.throws(() => critIncrement({ overflow: 1, attack: { kind: "melee" }, attacker: { talents: null } }), RangeError, "attacker.talents null — RangeError (мутация «вернуть ?? []» падает)");
+  assert.throws(() => critIncrement({ overflow: 1, attack: { kind: "melee", streetFightingWeapon: null }, attacker: { talents: ["streetFighting"], wsBonus: 4 } }), RangeError, "streetFightingWeapon null — RangeError");
+  assert.throws(() => critIncrement({ overflow: 2, attack: { kind: "melee" }, target: { trueGrit: "да", tb: 4 } }), RangeError, "trueGrit строка — RangeError");
+  assert.throws(() => resolveHitDamage({ wounds: { damage: 5, max: 12, crit: 0 }, n: 3, attack: null }), RangeError, "resolveHitDamage attack null — RangeError");
+  assert.deepEqual(critIncrement({ overflow: 0, attack: { kind: "melee" } }), 0, "overflow 0 — прежнее поведение");
+  assert.deepEqual(critTable({ damageType: null, zone: "body", total: 3 }).tableId, "table-8-16", "damageType: null — ударный — прежнее поведение");
+});

@@ -331,3 +331,4 @@ depends: [OW-COMBAT-DAMAGE, OW-COMBAT-BURST-HITS]
 - ББ не действует на защитные поля [Ц1].
 - **D-114 «г»** (2026-12-05, без смены статуса): ❓ о профиле «Психосилового» у не-псайкера закрыт — обычный аналог, как и было.
 - **Код** (фаза 4): `penetration.mjs` — `hitPenetration` (пп. 1–7, маршрут `coverOnly`), `meltaMasteryBonus`, `hammerBlowBonus`. Все кейсы — `tests/rules/penetration.test.mjs` (сквозные 40, 41 — с `dealtDamage` из `damage.mjs`; полный ARMOUR — после его реализации).
+- 2026-12-11 — **Код** (B-064, C-069): `penetration.mjs` по Q-263 — сигнатура → `p = {}` + `optionalObject`; `profile` → `requireObject` (декорированный массив — `RangeError`); `traits` — запись; `floors`/`adds`/`bonuses`: null — `RangeError` (не «пустой список»); `escalation`/`target`: массив — `RangeError`; `dos: null` — «теста нет» — не тронуто. Append-тест в `tests/rules/penetration.test.mjs`; 7 тестов; отчёт `rules-spec/digests/2026-12-11-code-b064-group4-C-069.md`.

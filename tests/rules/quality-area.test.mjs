@@ -469,3 +469,33 @@ test("OW-COMBAT-QUALITY-AREA #Q167-O1: тест Ловкости распыле�
   const r3 = sprayHits({ length: 10, targets: [{ id: "C", distance: 3, roll: 35, ag: 35 }, { id: "D", distance: 3, roll: 36, ag: 35 }] });
   assert.deepEqual(r3.passed, ["C"], "O1: 35 ≤ 35 — не задет; 36 — задет (без изменений на обычных входах)");
 });
+
+// B-064 C-069 (критерии Q-263): верхние записи — null/чужие формы — RangeError;
+// ammo.damage: null (безуронное), orderDie: null, replaceIndex: null, weatherRounds: null — разрешённые карточкой — прежнее поведение
+test("OW-COMBAT-QUALITY-AREA B-064/C-069: верхние записи — null/массив/строка — RangeError", () => {
+  for (const bad of [null, Object.assign([], { radius: 3 }), "p", 7]) {
+    assert.throws(() => blastRating(bad), RangeError, `blastRating ${String(typeof bad)} — RangeError`);
+    assert.throws(() => blastTargets(bad), RangeError, `blastTargets ${String(typeof bad)} — RangeError`);
+    assert.throws(() => areaDamageBase(bad), RangeError, `areaDamageBase ${String(typeof bad)} — RangeError`);
+    assert.throws(() => areaHitDamage(bad), RangeError, `areaHitDamage ${String(typeof bad)} — RangeError`);
+    assert.throws(() => blastDetonation(bad), RangeError, `blastDetonation ${String(typeof bad)} — RangeError`);
+    assert.throws(() => ogrynBlast(bad), RangeError, `ogrynBlast ${String(typeof bad)} — RangeError`);
+    assert.throws(() => sprayHits(bad), RangeError, `sprayHits ${String(typeof bad)} — RangeError`);
+    assert.throws(() => resolveSprayDamage(bad), RangeError, `resolveSprayDamage ${String(typeof bad)} — RangeError`);
+    assert.throws(() => areaEvasion(bad), RangeError, `areaEvasion ${String(typeof bad)} — RangeError`);
+    assert.throws(() => sprayOrigin(bad), RangeError, `sprayOrigin ${String(typeof bad)} — RangeError`);
+    assert.throws(() => smokeCloud(bad), RangeError, `smokeCloud ${String(typeof bad)} — RangeError`);
+    assert.throws(() => smokeExpiry(bad), RangeError, `smokeExpiry ${String(typeof bad)} — RangeError`);
+    assert.throws(() => smokeBlocks(bad), RangeError, `smokeBlocks ${String(typeof bad)} — RangeError`);
+    assert.throws(() => haywireRollLevel(bad), RangeError, `haywireRollLevel ${String(typeof bad)} — RangeError`);
+    assert.throws(() => haywireField(bad), RangeError, `haywireField ${String(typeof bad)} — RangeError`);
+    assert.throws(() => haywireLevelAt(bad), RangeError, `haywireLevelAt ${String(typeof bad)} — RangeError`);
+    assert.throws(() => haywireEffects(bad), RangeError, `haywireEffects ${String(typeof bad)} — RangeError`);
+    assert.throws(() => demolitionCharge(bad), RangeError, `demolitionCharge ${String(typeof bad)} — RangeError`);
+    assert.throws(() => calledShotCheck(bad), RangeError, `calledShotCheck ${String(typeof bad)} — RangeError`);
+  }
+  assert.deepEqual(areaHitDamage({ ammo: { damage: null } }), { raw: null, noDamage: true }, "damage: null — безуронное — прежнее поведение");
+  assert.equal(areaDamageBase({ dice: [7], replaceIndex: null }).replaced, false, "replaceIndex: null — «нет замены» — прежнее поведение");
+  assert.deepEqual(areaDamageBase({ dice: [7] }).raw, 7, "orderDie без умолчания — прежнее поведение");
+  assert.equal(blastRating({ x: 2 }).valueOf(), 2, "корректный вход — прежнее поведение");
+});

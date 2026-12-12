@@ -9,6 +9,8 @@
  */
 
 const fail = (m) => { throw new RangeError(`${m} (OW-COMBAT-AMMO)`); };
+import { optionalObject } from "./validate.mjs";
+
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const optBool = (v, name) => { if (v !== undefined && v !== null && typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`); return v === true; };
 const intGE = (v, name, min) => { if (!Number.isInteger(v) || v < min) fail(`${name} должен быть целым ≥ ${min}: ${v}`); return v; };
@@ -40,7 +42,8 @@ const POWERS = new Set(["low", "medium", "high"]);
  * @returns {{ok: true, cost: number}|{ok: false, code: 'MODE'}}
  * @throws {RangeError} неизвестный mode/power, rof вне формы
  */
-export function ammoCost({ weapon, mode, storm = false, maximal = false, power = null, suppression = false } = {}) {
+export function ammoCost(o = {}) {
+  const { weapon, mode, storm = false, maximal = false, power = null, suppression = false } = optionalObject(o, "ammoCost"); // Q-263 (C-068): верхний аргумент — запись; null/массив/примитив — RangeError
   if (!isObj(weapon)) fail("weapon — объект профиля");
   if (!isObj(weapon.rof)) fail("weapon.rof — { single, semi, full } [Ц1]");
   if (mode !== "single" && mode !== "burst" && mode !== "full") fail(`mode: ${mode} (single | burst | full)`);
@@ -71,7 +74,8 @@ export function ammoCost({ weapon, mode, storm = false, maximal = false, power =
  *   {ok: false, code: 'NO_AMMO'|'MODE', source: null, drawn: 0, ammoSpent: 0}}
  * @throws {RangeError} weapon.thrown — метательный путь; неверные входы
  */
-export function resolveAmmoDraw({ weapon, mode, storm = false, maximal = false, power = null, suppression = false, weaponOn = true, mag = null, pack = null, internalReserve = null } = {}) {
+export function resolveAmmoDraw(o = {}) {
+  const { weapon, mode, storm = false, maximal = false, power = null, suppression = false, weaponOn = true, mag = null, pack = null, internalReserve = null } = optionalObject(o, "resolveAmmoDraw"); // Q-263 (C-068): верхний аргумент — запись; null/массив/примитив — RangeError
   if (!isObj(weapon)) fail("weapon — объект профиля");
   optBool(weaponOn, "weaponOn");
   if (weapon.thrown === true) fail("метательное оружие — путь thrownAmmo (п. 2а), не resolveAmmoDraw");
@@ -113,7 +117,8 @@ export function resolveAmmoDraw({ weapon, mode, storm = false, maximal = false, 
  *   {ok: false, code: 'NOT_IN_HAND'}}
  * @throws {RangeError} неверные входы
  */
-export function thrownAmmo({ inHand, gear, itemLost = false, knife = false } = {}) {
+export function thrownAmmo(o = {}) {
+  const { inHand, gear, itemLost = false, knife = false } = optionalObject(o, "thrownAmmo"); // Q-263 (C-068): верхний аргумент — запись; null/массив/примитив — RangeError
   if (inHand !== true) return { ok: false, code: "NOT_IN_HAND" }; // допуск — предмет в руке (выхват — ACTIONS)
   intGE(gear, "gear", 0);
   optBool(itemLost, "itemLost"); optBool(knife, "knife");
@@ -136,7 +141,8 @@ const RELOAD_STEPS = ["twin", "careful", "accelerated", "rapidReload"];
  * @returns {{halfActions: number|null, type: string|null, grant: object|null}}
  * @throws {RangeError} корректировка без шага/источника; неверный профиль
  */
-export function reloadHalf({ weapon, twinLinked = false, carefulCare = false, accelerated = false, rapidReload = false, reloadAdjust = [] } = {}) {
+export function reloadHalf(o = {}) {
+  const { weapon, twinLinked = false, carefulCare = false, accelerated = false, rapidReload = false, reloadAdjust = [] } = optionalObject(o, "reloadHalf"); // Q-263 (C-068): верхний аргумент — запись; null/массив/примитив — RangeError
   if (!isObj(weapon)) fail("weapon — объект профиля");
   const profile = weapon.reload;
   let n;
@@ -146,7 +152,7 @@ export function reloadHalf({ weapon, twinLinked = false, carefulCare = false, ac
   else if (profile === "-") return { halfActions: null, type: null, grant: null }; // техника (фаза 12)
   else fail(`weapon.reload: ${profile} (half | full | N | '-')`);
   optBool(twinLinked, "twinLinked"); optBool(carefulCare, "carefulCare"); optBool(accelerated, "accelerated"); optBool(rapidReload, "rapidReload");
-  if (!Array.isArray(reloadAdjust)) fail("reloadAdjust — массив корректировок");
+  if (reloadAdjust === null || !Array.isArray(reloadAdjust)) fail("reloadAdjust — массив корректировок"); // Q-263 (C-068): null — RangeError
   if (reloadAdjust.some((a) => !isObj(a) || !["profile", ...RELOAD_STEPS].includes(a.step))) {
     fail("reloadAdjust: каждая корректировка — {step, add, source?} с шагом D-117"); // без шага — порядок не угадывается (до map/filter, Q-175 O2)
   }
@@ -193,7 +199,8 @@ export function reloadHalf({ weapon, twinLinked = false, carefulCare = false, ac
  *   {ok: false, code: 'NOT_COMPLETED'|'NO_SIGNAL'|'AMMO_TYPE'|'EMPTY'}}
  * @throws {RangeError} неверные входы
  */
-export function reload({ weapon, mag: newMag, type, signal } = {}) {
+export function reload(o = {}) {
+  const { weapon, mag: newMag, type, signal } = optionalObject(o, "reload"); // Q-263 (C-068): верхний аргумент — запись; null/массив/примитив — RangeError
   if (!isObj(weapon)) fail("weapon — объект состояния { id, accepts, loadedMag }");
   isStr(weapon.id, "weapon.id");
   if (!Array.isArray(weapon.accepts)) fail("weapon.accepts — массив ammoId [Ц22]");
@@ -275,7 +282,8 @@ export function reload({ weapon, mag: newMag, type, signal } = {}) {
  * @throws {RangeError} неверные входы; начало с `n = 0`/`null` (30d); вклад больше `left` (30b);
  *   вклад в другое оружие при активном счётчике
  */
-export function loaderReload({ action, item, counter, turn, n, loader } = {}) {
+export function loaderReload(o = {}) {
+  const { action, item, counter, turn, n, loader } = optionalObject(o, "loaderReload"); // Q-263 (C-068): верхний аргумент — запись; null/массив/примитив — RangeError
   if (!isObj(action)) fail("action — объект { contributor, type }");
   if (!["pc", "comrade"].includes(action.contributor)) fail(`action.contributor: ${action.contributor} (pc | comrade)`);
   if (!["half", "full"].includes(action.type)) fail(`action.type: ${action.type} (half | full)`);
@@ -291,7 +299,7 @@ export function loaderReload({ action, item, counter, turn, n, loader } = {}) {
   }
   const w = action.type === "half" ? 1 : 2; // частичное / полное действие
   if (action.contributor === "comrade") {
-    const ld = loader ?? {};
+    const ld = optionalObject(loader, "loader"); // Q-263 (C-068): null/массив — RangeError
     if (ld.inContact !== true) return { ok: false, code: "NOT_IN_CONTACT" }; // 30b: вклад не принят
     if (ld.dead === true) return { ok: false, code: "COMRADE_DEAD" }; // в момент вклада
     if (cur === null) return { ok: false, code: "PC_CONTRIBUTION_REQUIRED" }; // D-131 «а»: начало — только персонаж
@@ -335,7 +343,8 @@ export function loaderReload({ action, item, counter, turn, n, loader } = {}) {
  *   перезарядку начинают заново вкладом персонажа
  * @throws {RangeError} неверные входы
  */
-export function loaderReset({ counter, trigger, turn } = {}) {
+export function loaderReset(o = {}) {
+  const { counter, trigger, turn } = optionalObject(o, "loaderReset"); // Q-263 (C-068): верхний аргумент — запись; null/массив/примитив — RangeError
   if (!["pcAction", "turnEnd"].includes(trigger)) fail(`trigger: ${trigger} (pcAction | turnEnd)`);
   if (counter === null || counter === undefined) return { reset: false, counter: null };
   if (!isObj(counter)) fail("counter — объект { item, left, pcTurn } или null");
@@ -358,7 +367,8 @@ export function loaderReset({ counter, trigger, turn } = {}) {
  * @returns {{rounds: number, freeReload: boolean}}
  * @throws {RangeError} неверные входы; неизвестное `ammoLossOnClear`
  */
-export function applyClearJam({ mag: m, jam, clear } = {}) {
+export function applyClearJam(o = {}) {
+  const { mag: m, jam, clear } = optionalObject(o, "applyClearJam"); // Q-263 (C-068): верхний аргумент — запись; null/массив/примитив — RangeError
   const src = ammoSource(m, "mag");
   if (!isObj(jam)) fail("jam — сохранённая осечка {ammoLossOnClear}");
   if (!isObj(clear)) fail("clear — выход clearJam");
@@ -383,7 +393,8 @@ export function applyClearJam({ mag: m, jam, clear } = {}) {
  * @returns {{lastShotRound: number|null}}
  * @throws {RangeError} `round` не целое ≥ 1
  */
-export function maximalShot({ weapon, round, maximal } = {}) {
+export function maximalShot(o = {}) {
+  const { weapon, round, maximal } = optionalObject(o, "maximalShot"); // Q-263 (C-068): верхний аргумент — запись; null/массив/примитив — RangeError
   if (!isObj(weapon)) fail("weapon — объект профиля");
   intGE(round, "round", 1);
   optBool(maximal, "maximal");
@@ -399,7 +410,8 @@ export function maximalShot({ weapon, round, maximal } = {}) {
  * @returns {{ok: true}|{ok: false, code: 'RECHARGING'}}
  * @throws {RangeError} `round` не целое ≥ 1
  */
-export function rechargeStatus({ lastShotRound, round } = {}) {
+export function rechargeStatus(o = {}) {
+  const { lastShotRound, round } = optionalObject(o, "rechargeStatus"); // Q-263 (C-068): верхний аргумент — запись; null/массив/примитив — RangeError
   intGE(round, "round", 1);
   if (lastShotRound === null || lastShotRound === undefined) return { ok: true };
   intGE(lastShotRound, "lastShotRound", 1);
@@ -416,7 +428,8 @@ export function rechargeStatus({ lastShotRound, round } = {}) {
  * @returns {{perShot: number, damageFlatBonus: number, penBonus: number, traitChanges: Array, overheats: boolean}}
  * @throws {RangeError} нет `powerRegulation`, неверный `power`
  */
-export function powerProfile({ weapon, power } = {}) {
+export function powerProfile(o = {}) {
+  const { weapon, power } = optionalObject(o, "powerProfile"); // Q-263 (C-068): верхний аргумент — запись; null/массив/примитив — RangeError
   if (!isObj(weapon)) fail("weapon — объект профиля");
   if (weapon.powerRegulation !== true) fail("weapon.powerRegulation: правило профиля отсутствует (п. 6)");
   if (!POWERS.has(power)) fail(`power: ${power} (low | medium | high)`);
@@ -439,7 +452,8 @@ export function powerProfile({ weapon, power } = {}) {
  * @returns {{destroyed: boolean, capacity?: number, rounds?: number}}
  * @throws {RangeError} к100 вне 1–100, неверный магазин
  */
-export function rechargeInFire({ mag: m, d100 } = {}) {
+export function rechargeInFire(o = {}) {
+  const { mag: m, d100 } = optionalObject(o, "rechargeInFire"); // Q-263 (C-068): верхний аргумент — запись; null/массив/примитив — RangeError
   const src = ammoSource(m, "mag");
   intGE(src.capacity ?? 0, "mag.capacity", 1);
   if (!Number.isInteger(d100) || d100 < 1 || d100 > 100) fail(`d100 вне 1–100: ${d100}`);
@@ -490,7 +504,8 @@ export function fireChargedTraitChanges() {
  * @returns {{infinite: boolean, magSize: number, internalReserve: null}}
  * @throws {RangeError} неверный kind/weapon
  */
-export function integratedConnect({ weapon, kind } = {}) {
+export function integratedConnect(o = {}) {
+  const { weapon, kind } = optionalObject(o, "integratedConnect"); // Q-263 (C-068): верхний аргумент — запись; null/массив/примитив — RangeError
   if (!isObj(weapon)) fail("weapon — объект профиля");
   if (!["laser", "flame", "plasma", "melta"].includes(kind)) fail(`kind: ${kind} (laser | flame | plasma | melta)`);
   if (kind === "laser") return { infinite: true, magSize: weapon.magSize ?? null, internalReserve: null }; // Маг может быть «-» [Ц18]
@@ -506,7 +521,8 @@ export function integratedConnect({ weapon, kind } = {}) {
  * @returns {{internalReserve: {rounds: number}}}
  * @throws {RangeError} d10 вне 1–10
  */
-export function integratedDisconnect({ d10 } = {}) {
+export function integratedDisconnect(o = {}) {
+  const { d10 } = optionalObject(o, "integratedDisconnect"); // Q-263 (C-068): верхний аргумент — запись; null/массив/примитив — RangeError
   if (!Number.isInteger(d10) || d10 < 1 || d10 > 10) fail(`d10 вне 1–10: ${d10}`);
   return { internalReserve: { rounds: d10 + 4 } };
 }

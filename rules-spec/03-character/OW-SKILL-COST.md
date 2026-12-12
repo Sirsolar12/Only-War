@@ -55,3 +55,4 @@ depends: [OW-SKILL-RANKS, OW-SKILL-LIST]
 
 ## Ловушки памяти
 - Цены строго из Таблицы 3-16 [Ц3].
+- 2026-12-11 — **Код** (B-064, C-069): `skills.mjs` по Q-263 — `getSkillRank`/`purchaseSkillRank`: `skills` → `requireObject`; `purchase` — запись (`optionalObject`); `skillTestTarget`: `modifiers` → `optionalArray`, `rankInCap` → `optionalBool`; `canTestSkill`: `specialist` — boolean (строка — `RangeError`). Append-тест в `tests/rules/skills.test.mjs`; 10 тестов; отчёт `rules-spec/digests/2026-12-11-code-b064-group4-C-069.md`.

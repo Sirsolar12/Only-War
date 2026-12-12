@@ -421,3 +421,4 @@
 - Источник: ревью Q-262 B3 (2026-12-11).
 - Карточка-владелец: карточка атаки фазы 4; `rules-spec/foundry/OW-DATA-ITEM.md` п. 2 (`weaponProfile()`).
 - Суть: модули движка читают особенности оружия в разных формах: вложенно `weapon.traits.<id>` (`evasion`, `two-weapon`), плоско `weapon.reliable`/`unreliable`/`quality` (`jams`), `weapon.twinLinked` (`quality-use`), `weapon.spray`/`blast` булевыми (`quality-area`), отдельным `p.traits` (`penetration`). Подключая `weaponProfile()` к атаке, нужны проекции под каждого потребителя (или унификация входа) с тестами на каждый модуль.
+- Дополнение (Q-265): `weaponProfile()` не задаёт `melee` — явно решить и проверить отображение класса `melee` в контракт `effectiveJamTraits` (пропуск качественных изменений у ближнего оружия); `blast` с рейтингом проецировать в булев флаг там, где потребитель проверяет `=== true` (`calledShotCheck`, `quality-area`). До закрытия B-066 не заявлять, что `qualities` предметов работают в атаке.

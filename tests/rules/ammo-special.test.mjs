@@ -12,6 +12,7 @@ import assert from "node:assert/strict";
 import {
   AMMO_CATALOG, canLoad, loadSpecialAmmo, applyAmmo, applyAmmoProfile, blindRounds,
   bloodletterHit, bloodletterRaw, tracerDos, tracerFlame, vsMachineRaw, fireMods, ammoById,
+  magIsTracer,
 } from "../../system/module/data/ammo-special.mjs";
 import { hitPenetration } from "../../system/module/data/penetration.mjs";
 import { resolveArmourHit } from "../../system/module/data/armour.mjs";
@@ -312,4 +313,33 @@ test("OW-COMBAT-AMMO-SPECIAL #26e (Q-183): дробовик «Потрошите
   assert.deepEqual(canLoad({ weapon: ripperShotgun, ammo: "inferno" }), { ok: true }, "26e: дробовик «Потрошитель» (shotgun) + «Инферно» — запрета нет");
   assert.deepEqual(canLoad({ weapon: ripperShotgun, ammo: "shotgunShells" }), { ok: true }, "26e: дробовик «Потрошитель» + пули для дробовика");
   assert.deepEqual(canLoad({ weapon: ripperPistol, ammo: "inferno" }), { ok: false, code: "AMMO_SPECIAL_FORBIDDEN" }, "26e: пистолет «Потрошитель» + любой необычный — запрет [Ц23]");
+});
+
+// B-064 C-068 (критерии Q-263): верхние записи и поля-массивы/флаги — null/чужие формы — RangeError;
+// magIsTracer: null/undefined → false — прежнее поведение (JSDoc `object|null`); loadSpecialAmmo: ammoId null — разрядка
+test("OW-COMBAT-AMMO-SPECIAL B-064/C-068: верхние записи, ammo.mods, profile.adds/floors/hitFlags, флаги — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { weapon: { id: "w", tags: [] } }), "p", 7]) {
+    assert.throws(() => canLoad(bad), RangeError, `canLoad ${String(typeof bad)} — RangeError`);
+    assert.throws(() => bloodletterHit(bad), RangeError, `bloodletterHit ${String(typeof bad)} — RangeError`);
+    assert.throws(() => tracerFlame(bad), RangeError, `tracerFlame ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => bloodletterRaw(3, null), RangeError, "bloodletterRaw p null — RangeError");
+  assert.throws(() => tracerDos(2, null), RangeError, "tracerDos p null — RangeError");
+  assert.throws(() => vsMachineRaw(3, null), RangeError, "vsMachineRaw p null — RangeError");
+  assert.throws(() => applyAmmo(null, "manStopper"), RangeError, "applyAmmo profile null — RangeError");
+  assert.throws(() => loadSpecialAmmo(null, "manStopper"), RangeError, "loadSpecialAmmo mag null — RangeError");
+  const ammo = ammoById("manStopper");
+  assert.throws(() => applyAmmo({ dice: 1, flat: 0, type: "impact" }, { ...ammo, mods: null }), RangeError, "ammo.mods null — RangeError (мутация «вернуть ?? {}» падает)");
+  assert.throws(() => applyAmmo({ dice: 1, flat: 0, type: "impact" }, { ...ammo, mods: Object.assign([], {}) }), RangeError, "ammo.mods-массив — RangeError");
+  const penAmmo = { id: "x", kind: "modifier", fits: ["basic"], mods: { penAdds: [2] } };
+  assert.throws(() => applyAmmo({ dice: 1, flat: 0, type: "impact", adds: null }, penAmmo), RangeError, "profile.adds null — RangeError");
+  assert.throws(() => applyAmmo({ dice: 1, flat: 0, type: "impact", floors: null }, { ...penAmmo, mods: { penFloors: [4] } }), RangeError, "profile.floors null — RangeError");
+  assert.throws(() => applyAmmo({ dice: 1, flat: 0, type: "impact", hitFlags: null }, { ...penAmmo, mods: { hitFlags: ["shocking"] } }), RangeError, "profile.hitFlags null — RangeError");
+  assert.throws(() => bloodletterHit({ dealt: 2, demonic: null }), RangeError, "demonic null — RangeError (мутация «вернуть false» падает)");
+  assert.throws(() => bloodletterRaw(3, { marked: true, fromAttack: null }), RangeError, "fromAttack null — RangeError (мутация «вернуть true» падает)");
+  assert.throws(() => vsMachineRaw(3, { machine: null, profile: { vsMachine: 2 } }), RangeError, "machine null — RangeError (мутация «вернуть false» падает)");
+  assert.equal(magIsTracer(null), false, "mag null — прежнее поведение (false)");
+  assert.equal(magIsTracer(undefined), false, "mag undefined — прежнее поведение (false)");
+  assert.deepEqual(applyAmmo({ dice: 1, flat: 0, type: "impact" }, penAmmo).profile.adds, [2], "корректный вход — прежнее поведение");
+  assert.deepEqual(bloodletterHit({ dealt: 2 }), { bleeding: true, mark: true }, "флаги по умолчанию — прежнее поведение");
 });

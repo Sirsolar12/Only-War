@@ -44,6 +44,8 @@ import table8_20 from "../data/tables/table-8-20.mjs";
 import table8_21 from "../data/tables/table-8-21.mjs";
 import table8_22 from "../data/tables/table-8-22.mjs";
 
+import { optionalObject, requireObject } from "../data/validate.mjs";
+
 const fail = (msg) => { throw new RangeError(msg); };
 const WEAPON_CLASSES = new Set(["melee", "pistol", "basic", "heavy", "thrown", "vehicle"]);
 const ARM_LEG = /^(left|right)(Arm|Leg)$/;
@@ -106,9 +108,12 @@ export function attackActions(weapon) {
  * @returns {{ok: true, range: object|null}|{ok: false, code: string}}
  * @throws {RangeError} вход не по контракту
  */
-export function checkAttack({ attacker, weapon, defender, input } = {}) {
+export function checkAttack(p = {}) {
+  const { attacker, weapon, defender, input } = optionalObject(p, "checkAttack"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
+  requireObject(attacker, "attacker"); // Q-263 (C-069)
+  requireObject(defender, "defender"); // Q-263 (C-069)
   weaponOf(weapon);
-  if (!input || typeof input !== "object") fail("input — объект AttackInput");
+  requireObject(input, "input");
   const mode = modeOf(weapon);
   if (!attackActions(weapon).includes(input.action)) return { ok: false, code: "MODE" }; // шаг 1
   if (input.action === "semiAuto" || input.action === "fullAuto") { // шаг 2 — раньше осечки
@@ -153,7 +158,8 @@ export function checkAttack({ attacker, weapon, defender, input } = {}) {
  *   jammed, weaponJammed, hits, hitList, ammoSpent, clipAfter}|{ok: false, code: string}}
  * @throws {RangeError} вход не по контракту
  */
-export function resolveAttack({ attacker, weapon, defender, input, roll, rng } = {}) {
+export function resolveAttack(p = {}) {
+  const { attacker, weapon, defender, input, roll, rng } = optionalObject(p, "resolveAttack"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   const mode = modeOf(weaponOf(weapon));
   const chk = checkAttack({ attacker, weapon, defender, input });
   if (!chk.ok) return chk;

@@ -15,6 +15,7 @@ import { critIncrement, critTable } from "./critical.mjs";
 import { burnAP } from "./armour.mjs";
 import { applyFatigue, fatigueModifier } from "./fatigue.mjs";
 import { scatterDirection } from "./quality-indirect.mjs"; // B-032 O2: та же схема направлений D-119
+import { optionalObject, optionalArray } from "./validate.mjs";
 
 const fail = (msg) => { throw new RangeError(msg); };
 const intGE = (v, name, min = 0) => {
@@ -49,8 +50,7 @@ const DICE_15 = /^1к(5|10)$/;
 function normalizeSource(source) {
   if (!source || typeof source !== "object" || Array.isArray(source)) fail("source: требуется объект источника возгорания");
   if (typeof source.kind !== "string" || source.kind.length === 0) fail("source.kind: непустая строка (вид источника)");
-  const extra = source.extraDamage ?? [];
-  if (!Array.isArray(extra)) fail("source.extraDamage: массив костей вида «1к10»/«1к5»");
+  const extra = optionalArray(source.extraDamage, "source.extraDamage"); // Q-263 (C-068): null/запись — RangeError, отсутствие — []
   for (const [i, e] of extra.entries()) {
     if (typeof e !== "string" || !DICE_15.test(e)) fail(`source.extraDamage[${i}]: ${e} — строка «1к10» или «1к5»`);
   }
@@ -87,6 +87,7 @@ function assertState(burning) {
  * @throws {RangeError} `immune` не массив
  */
 function fireImmune(immune) {
+  immune = optionalArray(immune, "immune"); // Q-263 (C-068): null — RangeError, отсутствие — []
   if (!Array.isArray(immune)) fail("immune: требуется массив");
   return immune.includes("fire");
 }
@@ -110,10 +111,11 @@ function fireImmune(immune) {
  * @returns {{burning: object|null, applied: boolean}}
  * @throws {RangeError} источник/тест не по контракту
  */
-export function ignite(ctx = {}) {
+export function ignite(ctx) {
+  ctx = optionalObject(ctx, "ignite"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const current = ctx.burning ?? null;
   if (current !== null) assertState(current);
-  if (fireImmune(ctx.immune ?? [])) return { burning: current, applied: false }; // п. 0
+  if (fireImmune(optionalArray(ctx.immune, "ctx.immune"))) return { burning: current, applied: false }; // п. 0; Q-263 (C-068): immune null — RangeError
   const source = normalizeSource(ctx.source);
   if (ctx.test !== undefined) {
     if (ctx.test?.success !== true && ctx.test?.success !== false) fail("test: { success: boolean } или отсутствует");
@@ -156,8 +158,9 @@ export function ignite(ctx = {}) {
  * @returns {{needed: boolean, target?: number, success?: boolean, ignited?: boolean, burning?: object|null, immune?: boolean}}
  * @throws {RangeError} вход не по контракту
  */
-export function exposureCheck(ctx = {}) {
-  if (fireImmune(ctx.immune ?? [])) return { needed: false, immune: true }; // п. 0, кейс 21e
+export function exposureCheck(ctx) {
+  ctx = optionalObject(ctx, "exposureCheck"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  if (fireImmune(optionalArray(ctx.immune, "ctx.immune"))) return { needed: false, immune: true }; // п. 0, кейс 21e; Q-263 (C-068): immune null — RangeError
   const last = optBool(ctx.inFireLastRound, "inFireLastRound");
   const now = optBool(ctx.inFireThisRound, "inFireThisRound");
   if (!(last && now)) return { needed: false, ignited: false, burning: ctx.burning ?? null }; // [Ц1]: два раунда подряд
@@ -165,7 +168,7 @@ export function exposureCheck(ctx = {}) {
   const roll = ctx.roll === undefined ? undefined : int100(ctx.roll, "roll");
   const test = resolveRolledTest(roll, agility);
   if (test.success) return { needed: true, target: agility, success: true, ignited: false, burning: ctx.burning ?? null };
-  const { burning } = ignite({ burning: ctx.burning ?? null, source: { kind: "fire" }, immune: ctx.immune ?? [], since: ctx.since });
+  const { burning } = ignite({ burning: ctx.burning ?? null, source: { kind: "fire" }, immune: optionalArray(ctx.immune, "ctx.immune"), since: ctx.since }); // Q-263 (C-068): immune null — RangeError
   return { needed: true, target: agility, success: false, ignited: true, burning };
 }
 
@@ -184,8 +187,9 @@ export function exposureCheck(ctx = {}) {
  *   critTotal?: number, tableId?: string, row?: number, immune?: boolean}}
  * @throws {RangeError} вход не по контракту
  */
-export function exposureDamage(ctx = {}) {
-  if (fireImmune(ctx.immune ?? [])) return { raw: 0, burnAP: 0, n: 0, immune: true }; // кейс 21e
+export function exposureDamage(ctx) {
+  ctx = optionalObject(ctx, "exposureDamage"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  if (fireImmune(optionalArray(ctx.immune, "ctx.immune"))) return { raw: 0, burnAP: 0, n: 0, immune: true }; // кейс 21e; Q-263 (C-068): immune null — RangeError
   if (ctx.burning !== undefined && ctx.burning !== null) {
     assertState(ctx.burning);
     return { raw: 0, burnAP: 0, n: 0, burning: true }; // D-120 «д»: горящий в огне — только урон горения (кейс 21g)
@@ -194,7 +198,7 @@ export function exposureDamage(ctx = {}) {
   const wounds = ctx.wounds;
   assertWounds(wounds);
   const tb = intGE(ctx.tb, "tb");
-  const burn = burnAP(ctx.wearer ?? {}); // только «Машина» (D-041), OW-COMBAT-ARMOUR п. 5
+  const burn = burnAP(optionalObject(ctx.wearer, "ctx.wearer")); // Q-263 (C-068): null/массив — RangeError; только «Машина» (D-041), OW-COMBAT-ARMOUR п. 5
   const n = Math.max(0, d10 - burn - tb);
   const out = { raw: d10, burnAP: burn, n };
   if (n > 0) {
@@ -235,7 +239,8 @@ export function exposureDamage(ctx = {}) {
  * @returns {{damage: object, fatigue: object, wp: object}}
  * @throws {RangeError} состояние/вход не по контракту; `extraFaces` не по числу костей
  */
-export function burningTurn(ctx = {}) {
+export function burningTurn(ctx) {
+  ctx = optionalObject(ctx, "burningTurn"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const burning = ctx.burning;
   assertState(burning);
   const d10 = d10face(ctx.d10, "d10");
@@ -243,8 +248,7 @@ export function burningTurn(ctx = {}) {
   assertWounds(wounds);
   const tb = intGE(ctx.tb, "tb");
   const extra = burning.mods.extraDamage;
-  const faces = ctx.extraFaces ?? [];
-  if (!Array.isArray(faces)) fail("extraFaces: массив граней к10 по extraDamage");
+  const faces = optionalArray(ctx.extraFaces, "ctx.extraFaces"); // Q-263 (C-068): null/запись — RangeError, отсутствие — []
   if (faces.length !== extra.length) fail(`extraFaces: ${faces.length} граней на ${extra.length} костей extraDamage`);
   let raw = d10;
   extra.forEach((e, i) => {
@@ -254,7 +258,7 @@ export function burningTurn(ctx = {}) {
   if (burning.flame && ctx.flameBonusD10 !== undefined) { // D-107 «б»: к5 приказа — только у «Огненного»
     raw += d5FromD10(d10face(ctx.flameBonusD10, "flameBonusD10"));
   }
-  const burn = burnAP(ctx.wearer ?? {});
+  const burn = burnAP(optionalObject(ctx.wearer, "ctx.wearer")); // Q-263 (C-068): null/массив — RangeError
   const n = Math.max(0, raw - burn - tb);
   const damage = { raw, burnAP: burn, n };
   if (n > 0) {
@@ -274,8 +278,8 @@ export function burningTurn(ctx = {}) {
   if (wp.needed) {
     intGE(ctx.wp, "wp");
     const wpRoll = ctx.wpRoll === undefined ? undefined : int100(ctx.wpRoll, "wpRoll");
-    const mods = ctx.wpMods ?? [];
-    if (!Array.isArray(mods) || !mods.every((m) => Number.isInteger(m))) fail("wpMods: массив целых модификаторов");
+    const mods = optionalArray(ctx.wpMods, "ctx.wpMods"); // Q-263 (C-068): null/запись — RangeError, отсутствие — []
+    if (!mods.every((m) => Number.isInteger(m))) fail("wpMods: массив целых модификаторов");
     const target = testTarget(ctx.wp, [burning.mods.wpMod, fatigueModifier(f.fatigue, { tireless, tasteOfAsh, neverDie }), ...mods]).target; // −10 за усталость (FATIGUE); «Неутомимый» [Ц8] — 0 (D-130 «в», 21i); «Вкус пепла» −20 / «Неубиваемый» 0 (D-140, 21j–21m)
     const test = resolveRolledTest(wpRoll, target);
     Object.assign(wp, { target, success: test.success });
@@ -298,8 +302,8 @@ export function burningTurn(ctx = {}) {
 function extinguishTarget(burning, agility, mods) {
   assertState(burning);
   const a = intGE(agility, "agility");
-  if (!Array.isArray(mods ?? [])) fail("mods: массив модификаторов (усталость, приказ священника, условия Мастера)");
-  return testTarget(a, [burning.mods.extinguishBase, ...(mods ?? [])]).target; // [Ц4]/[Ц5]/[Ц6]
+  const list = optionalArray(mods, "ctx.mods"); // Q-263 (C-068): null/запись — RangeError, отсутствие — []
+  return testTarget(a, [burning.mods.extinguishBase, ...list]).target; // [Ц4]/[Ц5]/[Ц6]
 }
 
 /**
@@ -313,7 +317,8 @@ function extinguishTarget(burning, agility, mods) {
  * @returns {{action: object, target: number, success: boolean, extinguished: boolean, burning: object|null, prone: boolean}}
  * @throws {RangeError} состояние/вход не по контракту
  */
-export function extinguish(ctx = {}) {
+export function extinguish(ctx) {
+  ctx = optionalObject(ctx, "extinguish"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const target = extinguishTarget(ctx.burning, ctx.agility, ctx.mods);
   const roll = int100(ctx.roll, "roll");
   const test = resolveRolledTest(roll, target);
@@ -338,7 +343,8 @@ export function extinguish(ctx = {}) {
  * @returns {{action: object, target: number, success: boolean, extinguished: boolean, burning: object|null, helperProne: boolean}}
  * @throws {RangeError} состояние/вход не по контракту
  */
-export function extinguishOther(ctx = {}) {
+export function extinguishOther(ctx) {
+  ctx = optionalObject(ctx, "extinguishOther"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const target = extinguishTarget(ctx.burning, ctx.agility, ctx.mods);
   const roll = int100(ctx.roll, "roll");
   const test = resolveRolledTest(roll, target);

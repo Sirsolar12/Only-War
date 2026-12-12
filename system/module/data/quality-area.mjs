@@ -13,6 +13,8 @@ import { resolveJam, detonationRaw } from "./jams.mjs";
 import { evasionTest } from "./evasion.mjs";
 import { resolveRolledTest } from "../dice/auto.mjs";
 
+import { optionalObject } from "./validate.mjs";
+
 const fail = (m) => { throw new RangeError(`${m} (OW-COMBAT-QUALITY-AREA)`); };
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const optBool = (v, name) => { if (v !== undefined && v !== null && typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`); };
@@ -30,7 +32,8 @@ const face10 = (v, name) => { intGE(v, name, 1); if (v > 10) fail(`${name} вн�
  * @returns {number} итоговый радиус в метрах
  * @throws {RangeError} `x` не целое ≥ 1
  */
-export function blastRating({ x, maxMode = false } = {}) {
+export function blastRating(p = {}) {
+  const { x, maxMode = false } = optionalObject(p, "blastRating"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   intGE(x, "x", 1);
   isBool(maxMode, "maxMode");
   return maxMode ? x + 2 : x;
@@ -47,7 +50,8 @@ export function blastRating({ x, maxMode = false } = {}) {
  *   unaffected: Array<{index: number, distance: number}>}}
  * @throws {RangeError} `radius` не целое ≥ 1, `distances` не массив
  */
-export function blastTargets({ radius, distances } = {}) {
+export function blastTargets(p = {}) {
+  const { radius, distances } = optionalObject(p, "blastTargets"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   intGE(radius, "radius", 1);
   if (!Array.isArray(distances)) fail("distances — массив расстояний");
   const affected = [], unaffected = [];
@@ -74,7 +78,8 @@ export function blastTargets({ radius, distances } = {}) {
  * @returns {{raw: number, values: number[], faces: number[], replaced: boolean}}
  * @throws {RangeError} `alreadyReplaced` — вторая замена в атаке; неверные кости/индекс
  */
-export function areaDamageBase({ dice, flat = 0, orderDie = null, addSb = false, sb = 0, dos = 0, replaceIndex = null, alreadyReplaced = false } = {}) {
+export function areaDamageBase(p = {}) {
+  const { dice, flat = 0, orderDie = null, addSb = false, sb = 0, dos = 0, replaceIndex = null, alreadyReplaced = false } = optionalObject(p, "areaDamageBase"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (alreadyReplaced === true) fail("вторая замена кости ступенями в той же атаке (D-032)");
   isBool(alreadyReplaced, "alreadyReplaced");
   if (!Array.isArray(dice)) fail("dice — массив натуральных граней общих костей (к10)");
@@ -103,7 +108,8 @@ export function areaDamageBase({ dice, flat = 0, orderDie = null, addSb = false,
  * @returns {{raw: number|null, noDamage: boolean}}
  * @throws {RangeError} `ammo` не объект
  */
-export function areaHitDamage({ ammo, base = {} } = {}) {
+export function areaHitDamage(p = {}) {
+  const { ammo, base = {} } = optionalObject(p, "areaHitDamage"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!isObj(ammo)) fail("ammo — объект профиля боеприпаса");
   return ammo.damage == null ? { raw: null, noDamage: true } : { raw: base.raw, noDamage: false };
 }
@@ -119,7 +125,8 @@ export function areaHitDamage({ ammo, base = {} } = {}) {
  * @returns {{raw: number|null, noDamageRoll: boolean}}
  * @throws {RangeError} `ammo`/`detonation` не объекты; неверные входы `detonationRaw`
  */
-export function blastDetonation({ ammo, detonation, rolled } = {}) {
+export function blastDetonation(p = {}) {
+  const { ammo, detonation, rolled } = optionalObject(p, "blastDetonation"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!isObj(ammo)) fail("ammo — объект профиля боеприпаса");
   if (!isObj(detonation)) fail("detonation — {centre, ammo, halve}");
   if (ammo.damage == null) return { raw: null, noDamageRoll: true }; // detonationRaw не вызывается
@@ -135,7 +142,8 @@ export function blastDetonation({ ammo, detonation, rolled } = {}) {
  * @returns {{direction: number, distance: number}}
  * @throws {RangeError} грани вне диапазонов
  */
-export function scatterMissPoint({ directionRoll, distanceRoll } = {}) {
+export function scatterMissPoint(p = {}) {
+  const { directionRoll, distanceRoll } = optionalObject(p, "scatterMissPoint"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   face10(directionRoll, "directionRoll");
   intGE(distanceRoll, "distanceRoll", 1);
   if (distanceRoll > 5) fail(`distanceRoll вне 1–5: ${distanceRoll}`);
@@ -152,7 +160,8 @@ export function scatterMissPoint({ directionRoll, distanceRoll } = {}) {
  * @returns {{ogrynHit: boolean, comradeHit: boolean, substitute: boolean}}
  * @throws {RangeError} флаги не boolean
  */
-export function ogrynBlast({ ogrynInArea, comradeInArea, comradeProtected } = {}) {
+export function ogrynBlast(p = {}) {
+  const { ogrynInArea, comradeInArea, comradeProtected } = optionalObject(p, "ogrynBlast"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   isBool(ogrynInArea, "ogrynInArea");
   isBool(comradeInArea, "comradeInArea");
   isBool(comradeProtected, "comradeProtected");
@@ -172,7 +181,8 @@ export function ogrynBlast({ ogrynInArea, comradeInArea, comradeProtected } = {}
  * @returns {{hits: Array<{id, zone: 'body'}>, tested: Array, excluded: Array, outOfRange: Array, passed: Array}}
  * @throws {RangeError} `length` ≤ 0, неверные входы целей
  */
-export function sprayHits({ length, targets } = {}) {
+export function sprayHits(p = {}) {
+  const { length, targets } = optionalObject(p, "sprayHits"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   numGE(length, "length", 0);
   if (length <= 0) fail(`length — длина конуса > 0: ${length}`);
   if (!Array.isArray(targets)) fail("targets — массив целей в конусе");
@@ -219,7 +229,8 @@ export function sprayHits({ length, targets } = {}) {
  *   reason: 'noHits'|'noDamage'|null}}
  * @throws {RangeError} неверные входы костей/оружия; вторая замена за атаку (D-032); неоднозначная к5 приказа
  */
-export function resolveSprayDamage({ hits, baseDice, flat = 0, weapon, grants = {}, addSb = false, sb = 0, dos = 0, replaceIndex = null, replaceHitId, alreadyReplaced = false } = {}) {
+export function resolveSprayDamage(p = {}) {
+  const { hits, baseDice, flat = 0, weapon, grants = {}, addSb = false, sb = 0, dos = 0, replaceIndex = null, replaceHitId, alreadyReplaced = false } = optionalObject(p, "resolveSprayDamage"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!Array.isArray(hits)) fail("hits — массив задетых");
   if (!Array.isArray(baseDice)) fail("baseDice — массив натуральных граней общей кости/костей урона (к10)");
   baseDice.forEach((d, i) => face10(d, `baseDice[${i}]`));
@@ -272,7 +283,8 @@ export function resolveSprayDamage({ hits, baseDice, flat = 0, weapon, grants = 
  * @returns {{escaped: boolean, success: boolean}}
  * @throws {RangeError} неверные входы
  */
-export function areaEvasion({ exitDistance, agBonus, roll, target, constrained = false } = {}) {
+export function areaEvasion(p = {}) {
+  const { exitDistance, agBonus, roll, target, constrained = false } = optionalObject(p, "areaEvasion"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   numGE(exitDistance, "exitDistance", 0);
   numGE(agBonus, "agBonus", 0);
   numGE(target, "target", 0);
@@ -290,7 +302,8 @@ export function areaEvasion({ exitDistance, agBonus, roll, target, constrained =
  * @returns {{originDistance: number}}
  * @throws {RangeError} `chosen` вне `0 … sprayOriginMax`
  */
-export function sprayOrigin({ range, sprayOriginMax = 0, chosen = 0 } = {}) {
+export function sprayOrigin(p = {}) {
+  const { range, sprayOriginMax = 0, chosen = 0 } = optionalObject(p, "sprayOrigin"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   numGE(range, "range", 0);
   if (range <= 0) fail(`range — дистанция стрельбы > 0: ${range}`);
   numGE(sprayOriginMax, "sprayOriginMax", 0);
@@ -310,7 +323,8 @@ export function sprayOrigin({ range, sprayOriginMax = 0, chosen = 0 } = {}) {
  * @returns {{kind: 'smoke', centre, diameter: number, radius: number, rounds: number, blocksSensors: boolean}}
  * @throws {RangeError} `diameter`/`roll`/`weatherRounds` вне диапазонов
  */
-export function smokeCloud({ diameter, roll, weatherRounds = null, blocksSensors = false, centre = null } = {}) {
+export function smokeCloud(p = {}) {
+  const { diameter, roll, weatherRounds = null, blocksSensors = false, centre = null } = optionalObject(p, "smokeCloud"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   intGE(diameter, "diameter", 1);
   face10(roll, "roll");
   isBool(blocksSensors, "blocksSensors");
@@ -331,7 +345,8 @@ export function smokeCloud({ diameter, roll, weatherRounds = null, blocksSensors
  * @returns {{alive: boolean}}
  * @throws {RangeError} раунды не целые ≥ 1
  */
-export function smokeExpiry({ createdRound, createdInitiative, rounds, round, initiative } = {}) {
+export function smokeExpiry(p = {}) {
+  const { createdRound, createdInitiative, rounds, round, initiative } = optionalObject(p, "smokeExpiry"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   intGE(createdRound, "createdRound", 1);
   intGE(rounds, "rounds", 0);
   intGE(round, "round", 1);
@@ -349,7 +364,8 @@ export function smokeExpiry({ createdRound, createdInitiative, rounds, round, in
  * @returns {boolean} — цель `obscured` для этого наблюдателя
  * @throws {RangeError} флаги не boolean
  */
-export function smokeBlocks({ blocksSensors, thermalSight = false } = {}) {
+export function smokeBlocks(p = {}) {
+  const { blocksSensors, thermalSight = false } = optionalObject(p, "smokeBlocks"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   isBool(blocksSensors, "blocksSensors");
   isBool(thermalSight, "thermalSight");
   return blocksSensors ? true : !thermalSight;
@@ -365,7 +381,8 @@ export function smokeBlocks({ blocksSensors, thermalSight = false } = {}) {
  * @returns {{level: number}} 0 — поле не создаётся
  * @throws {RangeError} `roll` вне 1–10, `haywireMod` не целое
  */
-export function haywireRollLevel({ roll, haywireMod = 0 } = {}) {
+export function haywireRollLevel(p = {}) {
+  const { roll, haywireMod = 0 } = optionalObject(p, "haywireRollLevel"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   face10(roll, "roll");
   if (!Number.isInteger(haywireMod)) fail(`haywireMod должен быть целым: ${haywireMod}`);
   const r = roll + haywireMod;
@@ -381,7 +398,8 @@ export function haywireRollLevel({ roll, haywireMod = 0 } = {}) {
  * @returns {{kind: 'haywire', radius: number, level: number, createdRound: number}|null}
  * @throws {RangeError} неверные входы
  */
-export function haywireField({ radius, roll, haywireMod = 0, round = 1 } = {}) {
+export function haywireField(p = {}) {
+  const { radius, roll, haywireMod = 0, round = 1 } = optionalObject(p, "haywireField"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   intGE(radius, "radius", 1);
   intGE(round, "round", 1);
   const { level } = haywireRollLevel({ roll, haywireMod });
@@ -398,7 +416,8 @@ export function haywireField({ radius, roll, haywireMod = 0, round = 1 } = {}) {
  * @returns {number|null} ступень или `null`, если поля нет
  * @throws {RangeError} `fields` не массив
  */
-export function haywireLevelAt({ fields, round } = {}) {
+export function haywireLevelAt(p = {}) {
+  const { fields, round } = optionalObject(p, "haywireLevelAt"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!Array.isArray(fields)) fail("fields — массив полей, покрывающих точку");
   intGE(round, "round", 1);
   let best = 0;
@@ -426,7 +445,8 @@ export function haywireLevelAt({ fields, round } = {}) {
  *   physicalTestMod: number|null, mundaneMelee: boolean, fatiguePerRound: number}}
  * @throws {RangeError} `level` вне 0–3
  */
-export function haywireEffects({ level, tech = false, primitive = false, powerArmor = false, base = 0, cyborg = false } = {}) {
+export function haywireEffects(p = {}) {
+  const { level, tech = false, primitive = false, powerArmor = false, base = 0, cyborg = false } = optionalObject(p, "haywireEffects"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   intGE(level, "level", 0);
   if (level > 3) fail(`level вне 0–3: ${level}`);
   isBool(tech, "tech"); isBool(primitive, "primitive"); isBool(powerArmor, "powerArmor"); isBool(cyborg, "cyborg");
@@ -475,7 +495,8 @@ export function scatterModifier(traitBand) {
  *   pen: 0, sb: 0, blast: number}}
  * @throws {RangeError} `kg` не целое ≥ 1
  */
-export function demolitionCharge({ kg } = {}) {
+export function demolitionCharge(p = {}) {
+  const { kg } = optionalObject(p, "demolitionCharge"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   intGE(kg, "kg", 1);
   return { kind: "demolitionCharge", damage: { dice: { count: 3, sides: 10 }, flat: 2 * kg, type: "explosive" }, pen: 0, sb: 0, blast: 5 * kg };
 }
@@ -488,7 +509,8 @@ export function demolitionCharge({ kg } = {}) {
  * @returns {{ok: true}}
  * @throws {RangeError} `calledShot` у оружия с «Распыляющим» или «Взрывом»
  */
-export function calledShotCheck({ calledShot = false, weapon = {} } = {}) {
+export function calledShotCheck(p = {}) {
+  const { calledShot = false, weapon = {} } = optionalObject(p, "calledShotCheck"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   isBool(calledShot, "calledShot");
   if (!isObj(weapon)) fail("weapon — объект флагов особенностей {spray?, blast?}");
   if (calledShot && (weapon.spray === true || weapon.blast === true)) {

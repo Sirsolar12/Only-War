@@ -13,6 +13,7 @@
  */
 
 import { effectiveSurprised } from "./actions.mjs";
+import { optionalObject, optionalBool } from "./validate.mjs";
 
 const fail = (m) => { throw new RangeError(`${m} (OW-COMBAT-INITIATIVE)`); };
 const isStr = (v) => typeof v === "string" && v.length > 0;
@@ -72,6 +73,7 @@ function envAdjusted(agB, p) {
  * @throws {RangeError} `roll`/`roll2` вне 1–10, `agB`/`perB`/`intB` < 0, дубликат `source`, неверный `choose`
  */
 export function rollInitiative(p = {}) {
+  p = optionalObject(p, "rollInitiative"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   let roll = intGE(p.roll, "roll", 1);
   if (roll > 10) fail(`roll вне 1–10: ${roll}`);
   if (p.roll2 !== undefined) {
@@ -79,13 +81,13 @@ export function rollInitiative(p = {}) {
     if (r2 > 10) fail(`roll2 вне 1–10: ${r2}`);
     roll = Math.max(roll, r2); // [Ц13]
   }
-  if (p.fate === true) roll = 10; // [Ц12]
+  if (optionalBool(p.fate, "p.fate") === true) roll = 10; // [Ц12]; Q-263 (C-069): не boolean — RangeError
   const agB = intGE(p.agB, "agB", 0);
   const agBInit = envAdjusted(agB, p); // поправки среды — только к бонусу Ловкости (вывод п. 2)
   const candidates = { ag: agBInit };
   if (p.perB !== undefined) candidates.per = intGE(p.perB, "perB", 0);
   if (p.intB !== undefined) candidates.int = intGE(p.intB, "intB", 0);
-  const choose = p.choose ?? "max";
+  const choose = p.choose === undefined ? "max" : p.choose; // Q-263 (C-069): null — RangeError (не «max»)
   const bonusFrom = choose === "max"
     ? Object.keys(candidates).reduce((best, k) => (candidates[k] > candidates[best] ? k : best), "ag") // вывод п. 2: наибольший
     : choose;
@@ -131,6 +133,7 @@ function tieOrder(group, rng) {
  * @throws {RangeError} неверные участники; ничья с равным `agBInit` без `rng`
  */
 export function initiativeOrder(p = {}) {
+  p = optionalObject(p, "initiativeOrder"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!Array.isArray(p.actors)) fail(`actors должен быть массивом: ${p.actors}`);
   const actors = p.actors.map((a) => ({ ...assertActor(a) })); // копии — входные объекты не мутируются (Q-182 O1)
   const sorted = [...actors].sort((a, b) => b.init - a.init || b.agBInit - a.agBInit);
@@ -155,6 +158,7 @@ export function initiativeOrder(p = {}) {
  * @throws {RangeError} нет участника `id`, `delta` не целое, ничья без `rng`
  */
 export function adjustInitiative(p = {}) {
+  p = optionalObject(p, "adjustInitiative"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!Array.isArray(p.actors)) fail(`actors должен быть массивом: ${p.actors}`);
   const actors = p.actors.map((a) => ({ ...assertActor(a) })); // копии — входные объекты не мутируются (Q-182 O1)
   intGE(p.delta, "delta", -10000);
@@ -174,6 +178,7 @@ export function adjustInitiative(p = {}) {
  * @throws {RangeError} неверные входы; `round` < 1
  */
 export function addParticipant(p = {}) {
+  p = optionalObject(p, "addParticipant"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!Array.isArray(p.actors)) fail(`actors должен быть массивом: ${p.actors}`);
   const actors = [...p.actors.map(assertActor), assertActor(p.participant, p.actors.length)];
   intGE(p.round, "round", 1);
@@ -198,6 +203,7 @@ export function addParticipant(p = {}) {
  * @throws {RangeError} нет броска для участника, неверные входы
  */
 export function gmReinitiative(p = {}) {
+  p = optionalObject(p, "gmReinitiative"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!Array.isArray(p.actors)) fail(`actors должен быть массивом: ${p.actors}`);
   if (!isObj(p.rolls)) fail(`rolls должен быть объектом { [id]: бросок }: ${p.rolls}`);
   const inits = {};
@@ -210,7 +216,7 @@ export function gmReinitiative(p = {}) {
     return { id: a.id, init: res.init, agBInit: res.agBInit };
   });
   const res = initiativeOrder({ actors: enriched, rng: p.rng });
-  const surprised = p.surprised ?? [];
+  const surprised = p.surprised === undefined ? [] : p.surprised; // Q-263 (C-069): null — RangeError
   if (!Array.isArray(surprised) || !surprised.every(isStr)) fail(`surprised должен быть массивом id: ${surprised}`);
   return { inits, order: res.order, ids: res.ids, surpriseRoundNext: surprised.length > 0 }; // D-121
 }
@@ -231,6 +237,7 @@ export function gmReinitiative(p = {}) {
  * @throws {RangeError} `actors` не массив, `surprised` не boolean
  */
 export function surpriseRoundActors(p = {}) {
+  p = optionalObject(p, "surpriseRoundActors"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!Array.isArray(p.actors)) fail(`actors должен быть массивом: ${p.actors}`);
   const acts = [], skip = [];
   p.actors.forEach((a, i) => {
@@ -252,6 +259,7 @@ export function surpriseRoundActors(p = {}) {
  * @throws {RangeError} неверные входы
  */
 export function roomBreach(p = {}) {
+  p = optionalObject(p, "roomBreach"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (p.phase !== "beforeRolls" && p.phase !== "afterRolls") fail(`phase: ${p.phase} (beforeRolls | afterRolls)`);
   if (p.phase === "afterRolls") return { ok: false, code: "ORDER_NOT_ALLOWED" }; // [Ц23], кейс 19
   intGE(p.charInit, "charInit", -10000);
@@ -277,6 +285,7 @@ function assertActor2(e, i) {
  * @throws {RangeError} `effects` не массив; элемент `effects` — не объект (Q-182 O3, как в остальном модуле)
  */
 export function endOfRound(p = {}) {
+  p = optionalObject(p, "endOfRound"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!Array.isArray(p.effects)) fail(`effects должен быть массивом: ${p.effects}`);
   p.effects.forEach((e, i) => { if (!isObj(e)) fail(`effects[${i}] должен быть объектом { expire?: string, … }`); });
   const expired = p.effects.filter((e) => e.expire === "endOfRound");
@@ -291,9 +300,12 @@ export function endOfRound(p = {}) {
  * @throws {RangeError} `rider` без id/init
  */
 export function riderAndMount(p = {}) {
+  p = optionalObject(p, "riderAndMount"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!isObj(p.rider) || !isStr(p.rider.id)) fail("rider должен быть { id, init, agBInit? }");
   intGE(p.rider.init, "rider.init", -10000);
   const rider = p.rider;
-  const mount = { id: p.mountId ?? `${rider.id}-mount`, init: rider.init, ...(rider.agBInit !== undefined ? { agBInit: rider.agBInit } : {}) };
+  const mountId = p.mountId === undefined ? `${rider.id}-mount` : p.mountId; // Q-263 (C-069): null — RangeError, не «умолчание»
+  if (!isStr(mountId)) fail(`mountId: ${mountId} — непустая строка`);
+  const mount = { id: mountId, init: rider.init, ...(rider.agBInit !== undefined ? { agBInit: rider.agBInit } : {}) };
   return { rider, mount }; // [Ц25]
 }

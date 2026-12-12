@@ -13,6 +13,9 @@ import { critRowEffects } from "./crit-rows.mjs";
 import { ignite } from "./fire.mjs";
 import { FATIGUE_PENALTY } from "./fatigue.mjs";
 
+import { optionalObject, optionalArray, optionalBool } from "./validate.mjs";
+
+const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v); // Q-263 (C-069)
 const fail = (m) => { throw new RangeError(`${m} (OW-COMBAT-QUALITY-ONHIT)`); };
 const isBool = (v, name) => { if (typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`); return v; };
 const isInt = (v, name, min = 0, max = Infinity) => {
@@ -20,8 +23,8 @@ const isInt = (v, name, min = 0, max = Infinity) => {
   return v;
 };
 const modValues = (mods, name = "mods") => {
-  if (mods === undefined || mods === null) return [];
-  if (!Array.isArray(mods)) fail(`${name} — массив { quality, value }`);
+  if (mods === undefined) return [];
+  if (!Array.isArray(mods)) fail(`${name} — массив { quality, value }`); // Q-263 (C-069): null — RangeError
   return mods.map((m, i) => {
     if (!m || typeof m !== "object" || Array.isArray(m)) fail(`${name}[${i}] должен быть { quality, value }`);
     if (typeof m.quality !== "string" || m.quality.length === 0) fail(`${name}[${i}].quality: ${m.quality}`);
@@ -52,6 +55,7 @@ const CRIPPLE_DURATION = Object.freeze({ firstOf: ["endOfCombat", "untilHealed"]
  * @throws {RangeError} `landed` не boolean; флаги ARMOUR заданы не обоими `boolean`; зона неизвестна
  */
 export function hitFlag(p = {}) {
+  p = optionalObject(p, "hitFlag"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   isBool(p.landed, "landed");
   const hasArmourFlags = p.cancelled !== undefined || p.stoppedByCover !== undefined;
   if (hasArmourFlags) {
@@ -77,6 +81,7 @@ export function hitFlag(p = {}) {
  * @throws {RangeError} `x`/`received` не целые, зона неизвестна
  */
 export function applyCrippled(p = {}) {
+  p = optionalObject(p, "applyCrippled"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   isBool(p.hit, "hit");
   const received = p.hit ? isInt(p.received, "received", 0) : 0; // D-135: у не-hit received не читается
   const x = isInt(p.x, "x", 0);
@@ -103,6 +108,7 @@ const ACTION_COST = { half: 1, full: 2, free: 0, reaction: 0 };
  * @throws {RangeError} тип действия неизвестен
  */
 export function crippleTrigger(p = {}) {
+  p = optionalObject(p, "crippleTrigger"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   const c = p.crippled;
   if (!c) return { triggered: false };
   if (!Array.isArray(p.actions)) fail("actions — массив действий хода");
@@ -128,6 +134,7 @@ export function crippleTrigger(p = {}) {
  * @throws {RangeError} раны/зона/шаги 1а–1б не по контракту
  */
 export function applyWoundsDamage(p = {}) {
+  p = optionalObject(p, "applyWoundsDamage"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   isInt(p.amount, "amount", 0);
   if (p.zone !== undefined && !ZONES.has(p.zone)) fail(`неизвестная зона: ${p.zone}`);
   return resolveHitDamage({ wounds: p.wounds, n: p.amount, attack: { kind: "other", damageType: p.damageType ?? null, zone: p.zone }, target: p.target });
@@ -146,12 +153,13 @@ export function applyWoundsDamage(p = {}) {
  * @throws {RangeError} вход не по контракту
  */
 export function toxicHit(p = {}) {
+  p = optionalObject(p, "toxicHit"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   isBool(p.hit, "hit");
   const received = p.hit ? isInt(p.received, "received", 0) : 0; // D-135: у не-hit received не читается
   const x = isInt(p.x, "x", 0);
   if (p.zone !== undefined && !ZONES.has(p.zone)) fail(`неизвестная зона: ${p.zone}`);
   if (!p.hit || received < 1) return { applied: false }; // [Ц2]: только попадание с полученным уроном ≥ 1 (D-133, D-134 «в»)
-  if ((p.immune ?? []).includes("toxin")) return { applied: false, immune: true }; // [Ц11] «Демоническое»
+  if (optionalArray(p.immune, "p.immune").includes("toxin")) return { applied: false, immune: true }; // [Ц11] «Демоническое» // Q-263 (C-069): immune null — RangeError, отсутствие — []
   const target = testTarget(p.t, [-10 * x, ...modValues(p.mods)]).target;
   const test = resolveRolledTest(p.roll, target);
   if (test.success) return { applied: true, test: { target, success: true, dos: test.dos, dof: 0 } };
@@ -184,9 +192,10 @@ export function toxicHit(p = {}) {
  * @throws {RangeError} `orderRoll` не целое 1–10 при выполненных условиях
  */
 export function orderDie(p = {}) {
+  p = optionalObject(p, "orderDie"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   isBool(p.landed, "landed");
   const ok = p.landed === true && p.source === "weapon" && p.flame === true
-    && p.target?.burning != null && p.target?.flameOrder === true;
+    && p.target !== undefined && isObj(p.target) && p.target.burning != null && p.target.flameOrder === true; // Q-263 (C-069): target — запись
   if (!ok) return null;
   return { raw: isInt(p.orderRoll, "orderRoll", 1, 10) };
 }
@@ -203,12 +212,13 @@ export function orderDie(p = {}) {
  * @throws {RangeError} вход не по контракту; `vehicle` — ветвь техники не здесь
  */
 export function flameIgnite(p = {}) {
-  if (p.vehicle === true) fail("цель — техника: ветвь vehicleFireTest [Ц4]");
+  p = optionalObject(p, "flameIgnite"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
+  if (optionalBool(p.vehicle, "p.vehicle") === true) fail("цель — техника: ветвь vehicleFireTest [Ц4]"); // Q-263 (C-069): не boolean — RangeError
   isBool(p.hit, "hit");
   if (p.flame !== true) return { applied: false, burning: p.burning ?? null };
   if (!p.hit) return { applied: false, burning: p.burning ?? null }; // п. 0: пост-уронные по `hit`
   const target = testTarget(p.t, [0, ...modValues(p.mods)]).target; // «Средний (+0)» + моды владельцев
-  const auto = p.autoIgnite === true;
+  const auto = optionalBool(p.autoIgnite, "p.autoIgnite") === true; // Q-263 (C-069): не boolean — RangeError
   const test = auto ? null : resolveRolledTest(p.roll, target);
   const res = ignite({
     burning: p.burning ?? null,
@@ -235,6 +245,7 @@ export function flameIgnite(p = {}) {
  * @throws {RangeError} `armourFacing` не целое
  */
 export function vehicleFireTest(p = {}) {
+  p = optionalObject(p, "vehicleFireTest"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   isBool(p.hit, "hit");
   if (p.flame !== true || !p.hit) return { applied: false };
   return { vehicleFireTest: { bonus: isInt(p.armourFacing, "armourFacing", -10000, 10000) } }; // [Ц4]
@@ -253,8 +264,9 @@ export function vehicleFireTest(p = {}) {
  * @throws {RangeError} `breathing` вне множества, качество не `good`/`best`
  */
 export function hallucProtection(p = {}) {
-  const b = p.breathing ?? "none";
-  const gas = p.hitGas === true;
+  p = optionalObject(p, "hallucProtection"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
+  const b = p.breathing === undefined ? "none" : p.breathing; // Q-263 (C-069): null — RangeError (enum ниже)
+  const gas = optionalBool(p.hitGas, "p.hitGas") === true; // Q-263 (C-069): не boolean — RangeError
   if (b === "none") return { bonus: 0, reroll: false };
   if (b === "respirator") {
     if (p.quality !== undefined && !["good", "best"].includes(p.quality)) fail(`breathing.quality: ${p.quality} (good | best)`);
@@ -286,10 +298,11 @@ const COMPLUSION_ROWS = Object.freeze({
  * @throws {RangeError} вход не по контракту
  */
 export function hallucinogenicHit(p = {}) {
+  p = optionalObject(p, "hallucinogenicHit"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   isBool(p.hit, "hit");
   const x = isInt(p.x, "x", 0);
   if (!p.hit) return { applied: false };
-  if ((p.immune ?? []).includes("hallucinogen")) return { applied: false, immune: true };
+  if (optionalArray(p.immune, "p.immune").includes("hallucinogen")) return { applied: false, immune: true }; // Q-263 (C-069): immune null — RangeError, отсутствие — []
   const protection = hallucProtection(p);
   const target = testTarget(p.t, [-10 * x, protection.bonus, ...modValues(p.mods)]).target;
   let test = resolveRolledTest(p.roll, target);
@@ -314,7 +327,7 @@ export function hallucinogenicHit(p = {}) {
   const instance = { kind: "hallucination", id, row, duration: { rounds }, source: "weapon" };
   const out = { applied: true, test: { target, success: false, dos: 0, dof }, protection, row, duration: { rounds }, instance, ...(rerolled ? { rerolled: true } : {}) };
   if (row === 1 || row === 2) { // привязанное оглушение (ревью Q-104/Q-113)
-    if (!(p.immune ?? []).includes("stun")) out.stun = { kind: "stun", id: `${id}-stun`, duration: { linked: id }, source: "hallucination" };
+    if (!optionalArray(p.immune, "p.immune").includes("stun")) out.stun = { kind: "stun", id: `${id}-stun`, duration: { linked: id }, source: "hallucination" }; // Q-263 (C-069): immune null — RangeError, отсутствие — []
   }
   if (row === 2) out.dropItem = true; // роняет всё, что держит
   if (COMPLUSION_ROWS[row] !== undefined) out.compulsion = COMPLUSION_ROWS[row];
@@ -337,13 +350,14 @@ export function hallucinogenicHit(p = {}) {
  * @throws {RangeError} вход не по контракту
  */
 export function concussiveHit(p = {}) {
+  p = optionalObject(p, "concussiveHit"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   isBool(p.hit, "hit");
   const dealt = isInt(p.dealt, "dealt", 0);
   const sb = isInt(p.sb, "sb", -10000, 10000);
   const x = isInt(p.x, "x", 0);
   if (!p.hit) return { applied: false, prone: false };
   const prone = dealt > sb; // «получает количество урона» > итогового БС — сбит с ног (вывод п. 6)
-  if ((p.immune ?? []).includes("stun")) return { applied: true, prone, noTest: true }; // [Ц12]
+  if (optionalArray(p.immune, "p.immune").includes("stun")) return { applied: true, prone, noTest: true }; // [Ц12] // Q-263 (C-069): immune null — RangeError, отсутствие — []
   const target = testTarget(p.t, [-10 * x, ...modValues(p.mods)]).target;
   const test = resolveRolledTest(p.roll, target);
   const out = { applied: true, prone, test: { target, success: test.success, dos: test.dos, dof: test.dof } };
@@ -362,10 +376,11 @@ export function concussiveHit(p = {}) {
  * @throws {RangeError} вход не по контракту
  */
 export function shockingHit(p = {}) {
+  p = optionalObject(p, "shockingHit"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   isBool(p.hit, "hit");
   const received = p.hit ? isInt(p.received, "received", 0) : 0; // D-135: у не-hit received не читается
   if (!p.hit || received < 1) return { applied: false }; // [Ц7]: только при полученном уроне ≥ 1 (D-133)
-  if ((p.immune ?? []).includes("stun")) return { applied: false, immune: true }; // [Ц12]
+  if (optionalArray(p.immune, "p.immune").includes("stun")) return { applied: false, immune: true }; // [Ц12] // Q-263 (C-069): immune null — RangeError, отсутствие — []
   const target = testTarget(p.t, [0, ...modValues(p.mods)]).target;
   const test = resolveRolledTest(p.roll, target);
   const out = { applied: true, test: { target, success: test.success, dos: test.dos, dof: test.dof } };
@@ -386,10 +401,11 @@ export function shockingHit(p = {}) {
  * @throws {RangeError} вход не по контракту
  */
 export function snareHit(p = {}) {
+  p = optionalObject(p, "snareHit"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   isBool(p.hit, "hit");
   const x = isInt(p.x, "x", 0);
   if (!p.hit) return { applied: false, immobilised: p.existingImmobilised ?? null };
-  if ((p.immune ?? []).includes("snare")) return { applied: false, immune: true, immobilised: p.existingImmobilised ?? null };
+  if (optionalArray(p.immune, "p.immune").includes("snare")) return { applied: false, immune: true, immobilised: p.existingImmobilised ?? null }; // Q-263 (C-069): immune null — RangeError, отсутствие — []
   const target = testTarget(p.ag, [-10 * x, ...modValues(p.mods)]).target;
   const test = resolveRolledTest(p.roll, target);
   if (test.success) return { applied: true, test: { target, success: true, dos: test.dos, dof: 0 }, immobilised: p.existingImmobilised ?? null };
@@ -411,6 +427,7 @@ export function snareHit(p = {}) {
  * @throws {RangeError} второй попытки за ход нет; вид теста вне `str|ag`
  */
 export function snareEscape(p = {}) {
+  p = optionalObject(p, "snareEscape"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (isInt(p.attemptsThisTurn ?? 0, "attemptsThisTurn", 0) >= 1) fail("попытка освободиться — полное действие, одна за ход (D-098 «г»)");
   if (p.attempt !== "str" && p.attempt !== "ag") fail(`attempt: ${p.attempt} (str | ag)`);
   const im = p.immobilised;
@@ -430,6 +447,7 @@ export function snareEscape(p = {}) {
  * @throws {RangeError} действие — не попытка освободиться
  */
 export function snareTurnAction(p = {}) {
+  p = optionalObject(p, "snareTurnAction"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!p.immobilised) return { ok: true };
   if (p.action !== "escapeAttempt") fail(`обездвиженному разрешены только попытки освободиться, получено: ${p.action} [Ц8]`);
   return { ok: true };
@@ -447,6 +465,7 @@ export function snareTurnAction(p = {}) {
  * @throws {RangeError} `tb`/`demonic` не целые
  */
 export function holyTb(p = {}) {
+  p = optionalObject(p, "holyTb"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   const tb = isInt(p.tb, "tb", -10000, 10000);
   const demonic = isInt(p.demonic ?? 0, "demonic", 0);
   return { tb: p.sanctified === true ? tb : tb + demonic }; // [Ц11]: прибавка не применяется
@@ -490,6 +509,7 @@ const isDeathEffect = (e) => e?.kind === "death";
  * @throws {RangeError} вход не по контракту
  */
 export function applyOnHit(ctx = {}) {
+  ctx = optionalObject(ctx, "applyOnHit"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   const hit = typeof ctx.hit === "boolean" ? ctx.hit : hitFlag(ctx);
   const out = { hit };
   if (!hit) return out; // пп. 2–8 по не-hit не срабатывают (ревью Q-160)

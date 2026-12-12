@@ -4,6 +4,7 @@
  */
 
 import { splitDamage, commitDamage, assertWounds } from "./wounds.mjs";
+import { optionalObject, optionalArray, optionalBool, requireObject } from "./validate.mjs";
 
 const int = (v, name, min = 0) => {
   if (!Number.isInteger(v) || v < min) throw new RangeError(`${name} должен быть целым ≥ ${min}: ${v}`);
@@ -29,18 +30,22 @@ const ATTACK_KINDS = new Set(["melee", "ranged", "other"]);
  * @returns {number} `critAdded`
  * @throws {RangeError} неверные данные
  */
-export function critIncrement({ overflow, attack, attacker = {}, target = {} }) {
+export function critIncrement(p) {
+  const { overflow } = optionalObject(p, "critIncrement"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
+  const attack = optionalObject(p?.attack, "p.attack"); // Q-263 (C-069): null/массив — RangeError
+  const attacker = optionalObject(p?.attacker, "p.attacker"); // Q-263 (C-069): null/массив — RangeError, отсутствие — {}
+  const target = optionalObject(p?.target, "p.target"); // Q-263 (C-069)
   int(overflow, "overflow");
-  if (!attack || !ATTACK_KINDS.has(attack.kind)) throw new RangeError(`attack.kind должен быть melee | ranged | other: ${attack?.kind}`);
-  const talents = new Set(attacker.talents ?? []);
+  if (!ATTACK_KINDS.has(attack.kind)) throw new RangeError(`attack.kind должен быть melee | ranged | other: ${attack?.kind}`);
+  const talents = new Set(optionalArray(attacker.talents, "attacker.talents")); // Q-263 (C-069): null/запись — RangeError, отсутствие — []
   if (overflow === 0) return 0;
   let x = overflow;
   if (talents.has("crackShot") && attack.kind === "ranged") x += 2;
   if (talents.has("cripplingStrike") && attack.kind === "melee") x += 2;
-  if (talents.has("streetFighting") && attack.kind === "melee" && attack.streetFightingWeapon) {
+  if (talents.has("streetFighting") && attack.kind === "melee" && optionalBool(attack.streetFightingWeapon, "attack.streetFightingWeapon")) { // Q-263 (C-069): не boolean — RangeError
     x += Math.ceil(int(attacker.wsBonus, "wsBonus") / 2);
   }
-  if (target.trueGrit) x = Math.max(1, x - int(target.tb, "tb"));
+  if (optionalBool(target.trueGrit, "target.trueGrit")) x = Math.max(1, x - int(target.tb, "tb")); // Q-263 (C-069): не boolean — RangeError
   return x;
 }
 
@@ -66,7 +71,8 @@ const TABLES = {
  * @returns {{tableId: string, row: number}}
  * @throws {RangeError} нет зоны, неизвестный тип, `total < 1`
  */
-export function critTable({ damageType = null, zone, total, table }) {
+export function critTable(p) {
+  const { damageType = null, zone, total, table } = optionalObject(p, "critTable"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   int(total, "total", 1);
   const row = Math.min(total, 10);
   if (table !== undefined) {
@@ -109,7 +115,11 @@ export function critTable({ damageType = null, zone, total, table }) {
  *   D-134 «в»); `absorbed`/`tempWoundsLeft` — поглощение временными ранами (шаг 1б);
  *   `firstDamageGuardUsed: true` — только когда медальон сработал
  */
-export function resolveHitDamage({ wounds, n, attack, attacker = {}, target = {}, dutyBeyondReason = false }) {
+export function resolveHitDamage(p) {
+  const { wounds, n, attack, dutyBeyondReason = false } = optionalObject(p, "resolveHitDamage"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
+  const attacker = optionalObject(p?.attacker, "p.attacker"); // Q-263 (C-069)
+  const target = optionalObject(p?.target, "p.target"); // Q-263 (C-069)
+  requireObject(attack, "p.attack"); // Q-263 (C-069): null/массив — RangeError
   assertWounds(wounds);
   // шаг 1а — «Багряный медальон» (D-132, B-041): первый урон за бой −1 до минимума 0; при n = 0 не срабатывает.
   // Действует на любой урон ранам, записываемый конвейером: при «Долге превыше рассудка» записи нет — не срабатывает

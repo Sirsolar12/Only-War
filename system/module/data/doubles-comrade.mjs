@@ -12,6 +12,7 @@
 import { resolveRolledTest } from "../dice/auto.mjs";
 import { reverseRoll, zoneForNumber } from "./hit-location.mjs";
 import { burstZones } from "./burst-hits.mjs";
+import { optionalObject } from "./validate.mjs";
 
 const COMRADE_STATES = new Set(["healthy", "wounded", "dead"]);
 
@@ -90,11 +91,11 @@ export function isDouble(roll) {
  *   полей, `totalHits` не целое ≥ 1, rng не функция (при выборе) или вне [0, 1)
  */
 export function resolveDouble(ctx = {}) {
-  if (!ctx || typeof ctx !== "object" || Array.isArray(ctx)) throw new RangeError("ctx должен быть объектом { roll, target, comrades?, totalHits?, rng? }");
+  ctx = optionalObject(ctx, "resolveDouble"); // Q-263 (C-069): null/массив — RangeError
   const { roll, target, rng } = ctx;
   const totalHits = ctx.totalHits ?? 1;
   if (!Number.isInteger(totalHits) || totalHits < 1) throw new RangeError(`totalHits должен быть целым ≥ 1: ${totalHits}`);
-  const comrades = ctx.comrades ?? [];
+  const comrades = ctx.comrades === undefined ? [] : ctx.comrades; // Q-263 (C-069): null — RangeError
   if (!Array.isArray(comrades)) throw new RangeError(`comrades должен быть массивом: ${comrades}`);
   comrades.forEach((c, i) => comradeBools(c, i));
   const test = resolveRolledTest(roll, target);
@@ -144,7 +145,8 @@ export function resolveDouble(ctx = {}) {
  * @returns {'healthy'|'wounded'|'dead'} новое состояние
  * @throws {RangeError} состояние вне трёх известных, gmInstantKill не boolean
  */
-export function applyComradeHit(state, { gmInstantKill = false } = {}) {
+export function applyComradeHit(state, o = {}) {
+  const { gmInstantKill = false } = optionalObject(o, "applyComradeHit.opts"); // Q-263 (C-069): null/массив — RangeError
   if (!COMRADE_STATES.has(state)) throw new RangeError(`состояние товарища: ${state} (healthy | wounded | dead)`);
   if (typeof gmInstantKill !== "boolean") throw new RangeError(`gmInstantKill должен быть boolean: ${gmInstantKill}`);
   if (gmInstantKill === true) return "dead"; // [Ц7]
@@ -167,7 +169,7 @@ export function applyComradeHit(state, { gmInstantKill = false } = {}) {
  * @throws {RangeError} `comrades` не массив или элемент без любого из трёх полей
  */
 export function blastComrades(opts = {}) {
-  if (!opts || typeof opts !== "object" || Array.isArray(opts)) throw new RangeError("opts должен быть объектом { comrades }");
+  opts = optionalObject(opts, "blastComrades"); // Q-263 (C-069): null/массив — RangeError
   const { comrades } = opts;
   if (!Array.isArray(comrades)) throw new RangeError(`comrades должен быть массивом: ${comrades}`);
   const hitIndexes = [];

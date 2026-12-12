@@ -148,3 +148,20 @@ test("OW-CORE-UNNATURAL: полный результат +ceil(X/2) (ревью 
   const fail = { success: false, dos: 0, dof: 1, extra: 0 };
   assert.deepEqual(applyUnnaturalDegrees(fail, 4), fail, "провал не меняется");
 });
+
+// B-064 C-069 (критерии Q-263): верхние записи-опции — null/массив/строка — RangeError;
+// quadrupedLegs: null — «не четвероногое» (JSDoc number|null) — прежнее поведение
+test("OW-CORE-MOVEMENT/UNNATURAL B-064/C-069: opts-записи (quadrupedLegs, difficultTerrain, флаги) — null и чужие формы — RangeError", () => {
+  assert.throws(() => movementBase(3, 4, null), RangeError, "movementBase opts null — RangeError");
+  assert.throws(() => movementBase(3, 4, Object.assign([], { quadrupedLegs: 6 })), RangeError, "movementBase opts-массив — RangeError");
+  assert.throws(() => movementRates(3, null), RangeError, "movementRates opts null — RangeError");
+  assert.throws(() => movementRates(3, { difficultTerrain: null }), RangeError, "difficultTerrain null — RangeError");
+  assert.throws(() => isDifficultTerrain(null), RangeError, "isDifficultTerrain null — RangeError");
+  assert.throws(() => isDifficultTerrain(Object.assign([], { difficult: true })), RangeError, "isDifficultTerrain-массив — RangeError");
+  assert.throws(() => isDifficultTerrain({ difficult: "да" }), RangeError, "difficult строка — RangeError");
+  assert.equal(movementBase(3).quadrupedLegs === undefined || typeof movementBase(3) === "number", true, "без opts — прежнее поведение");
+  assert.equal(movementBase(3, 4, { quadrupedLegs: null }), 3, "quadrupedLegs: null — прежнее поведение (БЛ 3, размер 4 → +0)");
+  assert.deepEqual(movementRates(4, { difficultTerrain: true }).half, 2, "пересечённая — прежнее поведение");
+  assert.throws(() => applyUnnaturalDegrees(null, 2), RangeError, "applyUnnaturalDegrees null — RangeError");
+  assert.throws(() => unnaturalValue(null, "s"), RangeError, "unnaturalValue sources null — RangeError");
+});

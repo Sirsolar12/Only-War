@@ -13,6 +13,8 @@
  * тот же сектор схемы (`scatterDirection`, D-119).
  */
 
+import { optionalObject, optionalArray, optionalBool } from "./validate.mjs";
+
 const fail = (m) => { throw new RangeError(`${m} (OW-COMBAT-QUALITY-INDIRECT)`); };
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const isStr = (v) => typeof v === "string" && v.length > 0;
@@ -67,7 +69,8 @@ export const SCATTER_DIAGRAM = Object.freeze([
  * @returns {number|null} рейтинг X или `null` — обычная стрельба [Ц9]
  * @throws {RangeError} `profile` не объект, `id` не строка, `indirect` — число < 1
  */
-export function indirectRating({ profile } = {}) {
+export function indirectRating(p = {}) {
+  const { profile } = optionalObject(p, "indirectRating"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!isObj(profile)) fail("profile должен быть объектом { id, indirect }");
   const ind = profile.indirect;
   if (ind === undefined || ind === null || ind === false) return null; // [Ц9]: без особенности — обычная стрельба
@@ -111,12 +114,14 @@ export function indirectRating({ profile } = {}) {
  * @throws {RangeError} `action`/флаги неверны, элемент `gmPenalties` без `source`/`value`
  */
 export function indirectAttack(p = {}) {
+  p = optionalObject(p, "indirectAttack"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   const { action, seesTarget, gmPenalties = [] } = p;
   if (!isStr(action)) fail(`action: ${action}`);
   isBool(seesTarget, "seesTarget");
-  isBool(p.comradeAssist ?? false, "comradeAssist");
-  isBool(p.bombardier ?? false, "bombardier");
-  isBool(p.targeter ?? false, "targeter");
+  optionalBool(p.knownLocation, "knownLocation"); // Q-263 (C-069): не boolean — RangeError
+  optionalBool(p.comradeAssist, "comradeAssist"); // Q-263 (C-069): null/строка — RangeError
+  optionalBool(p.bombardier, "bombardier");
+  optionalBool(p.targeter, "targeter");
   if (!Array.isArray(gmPenalties)) fail(`gmPenalties должен быть массивом: ${gmPenalties}`);
   const mods = [];
   const isShot = INDIRECT_SHOT_ACTIONS.has(action); // suppressingFire/calledShot — D-127 «л»
@@ -179,7 +184,9 @@ function shifted(roll, bsBonus) {
  * @throws {RangeError} длины массивов не совпадают, грани/выбор вне диапазонов, `bsBonus` < 0
  */
 export function shiftHits(p = {}) {
+  p = optionalObject(p, "shiftHits"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   const { hitList, bsBonus, rolls, bombardierRolls = null, chosen = [] } = p;
+  const chosenList = optionalArray(chosen, "p.chosen"); // Q-263 (C-069): null/запись — RangeError
   if (!Array.isArray(hitList)) fail(`hitList должен быть массивом: ${hitList}`);
   intGE(bsBonus, "bsBonus", 0);
   if (!Array.isArray(rolls)) fail(`rolls должен быть массивом граней к10: ${rolls}`);
@@ -196,9 +203,9 @@ export function shiftHits(p = {}) {
     const base = { kind: "hit", hitId: h.hitId, from: h.aimPoint };
     if (bombardierRolls !== null) {
       const pair = bombardierRolls[i].map((r) => shifted(r, bsBonus));
-      if (chosen[i] === undefined) return { ...base, options: pair, pending: true }; // выбор игрока [Ц8]
-      if (chosen[i] !== 0 && chosen[i] !== 1) fail(`chosen[${i}]: ${chosen[i]} (0 | 1)`);
-      return { ...base, ...pair[chosen[i]], options: pair, chosen: chosen[i] };
+      if (chosenList[i] === undefined) return { ...base, options: pair, pending: true }; // выбор игрока [Ц8]
+      if (chosenList[i] !== 0 && chosenList[i] !== 1) fail(`chosen[${i}]: ${chosenList[i]} (0 | 1)`);
+      return { ...base, ...pair[chosenList[i]], options: pair, chosen: chosenList[i] };
     }
     return { ...base, ...shifted(rolls[i], bsBonus) };
   });
@@ -227,7 +234,9 @@ export function shiftHits(p = {}) {
  * @throws {RangeError} `indirect` < 1, длины не совпадают, грани вне диапазонов
  */
 export function missImpacts(p = {}) {
+  p = optionalObject(p, "missImpacts"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   const { indirect, misses, primaryAim, comradeAssist = false, directionRolls, distanceRolls, bombardierRolls = null, chosen = [] } = p;
+  const chosenList = optionalArray(chosen, "p.chosen"); // Q-263 (C-069): null/запись — RangeError
   intGE(indirect, "indirect", 1);
   intGE(misses, "misses", 0);
   if (primaryAim === undefined || primaryAim === null) fail("primaryAim обязателен (промахи смещаются от него, п. 3)");
@@ -262,9 +271,9 @@ export function missImpacts(p = {}) {
         ...scatterDirection(d),
         distance: distFaces(b.distanceRolls[k], `bombardierRolls[${i}].distanceRolls[${k}]`),
       }));
-      if (chosen[i] === undefined) { impacts.push({ ...base, options, pending: true }); continue; } // выбор игрока [Ц8]
-      if (chosen[i] !== 0 && chosen[i] !== 1) fail(`chosen[${i}]: ${chosen[i]} (0 | 1)`);
-      impacts.push({ ...base, ...options[chosen[i]], options, chosen: chosen[i] });
+      if (chosenList[i] === undefined) { impacts.push({ ...base, options, pending: true }); continue; } // выбор игрока [Ц8]
+      if (chosenList[i] !== 0 && chosenList[i] !== 1) fail(`chosen[${i}]: ${chosenList[i]} (0 | 1)`);
+      impacts.push({ ...base, ...options[chosenList[i]], options, chosen: chosenList[i] });
       continue;
     }
     impacts.push({ ...base, ...scatterDirection(directionRolls[i]), distance: distFaces(distanceRolls[i], `distanceRolls[${i}]`) });
@@ -297,6 +306,7 @@ function isJammed(jam) {
  * @throws {RangeError} неверные входы (как у `shiftHits`/`missImpacts`), `shotsFired` < 0
  */
 export function scatterImpacts(p = {}) {
+  p = optionalObject(p, "scatterImpacts"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   const { jam = null, shotsFired, hitList, primaryAim, indirect, bsBonus, comradeAssist = false,
     hitRolls, missDirectionRolls, missDistanceRolls,
     bombardierHitRolls = null, bombardierMissRolls = null, chosenHit = [], chosenMiss = [] } = p;

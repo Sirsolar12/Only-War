@@ -227,3 +227,26 @@ test("OW-COMBAT-QUALITY-DAMAGE: кейс 24 и ошибки данных п. 0 (
   assert.throws(() => hit({ rolls: [1], accurate: true, aimApplied: true, dos: 2, accurateRolls: [1], sourceSet: { pool: "accurate", index: 1 } }),
     RangeError, "index вне доп. костей «Точного»");
 });
+
+// B-064 C-068 (критерии Q-263): верхние записи и поля — null/чужие формы — RangeError;
+// felling/proven/primitive: null — «рейтинга нет» (выход reduceQualities) — прежнее поведение
+test("OW-COMBAT-QUALITY-DAMAGE B-064/C-068: верхние записи, profile/rolls/accurateRolls/sourceSet/orderDie — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { proven: [3] }), "sources", 7]) {
+    assert.throws(() => reduceQualities(bad), RangeError, `reduceQualities ${String(typeof bad)} — RangeError`);
+    assert.throws(() => accurateTestModifiers(bad), RangeError, `accurateTestModifiers ${String(typeof bad)} — RangeError`);
+    assert.throws(() => accurateBonusCount(bad), RangeError, `accurateBonusCount ${String(typeof bad)} — RangeError`);
+    assert.throws(() => resolveHit(bad), RangeError, `resolveHit ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => replacementTarget(null, 0), RangeError, "replacementTarget hit null — RangeError");
+  assert.throws(() => replacementTarget(Object.assign([], { pools: [], values: [] }), 0), RangeError, "replacementTarget hit-массив — RangeError");
+  assert.throws(() => resolveHit({ profile: null, rolls: [5] }), (e) => e instanceof RangeError && e.message.includes("ctx.profile должен быть"), "profile null — RangeError формы (мутация «вернуть ?? {}» даёт другой отказ — падает)");
+  assert.throws(() => resolveHit({ profile: { n: 1, s: 10 }, rolls: [5], tearingExtra: null }), RangeError, "tearingExtra null — RangeError");
+  assert.throws(() => resolveHit({ profile: { n: 1, s: 10 }, rolls: [5], accurateRolls: null, accurate: true, ranged: true, aimApplied: true, mode: "single", hit: true, dos: 4 }), RangeError, "accurateRolls null — RangeError");
+  assert.throws(() => resolveHit({ profile: { n: 1, s: 10 }, rolls: [5], sourceSet: null }), RangeError, "sourceSet null — RangeError");
+  assert.throws(() => resolveHit({ profile: { n: 1, s: 10 }, rolls: [5], orderDie: null }), RangeError, "orderDie null — RangeError");
+  assert.throws(() => reduceQualities({ proven: null }), RangeError, "sources.proven null — RangeError (мутация «вернуть ?? []» падает)");
+  const hit = resolveHit({ profile: { n: 1, s: 10 }, rolls: [7], ranged: false, aimApplied: false, hit: true, mode: "single", t: 4 });
+  assert.deepEqual(replacementTarget(hit, 0), { pool: "weapon", index: 0 }, "корректный вход — прежнее поведение");
+  assert.deepEqual(reduceQualities({}), { proven: null, primitive: null, felling: null }, "пустые источники — прежнее поведение (null = «рейтинга нет» на выходе)");
+  assert.deepEqual(reduceQualities({ proven: [2, 5] }).proven, 5, "сведение источников — прежнее поведение");
+});

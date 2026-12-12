@@ -406,3 +406,18 @@ test("OW-COMBAT-TWO-WEAPON кейс 26: ошибки данных — RangeError
     attackerEngaged: false,
   }), RangeError, "нет distanceBetweenTargets у двух дистанционных атак по разным целям");
 });
+
+// B-064 C-068 (критерии Q-263): верхние записи и стороны атаки — null/декорированный массив — RangeError
+test("OW-COMBAT-TWO-WEAPON B-064/C-068: wielder-массив, attack-сторона-массив, ctx null — RangeError", () => {
+  const w = { dominantHand: "right", talents: { twoWeaponMelee: true } };
+  const hands = { left: { id: "L", mode: "melee", oneHanded: true }, right: { id: "R", mode: "melee", oneHanded: true } };
+  assert.throws(() => twoWeaponGrant(Object.assign([], w), hands), RangeError, "wielder-массив — RangeError (Q-263)");
+  assert.throws(() => twoWeaponGrant(null, hands), RangeError, "wielder null — RangeError");
+  assert.throws(() => pairTargetCheck({ wielder: w, first: Object.assign([], { mode: "melee", item: "L", target: "T", engagedWithTarget: true }),
+    second: { mode: "melee", item: "R", target: "T", engagedWithTarget: true }, attackerEngaged: false }),
+    RangeError, "attack-сторона-массив — RangeError");
+  assert.throws(() => twoWeaponModifiers(null), RangeError, "twoWeaponModifiers(null) — RangeError");
+  assert.throws(() => pairTargetCheck(null), RangeError, "pairTargetCheck(null) — RangeError");
+  assert.throws(() => pairSuppression(null), RangeError, "pairSuppression(null) — RangeError");
+  assert.deepEqual(twoWeaponGrant(w, hands).grant.items, ["L", "R"], "корректный вход — прежний путь");
+});

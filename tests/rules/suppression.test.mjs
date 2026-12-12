@@ -313,3 +313,25 @@ test("OW-COMBAT-SUPPRESSION кейс 28 (п. 3.2, D-134 «б»): срабаты�
   assert.deepEqual(aimAfter({ aim: null, overwatch: true }, { kind: "reaction" }), { aim: null, overwatch: false, aimApplied: 0 }, "28: реакция снимает контроль сразу");
   assert.throws(() => overwatchTrigger({ actionCaps: [{ source: "s1", cap: "half" }] }), RangeError, "28: чужой cap вне хода не передаётся как 'all' — контракт п. 2a");
 });
+
+// B-064 C-068 (критерии Q-263): верхние записи и массивы-поля — null/чужие формы — RangeError
+test("OW-COMBAT-SUPPRESSION B-064/C-068: верхние записи, grants/external/rolls/events — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { source: "overwatch" }), "ctx", 7]) {
+    assert.throws(() => pinningTest(bad), RangeError, `pinningTest ${String(typeof bad)} — RangeError`);
+    assert.throws(() => pinningRecovery(bad), RangeError, `pinningRecovery ${String(typeof bad)} — RangeError`);
+    assert.throws(() => declareAreaAction(bad), RangeError, `declareAreaAction ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => overwatchOrder(null, { ag: 30 }), RangeError, "overwatchOrder ow null — RangeError");
+  assert.throws(() => overwatchOrder({ ag: 30 }, null), RangeError, "overwatchOrder other null — RangeError");
+  assert.throws(() => overwatchOrder(Object.assign([], { ag: 30 }), { ag: 30 }), RangeError, "ow-массив — RangeError");
+  assert.throws(() => pinnedState(null), RangeError, "pinnedState null — RangeError");
+  assert.throws(() => pinnedState(Object.assign([], { inCover: true, coverNearby: false })), RangeError, "pinnedState-массив — RangeError");
+  assert.throws(() => overwatchTrigger(null), RangeError, "overwatchTrigger null — RangeError");
+  assert.throws(() => pinningTest({ source: "overwatch", wp: 40, rolls: null }), (e) => e instanceof RangeError && e.message.includes("ctx.rolls должен быть"), "rolls null — RangeError формы (мутация «вернуть ?? []» даёт другой отказ — падает)");
+  assert.throws(() => pinningTest({ source: "overwatch", wp: 40, grants: null }), RangeError, "grants null — RangeError");
+  assert.throws(() => pinningRecovery({ wp: 40, inCover: true, notFiredUpon: true, external: null }), RangeError, "external null — RangeError");
+  assert.throws(() => pinningRecovery({ wp: 40, inCover: true, notFiredUpon: true, rolls: null }), RangeError, "recovery rolls null — RangeError");
+  assert.throws(() => suppressionBurstMode([{ burstMode: "fullAuto", events: null }]), RangeError, "events null — RangeError (мутация «вернуть ?? []» падает)");
+  assert.throws(() => pinningTest({ source: "overwatch", wp: 40 }), RangeError, "без rolls — прежнее поведение (нужен бросок)");
+  assert.deepEqual(pinnedState({ inCover: true, coverNearby: true }).constraint, "stayInCover", "корректный вход — прежнее поведение");
+});

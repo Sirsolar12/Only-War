@@ -2,6 +2,8 @@
  * Раны, обычный и критический урон (учёт на листе, D-022).
  */
 
+import { requireObject } from "./validate.mjs";
+
 const int = (v, name, min = 0) => {
   if (!Number.isInteger(v) || v < min) throw new RangeError(`${name} должен быть целым ≥ ${min}: ${v}`);
   return v;
@@ -44,7 +46,8 @@ export function startingWounds(base, d10, modifier = 0) {
  * @throws {RangeError} неверное состояние — ошибка данных
  */
 export function assertWounds(w) {
-  int(w?.max, "wounds.max");
+  requireObject(w, "wounds"); // Q-263 (C-069): null/декорированный массив — RangeError
+  int(w.max, "wounds.max");
   int(w.damage, "damage");
   int(w.crit, "crit");
   if (w.damage > w.max) throw new RangeError(`damage ${w.damage} больше wounds.max ${w.max}`);

@@ -6,6 +6,7 @@ import { ENERGY_ROWS } from "./crit-rows/energy.mjs";
 import { EXPLOSIVE_ROWS } from "./crit-rows/explosive.mjs";
 import { IMPACT_ROWS } from "./crit-rows/impact.mjs";
 import { RENDING_ROWS } from "./crit-rows/rending.mjs";
+import { optionalObject } from "./validate.mjs";
 
 const ROWS = { ...ENERGY_ROWS, ...EXPLOSIVE_ROWS, ...IMPACT_ROWS, ...RENDING_ROWS };
 const LIMB_TABLES = new Set(["table-8-7", "table-8-10", "table-8-11", "table-8-14", "table-8-15", "table-8-18", "table-8-19", "table-8-22"]);
@@ -52,7 +53,9 @@ function bind(e, ctx) {
  * @throws {RangeError} нет данных таблицы; строка вне 1–10; зона не подходит таблице;
  *   `applicationId` отсутствует или пустая строка
  */
-export function critRowEffects({ tableId, row, applicationId }, { zone } = {}) {
+export function critRowEffects(p = {}, opts = {}) {
+  const { tableId, row, applicationId } = optionalObject(p, "critRowEffects"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
+  const { zone } = optionalObject(opts, "critRowEffects.opts"); // Q-263 (C-069): null/массив — RangeError
   if (typeof applicationId !== "string" || applicationId.length === 0) {
     throw new RangeError(`applicationId — непустая строка (идентификатор конкретного применения строки, п. 4): ${JSON.stringify(applicationId)}`);
   }
@@ -120,6 +123,7 @@ const SET_CONDITIONS = { ">": (a, b) => a > b, ">=": (a, b) => a >= b, "<": (a, 
  * @throws {RangeError} условный эффект; неверные кости; нет `current` для условного `charSet`
  */
 export function rollEffectDice(effect, d10, opts = {}) {
+  opts = optionalObject(opts, "rollEffectDice.opts"); // Q-263 (C-069): null/массив — RangeError
   if (CONDITIONAL.has(effect.kind)) throw new RangeError(`${effect.kind}: сначала разрешить ветви`);
   if (effect.kind === "area" || effect.kind === "hazard") return effect;
   if (effect.kind === "charSet" && effect.condition) {

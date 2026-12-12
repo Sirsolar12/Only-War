@@ -17,6 +17,7 @@ import { skillTestTarget } from "./skills.mjs";
 import { applyFatigue } from "./fatigue.mjs";
 import { zoneForNumber } from "./hit-location.mjs";
 import { characteristicBonus } from "./characteristics.mjs";
+import { requireRecord, requireArray, optionalObject, optionalArray } from "./validate.mjs";
 
 const fail = (msg) => { throw new RangeError(msg); };
 const intGE = (v, name, min = 0) => {
@@ -73,13 +74,14 @@ function hasImmunity(immune, kind) {
  * @returns {{target: number, success: boolean, dos: number, dof: number, stopBleeding: boolean}}
  * @throws {RangeError} вход не по контракту
  */
-export function bleedingHelp(ctx = {}) {
+export function bleedingHelp(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const { characteristic, roll, self, acted } = ctx;
   intGE(characteristic, "characteristic");
   int100(roll, "roll");
   const rank0 = ctx.rank === undefined ? 1 : intGE(ctx.rank, "rank", 0);
   if (rank0 > 4) fail(`rank: ${rank0} — целое 0–4`);
-  const mods = [...(ctx.modifiers ?? [])];
+  const mods = [...optionalArray(ctx.modifiers, "ctx.modifiers")];
   if (self === true) mods.push(acted === true ? -30 : -10); // [Ц1], D-106 «а»
   else mods.push(-10); // D-106 «б»
   const target = skillTestTarget(characteristic, rank0, mods).target;
@@ -97,7 +99,8 @@ export function bleedingHelp(ctx = {}) {
  * @returns {{rolled: boolean, died: boolean}}
  * @throws {RangeError} броски не к100; «Крепкий орешек» без двух бросков
  */
-export function bleedingDeathRoll(ctx = {}) {
+export function bleedingDeathRoll(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   if (ctx.skipBleedRoll === true) return { rolled: false, died: false };
   const rolls = ctx.rolls;
   if (!Array.isArray(rolls) || rolls.length === 0) fail("rolls: непустой массив бросков к100");
@@ -123,12 +126,13 @@ export function bleedingDeathRoll(ctx = {}) {
  * @returns {{instances: object[], applied: boolean}}
  * @throws {RangeError} `effect` не bleeding; экземпляры не массив
  */
-export function applyBleeding(ctx = {}) {
+export function applyBleeding(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const { effect } = ctx;
   if (!effect || effect.kind !== "bleeding") fail(`effect: kind должен быть bleeding: ${effect?.kind}`);
-  const instances = [...(ctx.instances ?? [])];
-  if (!Array.isArray(ctx.instances ?? [])) fail("instances: требуется массив");
-  if (hasImmunity(ctx.immune ?? [], "bleeding")) return { instances, applied: false }; // п. 0
+  const instances = optionalArray(ctx.instances, "ctx.instances");
+  if (!Array.isArray(optionalArray(ctx.instances, "ctx.instances"))) fail("instances: требуется массив");
+  if (hasImmunity(optionalArray(ctx.immune, "ctx.immune"), "bleeding")) return { instances, applied: false }; // п. 0
   const appId = effect.origin?.applicationId;
   if (appId !== undefined && instances.some((i) => i?.origin?.applicationId === appId)) {
     return { instances, applied: false }; // то же применение строки — дубля нет
@@ -146,7 +150,7 @@ export function applyBleeding(ctx = {}) {
  * @returns {{kind: 'bleeding', source: string, origin?: object}}
  */
 export function bleedingOfEffect(effect) {
-  if (!effect || typeof effect !== "object") fail("effect: требуется эффект строки");
+  effect = requireRecord(effect, "effect"); // Q-263 (C-068): null/массив — RangeError
   return { kind: "bleeding", source: effect.source ?? "crit", ...(effect.origin ? { origin: effect.origin } : {}) };
 }
 
@@ -158,7 +162,7 @@ export function bleedingOfEffect(effect) {
  * @throws {RangeError} экземпляры не массив
  */
 export function stopAllBleeding(instances) {
-  if (!Array.isArray(instances)) fail("instances: требуется массив");
+  requireArray(instances, "instances"); // Q-263 (C-068): null/запись — RangeError
   return [];
 }
 
@@ -178,7 +182,8 @@ export function stopAllBleeding(instances) {
  * @returns {{autoFail: boolean, target?: number, test?: object}}
  * @throws {RangeError} `base` не целое ≥ 0; `blindFighting`/`meleeAttack` заданы и не boolean
  */
-export function blindnessTest(ctx = {}) {
+export function blindnessTest(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const { kind, tag } = ctx;
   intGE(ctx.base, "base");
   for (const [name, v] of [["blindFighting", ctx.blindFighting], ["meleeAttack", ctx.meleeAttack]]) {
@@ -198,7 +203,8 @@ export function blindnessTest(ctx = {}) {
  * @param {{tag?: 'hearingBased'|null}} ctx
  * @returns {{autoFail: boolean, test?: object}}
  */
-export function deafnessTest(ctx = {}) {
+export function deafnessTest(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   if (ctx.tag === "hearingBased") return { autoFail: true, test: resolveForcedTest({ success: false }) };
   return { autoFail: false };
 }
@@ -235,12 +241,13 @@ function assertEffect(effect) {
  * @returns {{outcome: 'limbUseless'|'limbLossProcedure', instance?: object, procedure?: object, onSuccess?: object[], target: number}}
  * @throws {RangeError} эффект не по контракту; `weeksD10` не грань к10 при успехе
  */
-export function limbLossResolve(ctx = {}) {
+export function limbLossResolve(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const { effect } = ctx;
   assertEffect(effect);
   intGE(ctx.toughness, "toughness");
   int100(ctx.roll, "roll");
-  const mods = [effect.mod ?? 0, ...(ctx.modifiers ?? [])];
+  const mods = [effect.mod ?? 0, ...optionalArray(ctx.modifiers, "ctx.modifiers")];
   const target = testTarget(ctx.toughness, mods).target;
   const test = resolveRolledTest(ctx.roll, target);
   const part = effect.part ?? defaultPart(effect.limb);
@@ -276,7 +283,8 @@ export function limbLossResolve(ctx = {}) {
  *   halfMove?: number, moveActions?: number, mobilityTests?: number, evasion?: boolean}}
  * @throws {RangeError} `part` вне множества; `halfMove` не число ≥ 0 для foot/leg
  */
-export function uselessLimbPenalties(ctx = {}) {
+export function uselessLimbPenalties(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const { part } = ctx;
   if (!["hand", "arm", "foot", "leg"].includes(part)) fail(`part: ${part} вне hand|arm|foot|leg`);
   const dominant = optBool(ctx.dominantHand, "dominantHand");
@@ -317,7 +325,8 @@ function assertProcedure(effect) {
  * @returns {object} отложенная операция или результат шагов 1–4 (см. описание)
  * @throws {RangeError} эффект/вход не по контракту; ранение не по форме; `applicationId` без медика при провале
  */
-export function limbLossProcedure(ctx = {}) {
+export function limbLossProcedure(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const { effect } = ctx;
   assertProcedure(effect);
   const part = effect.part ?? defaultPart(effect.limb);
@@ -328,7 +337,7 @@ export function limbLossProcedure(ctx = {}) {
         kind: "limbUseless", limb: effect.limb, part, duration: "untilSurgery",
         ...(effect.origin ? { origin: effect.origin } : {}),
       },
-      instances: [...(ctx.instances ?? [])], // ампутации и нового кровотечения пока нет
+      instances: optionalArray(ctx.instances, "ctx.instances"), // ампутации и нового кровотечения пока нет
     };
   }
   int100(ctx.roll, "roll");
@@ -336,15 +345,15 @@ export function limbLossProcedure(ctx = {}) {
   intGE(medic.characteristic, "medic.characteristic");
   const rank = medic.rank === undefined ? 1 : intGE(medic.rank, "medic.rank", 0);
   if (rank > 4) fail(`medic.rank: ${rank} — целое 0–4`);
-  const target = skillTestTarget(medic.characteristic, rank, [-10, ...(medic.modifiers ?? [])]).target; // [Ц6]
+  const target = skillTestTarget(medic.characteristic, rank, [-10, ...optionalArray(medic.modifiers, "medic.modifiers")]).target; // [Ц6]
   const test = resolveRolledTest(ctx.roll, target);
   const amputation = { part, side: amputationSide(effect), surgical: true }; // сторона — из limb эффекта (ревью Q-170)
   if (test.success) {
     // шаг 4: пациент жив (урона нет) → один раз bleeding (п. 4.1)
     const { instances, applied } = applyBleeding({
-      instances: ctx.instances ?? [],
+      instances: optionalArray(ctx.instances, "ctx.instances"),
       effect: bleedingOfEffect(effect),
-      immune: ctx.immune ?? [],
+      immune: optionalArray(ctx.immune, "ctx.immune"),
     });
     return { outcome: "operated", amputation, target, instances, bleedingApplied: applied };
   }
@@ -366,11 +375,11 @@ export function limbLossProcedure(ctx = {}) {
     rowEffects = critRowEffects({ tableId, row, applicationId: appId }, { zone: effect.limb });
     died = rowEffects.some((e) => e.kind === "death"); // п. 7 OW-COMBAT-CRITICAL (прямые эффекты строки)
   }
-  let instances = [...(ctx.instances ?? [])];
+  let instances = optionalArray(ctx.instances, "ctx.instances");
   let bleedingApplied = false;
   if (!died) { // шаг 4: только живому
     ({ instances, applied: bleedingApplied } = applyBleeding({
-      instances, effect: bleedingOfEffect(effect), immune: ctx.immune ?? [],
+      instances, effect: bleedingOfEffect(effect), immune: optionalArray(ctx.immune, "ctx.immune"),
     }));
   }
   return { outcome: "failedOperation", amputation, target, normal, overflow, critAdded, critTotal, tableId, row, rowEffects, died, instances, bleedingApplied };
@@ -393,7 +402,8 @@ const damageD10 = (v) => (v === undefined ? fail("damageD10: грань к10 у�
  * @returns {object} последствия по строке `part` (см. описание)
  * @throws {RangeError} `part` вне множества; недостающие входы строки
  */
-export function amputationEffects(ctx = {}) {
+export function amputationEffects(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const { part } = ctx;
   if (!["hand", "arm", "eye", "foot", "leg"].includes(part)) fail(`part: ${part} вне hand|arm|eye|foot|leg`);
   const dominant = optBool(ctx.dominantHand, "dominantHand");
@@ -444,7 +454,7 @@ const SIZE = { hand: 0, arm: 1, foot: 0, leg: 1 };
  * @throws {RangeError} список/часть/сторона не по контракту
  */
 export function mergeAmputations(existing, entry) {
-  if (!Array.isArray(existing)) fail("existing: требуется массив потерянных частей [{part, side}]");
+  requireArray(existing, "existing"); // Q-263 (C-068): null/запись — RangeError
   const list = existing.map((e, i) => ampEntry(e, `existing[${i}]`));
   const add = ampEntry(entry, "entry");
   const group = GROUPS[add.part];
@@ -470,7 +480,8 @@ const SIDES = new Set(["left", "right"]);
  * @throws {RangeError} конечность/зона без стороны у limb-части, `limb: 'hit'` без зоны
  */
 export function amputationSide(effect, zone) {
-  const limb = effect?.limb;
+  effect = requireRecord(effect, "effect"); // Q-263 (C-068): null/массив — RangeError (не тихая head-ветка)
+  const limb = effect.limb; // Q-263 (C-068): effect — запись (без опциональной цепочки)
   const z = limb === undefined || limb === null ? zone : limb; // limb — источник; без limb — зона строки
   if (z === undefined || z === null) return undefined; // head-части (eye/ear) — сторона не важна (п. 4)
   if (typeof z !== "string") fail(`limb/zone: ${z} (строка)`);
@@ -507,7 +518,8 @@ function ampEntry(e, name) {
  * @returns {{heals: boolean, deathInDays?: number, healDelayDays: number}}
  * @throws {RangeError} вход не по контракту
  */
-export function stumpCare(ctx = {}) {
+export function stumpCare(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const delay = d10face(ctx.delayD10, "delayD10");
   const healDelayDays = delay + 2; // [Ц8]
   if (ctx.medicCare === true) return { heals: true, healDelayDays }; // D-114 «ж»
@@ -533,7 +545,8 @@ export function stumpCare(ctx = {}) {
  *   normal?: number, overflow?: number, critTotal?: number, tableId?: string, row?: number}}
  * @throws {RangeError} вход не по контракту
  */
-export function fallDamage(ctx = {}) {
+export function fallDamage(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const metres = numGE(ctx.metres, "metres");
   const d10 = d10face(ctx.d10, "d10");
   int100(ctx.zoneRoll, "zoneRoll");
@@ -543,8 +556,7 @@ export function fallDamage(ctx = {}) {
   if (optBool(ctx.fallImmune, "fallImmune")) return { immune: true, h: null, raw: 0, n: 0 };
   const catfall = optBool(ctx.catfall, "catfall");
   const agB = catfall ? intGE(ctx.agB, "agB") : 0;
-  const reduce = ctx.fallReduce ?? [];
-  if (!Array.isArray(reduce)) fail("fallReduce: массив вычтенных бросков");
+  const reduce = optionalArray(ctx.fallReduce, "ctx.fallReduce"); // Q-263 (C-068): null/запись — RangeError
   const gmMod = ctx.gmMod ?? 0;
   if (!Number.isInteger(gmMod)) fail(`gmMod должен быть целым любого знака [Ц14] (ревью Q-168 O4, кейс 19a): ${gmMod}`);
   let raw = d10 + Math.max(0, Math.floor(metres) - agB) + gmMod;
@@ -577,8 +589,9 @@ export function fallDamage(ctx = {}) {
  * @returns {{state: object|null, immune?: boolean}}
  * @throws {RangeError} вход не по контракту
  */
-export function startBreathHold(ctx = {}) {
-  if (hasImmunity(ctx.immune ?? [], "breath")) return { state: null, immune: true }; // [Ц20][Ц21]
+export function startBreathHold(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  if (hasImmunity(optionalArray(ctx.immune, "ctx.immune"), "breath")) return { state: null, immune: true }; // [Ц20][Ц21]
   const mode = ctx.mode;
   if (mode !== "conserve" && mode !== "active") fail(`mode: ${mode} вне conserve|active`);
   intGE(ctx.t, "t");
@@ -605,14 +618,15 @@ export function startBreathHold(ctx = {}) {
  *   fatigue: number, unconscious: boolean, minutes?: number}}
  * @throws {RangeError} состояние/вход не по контракту
  */
-export function breathHoldTick(ctx = {}) {
+export function breathHoldTick(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const s = ctx.state;
   if (!s || s.kind !== "breathHold") fail("state: состояние breathHold (п. 6)");
   int100(ctx.roll, "roll");
   const fatigue0 = intGE(ctx.fatigue ?? 0, "fatigue");
   const step = s.mode === "conserve" ? 1 : 0.5; // D-118 «е»
   const spent = s.spent + step;
-  const target = testTarget(s.t, ctx.modifiers ?? []).target;
+  const target = testTarget(s.t, optionalArray(ctx.modifiers, "ctx.modifiers")).target;
   const test = resolveRolledTest(ctx.roll, target);
   let fatigue = fatigue0;
   let unconscious = false;
@@ -635,7 +649,8 @@ export function breathHoldTick(ctx = {}) {
  * @returns {{state: object}}
  * @throws {RangeError} состояние/режим не по контракту
  */
-export function switchBreathMode(ctx = {}) {
+export function switchBreathMode(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const s = ctx.state;
   if (!s || s.kind !== "breathHold") fail("state: состояние breathHold (п. 6)");
   if (ctx.mode !== "conserve" && ctx.mode !== "active") fail(`mode: ${ctx.mode} вне conserve|active`);
@@ -648,7 +663,8 @@ export function switchBreathMode(ctx = {}) {
  * @param {{state: object}} ctx
  * @returns {{state: null}}
  */
-export function breathOxygen(ctx = {}) {
+export function breathOxygen(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   if (!ctx.state || ctx.state.kind !== "breathHold") fail("state: состояние breathHold (п. 6)");
   return { state: null };
 }
@@ -665,7 +681,8 @@ export function breathOxygen(ctx = {}) {
  * @returns {{deathStart: number|null, deathAt: number|null, units: 'minutes'|'rounds'|null}}
  * @throws {RangeError} вход не по контракту
  */
-export function breathDeathTimer(ctx = {}) {
+export function breathDeathTimer(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   intGE(ctx.tb, "tb", 1);
   const mode = ctx.mode;
   if (mode !== "conserve" && mode !== "active") fail(`mode: ${mode} вне conserve|active`);
@@ -689,8 +706,9 @@ export function breathDeathTimer(ctx = {}) {
  * @returns {{active: boolean, state?: object, immune?: boolean, suit?: boolean}}
  * @throws {RangeError} вход не по контракту
  */
-export function startVacuum(ctx = {}) {
-  if (hasImmunity(ctx.immune ?? [], "vacuum")) return { active: false, immune: true }; // [Ц20][Ц21]
+export function startVacuum(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  if (hasImmunity(optionalArray(ctx.immune, "ctx.immune"), "vacuum")) return { active: false, immune: true }; // [Ц20][Ц21]
   const mode = ctx.mode; // B-028 O5: валидация mode до проверки suitAir — ошибка данных не маскируется состоянием костюма
   if (mode !== "sudden" && mode !== "gradual") fail(`mode: ${mode} вне sudden|gradual`);
   if (optBool(ctx.suitAir, "suitAir")) return { active: false, suit: true }; // [Ц19]
@@ -716,7 +734,8 @@ export function startVacuum(ctx = {}) {
  * @returns {{breathHoldNeeded: boolean, decompression: object|null, cold: object|null}}
  * @throws {RangeError} состояние/вход не по контракту
  */
-export function vacuumRound(ctx = {}) {
+export function vacuumRound(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const s = ctx.state;
   if (!s || s.kind !== "vacuum") fail("state: состояние vacuum (п. 7)");
   const round = numGE(ctx.round, "round");
@@ -738,7 +757,7 @@ export function vacuumRound(ctx = {}) {
   let cold = null;
   if (s.openSpace && ctx.coldRoll !== undefined) {
     int100(ctx.coldRoll, "coldRoll");
-    const target = testTarget(s.t, ctx.modifiers ?? []).target;
+    const target = testTarget(s.t, optionalArray(ctx.modifiers, "ctx.modifiers")).target;
     const test = resolveRolledTest(ctx.coldRoll, target);
     if (!test.success) {
       const cd = coldD10(ctx.coldD10);
@@ -766,7 +785,8 @@ const coldD10 = (v) => (v === undefined ? fail("coldD10: грань к10 уро�
  * @param {{duration?: object}} ctx
  * @returns {{duration: object, helpless: boolean}}
  */
-export function lossOfConsciousness(ctx = {}) {
+export function lossOfConsciousness(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const d = ctx?.duration ?? { minutes: 10 }; // [Ц22]
   return { duration: d, helpless: true };
 }

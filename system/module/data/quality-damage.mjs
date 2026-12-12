@@ -12,6 +12,8 @@
  * форму входа см. отчёт C-011; модуль — чистые функции без Foundry, вход не мутирует.
  */
 
+import { optionalObject, optionalArray, requireRecord } from "./validate.mjs";
+
 const DICE_POOLS = new Set(["weapon", "accurate", "orderBonus"]);
 const SIZES = new Set([10, 5]);
 
@@ -30,8 +32,8 @@ const optRating = (v, name, max) => (v === undefined || v === null ? null : int(
 
 /** Рейтинги одного вида особенности, переданные карточками источников (уже вычисленные, п. 1). */
 function ratingsOf(list, name, max) {
-  if (list === undefined || list === null) return [];
-  if (!Array.isArray(list)) fail(`${name} — массив рейтингов источников`);
+  if (list === undefined) return [];
+  if (!Array.isArray(list)) fail(`${name} — массив рейтингов источников`); // Q-263 (C-068): null — RangeError
   return list.map((v, i) => int(v, `${name}[${i}]`, 1, max));
 }
 
@@ -62,7 +64,8 @@ export function clampRating(v) {
  * @returns {{proven: number|null, primitive: number|null, felling: number|null}}
  * @throws {RangeError} рейтинг вне диапазона (proven/primitive 1–10, felling ≥ 1)
  */
-export function reduceQualities(sources = {}) {
+export function reduceQualities(sources) {
+  sources = optionalObject(sources, "reduceQualities"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const proven = ratingsOf(sources.proven, "proven", 10);
   const primitive = ratingsOf(sources.primitive, "primitive", 10);
   const felling = ratingsOf(sources.felling, "felling", undefined);
@@ -83,7 +86,8 @@ export function reduceQualities(sources = {}) {
  * @returns {Array<{source: string, value: number}>} пусто, если условия не выполнены
  * @throws {RangeError} `accurate` у профиля не дальнобойного (п. 5.2)
  */
-export function accurateTestModifiers(ctx = {}) {
+export function accurateTestModifiers(ctx) {
+  ctx = optionalObject(ctx, "accurateTestModifiers"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   optBool(ctx.accurate, "accurate");
   optBool(ctx.ranged, "ranged");
   optBool(ctx.aimApplied, "aimApplied");
@@ -105,7 +109,8 @@ export function accurateTestModifiers(ctx = {}) {
  * @returns {number} 0–2
  * @throws {RangeError} `accurate` у профиля не дальнобойного; нечисловые `dos`
  */
-export function accurateBonusCount(ctx = {}) {
+export function accurateBonusCount(ctx) {
+  ctx = optionalObject(ctx, "accurateBonusCount"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const mods = accurateTestModifiers(ctx); // валидация «Точного» у профиля не дальнобойного
   int(ctx.dos ?? 0, "dos", 0);
   optStr(ctx.weaponClass, "weaponClass");
@@ -135,8 +140,9 @@ export function accurateBonusCount(ctx = {}) {
  * @throws {RangeError} ошибки данных (п. 0): рейтинги вне диапазона, `n` < 1 / нецелое, `tearingExtra` без
  *   `tearing`, «Точное» у не дальнобойного профиля, длина `rolls`/`accurateRolls`, `sourceSet` вне условий
  */
-export function resolveHit(ctx = {}) {
-  const { n, s } = ctx.profile ?? {};
+export function resolveHit(ctx) {
+  ctx = optionalObject(ctx, "resolveHit"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  const { n, s } = optionalObject(ctx.profile, "ctx.profile"); // Q-263 (C-068): null/массив — RangeError
   int(n, "n костей профиля", 1);
   if (!SIZES.has(s)) fail(`размер кости: ${s} (10 | 5)`);
   const tearing = ctx.tearing === true;
@@ -151,8 +157,7 @@ export function resolveHit(ctx = {}) {
   if (typeof ctx.ranged !== "boolean") fail(`ranged должен быть boolean: ${ctx.ranged}`);
   if (typeof ctx.aimApplied !== "boolean") fail(`aimApplied должен быть boolean: ${ctx.aimApplied}`);
   if (typeof ctx.hit !== "boolean") fail(`hit должен быть boolean: ${ctx.hit}`);
-  const tearingExtra = ctx.tearingExtra ?? 0;
-  int(tearingExtra, "tearingExtra", 0, 1);
+  const tearingExtra = ctx.tearingExtra === undefined ? 0 : int(ctx.tearingExtra, "tearingExtra", 0, 1); // Q-263 (C-068): null — RangeError
   if (tearingExtra !== 0 && !tearing) fail("tearingExtra без «Разрывного» — ошибка данных");
   if (ctx.accurate === true && ctx.ranged !== true) fail("«Точное» у профиля не дальнобойного — ошибка данных (п. 5.2)");
   const proven = optRating(ctx.proven, "proven", 10);
@@ -163,8 +168,8 @@ export function resolveHit(ctx = {}) {
 
   // п. 5.2 — доп. кости «Точного»
   const m = accurateBonusCount(ctx);
-  const accurateRolls = ctx.accurateRolls ?? [];
-  if (!Array.isArray(accurateRolls) || accurateRolls.length !== m) fail(`accurateRolls: нужно ровно ${m} исходных к10 доп. костей «Точного»`);
+  const accurateRolls = optionalArray(ctx.accurateRolls, "ctx.accurateRolls"); // Q-263 (C-068): null/запись — RangeError, отсутствие — []
+  if (accurateRolls.length !== m) fail(`accurateRolls: нужно ровно ${m} исходных к10 доп. костей «Точного»`);
   accurateRolls.forEach((r, i) => int(r, `accurateRolls[${i}]`, 1, 10));
 
   // п. 0 / п. 2.1 — кости профиля и замена источником
@@ -173,15 +178,15 @@ export function resolveHit(ctx = {}) {
   if (!Array.isArray(rolls) || rolls.length !== k) fail(`rolls: нужно ровно ${k} исходных к10 костей профиля (n = ${n}${tearing ? ` + 1${tearingExtra ? " + 1 (цепное)" : ""} «Разрывного»` : ""})`);
   rolls.forEach((r, i) => int(r, `rolls[${i}]`, 1, 10));
   const sourceSet = ctx.sourceSet;
-  if (sourceSet !== undefined && sourceSet !== null) {
-    if (!sourceSet || typeof sourceSet !== "object" || Array.isArray(sourceSet)) fail("sourceSet — { pool, index } или отсутствует");
+  if (sourceSet !== undefined) {
+    if (!sourceSet || typeof sourceSet !== "object" || Array.isArray(sourceSet)) fail("sourceSet — { pool, index } или отсутствует"); // Q-263 (C-068): null — RangeError
     if (!DICE_POOLS.has(sourceSet.pool)) fail(`sourceSet.pool: ${sourceSet.pool} (weapon | accurate | orderBonus)`);
     int(sourceSet.index, "sourceSet.index", 0);
     if (ctx.ranged !== true) fail("sourceSet: «Смерть служит праведникам» — только дистанционная атака");
   }
   const orderDie = ctx.orderDie;
-  if (orderDie !== undefined && orderDie !== null) {
-    if (!orderDie || typeof orderDie !== "object" || Array.isArray(orderDie)) fail("orderDie — { raw } или отсутствует");
+  if (orderDie !== undefined) {
+    if (!orderDie || typeof orderDie !== "object" || Array.isArray(orderDie)) fail("orderDie — { raw } или отсутствует"); // Q-263 (C-068): null — RangeError
     int(orderDie.raw, "orderDie.raw", 1, 10);
   }
   if (sourceSet) {
@@ -194,7 +199,7 @@ export function resolveHit(ctx = {}) {
         if (m === 0 || i >= m) fail(`sourceSet.index вне доп. костей «Точного»: ${i}`);
         return accurateRolls[i];
       }
-      if (orderDie === undefined || orderDie === null) fail("sourceSet.pool orderBonus без orderDie");
+      if (orderDie === undefined) fail("sourceSet.pool orderBonus без orderDie");
       if (i !== 0) fail(`sourceSet.index у кости приказа: ${i} (у попадания не больше одной кости приказа)`);
       return orderDie.raw;
     };
@@ -294,7 +299,8 @@ export function resolveHit(ctx = {}) {
  * @throws {RangeError} индекс вне костей попадания; кость «Точного»; неверная форма `hit`
  */
 export function replacementTarget(hit, index) {
-  if (!hit || typeof hit !== "object" || !Array.isArray(hit.pools) || !Array.isArray(hit.values) || hit.pools.length !== hit.values.length) {
+  hit = requireRecord(hit, "hit"); // Q-263 (C-068): null/декорированный массив — RangeError
+  if (!Array.isArray(hit.pools) || !Array.isArray(hit.values) || hit.pools.length !== hit.values.length) {
     fail("replacementTarget: нужен выход resolveHit (values[] + pools[])");
   }
   int(index, "index", 0);

@@ -3,6 +3,8 @@
  * или 1 урон при непробитии, опции Мастера. Строку таблицы и эффект выбирают CRITICAL / crit-rows.
  */
 
+import { optionalObject, optionalBool } from "./validate.mjs";
+
 const int = (v, name, min = -Infinity, max = Infinity) => {
   if (!Number.isInteger(v) || v < min || v > max) throw new RangeError(`${name} должен быть целым в [${min}, ${max}]: ${v}`);
   return v;
@@ -38,7 +40,8 @@ export function furyThreshold(thresholds = []) {
  * @returns {boolean}
  * @throws {RangeError} грань вне 1–10, нет `furyEligible`, порог > 10
  */
-export function furyTriggered({ success, faces, threshold = 10 }) {
+export function furyTriggered(p) {
+  const { success, faces, threshold = 10 } = optionalObject(p, "furyTriggered"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (typeof success !== "boolean") throw new RangeError(`success должен быть boolean: ${success}`);
   int(threshold, "threshold", -Infinity, 10);
   if (!Array.isArray(faces)) throw new RangeError("faces должен быть массивом");
@@ -60,10 +63,14 @@ export function furyTriggered({ success, faces, threshold = 10 }) {
  * @param {{isPC?: boolean, named?: boolean, touchedByFates?: number}} [attacker]
  * @returns {boolean}
  */
-export function furyAllowedFor(scope, attacker = {}) {
+export function furyAllowedFor(scope, attacker) {
   if (!SCOPES.has(scope)) throw new RangeError(`righteousFuryScope: ${scope}`);
   if (scope === "all") return true;
-  return Boolean(attacker.isPC || attacker.named || (attacker.touchedByFates ?? 0) > 0);
+  const a = optionalObject(attacker, "attacker"); // Q-263 (C-069): null/массив — RangeError, отсутствие — {}
+  const isPC = optionalBool(a.isPC, "attacker.isPC"); // Q-263 (C-069): не boolean — RangeError
+  const named = optionalBool(a.named, "attacker.named");
+  if (a.touchedByFates !== undefined) int(a.touchedByFates, "attacker.touchedByFates", 0); // Q-263 (C-069): null/не число — RangeError
+  return isPC || named || a.touchedByFates > 0;
 }
 
 /**
@@ -73,7 +80,8 @@ export function furyAllowedFor(scope, attacker = {}) {
  * @param {{critRolls?: number[], critRollBonus?: number}} p `critRolls` — 1 или 2 результата 1к5 одного срабатывания
  * @returns {number|null}
  */
-export function furyCritRoll({ critRolls, critRollBonus = 0 }) {
+export function furyCritRoll(p) {
+  const { critRolls, critRollBonus = 0 } = optionalObject(p, "furyCritRoll"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!Array.isArray(critRolls) || critRolls.length < 1 || critRolls.length > 2) throw new RangeError("critRolls: 1 или 2 броска 1к5");
   critRolls.forEach((r, i) => int(r, `critRolls[${i}]`, 1, 5));
   int(critRollBonus, "critRollBonus");
@@ -100,12 +108,15 @@ export function furyCritRoll({ critRolls, critRollBonus = 0 }) {
  * @param {number} [p.critRollBonus=0]
  * @returns {{fury: boolean, write: number, ignoreArmourAndTB: boolean, critRoll: number|null, minionDies: boolean}}
  */
-export function resolveFury({ success, faces, threshold = 10, dealt, scope = "all", attacker = {}, target = {}, minionDeath = false, critRolls, critRollBonus = 0 }) {
+export function resolveFury(p) {
+  const { success, faces, threshold = 10, dealt, scope = "all", minionDeath = false, critRolls, critRollBonus = 0 } = optionalObject(p, "resolveFury"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
+  const attacker = optionalObject(p?.attacker, "p.attacker"); // Q-263 (C-069): null/массив — RangeError, отсутствие — {}
+  const target = optionalObject(p?.target, "p.target"); // Q-263 (C-069)
   int(dealt, "dealt", 0);
   if (typeof minionDeath !== "boolean") throw new RangeError(`minionDeath должен быть boolean: ${minionDeath}`);
   const fury = furyTriggered({ success, faces, threshold }) && furyAllowedFor(scope, attacker);
   if (!fury) return { fury: false, write: dealt, ignoreArmourAndTB: false, critRoll: null, minionDies: false };
   if (dealt <= 0) return { fury: true, write: 1, ignoreArmourAndTB: true, critRoll: null, minionDies: false };
-  if (minionDeath && target.isMinion) return { fury: true, write: dealt, ignoreArmourAndTB: false, critRoll: null, minionDies: true };
+  if (minionDeath && optionalBool(target.isMinion, "target.isMinion")) return { fury: true, write: dealt, ignoreArmourAndTB: false, critRoll: null, minionDies: true }; // Q-263 (C-069): не boolean — RangeError
   return { fury: true, write: dealt, ignoreArmourAndTB: false, critRoll: furyCritRoll({ critRolls, critRollBonus }), minionDies: false };
 }

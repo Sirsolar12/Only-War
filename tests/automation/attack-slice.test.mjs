@@ -608,3 +608,16 @@ test("OW-UI-ATTACK-SLICE кейс 41: изолированный resolveDamage �
   assert.equal(h2.write, 1, "h2: write 1");
   assert.deepEqual(d.woundsAfter, { max: 10, damage: 2, crit: 0 }, "woundsAfter { 10, 2, 0 } (при замене у h1 было бы 1)");
 });
+
+// B-064 C-069 (критерии Q-263): верхние записи checkAttack/resolveAttack — null/чужие формы — RangeError;
+// поведение среза (D-145) не меняется — отказы форм не задевают существующие сценарии
+test("OW-UI-ATTACK-SLICE B-064/C-069: checkAttack/resolveAttack — null, массив, строка — RangeError", () => {
+  for (const bad of [null, Object.assign([], { attacker: {}, weapon: { class: "basic" } }), "p", 7]) {
+    assert.throws(() => checkAttack(bad), RangeError, `checkAttack ${String(typeof bad)} — RangeError`);
+    assert.throws(() => resolveAttack(bad), RangeError, `resolveAttack ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => checkAttack({ attacker: null, weapon: { class: "basic" }, input: {} }), RangeError, "attacker null — RangeError");
+  assert.throws(() => checkAttack({ attacker: {}, weapon: { class: "basic" }, defender: null, input: {} }), RangeError, "defender null — RangeError");
+  assert.throws(() => checkAttack({ attacker: {}, weapon: { class: "basic" }, input: null }), RangeError, "input null — RangeError (мутация «вернуть ?? {}» падает)");
+  assert.deepEqual(checkAttack({ attacker: {}, defender: {}, weapon: { class: "melee", damage: { dice: { count: 1, sides: 10 } } }, input: { action: "standardAttack" } }), { ok: false, code: "NOT_ENGAGED" }, "корректный вход — прежнее поведение (не вовлечён)");
+});

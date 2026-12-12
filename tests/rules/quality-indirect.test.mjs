@@ -294,3 +294,23 @@ test("OW-COMBAT-QUALITY-INDIRECT #13a: фраг-мина (ББ 3, «Взрыв (
   assert.deepEqual(a.dealtTotal, 7, "13a: A — ОБ 5 (флак 4 + 1 вне центра), 12 − max(0, 5 − 3) − 3 = 7");
   assert.deepEqual(b.dealtTotal, 8, "13a: B — ОБ 4 в центре, 12 − 1 − 3 = 8");
 });
+
+// B-064 C-069 (критерии Q-263): верхние записи, knownLocation/флаги, chosen — null и чужие формы — RangeError;
+// indirect: null/false — «особенности нет» (JSDoc) и bombardierRolls: null — «без бомбардира» — прежнее поведение
+test("OW-COMBAT-QUALITY-INDIRECT B-064/C-069: верхние записи, флаги, chosen — null и чужие формы — RangeError", () => {
+  for (const bad of [null, Object.assign([], { profile: { id: "x" } }), "p", 7]) {
+    assert.throws(() => indirectRating(bad), RangeError, `indirectRating ${String(typeof bad)} — RangeError`);
+    assert.throws(() => indirectAttack(bad), RangeError, `indirectAttack ${String(typeof bad)} — RangeError`);
+    assert.throws(() => shiftHits(bad), RangeError, `shiftHits ${String(typeof bad)} — RangeError`);
+    assert.throws(() => missImpacts(bad), RangeError, `missImpacts ${String(typeof bad)} — RangeError`);
+    assert.throws(() => scatterImpacts(bad), RangeError, `scatterImpacts ${String(typeof bad)} — RangeError`);
+  }
+  assert.throws(() => indirectAttack({ action: "standardAttack", seesTarget: false, knownLocation: null }), RangeError, "knownLocation null — RangeError (мутация «вернуть !== true» падает)");
+  assert.throws(() => indirectAttack({ action: "standardAttack", seesTarget: false, knownLocation: true, comradeAssist: null }), RangeError, "comradeAssist null — RangeError (мутация «вернуть ?? false» падает)");
+  assert.throws(() => indirectAttack({ action: "standardAttack", seesTarget: false, knownLocation: true, bombardier: "да" }), RangeError, "bombardier строка — RangeError");
+  assert.throws(() => shiftHits({ hitList: [], bsBonus: 0, rolls: [], chosen: null }), RangeError, "shiftHits chosen null — RangeError (мутация «вернуть []» падает)");
+  assert.throws(() => missImpacts({ indirect: 1, misses: 1, primaryAim: {}, directionRolls: [5], distanceRolls: [[3]], chosen: null }), RangeError, "missImpacts chosen null — RangeError");
+  assert.equal(indirectRating({ profile: { id: "x", indirect: null } }), null, "indirect: null — «особенности нет» — прежнее поведение");
+  assert.equal(indirectRating({ profile: { id: "x" } }), null, "indirect отсутствует — прежнее поведение");
+  assert.equal(scatterImpacts({ jam: null, shotsFired: 1, hitList: [], primaryAim: {}, indirect: 1, bsBonus: 0, hitRolls: [], missDirectionRolls: [7], missDistanceRolls: [[2]] }).misses, 1, "корректный вход — прежнее поведение");
+});

@@ -13,6 +13,7 @@ import { resolveRolledTest } from "../dice/auto.mjs";
 import { testTarget } from "../dice/modifiers.mjs";
 import { resolveOpposed } from "../dice/opposed.mjs";
 import { isDouble } from "./doubles-comrade.mjs";
+import { optionalObject, optionalArray } from "./validate.mjs";
 import { canActOutOfTurn } from "./actions.mjs";
 
 const SOURCES = new Set(["suppressingFire", "overwatch", "other"]);
@@ -28,8 +29,8 @@ const int100 = (v, name) => { if (!Number.isInteger(v) || v < 0 || v > 100) fail
 
 /** Гранты переброса/дисциплины: массив `{ kind, source }`; вид переброса — `rerollPinning` (п. 0). */
 function grantsOf(list) {
-  if (list === undefined || list === null) return [];
-  if (!Array.isArray(list)) fail("grants — массив { kind, source }");
+  if (list === undefined) return [];
+  if (!Array.isArray(list)) fail("grants — массив { kind, source }"); // Q-263 (C-068): null — RangeError
   return list.map((g, i) => {
     if (!g || typeof g !== "object" || Array.isArray(g) || !isStr(g.kind) || !isStr(g.source)) fail(`grants[${i}] — { kind, source }`);
     return g;
@@ -38,8 +39,8 @@ function grantsOf(list) {
 
 /** Внешние модификаторы (п. 0): `[{ source, value }]`, `value` — конечное число; условия проверяет владелец. */
 function externalsOf(list) {
-  if (list === undefined || list === null) return [];
-  if (!Array.isArray(list)) fail("external — массив { source, value }");
+  if (list === undefined) return [];
+  if (!Array.isArray(list)) fail("external — массив { source, value }"); // Q-263 (C-068): null — RangeError
   return list.map((m, i) => {
     if (!m || typeof m !== "object" || Array.isArray(m) || !isStr(m.source)) fail(`external[${i}] — { source, value }`);
     if (typeof m.value !== "number" || !Number.isFinite(m.value)) fail(`external[${i}].value должен быть числом: ${m.value}`);
@@ -52,8 +53,7 @@ function externalsOf(list) {
  * Третий и далее — «второй переброс одного теста», ошибка данных.
  */
 function rollsOf(ctx, needed) {
-  const rolls = ctx.rolls ?? [];
-  if (!Array.isArray(rolls)) fail("rolls — массив бросков к100");
+  const rolls = optionalArray(ctx.rolls, "ctx.rolls"); // Q-263 (C-068): null/запись — RangeError
   if (rolls.length > 2) fail(`второй переброс одного теста не допускается (rolls: ${rolls.length} бросков)`);
   for (const [i, r] of rolls.entries()) {
     if (!Number.isInteger(r) || r < 1 || r > 100) fail(`rolls[${i}] — к100 (целое 1–100): ${r}`);
@@ -230,7 +230,8 @@ export function pinningRecovery(ctx) {
  * @returns {{constraint: 'stayInCover'|'seekCover'|'withdraw'|null, actionCaps: Array<{source: string, cap: string, only?: string[]}>, moveGoal: 'nearestCover'|'awayFromSuppressor'|null}}
  * @throws {RangeError} `inCover` / `coverNearby` / `isComrade` не boolean
  */
-export function pinnedState({ inCover, coverNearby, isComrade = false } = {}) {
+export function pinnedState(o = {}) {
+  const { inCover, coverNearby, isComrade = false } = optionalObject(o, "pinnedState"); // Q-263 (C-068): null/массив — RangeError
   bool(inCover, "inCover");
   bool(coverNearby, "coverNearby");
   bool(isComrade, "isComrade");
@@ -357,7 +358,8 @@ export function declareAreaAction(ctx = {}) {
  * @returns {{ok: true} | {ok: false, code: 'CAPPED'}}
  * @throws {RangeError} `actionCaps` не по контракту ACTIONS п. 2a
  */
-export function overwatchTrigger({ actionCaps } = {}) {
+export function overwatchTrigger(o = {}) {
+  const { actionCaps } = optionalObject(o, "overwatchTrigger"); // Q-263 (C-068): null/массив — RangeError
   const r = canActOutOfTurn({ actionCaps });
   return r.ok ? { ok: true } : { ok: false, code: r.code }; // CAPPED — единственный код canActOutOfTurn
 }
@@ -382,8 +384,7 @@ export function suppressionBurstMode(shots) {
   for (const [i, s] of shots.entries()) {
     if (!s || typeof s !== "object" || Array.isArray(s)) fail(`shots[${i}] — { burstMode, events }`);
     if (!BURST_MODES.has(s.burstMode)) fail(`shots[${i}].burstMode: ${s.burstMode} (semiAuto | fullAuto)`);
-    const events = s.events ?? [];
-    if (!Array.isArray(events)) fail(`shots[${i}].events — массив событий OW-COMBAT-JAMS`);
+    const events = optionalArray(s.events, `shots[${i}].events`); // Q-263 (C-068): null — RangeError, отсутствие — []
     const jammedShot = events.some((e) => e && typeof e === "object" && e.type === "jam" && e.source === "attack");
     if (!jammedShot) {
       tests = true;

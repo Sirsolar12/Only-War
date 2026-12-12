@@ -8,6 +8,8 @@
  * (выходы передаёт вызывающая сторона); осечки — `jams.mjs`, тесты подавления — `suppression.mjs`.
  * Все функции чистые, вход не мутируется; ошибки данных — `RangeError` (раздел «Ошибки данных» карточки).
  */
+import { requireRecord, optionalObject } from "./validate.mjs";
+
 const fail = (msg) => { throw new RangeError(msg); };
 const strId = (v, name) => {
   if (typeof v !== "string" || v.length === 0) fail(`${name} — непустая строка`);
@@ -46,7 +48,7 @@ function assertHands(hands) {
 }
 
 function assertWielder(wielder) {
-  if (!wielder || typeof wielder !== "object") fail("wielder: требуется объект персонажа");
+  wielder = requireRecord(wielder, "wielder"); // Q-263 (C-068): null/декорированный массив — RangeError
   if (wielder.dominantHand !== undefined && wielder.dominantHand !== "left" && wielder.dominantHand !== "right") {
     fail(`wielder.dominantHand: ${wielder.dominantHand} вне left|right`);
   }
@@ -60,7 +62,7 @@ function assertWielder(wielder) {
 }
 
 function assertAttackSide(a, name) {
-  if (!a || typeof a !== "object") fail(`${name}: требуется { mode, item, target, engagedWithTarget }`);
+  a = requireRecord(a, name); // Q-263 (C-068): null/декорированный массив — RangeError
   if (a.mode !== "melee" && a.mode !== "ranged") fail(`${name}.mode: ${a.mode} вне melee|ranged`);
   strId(a.item, `${name}.item`);
   strId(a.target, `${name}.target`);
@@ -178,7 +180,8 @@ function styleTalent(wielder, hands) {
  * @returns {Array<{source: 'twoWeapon'|'offHand', value: number}>}
  * @throws {RangeError} предмет не в руках; нет `dominantHand`; `pair: true` без гранта п. 1
  */
-export function twoWeaponModifiers(ctx = {}) {
+export function twoWeaponModifiers(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): null/массив — RangeError
   const { wielder, hands, item, pair } = ctx;
   assertWielder(wielder);
   assertHands(hands);
@@ -224,7 +227,8 @@ export function twoWeaponModifiers(ctx = {}) {
  * @returns {{result: 'ok'|'TWO_WEAPON_TARGET'|'ENGAGED_RANGED'}}
  * @throws {RangeError} стороны не по контракту; нет `distanceBetweenTargets` у двух дистанционных атак по разным целям
  */
-export function pairTargetCheck(ctx = {}) {
+export function pairTargetCheck(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): null/массив — RangeError
   const { wielder, first, second, attackerEngaged } = ctx;
   assertWielder(wielder);
   assertAttackSide(first, "first");
@@ -298,7 +302,7 @@ export function pairSuppressingFire(wielder, hands) {
  * @throws {RangeError} `shots` не массив выстрелов по контракту
  */
 export function pairSuppression(shots) {
-  if (!Array.isArray(shots) || shots.length === 0) fail("shots — непустой массив выстрелов пары");
+  if (!Array.isArray(shots) || shots.length === 0) fail("shots — непустой массив выстрелов пары"); // Q-263 (C-068): requireArray-эквивалент
   shots.forEach((s, i) => {
     if (!s || typeof s !== "object" || Array.isArray(s)) fail(`shots[${i}] — объект выстрела`);
     if (!["single", "semiAuto", "fullAuto", "melee"].includes(s.kind)) {

@@ -12,6 +12,7 @@ import { resolveOpposed } from "../dice/opposed.mjs";
 import { resolveRolledTest } from "../dice/auto.mjs";
 import { testTarget } from "../dice/modifiers.mjs";
 import { characteristicBonus } from "./characteristics.mjs";
+import { optionalObject, optionalArray, optionalBool, requireRecord } from "./validate.mjs";
 import { skillTestTarget } from "./skills.mjs";
 import { rawDamage } from "./damage.mjs";
 import { resolveArmourHit } from "./armour.mjs";
@@ -92,7 +93,8 @@ function assertGrapple(g) {
  *   bonus: number, bonusSource: 'sb'|'ab'|'wpb', features?: {shocking: boolean}}}
  * @throws {RangeError} `sb`/`ab`/`wpb`/поля `naturalProfile` не по контракту
  */
-export function unarmedProfile(char = {}) {
+export function unarmedProfile(char) {
+  char = optionalObject(char, "char"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const sb = intGE(char.sb ?? 0, "sb");
   const ab = intGE(char.ab ?? 0, "ab");
   // «Светоносный удар» (п. 1, D-132 «е», B-043): профиль-замена по выбору владельца таланта —
@@ -132,7 +134,7 @@ export function unarmedProfile(char = {}) {
       bonusSource: rabbit ? "ab" : "sb",
     };
   }
-  const p = char.naturalProfile ?? {};
+  const p = optionalObject(char.naturalProfile, "char.naturalProfile"); // Q-263 (C-068): null/массив — RangeError
   const sides = intGE(p.sides ?? 10, "naturalProfile.sides", 1);
   const flat = intAny(p.flat ?? 0, "naturalProfile.flat");
   const primitive = p.primitive === null ? undefined
@@ -169,10 +171,13 @@ export function unarmedProfile(char = {}) {
  *   D-132 «е», B-043: атака ББ без оружия «без штрафов за отсутствие оружия») — штрафа −20 нет
  * @returns {{modifier: number} | {code: 'NOT_ENGAGED'}}
  */
-export function unarmedAttack(ctx = {}) {
+export function unarmedAttack(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const armed = (s) => s.weapon === true || s.natural === true;
   if (ctx.engaged !== true) return { code: "NOT_ENGAGED" };
-  return { modifier: !armed(ctx.attacker ?? {}) && armed(ctx.defender ?? {}) && ctx.luminen !== true ? -20 : 0 };
+  // Q-263 (C-068): стороны — записи (null/массив — RangeError); luminen — boolean
+  return { modifier: !armed(optionalObject(ctx.attacker, "ctx.attacker")) && armed(optionalObject(ctx.defender, "ctx.defender"))
+    && optionalBool(ctx.luminen, "ctx.luminen") !== true ? -20 : 0 };
 }
 
 /* ───────────── п. 3: последствия попадания ───────────── */
@@ -191,7 +196,8 @@ export function unarmedAttack(ctx = {}) {
  * @throws {RangeError} `dealtTotal`/`targetTB` — не целые ≥ 0; `profile.unarmedRules` — не boolean
  */
 export function unarmedFatigue(profile, dealtTotal, targetTB) {
-  if (!profile || typeof profile !== "object" || typeof profile.unarmedRules !== "boolean") {
+  profile = requireRecord(profile, "profile"); // Q-263 (C-068): null/массив — RangeError
+  if (typeof profile.unarmedRules !== "boolean") {
     fail("profile.unarmedRules — boolean");
   }
   intGE(dealtTotal, "dealtTotal");
@@ -210,7 +216,8 @@ export function unarmedFatigue(profile, dealtTotal, targetTB) {
  * @returns {{fatigue: 0|1, unarmedRules: boolean}}
  * @throws {RangeError} как у `unarmedFatigue`
  */
-export function unarmedHitEffects(hit = {}) {
+export function unarmedHitEffects(hit) {
+  hit = optionalObject(hit, "hit"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const fatigue = unarmedFatigue(hit.profile, hit.dealtTotal, hit.targetTB) ? 1 : 0;
   return { fatigue, unarmedRules: hit.profile.unarmedRules };
 }
@@ -240,20 +247,21 @@ export function unarmedHitEffects(hit = {}) {
  *   | {result: 'miss'|'evaded'|'ALREADY_GRAPPLED'|'NOT_ENGAGED', target?: number}}
  * @throws {RangeError} нарушение ограничений п. 4.0 или ошибки данных
  */
-export function grappleAttempt(ctx = {}) {
-  const atk = ctx.attack ?? {};
+export function grappleAttempt(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  const atk = optionalObject(ctx.attack, "ctx.attack"); // Q-263 (C-068): null/массив — RangeError
   bool(atk.grapple, "attack.grapple");
   const id = atk.id;
   if (id !== "standardAttack" && id !== "charge") fail(`grapple — только standardAttack или charge: ${id}`);
   if (atk.calledShot === true || atk.takedown === true || atk.stun === true) {
     fail("grapple несовместим с calledShot/takedown/оглушением");
   }
-  const a = ctx.attacker ?? {};
+  const a = optionalObject(ctx.attacker, "ctx.attacker"); // Q-263 (C-068)
   bool(a.holdsWeapon, "attacker.holdsWeapon");
   bool(a.holdsItem, "attacker.holdsItem");
   if (a.holdsWeapon) fail("попытка захвата у атакующего, который держит оружие (ревью 2)");
   if (id === "charge" && a.holdsItem) fail("натиск с предметом в руках — захвата нет [Ц22]");
-  const d = ctx.defender ?? {};
+  const d = optionalObject(ctx.defender, "ctx.defender"); // Q-263 (C-068)
   const ws = intGE(ctx.ws, "ws");
   const roll = intGE(ctx.roll, "roll", 1);
   if (ctx.alreadyGrappled === true) return { result: "ALREADY_GRAPPLED" };
@@ -303,6 +311,7 @@ export function grappleAttempt(ctx = {}) {
  * @throws {RangeError} `grapple` не по контракту
  */
 export function grappleState(grapple, flags = {}) {
+  flags = optionalObject(flags, "flags"); // Q-263 (C-068): null/массив — RangeError
   assertGrapple(grapple);
   const ended = flags.released === true ? "released"
     : flags.noAction === true ? "noAction"
@@ -336,7 +345,8 @@ export function grappleState(grapple, flags = {}) {
  * @returns {number} 20 или 0
  * @throws {RangeError} `grapple`/`attackerId`/`mode` не по контракту
  */
-export function attackModifierAgainstGrappled(grapple, attackerId, { mode = "melee" } = {}) {
+export function attackModifierAgainstGrappled(grapple, attackerId, o = {}) {
+  const { mode = "melee" } = optionalObject(o, "opts"); // Q-263 (C-068): null/массив — RangeError
   assertGrapple(grapple);
   strId(attackerId, "attackerId");
   if (mode !== "melee" && mode !== "ranged") fail(`mode: ${mode} вне melee|ranged`);
@@ -361,7 +371,8 @@ export function attackModifierAgainstGrappled(grapple, attackerId, { mode = "mel
  * @returns {{ok: boolean, ended: 'released'|'noAction'|null, errors?: Array<{code: string, index?: number}>}}
  * @throws {RangeError} `role` вне controller|victim; `grapple` с `type: 'half'`; данные хода не по контракту
  */
-export function validateGrappleTurn(turn = {}, role) {
+export function validateGrappleTurn(turn, role) {
+  turn = optionalObject(turn, "turn"); // Q-263 (C-068): null/массив — RangeError
   if (role !== "controller" && role !== "victim") fail(`role: ${role} вне controller|victim`);
   const actions = turn.actions;
   if (!Array.isArray(actions)) fail("actions — массив");
@@ -478,7 +489,7 @@ function damageHit(ctx, winnerDos, grapple) {
     raw: raw.raw,
     tb,
     hit: { penCover: 0, penArmour: 0, penArmourNoViscous: 0, ignoreCover: true },
-    pieces: ctx.pieces ?? [],
+    pieces: optionalArray(ctx.pieces, "ctx.pieces"), // Q-263 (C-068): null/запись — RangeError
   });
   const fury = furyTriggered({ success: true, faces: [{ face, origin: "rolled", furyEligible: true }] });
   const fatigue = 1 + (unarmedFatigue(profile, arm.dealtTotal, tb) ? 1 : 0);
@@ -523,7 +534,8 @@ function damageHit(ctx, winnerDos, grapple) {
  *   comradeHit?: boolean, attackModifier?: number, item?: string}}
  * @throws {RangeError} `kind` вне множества; нет состояния захвата; стороны/урон не по контракту
  */
-export function controllerAction(ctx = {}) {
+export function controllerAction(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const kind = ctx.kind;
   if (kind !== "damage" && kind !== "throw" && kind !== "push" && kind !== "ready" && kind !== "lift" && kind !== "use") {
     fail(`действие контролирующего вне damage|throw|push|ready|lift|use: ${kind}`);
@@ -623,7 +635,8 @@ function escapeGrant(chosen) {
  *   grant?: object, grapple: object, immediate?: object}}
  * @throws {RangeError} `kind`/стороны/«Акробатика» в escape — не по контракту
  */
-export function victimAction(ctx = {}) {
+export function victimAction(ctx) {
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const kind = ctx.kind;
   if (kind !== "escape" && kind !== "slip" && kind !== "reverse") {
     fail(`действие жертвы вне escape|slip|reverse: ${kind}`);
@@ -632,7 +645,7 @@ export function victimAction(ctx = {}) {
   if (ctx.isComrade === true) return { result: "REQUIREMENT" };
   const grapple = { ...ctx.grapple };
   if (kind === "slip") {
-    const s = ctx.self ?? {};
+    const s = optionalObject(ctx.self, "ctx.self"); // Q-263 (C-068)
     const ag = intGE(s.ag, "self.ag");
     const rank = intGE(s.rank ?? 0, "self.rank");
     const ext = s.external ?? 0; // T-002: external и в slip
@@ -675,7 +688,7 @@ export function victimAction(ctx = {}) {
  * @throws {RangeError} `a` не по контракту результата теста
  */
 export function resolveVsComrade(a) {
-  if (!a || typeof a !== "object") fail("a: требуется результат теста { success, dos, bonus, roll }");
+  a = requireRecord(a, "a"); // Q-263 (C-068): null/декорированный массив — RangeError
   if (typeof a.success !== "boolean") fail(`a.success: ${a.success} — boolean`);
   const roll = intGE(a.roll ?? 1, "a.roll", 1);
   if (roll > 100) fail(`a.roll: ${roll} — целое 1–100`);

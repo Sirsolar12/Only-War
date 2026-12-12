@@ -5,7 +5,7 @@
  */
 import table313 from "./tables/table-3-13.mjs";
 import { d5FromD10, healNormalDamage } from "./wounds.mjs";
-import { optionalBool, assertTestResult } from "./validate.mjs";
+import { optionalBool, optionalObject, requireObject, assertTestResult } from "./validate.mjs";
 
 /** Строки Таблицы 3-13: [от, до, очки]. */
 const START = table313.rows.map(([range, pts]) => {
@@ -52,12 +52,12 @@ export function startingFate(d10) {
  * @throws {RangeError} неверное состояние — ошибка данных
  */
 export function assertFate(f) {
-  const { max, value, temporary = [] } = f ?? {};
+  const { max, value, temporary = [] } = requireObject(f, "fate"); // Q-263 (C-069): null/декорированный массив — RangeError
   if (!Number.isInteger(max) || max < 0 || max > FATE_MAX_LIMIT) throw new RangeError(`fate.max должен быть целым 0–${FATE_MAX_LIMIT}: ${max}`);
   if (!Number.isInteger(value) || value < 0 || value > max) throw new RangeError(`fate.value должен быть целым 0…max: ${value}`);
   if (!Array.isArray(temporary)) throw new RangeError("fate.temporary должен быть массивом");
   for (const t of temporary) {
-    if (!t || typeof t.source !== "string" || !EXPIRES.has(t.expires)) throw new RangeError(`неверное разовое очко: ${JSON.stringify(t)}`);
+    if (!t || typeof t !== "object" || Array.isArray(t) || typeof t.source !== "string" || !EXPIRES.has(t.expires)) throw new RangeError(`неверное разовое очко: ${JSON.stringify(t)}`); // Q-263 (C-069): элемент — запись
     // Разовые очки не сжигаются (D-027; Священник — с. 91): признак обязателен и равен false.
     if (t.burnable !== false) throw new RangeError(`разовое очко должно иметь burnable: false: ${JSON.stringify(t)}`);
   }
@@ -87,7 +87,8 @@ export function availableFate(f) {
  * @throws {RangeError} порог/к10 вне 1–10, нет к10 при активных порогах; индекс не целое ≥ 0
  *   или указывает за пределы непустого `temporary` (ошибка данных, а не «нет очка»)
  */
-export function spendFate(f, { pool = "permanent", index = 0, thresholds = [], d10 } = {}) {
+export function spendFate(f, o = {}) {
+  const { pool = "permanent", index = 0, thresholds = [], d10 } = optionalObject(o, "spendFate.opts"); // Q-263 (C-069): null/массив — RangeError
   const s = assertFate(f);
   if (pool !== "permanent" && pool !== "temporary") throw new RangeError(`неизвестный пул: ${pool}`);
   if (!Array.isArray(thresholds)) throw new RangeError(`пороги должны быть массивом: ${String(thresholds)}`);
@@ -144,7 +145,8 @@ export function rewardFate(f, kind) {
  * @param {{max: number, value: number, temporary?: object[]}} f
  * @param {{source: string, expires: "scene"|"session"}} point
  */
-export function addTemporaryFate(f, { source, expires }) {
+export function addTemporaryFate(f, o) {
+  const { source, expires } = optionalObject(o, "addTemporaryFate.opts"); // Q-263 (C-069): null/массив — RangeError
   const s = assertFate(f);
   return assertFate({ ...s, temporary: [...s.temporary, { source, expires, burnable: false }] });
 }
@@ -176,7 +178,8 @@ export function resetSessionFate(f) {
  * @param {{rerolledByFate?: boolean}} [opts] тест уже перебрасывали за очко судьбы
  * @throws {RangeError} неполный/противоречивый результат теста или флаг не boolean (при любом исходе)
  */
-export function canFateReroll(result, { rerolledByFate } = {}) {
+export function canFateReroll(result, o = {}) {
+  const { rerolledByFate } = optionalObject(o, "canFateReroll.opts"); // Q-263 (C-069): null/массив — RangeError
   assertTestResult(result);
   const rerolled = optionalBool(rerolledByFate, "rerolledByFate");
   return !result.success && !rerolled;
@@ -204,8 +207,9 @@ export function fateExtraDegree(result) {
  * @param {{aidingResilience?: boolean, toughnessBonus?: number, fatigue?: number}} [opts]
  * @returns {{wounds: object, fatigue: number}}
  */
-export function fateHeal(wounds, d10, { aidingResilience, toughnessBonus = 0, fatigue = 0 } = {}) {
-  aidingResilience = optionalBool(aidingResilience, "aidingResilience");
+export function fateHeal(wounds, d10, o = {}) {
+  const { aidingResilience: arRaw, toughnessBonus = 0, fatigue = 0 } = optionalObject(o, "fateHeal.opts"); // Q-263 (C-069): null/массив — RangeError
+  const aidingResilience = optionalBool(arRaw, "aidingResilience");
   if (!Number.isInteger(fatigue) || fatigue < 0) throw new RangeError(`усталость должна быть целым ≥ 0: ${fatigue}`);
   if (aidingResilience && (!Number.isInteger(toughnessBonus) || toughnessBonus < 0)) throw new RangeError(`БВ должен быть целым ≥ 0: ${toughnessBonus}`);
   const amount = d5FromD10(d10) + (aidingResilience ? toughnessBonus : 0);

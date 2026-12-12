@@ -1,9 +1,9 @@
 ---
 id: OW-DATA-ITEM
 title: Фаза 1 — модели данных предметов и поле system.rules (интеграционная карточка)
-status: draft
+status: verified
 phase: 1
-verified_by:
+verified_by: "независимые проверяющие (Arena Agent Mode): правила — Q-261, Q-264, Q-267 (PASS на a8e9caa3); стыки с Foundry v14 — Q-262, Q-265 (без блокеров на c0b53267), 2026-12-11"
 code: []
 tests: []
 depends: [OW-DATA-ACTOR, OW-COMBAT-ARMOUR, OW-COMBAT-JAMS, OW-COMBAT-AMMO, OW-COMBAT-AMMO-SPECIAL, OW-COMBAT-DAMAGE, OW-TALENT-COST, OW-UI-ATTACK-SLICE]
@@ -190,7 +190,8 @@ depends: [OW-DATA-ACTOR, OW-COMBAT-ARMOUR, OW-COMBAT-JAMS, OW-COMBAT-AMMO, OW-CO
   - `tests/data/model-checks.test.mjs` — `assertItemSystem`;
   - `tests/data/item-damage.test.mjs` — `parseDamage`/`formatDamage`;
   - `tests/data/rules.test.mjs` — `validateRule`;
-  - `tests/manifest.test.mjs` — новые типы и `htmlFields`.
+  - `tests/manifest.test.mjs` — новые типы и `htmlFields`;
+  - `tests/system-init.test.mjs` — лист отладки предмета зарегистрирован для всех шести типов (`options.types`; Q-265).
 - **Тесты среза** остаются зелёными; допустимые изменения ожиданий — только перечисленные в `OW-DATA-ACTOR` п. 7.
 - **Ручная проверка в Foundry** — чек-лист `OW-DATA-ACTOR` п. 8 и дополнительно: создать по предмету каждого из шести типов через интерфейс; оружию задать особенность и перезарядку «2 ПД» — сохраняются; доспеху `best`, коррозия торса 3 при ОБ 3, затем `common` — торс в `erased`, затем снова `best` — торс остаётся в `erased`.
 
@@ -228,6 +229,10 @@ depends: [OW-DATA-ACTOR, OW-COMBAT-ARMOUR, OW-COMBAT-JAMS, OW-COMBAT-AMMO, OW-CO
 | 29 | `qualities.notAQuality` при обновлении | ошибка, ключ не удалён молча | п. 2 |
 | 30 | ammo `catalogId null` — код, читающий каталог | `ammoById` не вызывается | п. 5 |
 | 31 | `armourPiece()` шкур из кейса 12 и флак-жилета `ap 3` (торс, `type "flak"`); `zoneArmour` по торсу для каждого отдельно с попаданием «Взрыв» вне центра (`hit {blast: true, inBlastCentre: false}`) | шкуры — ОБ 1, флак — ОБ 4 (+1 только у флака) | OW-COMBAT-ARMOUR п. 1, D-041, Q-264 B2 |
+| 32 | armour `erased ["notAZone"]` / talent `aptitudes ["ws", "notAnAptitude"]` | отказ; элемент не отброшен молча | п. 8, Q-265 |
+| 33 | `parseDamage("1к10+3Э")` / `parseDamage("1к10 + 3 Э")` / `parseDamage("1к10+3")` | `{n:1, s:10, flat:3, type:"energy", footnote:false}` / то же / `RangeError` | п. 2, Q-267 |
+| 34 | шкуры и флак-жилет из кейса 31 отдельно: «Взрыв» в центре (`inBlastCentre: true`) и попадание без «Взрыва» | 1 и 3 в обоих случаях | OW-COMBAT-ARMOUR п. 1, Q-267 |
+| 35 | шкуры и флак-жилет из кейса 31 вместе, «Взрыв» вне центра | торс `max(1, 3+1)` = 4 (не 5); рука — 1 | OW-COMBAT-ARMOUR п. 1, D-041, Q-267 |
 
 ## Пробелы и решения
 - Урон полями и импорт «1к10+3 Э» — D-147. Строковая формула DATA_MODEL §5.2 не используется.
