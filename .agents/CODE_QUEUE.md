@@ -73,7 +73,7 @@
 
 ## C-072 · открыта
 - Тип: B-064 — два вопроса из отчётов C-068 и C-069 (D-146)
-- Карточка: `OW-COMBAT-SUPPRESSION`, `OW-COMBAT-CRITICAL-EFFECTS` (владельцы `suppression.mjs` и `crit-rows.mjs` — по `@rule` в модулях)
+- Карточка: `OW-COMBAT-SUPPRESSION`, `OW-COMBAT-CRITICAL` (владельцы `suppression.mjs` и `crit-rows.mjs` — по `@rule` в модулях)
 - Снимок: `HEAD ветки аналитика на момент взятия`
 - Модуль: `system/module/data/{suppression,crit-rows}.mjs`; тесты — соответствующие `tests/rules/*.test.mjs` (только дописывать)
 - Отчёт: `rules-spec/digests/2026-12-11-code-b064-followup-C-072.md`
