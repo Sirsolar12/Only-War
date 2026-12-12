@@ -33,7 +33,8 @@ export function assertItemSystem(type, system) {
   if (type === "armour") {
     const zones = requireArray(system.locations ?? [], "system.locations");
     for (const z of zones) {
-      if (!CONFIG.OW.hitLocations[z]) throw new RangeError(`system.locations: неизвестная зона ${String(z)}`);
+      // D-149 (Q-270 R1): принадлежность реестру — только собственный ключ
+      if (!Object.hasOwn(CONFIG.OW.hitLocations, z)) throw new RangeError(`system.locations: неизвестная зона ${String(z)}`);
     }
     for (const z of system.erased ?? []) {
       if (!zones.includes(z)) throw new RangeError(`system.erased: зона ${String(z)} вне system.locations`);
@@ -45,7 +46,10 @@ export function assertItemSystem(type, system) {
       throw new RangeError(`system.aptitudes: у таланта ровно две склонности, не ${aptitudes.length}`);
     }
     for (const a of aptitudes) {
-      if (!CONFIG.OW.aptitudes[a]) throw new RangeError(`system.aptitudes: неизвестная склонность ${String(a)}`);
+      if (!Object.hasOwn(CONFIG.OW.aptitudes, a)) throw new RangeError(`system.aptitudes: неизвестная склонность ${String(a)}`); // D-149
+    }
+    if (new Set(aptitudes).size !== 2) {
+      throw new RangeError(`system.aptitudes: две различные склонности (повтор удвоил бы совпадение и скидку, D-149)`); // ITEM кейс 36
     }
   }
 }
@@ -81,8 +85,8 @@ export function assertActorSystem(type, system) {
     throw new RangeError(`system.size должен быть целым 1–10: ${String(size)}`); // Таблица 5-6 [Ц9], D-147
   }
   for (const [id, s] of Object.entries(system.skills ?? {})) {
+    if (!Object.hasOwn(SKILLS, id)) throw new RangeError(`system.skills: неизвестное умение «${id}» (реестр SKILLS)`); // D-149
     const def = SKILLS[id];
-    if (!def) throw new RangeError(`system.skills: неизвестное умение «${id}» (реестр SKILLS)`);
     if (def.specialist === true && (s?.rank ?? 0) > 0) {
       throw new RangeError(`system.skills.${id}: ранг на корне специализированного умения — ранги только в specialities [Ц5]`);
     }
@@ -103,7 +107,7 @@ export function assertActorSystem(type, system) {
       }
     }
     for (const a of system.aptitudes ?? []) {
-      if (!CONFIG.OW.aptitudes[a]) throw new RangeError(`system.aptitudes: неизвестная склонность ${String(a)}`);
+      if (!Object.hasOwn(CONFIG.OW.aptitudes, a)) throw new RangeError(`system.aptitudes: неизвестная склонность ${String(a)}`); // D-149
     }
   }
 }

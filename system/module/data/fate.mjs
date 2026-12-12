@@ -93,12 +93,14 @@ export function spendFate(f, o = {}) {
   if (pool !== "permanent" && pool !== "temporary") throw new RangeError(`неизвестный пул: ${pool}`);
   if (!Array.isArray(thresholds)) throw new RangeError(`пороги должны быть массивом: ${String(thresholds)}`);
   if (pool === "temporary" && (!Number.isInteger(index) || index < 0)) throw new RangeError(`индекс разового очка должен быть целым ≥ 0: ${String(index)}`);
-  if (pool === "permanent" && s.value < 1) return null;
-  if (pool === "temporary" && s.temporary.length === 0) return null;
-  if (pool === "temporary" && index >= s.temporary.length) throw new RangeError(`нет разового очка с индексом ${index} (всего ${s.temporary.length})`);
+  // D-149 (C-080): пороги и к10 — форма входа, проверяется до семантического возврата null
+  // («очка нет»): невалидная форма не «тихо» принимает отказ ветки
   for (const t of thresholds) if (!Number.isInteger(t) || t < 1 || t > 10) throw new RangeError(`порог к10 должен быть целым 1–10: ${t}`);
   const rolled = thresholds.length > 0;
   if (rolled && !(Number.isInteger(d10) && d10 >= 1 && d10 <= 10)) throw new RangeError(`нужен к10 1–10: ${d10}`);
+  if (pool === "permanent" && s.value < 1) return null;
+  if (pool === "temporary" && s.temporary.length === 0) return null;
+  if (pool === "temporary" && index >= s.temporary.length) throw new RangeError(`нет разового очка с индексом ${index} (всего ${s.temporary.length})`);
   const kept = rolled && d10 >= Math.min(...thresholds);
   if (kept) return { state: { ...s, temporary: [...s.temporary] }, deducted: false, rolled };
   const state = pool === "permanent"

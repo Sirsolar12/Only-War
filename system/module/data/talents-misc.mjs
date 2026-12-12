@@ -12,7 +12,7 @@
 
 import { optionalArray, requireObject, requireRecord, requireBool } from "./validate.mjs";
 import { movementRates } from "./movement.mjs";
-import { spendFate } from "./fate.mjs";
+import { spendFate, assertFate } from "./fate.mjs";
 
 const fail = (msg) => { throw new RangeError(msg); };
 const optBool = (v, name) => {
@@ -176,6 +176,7 @@ const ND_CATEGORIES = new Set(["wounds", "fatigue", "stun"]);
 export function neverDie(o = {}) {
   o = requireRecord(o, "neverDie"); // Q-268 R1: верхний аргумент — запись (null/декорированный массив — RangeError)
   const { category, inCombat, active, incapacitated, actionCheck, fate, pool, index, thresholds, d10 } = o;
+  // ── форма всего входа — до семантических возвратов (D-149, C-080; Q-268 R3-класс) ──
   if (!ND_CATEGORIES.has(category)) fail(`category должна быть wounds, fatigue или stun: ${category}`);
   if (typeof inCombat !== "boolean") fail(`inCombat должен быть boolean: ${inCombat}`);
   if (!Array.isArray(active)) fail(`active должен быть массивом категорий: ${active}`);
@@ -183,23 +184,31 @@ export function neverDie(o = {}) {
     if (typeof a !== "string" || a.length === 0) fail(`active[${i}] должен быть непустой строкой: ${String(a)}`); // Q-268 R5
   }
   if (typeof incapacitated !== "boolean") fail(`incapacitated должен быть boolean: ${incapacitated}`);
+  const chk = requireObject(actionCheck, "actionCheck"); // Q-263 №2 (C-071): null/массив — RangeError
+  requireBool(chk.ok, "actionCheck.ok"); // Q-263 №2 (C-071): ok — boolean результата ACTIONS
+  // ревью Q-221 B3, кейс 29; Q-268 R5: errors — массив записей { code } результата ACTIONS
+  const errs = optionalArray(chk.errors, "actionCheck.errors");
+  for (const [i, e] of errs.entries()) {
+    if (!e || typeof e !== "object" || Array.isArray(e)) fail(`actionCheck.errors[${i}] — запись { code }`);
+    if (e.code !== undefined && (typeof e.code !== "string" || e.code.length === 0)) fail(`actionCheck.errors[${i}].code должен быть непустой строкой: ${String(e.code)}`);
+  }
+  assertFate(fate); // fate обязателен (JSDoc) — форма судьбы до возвратов, а не в момент траты
+  if (index !== undefined && (!Number.isInteger(index) || index < 0)) fail(`index должен быть целым ≥ 0: ${String(index)}`);
+  if (pool !== undefined && pool !== "permanent" && pool !== "temporary") fail(`неизвестный пул: ${pool}`);
+  if (thresholds !== undefined) {
+    if (!Array.isArray(thresholds)) fail(`пороги должны быть массивом: ${String(thresholds)}`);
+    for (const t of thresholds) if (!Number.isInteger(t) || t < 1 || t > 10) fail(`порог к10 должен быть целым 1–10: ${t}`);
+    if (thresholds.length > 0 && !(Number.isInteger(d10) && d10 >= 1 && d10 <= 10)) fail(`нужен к10 1–10: ${d10}`);
+  }
+  // ── семантика (п. 4) ──
   if (inCombat === false) return { ok: false, code: "NOT_IN_COMBAT" };
   if (active.includes(category)) return { ok: false, code: "ALREADY_ACTIVE" }; // одна категория на бой
   if (incapacitated) return { ok: false, code: "INCAPACITATED" }; // ревью Q-225 B1, кейс 36
-  const chk = requireObject(actionCheck, "actionCheck"); // Q-263 №2 (C-071): null/массив — RangeError
-  requireBool(chk.ok, "actionCheck.ok"); // Q-263 №2 (C-071): ok — boolean результата ACTIONS
   if (chk.ok === false) {
-    // ревью Q-221 B3, кейс 29; Q-268 R5: errors — массив записей { code } результата ACTIONS
-    const errs = optionalArray(chk.errors, "actionCheck.errors");
-    for (const [i, e] of errs.entries()) {
-      if (!e || typeof e !== "object" || Array.isArray(e)) fail(`actionCheck.errors[${i}] — запись { code }`);
-      if (e.code !== undefined && (typeof e.code !== "string" || e.code.length === 0)) fail(`actionCheck.errors[${i}].code должен быть непустой строкой: ${String(e.code)}`);
-    }
     const code = errs[0]?.code ?? chk.code;
     if (typeof code !== "string" || code.length === 0) fail("actionCheck: нет кода ошибки результата ACTIONS (errors[0].code или code)");
     return { ok: false, code };
   }
-  if (index !== undefined && (!Number.isInteger(index) || index < 0)) fail(`index должен быть целым ≥ 0: ${String(index)}`);
   const spent = spendFate(fate, { pool, index, thresholds, d10 }); // ревью Q-221 B4, кейсы 30, 38
   if (spent === null) return { ok: false, code: "NO_FATE" };
   return { ok: true, grant: { kind: "neverDie", category, until: "endOfCombat" }, fate: spent.state, deducted: spent.deducted, rolled: spent.rolled };

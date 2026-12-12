@@ -437,3 +437,36 @@ test("OW-DATA-ACTOR п. 6: npc — aptitudes/fate не проверяются, w
   const ok = stubActor("npc", npcSystem());
   await ok._preUpdate({ system: { fatigue: 2 } }, {}, null); // принято
 });
+
+/* ───────────── C-079: R1 (D-149 — реестры по собственному ключу) и R2 ───────────── */
+
+const { assertActorSystem } = await import("../../system/module/data/model-checks.mjs");
+const { getSkillRank } = await import("../../system/module/data/skills.mjs");
+
+// ACTOR кейс 32 (Q-270 R1, D-149): наследуемые имена объектов не проходят как id реестров
+test("OW-DATA-ACTOR кейс 32: toString/constructor не проходят как id умений и склонностей (R1, D-149)", () => {
+  const validateKey = CharacterData.defineSchema().skills.options.validateKey;
+  assert.throws(() => validateKey("toString"), /неизвестное умение/);
+  assert.throws(() => validateKey("constructor"), /неизвестное умение/);
+  validateKey("dodge"); // собственный ключ — по-прежнему ок
+  // инвариант актёра: ключи skills и элементы aptitudes — по собственному ключу
+  assert.throws(() => assertActorSystem("character", charSystem({ skills: { toString: { rank: 1, modifier: 0, specialities: {} } } })),
+    /неизвестное умение/);
+  assert.throws(() => assertActorSystem("character", { ...charSystem(), aptitudes: ["constructor", "ws"] }), /неизвестная склонность/);
+  assert.throws(() => assertActorSystem("npc", npcSystem({ skills: { constructor: { rank: 0, modifier: 0, specialities: {} } } })),
+    /неизвестное умение/);
+  // слои движка поверх SKILLS: getSkillRank/purchaseSkillRank — тоже по собственному ключу
+  assert.throws(() => getSkillRank({}, "toString"), /неизвестное умение/);
+  // создание через схему — validateKey (RangeError, ключ не появляется)
+  assert.throws(() => validateSystem(CharacterData, charSystem({ skills: { toString: { rank: 1, modifier: 0, specialities: {} } } })), RangeError);
+});
+
+// R2 (Q-270, D-149): вход без biography/notes — проходит, начальные HTMLField "" как в v14
+test("OW-DATA-ACTOR R2: вход без biography/notes проходит, начальные — как в v14 (HTMLField \"\")", () => {
+  const c = validateSystem(CharacterData, { ...charSystem(), biography: undefined, notes: undefined });
+  assert.equal(c.biography, "");
+  assert.equal(c.notes, "");
+  const n = validateSystem(NpcData, { ...npcSystem(), biography: undefined, notes: undefined });
+  assert.equal(n.biography, "");
+  assert.equal(n.notes, "");
+});

@@ -43,7 +43,7 @@ export class BaseActorData extends foundry.abstract.TypeDataModel {
         required: true,
         initial: Object.fromEntries(Object.keys(SKILLS).map((id) => [id, { rank: 0, modifier: 0, specialities: {} }])),
         validateKey: (key) => {
-          if (!SKILLS[key]) throw new RangeError(`system.skills: неизвестное умение «${key}» (реестр SKILLS)`);
+          if (!Object.hasOwn(SKILLS, key)) throw new RangeError(`system.skills: неизвестное умение «${key}» (реестр SKILLS)`); // D-149: собственный ключ
         },
       }),
     };
@@ -77,9 +77,10 @@ export class BaseActorData extends foundry.abstract.TypeDataModel {
     const skills = this.skills;
     if (skills && typeof skills === "object") {
       for (const id of Object.keys(skills)) {
+        if (!Object.hasOwn(SKILLS, id)) continue; // D-149: наследуемые имена не умения (частичный документ)
         const def = SKILLS[id];
         const s = skills[id];
-        if (!def || !s || typeof s !== "object") continue;
+        if (!s || typeof s !== "object") continue;
         const targetFor = (rank, modifier) =>
           skillTestTarget(chars?.[def.characteristic]?.total, rank, modifier ? [modifier] : []).target;
         if (def.specialist === true) {

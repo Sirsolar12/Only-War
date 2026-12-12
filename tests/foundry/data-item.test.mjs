@@ -223,8 +223,11 @@ test("OW-DATA-ITEM кейс 14: catalogId «flash» / null — принято, �
   assert.throws(() => validateSystem(AmmoData, ammoSystem({ catalogId: "xyz" })), RangeError);
 });
 
-test("OW-DATA-ITEM кейс 30: catalogId null — каталог не читается: ammoById(null) бросает RangeError", () => {
-  assert.throws(() => ammoById(null), RangeError); // код, читающий catalogId, обходит каталог при null
+// Кейс 30 карточки (catalogId null — код не вызывает ammoById) отложен до фазы 4 (B-066,
+// D-149): потребителя catalogId в фазе 1 нет. Здесь — проверка самой функции каталога.
+test("OW-DATA-ITEM: ammoById — функция каталога боеприпасов: null/неизвестный id — RangeError", () => {
+  assert.throws(() => ammoById(null), RangeError);
+  assert.throws(() => ammoById("notInCatalog"), RangeError);
 });
 
 /* ───────────── кейсы 15–18: talent cost и инварианты ───────────── */
@@ -374,4 +377,113 @@ test("OW-DATA-ITEM кейс 35: шкуры и флак вместе, «Взры�
   const hit = { blast: true, inBlastCentre: false };
   assert.equal(zoneArmour({ zone: "body", pieces: [hidesPiece, flakPiece], hit }).worn, 4);
   assert.equal(zoneArmour({ zone: "rightArm", pieces: [hidesPiece, flakPiece], hit }).worn, 1);
+});
+
+/* ───────────── C-079: R1 (D-149 — реестры по собственному ключу), R2, кейсы 36–37, интеграция 15–17 ───────────── */
+
+const { validateRule } = await import("../../system/module/data/rules.mjs");
+const { assertItemSystem } = await import("../../system/module/data/model-checks.mjs");
+const { ACTOR_MODELS } = await import("../../system/module/data/_module.mjs");
+const CharacterData = ACTOR_MODELS.character;
+const NpcData = ACTOR_MODELS.npc;
+const { parseDamage, formatDamage } = await import("../../system/module/data/item-damage.mjs");
+
+/** system персонажа для интеграции стоимости таланта (кейсы 15–17 на модели C-074). */
+const charActorSystem = (aptitudes) => ({
+  characteristics: Object.fromEntries(Object.keys(CONFIG.OW.characteristics)
+    .map((k) => [k, { base: 25, advance: 0, modifier: 0, unnatural: 0 }])),
+  wounds: { max: 10, damage: 0, crit: 0 },
+  fatigue: 0,
+  size: 4,
+  skills: {},
+  experience: { total: 0, spent: 0 },
+  aptitudes,
+  fate: { max: 0, value: 0, temporary: [] },
+  insanity: 0,
+  corruption: 0,
+});
+
+// R1 (Q-270, D-149): наследуемые имена объектов не проходят как id реестров — ITEM кейс 38
+test("OW-DATA-ITEM кейс 38: toString/constructor не проходят как id реестров (R1, D-149)", () => {
+  const validateKey = WeaponData.defineSchema().qualities.options.validateKey;
+  assert.throws(() => validateKey("toString"), /неизвестная особенность/);
+  assert.throws(() => validateKey("constructor"), /неизвестная особенность/);
+  validateKey("reliable"); // собственный ключ — по-прежнему ок
+  // особенности оружия
+  assert.throws(() => validateSystem(WeaponData, lasgunSystem({ qualities: { toString: null } })), /неизвестная особенность/);
+  // тип правила
+  assert.throws(() => validateRule({ type: "toString", selector: "test", value: 1, mode: "always" }), RangeError);
+  assert.throws(() => validateRule({ type: "modifier", selector: "test", value: 1, mode: "not-a-mode" }), RangeError);
+  // селекторы
+  assert.throws(() => validateRule({ type: "modifier", selector: "characteristic:toString", value: 1, mode: "always" }), /неизвестная характеристика/);
+  assert.throws(() => validateRule({ type: "modifier", selector: "skill:constructor", value: 1, mode: "always" }), /неизвестное умение/);
+  assert.throws(() => validateRule({ type: "modifier", selector: "weapon:class:toString", value: 1, mode: "always" }), RangeError);
+  assert.throws(() => validateRule({ type: "modifier", selector: "weapon:quality:constructor", value: 1, mode: "always" }), RangeError);
+  // зоны брони и склонности таланта
+  assert.throws(() => assertItemSystem("armour", { locations: ["toString"], erased: [] }), /неизвестная зона/);
+  assert.throws(() => assertItemSystem("talent", { aptitudes: ["constructor", "ws"], rules: [] }), /неизвестная склонность/);
+});
+
+// R2 (Q-270, D-149): вход без description/erased — проходит, начальные значения как в v14
+test("OW-DATA-ITEM R2: вход без description/erased проходит, начальные — как в v14 (HTMLField \"\", SetField Set)", () => {
+  const w = validateSystem(WeaponData, { ...lasgunSystem(), description: undefined });
+  assert.equal(w.description, ""); // v14 HTMLField InitialValue ""
+  const a = validateSystem(ArmourData, { ...flakSystem(), description: undefined, erased: undefined });
+  assert.equal(a.description, "");
+  assert.ok(a.erased instanceof Set, "v14 SetField: инициализированное значение — Set");
+  assert.equal(a.erased.size, 0);
+  validateSystem(GearData, { ...gearSystem(), description: undefined });
+  validateSystem(AmmoData, { ...ammoSystem(), description: undefined });
+  validateSystem(TraitData, { ...traitSystem(), description: undefined });
+  validateSystem(TalentData, { ...talentSystem(), description: undefined });
+});
+
+// кейс 36 (D-149): склонности таланта — две различные (повтор удвоил бы совпадение и скидку)
+test("OW-DATA-ITEM кейс 36: aptitudes [ws, ws] — отклонено (две различные склонности, D-149)", () => {
+  assert.throws(() => validateSystem(TalentData, talentSystem({ aptitudes: ["ws", "ws"] })), /две различные/);
+  assert.throws(() => assertItemSystem("talent", { aptitudes: ["bs", "bs"], rules: [] }), /две различные/);
+  assert.throws(() => assertItemSystem("talent", { aptitudes: ["ws", "ws", "bs"], rules: [] }), /ровно две/);
+});
+
+// кейс 37 (D-149): parseDamage — безопасные целые, n ≥ 1
+test("OW-DATA-ITEM кейс 37: parseDamage — n ≥ 1 и безопасные целые; formatDamage — без 1e+42", () => {
+  assert.throws(() => parseDamage("0к10 Э"), /целым ≥ 1|≥ 1/);
+  assert.throws(() => parseDamage("9007199254740993к10+5 Э"), /безопасных целых/);
+  assert.throws(() => parseDamage("1к10+9007199254740993 Э"), /безопасных целых/);
+  assert.deepEqual(parseDamage("9007199254740991к10 Э").n, 9007199254740991); // граница — допустима
+  assert.throws(() => formatDamage({ n: 1, s: 10, flat: 1e42 }), /безопасным целым/);
+  assert.equal(formatDamage({ n: 1, s: 10, flat: 3 }), "1к10+3");
+});
+
+// кейсы 15–17 на настоящей модели актёра C-074 (Q-270, D-149): талант как вложенный предмет
+test("OW-DATA-ITEM кейсы 15–17 (интеграция C-074): cost таланта на модели CharacterData/NpcData", () => {
+  // 15: character [general, ag, finesse] — совпадений 0 → 600 ОО
+  const char = validateSystem(CharacterData, charActorSystem(["general", "ag", "finesse"]));
+  const t1 = new TalentData();
+  t1.parent = { actor: { type: "character", system: char } };
+  t1.aptitudes = ["ws", "bs"];
+  t1.tier = 1;
+  t1.prepareDerivedData();
+  assert.equal(t1.cost, 600);
+  // 16: тот же талант на character [general, ws, finesse] — совпадение 1 → 300 ОО
+  const char2 = validateSystem(CharacterData, charActorSystem(["general", "ws", "finesse"]));
+  const t2 = new TalentData();
+  t2.parent = { actor: { type: "character", system: char2 } };
+  t2.aptitudes = ["ws", "bs"];
+  t2.tier = 1;
+  t2.prepareDerivedData();
+  assert.equal(t2.cost, 300);
+  // 17: npc — null; без актёра — null
+  const npc = validateSystem(NpcData, {});
+  const t3 = new TalentData();
+  t3.parent = { actor: { type: "npc", system: npc } };
+  t3.aptitudes = ["ws", "bs"];
+  t3.tier = 1;
+  t3.prepareDerivedData();
+  assert.equal(t3.cost, null);
+  const t4 = new TalentData();
+  t4.aptitudes = ["ws", "bs"];
+  t4.tier = 1;
+  t4.prepareDerivedData();
+  assert.equal(t4.cost, null);
 });

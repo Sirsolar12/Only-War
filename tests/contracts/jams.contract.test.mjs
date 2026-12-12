@@ -40,8 +40,8 @@ test("контракт: jamConsequences", () => {
       [{ id: "цеп", integrated: null, sensitive: true }, "external", () => 0.05], // seized
       [{ id: "интегрированное", integrated: "connected" }, "external", () => 0.5],
     ],
-    optional: [...WEAPON_FLAGS.map((k) => "0" + k.slice(1)), "0.integrated", "1"], // флаги/интеграция — delete → «признака нет»; rng необязателен (JSDoc)
-    nullable: ["0.integrated", "0.explosive", "0.powered", "0.sprayJamFaces"],
+    optional: [...WEAPON_FLAGS.map((k) => "0" + k.slice(1)), "0.integrated"], // флаги «?» и integrated? — JSDoc/п. 0; kind обязателен
+    nullable: ["0.integrated", "0.explosive", "0.powered", "0.sprayJamFaces"], // null объявлен JSDoc п. 0
   });
 });
 
@@ -55,14 +55,14 @@ test("контракт: resolveJam", () => {
       [{ roll: 10, kind: "melee", weapon: { id: "силовой кулак" } }],
       [{ roll: 97, testSuccess: true, kind: "single", weapon: { id: "автоган" } }], // осечка 96–00
     ],
-    optional: ["0.kind", "1.kind", "2.kind", "3.kind", "4.kind", // kind — union по JSDoc; delete — «вид не задан»
+    optional: [ // kind и sprayDice(spray) обязательны (п. 2); флаги/качество оружия «?» — JSDoc/п. 0
       "0.weapon.quality", "1.weapon.quality", "2.weapon.quality", "3.weapon.quality", "4.weapon.quality",
       "0.weapon.reliable", "0.weapon.unreliable", "0.weapon.overheats", "0.weapon.sensitive",
       "1.weapon.reliable", "1.weapon.unreliable", "1.weapon.overheats", "1.weapon.sensitive",
       "2.weapon.reliable", "2.weapon.unreliable", "2.weapon.overheats", "2.weapon.sensitive",
       "3.weapon.reliable", "3.weapon.unreliable", "3.weapon.overheats", "3.weapon.sensitive",
       "4.weapon.reliable", "4.weapon.unreliable", "4.weapon.overheats", "4.weapon.sensitive",
-      "0.sprayDice", "2.sprayDice"], // delete → «не задано»
+      ], // (без 0.sprayDice/2.sprayDice: ключ отсутствует в вызове 0, в spray обязателен)
     nullable: ["0.weapon.integrated", "0.weapon.explosive", "0.weapon.powered",
       "1.weapon.integrated", "1.weapon.explosive", "1.weapon.powered",
       "2.weapon.integrated", "2.weapon.explosive", "2.weapon.powered",
@@ -76,10 +76,9 @@ test("контракт: detonationRaw", () => {
     name: "detonationRaw",
     calls: [
       [{ ammo: SHOT, halve: true }, 10],
-      [{ ammo: SHOT }, 10],
+      [{ ammo: SHOT, halve: false }, 10], // halve обязателен (JSDoc без «?», карточка п. 2.7)
     ],
-    optional: ["0.halve"], // halve — необязательный boolean (детонация без половины)
-    nullable: ["0.ammo.damage"], // у безуронного снаряда damage: null — контракт неприменим
+    nullable: [], // damage: null — RangeError по карточке п. 2.7 («при damage = null вызов — RangeError»)
   });
 });
 
@@ -87,7 +86,7 @@ test("контракт: overheatEffect", () => {
   fuzzContract(overheatEffect, {
     name: "overheatEffect",
     calls: [
-      // бросок оружия — без rng и target (ранний возврат)
+      // бросок оружия — без rng и target (ранний возврат, п. 2.6 [Ц9]; заданный rng проверяется и там — D-149)
       [{ weapon: { id: "плазмаган", damage: { dice: { count: 1, sides: 10 }, flat: 7, type: "energy" }, overheats: true }, hands: "two", dropWeapon: true, round: 3 }],
       [{ weapon: { id: "плазменный пистолет", damage: { dice: { count: 2, sides: 10 }, flat: 7, type: "energy" }, overheats: true }, hands: "two", dropWeapon: true, round: 0 }],
     ],
@@ -105,7 +104,7 @@ test("контракт: canAttackWith", () => {
       [{ id: "автоган" }, 3],
       [{ id: "автоган", cannotAttackUntilRound: 2 }, 3], // остывание прошло
     ],
-    optional: ["0.cannotAttackUntilRound"], // delete → «не остывает»
+    optional: ["0.cannotAttackUntilRound"], // cannotAttackUntilRound? — состояние после перегрева (п. 2.6), иначе поля нет
   });
 });
 
@@ -119,13 +118,13 @@ test("контракт: clearJam", () => {
       [{ method: "order", weapon: { id: "лазган", jammed: true, jam, loaded: 10 }, sameSquad: true, comradeDistance: 3, comradeHears: true }],
       [{ method: "oil", weapon: { id: "лазган", jammed: false } }], // NOT_JAMMED
     ],
-    optional: ["0.method", "1.method", "2.method", "3.method",
+    optional: [ // method обязателен (JSDoc без «?»); флаги состояния п. 0 «?»; testSuccess?/sameSquad? и прочие — JSDoc
       "0.weapon.jammed", "0.weapon.seized", "0.weapon.stub", "1.weapon.jammed", "1.weapon.seized", "1.weapon.stub",
       "2.weapon.jammed", "2.weapon.seized", "2.weapon.stub",
       "0.weapon.loaded", "1.weapon.loaded", "2.weapon.loaded",
       "0.testSuccess", "1.testSuccess", "3.testSuccess", "0.sameSquad", "0.comradeDistance", "0.comradeHears", "1.sameSquad",
       "1.comradeDistance", "1.comradeHears", "2.comradeDistance"],
-    nullable: ["0.weapon.jam", "1.weapon.jam", "2.weapon.jam"], // jam — объект|null (но при jammed: true — обязателен)
+    nullable: ["0.weapon.jam", "1.weapon.jam", "2.weapon.jam"], // jam — объект|null по JSDoc (при jammed: true обязателен — код проверяет)
   });
 });
 
@@ -140,7 +139,7 @@ test("контракт: applyJam", () => {
     ],
     optional: ["0.reliable", "0.unreliable", "0.overheats", "0.sensitive", "0.acid", "0.stub", "0.plasma",
       "1.ammoLossOnClear", "0.protection.neverJam", "1.protection.neverJam",
-      "2.protection.neverJam", "3.protection.neverJam", "1.rng"], // rng читается только у «Чувствительного»
-    nullable: ["0.integrated", "0.explosive", "0.powered", "0.sprayJamFaces", "1.rng"],
+      "2.protection.neverJam", "3.protection.neverJam", "1.rng"], // флаги/ammoLossOnClear?/neverJam?/rng? — JSDoc п. 0 (заданный rng — форма до возвратов защиты, D-149)
+    nullable: ["0.integrated", "0.explosive", "0.powered", "0.sprayJamFaces"], // null объявлен JSDoc п. 0 (rng: null — RangeError, D-149)
   });
 });

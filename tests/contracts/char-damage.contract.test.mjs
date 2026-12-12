@@ -95,7 +95,7 @@ test("контракт: applyPermanentCharSet / zeroCharEffect", () => {
   fuzzContract(zeroCharEffect, {
     name: "zeroCharEffect",
     calls: [["ws", 0], ["t", 0], ["ag", 5], ["fel", 3]],
-    // char — union строк-имён характеристик (JSDoc); подстановки типов покрывают мутации
-    union: [],
+    // char — union строк-имён характеристик (JSDoc): функция читает только сам идентификатор
+    union: ["0.char"],
   });
 });

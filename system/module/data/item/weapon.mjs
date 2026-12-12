@@ -59,7 +59,9 @@ export class WeaponData extends BaseItemData {
       qualities: new TypedObjectField(
         new NumberField({ required: true, nullable: true, integer: true, initial: null }),
         { validateKey: (key) => {
-          if (!CONFIG.OW.weaponQualities[key]) {
+          // D-149 (Q-270 R1): принадлежность реестру — только собственный ключ (наследуемые
+          // имена вроде toString не проходят как id особенности)
+          if (!Object.hasOwn(CONFIG.OW.weaponQualities, key)) {
             throw new RangeError(`system.qualities: неизвестная особенность оружия «${key}» (реестр CONFIG.OW.weaponQualities)`);
           }
         } },

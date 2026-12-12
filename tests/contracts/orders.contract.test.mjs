@@ -16,7 +16,7 @@ test("контракт: hasFourStages", () => {
   fuzzContract(hasFourStages, {
     name: "hasFourStages",
     calls: [[{ type: "ogryn" }], [{ type: "servitor", praetorian: true }], [{ fourStages: "zealot" }], [{}]],
-    optional: ["0.type", "0.praetorian", "0.fourStages"], // delete → «признака нет» (легитимно)
+    optional: ["0.type", "0.praetorian", "0.fourStages"], // поля «?» модели товарища п. 0/1 — карточка
   });
 });
 
@@ -33,9 +33,9 @@ test("контракт: giveOrder", () => {
       // общий приказ — контакт не проверяется (D-148)
       [{ order: { id: "cleanup", kind: "general" }, comrade: comrade(), canDeliver: true }],
     ],
-    optional: ["0.comrade.turn", // delete → «хода нет» (по умолчанию пустой); вложенные мутации внутри turn не предъявляются
-      "0.turnIndex", "0.round", // необязательные (JSDoc «?»); обязательность round — только takeCover/task
-      "0.coverReachable"], // delete → укрытие недостижимо → NO_COVER (легитимно)
+    optional: ["0.comrade.turn", // comrade.turn? — JSDoc модели товарища (умолчание — пустой ход, п. 1.4)
+      "0.turnIndex", "0.round", // turnIndex=0, round?, coverReachable? — JSDoc; заданные формы проверяются до семантики (D-149)
+      "0.coverReachable"], // coverReachable? — JSDoc п. 4
   });
 });
 
@@ -47,7 +47,7 @@ test("контракт: repositionOutOfTurn", () => {
       [{ actionCaps: [{ source: "surprised", cap: "all" }] }], // CAPPED
       [{ actionCaps: [{ source: "wait", cap: "oneHalf", only: ["attack"] }] }],
     ],
-    optional: ["0.actionCaps", "0.actionCaps.0.only"], // delete → «лимитов нет»
+    optional: ["0.actionCaps", "0.actionCaps.0.only"], // actionCaps?, only? — JSDoc п. 7 (D-132 «в»)
   });
 });
 
@@ -60,8 +60,8 @@ test("контракт: applicableOrders", () => {
         contacts: { c1: { distance: 2 } }, testKind: "melee", testIndex: 0, opponent: "e1" }],
       [{ grants: [], contacts: {}, testKind: "ranged", testIndex: 0, tracer: true }], // трассер без огня (R4)
     ],
-    optional: ["0.testIndex", "0.tracer", "0.contacts.c1", // delete → «не задано»/«исполнитель вне контакта»
-      "0.testKind", "0.opponent"], // delete → «вид теста/противник не задан»
+    optional: ["0.testIndex", "0.tracer", "0.testKind", "0.opponent", // testKind?, testIndex?, opponent?, tracer? — JSDoc п. 0
+      "0.contacts.c1"], // contacts — словарь по товарищам (JSDoc): без записи исполнитель вне контакта
   });
 });
 
@@ -85,7 +85,7 @@ test("контракт: takeCoverNow / endCoverByMove", () => {
       [{ takeCover: true }, 2], // уже действует
       [{ inCover: true }, 2], // в укрытии
     ],
-    optional: ["0.takeCover", "0.takeCoverFrom", "0.inCover"], // delete → «признака нет»
+    optional: ["0.takeCover", "0.takeCoverFrom", "0.inCover"], // inCover?, takeCover?, takeCoverFrom? — JSDoc
   });
   fuzzContract(endCoverByMove, {
     name: "endCoverByMove",
@@ -94,32 +94,22 @@ test("контракт: takeCoverNow / endCoverByMove", () => {
       [{ hiding: "scene" }], // [Ц23] перемещением не снимается
       [{ inCover: true, takeCover: true, takeCoverFrom: 4 }],
     ],
-    optional: ["0.takeCover", "0.takeCoverFrom", "0.inCover", "0.hiding", // delete → «признака нет»
-      "0.hiding"], // hiding — необязателен: 'scene' или поле отсутствует
-    nullable: ["0.hiding"], // hiding — null недопустим? нет: hiding не null-поле — delete exempt выше
+    optional: ["0.takeCover", "0.takeCoverFrom", "0.inCover", "0.hiding"], // JSDoc «?»; hiding — 'scene' или отсутствует (D-149: null — RangeError)
   });
 });
 
 test("контракт: ratlingHiding", () => {
+  // D-149: форма commandRoll/commandValue/round проверяется до раннего возврата не-ратлинга —
+  // ранний возврат только по факту состояния, неверная форма входа не «тихо» проходит
   fuzzContract(ratlingHiding, {
     name: "ratlingHiding",
     calls: [
       [{ comrade: { id: "r", type: "ratling", temporary: false, state: "wounded" }, commandRoll: 55, commandValue: 40, round: 2 }],
       [{ comrade: { id: "r", type: "ratling", temporary: false, state: "wounded" }, commandRoll: 45, commandValue: 40, round: 2 }], // тест пройден
-      [{ comrade: { id: "r", type: "ratling", temporary: false, state: "wounded" }, commandRoll: 45, commandValue: 40, round: 2 }], // тест пройден
+      [{ comrade: { id: "r", type: "ratling", temporary: false, state: "healthy" }, commandRoll: 55, commandValue: 40, round: 2 }], // ранний возврат после формы
+      [{ comrade: { id: "r", type: "common", temporary: false, state: "wounded" }, commandRoll: 55, commandValue: 40, round: 2 }], // ранний возврат после формы
     ],
-    optional: ["0.comrade.playingDead"], // delete → «притворства нет» (не читается в этой ветке)
-  });
-  // не-ратлинг/здоровый — ранний возврат до теста: commandRoll/commandValue не читаются (union)
-  fuzzContract(ratlingHiding, {
-    name: "ratlingHiding-earlyReturn",
-    calls: [
-      [{ comrade: { id: "r", type: "ratling", temporary: false, state: "healthy" }, commandRoll: 55, commandValue: 40, round: 2 }],
-      [{ comrade: { id: "r", type: "common", temporary: false, state: "wounded" }, commandRoll: 55, commandValue: 40, round: 2 }],
-    ],
-    optional: ["0.comrade.playingDead", "0.round"],
-    nullable: ["0.round"],
-    union: ["0.commandRoll", "0.commandValue", "0.round"], // не читаются в этой ветке
+    optional: ["0.comrade.playingDead"], // playingDead? — модель п. 0 (форма comrade проверяется до возвратов)
   });
 });
 
@@ -127,7 +117,7 @@ test("контракт: comradeFear / comradeResolveRound", () => {
   fuzzContract(comradeFear, {
     name: "comradeFear",
     calls: [[{ pcPassed: true }], [{ pcPassed: false }], [{ pcPassed: false, fearImmune: true }]],
-    optional: ["0.fearImmune"], // delete → «не невосприимчив» (легитимно)
+    optional: ["0.fearImmune"], // fearImmune=false — JSDoc [Ц6]
   });
   fuzzContract(comradeResolveRound, {
     name: "comradeResolveRound",
@@ -145,7 +135,7 @@ test("контракт: comradeTask / canRun / healWound", () => {
       [{ rounds: 3, testMod: 10 }],
       [{ rounds: 3, testMod: -10 }], // TASK_TOO_HARD
     ],
-    optional: ["0.helpers", "0.testMod"], // delete → умолчание
+    optional: ["0.helpers", "0.testMod"], // helpers=0, testMod? («отсутствие — теста нет») — JSDoc п. 6
   });
   fuzzContract(canRun, {
     name: "canRun",
@@ -155,7 +145,7 @@ test("контракт: comradeTask / canRun / healWound", () => {
       [{ state: "wounded", runDespiteWounds: "scene" }],
       [{ type: "ogryn", state: "heavilyWounded" }], // тяжело раненый огрин — не бежит
     ],
-    optional: ["0.runDespiteWounds"], // delete → гранта нет
+    optional: ["0.runDespiteWounds"], // runDespiteWounds? — JSDoc модели товарища
   });
   fuzzContract(healWound, {
     name: "healWound",
@@ -164,6 +154,6 @@ test("контракт: comradeTask / canRun / healWound", () => {
       [{ dos: 2, healDays: 5 }],
       [{ dos: 2, treated: true }], // ALREADY_TREATED
     ],
-    optional: ["0.treated", "0.healDays"], // необязательные (JSDoc «?»)
+    optional: ["0.treated", "0.healDays"], // treated=false, healDays=7 — JSDoc п. 7
   });
 });

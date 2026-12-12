@@ -629,10 +629,12 @@ export function endCoverByMove(comrade) {
 export function ratlingHiding(p = {}) {
   p = requireRecord(p, "ratlingHiding"); // Q-268 R1: верхний аргумент — запись (null/декорированный массив — RangeError)
   const c = checkComrade(p.comrade); // форма товарища п. 0 (type/state — ошибка данных, не «не ратлинг»)
-  if (c.type !== "ratling" || c.state !== "wounded") return { ...c }; // [Ц23]: только раненый ратлинг
-  isInt(p.round, "round", 1); // форма входа — до теста (фаззер: число → строка "1")
+  // D-149: форма всего входа до ранних возвратов (как Q-268 R3) — у не-ратлинга и здорового
+  // заданные commandRoll/commandValue/round не «тихо» проходят с неверной формой
+  isInt(p.round, "round", 1);
   const target = testTarget(isInt(p.commandValue, "commandValue", 0, 100), [COMMAND_TEST_MOD]).target;
   const t = resolveRolledTest(isInt(p.commandRoll, "commandRoll", 1, 100), target);
+  if (c.type !== "ratling" || c.state !== "wounded") return { ...c }; // [Ц23]: только раненый ратлинг
   if (t.success) return { ...c };
   return { ...c, hiding: "scene", inCover: true, takeCover: false, takeCoverFrom: p.round + 1 };
 }

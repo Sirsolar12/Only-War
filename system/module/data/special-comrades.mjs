@@ -13,7 +13,7 @@
  */
 
 import { validateTurn } from "./actions.mjs";
-import { optionalObject, optionalArray, requireRecord, requireObject } from "./validate.mjs";
+import { optionalObject, optionalArray, optionalBool, requireRecord, requireObject } from "./validate.mjs";
 import { giveOrder, hasFourStages, HEAL_DAYS } from "./orders.mjs";
 import { applyComradeHit } from "./doubles-comrade.mjs";
 import { inContact } from "./contact.mjs";
@@ -26,6 +26,30 @@ const isInt = (v, name, min = 0) => {
   if (!Number.isInteger(v) || v < min) fail(`${name} должен быть целым ≥ ${min}: ${v}`);
   return v;
 };
+
+/**
+ * Форма журнала приказов `ordersThisTurn` — та же, что на входе `giveOrder` (ORDERS п. 1, OR-02/OR-03):
+ * массив записей `{ comrade, order, kind }`, вложенный `group` — запись `{ instance, max }`.
+ * Вызывается обёртками до их ранних возвратов — форма всего входа до веток (D-149), полная
+ * проверка остаётся за единственным владельцем `giveOrder`.
+ * @internal
+ */
+function assertOrdersThisTurnForm(list, fn) {
+  if (list === undefined) return; // необязательный (JSDoc «?»)
+  if (!Array.isArray(list)) fail(`${fn}: ordersThisTurn должен быть массивом: ${String(list)}`);
+  for (const [i, e] of list.entries()) {
+    if (!e || typeof e !== "object" || Array.isArray(e)) fail(`ordersThisTurn[${i}] — запись приказа { kind, order, comrade, group? }`);
+    if (!isStr(e.comrade)) fail(`ordersThisTurn[${i}].comrade должен быть непустой строкой`);
+    if (!isStr(e.order)) fail(`ordersThisTurn[${i}].order должен быть непустой строкой`);
+    if (!isStr(e.kind)) fail(`ordersThisTurn[${i}].kind должен быть непустой строкой`);
+    if (e.group !== undefined) {
+      if (!e.group || typeof e.group !== "object" || Array.isArray(e.group)) fail(`ordersThisTurn[${i}].group — объект { instance, max }`);
+      if (!isStr(e.group.instance)) fail(`ordersThisTurn[${i}].group.instance должен быть непустой строкой`);
+      isInt(e.group.max, `ordersThisTurn[${i}].group.max`, 1);
+    }
+  }
+}
+
 
 const comradeOf = (c, name = "comrade") => {
   if (!c || typeof c !== "object" || Array.isArray(c)) fail(`${name} должен быть объектом`);
@@ -83,6 +107,7 @@ export { hasFourStages };
 export function woundTerm(heal) {
   // B-064 (D-146): heal — необязательная запись; явный null/массив — ошибка данных, не «первое ранение»
   const h = optionalObject(heal, "heal");
+  if (h.days !== undefined) isInt(h.days, "heal.days"); // D-149: заданное поле проверяется, даже если вывод берёт HEAL_DAYS
   // Q-263 №3 (C-071, ruling аналитика): `?? 0` формулы — умолчание ОТСУТСТВУЮЩЕГО счётчика
   // (первое ранение); явный null — RangeError (D-146: null ≠ отсутствие)
   return {
@@ -304,12 +329,25 @@ const checkClypeus = (comrade) => {
  */
 export function gladiusUltra(p = {}) {
   p = requireRecord(p, "gladiusUltra"); // Q-263 №3 (C-071): null/декорированный массив — RangeError
-  const notAllowed = checkClypeus(p.comrade);
-  if (notAllowed) return notAllowed;
+  // D-149: форма **всего** входа — до любых ранних возвратов (ORDER_NOT_ALLOWED «Клипея»,
+  // NO_TARGET п. 7.2, код pcTurn п. 7.3); невалидная форма не «тихо» принимает отказ ветки
   const contact = requireObject(p.contact, "contact"); // Q-263 №3 (C-071): массив вместо записи — RangeError
+  optionalBool(contact.gmControlled, "contact.gmControlled"); // форма входа giveOrder/CONTACT п. 1
+  if (typeof contact.distance !== "number" || !Number.isFinite(contact.distance) || contact.distance < 0) {
+    fail(`contact.distance: ${contact.distance} (число ≥ 0)`);
+  }
+  optionalBool(contact.solidBarrier, "contact.solidBarrier");
+  if (contact.rangeMods !== undefined && !Array.isArray(contact.rangeMods)) fail(`contact.rangeMods должен быть массивом: ${String(contact.rangeMods)}`);
   if (typeof p.targetInReach !== "boolean") fail(`targetInReach должен быть boolean: ${p.targetInReach}`);
+  if (typeof p.canDeliver !== "boolean") fail(`canDeliver должен быть boolean: ${p.canDeliver}`);
+  if (typeof p.canHear !== "boolean") fail("canHear обязателен (boolean) для «Гладиуса Ультра» (OW-COMBAT-SPECIAL-COMRADES п. 7)");
+  if (p.turnIndex !== undefined) isInt(p.turnIndex, "turnIndex", 0);
+  if (p.round !== undefined) isInt(p.round, "round", 1);
+  assertOrdersThisTurnForm(p.ordersThisTurn, "gladiusUltra");
+  const pc = attackOrderCheck(p.pcTurn); // п. 7.3: форма pcTurn — до возвратов (код — семантика)
+  const notAllowed = checkClypeus(p.comrade);
+  if (notAllowed) return notAllowed; // п. 7.1 [Ц11][Ц12] — семантика после форм
   if (!p.targetInReach) return { ok: false, code: "NO_TARGET" }; // п. 7.2 [Ц13]
-  const pc = attackOrderCheck(p.pcTurn); // п. 7.3: отказ → его код, до ORDERS
   if (!pc.ok) return pc;
   const r = giveOrder({ // п. 7.4: слух обязателен (canHear), контакт не требуется — внутри giveOrder
     order: { id: "gladiusUltra", kind: "directive", servitors: true },
@@ -350,10 +388,20 @@ export function gladiusUltra(p = {}) {
  */
 export function interdiction(p = {}) {
   p = requireRecord(p, "interdiction"); // Q-263 №3 (C-071, общее правило): null/декорированный массив — RangeError
-  const notAllowed = checkClypeus(p.comrade);
-  if (notAllowed) return notAllowed;
+  // D-149: форма всего входа до ранних возвратов (ORDER_NOT_ALLOWED «Клипея», код pcTurn п. 8.1)
   const contact = requireObject(p.contact, "contact"); // Q-263 №3 (C-071, общее правило): массив — RangeError
-  const pc = directiveCheck(p.pcTurn); // п. 8.1: отказ → его код, до ORDERS (ревью Q-217 B2)
+  optionalBool(contact.gmControlled, "contact.gmControlled"); // форма входа giveOrder/CONTACT п. 1
+  if (typeof contact.distance !== "number" || !Number.isFinite(contact.distance) || contact.distance < 0) {
+    fail(`contact.distance: ${contact.distance} (число ≥ 0)`);
+  }
+  optionalBool(contact.solidBarrier, "contact.solidBarrier");
+  if (contact.rangeMods !== undefined && !Array.isArray(contact.rangeMods)) fail(`contact.rangeMods должен быть массивом: ${String(contact.rangeMods)}`);
+  if (typeof p.canDeliver !== "boolean") fail(`canDeliver должен быть boolean: ${p.canDeliver}`);
+  if (p.round !== undefined) isInt(p.round, "round", 1);
+  assertOrdersThisTurnForm(p.ordersThisTurn, "interdiction");
+  const pc = directiveCheck(p.pcTurn); // п. 8.1: форма pcTurn — до возвратов (код — семантика)
+  const notAllowed = checkClypeus(p.comrade);
+  if (notAllowed) return notAllowed; // п. 7.1 [Ц11][Ц12] — семантика после форм
   if (!pc.ok) return pc;
   const r = giveOrder({
     order: { id: "interdiction", kind: "directive", servitors: true },

@@ -41,12 +41,12 @@ test("контракт: multiArmGrant", () => {
   fuzzContract(multiArmGrant, {
     name: "multiArmGrant",
     calls: [
-      [{ traits: { multipleArms: 4 }, talents: {}, arms: arms4 }], // dominantArm не читается (JSDoc)
+      [{ traits: { multipleArms: 4 }, talents: {}, arms: arms4 }], // грант пары — по двум выбранным рукам (п. 1; dominantArm в форму не входит)
       [{ traits: { multipleArms: 2 }, talents: { twoWeaponMelee: true }, arms: { L: BLADE("K1"), R: BLADE("K2") } }],
       [{ traits: { multipleArms: 2 }, talents: { twoWeaponMelee: true }, arms: { L: BLADE("B1"), R: null } }], // одна рука с предметом — NOT_TWO_ITEMS
     ],
-    // traits.multipleArms — необязательный рейтинг (п. 0: delete/null → «не многорукое»);
-    // подстановки значений (строка → 7) предъявляются; talents читается как optional-объект
+    // traits.multipleArms — рейтинг «?» п. 0 (delete → «не многорукое»; null объявлен п. 0);
+    // talents?/arms? — JSDoc; подстановки значений (строка → 7) предъявляются
     optional: ["0.traits.multipleArms", "0.talents", "0.talents.twoWeaponMelee",
       "0.arms.L.traits", "0.arms.R.traits", "0.arms.L.traits.balanced", "0.arms.R.traits.balanced",
       "0.arms.L2.traits", "0.arms.R2.traits", "0.arms.L2.traits.balanced", "0.arms.R2.traits.balanced",
@@ -67,10 +67,10 @@ test("контракт: multiArmModifiers", () => {
       [{ creature: { traits: { multipleArms: 2 }, talents: {}, arms: { L: BLADE("K1"), R: BLADE("K2") }, dominantArm: "R" }, item: "K1", group: null }],
       [{ creature: { traits: { multipleArms: 4 }, talents: {}, arms: arms4, dominantArm: "L" }, item: "B3", group: ["B3", "B4"] }],
     ],
-    optional: ["0.creature.traits.multipleArms", "0.creature.talents", // delete → «не многорукое»/«без талантов» (легитимно)
+    optional: ["0.creature.traits.multipleArms", "0.creature.talents", // multipleArms «?» п. 0; talents? — JSDoc (dominantArm форма проверяется кодом)
       "0.creature.arms.L.traits", "0.creature.arms.R.traits", "0.creature.arms.L.traits.balanced", "0.creature.arms.R.traits.balanced",
       "0.creature.arms.L2.traits", "0.creature.arms.R2.traits", "0.creature.arms.L2.traits.balanced", "0.creature.arms.R2.traits.balanced",
-      "0.creature.talents.bladeDancer", // delete → нет таланта стиля (легитимно; null — RangeError)
+      "0.creature.talents.bladeDancer", // bladeDancer? — флаг таланта стиля п. 0 (null — RangeError)
       "0.creature.arms.L.weaponClass", "0.creature.arms.R.weaponClass", // необязателен И null (синтетика)
       "0.creature.arms.L2.weaponClass", "0.creature.arms.R2.weaponClass"],
     nullable: ["0.group", // group — string[] | null (JSDoc «группа... или null»)

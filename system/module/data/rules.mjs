@@ -55,12 +55,12 @@ function assertSelector(selector) {
   if (["test", "attack", "attack:melee", "attack:ranged", "initiative"].includes(selector)) return;
   const parts = selector.split(":");
   if (parts[0] === "characteristic" && parts.length === 2) {
-    if (CONFIG.OW.characteristics[parts[1]]) return;
+    if (Object.hasOwn(CONFIG.OW.characteristics, parts[1])) return; // D-149: собственный ключ
     fail(`неизвестная характеристика ${parts[1]}`);
   }
   if (parts[0] === "skill" && (parts.length === 2 || parts.length === 3)) {
+    if (!Object.hasOwn(SKILLS, parts[1])) fail(`неизвестное умение ${parts[1]}`); // D-149: собственный ключ
     const skill = SKILLS[parts[1]];
-    if (!skill) fail(`неизвестное умение ${parts[1]}`);
     if (parts.length === 3) {
       if (skill.specialist !== true) fail(`умение ${parts[1]} не специализированное — специализация не допускается`);
       if (!parts[2]) fail("пустой ключ специализации");
@@ -68,8 +68,8 @@ function assertSelector(selector) {
     return;
   }
   if (parts[0] === "weapon" && parts.length === 3) {
-    if (parts[1] === "class" && CONFIG.OW.weaponClasses[parts[2]]) return;
-    if (parts[1] === "quality" && CONFIG.OW.weaponQualities[parts[2]]) return;
+    if (parts[1] === "class" && Object.hasOwn(CONFIG.OW.weaponClasses, parts[2])) return; // D-149
+    if (parts[1] === "quality" && Object.hasOwn(CONFIG.OW.weaponQualities, parts[2])) return; // D-149
     fail(`селекторы weapon:group / weapon:<тег> — не в фазе 1 (части: ${parts[1]}:${parts[2]})`);
   }
   fail("селектор вне грамматики фазы 1");
@@ -86,7 +86,7 @@ function assertSelector(selector) {
  */
 export function validateRule(rule) {
   requireObject(rule, "rule");
-  if (typeof rule.type !== "string" || !CONFIG.OW.ruleTypes[rule.type]) {
+  if (typeof rule.type !== "string" || !Object.hasOwn(CONFIG.OW.ruleTypes, rule.type)) { // D-149: собственный ключ
     throw new RangeError(`rule.type: ${String(rule.type)} (${Object.keys(CONFIG.OW.ruleTypes).join(" | ")})`);
   }
   for (const key of ["predicate", "options"]) {

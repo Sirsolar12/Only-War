@@ -22,7 +22,7 @@ test("контракт: ripperChargeGrant / ripperChargeMove / ripperChargeShot"
       [{ metres: 10, B: 4, towardEnemy: true, roughTerrain: true, agilityTest: { success: true } }],
       [{ metres: 10, B: 4, towardEnemy: true, roughTerrain: true, agilityTest: { success: false } }], // fell
     ],
-    optional: ["0.towardEnemy", "0.roughTerrain"], // флаги необязательные (JSDoc «?»)
+    optional: ["0.towardEnemy", "0.roughTerrain"], // towardEnemy?, roughTerrain? — JSDoc
   });
   fuzzContract(ripperChargeShot, {
     name: "ripperChargeShot",
@@ -40,7 +40,7 @@ test("контракт: fireAdmission", () => {
       [{ target: { immune: ["fire"] }, attack: { psychicFire: true } }], // FIRE_IMMUNE
       [{ target: { immune: ["fire"] }, attack: { flame: false, psychicFire: false } }], // допущен
     ],
-    optional: ["0.attack.flame", "0.attack.psychicFire", "0.target.immune.0"], // delete → «не иммунен»/флага нет
+    optional: ["0.attack.flame", "0.attack.psychicFire"], // flame?, psychicFire?, immune? — JSDoc (элементы immune предъявляются: null/не строка — RangeError)
   });
 });
 
@@ -50,11 +50,12 @@ test("контракт: neverDie", () => {
     calls: [
       [{ category: "wounds", inCombat: true, active: [], incapacitated: false, actionCheck: { ok: true }, fate: FATE }],
       [{ category: "stun", inCombat: true, active: ["wounds"], incapacitated: false, actionCheck: { ok: true }, fate: FATE }],
-      // actionCheck.ok: false — код ошибки из errors[0].code; fate не читается (не задан)
-      [{ category: "wounds", inCombat: true, active: [], incapacitated: false, actionCheck: { ok: false, errors: [{ code: "SURPRISED" }] } }],
+      // actionCheck.ok: false — код ошибки из errors[0].code; fate обязателен (JSDoc) и проверяется
+      // до семантических возвратов (D-149, C-080)
+      [{ category: "wounds", inCombat: true, active: [], incapacitated: false, actionCheck: { ok: false, errors: [{ code: "SURPRISED" }] }, fate: FATE }],
     ],
-    optional: ["1.active.0", "2.active.0", "2.actionCheck.errors.0.code", // delete → «нет признака»
-      "0.fate.temporary", "0.fate.temporary.0"], // temporary — необязательный (JSDoc fate: {max, value, temporary?})
+    optional: ["1.active.0", "2.active.0", "2.actionCheck.errors.0.code", // delete → «нет признака» (элементы active — строки)
+      "0.fate.temporary"], // temporary? — JSDoc fate {max, value, temporary?}
   });
 });
 
@@ -66,6 +67,6 @@ test("контракт: quickDrawGrants", () => {
       [{ items: [{ id: "лазган", weaponClass: "basic" }] }],
       [{ items: [{ id: "тяжёлый болтер" }] }], // не подходит — грантов нет
     ],
-    optional: ["0.items.0.mode", "0.items.0.oneHanded", "0.items.0.weaponClass"], // delete → «не подходит»
+    optional: ["0.items.0.mode", "0.items.0.oneHanded", "0.items.0.weaponClass"], // mode?/oneHanded?/weaponClass? — JSDoc (неполные описания предметов)
   });
 });

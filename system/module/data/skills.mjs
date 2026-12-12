@@ -114,8 +114,8 @@ export function skillTestTarget(characteristicValue, rank, modifiers = [], o = {
  */
 export function getSkillRank(skills, id, speciality) {
   requireObject(skills, "skills"); // Q-263 (C-069): null/массив — RangeError
+  if (!Object.hasOwn(SKILLS, id)) throw new RangeError(`неизвестное умение: ${id}`); // D-149: собственный ключ
   const def = SKILLS[id];
-  if (!def) throw new RangeError(`неизвестное умение: ${id}`);
   if (def.specialist && !speciality) throw new RangeError(`умение ${id} специализированное: нужна специализация`);
   const rank = def.specialist ? skills?.[id]?.specialities?.[speciality]?.rank ?? 0 : skills?.[id]?.rank ?? 0;
   assertRank(rank);
@@ -136,8 +136,8 @@ export function getSkillRank(skills, id, speciality) {
 export function purchaseSkillRank(skills, aptitudes, o) {
   const { id, speciality, toRank } = optionalObject(o, "purchaseSkillRank.purchase"); // Q-263 (C-069): null/массив — RangeError
   requireObject(skills, "skills"); // Q-263 (C-069)
+  if (!Object.hasOwn(SKILLS, id)) throw new RangeError(`неизвестное умение: ${id}`); // D-149: собственный ключ
   const def = SKILLS[id];
-  if (!def) throw new RangeError(`неизвестное умение: ${id}`);
   if (def.specialist && !speciality) return { ok: false, reason: "specialityRequired", skills };
   // Целевой ранг — целое 0…5: запрос 5 при ранге 4 законен и получает отказ «maxRank», всё прочее — ошибка данных.
   if (!Number.isInteger(toRank) || toRank < 0 || toRank > 5) throw new RangeError(`целевой ранг должен быть целым: ${toRank}`);

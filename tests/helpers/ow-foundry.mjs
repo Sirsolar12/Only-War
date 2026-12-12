@@ -169,8 +169,12 @@ export function initialFor(field, name) {
     return out;
   }
   if (field instanceof ObjectField || field instanceof TypedObjectField) return o.initial !== undefined ? o.initial : {};
-  if (field instanceof ArrayField) return o.initial !== undefined ? [...o.initial] : [];
+  // Q-270 R2 (D-149): SetField — подкласс ArrayField в v14, ветка SetField должна проверяться
+  // РАНЬШЕ ArrayField (иначе недостижима); инициализированный SetField — `new Set()`
   if (field instanceof SetField) return new Set(o.initial ?? []);
+  if (field instanceof ArrayField) return o.initial !== undefined ? [...o.initial] : [];
+  // Q-270 R2 (D-149): v14 HTMLField — InitialValue "" (пустое описание инициализируется строкой)
+  if (field instanceof HTMLField) return o.initial !== undefined ? o.initial : "";
   if (o.initial !== undefined) return o.initial;
   if (o.nullable === true) return null;
   if (o.required === true) throw new RangeError(`${name}: обязательное поле без начального значения`);

@@ -230,6 +230,9 @@ function poweredFlag(weapon, grants, settings, roll) {
 export function jamConsequences(weapon, kind, rng) {
   if (!["single", "burst", "spray", "external"].includes(kind)) fail(`jamConsequences: kind ${kind}`);
   assertWeapon(weapon);
+  // D-149 (C-080): заданный rng — форма входа (JSDoc «нужен при sensitive и jammed» описывает,
+  // когда используется, не тип); неверная форма не «тихо» принимается путём без броска
+  if (rng !== undefined && typeof rng !== "function") fail(`jamConsequences: rng — функция-инъекция случайности: ${String(rng)}`);
   const res = { forcedMiss: false, noDamage: false, jammed: false, fatigue: 0, ammoLostNow: null, seized: false };
   if (kind !== "external") {
     if (kind === "spray") res.noDamage = true; // выстрел не наносит урона ни одной цели (D-060)
@@ -274,6 +277,8 @@ export function resolveJam(ctx) {
   const grants = assertGrants(ctx.grants);
   const traitChanges = optionalArray(ctx.traitChanges, "ctx.traitChanges"); // п. 0: отсутствие → [], null/запись — RangeError
   assertTraitChanges(traitChanges);
+  // D-149 (C-080): заданный rng — форма входа до семантического возврата melee (п. 2.1)
+  if (ctx.rng !== undefined && typeof ctx.rng !== "function") fail(`resolveJam: rng — функция-инъекция случайности: ${String(ctx.rng)}`);
   const settings = optionalObject(ctx.settings, "ctx.settings"); // п. 0: отсутствие → {}, null/массив — RangeError
   optionalBool(settings.poweredMeleeFailure, "settings.poweredMeleeFailure");
   if (kind === "spray") {
@@ -375,7 +380,9 @@ export function detonationRaw(detonation, rolled) {
   if (!ammo || typeof ammo !== "object" || Array.isArray(ammo)) fail("detonation.ammo — профиль снаряда");
   if (ammo.damage === undefined || ammo.damage === null) fail("detonationRaw: у профиля снаряда damage: null — бросок урона не делается");
   assertDamageProfile(ammo.damage, "ammo.damage");
-  if (detonation.halve !== undefined && typeof detonation.halve !== "boolean") fail(`detonation.halve должен быть boolean: ${detonation.halve}`);
+  // D-149 (C-080): halve — обязательный boolean (JSDoc без «?»; карточка п. 2.7: detonation
+  // всегда с halve — true «barrel» / false «detonate»); отсутствие — неверная форма
+  if (typeof detonation.halve !== "boolean") fail(`detonation.halve должен быть boolean: ${detonation.halve}`);
   intGte(rolled, "rolled", 0);
   return detonation.halve === true ? Math.ceil(rolled / 2) : rolled;
 }
@@ -392,7 +399,7 @@ export function detonationRaw(detonation, rolled) {
  * @see Only War — Книга правил/06 Арсенал/Особенности оружия/Перегревающееся (Overheats).md — с. 166: урон в руку, бросок оружия, остывание
  * @see Only War — Дополнения/Братья по оружию/03 Жизнь гвардейца/25 Доспехи.md — обмотки: −1к10
  * @see Only War — Дополнения/Щит Человечества/03 Пламя битвы/14 Дистанционное оружие.md — подключённое интегрированное не бросается
- * @param {object} ctx `{ weapon, hands: 'one'|'two', holdingArm?, dropWeapon, wraps, round, rng, target? }`
+ * @param {object} ctx `{ weapon, hands: 'one'|'two', holdingArm?, dropWeapon, wraps, round, rng?, target? }` — `rng`/`target` не нужны при `dropWeapon` (бросок оружия — до броска урона, п. 2.6 [Ц9]); заданный `rng` проверяется и там (D-149)
  *   `target` — данные стрелка для маршрута брони: `{ tb, pieces, wearer, cover }`
  * @returns {{dropped: boolean, error: string|null, zone: string|null, faces: number[]|null, raw: number|null,
  *   wrapsRoll: number|null, dealtTotal: number|null, cannotAttackUntilRound: number}}
@@ -410,6 +417,9 @@ export function overheatEffect(ctx) {
   optionalBool(wraps, "wraps");
   intGte(round, "round", 0);
   if (!target || typeof target !== "object" || Array.isArray(target)) fail("target — объект { tb, pieces, wearer, cover } стрелка");
+  // D-149 (C-080): заданный rng — форма входа до раннего возврата dropWeapon (бросок оружия —
+  // свободное действие до броска урона [Ц9]: на этом пути rng не используется, но форма — да)
+  if (rng !== undefined && typeof rng !== "function") fail(`overheatEffect: rng — функция-инъекция случайности: ${String(rng)}`);
   const until = round + 2;
   if (dropWeapon === true && weapon.integrated !== "connected") {
     // бросок оружия — свободное действие до броска урона; остывание не отменяет [Ц9]
@@ -587,6 +597,9 @@ export function applyJam(weapon, opts = {}) {
   if (!protection || typeof protection !== "object" || Array.isArray(protection)) fail("applyJam: protection обязателен { neverJam, holyOilShotsLeft }");
   optionalBool(protection.neverJam, "protection.neverJam");
   intGte(protection.holyOilShotsLeft, "protection.holyOilShotsLeft", 0);
+  // D-149 (C-080): заданный rng — форма входа до раннего возврата защиты (высшее качество/масло
+  // [Ц8][Ц22]): на этом пути rng не используется, но форма — да
+  if (opts.rng !== undefined && typeof opts.rng !== "function") fail(`applyJam: rng — функция-инъекция случайности: ${String(opts.rng)}`);
   if (protection.neverJam === true || protection.holyOilShotsLeft > 0) {
     // высшее качество и масло защищают и от внешних осечек (D-061); масло не расходуется — патроны не тратятся
     return { jammed: false, jam: null, fatigue: 0, ammoLostNow: null, seized: false, events: [] };
