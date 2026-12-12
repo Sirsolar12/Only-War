@@ -1,0 +1,219 @@
+/**
+ * Контракты экспортов unarmed-grapple.mjs (B-064, D-148, C-077): безоружная атака, захват,
+ * действия контролирующего и жертвы (OW-COMBAT-UNARMED-GRAPPLE). Списки optional/nullable/union —
+ * по JSDoc/карточке. Спеки с одинаковыми обязательными полями разделены, когда требование поля
+ * зависит от ветки (D-148: вызовы покрывают ветки раннего возврата с заполненными опциональными).
+ */
+import { test } from "node:test";
+import { fuzzContract } from "../helpers/contract-fuzz.mjs";
+import {
+  unarmedProfile, unarmedAttack, unarmedFatigue, unarmedHitEffects, grappleAttempt, grappleState,
+  attackModifierAgainstGrappled, validateGrappleTurn, controllerAction, victimAction, resolveVsComrade,
+} from "../../system/module/data/unarmed-grapple.mjs";
+
+const GRAPPLE = { controllerId: "vet", victimId: "guard", victimProneByThrow: false };
+const SELF = { char: 35, roll: 15, size: 4 };
+const WIN_OTHER = { char: 35, roll: 60, size: 4 };
+const LOSE_OTHER = { char: 35, roll: 15, size: 4 };
+
+test("контракт: unarmedProfile", () => {
+  fuzzContract(unarmedProfile, {
+    name: "unarmedProfile",
+    calls: [
+      [{ sb: 4, ab: 3 }],
+      [{ sb: 2 }],
+      [{ sb: 4, ab: 3, unarmedWarrior: true, unarmedMaster: true, rabbitPunch: true, primitive: true }],
+    ],
+    optional: ["0.sb", "0.ab", "0.unarmedWarrior", "0.unarmedMaster", "0.rabbitPunch", "0.primitive", "0.luminen"],
+    nullable: ["0.sb", "0.ab"], // ?? 0
+    union: ["0.unarmedWarrior", "0.unarmedMaster", "0.rabbitPunch", "0.primitive", "0.luminen"], // флаги читаются === true
+  });
+});
+
+test("контракт: unarmedAttack", () => {
+  fuzzContract(unarmedAttack, {
+    name: "unarmedAttack",
+    calls: [
+      [{ attacker: { weapon: false, natural: false }, defender: { weapon: true, natural: false }, engaged: true }], // −20
+      [{ attacker: { weapon: false, natural: false }, defender: { weapon: false, natural: false }, engaged: true }], // 0
+      [{ attacker: { weapon: false, natural: true }, defender: { weapon: true, natural: false }, engaged: true }], // природное — 0
+      [{ attacker: {}, defender: {}, engaged: false }], // NOT_ENGAGED
+    ],
+    optional: ["0.attacker", "0.defender", "0.attacker.weapon", "0.attacker.natural", "0.defender.weapon",
+      "0.defender.natural", "0.engaged", "0.luminen"],
+    union: ["0.attacker", "0.defender", "0.attacker.weapon", "0.attacker.natural", "0.defender.weapon",
+      "0.defender.natural", "0.engaged"],
+  });
+});
+
+test("контракт: unarmedFatigue / unarmedHitEffects", () => {
+  fuzzContract(unarmedFatigue, {
+    name: "unarmedFatigue",
+    calls: [
+      [{ unarmedRules: true }, 3, 2], // dealtTotal 3 ≥ БВ 2 → +1
+      [{ unarmedRules: true }, 0, 0], // dealtTotal 0 → нет
+      [{ unarmedRules: false }, 2, 3], // безоружное правило отключено → нет
+    ],
+  });
+  fuzzContract(unarmedHitEffects, {
+    name: "unarmedHitEffects",
+    calls: [
+      [{ profile: { unarmedRules: true }, dealtTotal: 3, targetTB: 2 }],
+      [{ profile: { unarmedRules: false }, dealtTotal: 0, targetTB: 3 }],
+    ],
+  });
+});
+
+test("контракт: grappleAttempt", () => {
+  const base = {
+    attack: { id: "standardAttack", grapple: true }, ws: 42, roll: 30,
+    attackerId: "vet", defenderId: "guard",
+    attacker: { holdsWeapon: false, holdsItem: false, naturalWeapon: false },
+    defender: { holdsWeapon: true, naturalWeapon: false, sturdy: false },
+    engaged: true,
+  };
+  fuzzContract(grappleAttempt, {
+    name: "grappleAttempt",
+    calls: [
+      [{ ...base }], // попытка захвата
+      [{ ...base, attack: { id: "charge", grapple: true }, roll: 40 }], // натиск
+      [{ ...base, alreadyGrappled: true }], // ALREADY_GRAPPLED
+      [{ ...base, engaged: false }], // NOT_ENGAGED
+      [{ ...base, evaded: true }], // reaction evasion
+      [{ ...base, external: -10 }], // внешние модификаторы
+    ],
+    optional: ["0.attackerId", "0.defenderId", "0.alreadyGrappled", "0.evaded", "0.external",
+      "0.engaged", "0.attack.calledShot", "0.attack.takedown", "0.attack.stun",
+      "0.attacker.naturalWeapon", "0.attacker.unarmedWarrior", "0.defender.naturalWeapon", "0.defender.sturdy",
+      "0.defender", "0.defender.holdsWeapon"], // нет стороны / не держит — не вооружён
+    nullable: ["0.external", "0.attackerId", "0.defenderId"], // external ?? 0; id — свободные
+    union: ["0.attackerId", "0.defenderId", "0.alreadyGrappled", "0.evaded", "0.engaged", "0.attack.calledShot", "0.attack.takedown",
+      "0.attack.stun", "0.attacker.naturalWeapon", "0.attacker.unarmedWarrior",
+      "0.defender", "0.defender.holdsWeapon", "0.defender.naturalWeapon", "0.defender.sturdy"],
+  });
+});
+
+test("контракт: grappleState", () => {
+  fuzzContract(grappleState, {
+    name: "grappleState",
+    calls: [
+      [GRAPPLE],
+      [GRAPPLE, {}],
+      [GRAPPLE, { victimDead: true }], // мёртв — окончен
+      [GRAPPLE, { escaped: true }], // освобождён — запрет снят
+      [GRAPPLE, { victimComrade: true }], // товарищ в захвате
+    ],
+    optional: ["1", "1.victimDead", "1.escaped", "1.victimComrade", "0.victimProneByThrow"],
+    union: ["0", "1.victimDead", "1.escaped", "1.victimComrade", "0.victimProneByThrow"],
+  });
+});
+
+test("контракт: attackModifierAgainstGrappled", () => {
+  fuzzContract(attackModifierAgainstGrappled, {
+    name: "attackModifierAgainstGrappled",
+    calls: [
+      [GRAPPLE, "ally", { mode: "melee" }], // +20
+      [GRAPPLE, "enemy"], // враг — тоже +20
+      [GRAPPLE, "ally", { mode: "ranged" }], // 0
+    ],
+    optional: ["2", "2.mode", "0.victimProneByThrow"],
+    union: ["0", "0.victimProneByThrow"],
+  });
+});
+
+test("контракт: validateGrappleTurn", () => {
+  fuzzContract(validateGrappleTurn, {
+    name: "validateGrappleTurn",
+    calls: [
+      [{ actions: [{ id: "grapple", type: "full" }], ownTurn: true }, "victim"], // только «Захват» — ok
+      [{ actions: [], ownTurn: true }, "controller"],
+      [{ actions: [{ id: "release" }], ownTurn: true }, "controller"], // ended: released
+      [{ actions: [{ id: "standardAttack", mode: "melee" }], ownTurn: true }, "victim"], // GRAPPLE_ONLY
+      [{ actions: [{ id: "standardAttack" }], ownTurn: false }, "controller"], // не в свой ход — noAction
+    ],
+    optional: ["0.actions.0.type", "0.actions.0.mode", "0.actions.0.grant", "0.actions.0.id"],
+    nullable: ["0.actions.0"],
+    union: ["0.actions.0", "0.actions.0.type", "0.actions.0.grant", "0.actions.0.id", "0.actions.0.mode"],
+  });
+});
+
+test("контракт: controllerAction (состязательные: damage/throw/push/lift)", () => {
+  fuzzContract(controllerAction, {
+    name: "controllerAction",
+    calls: [
+      [{ kind: "damage", grapple: GRAPPLE, self: SELF, other: WIN_OTHER, profile: { unarmedRules: true, dice: { count: 1, sides: 5 }, sides: 5, flat: 0, type: "impact", pen: 0 }, tb: 3, face: 5 }], // победа → hit
+      [{ kind: "damage", grapple: GRAPPLE, self: { char: 35, roll: 50, size: 4 }, other: LOSE_OTHER, profile: { unarmedRules: true, dice: { count: 1, sides: 5 }, sides: 5, flat: 0, type: "impact", pen: 0 }, tb: 3 }], // провал
+      [{ kind: "throw", grapple: GRAPPLE, self: SELF, other: WIN_OTHER }], // сбит с ног
+      [{ kind: "push", grapple: GRAPPLE, self: SELF, other: WIN_OTHER, halfMove: 3 }], // толчок
+      [{ kind: "lift", grapple: GRAPPLE, self: SELF, other: WIN_OTHER }], // оба встают
+    ],
+    optional: ["0.halfMove", "0.face", "0.tb", "0.grapple.victimProneByThrow", "0.self.char", "0.self.roll", "0.self.size",
+      "0.other.char", "0.other.roll", "0.other.size", "0.profile", "0.profile.dice", "0.profile.sides", "0.profile.flat",
+      "0.profile.type", "0.profile.pen", "0.profile.dice.count", "0.profile.dice.sides", "0.profile.unarmedRules"], // профиль/стороны/грани читаются только при победе в damage
+    nullable: ["0.tb", "0.face"], // null не читается в ветке провала; удаление на победе — RangeError
+    union: ["0.tb", "0.face", "0.profile", "0.profile.dice", "0.profile.sides", "0.profile.flat", "0.profile.type", "0.profile.pen",
+      "0.profile.dice.count", "0.profile.dice.sides", "0.profile.unarmedRules", "0.grapple", "0.self", "0.other", "0.self.char", "0.self.roll", "0.self.size",
+      "0.other.char", "0.other.roll", "0.other.size"],
+  });
+});
+
+test("контракт: controllerAction (use / ready / товарищ)", () => {
+  fuzzContract(controllerAction, {
+    name: "controllerAction",
+    calls: [
+      [{ kind: "use", grapple: GRAPPLE }], // использование безоружного
+      [{ kind: "ready", grapple: GRAPPLE, item: "нож" }], // готовит своё
+      [{ kind: "ready", grapple: GRAPPLE, victimItem: "нож", gmAllowsVictimItem: true }], // готовит предмет жертвы
+      [{ kind: "damage", grapple: GRAPPLE, vsComrade: true, self: SELF }], // товарищ — ранение
+      [{ kind: "throw", grapple: GRAPPLE, vsComrade: true, self: SELF }], // товарищ — сбитие
+      [{ kind: "push", grapple: GRAPPLE, vsComrade: true, self: SELF, halfMove: 3 }],
+      [{ kind: "lift", grapple: { ...GRAPPLE, victimProneByThrow: true }, vsComrade: true, self: SELF }],
+      // (grapple — свободная форма: union ниже)
+    ],
+    optional: ["0.vsComrade", "0.gmAllowsVictimItem", "0.halfMove", "0.self", "0.other", "0.self.char",
+      "0.self.roll", "0.self.size", "0.grapple.victimProneByThrow", "0.victimItem"],
+    union: ["0.vsComrade", "0.gmAllowsVictimItem", "0.grapple", "0.grapple.victimProneByThrow", "0.victimItem",
+      "0.self", "0.other", "0.self.char", "0.self.roll", "0.self.size"],
+  });
+});
+
+test("контракт: victimAction (escape / reverse)", () => {
+  fuzzContract(victimAction, {
+    name: "victimAction",
+    calls: [
+      [{ kind: "escape", grapple: GRAPPLE, self: SELF, other: WIN_OTHER, chosen: { id: "standardAttack" } }], // победа — грант
+      [{ kind: "escape", grapple: GRAPPLE, self: { char: 35, roll: 50, size: 4 }, other: LOSE_OTHER, chosen: { id: "standardAttack" } }],
+      [{ kind: "reverse", grapple: GRAPPLE, self: SELF, other: WIN_OTHER }], // реверс
+    ],
+    optional: ["0.grapple.victimProneByThrow", "0.self.char", "0.self.roll", "0.self.size",
+      "0.other.char", "0.other.roll", "0.other.size", "0.chosen", "0.chosen.id"], // chosen читается только при победе
+    union: ["0.chosen", "0.chosen.id", "0.grapple", "0.grapple.victimProneByThrow", "0.self", "0.other",
+      "0.self.char", "0.self.roll", "0.self.size", "0.other.char", "0.other.roll", "0.other.size"],
+  });
+});
+
+test("контракт: victimAction (slip / товарищ)", () => {
+  fuzzContract(victimAction, {
+    name: "victimAction",
+    calls: [
+      [{ kind: "slip", grapple: GRAPPLE, self: { ag: 35, rank: 1, roll: 15 }, chosen: { id: "standardAttack" } }], // ускользание — грант
+      [{ kind: "slip", grapple: GRAPPLE, self: { ag: 35, rank: 0, roll: 99 } }], // провал — без гранта
+      [{ kind: "escape", grapple: GRAPPLE, isComrade: true }], // у товарища действий жертвы нет
+    ],
+    optional: ["0.self.rank", "0.self.roll", "0.self.external", "0.chosen", "0.isComrade", "0.self", "0.grapple.victimProneByThrow"],
+    nullable: ["0.self.rank", "0.self.external"],
+    union: ["0.isComrade", "0.chosen", "0.self.rank", "0.grapple", "0.grapple.victimProneByThrow"],
+  });
+});
+
+test("контракт: resolveVsComrade", () => {
+  fuzzContract(resolveVsComrade, {
+    name: "resolveVsComrade",
+    calls: [
+      [{ success: true, dos: 3, bonus: 3, roll: 15 }], // победа — ступени победителя
+      [{ success: false, dos: 0, bonus: 3, roll: 50 }], // провал
+    ],
+    optional: ["0.bonus", "0.roll", "0.dos"],
+    nullable: ["0.roll", "0.dos"], // ?? 1 / ?? 0
+  });
+});

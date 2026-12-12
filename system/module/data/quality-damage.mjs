@@ -112,14 +112,14 @@ export function accurateTestModifiers(ctx) {
 export function accurateBonusCount(ctx) {
   ctx = optionalObject(ctx, "accurateBonusCount"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const mods = accurateTestModifiers(ctx); // валидация «Точного» у профиля не дальнобойного
-  int(ctx.dos ?? 0, "dos", 0);
+  const dos = ctx.dos === undefined ? 0 : int(ctx.dos, "dos", 0); // Q-269/C-077 (D-146): null ≠ 0
   optStr(ctx.weaponClass, "weaponClass");
   optBool(ctx.accurateAsBasic, "accurateAsBasic");
   optBool(ctx.hit, "hit");
   if (!mods.length) return 0;
   if (ctx.mode !== "single" || ctx.hit !== true) return 0;
   if (ctx.weaponClass !== "basic" && ctx.accurateAsBasic !== true) return 0;
-  return Math.min(2, Math.floor(ctx.dos / 2));
+  return Math.min(2, Math.floor(dos / 2));
 }
 
 /**
@@ -302,6 +302,10 @@ export function replacementTarget(hit, index) {
   hit = requireRecord(hit, "hit"); // Q-263 (C-068): null/декорированный массив — RangeError
   if (!Array.isArray(hit.pools) || !Array.isArray(hit.values) || hit.pools.length !== hit.values.length) {
     fail("replacementTarget: нужен выход resolveHit (values[] + pools[])");
+  }
+  for (const [i, p] of hit.pools.entries()) { // Q-269/C-077: форма выхода resolveHit (D-149)
+    if (!DICE_POOLS.has(p)) fail(`hit.pools[${i}]: ${p} (weapon | accurate | orderBonus)`);
+    if (!Number.isInteger(hit.values[i]) || hit.values[i] < 1 || hit.values[i] > 10) fail(`hit.values[${i}] — грань к10`);
   }
   int(index, "index", 0);
   if (index >= hit.pools.length) fail(`index вне костей попадания: ${index} из ${hit.pools.length}`);

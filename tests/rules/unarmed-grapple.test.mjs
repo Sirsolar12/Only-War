@@ -846,3 +846,13 @@ test("OW-COMBAT-UNARMED-GRAPPLE B-064/C-068: верхние записи, сто
   assert.throws(() => controllerAction({ self: null, grapple: {} }), RangeError, "controllerAction self null — RangeError");
   assert.equal(unarmedAttack({ engaged: true, attacker: { weapon: true }, defender: {} }).modifier, 0, "корректный вход — прежнее поведение");
 });
+
+/* ───────────── C-077: Q-269 R4 — флаги grappleState — boolean при заданном ───────────── */
+
+test("Q-269 R4 (C-077): grappleState flags не-boolean — RangeError, не truthy-обработка", () => {
+  const g = { controllerId: "C", victimId: "V" };
+  assert.throws(() => grappleState(g, { released: "yes" }), RangeError, "released 'yes' — RangeError (R4)");
+  assert.throws(() => grappleState(g, { victimComrade: null }), RangeError, "victimComrade null — RangeError");
+  assert.equal(grappleState(g).ended, null, "без флагов — прежнее поведение");
+  assert.equal(grappleState(g, { released: true }).ended, "released", "true — прежнее поведение");
+});

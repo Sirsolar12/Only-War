@@ -17,7 +17,7 @@ import { skillTestTarget } from "./skills.mjs";
 import { applyFatigue } from "./fatigue.mjs";
 import { zoneForNumber } from "./hit-location.mjs";
 import { characteristicBonus } from "./characteristics.mjs";
-import { requireRecord, requireArray, optionalObject, optionalArray } from "./validate.mjs";
+import { requireRecord, requireArray, optionalObject, optionalArray, optionalBool } from "./validate.mjs";
 
 const fail = (msg) => { throw new RangeError(msg); };
 const intGE = (v, name, min = 0) => {
@@ -54,8 +54,43 @@ const optBool = (v, name) => {
  * @param {string} kind
  * @returns {boolean}
  */
+/** Форма состояния breathHold (п. 6) — то, что возвращают startBreathHold/breathHoldTick (Q-269/C-077). */
+function assertBreathHoldState(s, name = "state") {
+  if (!s || typeof s !== "object" || Array.isArray(s) || s.kind !== "breathHold") fail(`${name}: состояние breathHold (п. 6)`);
+  if (s.mode !== "conserve" && s.mode !== "active") fail(`${name}.mode: ${s.mode} вне conserve|active`);
+  if (!Number.isInteger(s.t) || s.t < 0) fail(`${name}.t — целое ≥ 0`);
+  if (!Number.isInteger(s.tb) || s.tb < 1) fail(`${name}.tb — целое ≥ 1`);
+  if (!Number.isInteger(s.limit) || s.limit < 1) fail(`${name}.limit — целое ≥ 1`);
+  if (typeof s.spent !== "number" || !Number.isFinite(s.spent) || s.spent < 0) fail(`${name}.spent — число ≥ 0`);
+  if (typeof s.oxygen !== "boolean") fail(`${name}.oxygen — boolean`); // Q-269/C-077: обязательное поле состояния (п. 6)
+  if (s.start !== undefined && typeof s.start !== "number") fail(`${name}.start — число`);
+  return s;
+}
+
+/** Форма origin строки крита (OW-COMBAT-CRITICAL п. 4): `{tableId, row, applicationId}` (Q-269/C-077). */
+function assertOrigin(origin, name = "origin") {
+  if (!origin || typeof origin !== "object" || Array.isArray(origin)) fail(`${name}: запись { tableId, row, applicationId }`);
+  if (typeof origin.tableId !== "string" || origin.tableId.length === 0) fail(`${name}.tableId: непустая строка`);
+  if (!Number.isInteger(origin.row) || origin.row < 1) fail(`${name}.row — целое ≥ 1`);
+  if (typeof origin.applicationId !== "string" || origin.applicationId.length === 0) fail(`${name}.applicationId: непустая строка`);
+  return origin;
+}
+
+/** Форма экземпляра состояния в `instances` (п. 0/1): запись с `kind`; у bleeding — source/origin (Q-269/C-077). */
+function assertInstance(x, name) {
+  if (!x || typeof x !== "object" || Array.isArray(x) || typeof x.kind !== "string" || x.kind.length === 0) {
+    fail(`${name}: запись с непустым kind`); // Q-269/C-077: null/декорированный массив — RangeError
+  }
+  if (x.kind === "bleeding") {
+    if (typeof x.source !== "string" || x.source.length === 0) fail(`${name}.source: непустая строка`); // Q-269/C-077: обязателен (п. 4 CRITICAL)
+    assertOrigin(x.origin, `${name}.origin`); // Q-269/C-077: обязателен (п. 4.1 — дедуп по applicationId)
+  }
+  return x;
+}
+
 function hasImmunity(immune, kind) {
   if (!Array.isArray(immune)) fail("immune: требуется массив");
+  for (const k of immune) if (typeof k !== "string" || k.length === 0) fail("immune[]: непустые строки"); // Q-269/C-077: форма заданного (D-149)
   return immune.includes(kind);
 }
 
@@ -79,6 +114,8 @@ export function bleedingHelp(ctx) {
   const { characteristic, roll, self, acted } = ctx;
   intGE(characteristic, "characteristic");
   int100(roll, "roll");
+  optionalBool(ctx.self, "ctx.self"); // Q-269 R2/C-077: флаги — boolean при заданном (null — RangeError)
+  optionalBool(ctx.acted, "ctx.acted");
   const rank0 = ctx.rank === undefined ? 1 : intGE(ctx.rank, "rank", 0);
   if (rank0 > 4) fail(`rank: ${rank0} — целое 0–4`);
   const mods = [...optionalArray(ctx.modifiers, "ctx.modifiers")];
@@ -101,6 +138,7 @@ export function bleedingHelp(ctx) {
  */
 export function bleedingDeathRoll(ctx) {
   ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  optionalBool(ctx.skipBleedRoll, "ctx.skipBleedRoll"); // Q-269 R2/C-077: boolean при заданном
   if (ctx.skipBleedRoll === true) return { rolled: false, died: false };
   const rolls = ctx.rolls;
   if (!Array.isArray(rolls) || rolls.length === 0) fail("rolls: непустой массив бросков к100");
@@ -128,10 +166,11 @@ export function bleedingDeathRoll(ctx) {
  */
 export function applyBleeding(ctx) {
   ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
-  const { effect } = ctx;
-  if (!effect || effect.kind !== "bleeding") fail(`effect: kind должен быть bleeding: ${effect?.kind}`);
-  const instances = optionalArray(ctx.instances, "ctx.instances");
-  if (!Array.isArray(optionalArray(ctx.instances, "ctx.instances"))) fail("instances: требуется массив");
+  const effect = optionalObject(ctx.effect, "ctx.effect"); // Q-269 R2/C-077: effect — запись (JSDoc object), декорированный массив — RangeError
+  if (effect.kind !== "bleeding") fail(`effect: kind должен быть bleeding: ${effect?.kind}`);
+  if (effect.source !== undefined && (typeof effect.source !== "string" || effect.source.length === 0)) fail("effect.source: непустая строка"); // Q-269/C-077 (D-149)
+  if (effect.origin !== undefined) assertOrigin(effect.origin, "effect.origin"); // Q-269/C-077: форма origin (D-146: null — RangeError)
+  const instances = [...optionalArray(ctx.instances, "ctx.instances")].map((x, i) => assertInstance(x, `instances[${i}]`)); // Q-269/C-077: форма элементов (D-149); копия — вход не мутируется (R1)
   if (hasImmunity(optionalArray(ctx.immune, "ctx.immune"), "bleeding")) return { instances, applied: false }; // п. 0
   const appId = effect.origin?.applicationId;
   if (appId !== undefined && instances.some((i) => i?.origin?.applicationId === appId)) {
@@ -151,6 +190,8 @@ export function applyBleeding(ctx) {
  */
 export function bleedingOfEffect(effect) {
   effect = requireRecord(effect, "effect"); // Q-263 (C-068): null/массив — RangeError
+  if (effect.source !== undefined && (typeof effect.source !== "string" || effect.source.length === 0)) fail("effect.source: непустая строка"); // Q-269/C-077 (D-146): null ≠ "crit"
+  if (effect.origin !== undefined) assertOrigin(effect.origin, "effect.origin"); // Q-269/C-077 (D-146): null — RangeError
   return { kind: "bleeding", source: effect.source ?? "crit", ...(effect.origin ? { origin: effect.origin } : {}) };
 }
 
@@ -228,7 +269,8 @@ function assertEffect(effect) {
   if (!effect || typeof effect !== "object" || effect.kind !== "limbLossTest") {
     fail("effect: эффект limbLossTest строки крита");
   }
-  if (effect.limb === undefined) fail("effect.limb: конечность зоны обязательна");
+  if (typeof effect.limb !== "string" || effect.limb.length === 0) fail("effect.limb: конечность зоны обязательна"); // Q-269/C-077: null — RangeError
+  if (effect.origin !== undefined) assertOrigin(effect.origin, "effect.origin"); // Q-269/C-077: форма origin (D-146: null — RangeError)
 }
 
 /**
@@ -243,14 +285,16 @@ function assertEffect(effect) {
  */
 export function limbLossResolve(ctx) {
   ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
-  const { effect } = ctx;
+  const effect = optionalObject(ctx.effect, "ctx.effect"); // Q-269/C-077: декорированный массив — RangeError (D-146)
   assertEffect(effect);
   intGE(ctx.toughness, "toughness");
   int100(ctx.roll, "roll");
-  const mods = [effect.mod ?? 0, ...optionalArray(ctx.modifiers, "ctx.modifiers")];
+  if (effect.mod !== undefined && !Number.isInteger(effect.mod)) fail("effect.mod: целое"); // Q-269/C-077 (D-146): null ≠ 0
+  const mods = [effect.mod === undefined ? 0 : effect.mod, ...optionalArray(ctx.modifiers, "ctx.modifiers")];
   const target = testTarget(ctx.toughness, mods).target;
   const test = resolveRolledTest(ctx.roll, target);
-  const part = effect.part ?? defaultPart(effect.limb);
+  if (ctx.weeksD10 !== undefined) d10face(ctx.weeksD10, "ctx.weeksD10"); // Q-269/C-077 (D-149): форма заданного — до ветки
+  const part = effect.part === undefined ? defaultPart(effect.limb) : effect.part; // Q-269/C-077 (D-146): null ≠ умолчание
   if (test.success) {
     const weeksD10 = ctx.weeksD10 === undefined ? fail("weeksD10: грань к10 для 1к5+1 недель") : d10face(ctx.weeksD10, "weeksD10");
     return {
@@ -288,6 +332,7 @@ export function uselessLimbPenalties(ctx) {
   const { part } = ctx;
   if (!["hand", "arm", "foot", "leg"].includes(part)) fail(`part: ${part} вне hand|arm|foot|leg`);
   const dominant = optBool(ctx.dominantHand, "dominantHand");
+  if (ctx.halfMove !== undefined) numGE(ctx.halfMove, "halfMove"); // Q-269/C-077 (D-149): форма заданного — до ветки
   if (part === "hand" || part === "arm") {
     return {
       twoHandsTests: -20, // [Ц9]
@@ -304,10 +349,11 @@ export function uselessLimbPenalties(ctx) {
 /* ───────────── п. 3 / п. 4: операция и ампутация ───────────── */
 
 function assertProcedure(effect) {
-  if (!effect || typeof effect !== "object" || effect.kind !== "limbLossProcedure") {
-    fail("effect: эффект limbLossProcedure (п. 3)");
+  if (!effect || typeof effect !== "object" || Array.isArray(effect) || effect.kind !== "limbLossProcedure") {
+    fail("effect: эффект limbLossProcedure (п. 3)"); // Q-269/C-077: декорированный массив — RangeError (D-146)
   }
-  if (effect.limb === undefined) fail("effect.limb: конечность зоны обязательна");
+  if (typeof effect.limb !== "string" || effect.limb.length === 0) fail("effect.limb: конечность зоны обязательна"); // Q-269/C-077: null — RangeError
+  if (effect.origin !== undefined) assertOrigin(effect.origin, "effect.origin"); // Q-269/C-077: форма origin (D-146: null — RangeError)
 }
 
 /**
@@ -329,8 +375,10 @@ export function limbLossProcedure(ctx) {
   ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const { effect } = ctx;
   assertProcedure(effect);
-  const part = effect.part ?? defaultPart(effect.limb);
-  if (!ctx.medic) { // D-114 «е»: операция откладывается
+  if (effect.part !== undefined && (typeof effect.part !== "string" || effect.part.length === 0)) fail("effect.part: непустая строка"); // Q-269/C-077 (D-146): null ≠ умолчание
+  const part = effect.part === undefined ? defaultPart(effect.limb) : effect.part;
+  const medic = ctx.medic === undefined ? undefined : optionalObject(ctx.medic, "ctx.medic"); // Q-269 R2/C-077: medic? — запись; null — RangeError (D-146), не отсутствие
+  if (medic === undefined) { // D-114 «е»: операция откладывается
     return {
       deferred: true,
       limbUseless: {
@@ -341,7 +389,6 @@ export function limbLossProcedure(ctx) {
     };
   }
   int100(ctx.roll, "roll");
-  const medic = ctx.medic;
   intGE(medic.characteristic, "medic.characteristic");
   const rank = medic.rank === undefined ? 1 : intGE(medic.rank, "medic.rank", 0);
   if (rank > 4) fail(`medic.rank: ${rank} — целое 0–4`);
@@ -407,8 +454,12 @@ export function amputationEffects(ctx) {
   const { part } = ctx;
   if (!["hand", "arm", "eye", "foot", "leg"].includes(part)) fail(`part: ${part} вне hand|arm|eye|foot|leg`);
   const dominant = optBool(ctx.dominantHand, "dominantHand");
+  if (ctx.halfMove !== undefined) numGE(ctx.halfMove, "halfMove"); // Q-269/C-077 (D-149): форма заданного — до веток
+  if (ctx.bs !== undefined) intGE(ctx.bs, "bs");
+  optBool(ctx.secondEye, "secondEye");
+  optBool(ctx.bothLegs, "bothLegs");
   if (part === "hand" || part === "arm") {
-    const xp = intGE(ctx.xpSpent ?? 0, "xpSpent");
+    const xp = ctx.xpSpent === undefined ? 0 : intGE(ctx.xpSpent, "xpSpent"); // Q-269/C-077 (D-146): null ≠ 0
     return {
       part,
       twoHandsTests: -20, // [Ц9]
@@ -482,6 +533,8 @@ const SIDES = new Set(["left", "right"]);
 export function amputationSide(effect, zone) {
   effect = requireRecord(effect, "effect"); // Q-263 (C-068): null/массив — RangeError (не тихая head-ветка)
   const limb = effect.limb; // Q-263 (C-068): effect — запись (без опциональной цепочки)
+  if (zone !== undefined && zone !== null && typeof zone !== "string") fail("zone: строка"); // Q-269/C-077 (D-149): форма заданного
+  if (effect.zone !== undefined && effect.zone !== null && typeof effect.zone !== "string") fail("effect.zone: строка"); // Q-269/C-077 (D-149)
   const z = limb === undefined || limb === null ? zone : limb; // limb — источник; без limb — зона строки
   if (z === undefined || z === null) return undefined; // head-части (eye/ear) — сторона не важна (п. 4)
   if (typeof z !== "string") fail(`limb/zone: ${z} (строка)`);
@@ -520,8 +573,11 @@ function ampEntry(e, name) {
  */
 export function stumpCare(ctx) {
   ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  optionalBool(ctx.medicCare, "ctx.medicCare"); // Q-269 R2/C-077: boolean при заданном (null — не «нет ухода»)
   const delay = d10face(ctx.delayD10, "delayD10");
   const healDelayDays = delay + 2; // [Ц8]
+  if (ctx.d100 !== undefined) int100(ctx.d100, "ctx.d100"); // Q-269/C-077 (D-149): форма заданного — до ветки ухода
+  if (ctx.daysD10 !== undefined) d10face(ctx.daysD10, "ctx.daysD10");
   if (ctx.medicCare === true) return { heals: true, healDelayDays }; // D-114 «ж»
   int100(ctx.d100, "d100");
   const daysD10 = ctx.daysD10 === undefined ? fail("daysD10: грань к10 (срок смерти)") : d10face(ctx.daysD10, "daysD10");
@@ -591,11 +647,11 @@ export function fallDamage(ctx) {
  */
 export function startBreathHold(ctx) {
   ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
-  if (hasImmunity(optionalArray(ctx.immune, "ctx.immune"), "breath")) return { state: null, immune: true }; // [Ц20][Ц21]
   const mode = ctx.mode;
   if (mode !== "conserve" && mode !== "active") fail(`mode: ${mode} вне conserve|active`);
   intGE(ctx.t, "t");
   intGE(ctx.tb, "tb", 1);
+  if (hasImmunity(optionalArray(ctx.immune, "ctx.immune"), "breath")) return { state: null, immune: true }; // [Ц20][Ц21] — форма заданного выше (D-149)
   return {
     state: {
       kind: "breathHold", mode, t: ctx.t, tb: ctx.tb, limit: ctx.tb, spent: 0,
@@ -620,10 +676,8 @@ export function startBreathHold(ctx) {
  */
 export function breathHoldTick(ctx) {
   ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
-  const s = ctx.state;
-  if (!s || s.kind !== "breathHold") fail("state: состояние breathHold (п. 6)");
-  int100(ctx.roll, "roll");
-  const fatigue0 = intGE(ctx.fatigue ?? 0, "fatigue");
+  const s = assertBreathHoldState(optionalObject(ctx.state, "ctx.state")); // Q-269/C-077: форма состояния (D-149)
+  const fatigue0 = ctx.fatigue === undefined ? 0 : intGE(ctx.fatigue, "fatigue"); // Q-269/C-077 (D-146): null ≠ умолчание
   const step = s.mode === "conserve" ? 1 : 0.5; // D-118 «е»
   const spent = s.spent + step;
   const target = testTarget(s.t, optionalArray(ctx.modifiers, "ctx.modifiers")).target;
@@ -651,8 +705,7 @@ export function breathHoldTick(ctx) {
  */
 export function switchBreathMode(ctx) {
   ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
-  const s = ctx.state;
-  if (!s || s.kind !== "breathHold") fail("state: состояние breathHold (п. 6)");
+  const s = assertBreathHoldState(optionalObject(ctx.state, "ctx.state")); // Q-269/C-077: форма состояния (D-149)
   if (ctx.mode !== "conserve" && ctx.mode !== "active") fail(`mode: ${ctx.mode} вне conserve|active`);
   return { state: { ...s, mode: ctx.mode } }; // spent не трогаем
 }
@@ -665,7 +718,7 @@ export function switchBreathMode(ctx) {
  */
 export function breathOxygen(ctx) {
   ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
-  if (!ctx.state || ctx.state.kind !== "breathHold") fail("state: состояние breathHold (п. 6)");
+  assertBreathHoldState(optionalObject(ctx.state, "ctx.state")); // Q-269/C-077: форма состояния (D-149)
   return { state: null };
 }
 
@@ -687,8 +740,10 @@ export function breathDeathTimer(ctx) {
   const mode = ctx.mode;
   if (mode !== "conserve" && mode !== "active") fail(`mode: ${mode} вне conserve|active`);
   const units = mode === "conserve" ? "minutes" : "rounds";
-  const hold = ctx.breathHoldStart ?? null;
-  const out = ctx.unconsciousSince ?? null;
+  if (ctx.breathHoldStart !== undefined && ctx.breathHoldStart !== null && typeof ctx.breathHoldStart !== "number") fail("breathHoldStart: число"); // Q-269/C-077 (D-146): null ≠ отсутствие
+  if (ctx.unconsciousSince !== undefined && ctx.unconsciousSince !== null && typeof ctx.unconsciousSince !== "number") fail("unconsciousSince: число");
+  const hold = ctx.breathHoldStart === undefined ? null : ctx.breathHoldStart; // Q-269/C-077 (D-146): null — nullable по JSDoc
+  const out = ctx.unconsciousSince === undefined ? null : ctx.unconsciousSince;
   if (out === null || hold === null) return { deathStart: null, deathAt: null, units: null };
   const deathStart = Math.max(out, hold);
   return { deathStart, deathAt: deathStart + ctx.tb, units }; // [Ц16]
@@ -708,12 +763,15 @@ export function breathDeathTimer(ctx) {
  */
 export function startVacuum(ctx) {
   ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
-  if (hasImmunity(optionalArray(ctx.immune, "ctx.immune"), "vacuum")) return { active: false, immune: true }; // [Ц20][Ц21]
   const mode = ctx.mode; // B-028 O5: валидация mode до проверки suitAir — ошибка данных не маскируется состоянием костюма
   if (mode !== "sudden" && mode !== "gradual") fail(`mode: ${mode} вне sudden|gradual`);
-  if (optBool(ctx.suitAir, "suitAir")) return { active: false, suit: true }; // [Ц19]
+  optBool(ctx.suitAir, "suitAir"); // Q-269/C-077 (D-149): форма заданного — до immune/suit-возвратов
   intGE(ctx.t, "t");
   intGE(ctx.tb, "tb", 1);
+  if (ctx.round !== undefined) numGE(ctx.round, "round");
+  optBool(ctx.openSpace, "openSpace");
+  if (hasImmunity(optionalArray(ctx.immune, "ctx.immune"), "vacuum")) return { active: false, immune: true }; // [Ц20][Ц21]
+  if (optBool(ctx.suitAir, "suitAir")) return { active: false, suit: true }; // [Ц19]
   const round = ctx.round === undefined ? 0 : numGE(ctx.round, "round");
   return {
     active: true,
@@ -736,15 +794,24 @@ export function startVacuum(ctx) {
  */
 export function vacuumRound(ctx) {
   ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
-  const s = ctx.state;
-  if (!s || s.kind !== "vacuum") fail("state: состояние vacuum (п. 7)");
+  const s = optionalObject(ctx.state, "ctx.state"); // Q-269/C-077: декорированный массив — RangeError (D-146)
+  if (!s || typeof s !== "object" || Array.isArray(s) || s.kind !== "vacuum") fail("state: состояние vacuum (п. 7)");
+  if (s.mode !== "sudden" && s.mode !== "gradual") fail("state.mode: вне sudden|gradual"); // Q-269/C-077 (D-149): форма состояния
+  if (!Number.isInteger(s.tb) || s.tb < 1) fail("state.tb — целое ≥ 1");
+  if (typeof s.since !== "number" || !Number.isFinite(s.since) || s.since < 0) fail("state.since — число ≥ 0");
+  if (typeof s.openSpace !== "boolean") fail("state.openSpace — boolean"); // Q-269/C-077: обязательное поле состояния (п. 7)
+  if (!Number.isInteger(s.t) || s.t < 0) fail("state.t — целое ≥ 0");
   const round = numGE(ctx.round, "round");
   const wounds = ctx.wounds;
   assertWounds(wounds);
+  const d10 = d10face(ctx.decompressionD10, "decompressionD10"); // Q-269/C-077 (D-149): форма входа целиком — до ранних возвратов
+  if (ctx.hasAir !== undefined) optBool(ctx.hasAir, "hasAir"); // D-149
+  if (ctx.coldRoll !== undefined) int100(ctx.coldRoll, "coldRoll"); // D-149
+  if (ctx.coldD10 !== undefined) d10face(ctx.coldD10, "coldD10"); // D-149
+  optionalArray(ctx.modifiers, "ctx.modifiers"); // D-149
   const safe = s.mode === "sudden" ? s.tb : s.tb * 2; // [Ц17][Ц18]
   if (round <= s.since + safe) return { breathHoldNeeded: false, decompression: null, cold: null };
   const breathHoldNeeded = optBool(ctx.hasAir, "hasAir") === false; // D-106 «е»: п. 6 запускается
-  const d10 = d10face(ctx.decompressionD10, "decompressionD10");
   const raw = s.mode === "sudden" ? d10 : d5FromD10(d10); // [Ц17] / [Ц18]
   const { normal, overflow } = splitDamage(wounds, raw);
   const critAdded = critIncrement({ overflow, attack: { kind: "other" } });
@@ -787,6 +854,7 @@ const coldD10 = (v) => (v === undefined ? fail("coldD10: грань к10 уро�
  */
 export function lossOfConsciousness(ctx) {
   ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
-  const d = ctx?.duration ?? { minutes: 10 }; // [Ц22]
+  const d = ctx?.duration === undefined ? { minutes: 10 } : optionalObject(ctx.duration, "ctx.duration"); // Q-269 R2/C-077: duration? — запись; null — RangeError (D-146), не умолчание
+  if (ctx?.duration !== undefined && (!Number.isInteger(d.minutes) || d.minutes < 1)) fail("duration.minutes — целое ≥ 1"); // Q-269/C-077 (D-149)
   return { duration: d, helpless: true };
 }
