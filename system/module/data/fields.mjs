@@ -4,7 +4,9 @@
  * (`FOUNDRY_V14_PITFALLS.md` §4).
  * @rule OW-UI-ATTACK-SLICE
  */
-const { NumberField, SchemaField } = foundry.data.fields;
+import { FATE_MAX_LIMIT } from "./fate.mjs";
+
+const { ArrayField, BooleanField, NumberField, SchemaField, StringField, TypedObjectField } = foundry.data.fields;
 
 /**
  * Целое число по умолчанию `FOUNDRY_V14_PITFALLS.md` §4: `required: true, nullable: false, integer: true`.
@@ -49,3 +51,46 @@ export const woundsField = () => new SchemaField({
 export const zoneIntsField = () => new SchemaField(Object.fromEntries(
   Object.keys(CONFIG.OW.hitLocations).map((z) => [z, intField(0, { min: 0 })]),
 ));
+
+/**
+ * Специализация специализированного умения (`OW-DATA-ACTOR` п. 1): `{ label, rank, modifier }`.
+ * `label` — название для листа («Имперская Гвардия»); ключ — произвольный slug.
+ * @rule OW-DATA-ACTOR
+ * @returns {SchemaField}
+ */
+export const specialityField = () => new SchemaField({
+  label: new StringField({ required: true, blank: false }),
+  rank: intField(0, { min: 0, max: 4 }),
+  modifier: intField(0),
+});
+
+/**
+ * Умение (`OW-DATA-ACTOR` п. 1): `{ rank, modifier, specialities }`. `characteristic` и
+ * `specialist` в схеме **не хранятся** (п. 0) — берутся из `SKILLS`
+ * (`system/module/data/skills.mjs`), чтобы данные мира не расходились с движком.
+ * @rule OW-DATA-ACTOR
+ * @returns {SchemaField}
+ */
+export const skillField = () => new SchemaField({
+  rank: intField(0, { min: 0, max: 4 }), // ранги 0–4 — Таблица 4-1 (OW-SKILL-RANKS)
+  modifier: intField(0),
+  specialities: new TypedObjectField(specialityField()),
+});
+
+/**
+ * Очки судьбы (`OW-DATA-ACTOR` п. 1; D-027/D-028): `{ max, value, temporary }`. Предел —
+ * `FATE_MAX_LIMIT` из `fate.mjs` (D-027); каждое разовое очко — разовое, `burnable: false`
+ * (иначе `assertFate` движка бросит при расчёте).
+ * @rule OW-DATA-ACTOR
+ * @returns {SchemaField}
+ */
+export const fateField = () => new SchemaField({
+  max: intField(0, { min: 0, max: FATE_MAX_LIMIT }),
+  value: intField(0, { min: 0, max: FATE_MAX_LIMIT }),
+  temporary: new ArrayField(new SchemaField({
+    source: new StringField({ required: true, blank: false }),
+    expires: new StringField({ required: true, choices: ["scene", "session"] }),
+    burnable: new BooleanField({ required: true, initial: false }), // D-027: разовые очки не сгорают
+  })),
+});
+

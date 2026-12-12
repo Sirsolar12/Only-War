@@ -99,6 +99,8 @@ function frayAdds(comrade) {
  */
 export function hasFourStages(c) {
   if (!c || typeof c !== "object" || Array.isArray(c)) fail("comrade должен быть объектом");
+  if (c.type !== undefined && !COMRADE_TYPES.has(c.type)) fail(`comrade.type: ${c.type} (common | ogryn | ratling | servitor | veteran)`);
+  if (c.praetorian !== undefined && typeof c.praetorian !== "boolean") fail(`comrade.praetorian должен быть boolean: ${c.praetorian}`);
   if (c.fourStages !== undefined && c.fourStages !== "littleUn" && c.fourStages !== "zealot") {
     fail(`comrade.fourStages: ${c.fourStages} (littleUn | zealot)`);
   }
@@ -128,6 +130,20 @@ function checkComrade(c) {
   if (c.runDespiteWounds !== undefined && c.runDespiteWounds !== "scene") fail(`comrade.runDespiteWounds: ${c.runDespiteWounds} ('scene' или поле отсутствует)`);
   // притворство «Прикинься мёртвым» (п. 1.9, D-132 «б»): bool или поле отсутствует
   if (c.playingDead !== undefined && typeof c.playingDead !== "boolean") fail(`comrade.playingDead должен быть boolean: ${c.playingDead}`);
+  // ратлинг вжался в землю (п. 4, [Ц23]): 'scene' или поле отсутствует
+  if (c.hiding !== undefined && c.hiding !== "scene") fail(`comrade.hiding: ${c.hiding} ('scene' или поле отсутствует)`);
+  // защита (п. 4): флаги boolean, раунд начала защиты — целое ≥ 1
+  if (c.inCover !== undefined && typeof c.inCover !== "boolean") fail(`comrade.inCover должен быть boolean: ${c.inCover}`);
+  if (c.takeCover !== undefined && typeof c.takeCover !== "boolean") fail(`comrade.takeCover должен быть boolean: ${c.takeCover}`);
+  if (c.takeCoverFrom !== undefined && (typeof c.takeCoverFrom !== "number" || !Number.isInteger(c.takeCoverFrom) || c.takeCoverFrom < 1)) {
+    fail(`comrade.takeCoverFrom должен быть целым ≥ 1: ${c.takeCoverFrom}`);
+  }
+  // задача (п. 6): запись { rounds ≥ 1, startedAt ≥ 1 }
+  if (c.task !== undefined) {
+    if (!c.task || typeof c.task !== "object" || Array.isArray(c.task)) fail("comrade.task — запись { rounds, startedAt }");
+    isInt(c.task.rounds, "comrade.task.rounds", 1);
+    isInt(c.task.startedAt, "comrade.task.startedAt", 1);
+  }
   if (c.turn !== undefined) {
     if (!c.turn || typeof c.turn !== "object" || !Array.isArray(c.turn.actions)) fail("comrade.turn.actions — массив");
   }
@@ -165,8 +181,9 @@ function checkComrade(c) {
  *   грант «Через „не могу“!» [Ц35] (`'scene'`, D-130 «б»)
  * @param {Array<{comrade: string, order: string, kind: string, group?: {instance: string, max: number}}>} [p.ordersThisTurn=[]]
  *   журнал **принятых** приказов этого хода (п. 1.8: `group` — у принятых исполнителей группового приказа)
- * @param {object} p.contact вход `inContact` (contact.mjs п. 1): `{ distance, solidBarrier?, rangeMods?,
- *   gmControlled?, deliverOutOfContact? }`
+ * @param {object} [p.contact] вход `inContact` (contact.mjs п. 1): `{ distance, solidBarrier?, rangeMods?,
+ *   gmControlled?, deliverOutOfContact? }` — **необязателен только у `kind: 'general'`** (общие приказы
+ *   контакта не проверяют, D-148); у остальных видов отсутствие — `RangeError`
  * @param {boolean} p.canDeliver приказ можно донести (слышит, жесты, вокс) [Ц1]
  * @param {boolean} [p.canHear] товарищ слышит персонажа (не жесты); обязателен (boolean) только для
  *   приказов, требующих слуха (`playDead`, п. 1.9 — иначе `RangeError`), ¬canHear → `CANNOT_HEAR` (D-133)
@@ -200,7 +217,26 @@ export function giveOrder(p = {}) {
     fail(`order.tier: ${order.tier} (simple | veteran) — обязателен для kind 'acquired'`);
   }
   optionalBool(order.servitors, "order.servitors"); // Q-263 №6 (C-071): строка/null — RangeError (не ORDER_NOT_ALLOWED)
+  // tier — только 'simple' | 'veteran' (п. 0 D-132); проверка формы при любом kind, обязательность — для 'acquired'
+  if (order.tier !== undefined && !["simple", "veteran"].includes(order.tier)) {
+    fail(`order.tier: ${order.tier} (simple | veteran)`);
+  }
   const comrade = checkComrade(p.comrade);
+  // Q-268 R3: заданные optional-поля проверяются на входе, до веток с ранним возвратом (общий приказ
+  // не доходит до проверок task/coverReachable ниже) — неверная форма не «тихо проходит»
+  const taskInput = p.task === undefined ? undefined : optionalObject(p.task, "task");
+  if (taskInput !== undefined) {
+    isInt(taskInput.rounds, "task.rounds", 1);
+    if (taskInput.helpers !== undefined) isInt(taskInput.helpers, "task.helpers", 0);
+    if (taskInput.testMod !== undefined && (typeof taskInput.testMod !== "number" || !Number.isFinite(taskInput.testMod))) {
+      fail(`task.testMod должен быть числом: ${taskInput.testMod}`);
+    }
+  }
+  optionalBool(p.coverReachable, "coverReachable"); // Q-263 №6 (C-071): строка/null — RangeError (не NO_COVER)
+  if (p.canHear !== undefined && typeof p.canHear !== "boolean") fail(`canHear должен быть boolean: ${p.canHear}`);
+  if (p.turnIndex !== undefined) isInt(p.turnIndex, "turnIndex", 0); // Q-263 №6 (C-071): null — RangeError
+  if (p.round !== undefined) isInt(p.round, "round", 1);
+  if (p.opponent !== undefined && (typeof p.opponent !== "string" || p.opponent.length === 0)) fail(`opponent должен быть непустой строкой: ${String(p.opponent)}`);
   // п. 0 (остатки C-066, ответ аналитика): contact — необязательная запись (отсутствие → {}), явный null/массив/примитив — RangeError
   const contact = optionalObject(p.contact, "contact");
   optionalBool(contact.gmControlled, "contact.gmControlled"); // Q-263 №6 (C-071): строка — RangeError (CONTACT п. 5)
@@ -211,6 +247,9 @@ export function giveOrder(p = {}) {
   if (!Array.isArray(ordersThisTurn)) fail("ordersThisTurn — массив");
   for (const [i, e] of ordersThisTurn.entries()) {
     if (!e || typeof e !== "object" || Array.isArray(e)) fail(`ordersThisTurn[${i}] — запись приказа { kind, order, comrade, group? }`);
+    isStr(e.comrade, `ordersThisTurn[${i}].comrade`);
+    isStr(e.order, `ordersThisTurn[${i}].order`);
+    isStr(e.kind, `ordersThisTurn[${i}].kind`);
     // OR-03 (Q-258): вложенный group записи журнала — запись с instance/max, а не произвольное значение
     if (e.group !== undefined) {
       if (!e.group || typeof e.group !== "object" || Array.isArray(e.group)) fail(`ordersThisTurn[${i}].group — объект { instance, max }`);
@@ -325,9 +364,7 @@ export function giveOrder(p = {}) {
     const t = resolveRolledTest(isInt(p.commandRoll, "commandRoll", 1, 100), target);
     if (!t.success) return { ok: false, code: "COMMAND_FAILED", test: { target, roll: p.commandRoll, dos: 0, dof: t.dof } }; // приказ не отдан
   }
-  // Q-263 №6 (C-071): task — необязательная запись; заданный null/массив — RangeError при любом приказе
-  const taskInput = p.task === undefined ? undefined : optionalObject(p.task, "task");
-  // п. 6: задача — только простая [Ц14]; длительность с помощниками [Ц13]
+  // п. 6: задача — только простая [Ц14]; длительность с помощниками [Ц13] (форма task проверена на входе, Q-268 R3)
   let taskRounds;
   if (id === "task") {
     const t = taskInput ?? {};
@@ -335,8 +372,7 @@ export function giveOrder(p = {}) {
     if (!res.ok) return { ok: false, code: res.code };
     taskRounds = res.rounds;
   }
-  // п. 4: укрытия в прямой досягаемости нет — NO_COVER, действие не тратится (вывод)
-  optionalBool(p.coverReachable, "coverReachable"); // Q-263 №6 (C-071): строка/null — RangeError (не NO_COVER)
+  // п. 4: укрытия в прямой досягаемости нет — NO_COVER, действие не тратится (вывод; форма проверена на входе, Q-268 R3)
   if (id === "takeCover" && p.coverReachable !== true) return { ok: false, code: "NO_COVER" };
   // п. 7 [Ц15]: раненый не бегает (грант «Через „не могу“!» [Ц35] снимает запрет — D-130 «б»)
   if (id === "run" && !canRun(comrade)) return { ok: false, code: "COMRADE_WOUNDED" };
@@ -354,7 +390,8 @@ export function giveOrder(p = {}) {
     fail("exec — объект { id, ... } из каталога ACTIONS (действие приказа специальности)");
   }
   if (id === "intoTheFray" && p.opponent === undefined) fail("opponent обязателен для «В бой!» (п. 3)");
-  const turn = comrade.turn ?? { actions: [] };
+  // ход товарища — запись { actions } (validateTurn): декорированный массив — RangeError (D-146)
+  const turn = comrade.turn === undefined ? { actions: [] } : requireRecord(comrade.turn, "comrade.turn");
   let turn2 = turn;
   if (exec) {
     const res = validateTurn({ ...turn, actions: [...turn.actions, exec] }); // бюджет товарища по ACTIONS
@@ -366,7 +403,7 @@ export function giveOrder(p = {}) {
     turn2 = { ...turn, actions: [...turn.actions, exec] };
   }
 
-  const turnIndex = p.turnIndex === undefined ? 0 : isInt(p.turnIndex, "turnIndex", 0); // Q-263 №6 (C-071): null — RangeError
+  const turnIndex = p.turnIndex === undefined ? 0 : p.turnIndex; // форма проверена на входе (Q-268 R3)
   const round = p.round;
   const updated = { ...comrade, turn: turn2 };
   const entry = { comrade: comrade.id, order: id, kind: order.kind }; // журнал — только принятые
@@ -421,7 +458,13 @@ export const REPOSITIONING_SOURCE = "tacticalRepositioning";
  * @returns {{ok: boolean, code?: string, nextTurnCaps?: Array<{source: string, cap: string}>}}
  * @throws {RangeError} ошибки данных `actionCaps` (ACTIONS `canActOutOfTurn`)
  */
-export function repositionOutOfTurn({ actionCaps = [] } = {}) {
+export function repositionOutOfTurn(p = {}) {
+  p = requireRecord(p, "repositionOutOfTurn"); // Q-268 R1: верхний аргумент — запись (null/декорированный массив — RangeError)
+  const actionCaps = p.actionCaps === undefined ? [] : requireArray(p.actionCaps, "actionCaps");
+  for (const [i, c] of actionCaps.entries()) {
+    if (!c || typeof c !== "object" || Array.isArray(c)) fail(`actionCaps[${i}] — запись { source, cap, only? }`);
+    isStr(c.source, `actionCaps[${i}].source`);
+  }
   if (!canActOutOfTurn({ actionCaps }).ok) return { ok: false, code: "CAPPED" }; // не отступает, долга нет
   return { ok: true, nextTurnCaps: [{ source: REPOSITIONING_SOURCE, cap: "oneHalf" }] };
 }
@@ -457,7 +500,10 @@ export function repositionOutOfTurn({ actionCaps = [] } = {}) {
 export function applicableOrders(p = {}) {
   p = requireRecord(p, "applicableOrders"); // Q-263 №6 (C-071): null/декорированный массив — RangeError
   const grants = requireArray(p.grants, "grants"); // Q-263 №6 (C-071): grants обязательны — отсутствие/null/запись — RangeError
+  optionalBool(p.tracer, "tracer"); // Q-268 R4: форма optional boolean — на входе, независимо от применимого огня
   if (p.testIndex !== undefined) isInt(p.testIndex, "testIndex", 0); // номер слота действия теста
+  if (p.testKind !== undefined && p.testKind !== "ranged" && p.testKind !== "melee") fail(`testKind: ${p.testKind} (ranged | melee)`);
+  if (p.opponent !== undefined && (typeof p.opponent !== "string" || p.opponent.length === 0)) fail(`opponent должен быть непустой строкой: ${String(p.opponent)}`);
   const contacts = requireObject(p.contacts, "contacts"); // Q-263 №6 (C-071): contacts обязательны — запись
   // Q-263 №6 (C-071): каждая запись контакта — запись (массив — RangeError сразу, не лениво при обращении)
   for (const [k, c] of Object.entries(contacts)) requireObject(c, `contacts[${k}]`);
@@ -471,13 +517,17 @@ export function applicableOrders(p = {}) {
     const g = requireRecord(raw, "grants[]"); // Q-263 №6 (C-071): элемент — запись (декорированный массив — RangeError)
     if (typeof g.kind !== "string") fail("grants: каждый грант — объект со строковым kind");
     if (g.kind === "fireOrder") {
+      isStr(g.executor, "grant.executor"); // Q-268 R5: форма гранта — не «молча не в контакте»
       if (p.testKind !== "ranged") continue; // [Ц9]: ко всем тестам Дальнего боя
       isInt(g.afterIndex, "grant.afterIndex", 0);
       if ((p.testIndex ?? 0) < g.afterIndex) continue; // D-110 «б»: начатым после приказа
       if (!inContactNow(g.executor)) continue; // D-112 «б»
       fires.push(g);
     } else if (g.kind === "outnumberFloor") {
+      isStr(g.executor, "grant.executor");
       isStr(g.opponent, "grant.opponent");
+      isStr(g.source, "grant.source"); // форма гранта п. 0: { kind, opponent, executor, source, meleeBonus }
+      isInt(g.meleeBonus, "grant.meleeBonus", 0); // форма гранта «В бой!» (п. 3) — при любом testKind
       if (g.opponent !== p.opponent) continue; // B-027: только против назначенного противника
       if (!inContactNow(g.executor)) continue; // D-112 «б»
       frays.push(g);
@@ -490,7 +540,7 @@ export function applicableOrders(p = {}) {
     out.testModifiers.push({ source: "fireOrder", value: best + tracer });
   }
   if (p.testKind === "melee" && frays.length > 0) {
-    const best = Math.max(...frays.map((g) => isInt(g.meleeBonus ?? 0, "grant.meleeBonus", 0)));
+    const best = Math.max(...frays.map((g) => g.meleeBonus)); // форма проверена на входе
     if (best > 0) out.testModifiers.push({ source: "intoTheFray", value: best }); // п. 3 [Ц20][Ц22][Ц26]
   }
   return out;
@@ -506,7 +556,11 @@ export function applicableOrders(p = {}) {
  */
 export function fireOrderCount(grants) {
   if (!Array.isArray(grants)) fail("grants — массив");
-  return grants.filter((g) => requireRecord(g, "grants[]").kind === "fireOrder").length; // Q-263 №6 (C-071): элемент — запись
+  return grants.filter((g) => {
+    const rec = requireRecord(g, "grants[]"); // Q-263 №6 (C-071): элемент — запись
+    if (typeof rec.kind !== "string") fail("grants: каждый грант — объект со строковым kind");
+    return rec.kind === "fireOrder";
+  }).length;
 }
 
 /* ───────────── п. 4: «В укрытие!» ───────────── */
@@ -526,6 +580,11 @@ export function fireOrderCount(grants) {
 export function takeCoverNow(comrade, round) {
   isInt(round, "round", 1);
   requireRecord(comrade, "comrade"); // Q-263 №6 (C-071): null/декорированный массив — RangeError
+  if (comrade.takeCover !== undefined && typeof comrade.takeCover !== "boolean") fail(`comrade.takeCover должен быть boolean: ${comrade.takeCover}`);
+  if (comrade.inCover !== undefined && typeof comrade.inCover !== "boolean") fail(`comrade.inCover должен быть boolean: ${comrade.inCover}`);
+  if (comrade.takeCoverFrom !== undefined && (typeof comrade.takeCoverFrom !== "number" || !Number.isInteger(comrade.takeCoverFrom) || comrade.takeCoverFrom < 1)) {
+    fail(`comrade.takeCoverFrom должен быть целым ≥ 1: ${comrade.takeCoverFrom}`);
+  }
   if (comrade.takeCover === true) return true; // уже действует (со следующего раунда приказа)
   if (comrade.inCover === true && comrade.takeCoverFrom !== undefined && round >= comrade.takeCoverFrom) return true;
   return false;
@@ -543,6 +602,12 @@ export function takeCoverNow(comrade, round) {
  */
 export function endCoverByMove(comrade) {
   if (!comrade || typeof comrade !== "object" || Array.isArray(comrade)) fail("comrade должен быть объектом");
+  if (comrade.hiding !== undefined && comrade.hiding !== "scene") fail(`comrade.hiding: ${comrade.hiding} ('scene' или поле отсутствует)`);
+  if (comrade.inCover !== undefined && typeof comrade.inCover !== "boolean") fail(`comrade.inCover должен быть boolean: ${comrade.inCover}`);
+  if (comrade.takeCover !== undefined && typeof comrade.takeCover !== "boolean") fail(`comrade.takeCover должен быть boolean: ${comrade.takeCover}`);
+  if (comrade.takeCoverFrom !== undefined && (typeof comrade.takeCoverFrom !== "number" || !Number.isInteger(comrade.takeCoverFrom) || comrade.takeCoverFrom < 1)) {
+    fail(`comrade.takeCoverFrom должен быть целым ≥ 1: ${comrade.takeCoverFrom}`);
+  }
   if (comrade.hiding === "scene") return { ...comrade }; // [Ц23] перемещением не снимается
   return { ...comrade, inCover: false, takeCover: false, takeCoverFrom: undefined };
 }
@@ -562,13 +627,13 @@ export function endCoverByMove(comrade) {
  * @throws {RangeError} невалидный бросок, «Командование» или раунд
  */
 export function ratlingHiding(p = {}) {
-  const c = p.comrade;
-  if (!c || typeof c !== "object" || Array.isArray(c)) fail("comrade должен быть объектом");
+  p = requireRecord(p, "ratlingHiding"); // Q-268 R1: верхний аргумент — запись (null/декорированный массив — RangeError)
+  const c = checkComrade(p.comrade); // форма товарища п. 0 (type/state — ошибка данных, не «не ратлинг»)
   if (c.type !== "ratling" || c.state !== "wounded") return { ...c }; // [Ц23]: только раненый ратлинг
+  isInt(p.round, "round", 1); // форма входа — до теста (фаззер: число → строка "1")
   const target = testTarget(isInt(p.commandValue, "commandValue", 0, 100), [COMMAND_TEST_MOD]).target;
   const t = resolveRolledTest(isInt(p.commandRoll, "commandRoll", 1, 100), target);
   if (t.success) return { ...c };
-  isInt(p.round, "round", 1);
   return { ...c, hiding: "scene", inCover: true, takeCover: false, takeCoverFrom: p.round + 1 };
 }
 
@@ -588,6 +653,7 @@ export function ratlingHiding(p = {}) {
  * @throws {RangeError} флаги не boolean
  */
 export function comradeFear(p = {}) {
+  p = requireRecord(p, "comradeFear"); // Q-268 R1: верхний аргумент — запись (null/декорированный массив — RangeError)
   isBool(p.pcPassed, "pcPassed");
   const fearImmune = optionalBool(p.fearImmune, "fearImmune"); // Q-263 №6 (C-071): null — RangeError (не false)
   if (fearImmune) return { acts: true, panic: false, shockRow: null }; // [Ц6]
@@ -603,6 +669,7 @@ export function comradeFear(p = {}) {
  * @throws {RangeError} очки не целые ≥ 0
  */
 export function comradeResolveRound(p = {}) {
+  p = requireRecord(p, "comradeResolveRound"); // Q-268 R1: верхний аргумент — запись (null/декорированный массив — RangeError)
   // Q-263 №6 (C-071): insanity/corruption обязательны по JSDoc — отсутствие → RangeError (не 0)
   const insanity = isInt(p.insanity, "insanity", 0);
   const corruption = isInt(p.corruption, "corruption", 0);
@@ -677,8 +744,10 @@ export function canRun(comrade) {
  * @throws {RangeError} невалидные `healDays`, `dos`
  */
 export function healWound(p = {}) {
-  const healDays = isInt(p.healDays ?? HEAL_DAYS, "healDays", 0);
+  p = requireRecord(p, "healWound"); // Q-268 R1: верхний аргумент — запись (null/декорированный массив — RangeError)
+  const healDays = p.healDays === undefined ? HEAL_DAYS : isInt(p.healDays, "healDays", 0); // явный null — RangeError (D-146)
   const dos = isInt(p.dos, "dos", 0);
+  if (p.treated !== undefined && typeof p.treated !== "boolean") fail(`treated должен быть boolean: ${p.treated}`);
   if (p.treated === true) return { ok: false, code: "ALREADY_TREATED", healDays, healthy: false, treated: true }; // D-110 «г»
   if (dos < 1) return { ok: true, healDays, healthy: false, treated: true }; // провал — без изменений
   const left = Math.max(0, healDays - dos); // успех: − ступени [Ц16]

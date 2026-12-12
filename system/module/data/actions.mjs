@@ -176,7 +176,7 @@ function checkExtendedStart(a) {
 
 /** Эффективный тип и подтипы одного действия (п. 2.0). */
 function resolveAction(a, i, turn, used) {
-  if (!a || !isStr(a.id)) fail(`действие ${i}: нет id`);
+  if (!a || typeof a !== "object" || Array.isArray(a) || !isStr(a.id)) fail(`действие ${i}: нет непустого строкового id (запись)`);
   if (a.mode !== undefined && !MODES.has(a.mode)) fail(`действие ${i}: mode ${a.mode}`);
   // поля приёмов (п. 11)
   if (a.replaceAttack !== undefined && (a.replaceAttack !== "knockDown" || a.id !== "charge")) fail("replaceAttack — только 'knockDown' у charge");
@@ -629,7 +629,9 @@ export function validateTurn(turn) {
  * @returns {{ok: boolean, code?: string}} `{ ok: false, code: 'CAPPED' }` при элементе `cap: 'all'`, иначе `{ ok: true }`
  * @throws {RangeError} `actionCaps` не массив; `cap` вне {`none`, `oneHalf`, `all`}; `only` не массив строк
  */
-export function canActOutOfTurn({ actionCaps = [] } = {}) {
+export function canActOutOfTurn(p = {}) {
+  if (p === null || typeof p !== "object" || Array.isArray(p)) fail("canActOutOfTurn — запись { actionCaps? }");
+  const actionCaps = p.actionCaps === undefined ? [] : p.actionCaps;
   if (!Array.isArray(actionCaps)) fail("actionCaps — массив");
   for (const c of actionCaps) {
     if (!["none", "oneHalf", "all"].includes(c?.cap)) fail(`actionCaps.cap: ${c?.cap} (none | oneHalf | all)`);

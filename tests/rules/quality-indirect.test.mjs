@@ -23,7 +23,7 @@ const ZONES = ["head", "body", "rightArm", "leftArm", "rightLeg", "leftLeg"];
 const flak = [{ ap: 4, zones: ZONES, type: "flak", quality: "common", layer: 0 }]; // ОБ 4 на всех зонах
 const hit = (over = {}) => ({ blast: true, penCover: 0, penArmour: 3, penArmourNoViscous: 3, ...over });
 const mortar = { id: "миномёт", indirect: 2 }; // «Навесное (2)», Маг 1, ПД (с. 177–178)
-const mFrags = { id: "фраг-мина", damage: { dice: { count: 2, sides: 10 }, flat: 0, type: "explosive" }, pen: 3, blast: 5 };
+const mFrags = { id: "фраг-мина", damage: { dice: { count: 2, sides: 10 }, flat: 0, type: "explosive" }, pen: 3, blast: 5, traits: [] }; // полный профиль п. 2.5 (Q-266 R1)
 const mortarShell = { id: "миномёт", explosive: "launcher", ammoProfile: mFrags }; // для resolveJam
 const rng5 = () => 0.4;  // к10 → 5
 const rng10 = () => 0.95; // к10 → 10

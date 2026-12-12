@@ -735,7 +735,8 @@
         "characteristics": "Характеристики",
         "other": "Раны, усталость, размер, умения",
         "weapons": "Оружие",
-        "armour": "Броня"
+        "armour": "Броня",
+        "characterExtras": "Фаза 1 — персонаж"
       },
       "field": {
         "name": "Имя",
@@ -754,7 +755,15 @@
         "parry": "Парирование",
         "named": "Важный NPC",
         "jammedDebug": "Заклинило (отладка)",
-        "equipped": "Надета"
+        "equipped": "Надета",
+        "experienceTotal": "Опыт (всего)",
+        "experienceSpent": "Опыт (потрачено)",
+        "fateMax": "Судьба (максимум)",
+        "fateValue": "Судьба (постоянные)",
+        "insanity": "Безумие (фаза 10)",
+        "corruption": "Развращённость (фаза 10)",
+        "aptitudes": "Склонности",
+        "npcArmour": "ОБ статблока по зонам (D-147)"
       },
       "input": {
         "action": "Действие",

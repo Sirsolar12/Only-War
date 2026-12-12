@@ -35,6 +35,39 @@ const comradeOf = (c, name = "comrade") => {
 /** Наборы состояний п. 0/1: у товарища с четырьмя состояниями — без `wounded`, с `lightly`/`heavily`. */
 const FOUR_STATES = ["healthy", "lightlyWounded", "heavilyWounded", "dead"];
 const COMMON_STATES = ["healthy", "wounded", "dead"];
+// Наборы п. 0 из карточки ORDERS/SPECIAL-COMRADES (у orders.mjs они приватные, дубль без цикла):
+const COMRADE_TYPES = new Set(["common", "ogryn", "ratling", "servitor", "veteran"]);
+const SERVITOR_KINDS = new Set(["combat", "pugnis", "clypeus", "gunner", "labour", "multitask", "mining"]);
+
+/**
+ * Форма товарища п. 0 для функций модуля: запись с непустым `id`, `type` из набора, boolean
+ * `temporary`, корпус/класс/фазы по своим типам, `state` из набора состояния, boolean-флаги
+ * (`fieldSpent`, `takeCover`), запись `interdiction` с boolean `spent`. Читаемые поля — строго:
+ * неверная форма — ошибка данных, а не «молча нет признака» (B-064, D-148).
+ */
+function checkComradeBase(c) {
+  c = comradeOf(c);
+  if (!isStr(c.id)) fail(`comrade.id должен быть непустой строкой: ${String(c.id)}`);
+  if (!COMRADE_TYPES.has(c.type)) fail(`comrade.type: ${c.type} (common | ogryn | ratling | servitor | veteran)`);
+  if (typeof c.temporary !== "boolean") fail(`comrade.temporary должен быть boolean: ${c.temporary}`);
+  if (c.praetorian !== undefined && typeof c.praetorian !== "boolean") fail(`comrade.praetorian должен быть boolean: ${c.praetorian}`);
+  if (c.type === "servitor" && c.servitorKind !== undefined && !SERVITOR_KINDS.has(c.servitorKind)) {
+    fail(`comrade.servitorKind: ${c.servitorKind} (combat | pugnis | clypeus | gunner | labour | multitask | mining)`);
+  }
+  const four = hasFourStages(c); // проверяет fourStages (п. 0/1)
+  const states = four ? FOUR_STATES : COMMON_STATES;
+  if (!states.includes(c.state)) fail(`comrade.state: ${c.state} (${states.join(" | ")})`);
+  if (c.fieldSpent !== undefined && typeof c.fieldSpent !== "boolean") fail(`comrade.fieldSpent должен быть boolean: ${c.fieldSpent}`);
+  if (c.takeCover !== undefined && typeof c.takeCover !== "boolean") fail(`comrade.takeCover должен быть boolean: ${c.takeCover}`);
+  if (c.hiding !== undefined && c.hiding !== "scene") fail(`comrade.hiding: ${c.hiding} ('scene' или поле отсутствует)`);
+  if (c.playingDead !== undefined && typeof c.playingDead !== "boolean") fail(`comrade.playingDead должен быть boolean: ${c.playingDead}`);
+  if (c.interdiction !== undefined) {
+    if (!c.interdiction || typeof c.interdiction !== "object" || Array.isArray(c.interdiction) || typeof c.interdiction.spent !== "boolean") {
+      fail("comrade.interdiction — запись { spent: boolean }");
+    }
+  }
+  return c;
+}
 
 /** Предикат четырёх состояний — карточка-владелец OW-COMBAT-SPECIAL-COMRADES п. 1; реализация хостится в `orders.mjs` (без циклического импорта). @rule OW-COMBAT-SPECIAL-COMRADES */
 export { hasFourStages };
@@ -108,7 +141,8 @@ const without = (obj, key) => {
  * @throws {RangeError} `gmInstantKill`/`stoppedByCover` не boolean; `stoppedByCover` не задан при `takeCover: true`; `state` вне набора п. 1; `heal` при `state` вне `lightlyWounded`/`heavilyWounded` или без четырёх состояний (п. 0, ревью Q-253 B5)
  */
 export function comradeHit(comrade, o = {}) {
-  const c = comradeOf(comrade);
+  o = requireRecord(o, "comradeHit"); // B-064: null/декорированный массив второго аргумента — RangeError
+  const c = checkComradeBase(comrade);
   if (o.gmInstantKill !== undefined && typeof o.gmInstantKill !== "boolean") fail(`gmInstantKill должен быть boolean: ${o.gmInstantKill}`);
   const gm = o.gmInstantKill ?? false;
   const four = hasFourStages(c); // проверяет и поле fourStages (п. 0)
@@ -149,7 +183,8 @@ export function comradeHit(comrade, o = {}) {
  * @throws {RangeError} несогласованный `heal` (п. 0, B5); не `hasFourStages` или нет `heal` (обычный товарищ — `healWound` ORDERS); `dos`/`heal` вне контракта
  */
 export function healMedicae(p = {}) {
-  const c = comradeOf(p.comrade);
+  p = requireRecord(p, "healMedicae"); // B-064: null/декорированный массив — RangeError
+  const c = checkComradeBase(p.comrade);
   const dos = isInt(p.dos, "dos");
   checkHealConsistency(c); // п. 0 (B5): `healthy`/`dead` с `heal` — ошибка данных
   if (!hasFourStages(c) || !c.heal) fail("healMedicae — только раненый товарищ с четырьмя состояниями (обычный — healWound ORDERS п. 7)");
@@ -171,8 +206,9 @@ export function healMedicae(p = {}) {
  * @throws {RangeError} `days` не целое ≥ 0; `heal` при `state` вне `lightlyWounded`/`heavilyWounded` или без четырёх состояний (п. 0, B5)
  */
 export function healTick(p = {}) {
+  p = requireRecord(p, "healTick"); // B-064: null/декорированный массив — RangeError
   const days = isInt(p.days, "days");
-  const c = comradeOf(p.comrade);
+  const c = checkComradeBase(p.comrade);
   checkHealConsistency(c); // п. 0 (B5): до раннего выхода — `dead` с `heal` — ошибка данных, а не «без изменений»
   if (!c.heal) return c;
   checkHeal(c.heal);
@@ -183,7 +219,7 @@ export function healTick(p = {}) {
 
 /** Сброс защитного поля к новому бою (п. 4.3): `fieldSpent: false` — вызывает вызывающая сторона в начале каждого боя. @rule OW-COMBAT-SPECIAL-COMRADES */
 export function newBattle(comrade) {
-  return { ...comradeOf(comrade), fieldSpent: false };
+  return { ...checkComradeBase(comrade), fieldSpent: false };
 }
 
 /** ББ «Клипея» в приказах атаковать (п. 5, D-139 «е» [Ц8]): базовый 40, корпус «Преторианец» 55. @rule OW-COMBAT-SPECIAL-COMRADES */
@@ -196,7 +232,7 @@ export const CLYPEUS_WS = { base: 40, praetorian: 55 };
  * @returns {number}
  */
 export function clypeusWS(comrade) {
-  return comradeOf(comrade).praetorian === true ? CLYPEUS_WS.praetorian : CLYPEUS_WS.base;
+  return checkComradeBase(comrade).praetorian === true ? CLYPEUS_WS.praetorian : CLYPEUS_WS.base;
 }
 
 /** Интегрированный электрогладий «Клипея» (п. 5, D-139 «е» [Ц8]): 1к10+10 Э, бонус Силы не прибавляется (`addSb: false`), БП 5, «Силовое поле» (EVASION п. 4.5), «Шоковое» (QUALITY-ONHIT). @rule OW-COMBAT-SPECIAL-COMRADES */
@@ -246,7 +282,7 @@ export function directiveCheck(pcTurn) {
 }
 
 const checkClypeus = (comrade) => {
-  const c = comradeOf(comrade);
+  const c = checkComradeBase(comrade); // форма п. 0 — ошибка данных (не ORDER_NOT_ALLOWED)
   if (c.type !== "servitor" || c.servitorKind !== "clypeus") return { ok: false, code: "ORDER_NOT_ALLOWED" }; // п. 7.1 [Ц11][Ц12]
   return null;
 };
@@ -349,7 +385,8 @@ export function interdiction(p = {}) {
  * @throws {RangeError} `roll` вне 1–100, `charge` не boolean, `testModifiers` не массив или элемент с `source` `action`/`gladiusUltra`
  */
 export function interdictionTrigger(p = {}) {
-  const c = comradeOf(p.comrade);
+  p = requireRecord(p, "interdictionTrigger"); // B-064: null/декорированный массив — RangeError
+  const c = checkComradeBase(p.comrade);
   if (!Number.isInteger(p.roll) || p.roll < 1 || p.roll > 100) fail(`бросок к100 должен быть целым 1–100: ${p.roll}`);
   if (typeof p.charge !== "boolean") fail(`charge должен быть boolean: ${p.charge}`);
   const mods = optionalArray(p.testModifiers, "testModifiers"); // B-064: null — не «пустой список»
@@ -382,5 +419,5 @@ export function interdictionTrigger(p = {}) {
  * @returns {object} товарищ без `interdiction`
  */
 export function interdictionExpire(comrade) {
-  return without(comradeOf(comrade), "interdiction");
+  return without(checkComradeBase(comrade), "interdiction");
 }

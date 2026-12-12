@@ -4,7 +4,10 @@
  * ранги «Уклонения»/«Парирования», флажок `named` только у `npc`; список оружия с кнопками
  * «Атаковать»/«Перезарядить»/«Открыть»/«Удалить» и брони. Флажок `jammed` и «Перезарядить» —
  * ручные отладочные операции Мастера (⚙️ A7, A8), не действия по правилам.
+ * Фаза 1 (`OW-DATA-ACTOR` пп. 3–4): у `character` — опыт, склонности (multi-checkbox), судьба
+ * (max/value), безумие, развращённость; у `npc` — ОБ статблока по зонам.
  * @rule OW-UI-ATTACK-SLICE
+ * @rule OW-DATA-ACTOR
  */
 import { startAttack } from "../../automation/attack-flow.mjs";
 
@@ -48,6 +51,7 @@ export class DebugActorSheet extends HandlebarsApplicationMixin(foundry.applicat
       docName: this.actor.name, // поле имени (п. 4, прогон 2)
       isGM: game.user.isGM === true, // перезарядка/заклинивание — только Мастер (ревью Q-252 F-11)
       isNpc: this.actor.type === "npc",
+      isCharacter: this.actor.type === "character",
       charKeys: ["ws", "bs", "s", "t", "ag", "int", "per", "wp", "fel"],
       characteristics: sys.characteristics,
       wounds: sys.wounds,
@@ -55,6 +59,22 @@ export class DebugActorSheet extends HandlebarsApplicationMixin(foundry.applicat
       size: sys.size,
       named: sys.named ?? false,
       skills: sys.skills,
+      // OW-DATA-ACTOR пп. 3–4: минимальные поля новых полей фазы 1 (судьба — max/value;
+      // temporary/insanity/corruption — только хранение, правила в фазах 10–11)
+      experience: sys.experience ?? {},
+      fate: sys.fate ?? {},
+      insanity: sys.insanity ?? 0,
+      corruption: sys.corruption ?? 0,
+      aptitudeChoices: Object.entries(CONFIG.OW.aptitudes ?? {}).map(([id, v]) => ({
+        id,
+        label: game.i18n.localize(v.label),
+        checked: (sys.aptitudes ?? []).includes(id), // SetField: в рантайме Set (PITFALLS §5)
+      })),
+      npcArmour: Object.entries(CONFIG.OW.hitLocations ?? {}).map(([id, v]) => ({
+        id,
+        label: game.i18n.localize(v.label),
+        value: sys.armour?.[id] ?? 0, // ОБ статблока по зонам (D-147)
+      })),
       weapons: items.filter((it) => it.type === "weapon").map((it) => ({
         id: it.id, name: it.name, ...it.weaponView(),
       })),

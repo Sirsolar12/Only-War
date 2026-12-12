@@ -4,6 +4,18 @@
  */
 
 /**
+ * Имя поля в сообщениях — непустая строка (форма входа самих помощников, D-148).
+ * @internal
+ * @param {*} name
+ * @returns {string}
+ * @throws {RangeError}
+ */
+function checkName(name) {
+  if (typeof name !== "string" || name.length === 0) throw new RangeError(`name должен быть непустой строкой: ${String(name)}`);
+  return name;
+}
+
+/**
  * Необязательный логический флаг: `undefined` → значение по умолчанию; иначе строго `true`/`false`.
  * @internal
  * @param {*} v
@@ -13,6 +25,8 @@
  * @throws {RangeError} не boolean (строка, число, null, NaN …)
  */
 export function optionalBool(v, name, fallback = false) {
+  checkName(name);
+  if (fallback !== undefined && typeof fallback !== "boolean") throw new RangeError(`${name}: fallback должен быть boolean: ${String(fallback)}`);
   if (v === undefined) return fallback;
   if (typeof v !== "boolean") throw new RangeError(`${name} должен быть true/false: ${String(v)}`);
   return v;
@@ -27,6 +41,7 @@ export function optionalBool(v, name, fallback = false) {
  * @throws {RangeError}
  */
 export function requireObject(v, name) {
+  checkName(name);
   if (v === null || typeof v !== "object" || Array.isArray(v)) throw new RangeError(`${name} должен быть объектом: ${String(v)}`);
   return v;
 }
@@ -41,6 +56,8 @@ export function requireObject(v, name) {
  * @throws {RangeError}
  */
 export function requireInt(v, name, min = 0) {
+  checkName(name);
+  if (!Number.isInteger(min)) throw new RangeError(`${name}: min должен быть целым: ${String(min)}`);
   if (!Number.isInteger(v) || v < min) throw new RangeError(`${name} должен быть целым ≥ ${min}: ${String(v)}`);
   return v;
 }
@@ -68,7 +85,11 @@ export function requireRecord(v, name) {
  * @throws {RangeError}
  */
 export function optionalObject(v, name, fallback = {}) {
-  if (v === undefined) return fallback;
+  checkName(name);
+  if (v === undefined) {
+    if (fallback !== undefined) requireObject(fallback, `${name}: fallback`); // форма fallback — тоже форма входа
+    return fallback;
+  }
   return requireObject(v, name);
 }
 
@@ -83,7 +104,11 @@ export function optionalObject(v, name, fallback = {}) {
  * @throws {RangeError}
  */
 export function optionalArray(v, name, fallback = []) {
-  if (v === undefined) return fallback;
+  checkName(name);
+  if (v === undefined) {
+    if (fallback !== undefined && !Array.isArray(fallback)) throw new RangeError(`${name}: fallback должен быть массивом: ${String(fallback)}`);
+    return fallback;
+  }
   if (v === null || !Array.isArray(v)) throw new RangeError(`${name} должен быть массивом: ${String(v)}`);
   return v;
 }
@@ -98,6 +123,7 @@ export function optionalArray(v, name, fallback = []) {
  * @throws {RangeError}
  */
 export function requireArray(v, name) {
+  checkName(name);
   if (!Array.isArray(v)) throw new RangeError(`${name} должен быть массивом: ${String(v)}`);
   return v;
 }
@@ -112,6 +138,7 @@ export function requireArray(v, name) {
  * @throws {RangeError}
  */
 export function requireBool(v, name) {
+  checkName(name);
   if (v !== true && v !== false) throw new RangeError(`${name} должен быть boolean: ${String(v)}`);
   return v;
 }

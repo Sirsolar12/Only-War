@@ -37,6 +37,26 @@ function boolTraitsOk(t, names) {
   }
 }
 
+/**
+ * Предмет в руке `arms[k]` (Q-268 R5): форма OW-COMBAT-TWO-WEAPON п. 0 — запись с непустым `id`;
+ * читаемые функциями модуля поля (`mode`, `oneHanded`, `weaponClass`, `traits.balanced`) — по своим
+ * типам, если заданы (строка/число вместо boolean — ошибка данных, не «молча нет предмета»).
+ * @internal
+ */
+function armItemOf(value, k) {
+  const it = requireRecord(value, `arms[${k}]`);
+  if (!isStr(it.id)) fail(`arms[${k}]: предмет без непустого id`);
+  if (!isStr(it.mode)) fail(`arms[${k}].mode должен быть непустой строкой: ${String(it.mode)}`);
+  if (typeof it.oneHanded !== "boolean") fail(`arms[${k}].oneHanded должен быть boolean: ${it.oneHanded}`);
+  // weaponClass — строка или null (синтетическая рука unarmed:*, D-127 «м»; кейс 35a)
+  if (it.weaponClass !== undefined && it.weaponClass !== null && !isStr(it.weaponClass)) fail(`arms[${k}].weaponClass должен быть строкой или null: ${String(it.weaponClass)}`);
+  if (it.traits !== undefined) {
+    const t = requireObject(it.traits, `arms[${k}].traits`);
+    if (t.balanced !== undefined && typeof t.balanced !== "boolean") fail(`arms[${k}].traits.balanced должен быть boolean: ${t.balanced}`);
+  }
+  return it;
+}
+
 /** «Многорукое (Х)»: целое Х ≥ 2 либо отсутствует/`null` (п. 0). */
 function multiArmsOf(traits) {
   const x = traits.multipleArms ?? null;
@@ -53,7 +73,9 @@ function armsOf(c, x) {
   if (x !== null && (!arms || Object.keys(arms).length !== x)) {
     fail(`arms: ключей ${arms ? Object.keys(arms).length : "нет"}, «Многорукое (${x})» — ровно ${x}`);
   }
-  return arms ?? {};
+  const out = {};
+  for (const [k, v] of Object.entries(arms ?? {})) out[k] = v === null ? null : armItemOf(v, k); // Q-268 R5
+  return out;
 }
 
 const ambiOf = (c) => {
@@ -234,6 +256,7 @@ export function seriesTargetCheck(attacks) {
  * @throws {RangeError} `skill` не строка
  */
 export function traitSkillModifiers(ctx = {}) {
+  ctx = requireRecord(ctx, "traitSkillModifiers"); // Q-263 №4 (C-071): null/декорированный массив — RangeError
   const c = creatureOf(ctx.creature, "creature");
   if (!isStr(ctx.skill)) fail(`skill: ${ctx.skill ?? "—"}`);
   const out = [];
@@ -279,6 +302,7 @@ export function phaseShiftGrant(creature) {
  *   ошибка данных, нормализация у вызывающей стороны)
  */
 export function harmAdmission(ctx = {}) {
+  ctx = requireRecord(ctx, "harmAdmission"); // Q-263 №4 (C-071): null/декорированный массив — RangeError
   const attacker = creatureOf(ctx.attacker, "attacker");
   const target = creatureOf(ctx.target, "target");
   if (!ctx.source || typeof ctx.source !== "object" || Array.isArray(ctx.source)) fail("source — объект { psychic, force }");
@@ -334,6 +358,7 @@ export function harmAdmission(ctx = {}) {
  *   boolean; `allHandsOnWeapon` не boolean, когда обязателен (в т. ч. отсутствует)
  */
 export function autostabilized(o = {}) {
+  o = requireRecord(o, "autostabilized"); // Q-263 №4 (C-071): null/декорированный массив — RangeError
   const creature = creatureOf(o.creature, "creature");
   const w = o.weapon;
   if (!w || typeof w !== "object" || Array.isArray(w) || typeof w.id !== "string" || w.id.length === 0) {

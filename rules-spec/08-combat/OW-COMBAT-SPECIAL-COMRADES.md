@@ -5,7 +5,7 @@ status: implemented
 phase: 8
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-228 / повторное ревью 3, PASS на d96ab0cf, 2026-12-08"
 code: [system/module/data/special-comrades.mjs]
-tests: [tests/rules/special-comrades.test.mjs]
+tests: [tests/rules/special-comrades.test.mjs, tests/contracts/special-comrades.contract.test.mjs]
 depends: [OW-COMBAT-ORDERS, OW-COMBAT-DOUBLES-COMRADE, OW-COMBAT-CONTACT, OW-COMBAT-ACTIONS, OW-COMBAT-CIRCUMSTANCES, OW-COMBAT-QUALITY-AREA, OW-COMBAT-QUALITY-ONHIT, OW-COMBAT-EVASION, OW-CORE-AUTO-SUCCESS-FAILURE, OW-CORE-DEGREES]
 keywords: [клипе, гладиус ультра, легко ранен]
 reviewed:
@@ -306,3 +306,4 @@ reviewed:
 - 2026-12-11 — **Код** (B-064, C-066): `system/module/data/special-comrades.mjs` — `checkHealConsistency` вызывает `checkHeal` при заданном `heal`: явный `null`/массив/примитив — `RangeError` во всех трёх функциях (`comradeHit`, `healMedicae`, `healTick`; Q-258 B5); `woundTerm` — `heal` через `optionalObject` (`null`/массив — `RangeError`, отсутствие — первое ранение); `interdictionTrigger` — `testModifiers` через `optionalArray` (`null`/запись — `RangeError`). Тесты B5 (`tests/rules/special-comrades.test.mjs`). Мутация «checkHeal убран из consistency» падает на тесте B5.
 - 2026-12-11 — **Код** (B-064, C-071): `special-comrades.mjs` по Q-263 №3 — `gladiusUltra`: верхний `p` через `requireRecord`, `contact` — запись (`requireObject`; массив-запись — `RangeError`); `interdiction` — то же (общее правило верхних записей); `woundTerm`: `heal.wounds`/`heal.tests` — `undefined` → 0 (первое ранение), явный `null` → `RangeError` (ruling аналитика: `?? 0` формулы — умолчание отсутствующего счётчика). Тесты Q-263 в `tests/rules/special-comrades.test.mjs`.
 - 2026-12-11 — **Код** (B-064, C-072, тестовое закрепление): `tests/rules/special-comrades.test.mjs` (+1 тест, 38) — правило «явный `comrade: null` → `RangeError`, не „товарища нет“» зафиксировано для `comradeHit`; собственный `comradeOf` модуля уже отвергал `null` — код не менялся. Отчёт `rules-spec/digests/2026-12-11-code-b064-followup-C-072.md`.
+- 2026-12-11 — **Код** (B-064, C-075): `special-comrades.mjs` — контрактный фаззер D-148 (`tests/contracts/special-comrades.contract.test.mjs`): `checkComradeBase` — форма товарища п. 0 для функций модуля (`id`, `type`, `temporary`, `servitorKind`, состояния, флаги, `interdiction { spent }`); `comradeHit`/`healMedicae`/`healTick`/`interdictionTrigger` — верхние записи, товарищ — `checkComradeBase`; `newBattle`/`clypeusWS`/`interdictionExpire`/`checkClypeus` — форма товарища. Append `tests/rules/special-comrades.test.mjs` (мутационная защита interdiction: декорированный массив вместо p — RangeError; `contact: []` при долге 'all' — RangeError до `CAPPED`).

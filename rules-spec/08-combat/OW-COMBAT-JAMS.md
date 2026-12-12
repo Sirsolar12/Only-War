@@ -5,7 +5,7 @@ status: implemented
 phase: 4
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-042 / ревью 8, PASS на e289aa2, 2026-12-05"
 code: [system/module/data/jams.mjs]
-tests: [tests/rules/jams.test.mjs]
+tests: [tests/rules/jams.test.mjs, tests/contracts/jams.contract.test.mjs]
 depends: [OW-CORE-DIFFICULTY, OW-CORE-DEGREES, OW-COMBAT-BURST-HITS, OW-COMBAT-ACTIONS, OW-COMBAT-DAMAGE, OW-COMBAT-ARMOUR, OW-COMBAT-HIT-LOCATION, OW-COMBAT-FATIGUE]
 keywords: [осечк, перегрева]
 reviewed:
@@ -614,3 +614,4 @@ reviewed:
 - **D-129** (2026-12-06, пользователь): п. 4 — свободная перезарядка «Знатока стаб-оружия» снимает и длительную (`OW-COMBAT-AMMO` п. 4, кейс 27h). Код этой карточки не меняется.
 - 2026-12-11 — **Код** (B-064, C-067): `system/module/data/jams.mjs` — проход D-146: локальный `optBool` заменён на `optionalBool` из validate.mjs (null/строка/число вместо boolean — `RangeError`, 12 вызовов); `grants` — `optionalObject` (null — `RangeError`, отсутствие — `{}`); `traitChanges` — `optionalArray` (null/запись — `RangeError`); `settings`/`turnState` — `optionalObject`; `ammoSpent`/`pen`/`target.tb` — null — `RangeError`; `target.pieces`/`target.wearer` — `optionalArray`/`optionalObject`. Null-объединения карточки не тронуты (`damage`/`blast`/`integrated`/`explosive`/`powered`/`sprayJamFaces`/`jam`/`cover`). Тесты B-064 в `tests/rules/jams.test.mjs`; 5 мутаций задачи — тесты падают.
 - 2026-12-11 — **Код** (B-064, C-071): `jams.mjs` п. 3 — `weapon.fallbackProfile`: явный `null` — `RangeError` (null ≠ «нет запасного профиля» — отсутствие просто не задаётся), отсутствие — прежнее поведение, массив — `RangeError` (ответ аналитика в отчёте C-067). Тест в `tests/rules/jams.test.mjs`; мутация «вернуть null-толерантность» падает.
+- 2026-12-11 — **Код** (B-064, C-075): `jams.mjs` — контрактный фаззер D-148 (`tests/contracts/jams.contract.test.mjs`) + Q-266 R1: `assertAmmoProfile` — **полный** профиль `{ id, damage, pen, blast, traits[] }`: `pen` и `traits` обязательны (раньше «пропуск если undefined»), `damage` не `undefined` (объект или `null`); `detonationRaw` — `detonation.halve` boolean; `canAttackWith` — `weapon.id` непустая строка; `clearJam` — заданные optional-флаги (`canTouch`, `atJamMoment`, `comradeHears`, `sameSquad`, `testSuccess`) boolean и `comradeDistance` число до сравнений (иначе молча «требование не выполнено»). Фикстура `tests/rules/quality-indirect.test.mjs`: `traits: []` в профиле мины (форма п. 2.5, ожидания не менялись). Тесты: контрактный фаззер 8 функций.

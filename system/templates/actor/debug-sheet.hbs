@@ -45,6 +45,39 @@
     {{/if}}
   </div>
 
+  {{#if isCharacter}}
+  {{!-- OW-DATA-ACTOR п. 3: минимальные поля фазы 1 (temporary судьбы и правила — фазы 2/10) --}}
+  <h3>{{localize "OW.Slice.sheet.characterExtras"}}</h3>
+  <div class="ow-grid">
+    <label>{{localize "OW.Slice.field.experienceTotal"}}<input type="number" name="system.experience.total" value="{{experience.total}}" min="0"></label>
+    <label>{{localize "OW.Slice.field.experienceSpent"}}<input type="number" name="system.experience.spent" value="{{experience.spent}}" min="0"></label>
+    <label>{{localize "OW.Slice.field.fateMax"}}<input type="number" name="system.fate.max" value="{{fate.max}}" min="0" max="5"></label>
+    <label>{{localize "OW.Slice.field.fateValue"}}<input type="number" name="system.fate.value" value="{{fate.value}}" min="0"></label>
+    <label>{{localize "OW.Slice.field.insanity"}}<input type="number" name="system.insanity" value="{{insanity}}" min="0"></label>
+    <label>{{localize "OW.Slice.field.corruption"}}<input type="number" name="system.corruption" value="{{corruption}}" min="0"></label>
+  </div>
+  <fieldset>
+    <legend>{{localize "OW.Slice.field.aptitudes"}}</legend>
+    {{!-- PITFALLS §5: SetField — элемент ядра <multi-checkbox> отдаёт форме массив значений;
+         признак «входит» готовит _prepareContext (помощника contains в v14 нет). --}}
+    <multi-checkbox name="system.aptitudes">
+      {{#each aptitudeChoices as |c|}}
+      <option value="{{c.id}}" {{#if c.checked}}selected{{/if}}>{{c.label}}</option>
+      {{/each}}
+    </multi-checkbox>
+  </fieldset>
+  {{/if}}
+
+  {{#if isNpc}}
+  {{!-- OW-DATA-ACTOR п. 4: ОБ статблока по зонам (D-147); псевдодоспех строит armourPieces() --}}
+  <fieldset>
+    <legend>{{localize "OW.Slice.field.npcArmour"}}</legend>
+    {{#each npcArmour as |z|}}
+    <label>{{z.label}}<input type="number" name="system.armour.{{z.id}}" value="{{z.value}}" min="0"></label>
+    {{/each}}
+  </fieldset>
+  {{/if}}
+
   <h3>{{localize "OW.Slice.sheet.weapons"}}</h3>
   <ul class="ow-items">
     {{#each weapons as |w|}}

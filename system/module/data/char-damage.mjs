@@ -7,7 +7,7 @@
  * порции с последней добавленной; `charSet { permanent }` (`damage = 0`) удаляет все порции.
  */
 
-import { requireObject, requireRecord } from "./validate.mjs";
+import { optionalBool, requireObject, requireRecord } from "./validate.mjs";
 import { characteristicBonus } from "./characteristics.mjs";
 
 const CHARS = new Set(["ws", "bs", "s", "t", "ag", "int", "per", "wp", "fel"]);
@@ -91,12 +91,13 @@ const lockSum = (c) => (c.locks ?? []).reduce((s, l) => s + l.amount, 0);
  */
 export function currentCharValue(c, mods = {}) {
   mods = requireObject(mods, "mods"); // Q-263 №5 (C-071): null/массив — RangeError, отсутствие — {}
-  const { halved = false, setValue = null } = mods;
+  const halved = optionalBool(mods.halved, "mods.halved"); // Q-268 R2: заданный не-boolean — RangeError
+  const { setValue = null } = mods;
   assertCharState(c);
-  if (halved && setValue !== null) throw new RangeError("charHalve вместе с временным charSet — порядок карточкой не задан");
+  if (halved === true && setValue !== null) throw new RangeError("charHalve вместе с временным charSet — порядок карточкой не задан");
   if (setValue !== null) return int(setValue, "charSet.value");
   const v = c.base - c.permLoss - c.damage;
-  return halved ? Math.ceil(v / 2) : v;
+  return halved === true ? Math.ceil(v / 2) : v;
 }
 
 /**
@@ -106,8 +107,8 @@ export function currentCharValue(c, mods = {}) {
  * @param {{base: number, permLoss: number, damage: number}} c
  * @param {object} [mods] см. `currentCharValue`
  */
-export function currentCharBonus(c, mods) {
-  return characteristicBonus(currentCharValue(c, mods));
+export function currentCharBonus(c, mods = {}) {
+  return characteristicBonus(currentCharValue(c, mods)); // явный null/массив — RangeError внутри
 }
 
 /**
@@ -247,8 +248,10 @@ export function applyPermanentCharSet(c, value, condition = null, mods = {}) {
   int(value, "charSet.value");
   if (value > c.base) throw new RangeError(`charSet ${value} больше base ${c.base}`);
   if (condition) {
+    if (!condition || typeof condition !== "object" || Array.isArray(condition)) throw new RangeError(`условие charSet — запись { op, value }: ${String(condition)}`);
     const test = CONDITIONS[condition.op];
     if (!test) throw new RangeError(`условие charSet: ${condition.op}`);
+    if (!Number.isInteger(condition.value)) throw new RangeError(`условие charSet: value должен быть целым: ${String(condition.value)}`);
     if (!test(currentCharValue(c, mods), condition.value)) return { state: c, applied: false };
   }
   // damage = 0 — порции не имеют смысла: удаляются (D-142 «в»; без порций — прежний вид состояния)

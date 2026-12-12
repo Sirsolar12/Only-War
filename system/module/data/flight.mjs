@@ -63,6 +63,7 @@ export function altitudeChange(o = {}) {
   // Q-263 №7 (C-071): верхний аргумент — запись (null/декорированный массив — RangeError)
   o = requireRecord(o, "altitudeChange");
   const { from, to, actionId, actionType, flight = null } = o;
+  if (typeof actionId !== "string" || actionId.length === 0) fail(`actionId должен быть непустой строкой: ${String(actionId)}`);
   altitudeOf(from, "from");
   altitudeOf(to, "to");
   flightOf(flight, "flight");
@@ -92,7 +93,9 @@ export function altitudeChange(o = {}) {
  * @returns {{fell: false} | {fell: true, altitude: 'ground', fallMeters: number, damage: boolean}}
  * @throws {RangeError} высота вне словаря; `highFallMeters` не целое ≥ 25
  */
-export function flightLost({ altitude: alt, highFallMeters } = {}) {
+export function flightLost(o = {}) {
+  o = requireRecord(o, "flightLost"); // Q-263 №7 (C-071): null/декорированный массив — RangeError
+  const { altitude: alt, highFallMeters } = o;
   altitudeOf(alt, "altitude");
   if (alt === "ground") return { fell: false };
   if (alt === "nap") return { fell: true, altitude: "ground", fallMeters: 0, damage: false }; // [Ц6]
@@ -114,7 +117,9 @@ export function flightLost({ altitude: alt, highFallMeters } = {}) {
  * @returns {{fell: false} | {fell: true, altitude: 'ground', fallMeters: number, damage: boolean}}
  * @throws {RangeError} высота вне словаря; `turnActions` не массив id; `highFallMeters` не целое ≥ 25
  */
-export function flightUpkeep({ altitude: alt, turnActions, highFallMeters } = {}) {
+export function flightUpkeep(o = {}) {
+  o = requireRecord(o, "flightUpkeep"); // Q-263 №7 (C-071): null/декорированный массив — RangeError
+  const { altitude: alt, turnActions, highFallMeters } = o;
   altitudeOf(alt, "altitude");
   if (!Array.isArray(turnActions)) fail("turnActions — массив эффективных id выполненных действий хода");
   for (const [i, id] of turnActions.entries()) {
@@ -141,7 +146,9 @@ export function flightUpkeep({ altitude: alt, turnActions, highFallMeters } = {}
  *   | {ok: false, code: 'OUT_OF_REACH'}}
  * @throws {RangeError} высота/`kind` вне словаря; `antiAir`/`gmAllowsHigh` не boolean
  */
-export function altitudeAttack({ attackerAltitude, targetAltitude, kind, antiAir, gmAllowsHigh } = {}) {
+export function altitudeAttack(o = {}) {
+  o = requireRecord(o, "altitudeAttack"); // Q-263 №7 (C-071): null/декорированный массив — RangeError
+  const { attackerAltitude, targetAltitude, kind, antiAir, gmAllowsHigh } = o;
   altitudeOf(attackerAltitude, "attackerAltitude");
   altitudeOf(targetAltitude, "targetAltitude");
   if (kind !== "melee" && kind !== "ranged") fail(`kind: ${kind} (melee | ranged)`);

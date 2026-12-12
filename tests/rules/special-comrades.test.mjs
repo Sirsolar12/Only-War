@@ -443,3 +443,16 @@ test("OW-COMBAT-SPECIAL-COMRADES C-072: comrade null/массив — RangeError
   const r = comradeHit(OGRYN(), {});
   assert.equal(r.comrade.state, "lightlyWounded", "корректный вход — прежнее поведение (огрин: healthy → lightlyWounded)");
 });
+
+// B-064 C-075 (мутационная защита interdiction): форма входа проверяется ДО ранних отказов —
+// декорированный массив вместо p и массив-контакт не «тихо» дают код отказа (CAPPED)
+test("OW-COMBAT-SPECIAL-COMRADES C-075: interdiction — форма p и contact до CAPPED", () => {
+  // декорированный массив вместо верхнего аргумента — RangeError (guard requireRecord)
+  assert.throws(() => interdiction(Object.assign([], { comrade: K(), pcTurn: { actions: [] }, contact: CONTACT, canDeliver: true })),
+    (e) => e instanceof RangeError && e.message.includes("interdiction"), "p-массив — RangeError формы");
+  // массив-контакт + ход под долгом 'all' — RangeError формы контакта до CAPPED
+  assert.throws(() => interdiction({ comrade: K(), pcTurn: { actions: [], actionCaps: [{ source: "surprised", cap: "all" }] }, contact: [], canDeliver: true }),
+    (e) => e instanceof RangeError && e.message.includes("contact"), "contact-массив — RangeError до CAPPED");
+  // прежний путь: корректный контакт с долгом 'all' — отказ CAPPED (не RangeError)
+  assert.equal(interdiction({ comrade: K(), pcTurn: { actions: [], actionCaps: [{ source: "surprised", cap: "all" }] }, contact: CONTACT, canDeliver: true }).code, "CAPPED");
+});

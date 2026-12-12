@@ -10,7 +10,7 @@
  * { tasteOfAsh })` без `neverDie` (п. 3.4).
  */
 
-import { requireObject, requireRecord, requireBool } from "./validate.mjs";
+import { optionalArray, requireObject, requireRecord, requireBool } from "./validate.mjs";
 import { movementRates } from "./movement.mjs";
 import { spendFate } from "./fate.mjs";
 
@@ -83,7 +83,9 @@ export function ripperChargeMove(o = {}) {
  * @returns {{grant: object|null, reason?: "IN_MELEE_REACH"}}
  * @throws {RangeError} `endsInEnemyMeleeReach` не boolean
  */
-export function ripperChargeShot({ endsInEnemyMeleeReach } = {}) {
+export function ripperChargeShot(o = {}) {
+  o = requireRecord(o, "ripperChargeShot"); // Q-263 №2 (C-071): null/декорированный массив — RangeError
+  const { endsInEnemyMeleeReach } = o;
   if (typeof endsInEnemyMeleeReach !== "boolean") fail(`endsInEnemyMeleeReach должен быть boolean: ${endsInEnemyMeleeReach}`);
   if (endsInEnemyMeleeReach) return { grant: null, reason: "IN_MELEE_REACH" }; // [Ц1]: очереди нет
   // Прицел сброшен перемещением (не-свободное действие без подтипа attack, ACTIONS п. 4.2):
@@ -121,6 +123,9 @@ export function fireAdmission(o = {}) {
     if (v !== undefined && typeof v !== "boolean") fail(`attack.${name} должен быть boolean: ${v}`);
   }
   if (!Array.isArray(tgt.immune)) fail(`target.immune должен быть массивом: ${tgt.immune}`);
+  for (const [i, e] of tgt.immune.entries()) {
+    if (typeof e !== "string" || e.length === 0) fail(`target.immune[${i}] должен быть непустой строкой: ${String(e)}`); // Q-268 R5
+  }
   const fiery = atk.flame === true || atk.psychicFire === true;
   return tgt.immune.includes("fire") && fiery ? { admitted: false, reason: "FIRE_IMMUNE" } : { admitted: true, reason: null };
 }
@@ -169,10 +174,14 @@ const ND_CATEGORIES = new Set(["wounds", "fatigue", "stun"]);
  * @throws {RangeError} входы не по контракту
  */
 export function neverDie(o = {}) {
+  o = requireRecord(o, "neverDie"); // Q-268 R1: верхний аргумент — запись (null/декорированный массив — RangeError)
   const { category, inCombat, active, incapacitated, actionCheck, fate, pool, index, thresholds, d10 } = o;
   if (!ND_CATEGORIES.has(category)) fail(`category должна быть wounds, fatigue или stun: ${category}`);
   if (typeof inCombat !== "boolean") fail(`inCombat должен быть boolean: ${inCombat}`);
   if (!Array.isArray(active)) fail(`active должен быть массивом категорий: ${active}`);
+  for (const [i, a] of active.entries()) {
+    if (typeof a !== "string" || a.length === 0) fail(`active[${i}] должен быть непустой строкой: ${String(a)}`); // Q-268 R5
+  }
   if (typeof incapacitated !== "boolean") fail(`incapacitated должен быть boolean: ${incapacitated}`);
   if (inCombat === false) return { ok: false, code: "NOT_IN_COMBAT" };
   if (active.includes(category)) return { ok: false, code: "ALREADY_ACTIVE" }; // одна категория на бой
@@ -180,8 +189,17 @@ export function neverDie(o = {}) {
   const chk = requireObject(actionCheck, "actionCheck"); // Q-263 №2 (C-071): null/массив — RangeError
   requireBool(chk.ok, "actionCheck.ok"); // Q-263 №2 (C-071): ok — boolean результата ACTIONS
   if (chk.ok === false) {
-    return { ok: false, code: chk.errors?.[0]?.code ?? chk.code }; // ревью Q-221 B3, кейс 29
+    // ревью Q-221 B3, кейс 29; Q-268 R5: errors — массив записей { code } результата ACTIONS
+    const errs = optionalArray(chk.errors, "actionCheck.errors");
+    for (const [i, e] of errs.entries()) {
+      if (!e || typeof e !== "object" || Array.isArray(e)) fail(`actionCheck.errors[${i}] — запись { code }`);
+      if (e.code !== undefined && (typeof e.code !== "string" || e.code.length === 0)) fail(`actionCheck.errors[${i}].code должен быть непустой строкой: ${String(e.code)}`);
+    }
+    const code = errs[0]?.code ?? chk.code;
+    if (typeof code !== "string" || code.length === 0) fail("actionCheck: нет кода ошибки результата ACTIONS (errors[0].code или code)");
+    return { ok: false, code };
   }
+  if (index !== undefined && (!Number.isInteger(index) || index < 0)) fail(`index должен быть целым ≥ 0: ${String(index)}`);
   const spent = spendFate(fate, { pool, index, thresholds, d10 }); // ревью Q-221 B4, кейсы 30, 38
   if (spent === null) return { ok: false, code: "NO_FATE" };
   return { ok: true, grant: { kind: "neverDie", category, until: "endOfCombat" }, fate: spent.state, deducted: spent.deducted, rolled: spent.rolled };
@@ -217,6 +235,8 @@ export function quickDrawGrants(o = {}) {
     const it = requireRecord(raw, "items[]"); // Q-263 №2 (C-071): элемент — запись (декорированный массив — RangeError)
     if (typeof it.id !== "string" || it.id.length === 0) fail(`item.id должен быть непустой строкой: ${it?.id}`);
     if (it.oneHanded !== undefined && typeof it.oneHanded !== "boolean") fail(`item.oneHanded должен быть boolean: ${it.oneHanded}`);
+    if (it.mode !== undefined && (typeof it.mode !== "string" || it.mode.length === 0)) fail(`item.mode должен быть непустой строкой: ${String(it.mode)}`); // Q-268 R5
+    if (it.weaponClass !== undefined && (typeof it.weaponClass !== "string" || it.weaponClass.length === 0)) fail(`item.weaponClass должен быть непустой строкой: ${String(it.weaponClass)}`); // Q-268 R5
     if (seen.has(it.id)) fail(`повтор item.id: ${it.id}`);
     seen.add(it.id);
     if (it.weaponClass === "pistol" || it.weaponClass === "basic" || (it.mode === "melee" && it.oneHanded === true)) {

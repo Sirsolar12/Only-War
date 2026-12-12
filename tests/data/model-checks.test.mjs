@@ -52,3 +52,56 @@ test("OW-DATA-ITEM п. 8 (Q-263): верхние аргументы assertItemSy
   assert.throws(() => assertItemSystem("gear", [1]), /должен быть объектом/);
   assert.throws(() => assertItemSystem("gear", "x"), /должен быть объектом/);
 });
+
+/* ───────────── OW-DATA-ACTOR п. 6: assertActorSystem ───────────── */
+
+const { assertActorSystem } = await import("../../system/module/data/model-checks.mjs");
+
+test("OW-DATA-ACTOR п. 6: корректные system character/npc проходят assertActorSystem", () => {
+  assertActorSystem("character", { wounds: { max: 10, damage: 8, crit: 0 }, size: 4, skills: {}, fate: { max: 2, value: 2, temporary: [] }, aptitudes: ["general", "ag"] });
+  assertActorSystem("npc", { wounds: { max: 10, damage: 10, crit: 1 }, size: 10, skills: {}, armour: { body: 3 } });
+});
+
+test("OW-DATA-ACTOR п. 6 (Q-263): верхние аргументы assertActorSystem — отказ", () => {
+  assert.throws(() => assertActorSystem("comrade", {}), /неизвестный тип актёра/); // товарищ — фаза 8 (D-147)
+  assert.throws(() => assertActorSystem("vehicle", {}), /неизвестный тип актёра/); // техника — фаза 12 (D-147)
+  assert.throws(() => assertActorSystem("character", null), /должен быть объектом/);
+  assert.throws(() => assertActorSystem("npc", [1]), /должен быть объектом/);
+});
+
+test("OW-DATA-ACTOR кейс 11: wounds.damage > wounds.max — отказ (D-022); частичные wounds — пропуск", () => {
+  assert.throws(() => assertActorSystem("character", { wounds: { max: 10, damage: 11, crit: 0 } }), RangeError);
+  assertActorSystem("character", {}); // wounds отсутствуют — схеме поля, инвариант не применим
+  assertActorSystem("npc", { wounds: { max: 10, damage: 10, crit: 5 } }); // damage ≤ max, crit любой
+});
+
+test("OW-DATA-ACTOR кейс 24: size вне 1–10 / не целое — отказ (п. 0, D-147)", () => {
+  assert.throws(() => assertActorSystem("character", { size: 0 }), RangeError);
+  assert.throws(() => assertActorSystem("npc", { size: 11 }), RangeError);
+  assert.throws(() => assertActorSystem("npc", { size: 4.5 }), RangeError);
+  assertActorSystem("npc", { size: 1 });
+});
+
+test("OW-DATA-ACTOR п. 6: специализированное умение с рангом на корне — отказ; неизвестное умение — отказ", () => {
+  assert.throws(() => assertActorSystem("character", { skills: { commonLore: { rank: 1, specialities: {} } } }), /ранг на корне специализированного/);
+  assertActorSystem("character", { skills: { commonLore: { rank: 0, specialities: { imperialGuard: { rank: 2 } } } } });
+  assert.throws(() => assertActorSystem("npc", { skills: { notASkill: { rank: 1 } } }), /неизвестное умение/);
+});
+
+test("OW-DATA-ACTOR кейсы 18–19: fate value > max / max > FATE_MAX_LIMIT — отказ (D-027)", () => {
+  assert.throws(() => assertActorSystem("character", { fate: { max: 2, value: 3, temporary: [] } }), /больше fate\.max/);
+  assert.throws(() => assertActorSystem("character", { fate: { max: 6, value: 0, temporary: [] } }), /0…5/);
+  assertActorSystem("character", { fate: { max: 5, value: 5, temporary: [] } });
+});
+
+test("OW-DATA-ACTOR п. 6: fate temporary с burnable !== false — отказ (D-027); не у npc", () => {
+  assert.throws(() => assertActorSystem("character", { fate: { max: 2, value: 1, temporary: [{ source: "x", expires: "scene", burnable: true }] } }), /burnable должен быть false/);
+  assertActorSystem("character", { fate: { max: 2, value: 1, temporary: [{ source: "x", expires: "session", burnable: false }] } });
+  assertActorSystem("npc", { fate: { max: 99 } }); // у npc fate нет — блок пропускается
+});
+
+test("OW-DATA-ACTOR кейс 31: aptitudes с неизвестной склонностью — отказ (элемент не отброшен молча, Q-265)", () => {
+  assert.throws(() => assertActorSystem("character", { aptitudes: ["general", "notAnAptitude"] }), /неизвестная склонность/);
+  assertActorSystem("character", { aptitudes: ["general", "finesse"] });
+  assertActorSystem("npc", { aptitudes: ["notAnAptitude"] }); // у npc aptitudes нет — блок пропускается
+});

@@ -5,7 +5,7 @@ status: implemented
 phase: 8
 verified_by: "независимый проверяющий (Arena Agent Mode), Q-229 / повторное ревью 3, PASS_WITH_NOTES на d96ab0cf, 2026-12-08"
 code: [system/module/data/talents-misc.mjs]
-tests: [tests/rules/talents-misc.test.mjs]
+tests: [tests/rules/talents-misc.test.mjs, tests/contracts/talents-misc.contract.test.mjs]
 depends: [OW-COMBAT-ACTIONS, OW-CORE-MOVEMENT, OW-COMBAT-BURST-HITS, OW-COMBAT-FIRE, OW-COMBAT-QUALITY-ONHIT, OW-COMBAT-QUALITY-AREA, OW-COMBAT-DOUBLES-COMRADE, OW-COMBAT-CREATURE-TRAITS, OW-COMBAT-CRITICAL, OW-COMBAT-CONDITIONS, OW-COMBAT-FATIGUE, OW-CHAR-FATE]
 keywords: [огневой натиск, огневого натиска, несгораем, неубиваем, вкус пепла, быстрое выхватывание]
 reviewed:
@@ -239,3 +239,4 @@ reviewed:
 - 2026-12-10 — **Код** (C-060, B2): тест кейса 13 (`tests/rules/talents-misc.test.mjs`) дополнен `fireAdmission({ target: { immune: ["fire"] }, attack: { psychicFire: "yes" } })` → `RangeError` — регрессионная защита проверки типа второго флага `psychicFire` (п. 2.2, ревью Q-253 B2; мутант без неё проходил 42/42). Код не менялся.
 - 2026-12-11 — **Код** (B-064, C-066): `system/module/data/talents-misc.mjs` — `fireAdmission`: `attack` — необязательная запись (`undefined` → `{}`; явный `null`/массив → `RangeError`), `target` — запись через `requireObject` (массив — `RangeError`); тесты кейса B2 (`tests/rules/talents-misc.test.mjs`). Мутация «requireObject убран» падает на тесте B2.
 - 2026-12-11 — **Код** (B-064, C-071): `talents-misc.mjs` по Q-263 №2 — `fireAdmission`: верхний аргумент через `requireRecord` (null — `RangeError`, не TypeError), `attack` обязателен (отсутствие — `RangeError`; тест C-066, закреплявший допуск, исправлен — решение аналитика); `ripperChargeMove`: верхняя запись, `agilityTest` — запись без массивов (`requireObject`, `success` — boolean); `neverDie`: `actionCheck` — запись, `ok` — boolean; `quickDrawGrants`: верхняя запись, элементы `items[]` — записи. Тесты Q-263 в `tests/rules/talents-misc.test.mjs`; мутация «вернуть умолчание attack» падает.
+- 2026-12-11 — **Код** (B-064, C-075): `talents-misc.mjs` — контрактный фаззер D-148 (`tests/contracts/talents-misc.contract.test.mjs`) + Q-268: `ripperChargeShot` — верхний аргумент запись (Q-263 №2 остаток); `fireAdmission` — элементы `target.immune` непустые строки (R5); `neverDie` — верхняя запись (R1), элементы `active` строки, `actionCheck.errors` — массив записей `{ code }` (код отказа при `ok: false` обязателен), `index` — целое ≥ 0; `quickDrawGrants` — `item.mode`/`item.weaponClass` непустые строки (R5). Тесты: контрактный фаззер 6 функций.

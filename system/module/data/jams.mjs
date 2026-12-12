@@ -66,11 +66,17 @@ function assertDamageProfile(damage, name) {
 function assertAmmoProfile(ammo) {
   if (!ammo || typeof ammo !== "object" || Array.isArray(ammo)) fail("ammoProfile — объект { id, damage, pen, blast, traits[] }");
   if (!isStr(ammo.id)) fail("ammoProfile.id — непустая строка");
-  if (!Object.hasOwn(ammo, "damage") || !Object.hasOwn(ammo, "blast")) fail("ammoProfile: поля damage и blast должны быть заданы (хотя бы null)");
+  // Q-266 R1: полный профиль (OW-COMBAT-JAMS п. 2.5) — все пять полей заданы (damage/blast — хотя бы null,
+  // damage не undefined); отсутствие обязательного поля нельзя трактовать как допустимое (D-146)
+  if (ammo.damage === undefined || !Object.hasOwn(ammo, "damage")
+    || ammo.blast === undefined || !Object.hasOwn(ammo, "blast")
+    || ammo.pen === undefined || ammo.traits === undefined) {
+    fail("ammoProfile — полный профиль { id, damage, pen, blast, traits[] }: все поля заданы (damage/blast — хотя бы null)");
+  }
   if (ammo.damage !== null) assertDamageProfile(ammo.damage, "ammoProfile.damage");
   if (ammo.blast !== null && (!Number.isInteger(ammo.blast) || ammo.blast < 0)) fail(`ammoProfile.blast — рейтинг «Взрыва» или null: ${ammo.blast}`);
-  if (ammo.pen !== undefined) intGte(ammo.pen, "ammoProfile.pen", 0); // п. 0: null — RangeError, отсутствие — прежний пропуск
-  if (ammo.traits !== undefined && (!Array.isArray(ammo.traits) || !ammo.traits.every(isStr))) fail("ammoProfile.traits — массив строк");
+  intGte(ammo.pen, "ammoProfile.pen", 0); // п. 0: null — RangeError
+  if (!Array.isArray(ammo.traits) || !ammo.traits.every(isStr)) fail("ammoProfile.traits — массив строк");
 }
 
 /** Сохранённая осечка на оружии (п. 2, «Долговечное состояние»). */
@@ -369,6 +375,7 @@ export function detonationRaw(detonation, rolled) {
   if (!ammo || typeof ammo !== "object" || Array.isArray(ammo)) fail("detonation.ammo — профиль снаряда");
   if (ammo.damage === undefined || ammo.damage === null) fail("detonationRaw: у профиля снаряда damage: null — бросок урона не делается");
   assertDamageProfile(ammo.damage, "ammo.damage");
+  if (detonation.halve !== undefined && typeof detonation.halve !== "boolean") fail(`detonation.halve должен быть boolean: ${detonation.halve}`);
   intGte(rolled, "rolled", 0);
   return detonation.halve === true ? Math.ceil(rolled / 2) : rolled;
 }
@@ -449,6 +456,7 @@ export function overheatEffect(ctx) {
  */
 export function canAttackWith(weapon, round) {
   if (!weapon || typeof weapon !== "object" || Array.isArray(weapon)) fail("weapon должен быть объектом");
+  if (!isStr(weapon.id)) fail("weapon.id — непустая строка");
   intGte(round, "round", 0);
   const until = weapon.cannotAttackUntilRound;
   if (until !== undefined && (!Number.isInteger(until) || until < 0)) fail(`weapon.cannotAttackUntilRound — целое ≥ 0: ${until}`);
@@ -490,6 +498,13 @@ export function clearJam(ctx) {
   const grants = assertGrants(ctx.grants);
   const turnState = optionalObject(ctx.turnState, "ctx.turnState"); // п. 0: отсутствие → {}, null/массив — RangeError
   for (const k of ["standardTriedThisTurn", "ritualUsedThisRound", "symbolUsedThisSession"]) optionalBool(turnState[k], `turnState.${k}`);
+  // Q-268 R5/фаззер: заданные optional-флаги — boolean (иначе молча «требование не выполнено»)
+  for (const k of ["canTouch", "atJamMoment", "comradeHears", "sameSquad", "testSuccess"]) {
+    if (ctx[k] !== undefined && typeof ctx[k] !== "boolean") fail(`ctx.${k} должен быть boolean: ${String(ctx[k])}`);
+  }
+  if (ctx.comradeDistance !== undefined && (typeof ctx.comradeDistance !== "number" || !Number.isFinite(ctx.comradeDistance))) {
+    fail(`ctx.comradeDistance должен быть числом: ${String(ctx.comradeDistance)}`);
+  }
   const needsTest = method === "standard" || method === "ritual" || method === "symbol";
   if (needsTest && typeof ctx.testSuccess !== "boolean") fail(`testSuccess (boolean) обязателен для метода ${method}`);
   if (method === "order" && typeof ctx.sameSquad !== "boolean") {

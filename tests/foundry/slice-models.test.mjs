@@ -44,8 +44,11 @@ const ArmourData = ITEM_MODELS.armour;
 const CHAR_KEYS = ["biography", "notes", "characteristics", "wounds", "fatigue", "size", "skills"];
 
 test("OW-UI-ATTACK-SLICE модели: ключи схем п. 1 (актёры)", () => {
-  assert.deepEqual(Object.keys(CharacterData.defineSchema()), CHAR_KEYS, "CharacterData");
-  assert.deepEqual(Object.keys(NpcData.defineSchema()), [...CHAR_KEYS, "named"], "NpcData");
+  // Базовые поля среза без изменений; фаза 1 (OW-DATA-ACTOR пп. 2–4): character + опыт/склонности/
+  // судьба/безумие/развращённость, npc + named/броня статблока (D-147)
+  assert.deepEqual(Object.keys(CharacterData.defineSchema()),
+    [...CHAR_KEYS, "experience", "aptitudes", "fate", "insanity", "corruption"], "CharacterData");
+  assert.deepEqual(Object.keys(NpcData.defineSchema()), [...CHAR_KEYS, "named", "armour"], "NpcData");
 });
 
 test("OW-UI-ATTACK-SLICE модели: named есть только у NpcData", () => {
@@ -117,9 +120,9 @@ test("OW-UI-ATTACK-SLICE виды: sliceView NPC — named, фильтр бро�
   assert.deepEqual(v.wounds, { max: 10, damage: 0, crit: 0 }, "wounds — копия");
   assert.deepEqual(v.skills, { dodge: 1, parry: 1 }, "skills — ранги");
   assert.deepEqual(v.armour, [
-    { ap: 4, zones: ["body"], type: "flak", layer: 0 },
-    { ap: 6, zones: ["body", "leftArm"], type: "flak", layer: 1 },
-  ], "armour: только надетые с зонами; повтор body снят");
+    { ap: 4, zones: ["body"], type: "flak", layer: 0, corrosion: {}, erased: [] },
+    { ap: 6, zones: ["body", "leftArm"], type: "flak", layer: 1, corrosion: {}, erased: [] },
+  ], "armour: только надетые с зонами; повтор body снят; форма п. 5.7 (слои перенумерованы, Q-261 B1)");
   assert.deepEqual(v.meleeWeapons, [{ id: "sword", traits: {} }], "meleeWeapons — только class melee");
 });
 

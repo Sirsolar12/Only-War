@@ -7,6 +7,8 @@
  */
 import { requireRecord, requireArray, optionalArray } from "./validate.mjs";
 import { assertRules } from "./rules.mjs";
+import { SKILLS } from "./skills.mjs";
+import { FATE_MAX_LIMIT } from "./fate.mjs";
 
 /** Типы предметов фазы 1 (D-147). @internal */
 const ITEM_TYPES = new Set(["weapon", "armour", "gear", "ammo", "talent", "trait"]);
@@ -43,6 +45,64 @@ export function assertItemSystem(type, system) {
       throw new RangeError(`system.aptitudes: у таланта ровно две склонности, не ${aptitudes.length}`);
     }
     for (const a of aptitudes) {
+      if (!CONFIG.OW.aptitudes[a]) throw new RangeError(`system.aptitudes: неизвестная склонность ${String(a)}`);
+    }
+  }
+}
+
+/** Типы актёров фазы 1 (D-147). @internal */
+const ACTOR_TYPES = new Set(["character", "npc"]);
+
+/**
+ * Инварианты актёра (`OW-DATA-ACTOR` п. 6; D-147):
+ * - `wounds.damage ≤ wounds.max` (D-022: обычный урон 0…max; сверх — `crit`);
+ * - `size` — целое 1–10 (п. 0; страхует схему на пути обновления, кейс 24);
+ * - `skills`: ключи — из `SKILLS`; у специализированного умения ранг на корне — нарушение [Ц5];
+ * - `character`: `fate.value ≤ fate.max`; `fate.max ≤ FATE_MAX_LIMIT` (D-027); каждое
+ *   `fate.temporary[i].burnable === false` (иначе `assertFate` движка бросит при расчёте);
+ *   элементы `aptitudes` — из `CONFIG.OW.aptitudes`.
+ * Вызывается в `validateJoint` модели (создание) и в `OnlyWarActor._preUpdate` на слиянии
+ * `_source.system` и `changes.system` (обновление; Q-262 B2, Q-265).
+ * @rule OW-DATA-ACTOR
+ * @param {string} type тип актёра (`character` | `npc`)
+ * @param {object} system итоговый `system` документа
+ * @returns {void}
+ * @throws {RangeError} неизвестный тип или нарушен инвариант
+ */
+export function assertActorSystem(type, system) {
+  if (!ACTOR_TYPES.has(type)) throw new RangeError(`assertActorSystem: неизвестный тип актёра ${String(type)}`);
+  requireRecord(system, "system");
+  const w = system.wounds;
+  if (w && typeof w === "object" && Number.isInteger(w.max) && Number.isInteger(w.damage) && w.damage > w.max) {
+    throw new RangeError(`system.wounds.damage (${w.damage}) больше wounds.max (${w.max}) — сверх — в crit (D-022)`);
+  }
+  const size = system.size;
+  if (size !== undefined && (!Number.isInteger(size) || size < 1 || size > 10)) {
+    throw new RangeError(`system.size должен быть целым 1–10: ${String(size)}`); // Таблица 5-6 [Ц9], D-147
+  }
+  for (const [id, s] of Object.entries(system.skills ?? {})) {
+    const def = SKILLS[id];
+    if (!def) throw new RangeError(`system.skills: неизвестное умение «${id}» (реестр SKILLS)`);
+    if (def.specialist === true && (s?.rank ?? 0) > 0) {
+      throw new RangeError(`system.skills.${id}: ранг на корне специализированного умения — ранги только в specialities [Ц5]`);
+    }
+  }
+  if (type === "character") {
+    const fate = system.fate;
+    if (fate && typeof fate === "object") {
+      if (fate.max !== undefined && (!Number.isInteger(fate.max) || fate.max > FATE_MAX_LIMIT || fate.max < 0)) {
+        throw new RangeError(`system.fate.max должен быть целым 0…${FATE_MAX_LIMIT} (D-027): ${String(fate.max)}`);
+      }
+      if (Number.isInteger(fate.max) && Number.isInteger(fate.value) && fate.value > fate.max) {
+        throw new RangeError(`system.fate.value (${fate.value}) больше fate.max (${fate.max})`);
+      }
+      for (const [i, t] of (fate.temporary ?? []).entries()) {
+        if (t?.burnable !== false) {
+          throw new RangeError(`system.fate.temporary[${i}].burnable должен быть false — разовые очки не сгорают (D-027)`);
+        }
+      }
+    }
+    for (const a of system.aptitudes ?? []) {
       if (!CONFIG.OW.aptitudes[a]) throw new RangeError(`system.aptitudes: неизвестная склонность ${String(a)}`);
     }
   }

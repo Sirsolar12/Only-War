@@ -88,8 +88,10 @@ test("registerSheet получает классы foundry.documents, не стр
 });
 
 test("схемы моделей строятся", () => {
+  // Фаза 1 (OW-DATA-ACTOR пп. 2–3): базовые поля среза + опыт/склонности/судьба/безумие/развращённость
   assert.deepEqual(Object.keys(CONFIG.Actor.dataModels.character.defineSchema()),
-    ["biography", "notes", "characteristics", "wounds", "fatigue", "size", "skills"]);
+    ["biography", "notes", "characteristics", "wounds", "fatigue", "size", "skills",
+      "experience", "aptitudes", "fate", "insanity", "corruption"]);
   // Фаза 1 (OW-DATA-ITEM п. 2): поля среза + reload, qualities, physical, rules
   assert.deepEqual(Object.keys(CONFIG.Item.dataModels.weapon.defineSchema()),
     ["description", "class", "range", "rof", "damage", "pen", "clip", "jammed",

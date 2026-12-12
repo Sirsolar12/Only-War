@@ -303,9 +303,9 @@ test("кейс 17: раненый ратлинг, «Командование» +
   assert.equal(r.inCover, true); // как под «В укрытие!»
   assert.equal(r.takeCoverFrom, 3);
   assert.equal(giveOrder({ order: FIRE, comrade: r, contact: { distance: 2 }, canDeliver: true }).code, "RATLING_HIDING");
-  const ok = ratlingHiding({ comrade: { id: "r", type: "ratling", state: "wounded" }, commandRoll: 45, commandValue: 40, round: 2 });
+  const ok = ratlingHiding({ comrade: { id: "r", type: "ratling", temporary: false, state: "wounded" }, commandRoll: 45, commandValue: 40, round: 2 });
   assert.equal(ok.hiding, undefined); // тест пройден — без состояния
-  const healthy = ratlingHiding({ comrade: { id: "r", type: "ratling", state: "healthy" }, commandRoll: 55, commandValue: 40, round: 2 });
+  const healthy = ratlingHiding({ comrade: { id: "r", type: "ratling", temporary: false, state: "healthy" }, commandRoll: 55, commandValue: 40, round: 2 });
   assert.equal(healthy.hiding, undefined); // только раненый
 });
 

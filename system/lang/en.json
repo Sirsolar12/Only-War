@@ -735,7 +735,8 @@
         "characteristics": "Characteristics",
         "other": "Wounds, fatigue, size, skills",
         "weapons": "Weapons",
-        "armour": "Armour"
+        "armour": "Armour",
+        "characterExtras": "Phase 1 — character"
       },
       "field": {
         "name": "Name",
@@ -754,7 +755,15 @@
         "parry": "Parry",
         "named": "Important NPC",
         "jammedDebug": "Jammed (debug)",
-        "equipped": "Equipped"
+        "equipped": "Equipped",
+        "experienceTotal": "Experience (total)",
+        "experienceSpent": "Experience (spent)",
+        "fateMax": "Fate (maximum)",
+        "fateValue": "Fate (permanent)",
+        "insanity": "Insanity (phase 10)",
+        "corruption": "Corruption (phase 10)",
+        "aptitudes": "Aptitudes",
+        "npcArmour": "Statblock AP by zone (D-147)"
       },
       "input": {
         "action": "Action",

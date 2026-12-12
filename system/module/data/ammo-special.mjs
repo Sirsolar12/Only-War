@@ -338,6 +338,8 @@ export function vsMachineRaw(raw, p) {
 export function magIsTracer(mag) {
   if (mag === undefined || mag === null) return false;
   if (!isObj(mag)) fail(`mag должен быть объектом магазина или null: ${mag}`);
+  // special — строка или null (магазин без особого боеприпаса, OW-COMBAT-AMMO п. 0)
+  if (mag.special !== undefined && mag.special !== null && typeof mag.special !== "string") fail(`mag.special должен быть строкой или null: ${String(mag.special)}`);
   return mag.special === "tracer";
 }
 
