@@ -339,18 +339,21 @@ test("OW-DATA-ACTOR кейс 26: npc статблок body 3 → псевдод�
   assert.deepEqual(pieces[0], { ap: { body: 3 }, zones: ["body"], type: "other", layer: -1, corrosion: {}, erased: [] });
 });
 
-test("OW-DATA-ACTOR кейс 25: шкуры и флак, оба хранимый layer 0, sort 100/200 → слои 0 и 1; AP body 3, руки 1 (Q-261 B1)", () => {
+test("OW-DATA-ACTOR кейс 25: шкуры и флак, оба хранимый layer 0, Item.sort 100/200 при обратном порядке id → слои 0 и 1; AP body 3, руки 1 (Q-261 B1, Q-271 R2)", () => {
   const items = [
-    armourItem("hides", { locations: ["rightArm", "leftArm", "body"], ap: 1, type: "primitive", layer: 0, sort: 100 }),
-    armourItem("flak", { locations: ["body"], ap: 3, type: "flak", layer: 0, sort: 200 }),
+    // Q-271 R2: sort — документное поле Item (v14), не system; порядок id обратен порядку sort
+    { ...armourItem("a-flak", { locations: ["body"], ap: 3, type: "flak", layer: 0 }), sort: 200 },
+    { ...armourItem("z-hides", { locations: ["rightArm", "leftArm", "body"], ap: 1, type: "primitive", layer: 0 }), sort: 100 },
   ];
   const actor = stubActor("character", charSystem(), items);
   const pieces = actor.armourPieces();
-  assert.deepEqual(pieces.map((p) => p.layer), [0, 1], "одинаковый хранимый слой законен — порядок по sort, затем id");
+  assert.deepEqual(pieces.map((p) => p.type), ["primitive", "flak"], "порядок по Item.sort: z-hides (100) внутренний, a-flak (200) внешний");
+  assert.deepEqual(pieces.map((p) => p.layer), [0, 1], "одинаковый хранимый слой законен — перенумерация 0, 1");
   actor.prepareDerivedData();
   assert.equal(actor.system.armourAP.body, 3);
   assert.equal(actor.system.armourAP.rightArm, 1);
   assert.equal(actor.system.armourAP.leftArm, 1);
+  assert.deepEqual(actor.sliceView().armour.map((p) => p.layer), [0, 1], "слои sliceView().armour — как в armourPieces");
 });
 
 test("OW-DATA-ACTOR п. 5.7: форма доспеха предмета — OW-DATA-ITEM п. 3 (quality, corrosion, erased)", () => {
@@ -425,10 +428,45 @@ test("OW-DATA-ACTOR кейс 30: удаление специализации о�
   assert.ok(!("imperialGuard" in merged.skills.commonLore.specialities), "ключ удалён, а не остался в источнике");
 });
 
+test("OW-DATA-ACTOR (Q-271, C-081): замена вложенного значения оператором '==' — specialities заменяется целиком, а не сливается", async () => {
+  const sys = charSystem();
+  sys.skills.commonLore = { rank: 0, modifier: 0, specialities: {} };
+  sys.skills.commonLore.specialities.imperialGuard = { label: "Имперская Гвардия", rank: 1, modifier: 0 };
+  const actor = stubActor("character", sys);
+  const changes = {
+    system: {
+      skills: {
+        commonLore: { "==specialities": { imperialCult: { label: "Имперский культ", rank: 1, modifier: 0 } } },
+      },
+    },
+  };
+  await actor._preUpdate(changes, {}, null); // не бросает — итог (замена) валиден для модели
+  const merged = mergeObject(actor._source.system, changes.system, { applyOperators: true });
+  assert.deepEqual(merged.skills.commonLore.specialities,
+    { imperialCult: { label: "Имперский культ", rank: 1, modifier: 0 } },
+    "ForcedReplacement: ключ заменён целиком — прежний imperialGuard исчез (слияние сохранило бы его)");
+  // без оператора обычное слияние сохраняло бы прежнюю специализацию — разница форм
+  const plain = mergeObject(actor._source.system, { system: { skills: { commonLore: { specialities: { imperialCult: { label: "Имперский культ", rank: 1, modifier: 0 } } } } } });
+  assert.ok("imperialGuard" in plain.skills.commonLore.specialities, "обычное слияние — imperialGuard остаётся");
+  assert.deepEqual(actor._source.system.skills.commonLore.specialities,
+    { imperialGuard: { label: "Имперская Гвардия", rank: 1, modifier: 0 } }, "_source не изменён (кейс 27)");
+});
+
 test("OW-DATA-ACTOR кейс 31: aptitudes [general, notAnAptitude] при обновлении — отказ (элемент не отброшен молча)", async () => {
   const actor = stubActor("character", charSystem());
   const changes = { system: { aptitudes: ["general", "notAnAptitude"] } };
   await assert.rejects(actor._preUpdate(changes, {}, null), /неизвестная склонность/);
+});
+
+test("OW-DATA-ACTOR (Q-271 R1, C-081): aptitudes — форма листа (массив multi-checkbox) и рантайм-форма SetField (Set) валидны", async () => {
+  // сохранение формы: <multi-checkbox name="system.aptitudes"> отдаёт массив значений — _preUpdate принимает
+  const actor = stubActor("character", charSystem());
+  await actor._preUpdate({ system: { aptitudes: ["general", "ws"] } }, {}, null); // не бросает
+  // рантайм-форма SetField — Set: перебор и проверка реестра работают и на нём
+  assert.doesNotThrow(() => assertActorSystem("character", { ...charSystem(), aptitudes: new Set(["general", "ws"]) }),
+    "Set (рантайм SetField) проходит assertActorSystem");
+  assert.doesNotThrow(() => assertActorSystem("character", { ...charSystem(), aptitudes: ["general", "ws"] }),
+    "массив (форма листа) проходит assertActorSystem");
 });
 
 test("OW-DATA-ACTOR п. 6: npc — aptitudes/fate не проверяются, wounds/skills проверяются", async () => {

@@ -197,6 +197,25 @@ test("OW-UI-ATTACK-SLICE C-064: перезарядка/заклинивание 
   }
 });
 
+test("OW-DATA-ACTOR (Q-271 R1, C-081): aptitudes — настоящий Set в контексте листа; сохранение формы даёт допустимый набор", async () => {
+  const actor = {
+    type: "character",
+    system: {
+      characteristics, wounds: { max: 10, damage: 0, crit: 0 }, fatigue: 0, size: 4,
+      skills: { dodge: { rank: 1 }, parry: { rank: 1 } },
+      aptitudes: new Set(["general", "ws"]), // рантайм-форма SetField (PITFALLS §5)
+    },
+    items: [],
+  };
+  const context = await contextOf(DebugActorSheet, actor);
+  assert.deepEqual(context.aptitudeChoices.filter((c) => c.checked).map((c) => c.id), ["general", "ws"],
+    "отмечены ровно склонности из Set (Set.has, не includes по массиву)");
+  const html = compileTemplate("templates/actor/debug-sheet.hbs")(context);
+  assert.ok(html.includes('<option value="general" selected>'), "general отмечен");
+  assert.ok(html.includes('<option value="ws" selected>'), "ws отмечен");
+  assert.ok(html.includes('<option value="ag" >'), "ag не отмечен");
+});
+
 test("OW-UI-ATTACK-SLICE F-11: перезарядка и заклинивание — только Мастеру (debug-sheet.hbs)", () => {
   const compile = compileTemplate("templates/actor/debug-sheet.hbs");
   const weapon = {

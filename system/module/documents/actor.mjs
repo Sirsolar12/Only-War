@@ -93,7 +93,7 @@ export class OnlyWarActor extends foundry.documents.Actor {
       it.type === "armour" && it.system?.equipped === true
       && Array.isArray(it.system?.locations) && it.system.locations.length > 0);
     items.sort((a, b) => ((a.system.layer ?? 0) - (b.system.layer ?? 0))
-      || ((a.system.sort ?? 0) - (b.system.sort ?? 0))
+      || ((a.sort ?? 0) - (b.sort ?? 0)) // Q-271 R2/C-081: sort — документное поле Item (v14), не system
       || String(a.id ?? "").localeCompare(String(b.id ?? "")));
     const pieces = items.map((it, i) => {
       const sys = it.system;
