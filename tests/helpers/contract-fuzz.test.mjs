@@ -399,3 +399,158 @@ test("модуль: некорректный корректный вызов (н
     /не соответствует JSDoc: параметр «round»/,
   );
 });
+
+/* ───────── D-154 (Q-277): регрессионные самотесты C-090 ─────────
+   Фикстуры с JSDoc живут здесь же: parseModuleParams читает файл с диска. */
+
+/**
+ * @param {undefined} value
+ * @returns {undefined}
+ */
+export function fixtureUndefinedParam(value) {
+  return value;
+}
+
+/**
+ * @param {number} [value]
+ * @returns {number}
+ */
+export function fixtureDrop(value) {
+  // воспроизведение Q-277 2.2: TypeError только при arguments.length === 0
+  if (arguments.length === 0) throw new TypeError("fixtureDrop: без аргумента (по факту обязателен)");
+  if (value !== undefined && typeof value !== "number") throw new RangeError("value — число");
+  return value;
+}
+
+/**
+ * @param {number} [value]
+ * @returns {number}
+ */
+export function fixtureOptionalOk(value) {
+  if (arguments.length > 1) throw new RangeError("лишний аргумент");
+  if (value !== undefined && typeof value !== "number") throw new RangeError("value — число");
+  return value ?? 0;
+}
+
+/**
+ * @param {() => number} rng
+ * @param {number} base
+ * @returns {number}
+ */
+export function fixtureNoValidate(rng, base) {
+  if (typeof rng !== "function") throw new RangeError("rng — функция");
+  if (typeof base !== "number") throw new RangeError("base — число");
+  return base + rng(); // результат не проверяется — колбэк со строкой даёт успех
+}
+
+/**
+ * @param {() => number} rng
+ * @param {number} base
+ * @returns {number}
+ */
+export function fixtureValidates(rng, base) {
+  if (typeof rng !== "function") throw new RangeError("rng — функция");
+  if (typeof base !== "number") throw new RangeError("base — число");
+  const x = rng();
+  if (typeof x !== "number" || !Number.isFinite(x)) throw new RangeError("rng() — конечное число");
+  return base + x;
+}
+
+/**
+ * @param {() => number} rng
+ * @param {boolean} use
+ * @returns {number}
+ */
+export function fixtureNeverCalls(rng, use) {
+  if (typeof rng !== "function") throw new RangeError("rng — функция");
+  if (use !== true && use !== false) throw new RangeError("use — boolean");
+  return use === true ? rng() : 0;
+}
+
+/**
+ * @param {Set<number>} xs
+ * @returns {number}
+ */
+export function fixtureSet(xs) {
+  if (!(xs instanceof Set)) throw new RangeError("xs — Set");
+  return xs.size;
+}
+
+test("D-154 1.4 (модуль): явный undefined у параметра — присутствует, тип обязателен", () => {
+  // на снимке aabda78f: undefined считался отсутствием → «не передан обязательный параметр»
+  assert.doesNotThrow(() => fuzzContract(fixtureUndefinedParam, {
+    name: "fixtureUndefinedParam",
+    module: "tests/helpers/contract-fuzz.test.mjs",
+    calls: [[undefined]],
+  }));
+});
+
+test("D-154 2.1: Set проходит клон и заморозку (старый режим)", () => {
+  const usesSet = (s) => {
+    if (!(s instanceof Set)) throw new RangeError("s — Set");
+    if (!s.has(1)) throw new RangeError("s.has(1)");
+    return s.size;
+  };
+  // на снимке: clone разбивал Set → TypeError/RangeError на корректном вызове
+  assert.doesNotThrow(() => fuzzContract(usesSet, { name: "usesSet", calls: [[new Set([1, 2])]] }));
+  // модификация через Set.prototype.add.call обходит заморозку свойств — ловится сравнением содержимого
+  const sneaky = (s) => {
+    if (!(s instanceof Set)) throw new RangeError("s — Set");
+    Set.prototype.add.call(s, 99);
+    return s.size;
+  };
+  assert.throws(() => fuzzContract(sneaky, { name: "sneaky", calls: [[new Set([1])]] }), /изменил Set/);
+  // собственные add/delete/clear заморожены обёрткой с понятным сообщением
+  const blocked = (s) => {
+    s.add(3);
+    return s.size;
+  };
+  assert.throws(() => fuzzContract(blocked, { name: "blocked", calls: [[new Set([1])]] }), /вход заморожен/);
+});
+
+test("D-154 2.1 (модуль): Set-параметр по JSDoc", () => {
+  // на снимке: clone → {} → «корректный вызов не соответствует JSDoc»
+  assert.doesNotThrow(() => fuzzContract(fixtureSet, {
+    name: "fixtureSet",
+    module: "tests/helpers/contract-fuzz.test.mjs",
+    calls: [[new Set([1, 2])]],
+  }));
+});
+
+test("D-154 2.2 (модуль): вызов без последнего необязательного аргумента", () => {
+  // реализация с умолчанием: успех в пределах JSDoc допустим
+  assert.doesNotThrow(() => fuzzContract(fixtureOptionalOk, {
+    name: "fixtureOptionalOk",
+    module: "tests/helpers/contract-fuzz.test.mjs",
+    calls: [[5]],
+  }));
+  // фикстура с TypeError при arguments.length === 0: мутация обязана поймать нарушение
+  // (на снимке dropArg-мутации не было → fuzzContract проходил)
+  assert.throws(() => fuzzContract(fixtureDrop, {
+    name: "fixtureDrop",
+    module: "tests/helpers/contract-fuzz.test.mjs",
+    calls: [[5]],
+  }), /недопустимый исход.*TypeError/);
+});
+
+test("D-154 2.3 (модуль): колбэк возвращает значение не типа T", () => {
+  // без проверки результата: колбэк вызван, успех → нарушение, нужен RangeError
+  // (на снимке fnReturn-мутации не было → fuzzContract проходил)
+  assert.throws(() => fuzzContract(fixtureNoValidate, {
+    name: "fixtureNoValidate",
+    module: "tests/helpers/contract-fuzz.test.mjs",
+    calls: [[() => 1, 1]],
+  }), /колбэк вызван, ожидался RangeError/);
+  // с проверкой результата: RangeError — штатный исход мутации
+  assert.doesNotThrow(() => fuzzContract(fixtureValidates, {
+    name: "fixtureValidates",
+    module: "tests/helpers/contract-fuzz.test.mjs",
+    calls: [[() => 1, 1]],
+  }));
+  // колбэк не вызывается (ветка use=false) — успех допустим
+  assert.doesNotThrow(() => fuzzContract(fixtureNeverCalls, {
+    name: "fixtureNeverCalls",
+    module: "tests/helpers/contract-fuzz.test.mjs",
+    calls: [[() => 1, false]],
+  }));
+});

@@ -80,6 +80,7 @@ function wrapFunction(fn) {
 /** Глубокая копия: функции оборачиваются (см. `wrapFunction`). */
 function clone(v) {
   if (Array.isArray(v)) return v.map(clone);
+  if (v instanceof Set) return new Set([...v].map(clone)); // Set — до isRecord: коллекция, не запись (D-154 п. 3)
   if (isRecord(v)) {
     const out = {};
     for (const k of Object.keys(v)) out[k] = clone(v[k]);
@@ -89,12 +90,37 @@ function clone(v) {
   return v; // примитивы
 }
 
+/**
+ * Заморозка Set: элементы глубоко замораживаются, собственные `add/delete/clear` блокируются
+ * обёртками, бросающими TypeError (D-154 п. 3): фаззер ловит изменение входа как ошибку теста.
+ * @param {Set<unknown>} s клонированный Set
+ * @returns {Set<unknown>} замороженный Set
+ */
+function freezeSet(s) {
+  for (const m of ["add", "delete", "clear"]) {
+    Object.defineProperty(s, m, {
+      value: function fuzzFrozenSetMethod() {
+        throw new TypeError(`[fuzz] Set.${m}: вход заморожен — изменение входа недопустимо`);
+      },
+      writable: false,
+      configurable: false,
+      enumerable: false,
+    });
+  }
+  Object.freeze(s);
+  return s;
+}
+
 /** Глубокая заморозка входа (функции уже заморожены обёрткой). */
 function deepFreeze(v) {
   if (Array.isArray(v)) {
     for (const x of v) deepFreeze(x);
     Object.freeze(v);
     return v;
+  }
+  if (v instanceof Set) {
+    for (const x of v) deepFreeze(x);
+    return freezeSet(v); // до isRecord: Set проходит isRecord, но это коллекция (D-154 п. 3)
   }
   if (isRecord(v)) {
     for (const k of Object.keys(v)) deepFreeze(v[k]);
@@ -112,6 +138,8 @@ function describe(kind) {
     case "bool": return 'boolean → "yes"';
     case "num": return "число → строка \"1\"";
     case "str": return "строка → число 7";
+    case "dropArg": return "вызов без последнего необязательного аргумента";
+    case "fnReturn": return "колбэк возвращает значение не типа T";
     default: return kind;
   }
 }
@@ -178,6 +206,10 @@ export function listMutations(args) {
  */
 export function mutateArgs(args, mut) {
   const { path, kind } = mut;
+  if (kind === "dropArg") {
+    // D-154 п. 1 (Q-277 2.2): вызов без последнего необязательного аргумента
+    return args.filter((_, i) => i !== Number(path[0]));
+  }
   if (kind === "delete") {
     const parentPath = path.slice(0, -1);
     const key = path[path.length - 1];
@@ -384,6 +416,7 @@ function cleanValue(v, depth = 0) {
   if (typeof v === "function") return "ƒ";
   if (v === null || typeof v !== "object") return v;
   if (depth > 3) return Array.isArray(v) ? "[…]" : "{…}";
+  if (v instanceof Set) return { "#Set": cleanValue([...v], depth + 1) }; // контент Set — для сообщений и сравнения (D-154 п. 3)
   const out = Array.isArray(v) ? [] : {};
   for (const k of Object.keys(v)) out[k] = cleanValue(v[k], depth + 1);
   return out;
@@ -401,6 +434,18 @@ function checkUnchanged(name, ci, frozen, original) {
     }
     if (f === null || typeof f !== "object") {
       assert.deepEqual(f, o, `[fuzz] ${name}: вызов ${ci} изменил вход по пути '${path.join(".")}'`);
+      return;
+    }
+    if (f instanceof Set) {
+      // содержимое Set сравнивается через чистое значение: обёртки add/delete/clear обходят
+      // несобственный вызов (Set.prototype.add.call), заморозка такой путь не блокирует (D-154 п. 3)
+      assert.ok(Object.isFrozen(f), `[fuzz] ${name}: вызов ${ci} вернул незамороженный Set по пути '${path.join(".")}' (заморозка снята?)`);
+      assert.deepEqual(cleanValue([...f]), cleanValue([...o]), `[fuzz] ${name}: вызов ${ci} изменил Set по пути '${path.join(".")}'`);
+      for (const x of f) {
+        if (x !== null && typeof x === "object") {
+          assert.ok(Object.isFrozen(x), `[fuzz] ${name}: вызов ${ci} не заморозил элемент Set по пути '${path.join(".")}'`);
+        }
+      }
       return;
     }
     assert.ok(Object.isFrozen(f), `[fuzz] ${name}: вызов ${ci} вернул незамороженный вход по пути '${path.join(".")}' (заморозка снята?)`);
@@ -460,7 +505,9 @@ function argsMismatch(params, args) {
   const n = Math.max(args.length, params.length);
   for (let i = 0; i < n; i += 1) {
     const p = params[i];
-    const present = i < args.length && args[i] !== undefined;
+    // присутствие — по индексу (D-154 п. 1, Q-277 1.4): аргумент с явным `undefined` передан;
+    // явный `undefined` у необязательного [name] равен отсутствию
+    const present = i < args.length;
     if (p === undefined) {
       if (present) return `аргумент ${i} не описан в JSDoc (недокументированная ветка)`;
       continue;
@@ -469,6 +516,7 @@ function argsMismatch(params, args) {
       if (!p.optional) return `не передан обязательный параметр «${p.name}»`;
       continue;
     }
+    if (args[i] === undefined && p.optional) continue; // [name] без значения = не передан (D-154 п. 1)
     const m = findMismatch(p.type, args[i], [String(i)]);
     if (m) return `параметр «${p.name}»: ${m}`;
   }
@@ -484,6 +532,93 @@ function argsMismatch(params, args) {
  * @param {{collect?: boolean}} [opts] collect — копить нарушения вместо первого броска
  * @returns {{count: number, violations: string[]}}
  */
+/**
+ * Значение «не того типа» для мутации возврата колбэка (D-154 п. 2): первое из кандидатов,
+ * которое `findMismatch(ret)` отвергает. `undefined` — кандидата нет, мутация не генерируется.
+ * @param {object} type возвращаемый тип JSDoc колбэка
+ * @returns {*|undefined} подставленное значение
+ */
+function wrongReturnFor(type) {
+  const candidates = ["fuzz-wrong-return", 7, true, null, {}, []];
+  for (const c of candidates) if (findMismatch(type, c) !== null) return c;
+  return undefined;
+}
+
+/**
+ * Пути к колбэкам D-154 (п. 2): значение аргумента — функция, тип JSDoc — `fn` (в том числе
+ * в union-ветке). Обход — те же ветви, что у findMismatch: объект, массив, запись, union.
+ * @param {Array} params параметры JSDoc
+ * @param {Array} args аргументы вызова
+ * @returns {Array<{path: Array<string>, kind: string, ret: object}>} мутации
+ */
+function collectFnReturnMuts(params, args) {
+  const out = [];
+  const seen = new Set();
+  const walk = (type, value, path) => {
+    if (value === undefined) return;
+    const fnType = type.kind === "fn" ? type
+      : type.kind === "union" ? type.branches.find((b) => b.kind === "fn") : null;
+    if (typeof value === "function") {
+      if (fnType === null) return;
+      const key = path.join(".");
+      if (seen.has(key)) return;
+      if (wrongReturnFor(fnType.ret) === undefined) return;
+      seen.add(key);
+      out.push({ path: [...path], kind: "fnReturn", ret: fnType.ret });
+      return;
+    }
+    switch (type.kind) {
+      case "object":
+        if (isRecord(value)) {
+          for (const f of type.fields) {
+            if (Object.hasOwn(value, f.name)) walk(f.type, value[f.name], [...path, f.name]);
+          }
+        }
+        break;
+      case "array":
+        if (Array.isArray(value) && value.length > 0) walk(type.elem, value[0], [...path, "0"]);
+        break;
+      case "record":
+        if (isRecord(value)) {
+          for (const k of Object.keys(value)) walk(type.value, value[k], [...path, k]);
+        }
+        break;
+      case "union":
+        for (const b of type.branches) walk(b, value, path);
+        break;
+      default:
+        break;
+    }
+  };
+  params.forEach((p, i) => {
+    if (i < args.length) walk(p.type, args[i], [String(i)]);
+  });
+  return out;
+}
+
+/** Замена значения по пути в клоне (мутация fnReturn): родители пересобираются, как в mutateArgs. */
+function replaceAtPath(args, path, value) {
+  const rec = (node, i) => {
+    if (i === path.length - 1) {
+      const seg = path[i];
+      if (Array.isArray(node)) {
+        const c = node.slice();
+        c[seg] = value;
+        return c;
+      }
+      return { ...node, [seg]: value };
+    }
+    const child = rec(node[path[i]], i + 1);
+    if (Array.isArray(node)) {
+      const c = node.slice();
+      c[path[i]] = child;
+      return c;
+    }
+    return { ...node, [path[i]]: child };
+  };
+  return rec(args, 0);
+}
+
 function runModuleMode(fn, spec, opts = {}) {
   const collect = opts.collect === true;
   const { name, calls } = spec;
@@ -536,10 +671,33 @@ function runModuleMode(fn, spec, opts = {}) {
       continue;
     }
     checkUnchanged(name, ci, frozen, args);
-    // 4) мутации: вне JSDoc — только RangeError; в пределах JSDoc — успех или RangeError (D-152)
-    for (const mut of listMutations(args)) {
+    // 4) мутации: вне JSDoc — только RangeError; в пределах JSDoc — успех или RangeError (D-152).
+    //    D-154 (Q-277 2.2/2.3): вызов без последнего необязательного аргумента; подмена
+    //    колбэка на возвращающий значение не типа T — колбэк обязан бросать RangeError,
+    //    если был вызван (TypeError — нарушение всегда)
+    const extraMuts = [];
+    const lastParam = params[params.length - 1];
+    if (lastParam?.optional && args.length === params.length && args.length > 0) {
+      extraMuts.push({ path: [String(args.length - 1)], kind: "dropArg" });
+    }
+    extraMuts.push(...collectFnReturnMuts(params, args));
+    for (const mut of [...listMutations(args), ...extraMuts]) {
       const key = pathKey(mut.path);
-      const mutated = mutateArgs(clone(args), mut);
+      let box = null;
+      let mutated;
+      if (mut.kind === "fnReturn") {
+        const wrong = wrongReturnFor(mut.ret);
+        if (wrong === undefined) continue; // нет кандидата «не того типа» — нечего подменять
+        box = { called: false };
+        const wrongFn = function fuzzWrongReturn() {
+          box.called = true;
+          return wrong;
+        };
+        Object.freeze(wrongFn);
+        mutated = replaceAtPath(clone(args), mut.path, wrongFn);
+      } else {
+        mutated = mutateArgs(clone(args), mut);
+      }
       const inDoc = argsMismatch(params, mutated) === null;
       const frozenMutated = deepFreeze(mutated);
       // null — RangeError; "ok" — успех; иное — недопустимый исход (TypeError и пр.)
@@ -549,6 +707,19 @@ function runModuleMode(fn, spec, opts = {}) {
         outcome = "ok";
       } catch (err) {
         outcome = err instanceof RangeError ? null : `${err.constructor.name}: ${err.message}`;
+      }
+      if (mut.kind === "fnReturn") {
+        if (box.called && outcome !== null) {
+          violate(
+            `[fuzz] ${name}: вызов ${ci}, путь '${key}', мутация «${describe(mut.kind)}» — колбэк вызван, ожидался RangeError (D-154), получено: ${outcome === "ok" ? "успех" : outcome}\n  args: ${JSON.stringify(cleanArgs(mutated))}`,
+          );
+        } else if (!box.called && outcome !== "ok" && outcome !== null) {
+          violate(
+            `[fuzz] ${name}: вызов ${ci}, путь '${key}', мутация «${describe(mut.kind)}» — колбэк не вызван, недопустимый исход: ${outcome}\n  args: ${JSON.stringify(cleanArgs(mutated))}`,
+          );
+        }
+        count += 1;
+        continue;
       }
       if (!inDoc && outcome !== null) {
         violate(

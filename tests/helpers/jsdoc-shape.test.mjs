@@ -238,3 +238,88 @@ test("findMismatch: понятное сообщение с путём", () => {
   assert.match(m, /number/);
   assert.match(m, /"2"/);
 });
+
+/* ───────── D-154 (Q-277): регрессионные самотесты C-090 ─────────
+   Каждый тест падает на снимке aabda78f (код до исправлений) и проходит после. */
+
+test("D-154 1.1: многострочный тип @param накапливается до сбалансированной «}»", () => {
+  const source = `
+/**
+ * @param {{
+ *   id: string,
+ *   count?: number
+ * }} input
+ * @param {number} n
+ */
+export function fake(input, n) {}
+`;
+  const params = parseParamsFromSource(source, "tests/helpers/jsdoc-shape.test.mjs", "fake");
+  assert.equal(params.length, 2, "оба @param разобраны, многострочный не оборвал блок");
+  assert.ok(conforms(params[0].type, { id: "a" }), "многострочный record: только обязательные поля");
+  assert.ok(conforms(params[0].type, { id: "a", count: 2 }), "многострочный record: с необязательным полем");
+  assert.ok(!conforms(params[0].type, { count: 2 }), "нет обязательного id");
+});
+
+test("D-154 1.1: многострочный @typedef (D-154 п. 5: ведущие «*» снимаются)", () => {
+  const source = `
+/** @typedef {{
+ *   id: string
+ * }} Wide */
+/**
+ * @param {Wide} w
+ */
+export function fake(w) {}
+`;
+  const params = parseParamsFromSource(source, "tests/helpers/jsdoc-shape.test.mjs", "fake");
+  assert.ok(conforms(params[0].type, { id: "x" }), "многострочный typedef разобран");
+});
+
+test("D-154 1.2: содержимое сигнатуры (…) => T разбирается — запреты действуют внутри", () => {
+  // воспроизведение Q-277 1.2: запрещённые типы внутри скобок не отвергались
+  assert.throws(() => parse("(any) => number"), /запрещённый тип «any»/);
+  assert.throws(() => parse("(*) => number"), /запрещённый тип «\*»/);
+  assert.throws(() => parse("({}) => number"), /запрещённый тип «\{\}»/);
+  assert.throws(() => parse("(object) => number"), /запрещённый тип «object»/);
+  assert.throws(() => parse("(number, any) => number"), /запрещённый тип «any»/);
+  assert.throws(() => parse("(effect: any) => number"), /запрещённый тип «any»/, "именованный параметр — тоже");
+  assert.throws(() => parse("{ x: (any) => number }"), /запрещённый тип «any»/, "внутри объекта");
+  // корректные формы остаются разбираемыми
+  assert.ok(conforms(parse("() => number"), () => 1));
+  assert.ok(conforms(parse("(…) => boolean"), () => false), "«…» целиком — любые аргументы");
+  assert.ok(conforms(parse("(number) => string"), (x) => String(x)));
+  assert.ok(conforms(parse("(a: number, b: string) => boolean"), () => true), "именованные параметры");
+  assert.throws(() => parse("(number) => void"), /неизвестный тип «void»/, "возвращаемый тип по-прежнему разбирается");
+});
+
+test("D-154 1.3: отрицательные числовые литералы", () => {
+  assert.ok(conforms(parse("-1"), -1), "-1 — валидный литерал");
+  assert.ok(!conforms(parse("-1"), 1), "-1 не принимает 1");
+  assert.ok(conforms(parse("-2.5"), -2.5));
+  assert.ok(conforms(parse("{ n: -3 }"), { n: -3 }), "внутри record");
+  assert.ok(conforms(parse("Array<-5>"), [-5]), "внутри generic");
+});
+
+test("D-154 1.4: поле присутствует по собственному ключу; undefined — значение, не отсутствие", () => {
+  // воспроизведение Q-277 1.4: {value: undefined} не соответствовало {value: undefined}
+  assert.ok(conforms(parse("{ value: undefined }"), { value: undefined }), "собственный ключ с undefined — поле передано");
+  assert.ok(!conforms(parse("{ value: number }"), { value: undefined }), "undefined не соответствует number");
+  assert.ok(!conforms(parse("{ value?: number }"), { value: undefined }), "необязательное поле: тип не включает undefined");
+  assert.ok(conforms(parse("{ value?: number|undefined }"), { value: undefined }), "тип включает undefined");
+  assert.ok(!conforms(parse("{ value: undefined }"), {}), "отсутствие ключа — не то же, что undefined");
+});
+
+test("D-154 5: размеченный union — только поле, необязательное во всех ветках", () => {
+  // воспроизведение Q-277 5: необязательный kind помечал union тегом и {value: 1} отвергался
+  const t = parse("{ kind?: 'a', value: number } | { kind: 'b', label: string }");
+  assert.ok(conforms(t, { value: 1 }), "kind необязателен в первой ветке — обычный union");
+  assert.ok(conforms(t, { kind: "b", label: "x" }), "вторая ветка — по типам");
+  // первый общий литеральный кандидат необязателен — дискриминатором становится более позднее обязательное поле
+  const t2 = parse("{ kind?: 'a', mode: 'x', value: number } | { kind: 'b', mode: 'y', label: string }");
+  assert.ok(conforms(t2, { mode: "x", value: 1 }), "тег по обязательному mode в обеих ветках");
+  assert.ok(!conforms(t2, { mode: "y", value: 1 }), "режим y требует label");
+  // обязательное во всех ветках — тег работает как раньше
+  const t3 = parse("{ kind: 'a', value: number } | { kind: 'b', label: string }");
+  assert.ok(conforms(t3, { kind: "a", value: 1 }));
+  assert.ok(!conforms(t3, { kind: "a" }), "ветка a требует value");
+  assert.ok(!conforms(t3, { kind: "c" }), "тег вне веток");
+});

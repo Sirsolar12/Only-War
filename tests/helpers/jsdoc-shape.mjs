@@ -66,7 +66,8 @@ function collectTypedefTexts(source) {
     if (source[i] !== "{") { idx = at + 1; continue; }
     const close = matchBrace(source, i);
     if (close === -1) { idx = at + 1; continue; }
-    const typeText = source.slice(i + 1, close);
+    // многострочный @typedef: ведущие «*» строк JSDoc-блока снимаются (D-154 п. 5)
+    const typeText = source.slice(i + 1, close).replace(/^\s*\*+\s?/gm, "");
     let j = close + 1;
     while (j < source.length && /\s/.test(source[j])) j += 1;
     const nameMatch = /^[A-Za-z_$][\w$]*/.exec(source.slice(j));
@@ -190,8 +191,9 @@ function parseAtom(state) {
   if (c === "(") return parseFn(state);
   if (c === "'" || c === '"') return parseStringLit(state);
   if (/[0-9]/.test(c)) return parseNumberLit(state);
+  if (c === "-" && /[0-9]/.test(state.s[state.i + 1])) return parseNumberLit(state); // отрицательный литерал (D-154 п. 5)
   if (c === "*") throw fail(state, "запрещённый тип «*» (D-152)");
-  if (c === "…") throw fail(state, "«…» допустимо только внутри (…) => T");
+  if (c === "…") throw fail(state, "«…» допустимо только целиком в (…) => T");
   const ident = /^[A-Za-z_$][\w$]*/.exec(state.s.slice(state.i));
   if (!ident) throw fail(state, `неразбираемый тип: «${state.s.slice(state.i)}»`);
   const word = ident[0];
@@ -236,12 +238,14 @@ function parseRecord(state) {
 }
 
 function parseFn(state) {
-  // (…) => T: содержимое скобок не разбираем (D-152 описывает «…»), но скобки обязаны закрыться
+  // (…) => T: содержимое скобок разбирается по той же грамматике — запреты действуют и там
+  // (D-154 п. 2, Q-277 1.2); «…» целиком и пустой список — любые аргументы (D-152)
+  const start = state.i;
   let depth = 0;
   let quote = null;
-  const start = state.i;
-  for (; state.i < state.s.length; state.i += 1) {
-    const c = state.s[state.i];
+  let innerEnd = -1;
+  for (let j = state.i; j < state.s.length; j += 1) {
+    const c = state.s[j];
     if (quote) {
       if (c === quote) quote = null;
       continue;
@@ -250,16 +254,50 @@ function parseFn(state) {
     if (c === "(") depth += 1;
     else if (c === ")") {
       depth -= 1;
-      if (depth === 0) break;
+      if (depth === 0) { innerEnd = j; break; }
     }
   }
-  if (depth !== 0) throw fail(state, `незакрытая «(» в функции: «${state.s.slice(start)}»`);
-  state.i += 1;
+  if (innerEnd === -1) throw fail(state, `незакрытая «(» в функции: «${state.s.slice(start)}»`);
+  const inner = state.s.slice(state.i + 1, innerEnd);
+  state.i = innerEnd + 1;
+  parseFnParams(inner, state);
   skipWs(state);
   if (!state.s.startsWith("=>", state.i)) throw fail(state, "после (…) ожидается «=>»");
   state.i += 2;
   const ret = parseUnion(state);
   return { kind: "fn", ret };
+}
+
+/**
+ * Параметры сигнатуры `(…)`: пусто, `…` целиком либо список «[имя:] тип» — типы разбираются
+ * той же грамматикой, запрещённые атомы отвергаются и здесь (D-154 п. 2, Q-277 1.2).
+ * @param {string} inner текст между «(» и «)»
+ * @param {object} state состояние разбора (для сообщений и @typedef)
+ * @returns {void}
+ * @throws {JsdocShapeError} запрещённый или неразбираемый тип параметра
+ */
+function parseFnParams(inner, state) {
+  const trimmed = inner.trim();
+  if (trimmed === "" || trimmed === "…") return;
+  for (const raw of splitTopLevel(trimmed)) {
+    let part = raw.trim();
+    if (part === "") throw fail(state, "пустой параметр в сигнатуре (…) => T");
+    const colon = topLevelIndex(part, ":");
+    if (colon !== -1) {
+      const name = part.slice(0, colon).trim();
+      if (!/^[A-Za-z_$][\w$]*$/.test(name)) {
+        throw fail(state, `нераспознанное имя параметра сигнатуры «${name}»`);
+      }
+      part = part.slice(colon + 1).trim();
+      if (part === "") throw fail(state, `после «${name}:» ожидается тип`);
+    }
+    const sub = { s: part, i: 0, ctx: state.ctx, moduleEntry: state.moduleEntry };
+    parseUnion(sub);
+    skipWs(sub);
+    if (sub.i < sub.s.length) {
+      throw fail(sub, `неразбираемый тип параметра: «${part}» (лишнее «${sub.s.slice(sub.i)}»)`);
+    }
+  }
 }
 
 function parseStringLit(state) {
@@ -335,7 +373,10 @@ function detectTaggedUnion(branches) {
   if (allObjects && branches.length >= 2) {
     const firstNames = new Set(branches[0].fields.map((f) => f.name));
     for (const name of firstNames) {
-      if (!branches.every((b) => b.fields.some((f) => f.name === name))) continue;
+      // дискриминатор обязан быть необязательным полем во всех ветках (D-154 п. 4, Q-277 5):
+      // иначе тегировать нельзя — обычный union по типам веток
+      const fields = branches.map((b) => b.fields.find((f) => f.name === name));
+      if (fields.some((f) => f === undefined || f.optional)) continue;
       const litSets = branches.map((b) => {
         const f = b.fields.find((x) => x.name === name);
         return litStrings(f.type);
@@ -436,7 +477,9 @@ export function findMismatch(type, value, path = []) {
     case "object": {
       if (!isRecord(value)) return bad();
       for (const f of type.fields) {
-        const present = Object.hasOwn(value, f.name) && value[f.name] !== undefined;
+        // присутствие поля — только по собственному ключу: `{value: undefined}` — поле передано
+        // (D-154 п. 1, Q-277 1.4); `undefined` проверяется типом ниже
+        const present = Object.hasOwn(value, f.name);
         if (!present) {
           if (f.optional) continue;
           return `${at ? `${at}: ` : ""}нет обязательного поля «${f.name}» (тип ${want})`;
@@ -641,16 +684,25 @@ function parseDocParams(block, ctx) {
   const out = [];
   const body = block.replace(/^\/\*\*/, "").replace(/\*\/$/, "");
   const lines = body.split("\n");
-  for (const rawLine of lines) {
-    const line = rawLine.replace(/^\s*\*+\s?/, "").replace(/^\s+/, "");
+  for (let li = 0; li < lines.length; li += 1) {
+    const line = lines[li].replace(/^\s*\*+\s?/, "").replace(/^\s+/, "");
     const m = /^@param\b/.exec(line);
     if (!m) continue;
-    const rest = line.slice("@param".length).trim();
+    let rest = line.slice("@param".length).trim();
     if (rest[0] !== "{") {
       throw new JsdocShapeError("@param без типа в {…} (D-152 требует тип)", ctx);
     }
-    const close = matchBrace(rest, 0);
-    if (close === -1) throw new JsdocShapeError("незакрытая «{» у типа @param", ctx);
+    // многострочный тип: накапливаем продолжения до сбалансированной «}» (D-154 п. 5, Q-277 1.1);
+    // продолжение — строка JSDoc-блока со снятым ведущим «*»
+    let close = matchBrace(rest, 0);
+    while (close === -1) {
+      li += 1;
+      if (li >= lines.length) {
+        throw new JsdocShapeError("незакрытая «{» у типа @param (конец JSDoc-блока)", ctx);
+      }
+      rest += `\n${lines[li].replace(/^\s*\*+\s?/, "").trim()}`;
+      close = matchBrace(rest, 0);
+    }
     const typeText = rest.slice(1, close);
     const after = rest.slice(close + 1).trim();
     let optional = false;

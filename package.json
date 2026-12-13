@@ -5,7 +5,7 @@
   "description": "Only War (Warhammer 40,000 Roleplay) для Foundry VTT v14: система, правила для ИИ-агентов, хранилища правил",
   "type": "module",
   "engines": {
-    "node": ">=20"
+    "node": ">=22.15"
   },
   "scripts": {
     "lint": "eslint system tools tests && node tools/lint-v14.mjs",

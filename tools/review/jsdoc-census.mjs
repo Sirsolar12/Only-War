@@ -12,7 +12,15 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
-import { registerHooks } from "node:module";
+
+// node:module.registerHooks появился в Node 22.15 (D-154 п. 6): на старой версии —
+// понятная ошибка вместо «property registerHooks is not a function»
+const [nodeMajor, nodeMinor] = process.versions.node.split(".").map(Number);
+if (nodeMajor < 22 || (nodeMajor === 22 && nodeMinor < 15)) {
+  console.error(`jsdoc-census: нужен Node ≥ 22.15 (node:module.registerHooks), текущая версия ${process.version}`);
+  process.exit(1);
+}
+const { registerHooks } = await import("node:module");
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..", "..");
 
