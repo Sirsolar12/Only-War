@@ -30,14 +30,19 @@
  *
  * @param {Function} fn проверяемый экспорт
  * @param {{name: string, calls: Array, optional?: Record<string, string>,
- *   nullable?: Record<string, string>, union?: Record<string, {types: string[], basis: string}>}} spec
+ *   nullable?: Record<string, string>, union?: Record<string, {types: string[], basis: string}>,
+ *   module?: string}} spec
  *   `calls` — корректные вызовы (каждый элемент — массив аргументов либо запись `{ args, … }`);
  *   по каждому экспорту — хотя бы один вызов; в сумме вызовы содержат каждое необязательное поле
  *   и проходят каждую ветку раннего возврата с заполненными необязательными полями (D-148, Q-268 R3–R4).
+ *   `module` — путь к модулю относительно корня репозитория: режим JSDoc (D-152) — ожидания
+ *   мутаций и покрытие строятся по `@param` экспорта; `optional`/`nullable`/`union` (глобальные
+ *   и на вызов) при `module` запрещены — режимы не смешиваются; старый режим без `module` — как раньше.
  * @returns {number} число выполненных мутаций (для отчётов)
  * @throws {Error} понятное сообщение: имя, путь, мутация, что получено; либо ошибка спецификации
  */
 import assert from "node:assert/strict";
+import { parseModuleParams, optionalPaths, typeAtPath, findMismatch, JsdocShapeError } from "./jsdoc-shape.mjs";
 
 /** Виды смены типа (D-150: `union` — только они; `null`/`delete` — отдельные списки). */
 const TYPE_KINDS = new Set(["recordToArray", "arrayToRecord", "bool", "num", "str"]);
@@ -315,6 +320,9 @@ function isExempt(kind, key, optional, nullable, union) {
  * @returns {number} число выполненных мутаций (для отчётов)
  */
 export function fuzzContract(fn, spec) {
+  if (spec !== null && typeof spec === "object" && spec.module !== undefined && spec.module !== null) {
+    return fuzzContractModule(fn, spec);
+  }
   const { name, calls } = spec;
   assert.equal(typeof fn, "function", `[fuzz] ${name}: fn должен быть функцией`);
   assert.ok(Array.isArray(calls) && calls.length > 0, `[fuzz] ${name}: нужен хотя бы один корректный вызов`);
@@ -400,4 +408,197 @@ function checkUnchanged(name, ci, frozen, original) {
     for (const k of keys) walk(f[k], o[k], [...path, k]);
   };
   for (const [i] of frozen.entries()) walk(frozen[i], original[i], [String(i)]);
+}
+
+/* ───────────────────── режим module: ожидания из JSDoc (D-152, C-086) ───────────────────── */
+
+/**
+ * `module` + списки исключений — режимы не смешиваются (D-152): и глобальные, и на вызов
+ * (само наличие ключа в элементе calls — уже смешение, даже с пустой картой).
+ */
+function assertNoExemptions(name, spec) {
+  for (const kind of ["optional", "nullable", "union"]) {
+    if (spec[kind] !== undefined) {
+      throw new Error(
+        `[fuzz] ${name}: spec.${kind} запрещён в режиме module (D-152) — допустимость строится по JSDoc, режимы не смешиваются`,
+      );
+    }
+  }
+  (spec.calls ?? []).forEach((entry, i) => {
+    if (!isRecord(entry)) return;
+    for (const kind of ["optional", "nullable", "union"]) {
+      if (Object.hasOwn(entry, kind)) {
+        throw new Error(
+          `[fuzz] ${name}: вызов ${i}: ${kind} запрещён в режиме module (D-152) — режимы не смешиваются`,
+        );
+      }
+    }
+  });
+}
+
+/** Путь присутствует в вызове (навигация как у структурных путей). */
+function hasCallPath(args, path) {
+  const i = Number(path[0]);
+  if (!Number.isInteger(i) || i < 0 || i >= args.length || args[i] === undefined) return false;
+  let node = args[i];
+  for (let k = 1; k < path.length; k += 1) {
+    const seg = path[k];
+    if (Array.isArray(node)) {
+      if (seg !== "0" || node.length === 0) return false;
+      node = node[0];
+    } else if (isRecord(node)) {
+      if (!Object.hasOwn(node, seg)) return false;
+      node = node[seg];
+    } else return false;
+    if (node === undefined) return false;
+  }
+  return true;
+}
+
+/** Аргументы соответствуют @param; строка-расхождение или null. */
+function argsMismatch(params, args) {
+  const n = Math.max(args.length, params.length);
+  for (let i = 0; i < n; i += 1) {
+    const p = params[i];
+    const present = i < args.length && args[i] !== undefined;
+    if (p === undefined) {
+      if (present) return `аргумент ${i} не описан в JSDoc (недокументированная ветка)`;
+      continue;
+    }
+    if (!present) {
+      if (!p.optional) return `не передан обязательный параметр «${p.name}»`;
+      continue;
+    }
+    const m = findMismatch(p.type, args[i], [String(i)]);
+    if (m) return `параметр «${p.name}»: ${m}`;
+  }
+  return null;
+}
+
+/**
+ * Ядро режима module: документированность путей, покрытие необязательных, корректность
+ * примеров и ожидания мутаций по JSDoc (D-152). В collect-режиме не бросает — возвращает
+ * список нарушений (для переписи census и отчётов).
+ * @param {Function} fn проверяемый экспорт
+ * @param {{name: string, calls: Array, module: string}} spec
+ * @param {{collect?: boolean}} [opts] collect — копить нарушения вместо первого броска
+ * @returns {{count: number, violations: string[]}}
+ */
+function runModuleMode(fn, spec, opts = {}) {
+  const collect = opts.collect === true;
+  const { name, calls } = spec;
+  const violations = [];
+  const violate = (message) => {
+    if (collect) { violations.push(message); return false; }
+    throw new Error(message);
+  };
+  assertNoExemptions(name, spec); // форма спецификации — до разбора JSDoc
+  const normalized = calls.map(normalizeCall);
+  const params = parseModuleParams(spec.module, spec.name);
+  // 1) каждая структурная ветка вызова описана в JSDoc (D-152)
+  for (const [ci, c] of normalized.entries()) {
+    for (const p of collectPaths(c.args)) {
+      if (typeAtPath(params, p.split(".")) === null) {
+        violate(
+          `[fuzz] ${name}: вызов ${ci}, путь '${p}' не описан в JSDoc ${spec.module}:${spec.name} — недокументированная ветка (D-152)`,
+        );
+      }
+    }
+  }
+  // 2) покрытие: каждое необязательное поле/параметр JSDoc встречается хотя бы в одном вызове
+  for (const op of optionalPaths(params)) {
+    const key = op.join(".");
+    if (!normalized.some((c) => hasCallPath(c.args, op))) {
+      violate(
+        `[fuzz] ${name}: необязательное поле/параметр '${key}' из JSDoc ${spec.module}:${spec.name} не встречается ни в одном вызове (D-152)`,
+      );
+    }
+  }
+  let count = 0;
+  for (const [ci, c] of normalized.entries()) {
+    const { args } = c;
+    // 3) корректный пример: форма по JSDoc и без броска, вход не изменён
+    const baseMismatch = argsMismatch(params, args);
+    if (baseMismatch) {
+      violate(
+        `[fuzz] ${name}: корректный вызов ${ci} не соответствует JSDoc: ${baseMismatch}\n  args: ${JSON.stringify(cleanArgs(args))}`,
+      );
+      continue;
+    }
+    const frozen = deepFreeze(clone(args));
+    try {
+      fn(...frozen);
+    } catch (err) {
+      violate(
+        `[fuzz] ${name}: корректный вызов ${ci} бросил ${err.constructor.name}: ${err.message}\n  args: ${JSON.stringify(cleanArgs(args))}`,
+        { cause: err },
+      );
+      continue;
+    }
+    checkUnchanged(name, ci, frozen, args);
+    // 4) мутации: вне JSDoc — только RangeError; в пределах JSDoc — успех или RangeError (D-152)
+    for (const mut of listMutations(args)) {
+      const key = pathKey(mut.path);
+      const mutated = mutateArgs(clone(args), mut);
+      const inDoc = argsMismatch(params, mutated) === null;
+      const frozenMutated = deepFreeze(mutated);
+      // null — RangeError; "ok" — успех; иное — недопустимый исход (TypeError и пр.)
+      let outcome;
+      try {
+        fn(...frozenMutated);
+        outcome = "ok";
+      } catch (err) {
+        outcome = err instanceof RangeError ? null : `${err.constructor.name}: ${err.message}`;
+      }
+      if (!inDoc && outcome !== null) {
+        violate(
+          `[fuzz] ${name}: вызов ${ci}, путь '${key}', мутация «${describe(mut.kind)}» — вне JSDoc ${spec.module}:${spec.name}, ожидался RangeError, получено: ${outcome === "ok" ? "успех" : outcome}\n  args: ${JSON.stringify(cleanArgs(mutated))}`,
+        );
+      } else if (inDoc && outcome !== null && outcome !== "ok") {
+        violate(
+          `[fuzz] ${name}: вызов ${ci}, путь '${key}', мутация «${describe(mut.kind)}» — значение в пределах JSDoc ${spec.module}:${spec.name}, недопустимый исход (ни успех, ни RangeError): ${outcome}\n  args: ${JSON.stringify(cleanArgs(mutated))}`,
+        );
+      }
+      count += 1;
+    }
+  }
+  return { count, violations };
+}
+
+/** Режим module (D-152): первый нарушенный шаг — ошибка с путём и мутацией. */
+function fuzzContractModule(fn, spec) {
+  assert.equal(typeof fn, "function", `[fuzz] ${spec.name}: fn должен быть функцией`);
+  assert.ok(typeof spec.module === "string" && spec.module.length > 0,
+    `[fuzz] ${spec.name}: spec.module — непустой путь к модулю относительно корня репозитория`);
+  assert.ok(Array.isArray(spec.calls) && spec.calls.length > 0,
+    `[fuzz] ${spec.name}: нужен хотя бы один корректный вызов`);
+  const { count } = runModuleMode(fn, spec, { collect: false });
+  return count;
+}
+
+/**
+ * Аудит контракта по JSDoc без бросков (D-152, для переписи census и отчётов C-086).
+ * @param {Function} fn экспорт (для атрибуции)
+ * @param {{name: string, calls: Array, module?: string}} spec спецификация из контракта
+ * @param {string} [modulePath] модуль для JSDoc (по умолчанию spec.module) — старый режим
+ *   аудируется по модулю экспорта
+ * @returns {{parseable: boolean, reason?: string, count: number, violations: string[]}}
+ */
+export function auditJsdocSpec(fn, spec, modulePath) {
+  const module = modulePath ?? spec.module;
+  if (typeof module !== "string" || module.length === 0) {
+    return { parseable: false, reason: "нет пути к модулю для JSDoc", count: 0, violations: [] };
+  }
+  try {
+    // старые списки исключений не участвуют: аудит отвечает на вопрос «что сломалось бы
+    // в режиме module при этом JSDoc» (D-152), поэтому спецификация чистится до module-вида
+    const clean = { name: spec.name, calls: spec.calls ?? [], module };
+    const { count, violations } = runModuleMode(fn, clean, { collect: true });
+    return { parseable: true, count, violations };
+  } catch (err) {
+    if (err instanceof JsdocShapeError) {
+      return { parseable: false, reason: err.message, count: 0, violations: [] };
+    }
+    return { parseable: true, count: 0, violations: [err.message] };
+  }
 }

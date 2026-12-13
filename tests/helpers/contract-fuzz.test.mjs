@@ -308,3 +308,94 @@ test("фаззер: рекурсия — вложенная запись и пе
   const n = fuzzContract(deep, { name: "deep", calls });
   assert.ok(n > 0, `мутаций выполнено: ${n}`);
 });
+
+/* ─────────── режим module: ожидания из JSDoc (D-152, C-086) ─────────── */
+
+import { canAttackWith } from "../../system/module/data/jams.mjs";
+
+/** JSDoc canAttackWith: `{ id: string, cannotAttackUntilRound?: number }`, round: number. */
+const MOD = "system/module/data/jams.mjs";
+const MCALLS = [[{ id: "автоган" }, 3], [{ id: "автоган", cannotAttackUntilRound: 2 }, 3]];
+const ms = (extra = {}) => ({ name: "canAttackWith", module: MOD, calls: MCALLS, ...extra });
+
+test("модуль: корректный вызов по JSDoc проходит и считает мутации", () => {
+  const n = fuzzContract(canAttackWith, ms());
+  assert.ok(n > 0, `мутаций выполнено: ${n}`);
+});
+
+test("модуль: `module` вместе с optional/nullable/union — ошибка (режимы не смешиваются)", () => {
+  for (const kind of ["optional", "nullable", "union"]) {
+    assert.throws(() => fuzzContract(canAttackWith, ms({ [kind]: {} })),
+      new RegExp(`spec\\.${kind} запрещён в режиме module`), kind);
+    assert.throws(
+      () => fuzzContract(canAttackWith, {
+        name: "canAttackWith", module: MOD,
+        calls: [{ args: [{ id: "а" }, 1], [kind]: {} }],
+      }),
+      new RegExp(`${kind} запрещён в режиме module`), `на вызове: ${kind}`,
+    );
+  }
+});
+
+test("модуль (правило a): мутация вне JSDoc без RangeError ловится", () => {
+  // мутант: id-число принимается — вне { id: string } функция обязана ронять RangeError
+  const lax = (w, r) => {
+    if (!w || typeof w !== "object") throw new RangeError("w");
+    if (typeof w.id !== "string" && typeof w.id !== "number") throw new RangeError("id");
+    return true;
+  };
+  assert.throws(() => fuzzContract(lax, ms()), /вне JSDoc .* ожидался RangeError/);
+});
+
+test("модуль (правило b): TypeError вместо RangeError ловится", () => {
+  const t = (w) => {
+    if (typeof w?.id !== "string") throw new TypeError("id — строка");
+    return true;
+  };
+  assert.throws(() => fuzzContract(t, ms()), /TypeError/);
+});
+
+test("модуль (правило c): недокументированная ветка в вызове — ошибка", () => {
+  assert.throws(
+    () => fuzzContract(canAttackWith, { name: "canAttackWith", module: MOD, calls: [[{ id: "а", bogus: 1 }, 1]] }),
+    /путь '0\.bogus' не описан в JSDoc .* недокументированная ветка/,
+  );
+});
+
+test("модуль (правило d): необязательное поле JSDoc без единого вызова — ошибка", () => {
+  assert.throws(
+    () => fuzzContract(canAttackWith, { name: "canAttackWith", module: MOD, calls: [[{ id: "а" }, 1]] }),
+    /'0\.cannotAttackUntilRound' из JSDoc .* не встречается ни в одном вызове/,
+  );
+});
+
+test("модуль (правило e): мутация в пределах JSDoc не требует RangeError", () => {
+  // удаление необязательного cannotAttackUntilRound соответствует JSDoc: успех допустим,
+  // требование RangeError здесь — мутант логики ожиданий, самотест обязан его ловить
+  assert.doesNotThrow(() => fuzzContract(canAttackWith, ms()));
+  // соответствие + RangeError реализации — тоже допустимый исход (например, round убран)
+  const roundRangeError = (w, r) => {
+    if (!w || typeof w !== "object" || Array.isArray(w)) throw new RangeError("w — запись");
+    if (typeof w.id !== "string") throw new RangeError("id");
+    if (w.cannotAttackUntilRound !== undefined && !Number.isInteger(w.cannotAttackUntilRound)) throw new RangeError("until");
+    if (!Number.isInteger(r)) throw new RangeError("round — целое");
+    return true;
+  };
+  assert.doesNotThrow(() => fuzzContract(roundRangeError, ms()));
+});
+
+test("модуль: некорректный корректный вызов (не соответствует JSDoc) — ошибка с параметром", () => {
+  // until во втором вызове — покрытие необязательного поля (D-152), чтобы дойти до базовой проверки
+  const calls = (a, b) => [[a, 1], [b, 1]];
+  assert.throws(
+    () => fuzzContract(canAttackWith, { name: "canAttackWith", module: MOD, calls: calls({ id: 7 }, { id: "а", cannotAttackUntilRound: 1 }) }),
+    /не соответствует JSDoc: параметр «weapon»/,
+  );
+  assert.throws(
+    () => fuzzContract(canAttackWith, {
+      name: "canAttackWith", module: MOD,
+      calls: [[{ id: "а", cannotAttackUntilRound: 1 }, "3"], [{ id: "б", cannotAttackUntilRound: 1 }, 2]],
+    }),
+    /не соответствует JSDoc: параметр «round»/,
+  );
+});
