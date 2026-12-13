@@ -234,6 +234,7 @@ export function pairTargetCheck(ctx) {
   assertAttackSide(first, "first");
   assertAttackSide(second, "second");
   bool(attackerEngaged, "attackerEngaged");
+  if (ctx.hands !== undefined) assertHands(ctx.hands); // D-150/C-082: валидируем структуру рук при наличии
   const mixed = first.mode !== second.mode;
   const bothRanged = first.mode === "ranged" && second.mode === "ranged";
   // 1. допустимость дистанционных атак вовлечённого (ревью 2 — до проверки целей)

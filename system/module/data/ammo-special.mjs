@@ -28,6 +28,7 @@ function assertAmmo(ammo) {
   if (ammo.kind !== "modifier" && ammo.kind !== "profile") fail(`ammo.kind: ${ammo.kind} (modifier | profile)`);
   if (!Array.isArray(ammo.fits) || !ammo.fits.every(isStr)) fail(`ammo.fits — массив тегов оружия: ${ammo.fits}`);
   if (ammo.madeFor !== undefined && !isStr(ammo.madeFor)) fail(`ammo.madeFor: ${ammo.madeFor}`);
+  if (ammo.mods !== undefined && !isObj(ammo.mods)) fail(`ammo.mods: ${ammo.mods} (объект | отсутствует)`);
   return ammo;
 }
 
@@ -139,6 +140,7 @@ export function loadSpecialAmmo(mag, ammoId) {
   if (ammoId !== null && !isStr(ammoId)) fail(`ammoId: ${ammoId} (строка или null)`);
   if (ammoId !== null && !AMMO_CATALOG[ammoId]) fail(`ammoId: ${ammoId} — нет в каталоге`);
   const current = mag.special ?? null;
+  if (current !== null && !isStr(current)) fail(`mag.special: ${current} (строка | null)`);
   if (current !== null && ammoId !== null && current !== ammoId) return { ok: false, code: "ONE_SPECIAL_PER_MAG" }; // [Ц1]
   return { ok: true, mag: { ...mag, special: ammoId } };
 }
@@ -166,6 +168,11 @@ export function applyAmmo(profile, ammo) {
   const m = optionalObject(a.mods, "ammo.mods"); // Q-263 (C-068): null/массив — RangeError, отсутствие — {}
   const p = { ...profile };
   if (!isObj(p.damage) && (m.damageFlat !== undefined || m.damageType !== undefined)) fail("profile.damage — объект { dice, flat, type }");
+  if (isObj(p.damage) && p.damage.dice !== undefined) {
+    if (!isObj(p.damage.dice)) fail("profile.damage.dice — объект { count, sides }");
+    if (!Number.isInteger(p.damage.dice.count) || p.damage.dice.count < 0) fail("profile.damage.dice.count — целое >= 0");
+    if (!Number.isInteger(p.damage.dice.sides) || p.damage.dice.sides < 1) fail("profile.damage.dice.sides — целое >= 1");
+  }
   if (m.damageFlat !== undefined) p.damage = { ...p.damage, flat: (p.damage.flat ?? 0) + m.damageFlat };
   if (m.damageType !== undefined) p.damage = { ...p.damage, type: m.damageType };
   if (m.vsMachine !== undefined) p.vsMachine = (p.vsMachine ?? 0) + m.vsMachine;

@@ -82,6 +82,9 @@ export function rollInitiative(p = {}) {
     roll = Math.max(roll, r2); // [Ц13]
   }
   if (optionalBool(p.fate, "p.fate") === true) roll = 10; // [Ц12]; Q-263 (C-069): не boolean — RangeError
+  optionalBool(p.overload, "p.overload");
+  optionalBool(p.lowGrav, "p.lowGrav");
+  optionalBool(p.highGrav, "p.highGrav");
   const agB = intGE(p.agB, "agB", 0);
   const agBInit = envAdjusted(agB, p); // поправки среды — только к бонусу Ловкости (вывод п. 2)
   const candidates = { ag: agBInit };
@@ -287,7 +290,10 @@ function assertActor2(e, i) {
 export function endOfRound(p = {}) {
   p = optionalObject(p, "endOfRound"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!Array.isArray(p.effects)) fail(`effects должен быть массивом: ${p.effects}`);
-  p.effects.forEach((e, i) => { if (!isObj(e)) fail(`effects[${i}] должен быть объектом { expire?: string, … }`); });
+  p.effects.forEach((e, i) => {
+    if (!isObj(e)) fail(`effects[${i}] должен быть объектом { expire?: string, … }`);
+    if (e.expire !== undefined && e.expire !== null && typeof e.expire !== "string") fail(`effects[${i}].expire: ${e.expire} (string | null | отсутствует)`);
+  });
   const expired = p.effects.filter((e) => e.expire === "endOfRound");
   return { effects: p.effects.filter((e) => e.expire !== "endOfRound"), expired };
 }

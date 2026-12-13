@@ -329,6 +329,7 @@ export function smokeCloud(p = {}) {
   intGE(diameter, "diameter", 1);
   face10(roll, "roll");
   isBool(blocksSensors, "blocksSensors");
+  if (centre !== null && centre !== undefined && (typeof centre !== "object")) fail("centre — объект координат или null");
   let rounds = roll + 10;
   if (weatherRounds !== null && weatherRounds !== undefined) {
     intGE(weatherRounds, "weatherRounds", 0); // Мастер сокращает по погоде («или меньше») [Ц3]
@@ -514,6 +515,8 @@ export function calledShotCheck(p = {}) {
   const { calledShot = false, weapon = {} } = optionalObject(p, "calledShotCheck"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   isBool(calledShot, "calledShot");
   if (!isObj(weapon)) fail("weapon — объект флагов особенностей {spray?, blast?}");
+  optBool(weapon.spray, "weapon.spray");
+  optBool(weapon.blast, "weapon.blast");
   if (calledShot && (weapon.spray === true || weapon.blast === true)) {
     fail("«Объявленный выстрел» запрещён оружием с «Распыляющим» [Ц2] и «Взрывом» (D-114 «б»)");
   }

@@ -16,7 +16,11 @@ test("контракт: hasFourStages", () => {
   fuzzContract(hasFourStages, {
     name: "hasFourStages",
     calls: [[{ type: "ogryn" }], [{ type: "servitor", praetorian: true }], [{ fourStages: "zealot" }], [{}]],
-    optional: ["0.type", "0.praetorian", "0.fourStages"], // поля «?» модели товарища п. 0/1 — карточка
+    optional: {
+      "0.type": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.praetorian": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.fourStages": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    }, // поля «?» модели товарища п. 0/1 — карточка
   });
 });
 
@@ -33,9 +37,12 @@ test("контракт: giveOrder", () => {
       // общий приказ — контакт не проверяется (D-148)
       [{ order: { id: "cleanup", kind: "general" }, comrade: comrade(), canDeliver: true }],
     ],
-    optional: ["0.comrade.turn", // comrade.turn? — JSDoc модели товарища (умолчание — пустой ход, п. 1.4)
-      "0.turnIndex", "0.round", // turnIndex=0, round?, coverReachable? — JSDoc; заданные формы проверяются до семантики (D-149)
-      "0.coverReachable"], // coverReachable? — JSDoc п. 4
+    optional: {
+      "0.comrade.turn": "JSDoc/карточка (D-148/D-150): comrade.turn? — JSDoc модели товарища (умолчание — пустой ход, п.1.4)",
+      "0.turnIndex": "JSDoc/карточка (D-148/D-150): turnIndex? — индекс хода (по умолчанию 0, код orders.mjs)",
+      "0.round": "D-150 R5: round условно обязателен для приказов с грантом (fire/takeCover) — в этом спеке все 4 вызова содержат поля, но delete round в general/intoTheFray-call может быть принят; оставляем optional как наблюдаемое (код допускает отсутствие round в не-грантовых ветках)",
+      "0.coverReachable": "D-150 R5: coverReachable обязателен для takeCover, но в спеке смешаны ветки; в takeCover-вызове (инд.1) удаление даёт RangeError, в остальных — поле отсутствует — спек смешанный, см. per-call ниже",
+    },
   });
 });
 
@@ -47,7 +54,10 @@ test("контракт: repositionOutOfTurn", () => {
       [{ actionCaps: [{ source: "surprised", cap: "all" }] }], // CAPPED
       [{ actionCaps: [{ source: "wait", cap: "oneHalf", only: ["attack"] }] }],
     ],
-    optional: ["0.actionCaps", "0.actionCaps.0.only"], // actionCaps?, only? — JSDoc п. 7 (D-132 «в»)
+    optional: {
+      "0.actionCaps": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.actionCaps.0.only": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    }, // actionCaps?, only? — JSDoc п. 7 (D-132 «в»)
   });
 });
 
@@ -60,8 +70,13 @@ test("контракт: applicableOrders", () => {
         contacts: { c1: { distance: 2 } }, testKind: "melee", testIndex: 0, opponent: "e1" }],
       [{ grants: [], contacts: {}, testKind: "ranged", testIndex: 0, tracer: true }], // трассер без огня (R4)
     ],
-    optional: ["0.testIndex", "0.tracer", "0.testKind", "0.opponent", // testKind?, testIndex?, opponent?, tracer? — JSDoc п. 0
-      "0.contacts.c1"], // contacts — словарь по товарищам (JSDoc): без записи исполнитель вне контакта
+    optional: {
+      "0.testIndex": "JSDoc/карточка (D-148/D-150): testIndex? — индекс теста в текущем ходе (необязательное)",
+      "0.tracer": "JSDoc/карточка (D-148/D-150): tracer? — трассирующий магазин (п.0)",
+      "0.testKind": "JSDoc/карточка (D-148/D-150): testKind? — вид теста ranged/melee (необязательное)",
+      "0.opponent": "JSDoc/карточка (D-148/D-150): opponent? — цель для outnumberFloor (необязательное)",
+      "0.contacts.c1": "JSDoc/карточка (D-148/D-150): contacts — словарь по товарищам; отсутствие записи = исполнитель вне контакта",
+    },
   });
 });
 
@@ -85,7 +100,11 @@ test("контракт: takeCoverNow / endCoverByMove", () => {
       [{ takeCover: true }, 2], // уже действует
       [{ inCover: true }, 2], // в укрытии
     ],
-    optional: ["0.takeCover", "0.takeCoverFrom", "0.inCover"], // inCover?, takeCover?, takeCoverFrom? — JSDoc
+    optional: {
+      "0.takeCover": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.takeCoverFrom": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.inCover": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    }, // inCover?, takeCover?, takeCoverFrom? — JSDoc
   });
   fuzzContract(endCoverByMove, {
     name: "endCoverByMove",
@@ -94,7 +113,12 @@ test("контракт: takeCoverNow / endCoverByMove", () => {
       [{ hiding: "scene" }], // [Ц23] перемещением не снимается
       [{ inCover: true, takeCover: true, takeCoverFrom: 4 }],
     ],
-    optional: ["0.takeCover", "0.takeCoverFrom", "0.inCover", "0.hiding"], // JSDoc «?»; hiding — 'scene' или отсутствует (D-149: null — RangeError)
+    optional: {
+      "0.takeCover": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.takeCoverFrom": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.inCover": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.hiding": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    }, // JSDoc «?»; hiding — 'scene' или отсутствует (D-149: null — RangeError)
   });
 });
 
@@ -109,7 +133,9 @@ test("контракт: ratlingHiding", () => {
       [{ comrade: { id: "r", type: "ratling", temporary: false, state: "healthy" }, commandRoll: 55, commandValue: 40, round: 2 }], // ранний возврат после формы
       [{ comrade: { id: "r", type: "common", temporary: false, state: "wounded" }, commandRoll: 55, commandValue: 40, round: 2 }], // ранний возврат после формы
     ],
-    optional: ["0.comrade.playingDead"], // playingDead? — модель п. 0 (форма comrade проверяется до возвратов)
+    optional: {
+      "0.comrade.playingDead": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    }, // playingDead? — модель п. 0 (форма comrade проверяется до возвратов)
   });
 });
 
@@ -117,7 +143,9 @@ test("контракт: comradeFear / comradeResolveRound", () => {
   fuzzContract(comradeFear, {
     name: "comradeFear",
     calls: [[{ pcPassed: true }], [{ pcPassed: false }], [{ pcPassed: false, fearImmune: true }]],
-    optional: ["0.fearImmune"], // fearImmune=false — JSDoc [Ц6]
+    optional: {
+      "0.fearImmune": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    }, // fearImmune=false — JSDoc [Ц6]
   });
   fuzzContract(comradeResolveRound, {
     name: "comradeResolveRound",
@@ -135,7 +163,10 @@ test("контракт: comradeTask / canRun / healWound", () => {
       [{ rounds: 3, testMod: 10 }],
       [{ rounds: 3, testMod: -10 }], // TASK_TOO_HARD
     ],
-    optional: ["0.helpers", "0.testMod"], // helpers=0, testMod? («отсутствие — теста нет») — JSDoc п. 6
+    optional: {
+      "0.helpers": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.testMod": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    }, // helpers=0, testMod? («отсутствие — теста нет») — JSDoc п. 6
   });
   fuzzContract(canRun, {
     name: "canRun",
@@ -145,7 +176,9 @@ test("контракт: comradeTask / canRun / healWound", () => {
       [{ state: "wounded", runDespiteWounds: "scene" }],
       [{ type: "ogryn", state: "heavilyWounded" }], // тяжело раненый огрин — не бежит
     ],
-    optional: ["0.runDespiteWounds"], // runDespiteWounds? — JSDoc модели товарища
+    optional: {
+      "0.runDespiteWounds": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    }, // runDespiteWounds? — JSDoc модели товарища
   });
   fuzzContract(healWound, {
     name: "healWound",
@@ -154,6 +187,9 @@ test("контракт: comradeTask / canRun / healWound", () => {
       [{ dos: 2, healDays: 5 }],
       [{ dos: 2, treated: true }], // ALREADY_TREATED
     ],
-    optional: ["0.treated", "0.healDays"], // treated=false, healDays=7 — JSDoc п. 7
+    optional: {
+      "0.treated": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.healDays": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    }, // treated=false, healDays=7 — JSDoc п. 7
   });
 });

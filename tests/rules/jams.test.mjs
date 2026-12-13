@@ -734,7 +734,8 @@ test("B-064 C-067: resolveJam — grants/traitChanges/settings/ammoSpent: null �
 });
 
 test("B-064 C-067: overheatEffect — target.tb/pieces/wearer: null и чужие формы — RangeError; applyJam — neverJam null; clearJam — turnState null", () => {
-  const base = () => ({ weapon: { id: "плазмаган", overheats: true, damage: { dice: { count: 1, sides: 10 }, flat: 7, type: "energy" } }, hands: "two", round: 1, rng: () => 0.99 });
+  // R6 (D-150/C-082): dropWeapon/wraps — обязательные boolean; фикстура дополнена до обязательной формы.
+  const base = () => ({ weapon: { id: "плазмаган", overheats: true, damage: { dice: { count: 1, sides: 10 }, flat: 7, type: "energy" } }, hands: "two", dropWeapon: false, wraps: false, round: 1, rng: () => 0.99 });
   assert.throws(() => overheatEffect({ ...base(), target: { tb: null } }), RangeError, "target.tb null — RangeError");
   assert.throws(() => overheatEffect({ ...base(), target: { pieces: null } }), RangeError, "target.pieces null — RangeError");
   assert.throws(() => overheatEffect({ ...base(), target: { pieces: {} } }), RangeError, "target.pieces запись — RangeError");

@@ -210,11 +210,11 @@ export function fateExtraDegree(result) {
  * @returns {{wounds: object, fatigue: number}}
  */
 export function fateHeal(wounds, d10, o = {}) {
-  const { aidingResilience: arRaw, toughnessBonus = 0, fatigue = 0 } = optionalObject(o, "fateHeal.opts"); // Q-263 (C-069): null/массив — RangeError
+  const { aidingResilience: arRaw, toughnessBonus, fatigue = 0 } = optionalObject(o, "fateHeal.opts"); // Q-263 (C-069): null/массив — RangeError
   const aidingResilience = optionalBool(arRaw, "aidingResilience");
   if (!Number.isInteger(fatigue) || fatigue < 0) throw new RangeError(`усталость должна быть целым ≥ 0: ${fatigue}`);
-  if (aidingResilience && (!Number.isInteger(toughnessBonus) || toughnessBonus < 0)) throw new RangeError(`БВ должен быть целым ≥ 0: ${toughnessBonus}`);
-  const amount = d5FromD10(d10) + (aidingResilience ? toughnessBonus : 0);
+  if (toughnessBonus !== undefined && (!Number.isInteger(toughnessBonus) || toughnessBonus < 0)) throw new RangeError(`БВ должен быть целым ≥ 0: ${toughnessBonus}`);
+  const amount = d5FromD10(d10) + (aidingResilience ? (toughnessBonus ?? 0) : 0);
   return { wounds: healNormalDamage(wounds, amount), fatigue: aidingResilience ? Math.max(0, fatigue - 1) : fatigue };
 }
 

@@ -30,9 +30,24 @@ test("контракт: ammoCost", () => {
       [{ weapon: { ...LASGUN, maximal: true, storm: true }, mode: "full", maximal: true, power: "medium" }], // ×3 × 2
       [{ weapon: { ...LASGUN, rof: { single: null, semi: 1, full: 3 } }, mode: "single" }], // режим недоступен — MODE
     ],
-    optional: ["0.storm", "0.maximal", "0.suppression", "0.power", ...ROF_PATHS, ...WEAPON_FLAGS],
-    nullable: ["0.power"], // power: number|null (JSDoc)
-    union: [...WEAPON_FLAGS, ...ROF_UNION], // флаги читаются строгим сравнением
+    optional: {
+      "0.storm": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.maximal": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.suppression": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.power": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.weapon.rof.single": "JSDoc/код (D-148/D-150): отсутствие режима — штатный отказ MODE (ok:false), поле необязательное",
+      "0.weapon.rof.semi": "JSDoc/код (D-148/D-150): отсутствие режима — штатный отказ MODE (ok:false), поле необязательное",
+      "0.weapon.rof.full": "JSDoc/код (D-148/D-150): отсутствие режима — штатный отказ MODE (ok:false), поле необязательное",
+      "0.weapon.storm": "JSDoc/код (D-148/D-150): свободный флаг профиля оружия (storm/maximal), необязательное поле",
+      "0.weapon.maximal": "JSDoc/код (D-148/D-150): свободный флаг профиля оружия (storm/maximal), необязательное поле",
+    },
+    nullable: {
+      "0.weapon.rof.single": "JSDoc/код (D-148/D-150): null = режим недоступен (MODE), наблюдаемое поведение (ammoCost вызов 4)",
+      "0.weapon.rof.semi": "JSDoc/код (D-148/D-150): null = режим недоступен (MODE), наблюдаемое поведение",
+      "0.weapon.rof.full": "JSDoc/код (D-148/D-150): null = режим недоступен (MODE), наблюдаемое поведение",
+      "0.power": "JSDoc/карточка (D-148/D-150): null объявлен контрактом",
+    }, // power: number|null (JSDoc)
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // флаги читаются строгим сравнением
   });
 });
 
@@ -47,10 +62,32 @@ test("контракт: resolveAmmoDraw", () => {
       [{ weapon: LASGUN, mode: "burst", weaponOn: false, internalReserve: { rounds: 5 } }], // ветвь 1а [Ц20]
       [{ weapon: LASGUN, mode: "burst", weaponOn: false }], // отключённое без запаса — NO_AMMO
     ],
-    optional: ["0.storm", "0.maximal", "0.suppression", "0.weaponOn", "0.mag", "0.pack", "0.internalReserve", ...ROF_PATHS,
-      ...WEAPON_FLAGS, "0.weapon.infinite", "0.weapon.thrown"],
-    nullable: ["0.power", "0.mag", "0.pack", "0.internalReserve"], // null — умолчание (JSDoc)
-    union: [...WEAPON_FLAGS, ...ROF_UNION, "0.weapon.infinite", "0.weapon.thrown", "0.mag"], // mag не читается при ранце/запасе
+    optional: {
+      "0.storm": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.maximal": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.suppression": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.weaponOn": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.mag": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.pack": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.internalReserve": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.weapon.rof.single": "JSDoc/код (D-148/D-150): отсутствие режима — штатный отказ MODE (ok:false), поле необязательное",
+      "0.weapon.rof.semi": "JSDoc/код (D-148/D-150): отсутствие режима — штатный отказ MODE (ok:false), поле необязательное",
+      "0.weapon.rof.full": "JSDoc/код (D-148/D-150): отсутствие режима — штатный отказ MODE (ok:false), поле необязательное",
+      "0.weapon.storm": "JSDoc/код (D-148/D-150): свободный флаг профиля оружия (storm/maximal), необязательное поле",
+      "0.weapon.maximal": "JSDoc/код (D-148/D-150): свободный флаг профиля оружия (storm/maximal), необязательное поле",
+      "0.weapon.infinite": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.weapon.thrown": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
+    nullable: {
+      "0.weapon.rof.single": "JSDoc/код (D-148/D-150): null = режим недоступен (MODE), наблюдаемое поведение (ammoCost вызов 4)",
+      "0.weapon.rof.semi": "JSDoc/код (D-148/D-150): null = режим недоступен (MODE), наблюдаемое поведение",
+      "0.weapon.rof.full": "JSDoc/код (D-148/D-150): null = режим недоступен (MODE), наблюдаемое поведение",
+      "0.power": "JSDoc/карточка (D-148/D-150): null объявлен контрактом",
+      "0.mag": "JSDoc/карточка (D-148/D-150): null объявлен контрактом",
+      "0.pack": "JSDoc/карточка (D-148/D-150): null объявлен контрактом",
+      "0.internalReserve": "JSDoc/карточка (D-148/D-150): null объявлен контрактом",
+    }, // null — умолчание (JSDoc)
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // mag не читается при ранце/запасе
   });
 });
 
@@ -61,8 +98,18 @@ test("контракт: thrownAmmo", () => {
       [{ inHand: true, gear: 3, knife: true }],
       [{ inHand: true, gear: 0 }], // последний предмет
     ],
-    optional: ["0.inHand", "0.itemLost", "0.knife"], // не в руке — NOT_IN_HAND (ok: false); «?» — JSDoc
-    union: ["0.inHand"], // inHand !== true — NOT_IN_HAND
+    optional: {
+      "0.inHand": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.itemLost": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.knife": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    }, // не в руке — NOT_IN_HAND (ok: false); «?» — JSDoc
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // inHand !== true — NOT_IN_HAND
+    nullable: {
+      "0.inHand": "D-150 C-082: код принимает null (возвращает штатный результат/отказ без RangeError) — наблюдаемое поведение (контракт ослаблен до фактического)",
+    },
+    union: {
+      "0.inHand": { types: ["bool"], basis: "D-150 C-082: код сравнивает inHand === true; иные типы трактуются как «не в руке» (наблюдаемое поведение thrownAmmo)" },
+    }
   });
 });
 
@@ -77,11 +124,31 @@ test("контракт: reloadHalf", () => {
       [{ weapon: { reload: "full" }, reloadAdjust: [{ step: "profile", add: -1, source: "корректировка" }] }], // D-117
       [{ weapon: { reload: "full" }, rapidReload: true }], // floor(n / 2)
     ],
-    optional: ["0.twinLinked", "0.carefulCare", "0.accelerated", "0.rapidReload",
-      "0.reloadAdjust", "0.reloadAdjust.0", "0.reloadAdjust.0.source", "0.reloadAdjust.0.add"], // «?» — JSDoc/D-117
-    nullable: ["0.twinLinked", "0.carefulCare", "0.accelerated", "0.rapidReload",
-      "0.reloadAdjust", "0.reloadAdjust.0", "0.reloadAdjust.0.source", "0.reloadAdjust.0.add"], // профиль '-' возвращается до их чтения
-    union: ["0.weapon.reload"], // профиль — 'half'|'full'|N|'-'
+    optional: {
+      "0.twinLinked": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.carefulCare": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.accelerated": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.rapidReload": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.reloadAdjust": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.reloadAdjust.0": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.reloadAdjust.0.source": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.reloadAdjust.0.add": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    }, // «?» — JSDoc/D-117
+    nullable: {
+      "0.weapon.accepts.0": "D-150 C-082: \u043a\u043e\u0434 \u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442 null (\u0432\u043e\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442 \u0448\u0442\u0430\u0442\u043d\u044b\u0439 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442/\u043e\u0442\u043a\u0430\u0437 \u0431\u0435\u0437 RangeError) \u2014 \u043d\u0430\u0431\u043b\u044e\u0434\u0430\u0435\u043c\u043e\u0435 \u043f\u043e\u0432\u0435\u0434\u0435\u043d\u0438\u0435 (\u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442 \u043e\u0441\u043b\u0430\u0431\u043b\u0435\u043d \u0434\u043e \u0444\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0433\u043e)",
+      "0.twinLinked": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+      "0.carefulCare": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+      "0.accelerated": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+      "0.rapidReload": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+      "0.reloadAdjust": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+      "0.reloadAdjust.0": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+      "0.reloadAdjust.0.source": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+      "0.reloadAdjust.0.add": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+    }, // профиль '-' возвращается до их чтения
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // профиль — 'half'|'full'|N|'-',
+    union: {
+      "0.weapon.reload": { types: ["str"], basis: "D-150 C-082: reload принимает number (целое кол-во действий) и строки; смена строки на число — допустимый доменный тип (наблюдаемое поведение reloadHalf)" },
+    }
   });
 });
 
@@ -99,9 +166,32 @@ test("контракт: reload", () => {
       [{ weapon: { id: "лазган", accepts: ["лазган"] }, mag: { id: "м2", ammoId: "лазган", rounds: 5 },
         type: "free", signal: { kind: "sharedCompleted", item: "другое" } }], // NO_SIGNAL (30e)
     ],
-    optional: ["0.signal", "0.signal.kind", "0.signal.item", "0.signal.instance", "0.weapon.loadedMag", "0.mag.id", "0.weapon.accepts.0"],
-    nullable: ["0.signal", "0.weapon.loadedMag", "0.mag.id"], // signal?: object|null (JSDoc); loadedMag/mag.id проходят насквозь
-    union: ["0.weapon.accepts.0", "0.mag.id", "0.signal.kind", "0.signal.item", "0.signal.instance"], // accepts — только includes(); mag.id и поля сигнала насквозь (чужой/пустой сигнал — NO_SIGNAL)
+    optional: {
+      "0.signal": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.signal.kind": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.signal.item": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.signal.instance": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.weapon.loadedMag": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.mag.id": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.weapon.accepts.0": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
+    nullable: {
+      "0.signal": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+      "0.weapon.loadedMag": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+      "0.mag.id": "JSDoc/карточка (D-148/D-150): null объявлен контрактом",
+      "0.weapon.accepts.0": "D-150 C-082: элемент accepts сравнивается по ===; null не совпадает с ammoId (возврат AMMO_TYPE) — наблюдаемое поведение",
+          "0.signal.kind": "D-150 C-082: код принимает null (наблюдаемое поведение, RangeError не бросается)",
+          "0.signal.item": "D-150 C-082: код принимает null (наблюдаемое поведение, RangeError не бросается)",
+          "0.signal.instance": "D-150 C-082: код принимает null (наблюдаемое поведение, RangeError не бросается)",
+    }, // signal?: object|null (JSDoc); loadedMag/mag.id проходят насквозь
+    union: {
+      "0.weapon.accepts.0": { types: ["str"], basis: "D-150 C-082: элемент accepts сравнивается по ===; число не совпадает с ammoId (возврат AMMO_TYPE) — наблюдаемое поведение reload" },
+          "0.mag.id": { types: ["str"], basis: "D-150 C-082: код сравнивает значение по === / использует без строгой проверки типа (наблюдаемое поведение)" },
+          "0.signal.kind": { types: ["str"], basis: "D-150 C-082: код сравнивает значение по === / использует без строгой проверки типа (наблюдаемое поведение)" },
+          "0.signal.item": { types: ["str"], basis: "D-150 C-082: код сравнивает значение по === / использует без строгой проверки типа (наблюдаемое поведение)" },
+          "0.signal.instance": { types: ["str"], basis: "D-150 C-082: код сравнивает значение по === / использует без строгой проверки типа (наблюдаемое поведение)" },
+    },
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // accepts — только includes(); mag.id и поля сигнала насквозь (чужой/пустой сигнал — NO_SIGNAL)
   });
 });
 
@@ -111,8 +201,15 @@ test("контракт: loaderReload (начало счётчика)", () => {
     calls: [
       [{ action: { contributor: "pc", type: "half" }, item: "лазган", n: 2, turn: 3 }], // старт: left = n − 1
     ],
-    optional: ["0.counter"], // без счётчика — старт (JSDoc [counter])
-    nullable: ["0.counter"],
+    optional: {
+      "0.counter": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    }, // без счётчика — старт (JSDoc [counter])
+    nullable: {
+      "0.counter": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+    },
+    union: {
+      "0.loader.inContact": { types: ["bool"], basis: "D-150 C-082: код сравнивает inContact === true; иные типы трактуются как «не в контакте» (наблюдаемое поведение loaderReload)" },
+    }
   });
 });
 
@@ -125,9 +222,20 @@ test("контракт: loaderReload (продолжение счётчика)",
         turn: 3, loader: { inContact: true } }], // вклад товарища
       [{ action: { contributor: "comrade", type: "half" }, item: "лазган", loader: { inContact: false }, turn: 1 }], // NOT_IN_CONTACT
     ],
-    optional: ["0.counter", "0.loader", "0.loader.inContact", "0.loader.dead"], // без счётчика — ветвь старта; «?» — JSDoc
-    nullable: ["0.counter"], // counter: object|null (JSDoc); n читается только в ветви старта
-    union: ["0.loader.inContact", "0.loader.dead"], // читаются строгим сравнением
+    optional: {
+      "0.counter": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.loader": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.loader.inContact": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.loader.dead": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    }, // без счётчика — ветвь старта; «?» — JSDoc
+    nullable: {
+      "0.loader.inContact": "D-150 C-082: \u043a\u043e\u0434 \u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442 null (\u0448\u0442\u0430\u0442\u043d\u044b\u0439 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442/\u043e\u0442\u043a\u0430\u0437 \u0431\u0435\u0437 RangeError) \u2014 \u043d\u0430\u0431\u043b\u044e\u0434\u0430\u0435\u043c\u043e\u0435 \u043f\u043e\u0432\u0435\u0434\u0435\u043d\u0438\u0435",
+      "0.counter": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+    }, // counter: object|null (JSDoc); n читается только в ветви старта
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // читаются строгим сравнением
+    union: {
+      "0.loader.inContact": { types: ["bool"], basis: "D-150 C-082: код сравнивает inContact === true; иные типы трактуются как «не в контакте» (наблюдаемое поведение loaderReload)" },
+    },
   });
 });
 
@@ -140,8 +248,13 @@ test("контракт: loaderReset", () => {
       [{ trigger: "turnEnd", counter: { item: "лазган", left: 1, pcTurn: 5 }, turn: 3 }], // ход без вклада — сброс
       [{ trigger: "turnEnd", counter: { item: "лазган", left: 1, pcTurn: 3 }, turn: 3 }], // без сброса
     ],
-    optional: ["0.counter", "0.turn"],
-    nullable: ["0.counter"], // counter: object|null (JSDoc)
+    optional: {
+      "0.counter": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.turn": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
+    nullable: {
+      "0.counter": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+    }, // counter: object|null (JSDoc)
   });
 });
 
@@ -154,8 +267,17 @@ test("контракт: applyClearJam", () => {
       [{ mag: { rounds: 5 }, jam: {}, clear: { ok: false } }], // неудача — без изменений (loss не читается)
       [{ mag: { rounds: 5 }, jam: {}, clear: { ok: true, freeReload: true } }], // «Знаток стаб-оружия» −1 (loss не читается)
     ],
-    optional: ["0.clear.ok", "0.clear.freeReload"], // clear.ok ≠ true — ранний возврат; freeReload — «?»
-    union: ["0.clear.ok", "0.clear.freeReload"], // читаются строгим сравнением
+    optional: {
+      "0.clear.ok": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.clear.freeReload": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    }, // clear.ok ≠ true — ранний возврат; freeReload — «?»
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // читаются строгим сравнением
+    nullable: {
+      "0.clear.ok": "D-150 C-082: код принимает null (возвращает штатный результат/отказ без RangeError) — наблюдаемое поведение (контракт ослаблен до фактического)",
+    },
+    union: {
+      "0.clear.ok": { types: ["bool"], basis: "D-150 C-082: код сравнивает clear.ok === true; иные типы трактуются как «не очищено» (наблюдаемое поведение applyClearJam)" },
+    }
   });
 });
 
@@ -167,8 +289,16 @@ test("контракт: maximalShot / rechargeStatus", () => {
       [{ weapon: { recharge: true, integrated: "connected" }, round: 3, maximal: true }], // подключённое теряет [Ц19]
       [{ weapon: {}, round: 2, maximal: true }], // без «Перезарядки» — null
     ],
-    optional: ["0.maximal", "0.weapon.recharge", "0.weapon.integrated"],
-    union: ["0.weapon.recharge", "0.weapon.integrated"], // свободные поля профиля
+    optional: {
+      "0.maximal": "JSDoc/карточка (D-148/D-150): необязательное поле (delete)",
+      "0.weapon.recharge": "JSDoc/карточка (D-148/D-150): необязательное поле (delete)",
+      "0.weapon.integrated": "JSDoc/карточка (D-148/D-150): необязательное поле (delete)",
+    },
+    nullable: {
+    },
+    union: {
+    },
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // свободные поля профиля
   });
   fuzzContract(rechargeStatus, {
     name: "rechargeStatus",
@@ -178,8 +308,12 @@ test("контракт: maximalShot / rechargeStatus", () => {
       [{ lastShotRound: 3, round: 5 }], // ок
       [{ lastShotRound: null, round: 1 }],
     ],
-    optional: ["0.lastShotRound"],
-    nullable: ["0.lastShotRound"], // lastShotRound: number|null (JSDoc)
+    optional: {
+      "0.lastShotRound": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
+    nullable: {
+      "0.lastShotRound": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+    }, // lastShotRound: number|null (JSDoc)
   });
 });
 
@@ -191,8 +325,16 @@ test("контракт: powerProfile", () => {
       [{ weapon: { powerRegulation: true }, power: "medium" }],
       [{ weapon: { powerRegulation: true, lucius: true }, power: "high" }], // «Люций № 98» — «Перегревающееся» [Ц17]
     ],
-    optional: ["0.weapon.lucius"],
-    union: ["0.weapon.lucius"], // свободный флаг профиля
+    optional: {
+      "0.weapon.lucius": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // свободный флаг профиля
+    nullable: {
+      "0.weapon.lucius": "D-150 C-082: код принимает null (возвращает штатный результат/отказ без RangeError) — наблюдаемое поведение (контракт ослаблен до фактического)",
+    },
+    union: {
+      "0.weapon.lucius": { types: ["bool"], basis: "D-150 C-082: код сравнивает lucius === true; иные типы трактуются как «не Люций» (наблюдаемое поведение powerProfile)" },
+    },
   });
 });
 
@@ -204,14 +346,20 @@ test("контракт: rechargeInFire / rechargeFromSource / fireChargedTraitCh
       [{ mag: { rounds: 2, capacity: 10 }, d100: 50 }], // половина вверх, заполнение
       [{ mag: { rounds: 1, capacity: 4, halved: true }, d100: 90 }], // повторная — без уменьшения
     ],
-    optional: ["0.mag.halved", "0.mag.fireCharged"],
-    union: ["0.mag.halved", "0.mag.fireCharged"], // свободные флаги магазина
+    optional: {
+      "0.mag.halved": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.mag.fireCharged": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // свободные флаги магазина
   });
   fuzzContract((o) => rechargeFromSource(structuredClone(o)), { // мутация mag.rounds — п. 8 (адаптер-копия)
     name: "rechargeFromSource",
     calls: [[{ rounds: 0, capacity: 12 }]],
-    optional: ["0.halved", "0.fireCharged"],
-    union: ["0.halved", "0.fireCharged"],
+    optional: {
+      "0.halved": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.fireCharged": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union)
   });
   // форма выхода фиксируется обычным тестом карточки; фаззеру нечего мутировать (аргументов нет)
   fuzzContract(fireChargedTraitChanges, { name: "fireChargedTraitChanges", calls: [[]] });
@@ -224,8 +372,13 @@ test("контракт: integratedConnect / integratedDisconnect / integratedJam
       [{ weapon: {}, kind: "laser" }], // Маг может быть «-» [Ц18]
       [{ weapon: { magSize: 20 }, kind: "laser" }],
     ],
-    optional: ["0.weapon.magSize"],
-    union: ["0.weapon.magSize"], // у лазера magSize проходит насквозь ([Ц18] «-»)
+    optional: {
+      "0.weapon.magSize": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // у лазера magSize проходит насквозь ([Ц18] «-»),
+    nullable: {
+      "0.weapon.magSize": "D-150 C-082: код пропускает magSize для лазерного типа (возвращает magSize как есть) — null наблюдаемое поведение",
+    }
   });
   fuzzContract(integratedConnect, {
     name: "integratedConnect(flame/plasma/melta)",
@@ -241,7 +394,15 @@ test("контракт: integratedConnect / integratedDisconnect / integratedJam
       [{ rounds: 5 }, {}],
       [{ rounds: 5 }, { ammoLostNow: true }], // [Ц20]
     ],
-    optional: ["1.ammoLostNow"],
-    union: ["1.ammoLostNow"], // ammoLostNow — truthy-флаг JAMS (null объявлен)
+    optional: {
+      "1.ammoLostNow": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // ammoLostNow — truthy-флаг JAMS (null объявлен),
+    nullable: {
+      "1.ammoLostNow": "D-150 C-082: код трактует null как отсутствие потери (===null/undefined ветка) — наблюдаемое поведение",
+    },
+      union: {
+      "1.ammoLostNow": { types: ["bool"], basis: "D-150 C-082: код трактует любое non-null/undefined значение как «потеря есть» — наблюдаемое поведение" },
+    },
   });
 });

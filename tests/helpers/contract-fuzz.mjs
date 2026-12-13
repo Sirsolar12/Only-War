@@ -1,5 +1,5 @@
 /**
- * Контрактный фаззер B-064 (D-148): по корректному примеру вызова экспорта сам порождает
+ * Контрактный фаззер B-064 (D-148/D-150): по корректному примеру вызова экспорта сам порождает
  * неверные формы входа и требует `RangeError` (не `TypeError`, не успех).
  *
  * Мутации (ровно по D-148):
@@ -7,23 +7,34 @@
  *   аргументы): `null`; запись → декорированный массив `Object.assign([], v)`; массив → запись;
  *   boolean → `"yes"`; число → строка `"1"`; строка → число `7`;
  * - удаление каждого ключа записи — отказ, кроме путей из `optional` (поля с `[p.x]` в JSDoc
- *   или «необязательно» в карточке);
- * - исключения — явные списки `nullable` (поле объявляет `null`) и `union` (несколько типов):
- *   `nullable` освобождает только подстановку `null`, `union` — все подстановки типов на пути
- *   (внутрь значения рекурсия продолжается); `optional` освобождает только удаление.
+ *   или «необязательно» в карточке).
  *
- * Каждый корректный вызов выполняется на глубоко замороженной копии входа: изменение входа
- * (strict-mode присваивание/`push` в замороженный объект) бросает `TypeError` и роняет тест.
- * Путь — строка вида `0.attack.damage.flat` (ведущее число — номер аргумента).
+ * Исключения (D-150, раздельно по виду мутации — у каждого есть основание):
+ * - `optional`  — `{ "путь": "основание" }`: освобождает только удаление (delete).
+ * - `nullable`  — `{ "путь": "основание" }`: освобождает только подстановку `null`.
+ * - `union`     — `{ "путь": { types: ["str","num",...], basis: "основание" } }`: освобождает
+ *   только перечисленные смены типа (мутационные виды `recordToArray`, `arrayToRecord`, `bool`,
+ *   `num`, `str`). `delete` и `null` union НЕ освобождает. Перечень значений строки — не union.
+ *
+ * Исключения можно задать на вызов: элемент `calls` может быть либо массивом аргументов, либо
+ * `{ args: [...], optional?, nullable?, union? }` — тогда исключения вызова объединяются с
+ * общими (для условно обязательных полей, R5/D-150).
+ *
+ * Каждый корректный вызов выполняется на глубоко замороженной копии входа (включая функции):
+ * изменение входа (strict-mode присваивание/`push`/запись в свойство функции) бросает `TypeError`
+ * и роняет тест. Путь — строка вида `0.attack.damage.flat` (ведущее число — номер аргумента).
  *
  * @param {Function} fn проверяемый экспорт
- * @param {{name: string, calls: Array<Array>, optional?: string[], nullable?: string[], union?: string[]}} spec
- *   `calls` — массив корректных вызовов (каждый элемент — массив аргументов); по каждому экспорту —
- *   хотя бы один вызов; в сумме вызовы содержат каждое необязательное поле и проходят каждую ветку
- *   раннего возврата с заполненными необязательными полями (D-148, Q-268 R3–R4).
+ * @param {{name: string, calls: Array, optional?: object, nullable?: object, union?: object}} spec
+ *   `calls` — массив корректных вызовов (каждый — массив аргументов или `{args, optional?, nullable?, union?}`);
+ *   по каждому экспорту — хотя бы один вызов; в сумме вызовы содержат каждое необязательное поле и
+ *   проходят каждую ветку раннего возврата с заполненными необязательными полями (D-148, Q-268 R3–R4).
+ * @returns {number} число выполненных мутаций
  * @throws {Error} понятное сообщение: имя, путь, мутация, что получено
  */
 import assert from "node:assert/strict";
+
+const TYPE_CHANGE_KINDS = new Set(["recordToArray", "arrayToRecord", "bool", "num", "str"]);
 
 /** Запись (не `null`, не массив)? */
 function isRecord(v) {
@@ -41,8 +52,12 @@ function clone(v) {
   return v; // примитивы и функции
 }
 
-/** Глубокая заморозка входа (функции не замораживаются — модуль может вызвать их). */
+/** Глубокая заморозка входа (включая функции — запись в их свойства ловится, D-150/R2). */
 function deepFreeze(v) {
+  if (typeof v === "function") {
+    Object.freeze(v);
+    return v;
+  }
   if (Array.isArray(v)) {
     for (const x of v) deepFreeze(x);
     Object.freeze(v);
@@ -61,7 +76,7 @@ function describe(kind) {
     case "delete": return "delete";
     case "recordToArray": return "record → декорированный массив";
     case "arrayToRecord": return "array → запись";
-    case "bool": return 'boolean → "yes"';
+    case "bool": return "boolean → \"yes\"";
     case "num": return "число → строка \"1\"";
     case "str": return "строка → число 7";
     default: return kind;
@@ -89,31 +104,27 @@ function* mutations(node, path) {
     for (const k of Object.keys(node)) {
       const kp = [...path, k];
       yield { path: kp, kind: "delete" };
-      const child = node[k];
-      if (child !== undefined && child !== null && !isRecord(child) && !Array.isArray(child)) {
-        yield { path: kp, kind: "null" }; // null на месте каждого поля (D-148)
-      }
-      yield* mutations(child, kp);
+      yield* mutations(node[k], kp);
     }
   } else if (Array.isArray(node)) {
     yield { path, kind: "null" };
     yield { path, kind: "arrayToRecord" };
     if (node.length > 0) {
-      const kp = [...path, "0"];
-      const first = node[0];
-      if (first !== undefined && first !== null && !isRecord(first) && !Array.isArray(first)) {
-        yield { path: kp, kind: "null" };
-      }
-      yield* mutations(first, kp); // только первый элемент (D-148)
+      yield* mutations(node[0], [...path, "0"]); // только первый элемент (D-148)
     }
   } else if (typeof node === "boolean") {
+    yield { path, kind: "null" };
     yield { path, kind: "bool" };
   } else if (typeof node === "number") {
+    yield { path, kind: "null" };
     yield { path, kind: "num" };
   } else if (typeof node === "string") {
+    yield { path, kind: "null" };
     yield { path, kind: "str" };
+  } else if (typeof node === "function") {
+    yield { path, kind: "null" }; // верхний/вложенный аргумент-функция тоже получает null (D-150)
   }
-  // `undefined`, `null` (уже nullable-база) и функции — мутаций нет
+  // `undefined` и `null` (уже nullable-база) — мутаций нет
 }
 
 /** Новый корень с мутацией; удаление выполняется в родителе последнего сегмента пути. */
@@ -149,19 +160,70 @@ function spliceCopy(arr, index, value) {
 
 const pathKey = (path) => path.join(".");
 
+function assertStringBasis(name, kind, path, basis) {
+  assert.equal(typeof basis, "string", `[fuzz] ${name}: ${kind}['${path}'] — основание должно быть строкой`);
+  assert.ok(basis.trim().length > 0, `[fuzz] ${name}: ${kind}['${path}'] — основание не должно быть пустым`);
+}
+
+function normalizeBasisMap(name, kind, value) {
+  if (value === undefined) return {};
+  assert.ok(isRecord(value) && !Array.isArray(value), `[fuzz] ${name}: ${kind} должен быть объектом { путь: основание } (D-150)`);
+  for (const [path, basis] of Object.entries(value)) assertStringBasis(name, kind, path, basis);
+  return value;
+}
+
+function normalizeUnionMap(name, value) {
+  if (value === undefined) return {};
+  assert.ok(isRecord(value) && !Array.isArray(value), `[fuzz] ${name}: union должен быть объектом { путь: { types, basis } } (D-150)`);
+  for (const [path, spec] of Object.entries(value)) {
+    assert.ok(isRecord(spec), `[fuzz] ${name}: union['${path}'] — объект { types, basis }`);
+    assertStringBasis(name, "union", path, spec.basis);
+    assert.ok(Array.isArray(spec.types) && spec.types.length > 0, `[fuzz] ${name}: union['${path}'].types — непустой массив мутационных видов`);
+    for (const t of spec.types) {
+      assert.ok(TYPE_CHANGE_KINDS.has(t), `[fuzz] ${name}: union['${path}'].types содержит '${t}', допустимы только ${[...TYPE_CHANGE_KINDS].join(", ")} (delete/null не exempt-ятся union)`);
+    }
+  }
+  return value;
+}
+
+function mergeMap(base, extra) {
+  if (!extra || Object.keys(extra).length === 0) return base;
+  return { ...base, ...extra };
+}
+
+function normalizeCall(name, call, index) {
+  if (Array.isArray(call)) return { args: call, optional: {}, nullable: {}, union: {} };
+  assert.ok(isRecord(call) && Array.isArray(call.args), `[fuzz] ${name}: вызов ${index} — массив аргументов или { args, optional?, nullable?, union? }`);
+  return {
+    args: call.args,
+    optional: normalizeBasisMap(name, `calls[${index}].optional`, call.optional),
+    nullable: normalizeBasisMap(name, `calls[${index}].nullable`, call.nullable),
+    union: normalizeUnionMap(name, call.union),
+  };
+}
+
+function isExempt(unionSpec, mut) {
+  if (!unionSpec) return false;
+  return mut.kind !== "delete" && mut.kind !== "null" && unionSpec.types.includes(mut.kind);
+}
+
 /**
  * Прогнать все мутации по всем корректным вызовам (см. заголовок модуля).
- * @returns {number} число выполненных мутаций (для отчётов)
+ * @returns {number} число выполненных мутаций
  */
-export function fuzzContract(fn, { name, calls, optional = [], nullable = [], union = [] }) {
+export function fuzzContract(fn, { name, calls, optional = {}, nullable = {}, union = {} }) {
   assert.equal(typeof fn, "function", `[fuzz] ${name}: fn должен быть функцией`);
   assert.ok(Array.isArray(calls) && calls.length > 0, `[fuzz] ${name}: нужен хотя бы один корректный вызов`);
-  const optionalSet = new Set(optional);
-  const nullableSet = new Set(nullable);
-  const unionSet = new Set(union);
+  const globalOptional = normalizeBasisMap(name, "optional", optional);
+  const globalNullable = normalizeBasisMap(name, "nullable", nullable);
+  const globalUnion = normalizeUnionMap(name, union);
   let count = 0;
-  for (const [ci, args] of calls.entries()) {
-    assert.ok(Array.isArray(args), `[fuzz] ${name}: вызов ${ci} — массив аргументов`);
+  for (const [ci, rawCall] of calls.entries()) {
+    const call = normalizeCall(name, rawCall, ci);
+    const args = call.args;
+    const optionalMap = mergeMap(globalOptional, call.optional);
+    const nullableMap = mergeMap(globalNullable, call.nullable);
+    const unionMap = mergeMap(globalUnion, call.union);
     // 1) корректный вызов на глубоко замороженной копии — без броска; вход не изменён
     const frozen = deepFreeze(clone(args));
     let baseline;
@@ -176,9 +238,9 @@ export function fuzzContract(fn, { name, calls, optional = [], nullable = [], un
     for (const argIndex of args.keys()) {
       for (const mut of mutations(args[argIndex], [String(argIndex)])) {
         const key = pathKey(mut.path);
-        if (unionSet.has(key)) continue; // union — поле допускает несколько типов (основание в отчёте)
-        if (mut.kind === "delete" && optionalSet.has(key)) continue; // optional — «необязательно» по JSDoc/карточке
-        if (mut.kind === "null" && nullableSet.has(key)) continue; // nullable — null объявлен контрактом
+        if (isExempt(unionMap[key], mut)) continue; // union — только перечисленные смены типа (D-150)
+        if (mut.kind === "delete" && Object.hasOwn(optionalMap, key)) continue; // optional — только удаление
+        if (mut.kind === "null" && Object.hasOwn(nullableMap, key)) continue; // nullable — только null
         const mutated = applyMutation(clone(args), mut);
         const frozenMutated = deepFreeze(mutated);
         let outcome;
@@ -215,7 +277,11 @@ const cleanArgs = (args) => args.map((a) => cleanValue(a));
 /** Вход должен остаться глубоко замороженным и неизменным (D-148, Q-269 R1 — applyBleeding). */
 function checkUnchanged(name, ci, frozen, original) {
   const walk = (f, o, path) => {
-    if (typeof f === "function" || f === null || typeof f !== "object") {
+    if (typeof f === "function") {
+      assert.ok(Object.isFrozen(f), `[fuzz] ${name}: вызов ${ci} функция разморожена по пути '${path.join(".")}'`);
+      return;
+    }
+    if (f === null || typeof f !== "object") {
       assert.deepEqual(f, o, `[fuzz] ${name}: вызов ${ci} изменил вход по пути '${path.join(".")}'`);
       return;
     }

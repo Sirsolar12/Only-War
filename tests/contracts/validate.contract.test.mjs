@@ -1,7 +1,7 @@
 /**
- * Контракты экспортов validate.mjs (B-064, D-148, C-075): каждая мутация корректного вызова —
- * RangeError. Помощники — общий слой всех вычислителей (OW-DATA-VALIDATE-помощники D-146 «а»).
- * Списки nullable/union/optional — по JSDoc; `name` — непустая строка (форма входа помощников).
+ * Контракты экспортов validate.mjs (B-064, D-148/D-150, C-075/C-082): каждая мутация корректного
+ * вызова — RangeError. Помощники — общий слой всех вычислителей (OW-DATA-VALIDATE-помощники D-146 «а»).
+ * Исключения — раздельно по виду мутации, каждое с основанием (D-150).
  */
 import { test } from "node:test";
 import { fuzzContract } from "../helpers/contract-fuzz.mjs";
@@ -14,7 +14,7 @@ test("контракт: optionalBool", () => {
   fuzzContract(optionalBool, {
     name: "optionalBool",
     calls: [[true, "флаг"], [false, "флаг"], [undefined, "флаг"], [undefined, "флаг", true]],
-    optional: ["2"], // fallback — необязательный аргумент с умолчанием (JSDoc)
+    optional: { "2": "JSDoc: fallback — необязательный аргумент с умолчанием (default false)" },
   });
 });
 
@@ -27,7 +27,7 @@ test("контракт: requireInt", () => {
   fuzzContract(requireInt, {
     name: "requireInt",
     calls: [[5, "число"], [0, "число"], [5, "число", 5]],
-    optional: ["2"], // min — необязательный аргумент с умолчанием 0 (JSDoc)
+    optional: { "2": "JSDoc: min — необязательный аргумент с умолчанием 0" },
   });
 });
 
@@ -35,12 +35,12 @@ test("контракт: optionalObject / optionalArray", () => {
   fuzzContract(optionalObject, {
     name: "optionalObject",
     calls: [[{}, "вход"], [undefined, "вход"], [undefined, "вход", {}]],
-    optional: ["2"],
+    optional: { "2": "JSDoc: def — необязательный аргумент с умолчанием {}" },
   });
   fuzzContract(optionalArray, {
     name: "optionalArray",
     calls: [[[], "вход"], [undefined, "вход"], [undefined, "вход", []]],
-    optional: ["2"],
+    optional: { "2": "JSDoc: def — необязательный аргумент с умолчанием []" },
   });
 });
 

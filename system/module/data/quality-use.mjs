@@ -93,6 +93,7 @@ export function twinLinkedReload(p = {}) {
   const { weapon, carefulCare = false, accelerated = false, rapidReload = false, reloadAdjust = [] } = optionalObject(p, "twinLinkedReload"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   const adjust = optionalArray(reloadAdjust, "p.reloadAdjust"); // Q-263 (C-069): null/запись — RangeError, отсутствие — []
   if (!isObj(weapon)) fail("weapon — объект профиля");
+  if (weapon.class !== undefined && typeof weapon.class !== "string") fail(`weapon.class: ${weapon.class} (string)`);
   if (weapon.twinLinked !== true) fail("twinLinkedReload: у профиля нет особенности «Спаренное» [Ц1]");
   if (weapon.reload === 0) return { halfActions: 0, type: "free", grant: null }; // свободная (0) остаётся 0 (п. 3)
   return reloadHalf({ weapon, twinLinked: true, carefulCare, accelerated, rapidReload, reloadAdjust: adjust }); // D-098 «е»

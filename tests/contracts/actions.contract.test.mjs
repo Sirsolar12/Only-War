@@ -13,15 +13,36 @@ import {
 const SA = (mode = "ranged", extra = {}) => ({ id: "standardAttack", mode, ...extra });
 const H = (id, extra = {}) => ({ id, type: "half", ...extra });
 const ev = (attackId, extra = {}) => ({ kind: "evasion", skill: "dodge", attackId, ...extra });
-const grantOptional = (g) => [`${g}.source`, `${g}.scope`, `${g}.until`, `${g}.type`, `${g}.id`, `${g}.subtypes`];
-const stateOptional = (s) => [
-  `${s}.isComrade`, `${s}.ownTurn`, `${s}.ownTurnDone`, `${s}.surprisedThisRound`, `${s}.defensiveStance`,
-  `${s}.allOut`, `${s}.normalUsed`, `${s}.grants`, ...grantOptional(`${s}.grants.0`),
-  `${s}.reactionBans`, `${s}.reactionBans.0.until`,
-  `${s}.usedExtra`, `${s}.evadedAttacks`, `${s}.evadedAttacks.0`,
-  `${s}.lastAttack`, `${s}.lastAttack.attackId`, `${s}.lastAttack.id`, `${s}.lastAttack.success`, `${s}.lastAttack.mode`,
-  `${s}.actionsSinceAttack`,
-];
+const grantOptional = (g) => ({
+  [`${g}.source`]: "JSDoc/карточка (D-148/D-150): необязательное поле гранта/состояния",
+  [`${g}.scope`]: "JSDoc/карточка (D-148/D-150): необязательное поле гранта/состояния",
+  [`${g}.until`]: "JSDoc/карточка (D-148/D-150): необязательное поле гранта/состояния",
+  [`${g}.type`]: "JSDoc/карточка (D-148/D-150): необязательное поле гранта/состояния",
+  [`${g}.id`]: "JSDoc/карточка (D-148/D-150): необязательное поле гранта/состояния",
+  [`${g}.subtypes`]: "JSDoc/карточка (D-148/D-150): необязательное поле гранта/состояния",
+});
+const stateOptional = (s) => ({
+  [`${s}.isComrade`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  [`${s}.ownTurn`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  [`${s}.ownTurnDone`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  [`${s}.surprisedThisRound`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  [`${s}.defensiveStance`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  [`${s}.allOut`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  [`${s}.normalUsed`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  [`${s}.grants`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  ...grantOptional(`${s}.grants.0`),
+  [`${s}.reactionBans`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  [`${s}.reactionBans.0.until`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  [`${s}.usedExtra`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  [`${s}.evadedAttacks`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  [`${s}.evadedAttacks.0`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  [`${s}.lastAttack`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  [`${s}.lastAttack.attackId`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  [`${s}.lastAttack.id`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  [`${s}.lastAttack.success`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  [`${s}.lastAttack.mode`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+  [`${s}.actionsSinceAttack`]: "JSDoc/карточка (D-148/D-150): необязательное поле состояния/гранта",
+});
 const st56 = { ownTurn: true, grants: [{ kind: "furiousAssault", source: "furiousAssault" }],
   lastAttack: { attackId: "A", id: "allOut", success: true }, actionsSinceAttack: 0, allOut: true };
 const servo = { kind: "extraAction", id: "servoArmAttack", type: "reaction", subtypes: ["attack", "melee"], source: "servoArm" };
@@ -40,11 +61,29 @@ test("контракт: validateTurn", () => {
       [{ actions: [SA()], surprisedThisRound: true, grants: [{ kind: "surpriseExempt", source: "lightningReflexes" }] }],
       [{ actions: [SA()], actionCaps: [{ source: "pinned", cap: "oneHalf" }], abandonExtended: false }],
     ],
-    optional: ["0.grants", ...grantOptional("0.grants.0"), "0.extended", "0.sustain", "0.actionCaps",
-      "0.actionCaps.0.only", "0.abandonExtended", "0.compulsion", "0.compulsion.inCover", "0.compulsion.prone",
-      "0.actions.0.mode", "0.actions.0.type", "0.actions.0.item", "0.actions.0.instance", "0.actions.0.continue",
-      ...stateOptional("0")],
-    nullable: ["0.sustain", "0.extended", "0.compulsion"], // sustain/extended/compulsion null — отсутствие (JSDoc/п. 6, п. 12)
+    optional: {
+      "0.grants": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      ...grantOptional("0.grants.0"),
+      "0.extended": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.sustain": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.actionCaps": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.actionCaps.0.only": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.abandonExtended": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.compulsion": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.compulsion.inCover": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.compulsion.prone": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.actions.0.mode": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.actions.0.type": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.actions.0.item": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.actions.0.instance": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.actions.0.continue": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      ...stateOptional("0"),
+    },
+    nullable: {
+      "0.sustain": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+      "0.extended": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+      "0.compulsion": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+    }, // sustain/extended/compulsion null — отсутствие (JSDoc/п. 6, п. 12)
   });
 });
 
@@ -58,7 +97,12 @@ test("контракт: effectiveSurprised / canActOutOfTurn", () => {
       [{ surprisedThisRound: true, grants: [{ kind: "surpriseExempt" }] }, "melee"], // грант без scope снимает
       [{}, "melee"],
     ],
-    optional: ["0.grants", ...grantOptional("0.grants.0"), "0.surprisedThisRound", "1"],
+    optional: {
+      "0.grants": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      ...grantOptional("0.grants.0"),
+      "0.surprisedThisRound": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
   });
   fuzzContract(canActOutOfTurn, {
     name: "canActOutOfTurn",
@@ -67,7 +111,10 @@ test("контракт: effectiveSurprised / canActOutOfTurn", () => {
       [{ actionCaps: [{ source: "pinned", cap: "oneHalf" }] }],
       [{ actionCaps: [{ source: "guardian", cap: "all", only: ["attack"] }] }], // CAPPED
     ],
-    optional: ["0.actionCaps", "0.actionCaps.0.only"],
+    optional: {
+      "0.actionCaps": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.actionCaps.0.only": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
   });
 });
 
@@ -82,7 +129,13 @@ test("контракт: canReact / spendReaction / reactionRoundStart / reaction
       [two, ev("A", { attackMode: "melee" })],
       [{ reactionBans: [{ source: "mobileMount" }] }, ev("C")], // REACTION_BANNED
     ],
-    optional: [...stateOptional("0"), "1.skill", "1.attackId", "1.attackMode", "1.free"], // attackId при заданном (canReact кейс 28 допускает отсутствие)
+    optional: {
+      ...stateOptional("0"),
+      "1.skill": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.attackId": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.attackMode": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.free": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    }, // attackId при заданном (canReact кейс 28 допускает отсутствие)
   });
   fuzzContract(spendReaction, {
     name: "spendReaction",
@@ -92,7 +145,12 @@ test("контракт: canReact / spendReaction / reactionRoundStart / reaction
       [st56, { kind: "furiousAssault", attackId: "A" }],
       [two, ev("A", { attackMode: "melee" })],
     ],
-    optional: [...stateOptional("0"), "1.skill", "1.attackMode", "1.free"],
+    optional: {
+      ...stateOptional("0"),
+      "1.skill": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.attackMode": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.free": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
   });
   fuzzContract(reactionRoundStart, {
     name: "reactionRoundStart",
@@ -101,7 +159,9 @@ test("контракт: canReact / spendReaction / reactionRoundStart / reaction
       [{ normalUsed: true, usedExtra: ["stepAside"], reactionBans: [{ source: "mobileMount", until: "round" }] }], // до начала раунда
       [{ grants: [{ kind: "extraEvasion", until: "round", source: "stepAside" }] }], // право until: 'round' возвращается
     ],
-    optional: [...stateOptional("0")],
+    optional: {
+      ...stateOptional("0"),
+    },
   });
   fuzzContract(reactionOwnTurnStart, {
     name: "reactionOwnTurnStart",
@@ -109,7 +169,9 @@ test("контракт: canReact / spendReaction / reactionRoundStart / reaction
       [{}],
       [{ grants: [{ kind: "extraEvasion", until: "nextTurn", source: "stepAside" }] }], // nextTurn сгорает в начале хода
     ],
-    optional: [...stateOptional("0")],
+    optional: {
+      ...stateOptional("0"),
+    },
   });
 });
 
@@ -124,10 +186,27 @@ test("контракт: attackTestModifiers / aimAfter", () => {
       [{ id: "furiousAssault", originalModifiers: [{ source: "action", value: 30 }] }],
       [{ id: "standardAttack", mode: "melee", attackerSurprised: false, target: { surprised: true, defensiveStance: true } }],
     ],
-    optional: ["0.mode", "0.aim", "0.overwatchAction", "0.guardedThisTurn", "0.aimBonusSuppressed", "0.heavy",
-      "0.braced", "0.attackerSurprised", "0.grants", ...grantOptional("0.grants.0"), "0.originalModifiers",
-      "0.target", "0.target.running", "0.target.defensiveStance", "0.target.surprised", "0.grantTestMod"],
-    nullable: ["0.aim"], // aim null — прицела нет (п. 4.1)
+    optional: {
+      "0.mode": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.aim": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.overwatchAction": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.guardedThisTurn": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.aimBonusSuppressed": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.heavy": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.braced": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.attackerSurprised": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.grants": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      ...grantOptional("0.grants.0"),
+      "0.originalModifiers": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.target": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.target.running": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.target.defensiveStance": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.target.surprised": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.grantTestMod": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
+    nullable: {
+      "0.aim": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+    }, // aim null — прицела нет (п. 4.1)
   });
   fuzzContract(aimAfter, {
     name: "aimAfter",
@@ -138,8 +217,20 @@ test("контракт: attackTestModifiers / aimAfter", () => {
       [{ aim: 10, overwatch: true }, { kind: "overwatchFire", pair: false }],
       [{}, { kind: "action", id: "move" }],
     ],
-    optional: ["0.aim", "0.overwatch", "1.attack", "1.free", "1.pair", "1.skill", "2", "2.lockOn", "2.aimBonusSuppressed"],
-    nullable: ["0.aim"], // aim null — прицела нет (п. 4.2)
+    optional: {
+      "0.aim": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.overwatch": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.attack": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.free": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.pair": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.skill": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "2": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "2.lockOn": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "2.aimBonusSuppressed": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
+    nullable: {
+      "0.aim": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+    }, // aim null — прицела нет (п. 4.2)
   });
 });
 
@@ -158,11 +249,33 @@ test("контракт: canUseAction / actionHits / catalogSubtypes / useDelayed
       ["suppressingFire", { weapon: { rof: { single: 1, semi: 0, full: 10 } } }],
       ["lightning", { weapon: { melee: true, unbalanced: true }, talents: ["lightningAttack"] }],
     ],
-    optional: ["1.weapon", "1.weapon.melee", "1.weapon.heavy", "1.weapon.braced", "1.weapon.unbalanced", "1.weapon.unwieldy",
-      "1.weapon.rof", "1.weapon.rof.single", "1.weapon.rof.semi", "1.weapon.rof.full", // значение режима: int | boolean | null (данные arsenal/UI)
-      "1.grants", ...grantOptional("1.grants.0"),
-      "1.unarmed", "1.pairWeapon", "1.pairWeapon.melee", "1.overwatchAction", "1.distance", "1.chargeMax", "1.talents"],
-    nullable: ["1.weapon.rof.single", "1.weapon.rof.semi", "1.weapon.rof.full"], // null — режима нет (данные arsenal)
+    optional: {
+      "1.weapon": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.weapon.melee": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.weapon.heavy": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.weapon.braced": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.weapon.unbalanced": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.weapon.unwieldy": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.weapon.rof": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.weapon.rof.single": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.weapon.rof.semi": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.weapon.rof.full": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    // значение режима: int | boolean | null (данные arsenal/UI)
+      "1.grants": "JSDoc/карточка (D-148/D-150): необязательное поле (delete)",
+      ...grantOptional("1.grants.0"),
+      "1.unarmed": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.pairWeapon": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.pairWeapon.melee": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.overwatchAction": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.distance": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.chargeMax": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.talents": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
+    nullable: {
+      "1.weapon.rof.single": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+      "1.weapon.rof.semi": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+      "1.weapon.rof.full": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+    }, // null — режима нет (данные arsenal)
   });
   fuzzContract(actionHits, {
     name: "actionHits",
@@ -173,7 +286,10 @@ test("контракт: canUseAction / actionHits / catalogSubtypes / useDelayed
       ["suppressingFire", { mode: "ranged", rof: 3, success: false, hitMultiplier: 1 }], // осечка → 0
       ["standardAttack", { mode: "melee", wsBonus: 4, success: true, dos: 1, hitMultiplier: 2, whirlwind: true }],
     ],
-    optional: ["1.whirlwind", "1.dos"], // dos — форма при заданном (провал без dos — тест 23 карточки)
+    optional: {
+      "1.whirlwind": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.dos": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    }, // dos — форма при заданном (провал без dos — тест 23 карточки)
   });
   fuzzContract(catalogSubtypes, {
     name: "catalogSubtypes",
@@ -183,8 +299,11 @@ test("контракт: canUseAction / actionHits / catalogSubtypes / useDelayed
       ["standardAttack", {}],
       ["useSkill", { concentration: true }],
     ],
-    optional: ["1.subtypes", "1.mode", "1.concentration"],
-    nullable: [],
+    optional: {
+      "1.subtypes": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.mode": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.concentration": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
   });
   fuzzContract(useDelayedAction, {
     name: "useDelayedAction",
@@ -193,6 +312,13 @@ test("контракт: canUseAction / actionHits / catalogSubtypes / useDelayed
       [{ delayedHalf: false, turnActions: [], action: { id: "aim" } }], // нет отложенного права — форма проверена (D-149)
       [{ delayedHalf: true, turnActions: [{ id: "delay" }], action: SA(), actionCaps: [{ source: "guardian", cap: "all" }] }], // CAPPED
     ],
-    optional: ["0.grants", ...grantOptional("0.grants.0"), "0.actionCaps", "0.actionCaps.0.only", "0.action.mode", "0.action.type"],
+    optional: {
+      "0.grants": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      ...grantOptional("0.grants.0"),
+      "0.actionCaps": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.actionCaps.0.only": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.action.mode": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.action.type": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
   });
 });

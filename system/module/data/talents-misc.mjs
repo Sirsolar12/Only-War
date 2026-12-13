@@ -107,7 +107,7 @@ export function ripperChargeShot(o = {}) {
  * фильтр `fireproof` OW-COMBAT-CRITICAL п. 6).
  * @rule OW-COMBAT-TALENTS-MISC
  * @see Only War — Дополнения/Братья по оружию/02 Псайкана Милитарум/Таланты/Несгораемый (Fire-proof).md
- * @param {{target: {immune?: string[]}, attack: {flame?: boolean, psychicFire?: boolean}}} o
+ * @param {{target: {immune: string[]}, attack: {flame?: boolean, psychicFire?: boolean}}} o
  * @returns {{admitted: boolean, reason: "FIRE_IMMUNE"|null}}
  * @throws {RangeError} `attack.flame` / `attack.psychicFire` заданы и не boolean; `target.immune` не массив
  */

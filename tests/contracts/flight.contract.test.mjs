@@ -1,6 +1,6 @@
 /**
- * Контракты экспортов flight.mjs (B-064, D-148, C-075): высоты и смена (OW-COMBAT-FLIGHT, D-137).
- * Списки nullable/union/optional — по JSDoc.
+ * Контракты экспортов flight.mjs (B-064, D-148/D-150, C-075/C-082): высоты и смена
+ * (OW-COMBAT-FLIGHT, D-137). Исключения — раздельно по виду мутации, каждое с основанием (D-150).
  */
 import { test } from "node:test";
 import { fuzzContract } from "../helpers/contract-fuzz.mjs";
@@ -28,8 +28,13 @@ test("контракт: altitudeChange", () => {
       [{ from: "ground", to: "nap", actionId: "run", flight: null }], // ALTITUDE_LIMIT
       [{ from: "nap", to: "ground", actionId: "move", actionType: "half", flight: "hoverer" }],
     ],
-    optional: ["0.actionType", "0.flight"],
-    nullable: ["0.flight"], // flight — { null, hoverer, flyer } (JSDoc)
+    optional: {
+      "0.actionType": "JSDoc: actionType?: string ('half'|'full') — тип действия (для move)",
+      "0.flight": "JSDoc: flight?: 'flyer'|'hoverer'|null — способность к полёту (отсутствие = нет полёта)",
+    },
+    nullable: {
+      "0.flight": "JSDoc: flight — { null, hoverer, flyer } (null объявлен: нет полёта)",
+    },
   });
 });
 
@@ -43,7 +48,9 @@ test("контракт: flightLost / flightUpkeep", () => {
       [{ altitude: "high" }],
       [{ altitude: "high", highFallMeters: 40 }],
     ],
-    optional: ["0.highFallMeters"],
+    optional: {
+      "0.highFallMeters": "JSDoc: highFallMeters?: number — высота падения с high (необязательное)",
+    },
   });
   fuzzContract(flightUpkeep, {
     name: "flightUpkeep",
@@ -53,7 +60,9 @@ test("контракт: flightLost / flightUpkeep", () => {
       [{ altitude: "nap", turnActions: ["aim"] }], // нет передвижения → падение
       [{ altitude: "high", turnActions: [], highFallMeters: 30 }],
     ],
-    optional: ["0.highFallMeters"],
+    optional: {
+      "0.highFallMeters": "JSDoc: highFallMeters?: number — высота падения с high (необязательное)",
+    },
   });
 });
 
@@ -71,7 +80,10 @@ test("контракт: altitudeAttack", () => {
       [{ attackerAltitude: "ground", targetAltitude: "high", kind: "ranged", antiAir: true, gmAllowsHigh: true }],
       [{ attackerAltitude: "ground", targetAltitude: "high", kind: "ranged", antiAir: true, gmAllowsHigh: false }], // OUT_OF_REACH
     ],
-    optional: ["0.antiAir", "0.gmAllowsHigh"],
+    optional: {
+      "0.antiAir": "JSDoc: antiAir?: boolean (признак зенитного оружия)",
+      "0.gmAllowsHigh": "JSDoc: gmAllowsHigh?: boolean (разрешение Мастера стрелять по high)",
+    },
   });
 });
 
@@ -83,6 +95,9 @@ test("контракт: fallDamage", () => {
       [{ meters: 10, roll: 5, gmModifier: -5 }],
       [{ meters: 30, roll: 3, meterReductions: [{ source: "catfall", value: 5 }] }],
     ],
-    optional: ["0.gmModifier", "0.meterReductions"],
+    optional: {
+      "0.gmModifier": "JSDoc: gmModifier?: number (модификатор Мастера к урону)",
+      "0.meterReductions": "JSDoc: meterReductions?: Array<{source,value}> (уменьшение метров падения)",
+    },
   });
 });

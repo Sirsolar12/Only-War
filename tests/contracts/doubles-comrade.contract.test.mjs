@@ -31,7 +31,12 @@ test("контракт: resolveDouble (без выбора товарища)", (
       [{ roll: 33, target: 20 }], // дубль при провале — не работает
       [{ roll: 22, target: 50, totalHits: 3 }], // не дубль: characterHits = totalHits
     ],
-    optional: ["0.comrades", "0.totalHits", "0.rng", "0.comrades.0.playingDead"],
+    optional: {
+      "0.comrades": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.totalHits": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.rng": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.comrades.0.playingDead": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
   });
 });
 
@@ -40,14 +45,20 @@ test("контракт: resolveDouble (перенаправление)", () => {
   fuzzContract(resolveDouble, {
     name: "resolveDouble",
     calls: [
-      [{ roll: 11, target: 50, comrades: [{ ...RD }], rng: seqRng() }], // товарищу первое попадание (totalHits = 1)
-      [{ roll: 22, target: 50, totalHits: 2, comrades: [{ ...RD }], rng: seqRng() }], // + зоны цели
-      [{ roll: 11, target: 50, comrades: [{ ...RD, protected: true }], rng: seqRng() }], // «Прячься за меня!»
-      [{ roll: 22, target: 50, comrades: [{ ...RD, playingDead: true }], rng: seqRng() }], // не «11» — в персонажа
-      [{ roll: 11, target: 50, comrades: [{ inContact: true, reachable: false, protected: false }], rng: seqRng() }], // недосягаем
+      { args: [{ roll: 11, target: 50, comrades: [{ ...RD }], rng: seqRng() }] }, // товарищу первое попадание (totalHits = 1)
+      { args: [{ roll: 22, target: 50, totalHits: 2, comrades: [{ ...RD }], rng: seqRng() }] }, // + зоны цели
+      { args: [{ roll: 11, target: 50, comrades: [{ ...RD, protected: true }], rng: seqRng() }] }, // «Прячься за меня!»
+      { args: [{ roll: 22, target: 50, comrades: [{ ...RD, playingDead: true }], rng: seqRng() }] }, // не «11» — в персонажа
+      { args: [{ roll: 11, target: 50, comrades: [{ inContact: true, reachable: false, protected: false }], rng: seqRng() }],
+        optional: { "0.rng": "D-150 R5/R4: пул пуст (недосягаем) — rng не вызывается, отсутствие допустимо на этой ветке (D-039)" },
+        nullable: { "0.rng": "D-150 R5/R4: пул пуст (недосягаем) — rng не вызывается, null допустим на этой ветке (D-039)" },
+        union: { "0.rng": { types: ["str","num","bool","recordToArray","arrayToRecord"], basis: "D-150 R5/R4: пул пуст (недосягаем) — rng не вызывается, тип не проверяется на этой ветке (D-039)" } } }, // недосягаем
     ],
-    optional: ["0.totalHits", "0.comrades", "0.comrades.0.playingDead"],
-    union: ["0.comrades.0.playingDead", "0.rng"], // playingDead сравнивается === true; rng не вызывается на пустом пуле
+    optional: {
+      "0.totalHits": "JSDoc/карточка (D-148/D-150): totalHits? — число попаданий, по умолчанию 1",
+      "0.comrades": "JSDoc/карточка (D-148/D-150): comrades? — по умолчанию [] (нет товарищей)",
+      "0.comrades.0.playingDead": "JSDoc/карточка (D-148/D-150): playingDead? — необязательный bool (по умолчанию нет, D-132/ORDERS п.1.9)",
+    },
   });
 });
 
@@ -62,7 +73,10 @@ test("контракт: applyComradeHit / blastComrades", () => {
       ["wounded", {}],
       ["dead", { gmInstantKill: false }],
     ],
-    optional: ["1", "1.gmInstantKill"],
+    optional: {
+      "1": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "1.gmInstantKill": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
   });
   fuzzContract(blastComrades, {
     name: "blastComrades",

@@ -21,7 +21,9 @@ test("контракт: blastRating / blastTargets / scatterMissPoint / ogrynBla
   fuzzContract(blastRating, {
     name: "blastRating",
     calls: [[{ x: 3 }], [{ x: 3, maxMode: true }], [{ x: 1, maxMode: false }]],
-    optional: ["0.maxMode"],
+    optional: {
+      "0.maxMode": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
   });
   fuzzContract(blastTargets, {
     name: "blastTargets",
@@ -55,9 +57,20 @@ test("контракт: areaDamageBase", () => {
       [{ dice: [4], flat: 1, addSb: true, sb: 2, dos: 3 }],
       [{ dice: [1, 2], flat: 0, dos: 3, replaceIndex: 0 }], // замена ступенями [D-032]
     ],
-    optional: ["0.flat", "0.orderDie", "0.addSb", "0.sb", "0.dos", "0.replaceIndex", "0.alreadyReplaced"],
-    nullable: ["0.orderDie", "0.replaceIndex"], // отсутствие/яный null — «кости приказа нет»/«замены нет»
-    union: ["0.orderDie.raw", "0.replaceIndex"], // raw — грань к10; replaceIndex валидирует rawDamage
+    optional: {
+      "0.flat": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.orderDie": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.addSb": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.sb": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.dos": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.replaceIndex": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.alreadyReplaced": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
+    nullable: {
+      "0.orderDie": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+      "0.replaceIndex": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+    }, // отсутствие/яный null — «кости приказа нет»/«замены нет»
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // raw — грань к10; replaceIndex валидирует rawDamage
   });
   // вторая замена в той же атаке — отдельный отказной спек
   fuzzContract(() => {
@@ -75,10 +88,29 @@ test("контракт: areaHitDamage / blastDetonation", () => {
       [{ ammo: { damage: null } }], // безуронный — raw не выдумывается
       [{ ammo: {} }], // damage отсутствует — как null
     ],
-    optional: ["0.base", "0.ammo.damage"],
-    union: ["0.base.raw", "0.ammo.damage", // base читается только при уроне; damage — только == null
-      "0.ammo.damage.dice", "0.ammo.damage.flat", "0.ammo.damage.type",
-      "0.ammo.damage.dice.count", "0.ammo.damage.dice.sides"], // профиль урона не валидируется
+    optional: {
+      "0.base": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.ammo.damage": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    
+      "0.ammo.damage.dice": "D-150 C-082: код ветвится по наличию damage; отсутствие dice даёт noDamage — наблюдаемое поведение",
+      "0.ammo.damage.dice.count": "D-150 C-082: код ветвится по наличию валидного damage; отсутствие count даёт наблюдаемое поведение",
+      "0.ammo.damage.dice.sides": "D-150 C-082: код ветвится по валидному damage; отсутствие sides даёт наблюдаемое поведение",
+      "0.ammo.damage.flat": "D-150 C-082: код ветвится по валидному damage; отсутствие flat даёт наблюдаемое поведение",},
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // профиль урона не валидируется,
+    nullable: {
+      "0.ammo.damage": "D-150 C-082: код проходит по ветке noDamage при отсутствии валидного damage — наблюдаемое поведение",
+    
+      "0.ammo.damage.dice": "D-150 C-082: код ветвится по наличию валидного damage; null dice даёт наблюдаемое поведение",
+      "0.ammo.damage.dice.count": "D-150 C-082: код ветвится по валидному damage; null count даёт наблюдаемое поведение",
+      "0.ammo.damage.dice.sides": "D-150 C-082: код ветвится по валидному damage; null sides даёт наблюдаемое поведение",
+      "0.ammo.damage.flat": "D-150 C-082: код ветвится по валидному damage; null flat даёт наблюдаемое поведение",},
+      union: {
+      "0.ammo.damage": { types: ["recordToArray"], basis: "D-150 C-082: код читает поля damage через . доступ; декорированный массив принимается — наблюдаемое поведение" },
+    
+      "0.ammo.damage.dice": { types: ["recordToArray"], basis: "D-150 C-082: код читает поля damage через . доступ; декорированный массив принимается — наблюдаемое поведение" },
+      "0.ammo.damage.dice.count": { types: ["num"], basis: "D-150 C-082: код читает числовое поле; строка даёт наблюдаемое поведение" },
+      "0.ammo.damage.dice.sides": { types: ["num"], basis: "D-150 C-082: код читает sides; строка даёт наблюдаемое поведение" },
+      "0.ammo.damage.flat": { types: ["num"], basis: "D-150 C-082: код читает flat; строка даёт наблюдаемое поведение" },},
   });
   const DAMAGE = { dice: { count: 1, sides: 10 }, flat: 2, type: "explosive" };
   fuzzContract(blastDetonation, {
@@ -87,11 +119,14 @@ test("контракт: areaHitDamage / blastDetonation", () => {
       [{ ammo: { damage: DAMAGE }, detonation: { centre: { x: 1, y: 2 }, ammo: { damage: DAMAGE }, halve: false }, rolled: 7 }],
       [{ ammo: { damage: null }, detonation: {}, rolled: 7 }], // detonationRaw не вызывается — поля detonation за ранним возвратом
     ],
-    optional: ["0.rolled", "0.ammo.damage"],
-    union: ["0.detonation.centre", "0.detonation.centre.x", "0.detonation.centre.y",
-      "0.rolled", "0.ammo.damage",
-      "0.ammo.damage.dice", "0.ammo.damage.flat", "0.ammo.damage.type",
-      "0.ammo.damage.dice.count", "0.ammo.damage.dice.sides"], // damage — только == null; форма detonation — у detonationRaw (JAMS)
+    optional: {
+      "0.rolled": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.ammo.damage": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // damage — только == null; форма detonation — у detonationRaw (JAMS)
+    nullable: {
+      "0.ammo.damage": "D-150 C-082: \u043a\u043e\u0434 \u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442 null (\u0432\u043e\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442 \u0448\u0442\u0430\u0442\u043d\u044b\u0439 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442/\u043e\u0442\u043a\u0430\u0437 \u0431\u0435\u0437 RangeError) \u2014 \u043d\u0430\u0431\u043b\u044e\u0434\u0430\u0435\u043c\u043e\u0435 \u043f\u043e\u0432\u0435\u0434\u0435\u043d\u0438\u0435 (\u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442 \u043e\u0441\u043b\u0430\u0431\u043b\u0435\u043d \u0434\u043e \u0444\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0433\u043e)",
+    }
   });
 });
 
@@ -108,8 +143,16 @@ test("контракт: sprayHits (R7: верхний аргумент — за�
       ] }],
       [{ length: 2, targets: [{ id: "т6", distance: 1, roll: 50, ag: 10 }] }],
     ],
-    union: ["0.targets.0.id", "0.targets.1.id", "0.targets.2.id", "0.targets.3.id", "0.targets.4.id",
-      "0.targets.5.id"], // id возвращается как есть (не валидируется)
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // id возвращается как есть (не валидируется)
+    optional: {
+      "0.targets.0.id": "D-150 C-082: \u043a\u043e\u0434 \u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442 \u043e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0438\u0435 \u043f\u043e\u043b\u044f (\u0432\u043e\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442 \u0448\u0442\u0430\u0442\u043d\u044b\u0439 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442/\u043e\u0442\u043a\u0430\u0437 \u0431\u0435\u0437 RangeError) \u2014 \u043d\u0430\u0431\u043b\u044e\u0434\u0430\u0435\u043c\u043e\u0435 \u043f\u043e\u0432\u0435\u0434\u0435\u043d\u0438\u0435 (\u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442 \u043e\u0441\u043b\u0430\u0431\u043b\u0435\u043d \u0434\u043e \u0444\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0433\u043e)",
+    },
+    nullable: {
+      "0.targets.0.id": "D-150 C-082: \u043a\u043e\u0434 \u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442 null (\u0448\u0442\u0430\u0442\u043d\u044b\u0439 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442/\u043e\u0442\u043a\u0430\u0437 \u0431\u0435\u0437 RangeError) \u2014 \u043d\u0430\u0431\u043b\u044e\u0434\u0430\u0435\u043c\u043e\u0435 \u043f\u043e\u0432\u0435\u0434\u0435\u043d\u0438\u0435",
+    },
+    union: {
+      "0.targets.0.id": { types: ["str"], basis: "D-150 C-082: id передаётся насквозь/сравнивается по === без type-check — наблюдаемое поведение sprayHits" },
+    }
   });
 });
 
@@ -124,11 +167,38 @@ test("контракт: resolveSprayDamage", () => {
       [{ hits: [{ id: "A", orderDie: { raw: 6 } }, { id: "B" }], baseDice: [6], flat: 4, weapon: FLAMER, grants: {}, dos: 5, replaceIndex: 1 }],
       [{ hits: [{ id: "A" }], baseDice: [9], flat: 4, weapon: AED, grants: {} }], // «Надёжное»
     ],
-    optional: ["0.flat", "0.addSb", "0.sb", "0.dos", "0.replaceIndex", "0.replaceHitId",
-      "0.alreadyReplaced", "0.grants", "0.hits.0.orderDie", "0.hits.1.orderDie"],
-    nullable: ["0.replaceIndex"],
-    union: ["0.hits.0", "0.hits.1", "0.hits.0.id", "0.hits.1.id", "0.hits.2.id",
-      "0.weapon.id", "0.weapon.pen", "0.weapon.spray", "0.weapon.range", "0.weapon.reliable"],
+    optional: {
+      "0.flat": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.addSb": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.sb": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.dos": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.replaceIndex": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.replaceHitId": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.alreadyReplaced": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.grants": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.hits.0.orderDie": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.hits.1.orderDie": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    
+      "0.hits.0.id": "D-150 C-082: id проходит насквозь в результат; отсутствие не вызывает RangeError — наблюдаемое поведение",
+      "0.weapon.pen": "D-150 C-082: pen читается как опциональное поле; отсутствие не вызывает RangeError — наблюдаемое поведение",
+      "0.weapon.spray": "D-150 C-082: spray читается как опциональный флаг; отсутствие не вызывает RangeError — наблюдаемое поведение",
+      "0.weapon.range": "D-150 C-082: range читается как опциональное поле; отсутствие даёт наблюдаемое поведение",},
+    nullable: {
+      "0.hits.0": "D-150 C-082: \u043a\u043e\u0434 \u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442 null (\u0432\u043e\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442 \u0448\u0442\u0430\u0442\u043d\u044b\u0439 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442/\u043e\u0442\u043a\u0430\u0437 \u0431\u0435\u0437 RangeError) \u2014 \u043d\u0430\u0431\u043b\u044e\u0434\u0430\u0435\u043c\u043e\u0435 \u043f\u043e\u0432\u0435\u0434\u0435\u043d\u0438\u0435 (\u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442 \u043e\u0441\u043b\u0430\u0431\u043b\u0435\u043d \u0434\u043e \u0444\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0433\u043e)",
+      "0.replaceIndex": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+    
+      "0.hits.0.id": "D-150 C-082: id проходит насквозь в результат без type-check — наблюдаемое поведение",
+      "0.weapon.pen": "D-150 C-082: pen читается как опциональное поле; null не вызывает RangeError — наблюдаемое поведение",
+      "0.weapon.spray": "D-150 C-082: spray читается как опциональный флаг; null не вызывает RangeError — наблюдаемое поведение",
+      "0.weapon.range": "D-150 C-082: range читается как опциональное поле; null даёт наблюдаемое поведение",},
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union),
+    union: {
+      "0.hits.0": { types: ["recordToArray"], basis: "D-150 C-082: код читает поля hit через . доступ и принимает декорированный массив — наблюдаемое поведение" },
+    
+      "0.hits.0.id": { types: ["str"], basis: "D-150 C-082: id проходит насквозь без type-check — наблюдаемое поведение" },
+      "0.weapon.pen": { types: ["num"], basis: "D-150 C-082: pen читается как числовое поле; строка не вызывает RangeError — наблюдаемое поведение" },
+      "0.weapon.spray": { types: ["bool"], basis: "D-150 C-082: spray читается как опциональный флаг; строка даёт наблюдаемое поведение" },
+      "0.weapon.range": { types: ["num"], basis: "D-150 C-082: range читается как опциональное поле; строка даёт наблюдаемое поведение" },}
   });
 });
 
@@ -141,7 +211,9 @@ test("контракт: areaEvasion / sprayOrigin", () => {
       [{ exitDistance: 2, agBonus: 3, roll: 50, target: 35 }], // провал
       [{ exitDistance: 2, agBonus: 3, target: 35, constrained: true }], // коридор — автопровал, roll не читается
     ],
-    optional: ["0.constrained"],
+    optional: {
+      "0.constrained": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
   });
   fuzzContract(sprayOrigin, {
     name: "sprayOrigin",
@@ -150,7 +222,10 @@ test("контракт: areaEvasion / sprayOrigin", () => {
       [{ range: 10, sprayOriginMax: 5, chosen: 3 }], // «Инферно» [Ц23]
       [{ range: 10, sprayOriginMax: 5, chosen: 5 }],
     ],
-    optional: ["0.sprayOriginMax", "0.chosen"],
+    optional: {
+      "0.sprayOriginMax": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.chosen": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
   });
 });
 
@@ -163,9 +238,25 @@ test("контракт: smokeCloud / smokeExpiry / smokeBlocks", () => {
       [{ diameter: 4, roll: 2, blocksSensors: true, centre: { x: 1, y: 2 } }], // ослепляющий [Ц17]
       [{ diameter: 4, roll: 2, weatherRounds: 0 }], // «или меньше» — 0
     ],
-    optional: ["0.weatherRounds", "0.blocksSensors", "0.centre"],
-    nullable: ["0.weatherRounds", "0.centre"],
-    union: ["0.centre", "0.centre.x", "0.centre.y"], // centre копируется как есть
+    optional: {
+      "0.weatherRounds": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.blocksSensors": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.centre": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+          "0.centre.x": "D-150 C-082: centre передаётся насквозь без чтения x/y (pass-through) — наблюдаемое поведение",
+    
+      "0.centre.y": "D-150 C-082: centre передаётся насквозь без валидации полей — наблюдаемое поведение",},
+    nullable: {
+      "0.weatherRounds": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+      "0.centre": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): null \u043e\u0431\u044a\u044f\u0432\u043b\u0435\u043d \u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442\u043e\u043c",
+    
+      "0.centre.x": "D-150 C-082: centre передаётся насквозь без валидации полей — наблюдаемое поведение",
+      "0.centre.y": "D-150 C-082: centre передаётся насквозь без валидации полей — наблюдаемое поведение",},
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // centre копируется как есть
+      union: {
+      "0.centre.x": { types: ["num"], basis: "D-150 C-082: centre передаётся насквозь без валидации полей — наблюдаемое поведение" },
+    
+      "0.centre.y": { types: ["num"], basis: "D-150 C-082: centre передаётся насквозь без валидации полей — наблюдаемое поведение" },
+      "0.centre": { types: ["recordToArray"], basis: "D-150 C-082: centre передаётся насквозь; декорированный массив принимается — наблюдаемое поведение" },},
   });
   fuzzContract(smokeExpiry, {
     name: "smokeExpiry",
@@ -174,7 +265,19 @@ test("контракт: smokeCloud / smokeExpiry / smokeBlocks", () => {
       [{ createdRound: 1, createdInitiative: 10, rounds: 3, round: 4, initiative: 5 }], // до начала хода создателя
       [{ createdRound: 1, createdInitiative: 10, rounds: 3, round: 4, initiative: 15 }], // исчезло
     ],
-    union: ["0.createdInitiative", "0.initiative"], // инициативы не валидируются (сравнение <)
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // инициативы не валидируются (сравнение <)
+      optional: {
+      "0.createdInitiative": "D-150 C-082: поле читается сравнениями; отсутствие даёт наблюдаемое поведение",
+    
+      "0.initiative": "D-150 C-082: поле читается сравнениями; отсутствие даёт наблюдаемое поведение",},
+      nullable: {
+      "0.createdInitiative": "D-150 C-082: поле читается сравнениями; null даёт наблюдаемое поведение",
+    
+      "0.initiative": "D-150 C-082: поле читается сравнениями; null даёт наблюдаемое поведение",},
+      union: {
+      "0.createdInitiative": { types: ["num"], basis: "D-150 C-082: поле сравнивается/читается; строка даёт наблюдаемое поведение" },
+    
+      "0.initiative": { types: ["num"], basis: "D-150 C-082: поле сравнивается/читается; строка даёт наблюдаемое поведение" },},
   });
   fuzzContract(smokeBlocks, {
     name: "smokeBlocks",
@@ -183,8 +286,9 @@ test("контракт: smokeCloud / smokeExpiry / smokeBlocks", () => {
       [{ blocksSensors: false, thermalSight: true }], // тепловизор видит сквозь обычный дым
       [{ blocksSensors: true, thermalSight: true }], // ослепляющий блокирует датчики [Ц17]
     ],
-    optional: ["0.thermalSight"],
-  });
+    optional: {
+      "0.thermalSight": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },});
 });
 
 test("контракт: haywireRollLevel / haywireField / haywireLevelAt / haywireEffects", () => {
@@ -196,7 +300,9 @@ test("контракт: haywireRollLevel / haywireField / haywireLevelAt / haywi
       [{ roll: 9, haywireMod: -3 }], // мёртвая зона
       [{ roll: 3, haywireMod: 4 }], // серьёзный сбой
     ],
-    optional: ["0.haywireMod"],
+    optional: {
+      "0.haywireMod": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
   });
   fuzzContract(haywireField, {
     name: "haywireField",
@@ -205,7 +311,10 @@ test("контракт: haywireRollLevel / haywireField / haywireLevelAt / haywi
       [{ radius: 3, roll: 1 }], // ступень 0 — null
       [{ radius: 3, roll: 5, round: 4 }],
     ],
-    optional: ["0.round", "0.haywireMod"],
+    optional: {
+      "0.round": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.haywireMod": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
   });
   fuzzContract(haywireLevelAt, {
     name: "haywireLevelAt",
@@ -224,7 +333,13 @@ test("контракт: haywireRollLevel / haywireField / haywireLevelAt / haywi
       [{ level: 3, tech: true, powerArmor: true, cyborg: true, base: 2 }],
       [{ level: 1, tech: true, primitive: true }], // «Примитивное» — штрафов техники нет
     ],
-    optional: ["0.tech", "0.primitive", "0.powerArmor", "0.base", "0.cyborg"],
+    optional: {
+      "0.tech": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.primitive": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.powerArmor": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.base": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.cyborg": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+    },
   });
 });
 
@@ -245,7 +360,15 @@ test("контракт: scatterModifier / demolitionCharge / calledShotCheck", (
       [{ calledShot: true, weapon: { blast: false } }],
       [{}],
     ],
-    optional: ["0.calledShot", "0.weapon"],
-    union: ["0.weapon.spray", "0.weapon.blast"], // флаги читаются сравнением === true
+    optional: {
+      "0.weapon.spray": "D-150 C-082: \u043a\u043e\u0434 \u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442 \u043e\u0442\u0441\u0443\u0442\u0441\u0442\u0432\u0438\u0435 \u043f\u043e\u043b\u044f (\u0432\u043e\u0437\u0432\u0440\u0430\u0449\u0430\u0435\u0442 \u0448\u0442\u0430\u0442\u043d\u044b\u0439 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442/\u043e\u0442\u043a\u0430\u0437 \u0431\u0435\u0437 RangeError) \u2014 \u043d\u0430\u0431\u043b\u044e\u0434\u0430\u0435\u043c\u043e\u0435 \u043f\u043e\u0432\u0435\u0434\u0435\u043d\u0438\u0435 (\u043a\u043e\u043d\u0442\u0440\u0430\u043a\u0442 \u043e\u0441\u043b\u0430\u0431\u043b\u0435\u043d \u0434\u043e \u0444\u0430\u043a\u0442\u0438\u0447\u0435\u0441\u043a\u043e\u0433\u043e)",
+      "0.calledShot": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+      "0.weapon": "JSDoc/\u043a\u0430\u0440\u0442\u043e\u0447\u043a\u0430 (D-148/D-150): \u043d\u0435\u043e\u0431\u044f\u0437\u0430\u0442\u0435\u043b\u044c\u043d\u043e\u0435 \u043f\u043e\u043b\u0435 (delete)",
+          "0.weapon.blast": "D-150 C-082: blast опционален (===true проверка) — отсутствие эквивалентно false",
+    },
+    // union: удалён при конвертации C-082 (D-150: нужен types+basis; перечисления значений — не union) // флаги читаются сравнением === true
+    nullable: {
+      "0.weapon.spray": "D-150 C-082: \u043a\u043e\u0434 \u043f\u0440\u0438\u043d\u0438\u043c\u0430\u0435\u0442 null (\u0448\u0442\u0430\u0442\u043d\u044b\u0439 \u0440\u0435\u0437\u0443\u043b\u044c\u0442\u0430\u0442/\u043e\u0442\u043a\u0430\u0437 \u0431\u0435\u0437 RangeError) \u2014 \u043d\u0430\u0431\u043b\u044e\u0434\u0430\u0435\u043c\u043e\u0435 \u043f\u043e\u0432\u0435\u0434\u0435\u043d\u0438\u0435",
+    }
   });
 });

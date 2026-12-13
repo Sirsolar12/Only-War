@@ -59,7 +59,7 @@ function dieFromFace(profile, faceValue) {
 }
 
 function assertGrapple(g) {
-  if (!g || typeof g !== "object") fail("grapple: требуется состояние захвата");
+  if (!g || typeof g !== "object" || Array.isArray(g)) fail("grapple: требуется состояние захвата"); // D-150/C-082: декорированный массив не принимаем
   strId(g.controllerId, "grapple.controllerId");
   strId(g.victimId, "grapple.victimId");
   if (g.victimProneByThrow !== undefined && typeof g.victimProneByThrow !== "boolean") {
@@ -97,6 +97,12 @@ export function unarmedProfile(char) {
   char = optionalObject(char, "char"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   const sb = intGE(char.sb ?? 0, "sb");
   const ab = intGE(char.ab ?? 0, "ab");
+  optionalBool(char.luminen, "luminen");
+  optionalBool(char.naturalWeapon, "naturalWeapon");
+  optionalBool(char.unarmedWarrior, "unarmedWarrior");
+  optionalBool(char.deadlyNaturalWeapon, "deadlyNaturalWeapon");
+  optionalBool(char.unarmedMaster, "unarmedMaster");
+  optionalBool(char.rabbitPunch, "rabbitPunch");
   // «Светоносный удар» (п. 1, D-132 «е», B-043): профиль-замена по выбору владельца таланта —
   // 1к10 + БСВ, энергетический, «Шоковое», ББ 0, не безоружный профиль (безоружной усталости и
   // «десятков как пятёрок» нет). Наличие светоносных батарей — владелец таланта.
@@ -176,7 +182,13 @@ export function unarmedAttack(ctx) {
   const armed = (s) => s.weapon === true || s.natural === true;
   if (ctx.engaged !== true) return { code: "NOT_ENGAGED" };
   // Q-263 (C-068): стороны — записи (null/массив — RangeError); luminen — boolean
-  return { modifier: !armed(optionalObject(ctx.attacker, "ctx.attacker")) && armed(optionalObject(ctx.defender, "ctx.defender"))
+  const attacker = optionalObject(ctx.attacker, "ctx.attacker");
+  const defender = optionalObject(ctx.defender, "ctx.defender");
+  optionalBool(attacker.weapon, "ctx.attacker.weapon");
+  optionalBool(attacker.natural, "ctx.attacker.natural");
+  optionalBool(defender.weapon, "ctx.defender.weapon");
+  optionalBool(defender.natural, "ctx.defender.natural");
+  return { modifier: !armed(attacker) && armed(defender)
     && optionalBool(ctx.luminen, "ctx.luminen") !== true ? -20 : 0 };
 }
 
@@ -259,9 +271,14 @@ export function grappleAttempt(ctx) {
   const a = optionalObject(ctx.attacker, "ctx.attacker"); // Q-263 (C-068)
   bool(a.holdsWeapon, "attacker.holdsWeapon");
   bool(a.holdsItem, "attacker.holdsItem");
+  optionalBool(a.naturalWeapon, "attacker.naturalWeapon");
+  optionalBool(a.unarmedWarrior, "attacker.unarmedWarrior");
   if (a.holdsWeapon) fail("попытка захвата у атакующего, который держит оружие (ревью 2)");
   if (id === "charge" && a.holdsItem) fail("натиск с предметом в руках — захвата нет [Ц22]");
   const d = optionalObject(ctx.defender, "ctx.defender"); // Q-263 (C-068)
+  optionalBool(d.holdsWeapon, "defender.holdsWeapon");
+  optionalBool(d.naturalWeapon, "defender.naturalWeapon");
+  optionalBool(d.sturdy, "defender.sturdy");
   const ws = intGE(ctx.ws, "ws");
   const roll = intGE(ctx.roll, "roll", 1);
   if (ctx.alreadyGrappled === true) return { result: "ALREADY_GRAPPLED" };
@@ -382,6 +399,7 @@ export function validateGrappleTurn(turn, role) {
   if (!Array.isArray(actions)) fail("actions — массив");
   bool(turn.ownTurn, "turn.ownTurn");
   for (const a of actions) {
+    if (a !== null && typeof a === "object" && Array.isArray(a)) fail("action: объект действия, не массив");
     if (a?.id === "grapple" && a.type !== undefined && a.type !== "full") {
       fail("«Захват» у участника — полное действие (D-071 «а»)");
     }
@@ -420,7 +438,7 @@ export function validateGrappleTurn(turn, role) {
  * @throws {RangeError} сторона не по контракту; помощников больше двух без разрешения Мастера
  */
 function sideOf(s, extraMods, otherSize, name) {
-  if (!s || typeof s !== "object") fail(`${name}: требуется объект стороны`);
+  if (!s || typeof s !== "object" || Array.isArray(s)) fail(`${name}: требуется объект стороны`);
   intGE(s.char, `${name}.char`);
   if (!Number.isInteger(s.roll) || s.roll < 1 || s.roll > 100) fail(`${name}.roll: ${s.roll} — целое 1–100`);
   if (s.unnaturalX !== undefined) intGE(s.unnaturalX, `${name}.unnaturalX`);
@@ -548,7 +566,9 @@ export function controllerAction(ctx) {
   const grapple = { ...ctx.grapple };
   if (kind === "use") return { result: "use", attackModifier: 0 };
   if (kind === "ready") {
+    optionalBool(ctx.gmAllowsVictimItem, "ctx.gmAllowsVictimItem");
     if (ctx.victimItem !== undefined) {
+      strId(ctx.victimItem, "ready.victimItem");
       if (ctx.gmAllowsVictimItem !== true) return { result: "REQUIREMENT" };
       return { result: "ok", item: ctx.victimItem };
     }
@@ -663,8 +683,8 @@ export function victimAction(ctx) {
   if (kind === "escape" && ctx.skill === "acrobatics") {
     fail("«Акробатика» — только «Ускользание» (D-073 «б»)");
   }
-  const a = sideOf(ctx.self, sturdyMods(ctx.self), ctx.other.size, "self");
-  const b = sideOf(ctx.other, victimProneMods(grapple.victimProneByThrow === true), ctx.self.size, "other");
+  const a = sideOf(ctx.self, sturdyMods(ctx.self), ctx.other?.size, "self");
+  const b = sideOf(ctx.other, victimProneMods(grapple.victimProneByThrow === true), ctx.self?.size, "other");
   const base = { selfTarget: a.target, otherTarget: b.target };
   const { result, winnerDos } = opposedResult(resolveOpposed(a, b));
   if (result !== "attackerWon") return { ...base, result, winnerDos, grapple };

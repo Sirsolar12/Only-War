@@ -27,10 +27,19 @@ function assertGrants(list, name) {
   return list;
 }
 const hasGrant = (list, kind) => list.some((g) => g.kind === kind);
+/** Проверка дескриптора персонажа (п. 3): объект с булевыми флагами. */
+function assertDescriptor(d, name) {
+  if (!isObj(d)) fail(`${name} — объект { hostile, adjacent, conscious }`);
+  optBool(d.hostile, `${name}.hostile`);
+  optBool(d.adjacent, `${name}.adjacent`);
+  optBool(d.conscious, `${name}.conscious`);
+  return d;
+}
+
 /** Все элементы — объекты (дескрипторы персонажей п. 3). */
 function assertDescriptors(list, name) {
   if (!Array.isArray(list)) fail(`${name} — массив`);
-  for (const d of list) if (!isObj(d)) fail(`${name}: каждый элемент — объект`);
+  for (let i = 0; i < list.length; i++) assertDescriptor(list[i], `${name}[${i}]`);
   return list;
 }
 
@@ -146,7 +155,7 @@ export function engaged(a, b) {
  * @throws {RangeError} x не объект, enemies не массив
  */
 export function isEngaged(x, enemies) {
-  if (!isObj(x)) fail("isEngaged: x — объект");
+  assertDescriptor(x, "x");
   const es = enemies === undefined ? [] : enemies; // Q-263 (C-069): null — RangeError (не «врагов нет»)
   assertDescriptors(es, "enemies");
   return es.some((e) => engaged(x, e));
@@ -161,7 +170,7 @@ export function isEngaged(x, enemies) {
  * @throws {RangeError} target не объект, enemies не массив
  */
 export function meleeParticipants(target, enemies) {
-  if (!isObj(target)) fail("meleeParticipants: target — объект");
+  assertDescriptor(target, "target");
   const es = assertDescriptors(enemies === undefined ? [] : enemies, "enemies"); // Q-263 (C-069): null — RangeError
   return [target, ...es.filter((e) => engaged(target, e))];
 }
@@ -187,10 +196,14 @@ export function resolveOpposedVsHelpless(p = {}) {
   if (!isObj(auto) || !isObj(other)) fail("нужны { auto: {dos, bonus}, other: {success, dos, bonus} }");
   intGte(auto.dos, "auto.dos", 1);
   if (auto.bonus !== undefined) intGte(auto.bonus, "auto.bonus", 0);
+  if (other.auto !== undefined && other.auto !== null && typeof other.auto !== "boolean") fail(`other.auto должен быть boolean: ${other.auto}`);
   const bAuto = other.auto === true; // D-127 «г»: автоуспех у обеих сторон (п. 5, «то же без броска у обеих»)
   if (bAuto && other.success !== true) fail("other.auto: true — только при other.success: true (п. 5)");
   if (bAuto) intGte(other.dos, "other.dos", 1); // ступени автоуспеха другой стороны — её degrees ≥ 1
   if (!bAuto && typeof other.success !== "boolean") fail("other.success должен быть boolean");
+  if (other.roll !== undefined && other.roll !== null) {
+    if (typeof other.roll !== "number" || !Number.isFinite(other.roll)) fail(`other.roll: ${other.roll} (число)`);
+  }
   const otherBonus = other.bonus === undefined ? 0 : other.bonus; // Q-263 (C-069): null — RangeError (intGte ниже)
   intGte(other.dos === undefined ? 0 : other.dos, "other.dos", 0);
   intGte(otherBonus, "other.bonus", 0);
@@ -227,6 +240,7 @@ export function resolveOpposedVsHelpless(p = {}) {
 export function circumstanceModifiers(input = {}) {
   input = optionalObject(input, "circumstanceModifiers"); // Q-263 (C-069): null/массив — RangeError
   const { test } = input;
+  if (test !== undefined && test !== null && typeof test !== "string") fail(`test должен быть строкой: ${test}`);
   const isMelee = MELEE_TESTS.includes(test);
   const vsTarget = VS_TARGET_TESTS.includes(test);
   const gs = assertGrants(input.grants, "grants");

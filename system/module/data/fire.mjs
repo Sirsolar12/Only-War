@@ -73,6 +73,13 @@ function assertState(burning) {
   for (const s of burning.sources) { // Q-269/C-077: вид источника — непустая строка (normalizeSource)
     if (typeof s !== "string" || s.length === 0) fail("burning.sources[]: непустые строки");
   }
+  if (!burning.mods || typeof burning.mods !== "object" || Array.isArray(burning.mods)) fail("burning.mods: объект модов");
+  if (!Array.isArray(burning.mods.extraDamage)) fail("burning.mods.extraDamage: массив костей");
+  for (const [i, e] of burning.mods.extraDamage.entries()) {
+    if (typeof e !== "string" || !DICE_15.test(e)) fail(`burning.mods.extraDamage[${i}]: ${e} — строка «1к10» или «1к5»`);
+  }
+  if (!Number.isInteger(burning.mods.wpMod)) fail(`burning.mods.wpMod: ${burning.mods.wpMod} — целое`);
+  if (!Number.isInteger(burning.mods.extinguishBase) || burning.mods.extinguishBase > 0) fail(`burning.mods.extinguishBase: ${burning.mods.extinguishBase} — целое ≤ 0`);
   if (typeof burning.flame !== "boolean") fail("burning.flame — boolean"); // Q-269/C-077: форма состояния
   const m = burning.mods;
   if (!m || typeof m !== "object" || Array.isArray(m)) fail("burning.mods: требуется объект"); // Q-269/C-077: декорированный массив — RangeError

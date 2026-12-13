@@ -49,9 +49,17 @@ export function ammoCost(o = {}) {
   if (mode !== "single" && mode !== "burst" && mode !== "full") fail(`mode: ${mode} (single | burst | full)`);
   optBool(storm, "storm"); optBool(maximal, "maximal"); optBool(suppression, "suppression");
   if (power !== null && !POWERS.has(power)) fail(`power: ${power} (low | medium | high)`);
-  const shots = mode === "single" ? (weapon.rof.single === true ? 1 : null)
-    : mode === "burst" ? weapon.rof.semi
-      : weapon.rof.full;
+  optBool(weapon.storm, "weapon.storm");
+  optBool(weapon.maximal, "weapon.maximal");
+  optBool(weapon.infinite, "weapon.infinite");
+  optBool(weapon.thrown, "weapon.thrown");
+  const { single, semi, full } = weapon.rof;
+  if (single !== undefined && single !== null && typeof single !== "boolean") fail(`weapon.rof.single должен быть boolean: ${single}`); // D-150/C-082
+  if (semi !== undefined && semi !== null && (!Number.isInteger(semi) || semi < 0)) fail(`weapon.rof.semi должен быть целым ≥ 0: ${semi}`); // D-150/C-082
+  if (full !== undefined && full !== null && (!Number.isInteger(full) || full < 0)) fail(`weapon.rof.full должен быть целым ≥ 0: ${full}`); // D-150/C-082
+  const shots = mode === "single" ? (single === true ? 1 : null)
+    : mode === "burst" ? semi
+      : full;
   if (shots === null || shots === undefined) return { ok: false, code: "MODE" }; // режим с null недоступен
   intGE(shots, "weapon.rof", 1);
   const stormMult = weapon.storm === true || storm === true ? 2 : 1;
@@ -78,6 +86,10 @@ export function resolveAmmoDraw(o = {}) {
   const { weapon, mode, storm = false, maximal = false, power = null, suppression = false, weaponOn = true, mag = null, pack = null, internalReserve = null } = optionalObject(o, "resolveAmmoDraw"); // Q-263 (C-068): верхний аргумент — запись; null/массив/примитив — RangeError
   if (!isObj(weapon)) fail("weapon — объект профиля");
   optBool(weaponOn, "weaponOn");
+  optBool(weapon.storm, "weapon.storm");
+  optBool(weapon.maximal, "weapon.maximal");
+  optBool(weapon.infinite, "weapon.infinite");
+  optBool(weapon.thrown, "weapon.thrown");
   if (weapon.thrown === true) fail("метательное оружие — путь thrownAmmo (п. 2а), не resolveAmmoDraw");
   const cost = ammoCost({ weapon, mode, storm, maximal, power, suppression });
   if (!cost.ok) return { ok: false, code: cost.code, source: null, drawn: 0, ammoSpent: 0 };
@@ -398,6 +410,8 @@ export function maximalShot(o = {}) {
   if (!isObj(weapon)) fail("weapon — объект профиля");
   intGE(round, "round", 1);
   optBool(maximal, "maximal");
+  optBool(weapon.recharge, "weapon.recharge");
+  if (weapon.integrated !== undefined && typeof weapon.integrated !== "string") fail(`weapon.integrated: ${weapon.integrated} (string | отсутствует)`);
   const connected = weapon.integrated === "connected"; // подключённое интегрированное теряет особенность [Ц19]
   const active = weapon.recharge === true && maximal === true && !connected;
   return { lastShotRound: active ? round : null };
@@ -508,7 +522,13 @@ export function integratedConnect(o = {}) {
   const { weapon, kind } = optionalObject(o, "integratedConnect"); // Q-263 (C-068): верхний аргумент — запись; null/массив/примитив — RangeError
   if (!isObj(weapon)) fail("weapon — объект профиля");
   if (!["laser", "flame", "plasma", "melta"].includes(kind)) fail(`kind: ${kind} (laser | flame | plasma | melta)`);
-  if (kind === "laser") return { infinite: true, magSize: weapon.magSize ?? null, internalReserve: null }; // Маг может быть «-» [Ц18]
+  if (kind === "laser") {
+    const ms = weapon.magSize;
+    if (ms !== undefined && ms !== null && ms !== "-" && (!Number.isInteger(ms) || ms < 0)) {
+      fail(`weapon.magSize: ${ms} (целое ≥ 0 | '-' | отсутствует)`);
+    }
+    return { infinite: true, magSize: ms ?? null, internalReserve: null }; // Маг может быть «-» [Ц18]
+  }
   intGE(weapon.magSize ?? 0, "weapon.magSize", 1);
   return { infinite: false, magSize: weapon.magSize * 2, internalReserve: null };
 }
