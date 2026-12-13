@@ -75,7 +75,7 @@
 
 ## C-086 · открыта
 - Тип: B-064 — фаззер по JSDoc (D-152): инструмент и пилот на `jams.mjs`
-- Карточка: `rules-spec/combat/OW-COMBAT-JAMS.md` (пилот); процесс — D-148, D-150, D-152
+- Карточка: `rules-spec/08-combat/OW-COMBAT-JAMS.md` (пилот); процесс — D-148, D-150, D-152
 - Снимок: `HEAD ветки аналитика на момент взятия`
 - Модуль: `tests/helpers/jsdoc-shape.mjs` (новый), `tests/helpers/jsdoc-shape.test.mjs` (новый), `tests/helpers/contract-fuzz.mjs`, `tests/helpers/contract-fuzz.test.mjs`, `tools/review/jsdoc-census.mjs` (новый), `system/module/data/jams.mjs` (только JSDoc и исправления кода по находкам), `tests/contracts/jams.contract.test.mjs`
 - Отчёт: `rules-spec/digests/2026-12-13-code-jsdoc-fuzz-C-086.md`

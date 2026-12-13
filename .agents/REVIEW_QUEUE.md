@@ -130,7 +130,7 @@
 
 ## Q-277 · открыта
 - Тип: ревью кода
-- Карточка: `rules-spec/combat/OW-COMBAT-JAMS.md` (пилот C-086); процесс D-152
+- Карточка: `rules-spec/08-combat/OW-COMBAT-JAMS.md` (пилот C-086); процесс D-152
 - Снимок: `SNAP`
 - Ждёт: C-086
 - Отчёт: `rules-spec/digests/2026-12-13-code-review-jsdoc-fuzz-C-086.md`
