@@ -153,7 +153,7 @@ depends: [OW-DATA-ACTOR, OW-COMBAT-ARMOUR, OW-COMBAT-JAMS, OW-COMBAT-AMMO, OW-CO
 ### 6. `talent` и `trait`
 `talent`:
 - `tier` — `intField(1, {min:1, max:3})` [Ц8];
-- `aptitudes` — `ArrayField(StringField({ choices: CONFIG.OW.aptitudes }), { min: 2, max: 2 })`, ровно 2 **различных** элемента; то же — инвариант п. 8 [Ц8] (у таланта две разные склонности; повтор удвоил бы скидку — Q-270, D-149);
+- `aptitudes` — `ArrayField(StringField({ choices: CONFIG.OW.aptitudes }), { max: 2 })`, **0 или 2** **различных** элемента (D-155: `[]` — «не заданы», начальное значение; иначе талант нельзя создать через интерфейс; при `[]` `cost` — `null`); то же — инвариант п. 8 [Ц8] (у таланта две разные склонности; повтор удвоил бы скидку — Q-270, D-149);
 - `prerequisites` — `StringField({ blank: true })`, текст книги («Ловкость 30»); машиночитаемые требования — фаза 7;
 - `specialization` — `StringField({ blank: true })` («Владение оружием (Лаз)»);
 - `stackable` — `BooleanField`;
@@ -237,6 +237,8 @@ depends: [OW-DATA-ACTOR, OW-COMBAT-ARMOUR, OW-COMBAT-JAMS, OW-COMBAT-AMMO, OW-CO
 | 36 | talent `aptitudes ["ws", "ws"]` при создании и при обновлении | отказ | п. 6, п. 8, D-149 |
 | 37 | `parseDamage("0к10 Э")` / `parseDamage("9007199254740993к10 Э")` / `parseDamage("1к10+9007199254740993 Э")` | `RangeError` | п. 2, D-149 |
 | 38 | `qualities {toString: null}` / `aptitudes ["constructor", "ws"]` / armour `locations ["toString"]` / rule `type "toString"` / селектор `skill:constructor` | отказ: id проверяется как **собственный** ключ реестра | п. 2, п. 7, п. 8, D-149 |
+| 39 | каждый из шести типов создан **без `system`** (начальные значения схемы — путь Create Item); talent без `system` на character | создан, инвариант пройден; talent: `aptitudes []`, `cost` `null` | D-155 |
+| 40 | лист отладки таланта: выбрана одна склонность из двух `<select>` / две различные / обе пустые | `system.aptitudes` не отправлено (без ошибки) / `["ws","bs"]` сохранено / `[]` | D-155 |
 
 ## Пробелы и решения
 - Урон полями и импорт «1к10+3 Э» — D-147. Строковая формула DATA_MODEL §5.2 не используется.
@@ -259,3 +261,4 @@ depends: [OW-DATA-ACTOR, OW-COMBAT-ARMOUR, OW-COMBAT-JAMS, OW-COMBAT-AMMO, OW-CO
 - 2026-12-11 — **Код** (C-079, D-149): по ревью Q-270 — R1: проверки id по реестрам только по собственному ключу (`Object.hasOwn`): `qualities.validateKey` (weapon.mjs), типы и селекторы `rules.mjs`, зоны/склонности `assertItemSystem` (model-checks.mjs); регрессии `toString`/`constructor` — кейс 38. R2: мок `tests/helpers/ow-foundry.mjs` — ветка `SetField` раньше `ArrayField` (инициализированное значение `new Set()`), `HTMLField` — начальное `""` (декларации v14 14_371); регрессия — все шесть типов без `description`/`erased` проходят с начальными как в v14. R3: кейс 30 отложен (B-066) — тест переименован в проверку функции каталога `ammoById` (без номера кейса). Кейс 36: склонности таланта — две различные (`new Set(aptitudes).size === 2`, инвариант `assertItemSystem`). Кейс 37: `parseDamage` — безопасные целые JS (`Number.isSafeInteger` для `n`/`flat`), `n ≥ 1`; `formatDamage` — тот же класс (без «1к10+1e+42»). Кейсы 15–17 повторены на настоящей модели актёра C-074 (`CharacterData`/`NpcData`, талант с `parent.actor`). Единый чек-лист ручной проверки — в отчёте `rules-spec/digests/2026-12-11-code-phase1-fixes-C-079.md`.
 
 - 2026-12-13 — **Код** (C-085, D-149/D-151): по ревью Q-273 (R1–R3). R1 (актёр) — см. `OW-DATA-ACTOR`. R3 — реестры `CONFIG.OW.*` без прототипа (`config.mjs` `dict` → `Object.create(null)`): словарные `choices` предметов (`weapon.class`, `weapon.damage.type`, `armour.type`, `availability`, `craftsmanship`, `hitLocations` у `locations`/`erased`, `aptitudes` таланта, `ruleTypes` у `system.rules[].type`) отвергают `toString`/`constructor` при любой `_isValidChoice`; мок `ow-foundry.mjs` эмулирует худший случай `value in choices`; регрессия — `data-item.test.mjs`. Механика неизменна.
+- 2026-12-14 — **Аналитик** (D-155): `talent.aptitudes` — 0 или 2 различных (`[]` — начальное, «не заданы»; иначе талант не создаётся через интерфейс); лист отладки — два `<select>`, одна выбранная склонность не отправляется; кейсы 39–40. Код — C-091.
