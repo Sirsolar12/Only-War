@@ -347,3 +347,11 @@ test("OW-COMBAT-SUPPRESSION C-072: comrade undefined — «товарища не
   assert.throws(() => pinningTest({ wp: 40, source: "suppressingFire", burstMode: "semiAuto", rolls: [30], comrade: Object.assign([], { inArea: true }) }),
     RangeError, "декорированный массив — RangeError");
 });
+
+/* ───────────── C-077: Q-269 R4 — флаги overwatchOrder — boolean при заданном ───────────── */
+
+test("Q-269 R4 (C-077): overwatchOrder vigilant/accatran null — RangeError (не ?? false)", () => {
+  assert.throws(() => overwatchOrder({ ag: 30, vigilant: null, accatran: null }, { ag: 20 }), RangeError, "null-флаги — RangeError (R4)");
+  assert.deepEqual(overwatchOrder({ ag: 30 }, { ag: 20 }).first, "ow", "без флагов — прежнее поведение");
+  assert.deepEqual(overwatchOrder({ ag: 20, vigilant: true, per: 45 }, { ag: 20 }).first, "ow", "vigilant true — прежнее поведение");
+});

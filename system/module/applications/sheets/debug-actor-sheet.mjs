@@ -46,6 +46,10 @@ export class DebugActorSheet extends HandlebarsApplicationMixin(foundry.applicat
     const context = await super._prepareContext(options);
     const sys = this.actor.system;
     const items = Array.from(this.actor.items ?? []);
+    // Q-271 R1/C-081: SetField — в рантайме Set (PITFALLS §5); членство — Set.has. Форма
+    // <multi-checkbox> при сохранении отдаёт массив значений — нормализуем iterable к Set,
+    // допустимость набора проверит _preUpdate (assertActorSystem).
+    const aptitudes = sys.aptitudes instanceof Set ? sys.aptitudes : new Set(sys.aptitudes ?? []);
     return {
       ...context,
       docName: this.actor.name, // поле имени (п. 4, прогон 2)
@@ -68,7 +72,7 @@ export class DebugActorSheet extends HandlebarsApplicationMixin(foundry.applicat
       aptitudeChoices: Object.entries(CONFIG.OW.aptitudes ?? {}).map(([id, v]) => ({
         id,
         label: game.i18n.localize(v.label),
-        checked: (sys.aptitudes ?? []).includes(id), // SetField: в рантайме Set (PITFALLS §5)
+        checked: aptitudes.has(id), // Q-271 R1/C-081: SetField — в рантайме Set, членство через Set.has
       })),
       npcArmour: Object.entries(CONFIG.OW.hitLocations ?? {}).map(([id, v]) => ({
         id,

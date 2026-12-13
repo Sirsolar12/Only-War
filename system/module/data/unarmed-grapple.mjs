@@ -313,6 +313,10 @@ export function grappleAttempt(ctx) {
 export function grappleState(grapple, flags = {}) {
   flags = optionalObject(flags, "flags"); // Q-263 (C-068): null/массив — RangeError
   assertGrapple(grapple);
+  for (const k of ["released", "noAction", "escaped", "controllerDown", "victimDead", "otherEffect",
+    "victimUnconscious", "controllerUnconscious", "victimComrade"]) {
+    optionalBool(flags[k], `flags.${k}`); // Q-269 R4/C-077: boolean при заданном — не truthy
+  }
   const ended = flags.released === true ? "released"
     : flags.noAction === true ? "noAction"
     : flags.escaped === true ? "escaped"

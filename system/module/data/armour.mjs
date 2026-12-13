@@ -4,7 +4,7 @@
  * `raw` — DAMAGE шаги 1–2 (`rawDamage`), ББ — PENETRATION (`hitPenetration`); запись ран — RIGHTEOUS-FURY / CRITICAL п. 0.
  */
 
-import { requireObject, optionalObject, optionalArray } from "./validate.mjs";
+import { requireObject, optionalObject, optionalArray, requireRecord, optionalBool } from "./validate.mjs";
 
 const ZONE_SET = new Set(["head", "rightArm", "leftArm", "body", "rightLeg", "leftLeg"]);
 const ARMS = new Set(["rightArm", "leftArm"]);
@@ -37,7 +37,7 @@ const own = (obj, key) => obj !== null && typeof obj === "object" && Object.hasO
 
 function checkPiece(p, i) {
   const n = `pieces[${i}]`;
-  if (!p || typeof p !== "object") throw new RangeError(`${n}: доспех должен быть объектом`);
+  if (!p || typeof p !== "object" || Array.isArray(p)) throw new RangeError(`${n}: доспех должен быть объектом`);
   zoneList(p.zones, `${n}.zones`);
   if (typeof p.ap === "number") int(p.ap, `${n}.ap`, 0);
   else if (p.ap && typeof p.ap === "object") {
@@ -61,9 +61,10 @@ function checkPiece(p, i) {
   flag(p.viscous, `${n}.viscous`);
   flag(p.warded, `${n}.warded`);
   for (const [j, m] of optionalArray(p.mods, `${n}.mods`).entries()) { // B-064/C-067: null/запись — RangeError
-    int(m.amount, `${n}.mods[${j}].amount`);
-    if (m.zones !== "all") zoneList(m.zones, `${n}.mods[${j}].zones`);
-    if (!WHEN.has(m.when)) throw new RangeError(`${n}.mods[${j}].when: ${m.when}`);
+    const mm = requireObject(m, `${n}.mods[${j}]`); // Q-266 R3/C-076: элемент — запись
+    int(mm.amount, `${n}.mods[${j}].amount`);
+    if (mm.zones !== "all") zoneList(mm.zones, `${n}.mods[${j}].zones`);
+    if (!WHEN.has(mm.when)) throw new RangeError(`${n}.mods[${j}].when: ${mm.when}`);
   }
 }
 
@@ -81,33 +82,37 @@ function checkPieces(pieces) {
 }
 
 function checkWearer(w) {
-  if (!w || typeof w !== "object") throw new RangeError("wearer должен быть объектом");
+  if (!w || typeof w !== "object" || Array.isArray(w)) throw new RangeError("wearer должен быть объектом");
   if (w.natural !== undefined) int(w.natural, "wearer.natural", 0); // B-064/C-067: null — RangeError
   if (w.machine !== undefined) int(w.machine, "wearer.machine", 0); // B-064/C-067: null — RangeError
   for (const [i, im] of optionalArray(w.implants, "wearer.implants").entries()) { // B-064/C-067: null/запись — RangeError
-    int(im.amount, `wearer.implants[${i}].amount`, 0);
-    zoneList(im.zones, `wearer.implants[${i}].zones`);
-    flag(im.warded, `wearer.implants[${i}].warded`);
+    const imm = requireObject(im, `wearer.implants[${i}]`); // Q-266 R3/C-076: элемент — запись
+    int(imm.amount, `wearer.implants[${i}].amount`, 0);
+    zoneList(imm.zones, `wearer.implants[${i}].zones`);
+    flag(imm.warded, `wearer.implants[${i}].warded`);
   }
   for (const [i, s] of optionalArray(w.shields, "wearer.shields").entries()) { // B-064/C-067: null/запись — RangeError
-    int(s.ap, `wearer.shields[${i}].ap`, 0);
-    if (!ARMS.has(s.arm)) throw new RangeError(`wearer.shields[${i}].arm: щит только на руке, не ${s.arm}`);
-    flag(s.warded, `wearer.shields[${i}].warded`);
+    const ss = requireObject(s, `wearer.shields[${i}]`); // Q-266 R3/C-076: элемент — запись
+    int(ss.ap, `wearer.shields[${i}].ap`, 0);
+    if (!ARMS.has(ss.arm)) throw new RangeError(`wearer.shields[${i}].arm: щит только на руке, не ${ss.arm}`);
+    flag(ss.warded, `wearer.shields[${i}].warded`);
   }
   for (const k of ["isPC", "armourMonger", "deflectShot", "readyMeleeWeapon", "synthskin", "inFieldPit", "sabatorum",
     "naturalWarded", "machineWarded", "synthskinWarded"]) flag(w[k], `wearer.${k}`);
-  if (w.deflectShot) int(w.wsBonus, "wearer.wsBonus", 0);
+  if (w.wsBonus !== undefined) int(w.wsBonus, "wearer.wsBonus", 0); // D-149/C-076: форма заданного — не только при deflectShot
 }
 
 function checkCover(cover, needZones) {
   if (cover === undefined || cover === null) return;
+  if (typeof cover !== "object" || Array.isArray(cover)) throw new RangeError("cover должен быть объектом"); // Q-266 R3/D-146
   for (const key of ["main", "gunShield"]) {
     const s = cover[key];
     if (s === null || s === undefined) continue;
+    if (typeof s !== "object" || Array.isArray(s)) throw new RangeError(`cover.${key}: источник — объект`); // Q-266 R3
     int(s.ap, `cover.${key}.ap`, 0);
     if (s.wear !== undefined) int(s.wear, `cover.${key}.wear`, 0); // B-064/C-067: null — RangeError
     if (key === "gunShield" && s.ap !== 4) throw new RangeError(`cover.gunShield.ap должен быть 4: ${s.ap}`);
-    if (needZones || s.zones !== undefined) zoneList(s.zones, `cover.${key}.zones`);
+    if (needZones || s.zones !== undefined) zoneList(s.zones, `cover.${key}.zones`); // общий маршрут — zones обязательны; товарищ (D-049) — зоны источников не используются
     flag(s.warded, `cover.${key}.warded`);
   }
   flag(cover.heroPosition, "cover.heroPosition");
@@ -133,12 +138,14 @@ const modZones = (m, piece) => (m.zones === "all" ? piece.zones : m.zones);
 export function permAP(piece, zone, wearer = {}) {
   piece = requireObject(piece, "piece"); // B-064/C-067: null/массив/примитив — RangeError
   wearer = optionalObject(wearer, "wearer"); // B-064/C-067: отсутствие → {}, null — RangeError
+  checkPiece(piece, 0); // Q-266 R3/C-076: полная форма доспеха п. 1 (ap/zones обязательны)
   zoneOf(zone);
   if (!piece.zones.includes(zone)) return 0;
   const mods = optionalArray(piece.mods, "piece.mods").filter((m) => m.when === "always" && modZones(m, piece).includes(zone))
     .reduce((a, m) => a + m.amount, 0);
   const corrosion = optionalObject(piece.corrosion, "piece.corrosion"); // B-064/C-067: null — RangeError
-  return apAt(piece, zone) + mods + (piece.quality === "best" ? 1 : 0) + (wearer.armourMonger ? 1 : 0)
+  optionalBool(wearer.armourMonger, "wearer.armourMonger"); // Q-266 R3: флаг, не truthy
+  return apAt(piece, zone) + mods + (piece.quality === "best" ? 1 : 0) + (wearer.armourMonger === true ? 1 : 0)
     - (corrosion[zone] ?? 0);
 }
 
@@ -154,6 +161,8 @@ export function permAP(piece, zone, wearer = {}) {
 export function isErased(piece, zone, wearer = {}) {
   piece = requireObject(piece, "piece"); // B-064/C-067: null/массив/примитив — RangeError
   wearer = optionalObject(wearer, "wearer"); // B-064/C-067: отсутствие → {}, null — RangeError
+  checkPiece(piece, 0); // Q-266 R3/C-076: полная форма доспеха п. 1
+  zoneOf(zone);
   if (optionalArray(piece.erased, "piece.erased").includes(zone)) return true;
   return (optionalObject(piece.corrosion, "piece.corrosion")[zone] ?? 0) > 0 && permAP(piece, zone, wearer) <= 0;
 }
@@ -169,6 +178,7 @@ export function isErased(piece, zone, wearer = {}) {
  */
 export function syncErased(piece, wearer = {}) {
   checkPiece(piece, 0);
+  wearer = optionalObject(wearer, "wearer"); // B-064/C-076: отсутствие → {}, null/массив — RangeError (до веток коррозии)
   const erased = new Set(piece.erased ?? []);
   const before = erased.size;
   for (const z of piece.zones) {
@@ -219,8 +229,13 @@ function zoneBreakdown(zone, pieces, wearer, hit) {
  * @param {{zone: string, pieces?: object[], wearer?: object, hit?: object}} p
  * @returns {{worn: number, innate: number, shields: number, deflect: number, skin: number, zoneAP0: number}}
  */
-export function zoneArmour({ zone, pieces = [], wearer = {}, hit = {} }) {
-  hit = optionalObject(hit, "hit"); // B-064/C-067: отсутствие → {}, null/массив — RangeError
+export function zoneArmour(p = {}) {
+  p = requireRecord(p, "zoneArmour"); // Q-266 R3: null/декорированный массив — RangeError
+  const { zone, pieces = [], wearer = {}, hit: rawHit = {} } = p;
+  const hit = optionalObject(rawHit, "hit"); // B-064/C-067: отсутствие → {}, null/массив — RangeError
+  for (const k of ["warp", "ranged", "thrown", "primitive", "blast", "grenade", "shrapnel", "inBlastCentre", "firstAttackThisRound"]) {
+    flag(hit[k], `hit.${k}`); // D-149/C-076: флаги, которые читает эта функция, — boolean при заданном
+  }
   zoneOf(zone);
   checkPieces(pieces);
   checkWearer(wearer);
@@ -241,9 +256,15 @@ export function zoneArmour({ zone, pieces = [], wearer = {}, hit = {} }) {
  * @param {{pieces?: object[], wearer?: object, cover?: object|null}} p
  * @returns {{pieces: object[], wearer: object, cover: object|null, excludedOnZone: (zone: string) => boolean}}
  */
-export function warpFilter({ pieces = [], wearer = {}, cover = null }) {
+export function warpFilter(p = {}) {
+  p = requireRecord(p, "warpFilter"); // Q-266 R3: null/декорированный массив — RangeError
+  const { cover = null } = p;
+  let { pieces = [], wearer = {} } = p;
   pieces = optionalArray(pieces, "pieces"); // B-064/C-067: отсутствие → [], null/запись — RangeError
   wearer = optionalObject(wearer, "wearer"); // B-064/C-067: отсутствие → {}, null — RangeError
+  checkPieces(pieces); // D-149/C-076: форма заданных pieces/wearer/cover — как у вызывающих сторон
+  checkWearer(wearer);
+  if (cover !== null && cover !== undefined) checkCover(cover, false);
   const kept = pieces.filter((p) => p.warded === true);
   const dropped = pieces.filter((p) => p.warded !== true);
   const w = {
@@ -302,9 +323,16 @@ function wearCover(cover, mainCur, shieldCur) {
  * @returns {{mainCur: number, shieldCur: number, hero: number, coverTotal: number, active: boolean, coverAP: number}}
  * @throws {RangeError} неизвестная зона; `hit.penCover` отсутствует или вне целых ≥ 0 (D-054, ревью Q-142)
  */
-export function coverAt({ zone, cover = null, wearer = {}, hit = {} }) {
+export function coverAt(p = {}) {
+  p = requireRecord(p, "coverAt"); // Q-266 R3: null/декорированный массив — RangeError
+  const { zone, cover = null, wearer = {}, hit: rawHit = {} } = p;
+  const hit = optionalObject(rawHit, "hit"); // B-064/C-067: отсутствие → {}, null/массив — RangeError
   zoneOf(zone);
   int(hit.penCover, "hit.penCover", 0); // D-054: penCover обязателен и в автономном вызове (кейс 68d, ревью Q-142)
+  flag(hit.ignoreCover, "hit.ignoreCover"); // D-149/C-076: читаемые флаги — boolean при заданном
+  flag(hit.doubleAP, "hit.doubleAP");
+  checkWearer(wearer); // Q-266 R3: wearer.isPC — флаг носильщика (форма как у zoneArmour)
+  if (cover !== null && cover !== undefined) checkCover(cover, true); // Q-266 R3: форма укрытия
   const mainCur = cover?.main && cover.main.zones.includes(zone) ? cur(cover.main) : 0;
   const shieldCur = cover?.gunShield && cover.gunShield.zones.includes(zone) ? cur(cover.gunShield) : 0;
   const hero = cover?.heroPosition && wearer.isPC && mainCur + shieldCur > 0 ? 2 : 0;
@@ -344,26 +372,39 @@ export function coverAt({ zone, cover = null, wearer = {}, hit = {} }) {
  * @returns {object} `{ route, … }` — см. карточку п. 0, пп. 5, 7
  * @throws {RangeError} ошибки данных карточки
  */
-export function resolveArmourHit({ zone, raw, tb, hit = {}, pieces = [], wearer = {}, cover = null, comrade, corrosionRoll } = {}) {
-  hit = optionalObject(hit, "hit"); // B-064/C-067: отсутствие → {}, null/массив — RangeError
+export function resolveArmourHit(p = {}) {
+  p = requireRecord(p, "resolveArmourHit"); // Q-266 R3: null/декорированный массив — RangeError
+  const { zone, raw, tb, hit: rawHit = {}, pieces = [], wearer = {}, cover = null, comrade, corrosionRoll } = p;
+  const hit = optionalObject(rawHit, "hit"); // B-064/C-067: отсутствие → {}, null/массив — RangeError
   for (const k of ["warp", "ranged", "thrown", "primitive", "blast", "grenade", "shrapnel", "inBlastCentre", "firstAttackThisRound",
     "corrosive", "burning", "spray", "ignoreCover", "suppressing", "doubleAP"]) flag(hit[k], `hit.${k}`);
   if (zone !== undefined) zoneOf(zone);
+  // D-149/C-076: форма всего заданного входа — до ранних возвратов маршрутов (burning/comrade/яма):
+  // заданные raw/tb/pen*/comrade/cover/corrosionRoll проверяются, даже если маршрут их не читает
+  if (raw !== undefined) int(raw, "raw");
+  if (tb !== undefined) int(tb, "tb", 0);
+  for (const k of ["penCover", "penArmour", "penArmourNoViscous"]) if (hit[k] !== undefined) int(hit[k], `hit.${k}`, 0);
   checkPieces(pieces);
   checkWearer(wearer);
+  if (comrade !== undefined) {
+    if (!comrade || typeof comrade !== "object" || Array.isArray(comrade)) throw new RangeError("comrade должен быть объектом");
+    flag(comrade.takeCover, "comrade.takeCover");
+    if (comrade.K !== undefined && comrade.K !== 3 && comrade.K !== 6) throw new RangeError(`comrade.K должен быть 3 или 6: ${comrade.K}`);
+  }
+  if (cover !== null && cover !== undefined) checkCover(cover, false);
+  if (corrosionRoll !== undefined) {
+    const cr = int(corrosionRoll, "corrosionRoll", 1);
+    if (cr > 10) throw new RangeError(`corrosionRoll вне 1–10: ${cr}`);
+  }
   const apMul = hit.doubleAP ? 2 : 1;
 
   if (hit.burning) return { route: "burning", burnAP: burnAP(wearer) };
 
   if (comrade !== undefined) {
-    if (!comrade || typeof comrade !== "object") throw new RangeError("comrade должен быть объектом");
-    flag(comrade.takeCover, "comrade.takeCover");
     if (wearer.inFieldPit) throw new RangeError("товарищ в полевом укреплении не определён (у товарища нет зоны, D-049)");
     if (!comrade.takeCover) return { route: "comrade", comradeHit: true, cover };
-    if (comrade.K !== 3 && comrade.K !== 6) throw new RangeError(`comrade.K должен быть 3 или 6: ${comrade.K}`);
     int(hit.penCover, "hit.penCover", 0);
     int(raw, "raw");
-    checkCover(cover, false);
     const c = hit.warp ? warpFilter({ cover }).cover : cover;
     const mainCur = cur(c?.main), shieldCur = cur(c?.gunShield);
     const has = mainCur + shieldCur > 0 && !hit.ignoreCover;

@@ -93,4 +93,3 @@ export const fateField = () => new SchemaField({
     burnable: new BooleanField({ required: true, initial: false }), // D-027: разовые очки не сгорают
   })),
 });
-

@@ -70,8 +70,12 @@ function normalizeSource(source) {
 function assertState(burning) {
   if (!burning || typeof burning !== "object" || Array.isArray(burning)) fail("burning: требуется состояние burning или null");
   if (!Array.isArray(burning.sources) || burning.sources.length === 0) fail("burning.sources: непустой массив видов источников");
+  for (const s of burning.sources) { // Q-269/C-077: вид источника — непустая строка (normalizeSource)
+    if (typeof s !== "string" || s.length === 0) fail("burning.sources[]: непустые строки");
+  }
+  if (typeof burning.flame !== "boolean") fail("burning.flame — boolean"); // Q-269/C-077: форма состояния
   const m = burning.mods;
-  if (!m || typeof m !== "object") fail("burning.mods: требуется объект");
+  if (!m || typeof m !== "object" || Array.isArray(m)) fail("burning.mods: требуется объект"); // Q-269/C-077: декорированный массив — RangeError
   if (!Array.isArray(m.extraDamage)) fail("burning.mods.extraDamage: массив костей");
   if (!Number.isInteger(m.wpMod)) fail("burning.mods.wpMod: целое");
   if (!Number.isInteger(m.extinguishBase)) fail("burning.mods.extinguishBase: целое");
@@ -89,6 +93,7 @@ function assertState(burning) {
 function fireImmune(immune) {
   immune = optionalArray(immune, "immune"); // Q-263 (C-068): null — RangeError, отсутствие — []
   if (!Array.isArray(immune)) fail("immune: требуется массив");
+  for (const k of immune) if (typeof k !== "string" || k.length === 0) fail("immune[]: непустые строки"); // Q-269/C-077 (D-149)
   return immune.includes("fire");
 }
 
@@ -116,6 +121,7 @@ export function ignite(ctx) {
   const current = ctx.burning ?? null;
   if (current !== null) assertState(current);
   if (fireImmune(optionalArray(ctx.immune, "ctx.immune"))) return { burning: current, applied: false }; // п. 0; Q-263 (C-068): immune null — RangeError
+  if (ctx.since !== undefined && (!Number.isInteger(ctx.since) || ctx.since < 1)) fail("since: целое ≥ 1 (метка раунда)"); // Q-269/C-077 (D-149)
   const source = normalizeSource(ctx.source);
   if (ctx.test !== undefined) {
     if (ctx.test?.success !== true && ctx.test?.success !== false) fail("test: { success: boolean } или отсутствует");
@@ -270,7 +276,7 @@ export function burningTurn(ctx) {
   const tireless = optBool(ctx.tireless, "tireless"); // «Неутомимый», B-057 — как tasteOfAsh/neverDie
   const tasteOfAsh = optBool(ctx.tasteOfAsh, "tasteOfAsh"); // «Вкус пепла», D-140 «д»
   const neverDie = optBool(ctx.neverDie, "neverDie"); // «Неубиваемый» (усталость), D-140 «в»
-  const f = applyFatigue(tb, intGE(ctx.fatigue ?? 0, "fatigue"), 1, { tasteOfAsh, neverDie }); // D-105 «а»
+  const f = applyFatigue(tb, ctx.fatigue === undefined ? 0 : intGE(ctx.fatigue, "fatigue"), 1, { tasteOfAsh, neverDie }); // D-105 «а»; Q-269/C-077 (D-146): null ≠ 0
   const fatigue = { fatigue: f.fatigue, unconscious: f.unconscious };
   if (f.unconscious) fatigue.minutes = f.minutes;
   const canAct = optBool(ctx.canAct, "canAct");

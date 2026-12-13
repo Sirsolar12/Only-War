@@ -17,7 +17,7 @@ import { optionalObject } from "./validate.mjs";
 
 const fail = (m) => { throw new RangeError(`${m} (OW-COMBAT-QUALITY-AREA)`); };
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-const optBool = (v, name) => { if (v !== undefined && v !== null && typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`); };
+const optBool = (v, name) => { if (v !== undefined && typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`); };
 const intGE = (v, name, min) => { if (!Number.isInteger(v) || v < min) fail(`${name} должен быть целым ≥ ${min}: ${v}`); return v; };
 const numGE = (v, name, min) => { if (typeof v !== "number" || !Number.isFinite(v) || v < min) fail(`${name} должен быть числом ≥ ${min}: ${v}`); return v; };
 const isBool = (v, name) => { if (typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`); return v; };
@@ -109,9 +109,10 @@ export function areaDamageBase(p = {}) {
  * @throws {RangeError} `ammo` не объект
  */
 export function areaHitDamage(p = {}) {
-  const { ammo, base = {} } = optionalObject(p, "areaHitDamage"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
+  const { ammo, base } = optionalObject(p, "areaHitDamage"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!isObj(ammo)) fail("ammo — объект профиля боеприпаса");
-  return ammo.damage == null ? { raw: null, noDamage: true } : { raw: base.raw, noDamage: false };
+  const b = optionalObject(base, "areaHitDamage.base"); // Q-269 R5/C-078 (D-149): null/массив base — RangeError, не TypeError
+  return ammo.damage == null ? { raw: null, noDamage: true } : { raw: b.raw, noDamage: false };
 }
 
 /**

@@ -222,7 +222,7 @@ export function flameIgnite(p = {}) {
   const test = auto ? null : resolveRolledTest(p.roll, target);
   const res = ignite({
     burning: p.burning ?? null,
-    immune: p.immune ?? [],
+    immune: optionalArray(p.immune, "p.immune"), // Q-269 R5/C-078: null — RangeError, отсутствие — []
     test: test ? { success: test.success } : undefined,
     source: p.source ?? { kind: "weapon", flame: true },
     since: p.since,
@@ -515,7 +515,7 @@ export function applyOnHit(ctx = {}) {
   if (!hit) return out; // пп. 2–8 по не-hit не срабатывают (ревью Q-160)
   isInt(ctx.n ?? 0, "n", 0);
   let t = isInt(ctx.t, "t", -10000, 10000);
-  const immune = ctx.immune ?? [];
+  const immune = optionalArray(ctx.immune, "ctx.immune"); // Q-269 R5/C-078: null — RangeError, отсутствие — []
   let recReceived; // received из внутреннего конвейера записи (шаги 1/1а/1б CRITICAL п. 0)
   if (ctx.wounds && ctx.n !== undefined) {
     // шаг 1: урон записывается (OW-CHAR-WOUNDS, CRITICAL п. 0), включая крит. эффект строки; шаги 1а/1б —

@@ -652,3 +652,48 @@ test("OW-COMBAT-CONDITIONS B-064/C-068: верхние записи, масси�
   assert.equal(deafnessTest().autoFail, false, "без ctx — прежнее поведение ({})");
   assert.deepEqual(stopAllBleeding([{ kind: "bleeding" }]), [], "массив — прежнее поведение");
 });
+
+/* ───────────── C-077: Q-269 R1 — входной instances не мутируется (чистая функция) ───────────── */
+
+test("Q-269 R1 (C-077): applyBleeding и limbLossProcedure не меняют входной instances (прямой и публичный путь)", () => {
+  // прямой путь: applyBleeding возвращает новый массив с новым bleeding, вход не тронут
+  const input = [bleedingEffect("r1", "table-8-19", 5)];
+  const snap = JSON.stringify(input);
+  const r = applyBleeding({ effect: bleedingEffect("r2", "table-8-22", 3), instances: input });
+  assert.equal(r.applied, true);
+  assert.notEqual(r.instances, input, "результат — новый массив, не тот же объект");
+  assert.equal(r.instances.length, 2, "в результате — два bleeding");
+  assert.equal(JSON.stringify(input), snap, "входной список не изменился (не пополнился)");
+  // публичный путь: успешный limbLossProcedure пополняет переданный массив через applyBleeding
+  const eff = { kind: "limbLossProcedure", limb: "rightArm", part: "arm", origin: origin("r1", "table-8-19", 6) };
+  const before = [];
+  const op = limbLossProcedure({ effect: eff, medic: { characteristic: 40, rank: 1 }, roll: 25, instances: before });
+  assert.equal(op.outcome, "operated");
+  assert.notEqual(op.instances, before, "результат — новый массив");
+  assert.equal(op.instances.length, 1, "в результате — новое кровотечение");
+  assert.equal(before.length, 0, "переданный пустой массив не пополнился");
+  // ветки без добавления: дубль и иммунитет — тоже без мутации входа
+  const dup = applyBleeding({ effect: bleedingEffect("r1", "table-8-19", 5), instances: input });
+  assert.equal(dup.applied, false);
+  assert.notEqual(dup.instances, input);
+  const immune = applyBleeding({ effect: bleedingEffect("r3", "table-8-19", 2), instances: input, immune: ["bleeding"] });
+  assert.equal(immune.applied, false);
+  assert.notEqual(immune.instances, input);
+  assert.equal(JSON.stringify(input), snap);
+});
+
+/* ───────────── C-077: Q-269 R2 — формы вложенных записей и optional-флагов ───────────── */
+
+test("Q-269 R2 (C-077): декорированный массив вместо effect, medic/duration null — RangeError; флаги — boolean", () => {
+  assert.throws(() => applyBleeding({ effect: Object.assign([], { kind: "bleeding" }), instances: [] }), RangeError, "effect-декорированный массив — RangeError (R2)");
+  assert.equal(applyBleeding({ effect: { kind: "bleeding" }, instances: [] }).applied, true, "запись-эффект — прежнее поведение");
+  const eff = { kind: "limbLossProcedure", limb: "rightArm", part: "arm", origin: origin("r1", "table-8-19", 3) };
+  assert.equal(limbLossProcedure({ effect: eff }).deferred, true, "medic не задан — deferred (прежнее поведение)");
+  assert.throws(() => limbLossProcedure({ effect: eff, medic: null }), RangeError, "medic null — RangeError (R2), не deferred");
+  assert.deepEqual(lossOfConsciousness(), { duration: { minutes: 10 }, helpless: true }, "без duration — десять минут (прежнее)");
+  assert.throws(() => lossOfConsciousness({ duration: null }), RangeError, "duration null — RangeError (R2)");
+  assert.throws(() => bleedingHelp({ characteristic: 40, roll: 50, self: null }), RangeError, "self null — RangeError (R2)");
+  assert.throws(() => stumpCare({ medicCare: null, d100: 50, daysD10: 6, delayD10: 2 }), RangeError, "medicCare null — RangeError (R2)");
+  assert.throws(() => bleedingDeathRoll({ skipBleedRoll: null }), RangeError, "skipBleedRoll null — RangeError (R2)");
+  assert.deepEqual(bleedingDeathRoll({ skipBleedRoll: true }), { rolled: false, died: false }, "true — прежнее поведение");
+});

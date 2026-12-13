@@ -37,6 +37,8 @@ const COUNTER_ATTACK_MODIFIER = -20;
 
 const fail = (msg) => { throw new RangeError(msg); };
 const isStr = (v) => typeof v === "string" && v.length > 0;
+/** Запись (не null, не массив) — Q-266 R2/D-146: декорированный массив вместо записи — RangeError. */
+const isRecord = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
 const optInt = (v, name, lo, hi) => {
   if (v === undefined) return;
   if (!Number.isInteger(v) || v < lo || v > hi) fail(`${name} должен быть целым ${lo}…${hi}: ${v}`);
@@ -82,17 +84,17 @@ function assertAttack(a) {
 /** Форма входа `defender` (п. 0). Ранги умений проверяет `skillRankModifier` (п. 2), характеристику — п. 2. */
 function assertDefender(d) {
   if (!d || typeof d !== "object" || Array.isArray(d)) fail("defender должен быть объектом");
-  if (d.characteristics !== undefined && (typeof d.characteristics !== "object" || d.characteristics === null)) fail("defender.characteristics — объект");
+  if (d.characteristics !== undefined && !isRecord(d.characteristics)) fail("defender.characteristics — объект");
   for (const c of ["ag", "ws"]) {
     const v = d.characteristics?.[c];
     if (v !== undefined && !Number.isFinite(v)) fail(`characteristics.${c} должен быть числом: ${v}`);
   }
   if (d.agB !== undefined && (!Number.isInteger(d.agB) || d.agB < 0)) fail(`defender.agB должен быть целым ≥ 0: ${d.agB}`);
-  if (d.skills !== undefined && (typeof d.skills !== "object" || d.skills === null)) fail("defender.skills — объект");
+  if (d.skills !== undefined && !isRecord(d.skills)) fail("defender.skills — объект");
   for (const s of ["dodge", "parry"]) optInt(d.skills?.[s], `skills.${s}`, 0, 4);
   for (const k of ["isComrade", "stunned", "frenzied", "surprised", "unaware", "hasNaturalWeapon"]) optionalBool(d[k], `defender.${k}`);
   optInt(d.legsLost, "defender.legsLost", 0, 2);
-  if (d.grants !== undefined && (typeof d.grants !== "object" || d.grants === null)) fail("defender.grants — объект");
+  if (d.grants !== undefined && !isRecord(d.grants)) fail("defender.grants — объект");
   for (const g of ["battleRage", "counterAttack"]) optionalBool(d.grants?.[g], `grants.${g}`);
   if (d.engagedWith !== undefined && (!Array.isArray(d.engagedWith) || !d.engagedWith.every(isStr))) fail("defender.engagedWith — массив строк");
   if (d.meleeWeapons !== undefined && !Array.isArray(d.meleeWeapons)) fail("defender.meleeWeapons — массив");
@@ -104,11 +106,11 @@ function assertDefender(d) {
     seenIds.add(w.id);
     optionalBool(w.canWield, "meleeWeapons[].canWield");
     optionalBool(w.natural, "meleeWeapons[].natural");
-    if (w.traits !== undefined && (typeof w.traits !== "object" || w.traits === null)) fail("meleeWeapons[].traits — объект");
+    if (w.traits !== undefined && !isRecord(w.traits)) fail("meleeWeapons[].traits — объект");
     for (const t of WEAPON_TRAITS) optionalBool(w.traits?.[t], `meleeWeapons[].traits.${t}`);
   }
   if (d.evasionBonus !== undefined && !Number.isFinite(d.evasionBonus)) fail(`defender.evasionBonus должен быть числом (B-025): ${d.evasionBonus}`);
-  if (d.state !== undefined && (typeof d.state !== "object" || d.state === null)) fail("defender.state — объект");
+  if (d.state !== undefined && !isRecord(d.state)) fail("defender.state — объект");
   optionalBool(d.state?.counterAttackUsedThisTurn, "state.counterAttackUsedThisTurn");
 }
 
@@ -160,11 +162,19 @@ function denyReason(attack, defender, hits, skill) {
  */
 function areaAutoFail(attack, area, defender) {
   if (attack.area !== true) return false;
-  if (!area || typeof area !== "object" || Array.isArray(area)) fail("area-атака: нужен объект { exitDistance, constrained? } (п. 0)");
+  if (!isRecord(area)) fail("area-атака: нужен объект { exitDistance, constrained? } (п. 0)");
   if (!Number.isFinite(area.exitDistance) || area.exitDistance < 0) fail(`area.exitDistance должен быть числом ≥ 0: ${area.exitDistance}`);
   optionalBool(area.constrained, "area.constrained");
   if (!Number.isInteger(defender.agB) || defender.agB < 0) fail(`defender.agB (граница области в метрах) должен быть целым ≥ 0: ${defender.agB}`);
   return area.exitDistance > defender.agB || area.constrained === true;
+}
+
+/** Форма сведений области п. 0 (D-149/C-076: заданный area — форма всего входа, проверяется
+ * до веток denyReason/автопровала, а не только для area-атак). */
+function assertArea(area) {
+  if (!isRecord(area)) fail("area — объект { exitDistance, constrained? } (п. 0)");
+  if (!Number.isFinite(area.exitDistance) || area.exitDistance < 0) fail(`area.exitDistance должен быть числом ≥ 0: ${area.exitDistance}`);
+  optionalBool(area.constrained, "area.constrained");
 }
 
 /** Выбор п. 0: форма, запрет п. 1 (`allowed: false`) и оружие не из `weapons` — `RangeError`. */
@@ -202,6 +212,7 @@ function assertChoice(attack, defender, choice, hits) {
 export function evasionOptions(attack, defender, area) {
   assertAttack(attack);
   assertDefender(defender);
+  if (area !== undefined) assertArea(area); // D-149: форма заданной area — до веток п. 1
   const hits = hitsOf(attack);
   const dodgeReason = denyReason(attack, defender, hits, "dodge");
   let dodge;
@@ -361,6 +372,12 @@ export function applyEvasion(attack, defender, choice, test, opts = {}) {
   if (test.success && test.dos < 1) fail("успешный тест даёт dos ≥ 1 (OW-CORE-DEGREES)");
   if (!test.success && test.dos !== 0) fail("провальный тест имеет dos = 0");
   if (!opts || typeof opts !== "object" || Array.isArray(opts)) fail("opts должен быть объектом { removeIds?, breakRoll? }");
+  if (opts.removeIds !== undefined && (!Array.isArray(opts.removeIds) || !opts.removeIds.every(isStr))) {
+    fail("opts.removeIds — массив hitId (строк)"); // D-149: форма заданного opts до веток; состав — chooseRemoved
+  }
+  if (opts.breakRoll !== undefined && (!Number.isInteger(opts.breakRoll) || opts.breakRoll < 1 || opts.breakRoll > 100)) {
+    fail(`opts.breakRoll должен быть целым 1–100: ${opts.breakRoll}`); // D-149: форма до веток; использование — powerFieldCheck
+  }
   const ids = attack.hitList.map((h) => h.hitId);
   const total = hits.self + hits.comrade;
   let negatedIds = [];

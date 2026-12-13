@@ -484,3 +484,15 @@ test("OW-COMBAT-QUALITY-ONHIT B-064/C-069: верхние записи, p.immune
   assert.equal(orderDie({ landed: true, source: "weapon", flame: true, target: null }), null, "target: null — условий нет — прежнее поведение");
   assert.equal(orderDie({ landed: true, source: "weapon", flame: true }), null, "target отсутствует — условий нет — прежнее поведение");
 });
+
+// Q-269 R5 (C-078): optional-массивы не нормализуют null — immune: null → RangeError (D-146)
+test("OW-COMBAT-QUALITY-ONHIT R5: immune: null — RangeError у flameIgnite и applyOnHit (Q-269 R5)", () => {
+  assert.throws(() => flameIgnite({ hit: true, flame: true, t: 30, autoIgnite: true, immune: null }), RangeError,
+    "R5: flameIgnite immune: null — не «пустой список»");
+  assert.throws(() => flameIgnite({ hit: true, flame: true, t: 30, roll: 10, immune: null }), RangeError,
+    "R5: flameIgnite immune: null при броске — RangeError");
+  assert.throws(() => applyOnHit({ hit: true, t: 30, n: 0, immune: null }), RangeError,
+    "R5: applyOnHit immune: null — RangeError");
+  assert.equal(flameIgnite({ hit: true, flame: true, t: 30, autoIgnite: true }).applied, true,
+    "R5: без immune — возгорание как прежде (механика не менялась)");
+});

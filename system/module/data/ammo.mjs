@@ -12,7 +12,7 @@ const fail = (m) => { throw new RangeError(`${m} (OW-COMBAT-AMMO)`); };
 import { optionalObject } from "./validate.mjs";
 
 const isObj = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
-const optBool = (v, name) => { if (v !== undefined && v !== null && typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`); return v === true; };
+const optBool = (v, name) => { if (v !== undefined && typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`); return v === true; }; // Q-269 R3/C-077: явный null — RangeError (D-146)
 const intGE = (v, name, min) => { if (!Number.isInteger(v) || v < min) fail(`${name} должен быть целым ≥ ${min}: ${v}`); return v; };
 const isStr = (v, name) => { if (typeof v !== "string" || v.length === 0) fail(`${name} — непустая строка: ${v}`); return v; };
 

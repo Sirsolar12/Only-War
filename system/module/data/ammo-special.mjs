@@ -171,12 +171,13 @@ export function applyAmmo(profile, ammo) {
   if (m.vsMachine !== undefined) p.vsMachine = (p.vsMachine ?? 0) + m.vsMachine;
   if (m.penAdds !== undefined) p.adds = [...optionalArray(p.adds, "profile.adds"), ...m.penAdds]; // Q-263 (C-068): null — RangeError
   if (m.penFloors !== undefined) p.floors = [...optionalArray(p.floors, "profile.floors"), ...m.penFloors]; // Q-263 (C-068): null — RangeError
-  for (const [k, v] of Object.entries(m.add ?? {})) {
+  const add = optionalObject(m.add, "ammo.mods.add"); // Q-269 R6/C-077, D-148: add — необязательная запись; null — RangeError, отсутствие — без изменений
+  for (const [k, v] of Object.entries(add)) {
     if (!TRAIT_KEYS.includes(k)) fail(`mods.add: неизвестная особенность ${k}`);
     if (p[k] !== undefined && p[k] !== null && p[k] !== false) { /* уже есть — без изменений (вывод п. 2) */ }
     else p[k] = v;
   }
-  for (const k of m.remove ?? []) {
+  for (const k of optionalArray(m.remove, "ammo.mods.remove")) { // Q-269 R6/C-077, D-148: remove — необязательный string[]; null — RangeError
     if (!TRAIT_KEYS.includes(k)) fail(`mods.remove: неизвестная особенность ${k}`);
     if (p[k] !== undefined && p[k] !== null) delete p[k]; // теряет отсутствующую — без изменений (вывод п. 2)
   }

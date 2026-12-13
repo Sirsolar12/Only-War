@@ -213,7 +213,9 @@ export function deepClone(v) {
 /**
  * Достаточная эмуляция `foundry.utils.mergeObject` для слияния `_source.system` + `changes.system`
  * (`OW-DATA-ITEM` п. 8, `OW-DATA-ACTOR` п. 6): вложенные записи сливаются, массивы и примитивы
- * заменяются, операторы v14 (`-=ключ`) при `applyOperators: true` удаляют ключи.
+ * заменяются, операторы v14 при `applyOperators: true` — `-=`ключ удаляет ключ (ForcedDeletion),
+ * `==`ключ заменяет значение ключа целиком, без слияния (ForcedReplacement; декларации v14.371
+ * `helpers.d.mts` — deprecated-формы операторов `DataFieldOperator`).
  * @param {object} target
  * @param {object} source
  * @param {{inplace?: boolean, applyOperators?: boolean}} [options]
@@ -224,6 +226,10 @@ export function mergeObject(target, source, { inplace = false, applyOperators = 
   for (const [key, value] of Object.entries(source ?? {})) {
     if (applyOperators && key.startsWith("-=")) {
       delete out[key.slice(2)];
+      continue;
+    }
+    if (applyOperators && key.startsWith("==")) { // Q-271/C-081: ForcedReplacement — замена целиком
+      out[key.slice(2)] = isPlainObject(value) ? deepClone(value) : value;
       continue;
     }
     if (isPlainObject(value) && isPlainObject(out[key])) mergeObject(out[key], value, { inplace: true, applyOperators });

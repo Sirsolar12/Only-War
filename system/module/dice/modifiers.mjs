@@ -37,6 +37,8 @@ export const SKILL_RANK_IN_CAP = true;
  * @returns {{raw: number, total: number, capped: boolean}}
  */
 export function sumModifiers(modifiers) {
+  if (!Array.isArray(modifiers)) throw new RangeError("modifiers: требуется массив"); // Q-269/C-077 (D-149): элементы — числа
+  for (const m of modifiers) if (typeof m !== "number" || !Number.isFinite(m)) throw new RangeError(`modifiers[]: число, получено ${m}`);
   const raw = modifiers.reduce((a, b) => a + b, 0);
   const total = Math.max(-MODIFIER_CAP, Math.min(MODIFIER_CAP, raw));
   return { raw, total, capped: total !== raw };

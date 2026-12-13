@@ -13,7 +13,7 @@ import { resolveRolledTest } from "../dice/auto.mjs";
 import { testTarget } from "../dice/modifiers.mjs";
 import { resolveOpposed } from "../dice/opposed.mjs";
 import { isDouble } from "./doubles-comrade.mjs";
-import { optionalObject, optionalArray } from "./validate.mjs";
+import { optionalObject, optionalArray, optionalBool } from "./validate.mjs";
 import { canActOutOfTurn } from "./actions.mjs";
 
 const SOURCES = new Set(["suppressingFire", "overwatch", "other"]);
@@ -272,7 +272,8 @@ export function pinnedDbModifiers() {
  * @returns {{ok: boolean, code?: 'PINNED_ENGAGE'}}
  * @throws {RangeError} `engagesEnemy` не boolean
  */
-export function pinnedMove({ engagesEnemy } = {}) {
+export function pinnedMove(o = {}) {
+  const { engagesEnemy } = optionalObject(o, "pinnedMove"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
   bool(engagesEnemy, "engagesEnemy");
   return engagesEnemy ? { ok: false, code: "PINNED_ENGAGE" } : { ok: true };
 }
@@ -295,8 +296,8 @@ export function overwatchOrder(ow, other) {
   if (!other || typeof other !== "object" || Array.isArray(other)) fail("other должен быть объектом");
   const ag = int100(ow.ag, "ow.ag");
   const otherAg = int100(other.ag, "other.ag");
-  bool(ow.vigilant ?? false, "ow.vigilant");
-  bool(ow.accatran ?? false, "ow.accatran");
+  optionalBool(ow.vigilant, "ow.vigilant"); // Q-269 R4/C-077: boolean при заданном — ?? false нормализовал null (D-146)
+  optionalBool(ow.accatran, "ow.accatran");
   const char = ow.vigilant === true ? int100(ow.per, "ow.per") : ag;
   if (char !== otherAg) return { first: char > otherAg ? "ow" : "other", opposed: null };
   const owTarget = char + (ow.accatran === true ? 10 : 0);
@@ -385,7 +386,10 @@ export function suppressionBurstMode(shots) {
     if (!s || typeof s !== "object" || Array.isArray(s)) fail(`shots[${i}] — { burstMode, events }`);
     if (!BURST_MODES.has(s.burstMode)) fail(`shots[${i}].burstMode: ${s.burstMode} (semiAuto | fullAuto)`);
     const events = optionalArray(s.events, `shots[${i}].events`); // Q-263 (C-068): null — RangeError, отсутствие — []
-    const jammedShot = events.some((e) => e && typeof e === "object" && e.type === "jam" && e.source === "attack");
+    for (const e of events) { // Q-269/C-077: элементы — записи { type, source } (JSDoc object[])
+      if (!e || typeof e !== "object" || Array.isArray(e)) fail(`shots[${i}].events[] — запись события`);
+    }
+    const jammedShot = events.some((e) => e.type === "jam" && e.source === "attack");
     if (!jammedShot) {
       tests = true;
       if (s.burstMode === "fullAuto") full = true;

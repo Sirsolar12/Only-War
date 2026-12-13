@@ -343,3 +343,16 @@ test("OW-COMBAT-AMMO-SPECIAL B-064/C-068: верхние записи, ammo.mods
   assert.deepEqual(applyAmmo({ dice: 1, flat: 0, type: "impact" }, penAmmo).profile.adds, [2], "корректный вход — прежнее поведение");
   assert.deepEqual(bloodletterHit({ dealt: 2 }), { bleeding: true, mark: true }, "флаги по умолчанию — прежнее поведение");
 });
+
+/* ───────────── C-077: Q-269 R6 / D-148 — форма ammo.mods.add / ammo.mods.remove ───────────── */
+
+test("Q-269 R6 (C-077, D-148): mods.add — запись, mods.remove — string[]; null — RangeError", () => {
+  const weapon = { id: "weapon", damage: { flat: 0 } };
+  const ammo = { id: "custom", kind: "modifier", fits: ["weapon"], mods: { add: { tearing: true }, remove: ["accurate"] } };
+  const ok = applyAmmo(weapon, ammo);
+  assert.equal(ok.profile.tearing, true, "add работает (прежнее поведение)");
+  assert.equal("accurate" in ok.profile, false, "remove работает (прежнее поведение)");
+  assert.throws(() => applyAmmo(weapon, { ...ammo, mods: { add: null, remove: null } }), RangeError, "mods.add/remove null — RangeError (R6, D-146)");
+  assert.throws(() => applyAmmo(weapon, { ...ammo, mods: { remove: [1] } }), RangeError, "remove не строки — RangeError");
+  assert.deepEqual(applyAmmo(weapon, { ...ammo, mods: {} }).profile, { ...weapon }, "пустые mods — профиль без изменений");
+});
