@@ -4,7 +4,7 @@
  * «не читается в ветке» — не основание; явный null ≠ отсутствие — D-146; Q-266 R5, C-076).
  */
 import { test } from "node:test";
-import { fuzzContract } from "../helpers/contract-fuzz.mjs";
+import { fuzzContract, ex } from "../helpers/contract-fuzz.mjs";
 import {
   opposedResult, feint, consumeFeintMark, manoeuvre, knockDownTargets, knockDown, knockDownDamage,
   knockDownVia, stunAttack, takedown,
@@ -39,8 +39,9 @@ test("контракт: opposedResult / feint / consumeFeintMark / manoeuvre", (
       [{ winner: null, outcome: "bothFailed" }],
       [reroll], // reroll
     ],
-    nullable: ["0.winner"], // winner a|b|null (JSDoc п. 0)
+     // winner a|b|null (JSDoc п. 0)
   });
+    const FB1_0 = "JSDoc manoeuvres.mjs:feint";
   fuzzContract(feint, {
     name: "feint",
     calls: [
@@ -50,8 +51,9 @@ test("контракт: opposedResult / feint / consumeFeintMark / manoeuvre", (
       [{ opposed: winA, attackerId: "V", targetId: "G", turnId: "t1", scope: "combined", attackId: "std1" }], // «Боксёр»
       [{ opposed: winA, attackerId: "V", targetId: "G", turnId: "t1", via: "distractingStrike" }], // «Отвлекающий удар»
     ],
-    optional: ["0.scope", "0.attackId", "0.via"],
+    optional: { ...ex(FB1_0, ["0.scope",  "0.via"]) },
   });
+    const FB2_0 = "JSDoc manoeuvres.mjs:consumeFeintMark";
   fuzzContract(consumeFeintMark, {
     name: "consumeFeintMark",
     calls: [
@@ -68,7 +70,7 @@ test("контракт: opposedResult / feint / consumeFeintMark / manoeuvre", (
       [{ scope: "nextStandard", attackerId: "V", targetId: "G", turnId: "t1" },
         { id: "standardAttack", attackerId: "V", targetId: "G", turnId: "t1", attackIndex: 1 }], // вторая атака пары — idle
     ],
-    optional: ["0.used", "1.targetId", "1.attackId", "1.attackerId", "1.turnId", "1.attackIndex"],
+    optional: { ...ex(FB2_0, ["0.used", "1.targetId", "1.attackId", "1.attackerId", "1.turnId", "1.attackIndex"]) },
   });
   fuzzContract(manoeuvre, {
     name: "manoeuvre",
@@ -77,6 +79,7 @@ test("контракт: opposedResult / feint / consumeFeintMark / manoeuvre", (
 });
 
 test("контракт: knockDownTargets / knockDown / knockDownDamage", () => {
+    const FB4_0 = "JSDoc manoeuvres.mjs:knockDownTargets";
   fuzzContract(knockDownTargets, {
     name: "knockDownTargets",
     calls: [
@@ -85,8 +88,9 @@ test("контракт: knockDownTargets / knockDown / knockDownDamage", () => {
       [{ attackerStrength: 44, defenderStrength: 35, defenderSturdy: true }], // «Коренастый» +20
       [{ attackerStrength: 40, via: "charge" }],
     ],
-    optional: ["0.defenderStrength", "0.via", "0.aimBonus", "0.defenderSturdy", "0.external", "0.external.attacker", "0.external.defender"],
+    optional: { ...ex(FB4_0, ["0.defenderStrength", "0.via", "0.aimBonus", "0.defenderSturdy", "0.external", "0.external.attacker", "0.external.defender"]) },
   });
+    const FB5_0 = "JSDoc manoeuvres.mjs:knockDown";
   fuzzContract(knockDown, {
     name: "knockDown",
     calls: [
@@ -95,10 +99,11 @@ test("контракт: knockDownTargets / knockDown / knockDownDamage", () => {
       [{ opposed: winB, via: "afterMove" }], // защитник сбил атакующего
       [{ opposed: reroll, via: "half" }], // reroll — ничего не меняется
     ],
-    optional: ["0.via", "0.aimBonus", "0.damageChosen", "0.profile", "0.profile.sides", "0.profile.flat", "0.profile.primitive",
-      "0.profile.unarmedRules", "0.profile.type", "0.sb", "0.tb", "0.pieces", "0.unarmedFatigue", "0.threshold",
-      "0.extraDamage", "0.rng", "0.faces", "0.profile.dice"],
+    optional: { ...ex(FB5_0, ["0.via",  "0.damageChosen",  "0.profile.sides", "0.profile.flat", 
+      "0.profile.unarmedRules", "0.profile.type",     
+        ]) },
   });
+    const FB6_0 = "JSDoc manoeuvres.mjs:knockDownDamage — sides: нет → к10 (природное/без оружия); flat — часть суммы";
   fuzzContract(knockDownDamage, {
     name: "knockDownDamage",
     calls: [
@@ -107,12 +112,13 @@ test("контракт: knockDownTargets / knockDown / knockDownDamage", () => {
       [{ profile: UNARMED, sb: 4, tb: 3, faces: [10], unarmedFatigue: true, threshold: 8, extraDamage: 2 }], // «десятки = пятёрки», гнев
       [{ profile: NATURAL, sb: 4, tb: 3, faces: [3], pieces: [{ ap: 4, zones: ["body"], type: "flak", quality: "common", layer: 0 }] }],
     ],
-    optional: ["0.pieces", "0.pieces.0.type", "0.pieces.0.quality", "0.pieces.0.layer", "0.unarmedFatigue", "0.threshold", "0.extraDamage", "0.rng", "0.profile.sides", "0.profile.flat",
-      "0.profile.unarmedRules", "0.profile.type", "0.profile.dice"], // sides: нет → к10 (природное/без оружия); flat — часть суммы
+    optional: { ...ex(FB6_0, ["0.pieces", "0.pieces.0.type", "0.pieces.0.quality", "0.pieces.0.layer", "0.unarmedFatigue", "0.threshold", "0.extraDamage", "0.rng", "0.profile.sides", "0.profile.flat",
+      "0.profile.unarmedRules", "0.profile.type"]) }, // sides: нет → к10 (природное/без оружия); flat — часть суммы
   });
 });
 
 test("контракт: knockDownVia / stunAttack / takedown", () => {
+    const FB7_0 = "JSDoc manoeuvres.mjs:knockDownVia";
   fuzzContract(knockDownVia, {
     name: "knockDownVia",
     calls: [
@@ -120,8 +126,9 @@ test("контракт: knockDownVia / stunAttack / takedown", () => {
       [[{ id: "move", type: "half" }, { id: "knockDown" }], 1], // «afterMove» (D-069)
       [[{ id: "knockDown" }], 0], // «half»
     ],
-    optional: ["0.0.type", "0.0.replaceAttack"],
+    optional: { ...ex(FB7_0, ["0.0.type"]) },
   });
+    const FB8_0 = "JSDoc manoeuvres.mjs:stunAttack";
   fuzzContract(stunAttack, {
     name: "stunAttack",
     calls: [
@@ -131,9 +138,10 @@ test("контракт: knockDownVia / stunAttack / takedown", () => {
       [{ weapon: "melee", ws: 42, roll: 15, sb: 4, tb: 3, attackMods: [{ source: "action", value: -20 }], external: -10, takedownTalent: true }],
       [{ weapon: "melee", ws: 42, roll: 15, sb: 4, tb: 3, evaded: true }], // снятое попадание
     ],
-    optional: ["0.penA", "0.takedownTalent", "0.evaded", "0.rng", "0.attackMods", "0.external",
-      "0.comrades", "0.pieces", "0.hit"],
+    optional: { ...ex(FB8_0, ["0.penA", "0.takedownTalent", "0.evaded",  "0.attackMods", "0.external",
+       ]) },
   });
+    const FB9_0 = "JSDoc manoeuvres.mjs:takedown — defender обязателен при пробитии (JSDoc п. 5)";
   fuzzContract(takedown, {
     name: "takedown",
     calls: [
@@ -143,8 +151,8 @@ test("контракт: knockDownVia / stunAttack / takedown", () => {
       [{ action: "standardAttack", ws: 42, attackMods: 0, roll: 90, weapon: KNIFE, tb: 3 }], // промах
       [{ action: "standardAttack", ws: 42, attackMods: 0, roll: 95, weapon: { sides: 5, flat: 3, type: "rending", corrosive: true }, tb: 3 }], // промах коррозийным — форма weapon до веток (D-149)
     ],
-    optional: ["0.weapon", "0.weapon.flat", "0.weapon.sides", "0.weapon.type", "0.weapon.corrosive", "0.sb", "0.external", "0.corrosionRoll", "0.rng",
-      "0.defender.sturdy", "0.zones", "0.zones.0", "0.faces", "0.faces.0", "0.pieces", "0.pieces.type",
-      "0.hit", "0.cover", "0.hits"], // defender обязателен при пробитии (JSDoc п. 5)
+    optional: { ...ex(FB9_0, ["0.weapon", "0.weapon.flat", "0.weapon.sides", "0.weapon.type", "0.weapon.corrosive", "0.sb",   
+      "0.defender.sturdy", "0.zones",  "0.faces",   
+       ]) }, // defender обязателен при пробитии (JSDoc п. 5)
   });
 });

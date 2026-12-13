@@ -247,8 +247,9 @@ export function applyPermanentCharSet(c, value, condition = null, mods = {}) {
   assertCharState(c);
   int(value, "charSet.value");
   if (value > c.base) throw new RangeError(`charSet ${value} больше base ${c.base}`);
-  if (condition) {
-    if (!condition || typeof condition !== "object" || Array.isArray(condition)) throw new RangeError(`условие charSet — запись { op, value }: ${String(condition)}`);
+  // D-150: условие — запись { op, value } или null/отсутствие; false/0/"" — неверная форма (RangeError)
+  if (condition !== undefined && condition !== null) {
+    if (typeof condition !== "object" || Array.isArray(condition)) throw new RangeError(`условие charSet — запись { op, value }: ${String(condition)}`);
     const test = CONDITIONS[condition.op];
     if (!test) throw new RangeError(`условие charSet: ${condition.op}`);
     if (!Number.isInteger(condition.value)) throw new RangeError(`условие charSet: value должен быть целым: ${String(condition.value)}`);

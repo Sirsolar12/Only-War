@@ -4,10 +4,11 @@
  * JSDoc/карточке; optStr допускает null по коду (класс/классы гранта) — nullable.
  */
 import { test } from "node:test";
-import { fuzzContract } from "../helpers/contract-fuzz.mjs";
+import { fuzzContract, ex } from "../helpers/contract-fuzz.mjs";
 import { twinLinkedModifiers, twinLinkedHits, twinLinkedReload, canWield } from "../../system/module/data/quality-use.mjs";
 
 test("контракт: twinLinkedModifiers", () => {
+    const FB0_0 = "JSDoc quality-use.mjs:twinLinkedModifiers";
   fuzzContract(twinLinkedModifiers, {
     name: "twinLinkedModifiers",
     calls: [
@@ -16,11 +17,12 @@ test("контракт: twinLinkedModifiers", () => {
       [{ weapon: {}, barrelsFiring: 2 }], // нет «Спаренного»
       [{ weapon: { twinLinked: true }, barrelsFiring: 2, spray: true }], // «Распыляющее» — нет
     ],
-    optional: ["0.weapon.twinLinked", "0.spray"],
+    optional: { ...ex(FB0_0, ["0.weapon.twinLinked", "0.spray"]) },
   });
 });
 
 test("контракт: twinLinkedHits", () => {
+    const FB1_0 = "JSDoc quality-use.mjs:twinLinkedHits";
   fuzzContract(twinLinkedHits, {
     name: "twinLinkedHits",
     calls: [
@@ -32,13 +34,16 @@ test("контракт: twinLinkedHits", () => {
       [{ weapon: { twinLinked: true }, barrelsFiring: 2, hits: 2, dos: 2, jam: { forcedMiss: false } }],
       [{ weapon: { twinLinked: true }, barrelsFiring: 2, hits: 2, dos: 2, jam: null }], // JSDoc: или null
     ],
-    optional: ["0.weapon.twinLinked", "0.weapon.storm", "0.jam"],
-    nullable: ["0.jam"],
-    union: ["0.jam.forcedMiss"], // элементы исхода resolveJam, кроме forcedMiss, не читаются
+    optional: { ...ex(FB1_0, ["0.weapon.twinLinked", "0.weapon.storm", "0.jam"]), ...ex(FB1_0, ["0.jam.forcedMiss"]) },
+    nullable: { ...ex(FB1_0, ["0.jam"]) },
+     // элементы исхода resolveJam, кроме forcedMiss, не читаются
   });
 });
 
 test("контракт: twinLinkedReload", () => {
+    const FB2_0 = "JSDoc quality-use.mjs:twinLinkedReload — reloadHalf класс не читает; reload — half|full|N|'-' (N — целое ≥ 1)";
+  const FB2_1 = "JSDoc quality-use.mjs:twinLinkedReload";
+  const FB2_2 = "JSDoc quality-use.mjs:twinLinkedReload — null = отсутствие";
   fuzzContract(twinLinkedReload, {
     name: "twinLinkedReload",
     calls: [
@@ -50,13 +55,18 @@ test("контракт: twinLinkedReload", () => {
       [{ weapon: { twinLinked: true, reload: "half" } }], // ЧД → 2 ЧД
       [{ weapon: { twinLinked: true, reload: "-" } }], // техника — null
     ],
-    optional: ["0.carefulCare", "0.accelerated", "0.rapidReload", "0.reloadAdjust",
-      "0.reloadAdjust.0.source"],
-    union: ["0.weapon.class", "0.weapon.reload"], // reloadHalf класс не читает; reload — half|full|N|'-' (N — целое ≥ 1)
+    nullable: { ...ex(FB2_2, ["0.weapon.class"]) },
+    optional: { ...ex(FB2_1, ["0.carefulCare", "0.accelerated", "0.rapidReload", "0.reloadAdjust"]), ...ex(FB2_1, ["0.weapon.class"]) },
+    union: {
+      "0.weapon.class": { types: ["str"], basis: FB2_0 },
+      "0.weapon.reload": { types: ["str"], basis: FB2_0 }
+    }, // reloadHalf класс не читает; reload — half|full|N|'-' (N — целое ≥ 1)
   });
 });
 
 test("контракт: canWield", () => {
+    const FB3_0 = "JSDoc quality-use.mjs:canWield — optStr допускает null (по коду)";
+  const FB3_1 = "JSDoc quality-use.mjs:canWield";
   fuzzContract(canWield, {
     name: "canWield",
     calls: [
@@ -66,8 +76,8 @@ test("контракт: canWield", () => {
       [{}, { class: "basic" }], // без «Неуклюжего»
       [{ clumsy: false }, { class: "melee" }, {}], // ok
     ],
-    optional: ["0.clumsy", "1.ogrynProof", "1.class", "2", "2.clumsyExempt", "2.clumsyExempt.classes"],
-    nullable: ["1.class", "2.clumsyExempt.classes.0"], // optStr допускает null (по коду)
-    union: ["2.clumsyExempt.classes.1"],
+    optional: { ...ex(FB3_1, ["0.clumsy", "1.ogrynProof", "1.class",  "2.clumsyExempt"]) },
+    nullable: { ...ex(FB3_0, ["1.class", "2.clumsyExempt.classes.0"]) }, // optStr допускает null (по коду)
+    
   });
 });

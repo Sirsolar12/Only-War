@@ -9,12 +9,20 @@
  * Идентификаторы и русские термины — по `.agents/GLOSSARY.md`.
  */
 
-/** Построить словарь `{ id: { label, abbr? } }` с ключами локализации по шаблону. */
+/**
+ * Построить словарь `{ id: { label, abbr? } }` с ключами локализации по шаблону.
+ * Словарь без прототипа (`Object.create(null)`): унаследованные имена `toString`/`constructor`
+ * не являются собственными ключами, поэтому любая проверка choices (`value in choices`,
+ * `choices[value] !== undefined`, `includes`) отвергает их. D-149/R3 (C-085): схема не должна
+ * зависеть от прототипа — `choices` — либо массив собственных id (`Object.keys`), либо словарь
+ * без прототипа (D-151).
+ * @returns {Record<string, {label: string, abbr?: string}>}
+ */
 const dict = (prefix, ids, { abbr = false } = {}) =>
-  Object.freeze(Object.fromEntries(ids.map(id => [id, Object.freeze({
+  Object.freeze(Object.assign(Object.create(null), Object.fromEntries(ids.map(id => [id, Object.freeze({
     label: `OW.${prefix}.${id}.label`,
     ...(abbr ? { abbr: `OW.${prefix}.${id}.abbr` } : {})
-  })])));
+  })]))));
 
 export const SYSTEM_ID = "only-war";
 

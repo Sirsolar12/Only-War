@@ -844,6 +844,9 @@ test("OW-COMBAT-UNARMED-GRAPPLE B-064/C-068: верхние записи, сто
   assert.throws(() => attackModifierAgainstGrappled({ controllerId: "A", victimId: "B" }, "B", null), RangeError, "opts null — RangeError");
   assert.throws(() => validateGrappleTurn(null, "controller"), RangeError, "validateGrappleTurn turn null — RangeError");
   assert.throws(() => controllerAction({ self: null, grapple: {} }), RangeError, "controllerAction self null — RangeError");
+  // Q-272 R6 (C-084): other обязателен в escape/reverse (как resolveVsComrade); раньше — TypeError на .size
+  assert.throws(() => victimAction({ kind: "escape", grapple: { controllerId: "C", victimId: "V" }, self: { char: 35, roll: 15, size: 4 } }), (e) => e instanceof RangeError && e.message.includes("other"), "escape без other — RangeError (Q-272 R6)");
+  assert.throws(() => victimAction({ kind: "reverse", grapple: { controllerId: "C", victimId: "V" }, self: { char: 35, roll: 15, size: 4 }, other: null }), (e) => e instanceof RangeError && e.message.includes("other"), "reverse other: null — RangeError (Q-272 R6)");
   assert.equal(unarmedAttack({ engaged: true, attacker: { weapon: true }, defender: {} }).modifier, 0, "корректный вход — прежнее поведение");
 });
 

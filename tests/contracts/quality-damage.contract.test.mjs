@@ -4,7 +4,7 @@
  * по JSDoc/карточке.
  */
 import { test } from "node:test";
-import { fuzzContract } from "../helpers/contract-fuzz.mjs";
+import { fuzzContract, ex } from "../helpers/contract-fuzz.mjs";
 import {
   clampRating, reduceQualities, accurateTestModifiers, accurateBonusCount, resolveHit,
   replacementTarget,
@@ -17,17 +17,19 @@ test("контракт: clampRating / reduceQualities", () => {
     name: "clampRating",
     calls: [[5], [0], [13]], // 1…10
   });
+    const FB1_0 = "JSDoc quality-damage.mjs:reduceQualities";
   fuzzContract(reduceQualities, {
     name: "reduceQualities",
     calls: [
       [{ proven: [2, 3], primitive: [8, 6], felling: [4, 2] }], // max / min / max
       [{}], // без источников — null
     ],
-    optional: ["0.proven", "0.primitive", "0.felling", "0.proven.0", "0.primitive.0", "0.felling.0"],
+    optional: { ...ex(FB1_0, ["0.proven", "0.primitive", "0.felling",  ]) },
   });
 });
 
 test("контракт: accurateTestModifiers / accurateBonusCount", () => {
+    const FB2_0 = "JSDoc quality-damage.mjs:accurateTestModifiers";
   fuzzContract(accurateTestModifiers, {
     name: "accurateTestModifiers",
     calls: [
@@ -35,9 +37,10 @@ test("контракт: accurateTestModifiers / accurateBonusCount", () => {
       [{ accurate: true, ranged: true, aimApplied: false }], // прицел не применён
       [{ accurate: false, ranged: false }], // без «Точного»
     ],
-    optional: ["0.accurate", "0.ranged", "0.aimApplied", "0.mode"],
-    union: ["0.accurate", "0.ranged", "0.aimApplied"], // optBool — необязательные (default false)
+    optional: { ...ex(FB2_0, ["0.accurate", "0.ranged", "0.aimApplied"]) },
+     // optBool — необязательные (default false)
   });
+    const FB3_0 = "JSDoc quality-damage.mjs:accurateBonusCount";
   fuzzContract(accurateBonusCount, {
     name: "accurateBonusCount",
     calls: [
@@ -46,14 +49,15 @@ test("контракт: accurateTestModifiers / accurateBonusCount", () => {
       [{ accurate: true, ranged: true, aimApplied: true, mode: "single", hit: false }], // промах — 0
       [{ accurate: false, ranged: false }], // без «Точного» — 0
     ],
-    optional: ["0.accurate", "0.ranged", "0.aimApplied", "0.mode", "0.hit", "0.weaponClass",
-      "0.accurateAsBasic", "0.dos"],
-    nullable: ["0.dos"], // dos ?? 0
-    union: ["0.accurate", "0.ranged", "0.aimApplied", "0.hit", "0.accurateAsBasic"],
+    optional: { ...ex(FB3_0, ["0.accurate", "0.ranged", "0.aimApplied", "0.mode", "0.hit", "0.weaponClass",
+      "0.accurateAsBasic", "0.dos"]) },
+     // dos ?? 0
+    
   });
 });
 
 test("контракт: resolveHit (обычная атака / «Разрывное»)", () => {
+    const FB4_0 = "JSDoc quality-damage.mjs:resolveHit";
   fuzzContract(resolveHit, {
     name: "resolveHit",
     calls: [
@@ -64,12 +68,12 @@ test("контракт: resolveHit (обычная атака / «Разрывн
       [{ profile: { n: 1, s: 10 }, rolls: [4, 7, 1], tearing: true, tearingExtra: 1, ranged: true,
         aimApplied: false, mode: "single", weaponClass: "basic", hit: true, t: 40 }], // цепное «Разрывное»
     ],
-    optional: ["0.tearing", "0.tearingExtra", "0.accurate", "0.ranged" /* требуется boolean — см. ниже */,
-      "0.proven", "0.proven.0", "0.primitive", "0.primitive.0", "0.felling", "0.ut",
-      "0.accurateRolls", "0.accurateRolls.0", "0.sourceSet", "0.sourceSet.pool", "0.sourceSet.index",
-      "0.orderDie", "0.orderDie.raw", "0.weaponClass", "0.mode"],
-    nullable: ["0.felling", "0.ut", "0.sourceSet", "0.orderDie", "0.accurateRolls.0"],
-    union: ["0.tearing"],
+    optional: { ...ex(FB4_0, [   
+           
+          
+        "0.weaponClass", "0.mode"]) },
+    
+    
   });
 });
 
@@ -83,9 +87,8 @@ test("контракт: resolveHit («Точное» с доп. костями)"
         mode: "single", hit: true, accurateAsBasic: true, dos: 3,
         accurateRolls: [6], t: 40 }], // «Точное как базовое» без weaponClass (1 доп. кость)
     ],
-    optional: ["0.accurateAsBasic", "0.proven", "0.primitive", "0.felling", "0.ut",
-      "0.sourceSet", "0.orderDie"],
-    nullable: ["0.felling", "0.ut", "0.sourceSet", "0.orderDie"],
+    
+    
   });
 });
 
@@ -96,6 +99,6 @@ test("контракт: replacementTarget", () => {
       [HIT_OUT, 0], // weapon → замена кости урона
       [{ pools: ["weapon", "accurate"], values: [3, 8] }, 0], // вторая кость — «Точное», damageIndex 0
     ],
-    optional: [],
+    
   });
 });

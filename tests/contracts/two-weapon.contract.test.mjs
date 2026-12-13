@@ -5,7 +5,7 @@
  * читаемые строгим сравнением (`talents.x === true`).
  */
 import { test } from "node:test";
-import { fuzzContract } from "../helpers/contract-fuzz.mjs";
+import { fuzzContract, ex } from "../helpers/contract-fuzz.mjs";
 import {
   twoWeaponGrant, twoWeaponModifiers, pairTargetCheck, pairSuppressingFire,
   pairSuppression, hipShootingShots,
@@ -20,6 +20,7 @@ const WIELDER = { dominantHand: "right" };
 const LASGUN = { id: "лазган", mode: "ranged", oneHanded: true };
 
 test("контракт: twoWeaponGrant", () => {
+    const FB0_0 = "JSDoc two-weapon.mjs:twoWeaponGrant";
   fuzzContract(twoWeaponGrant, {
     name: "twoWeaponGrant",
     calls: [
@@ -30,14 +31,15 @@ test("контракт: twoWeaponGrant", () => {
       [{ ...WIELDER, talents: { twoWeaponMelee: true } }, { left: KNIFE, right: PISTOL }], // смешанная — оба таланта — NO_TALENT
       [{ ...WIELDER }, { left: KNIFE, right: SWORD }], // без таланта — NO_TALENT
     ],
-    optional: ["0.dominantHand", "0.talents", "0.talents.twoWeaponMelee", "0.talents.twoWeaponRanged",
-      "1.left.weaponClass", "1.right.weaponClass", "1.left.traits", "1.right.traits", "1.left.rof", "1.right.rof"],
-    nullable: ["1.left", "1.right", "1.left.weaponClass", "1.right.weaponClass"],
-    union: ["0.talents.twoWeaponMelee", "0.talents.twoWeaponRanged", "1.left.weaponClass", "1.right.weaponClass"],
+    optional: { ...ex(FB0_0, ["0.dominantHand", "0.talents", "0.talents.twoWeaponMelee", "0.talents.twoWeaponRanged",
+      "1.left.weaponClass", "1.right.weaponClass",   ]) },
+    nullable: { ...ex(FB0_0, ["1.left", "1.right", "1.left.weaponClass", "1.right.weaponClass"]) },
+    
   });
 });
 
 test("контракт: twoWeaponModifiers", () => {
+    const FB1_0 = "JSDoc two-weapon.mjs:twoWeaponModifiers";
   fuzzContract(twoWeaponModifiers, {
     name: "twoWeaponModifiers",
     calls: [
@@ -49,17 +51,21 @@ test("контракт: twoWeaponModifiers", () => {
       [{ wielder: { dominantHand: "left", talents: { twoWeaponMelee: true } }, hands: { left: KNIFE, right: SWORD },
         item: "нож", pair: true }], // предмет в рабочей руке — без offHand
     ],
-    optional: ["0.wielder.talents", "0.wielder.talents.twoWeaponMelee", "0.wielder.talents.bladeDancer",
+    optional: { ...ex(FB1_0, [  "0.wielder.talents.bladeDancer",
       "0.hands.left.traits", "0.hands.right.traits", "0.hands.left.traits.balanced", "0.hands.right.traits.balanced",
-      "0.hands.left.weaponClass", "0.hands.right.weaponClass", "0.hands.left.rof", "0.hands.right.rof"],
-    nullable: ["0.hands.left", "0.hands.right", "0.hands.left.weaponClass", "0.hands.right.weaponClass"],
-    union: ["0.wielder.talents.twoWeaponMelee", "0.wielder.talents.bladeDancer",
-      "0.hands.left.traits.balanced", "0.hands.right.traits.balanced",
-      "0.hands.left.weaponClass", "0.hands.right.weaponClass"],
+        ]) },
+    nullable: { ...ex(FB1_0, ["0.hands.left",  ]), ...ex(FB1_0, ["0.hands.left.traits.balanced", "0.hands.right.traits.balanced"]) },
+    union: {
+      "0.hands.left.traits.balanced": { types: ["bool"], basis: FB1_0 },
+      "0.hands.right.traits.balanced": { types: ["bool"], basis: FB1_0 }
+    },
   });
 });
 
 test("контракт: pairTargetCheck", () => {
+    const FB2_0 = "JSDoc two-weapon.mjs:pairTargetCheck";
+  const FB2_1 = "JSDoc two-weapon.mjs:pairTargetCheck — из предмета руки читаются id ЛЕВОЙ руки (перебор find) и weaponClass";
+  const FB2_2 = "JSDoc two-weapon.mjs:pairTargetCheck — null = отсутствие";
   fuzzContract(pairTargetCheck, {
     name: "pairTargetCheck",
     calls: [
@@ -84,18 +90,27 @@ test("контракт: pairTargetCheck", () => {
         second: { mode: "ranged", item: "пистолет", target: "орк2", engagedWithTarget: false },
         attackerEngaged: false, distanceBetweenTargets: 20 }], // «Независимое прицеливание» — без предела [Ц18]
     ],
-    optional: ["0.distanceBetweenTargets", "0.rangedWhileEngaged", "0.wielder.talents",
+    nullable: { ...ex(FB2_2, ["0.hands.right", "0.hands.left.mode", "0.hands.left.oneHanded", "0.hands.right.mode", "0.hands.right.oneHanded", "0.hands.right.id"]) },
+    optional: { ...ex(FB2_1, [  "0.wielder.talents",
       "0.wielder.dominantHand", "0.wielder.talents.independentTargeting",
-      "0.hands.left.mode", "0.hands.left.oneHanded", "0.hands.left.weaponClass",
-      "0.hands.right.mode", "0.hands.right.oneHanded", "0.hands.right.weaponClass",
-      "0.hands.right.id"], // из предмета руки читаются id ЛЕВОЙ руки (перебор find) и weaponClass
-    union: ["0.hands", "0.hands.left", "0.hands.right", "0.hands.left.mode", "0.hands.left.oneHanded",
-      "0.hands.left.weaponClass", "0.hands.right.mode", "0.hands.right.oneHanded", "0.hands.right.weaponClass",
-      "0.hands.right.id", "0.wielder.talents.independentTargeting"],
+      "0.hands.left.mode", "0.hands.left.oneHanded", 
+      "0.hands.right.mode", "0.hands.right.oneHanded", 
+      "0.hands.right.id"]), ...ex(FB2_0, ["0.hands.right"]) }, // из предмета руки читаются id ЛЕВОЙ руки (перебор find) и weaponClass
+    union: {
+      "0.hands": { types: ["recordToArray"], basis: FB2_0 },
+      "0.hands.left": { types: ["recordToArray"], basis: FB2_0 },
+      "0.hands.right": { types: ["recordToArray"], basis: FB2_0 },
+      "0.hands.left.mode": { types: ["str"], basis: FB2_0 },
+      "0.hands.left.oneHanded": { types: ["bool"], basis: FB2_0 },
+      "0.hands.right.mode": { types: ["str"], basis: FB2_0 },
+      "0.hands.right.oneHanded": { types: ["bool"], basis: FB2_0 },
+      "0.hands.right.id": { types: ["str"], basis: FB2_0 }
+    },
   });
 });
 
 test("контракт: pairSuppressingFire", () => {
+    const FB3_0 = "JSDoc two-weapon.mjs:pairSuppressingFire";
   fuzzContract(pairSuppressingFire, {
     name: "pairSuppressingFire",
     calls: [
@@ -105,13 +120,12 @@ test("контракт: pairSuppressingFire", () => {
       [{ ...WIELDER, talents: { twoWeaponRanged: true } },
         { left: PISTOL, right: PISTOL2 }], // без rof (нет очередей) — одним оружием
     ],
-    optional: ["0.dominantHand", "0.talents", "0.talents.twoWeaponRanged", "0.talents.twoWeaponMelee",
-      "1.left.weaponClass", "1.right.weaponClass", "1.left.traits", "1.right.traits",
+    optional: { ...ex(FB3_0, ["0.dominantHand", "0.talents", "0.talents.twoWeaponRanged", "0.talents.twoWeaponMelee",
+      "1.left.weaponClass", "1.right.weaponClass",  
       "1.left.rof", "1.left.rof.single", "1.left.rof.semi", "1.left.rof.full",
-      "1.right.rof", "1.right.rof.single", "1.right.rof.semi", "1.right.rof.full"],
-    nullable: ["1.left", "1.right", "1.left.weaponClass", "1.right.weaponClass", "1.left.rof", "1.right.rof"],
-    union: ["0.talents.twoWeaponRanged", "0.talents.twoWeaponMelee",
-      "1.left.weaponClass", "1.right.weaponClass"],
+      "1.right.rof", "1.right.rof.single", "1.right.rof.semi", "1.right.rof.full"]) },
+    nullable: { ...ex(FB3_0, ["1.left", "1.right", "1.left.weaponClass", "1.right.weaponClass", "1.left.rof", "1.right.rof"]) },
+    
   });
 });
 
@@ -127,16 +141,16 @@ test("контракт: pairSuppression", () => {
 });
 
 test("контракт: hipShootingShots", () => {
+    const FB5_0 = "JSDoc two-weapon.mjs:hipShootingShots";
   fuzzContract(hipShootingShots, {
     name: "hipShootingShots",
     calls: [
       [{ ...WIELDER, talents: { hipShooting: true, twoWeaponRanged: true } }, { left: PISTOL, right: PISTOL2 }], // 2 [Ц19]
       [{ ...WIELDER, talents: { hipShooting: true } }, { left: PISTOL, right: null }], // без пары — 1
     ],
-    optional: ["0.dominantHand", "0.talents", "0.talents.hipShooting", "0.talents.twoWeaponRanged",
-      "1.left.weaponClass", "1.right.weaponClass", "1.left.traits", "1.right.traits", "1.left.rof", "1.right.rof"],
-    nullable: ["1.left", "1.right", "1.left.weaponClass", "1.right.weaponClass"],
-    union: ["0.talents.hipShooting", "0.talents.twoWeaponRanged",
-      "1.left.weaponClass", "1.right.weaponClass"],
+    optional: { ...ex(FB5_0, ["0.dominantHand",   "0.talents.twoWeaponRanged",
+      "1.left.weaponClass", "1.right.weaponClass",   ]) },
+    nullable: { ...ex(FB5_0, ["1.left", "1.right", "1.left.weaponClass", "1.right.weaponClass"]) },
+    
   });
 });

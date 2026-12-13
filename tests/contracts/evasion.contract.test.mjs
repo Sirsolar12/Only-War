@@ -4,7 +4,7 @@
  * формы заданных area/external/opts проверяются до ранних возвратов — Q-266 R2, C-076).
  */
 import { test } from "node:test";
-import { fuzzContract } from "../helpers/contract-fuzz.mjs";
+import { fuzzContract, ex } from "../helpers/contract-fuzz.mjs";
 import { evasionOptions, evasionTarget, evasionTest, applyEvasion } from "../../system/module/data/evasion.mjs";
 
 const hit = (hitId, target, zone = null) => ({ hitId, target, zone });
@@ -20,16 +20,10 @@ const defender = (over = {}) => ({
 });
 const KNIFE = { id: "нож", canWield: true, natural: false, traits: { balanced: true } };
 const PSYTOP = { id: "псилотоп", canWield: true, natural: false, traits: { powerField: true } };
-const defenderOptional = [
-  "1.characteristics", "1.characteristics.ag", "1.characteristics.ws", "1.skills", "1.skills.dodge", "1.skills.parry", "1.agB", "1.isComrade", "1.stunned", "1.legsLost", "1.frenzied",
-  "1.surprised", "1.unaware", "1.grants", "1.grants.battleRage", "1.grants.counterAttack", "1.engagedWith", "1.engagedWith.0", "1.hasNaturalWeapon", "1.meleeWeapons", "1.meleeWeapons.0.id", "1.meleeWeapons.0.canWield", "1.meleeWeapons.0.natural", "1.meleeWeapons.0.traits",
-  "1.meleeWeapons.0.traits.balanced", "1.meleeWeapons.0.traits.unbalanced", "1.meleeWeapons.0.traits.defensive", "1.meleeWeapons.0.traits.unwieldy", "1.meleeWeapons.0.traits.powerField",
-  "0.attackerWeapon.flexible", "0.attackerWeapon.powerField", "0.attackerWeapon.natural", "0.attackerWeapon.warp", "0.attackerWeapon.unbreakable",
-  "1.evasionBonus", "1.state", "1.state.counterAttackUsedThisTurn",
-];
-const attackOptional = ["0.area", "0.storm", "0.attackerWeapon", "0.attackerWeapon.id", "0.hitList.0.zone", "0.noDodge", "0.noParry"]; // noDodge/noParry? — JSDoc п. 0; id — имя оружия для протокола
 
 test("контракт: evasionOptions", () => {
+    const FB0_0 = "JSDoc evasion.mjs:evasionOptions — null — безоружная атака; зона «строка или null» (п. 0)";
+  const FB0_1 = "JSDoc evasion.mjs:evasionOptions";
   fuzzContract(evasionOptions, {
     name: "evasionOptions",
     calls: [
@@ -40,12 +34,13 @@ test("контракт: evasionOptions", () => {
       [attack({ noDodge: ["фениллин"], mode: "melee" }), defender()], // UNEVADABLE [Ц25]
       [attack(), defender({ isComrade: true })], // NO_REACTION — форма защиты всё равно проверена (D-149)
     ],
-    optional: [...attackOptional, ...defenderOptional, "2.exitDistance", "2.constrained"],
-    nullable: ["0.attackerWeapon", "0.hitList.0.zone"], // null — безоружная атака; зона «строка или null» (п. 0)
+    optional: { ...ex(FB0_1, ["0.area", "0.storm", "0.attackerWeapon", "0.attackerWeapon.id", "0.hitList.0.zone", "0.noDodge", "0.noParry", "1.characteristics", "1.characteristics.ag", "1.characteristics.ws", "1.skills", "1.skills.dodge", "1.skills.parry", "1.agB", "1.isComrade", "1.stunned", "1.legsLost", "1.frenzied", "1.surprised", "1.unaware", "1.grants", "1.grants.battleRage", "1.grants.counterAttack", "1.engagedWith", "1.hasNaturalWeapon", "1.meleeWeapons", "0.attackerWeapon.flexible", "1.evasionBonus", "1.state", "1.state.counterAttackUsedThisTurn",  "2.constrained"]) },
+    nullable: { ...ex(FB0_0, ["0.attackerWeapon"]) }, // null — безоружная атака; зона «строка или null» (п. 0)
   });
 });
 
 test("контракт: evasionTarget", () => {
+    const FB1_0 = "JSDoc evasion.mjs:evasionTarget";
   fuzzContract(evasionTarget, {
     name: "evasionTarget",
     calls: [
@@ -54,8 +49,8 @@ test("контракт: evasionTarget", () => {
       [attack({ mode: "melee" }), defender(), { skill: "parry", weaponId: "unarmed" }], // безоружное парирование [Ц6]
       [attack(), defender({ evasionBonus: 1 }), { skill: "dodge" }, [{ source: "aim", value: 10 }]], // guarded [Ц30] + external
     ],
-    optional: [...attackOptional, ...defenderOptional, "2.weaponId", "3"],
-    nullable: ["0.attackerWeapon", "0.hitList.0.zone"],
+    optional: { ...ex(FB1_0, ["0.area", "0.storm", "0.attackerWeapon", "0.hitList.0.zone", "0.noDodge", "0.noParry", "1.characteristics.ag", "1.characteristics.ws", "1.skills.dodge", "1.skills.parry", "1.agB", "1.isComrade", "1.stunned", "1.legsLost", "1.frenzied", "1.surprised", "1.unaware", "1.grants", "1.grants.battleRage", "1.grants.counterAttack", "1.engagedWith", "1.hasNaturalWeapon", "1.meleeWeapons", "1.meleeWeapons.0.canWield", "1.meleeWeapons.0.natural", "1.meleeWeapons.0.traits", "1.meleeWeapons.0.traits.balanced", "1.evasionBonus", "1.state", "1.state.counterAttackUsedThisTurn", ]) },
+    
   });
 });
 
@@ -71,6 +66,7 @@ test("контракт: evasionTest", () => {
 });
 
 test("контракт: applyEvasion", () => {
+    const FB3_0 = "JSDoc evasion.mjs:applyEvasion";
   fuzzContract(applyEvasion, {
     name: "applyEvasion",
     calls: [
@@ -81,7 +77,7 @@ test("контракт: applyEvasion", () => {
       [attack(), defender(), { skill: "dodge" }, { success: false, dos: 0 }], // провал — ничего не снято
       [attack({ area: true, mode: "melee" }), defender({ agB: 5 }), { skill: "dodge" }, { success: true, dos: 2 }, { removeIds: ["S1"] }], // leftArea [Ц4], выбор снятых (D-065)
     ],
-    optional: [...attackOptional, ...defenderOptional, "4", "4.removeIds", "4.breakRoll"],
-    nullable: ["0.attackerWeapon", "0.hitList.0.zone"],
+    optional: { ...ex(FB3_0, ["0.area", "0.storm", "0.attackerWeapon", "0.attackerWeapon.id", "0.hitList.0.zone", "0.noDodge", "0.noParry", "1.characteristics", "1.characteristics.ag", "1.characteristics.ws", "1.skills", "1.skills.dodge", "1.skills.parry", "1.agB", "1.isComrade", "1.stunned", "1.legsLost", "1.frenzied", "1.surprised", "1.unaware", "1.grants", "1.grants.battleRage", "1.grants.counterAttack", "1.engagedWith", "1.hasNaturalWeapon", "1.meleeWeapons", "1.meleeWeapons.0.canWield", "1.meleeWeapons.0.natural", "1.meleeWeapons.0.traits", "1.meleeWeapons.0.traits.powerField", "1.evasionBonus", "1.state", "1.state.counterAttackUsedThisTurn",  "4.removeIds"]) },
+    nullable: { ...ex(FB3_0, ["0.attackerWeapon"]) },
   });
 });

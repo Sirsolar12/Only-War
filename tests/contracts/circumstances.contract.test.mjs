@@ -5,13 +5,14 @@
  * boolean (R3/C-078: явный null — RangeError), `numbers`/`attacker` — `?? null` (null легитимен).
  */
 import { test } from "node:test";
-import { fuzzContract } from "../helpers/contract-fuzz.mjs";
+import { fuzzContract, ex } from "../helpers/contract-fuzz.mjs";
 import {
   rangeBand, attackPermission, engaged, isEngaged, meleeParticipants,
   resolveOpposedVsHelpless, circumstanceModifiers,
 } from "../../system/module/data/circumstances.mjs";
 
 test("контракт: rangeBand", () => {
+    const FB0_0 = "JSDoc circumstances.mjs:rangeBand";
   fuzzContract(rangeBand, {
     name: "rangeBand",
     calls: [
@@ -22,11 +23,14 @@ test("контракт: rangeBand", () => {
       [{ distance: 5, range: 4, grants: [{ kind: "rangeShift" }] }], // грант ратлингов
       [{ distance: 35, range: 30, grants: [{ kind: "rangeShift" }] }], // ≤ 4×range → long
     ],
-    optional: ["0.attackerEngaged", "0.pistol", "0.scatter", "0.grants"],
+    optional: { ...ex(FB0_0, ["0.attackerEngaged", "0.pistol", "0.scatter", "0.grants"]) },
   });
 });
 
 test("контракт: attackPermission", () => {
+    const FB1_0 = "JSDoc circumstances.mjs:attackPermission — читается только сравнением с \"outOfRange\"";
+  const FB1_1 = "JSDoc circumstances.mjs:attackPermission";
+  const FB1_2 = "JSDoc circumstances.mjs:attackPermission — null = отсутствие";
   fuzzContract(attackPermission, {
     name: "attackPermission",
     calls: [
@@ -40,14 +44,18 @@ test("контракт: attackPermission", () => {
       [{ kind: "ranged", band: "outOfRange" }], // OUT_OF_RANGE
       [{ kind: "melee", engagedWithTarget: true, attackBans: [{ source: "overlooked", until: "turn" }] }], // TARGET_DETERRED
     ],
-    optional: ["0.attackerEngaged", "0.engagedWithTarget", "0.targetAdjacentUnconscious", "0.pistol",
-      "0.band", "0.grants", "0.attackBans"],
-    union: ["0.band"], // читается только сравнением с "outOfRange"
+    nullable: { ...ex(FB1_2, ["0.band"]) },
+    optional: { ...ex(FB1_1, ["0.attackerEngaged", "0.engagedWithTarget", "0.targetAdjacentUnconscious", "0.pistol",
+      "0.band", "0.grants", "0.attackBans"]) },
+    union: {
+      "0.band": { types: ["str"], basis: FB1_0 }
+    }, // читается только сравнением с "outOfRange"
   });
 });
 
 test("контракт: engaged / isEngaged / meleeParticipants", () => {
   const MAN = { hostile: true, adjacent: true, conscious: true };
+    const FB2_0 = "JSDoc circumstances.mjs:engaged";
   fuzzContract(engaged, {
     name: "engaged",
     calls: [
@@ -56,8 +64,11 @@ test("контракт: engaged / isEngaged / meleeParticipants", () => {
       [{ ...MAN }, { ...MAN, hostile: false }], // не враждебен
       [{ ...MAN }, { ...MAN, conscious: false }], // без сознания
     ],
-    optional: ["0.hostile", "0.adjacent", "0.conscious", "1.hostile", "1.adjacent", "1.conscious"],
+    optional: { ...ex(FB2_0, ["0.hostile", "0.adjacent", "0.conscious", "1.hostile", "1.adjacent", "1.conscious"]) },
   });
+    const FB3_0 = "JSDoc circumstances.mjs:isEngaged — при пустом enemies поля x не читаются (проверки — в контракте engaged)";
+  const FB3_1 = "JSDoc circumstances.mjs:isEngaged";
+  const FB3_2 = "JSDoc circumstances.mjs:isEngaged — null = отсутствие";
   fuzzContract(isEngaged, {
     name: "isEngaged",
     calls: [
@@ -65,22 +76,37 @@ test("контракт: engaged / isEngaged / meleeParticipants", () => {
       [{ ...MAN }], // без врагов — false
       [{ ...MAN }, [{ ...MAN, adjacent: false }]], // false
     ],
-    optional: ["1", "0.hostile", "0.adjacent", "0.conscious", "1.0.hostile", "1.0.adjacent", "1.0.conscious"],
-    union: ["0.hostile", "0.adjacent", "0.conscious"], // при пустом enemies поля x не читаются (проверки — в контракте engaged)
+    nullable: { ...ex(FB3_2, ["0.hostile", "0.adjacent", "0.conscious"]) },
+    optional: { ...ex(FB3_1, [ "0.hostile", "0.adjacent", "0.conscious", "1.0.hostile", "1.0.adjacent", "1.0.conscious"]) },
+    union: {
+      "0.hostile": { types: ["bool"], basis: FB3_0 },
+      "0.adjacent": { types: ["bool"], basis: FB3_0 },
+      "0.conscious": { types: ["bool"], basis: FB3_0 }
+    }, // при пустом enemies поля x не читаются (проверки — в контракте engaged)
   });
+    const FB4_0 = "JSDoc circumstances.mjs:meleeParticipants";
+  const FB4_1 = "JSDoc circumstances.mjs:meleeParticipants — null = отсутствие";
   fuzzContract(meleeParticipants, {
     name: "meleeParticipants",
     calls: [
       [{ ...MAN }, [{ ...MAN }, { ...MAN, hostile: false }]], // target + один вовлечённый
       [{ ...MAN }], // без окружающих
     ],
-    optional: ["1", "0.hostile", "0.adjacent", "0.conscious", "1.0.hostile", "1.0.adjacent", "1.0.conscious",
-      "1.1.hostile", "1.1.adjacent", "1.1.conscious"],
-    union: ["0.hostile", "0.adjacent", "0.conscious"], // без окружающих поля цели не читаются — возвращается как есть
+    nullable: { ...ex(FB4_1, ["0.hostile", "0.adjacent", "0.conscious"]) },
+    optional: { ...ex(FB4_0, [ "0.hostile", "0.adjacent", "0.conscious", "1.0.hostile", "1.0.adjacent", "1.0.conscious",
+       ]) },
+    union: {
+      "0.hostile": { types: ["bool"], basis: FB4_0 },
+      "0.adjacent": { types: ["bool"], basis: FB4_0 },
+      "0.conscious": { types: ["bool"], basis: FB4_0 }
+    }, // без окружающих поля цели не читаются — возвращается как есть
   });
 });
 
 test("контракт: resolveOpposedVsHelpless", () => {
+    const FB5_0 = "JSDoc circumstances.mjs:resolveOpposedVsHelpless — roll не сравнивается; auto — сравнение === true";
+  const FB5_1 = "JSDoc circumstances.mjs:resolveOpposedVsHelpless";
+  const FB5_2 = "JSDoc circumstances.mjs:resolveOpposedVsHelpless — null = отсутствие";
   fuzzContract(resolveOpposedVsHelpless, {
     name: "resolveOpposedVsHelpless",
     calls: [
@@ -90,12 +116,19 @@ test("контракт: resolveOpposedVsHelpless", () => {
       [{ auto: { dos: 3, bonus: 1 }, other: { success: true, dos: 3, bonus: 2 } }], // шаг 3 по bonus
       [{ auto: { dos: 3, bonus: 1 }, other: { auto: true, success: true, dos: 3 } }], // авто у обеих — gmDecision
     ],
-    optional: ["0.auto.bonus", "0.other.dos", "0.other.bonus", "0.other.roll"],
-    union: ["0.other.roll", "0.other.auto"], // roll не сравнивается; auto — сравнение === true
+    nullable: { ...ex(FB5_2, ["0.other.roll", "0.other.auto"]) },
+    optional: { ...ex(FB5_1, ["0.auto.bonus", "0.other.dos", "0.other.bonus", "0.other.roll"]), ...ex(FB5_1, ["0.other.auto"]) },
+    union: {
+      "0.other.roll": { types: ["num"], basis: FB5_0 },
+      "0.other.auto": { types: ["bool"], basis: FB5_0 }
+    }, // roll не сравнивается; auto — сравнение === true
   });
 });
 
 test("контракт: circumstanceModifiers (с целью)", () => {
+    const FB6_0 = "JSDoc circumstances.mjs:circumstanceModifiers — неизвестный вид теста — «модификаторов нет» (п. 0 карточки)";
+  const FB6_1 = "JSDoc circumstances.mjs:circumstanceModifiers — `?? null` — null легитимен («нет данных»), delete — тоже";
+  const FB6_2 = "JSDoc circumstances.mjs:circumstanceModifiers";
   fuzzContract(circumstanceModifiers, {
     name: "circumstanceModifiers",
     calls: [
@@ -122,18 +155,21 @@ test("контракт: circumstanceModifiers (с целью)", () => {
         env: { weather: true, weatherValue: -20 }, self: { blind: true },
       }],
     ],
-    optional: ["0.self", "0.env", "0.grants", "0.opponentGrants", "0.self.prone", "0.self.highGround",
-      "0.self.blind", "0.self.terrain", "0.self.hiddenIn", "0.env.darkness", "0.env.weather",
+    optional: { ...ex(FB6_2, ["0.self", "0.env", "0.grants", "0.opponentGrants", "0.self.prone", "0.self.highGround",
+      "0.self.blind",   "0.env.darkness", "0.env.weather",
       "0.env.weatherValue", "0.target.unaware", "0.target.stunned", "0.target.prone", "0.target.helpless",
       "0.target.engaged", "0.target.engagedWithSelf", "0.target.meleeHasDisabled", "0.target.obscured",
       "0.target.dim", "0.target.fullyConcealed", "0.target.size", "0.range.traitBand",
-      "0.range.pistolInMelee", "0.numbers", "0.attacker"],
-    nullable: ["0.numbers", "0.attacker"], // `?? null` — null легитимен («нет данных»), delete — тоже
-    union: ["0.test"], // неизвестный вид теста — «модификаторов нет» (п. 0 карточки)
+      "0.range.pistolInMelee", "0.numbers", "0.attacker"]), ...ex(FB6_2, ["0.test"]) },
+    nullable: { ...ex(FB6_1, ["0.numbers"]), ...ex(FB6_2, ["0.test"]) }, // `?? null` — null легитимен («нет данных»), delete — тоже
+    union: {
+      "0.test": { types: ["str"], basis: FB6_0 }
+    }, // неизвестный вид теста — «модификаторов нет» (п. 0 карточки)
   });
 });
 
 test("контракт: circumstanceModifiers (прочие тесты)", () => {
+    const FB7_0 = "JSDoc circumstances.mjs:circumstanceModifiers";
   fuzzContract(circumstanceModifiers, {
     name: "circumstanceModifiers",
     calls: [
@@ -146,13 +182,15 @@ test("контракт: circumstanceModifiers (прочие тесты)", () => 
         target: { prone: true } }], // не-helpless: без forced
       [{ test: "rangedArea" }], // модификаторов нет
     ],
-    optional: ["0.self", "0.env", "0.grants", "0.opponentGrants", "0.self.prone", "0.self.highGround",
-      "0.self.blind", "0.self.terrain", "0.self.hiddenIn", "0.env.darkness", "0.env.weather",
-      "0.env.weatherValue", "0.attacker.wsBonus", "0.target.prone", "0.target.unaware",
-      "0.target.stunned", "0.target.helpless", "0.target.engaged", "0.target.engagedWithSelf",
-      "0.target.meleeHasDisabled", "0.target.obscured", "0.target.dim", "0.target.fullyConcealed",
-      "0.target.size", "0.numbers", "0.attacker"],
-    nullable: ["0.numbers", "0.attacker"],
-    union: ["0.test"],
+    optional: { ...ex(FB7_0, ["0.self", "0.env",   "0.self.prone", 
+       "0.self.terrain", "0.self.hiddenIn", "0.env.darkness", "0.env.weather",
+      "0.env.weatherValue", "0.attacker.wsBonus", "0.target.prone", 
+         
+         
+       "0.numbers", "0.attacker"]), ...ex(FB7_0, ["0.test"]) },
+    nullable: { ...ex(FB7_0, ["0.numbers", "0.attacker"]), ...ex(FB7_0, ["0.test"]) },
+    union: {
+      "0.test": { types: ["str"], basis: FB7_0 }
+    },
   });
 });

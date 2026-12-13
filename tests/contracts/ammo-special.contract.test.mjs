@@ -6,7 +6,7 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fuzzContract } from "../helpers/contract-fuzz.mjs";
+import { fuzzContract, ex } from "../helpers/contract-fuzz.mjs";
 import {
   AMMO_CATALOG, ammoById, canLoad, loadSpecialAmmo, applyAmmo, applyAmmoProfile, blindRounds,
   bloodletterHit, bloodletterRaw, tracerDos, tracerFlame, vsMachineRaw, magIsTracer, fireMods,
@@ -34,24 +34,31 @@ test("контракт: AMMO_CATALOG (константа — не функция
 });
 
 test("контракт: ammoById (id каталога / объект)", () => {
+    const FB0_0 = "JSDoc ammo-special.mjs:ammoById";
   fuzzContract(ammoById, {
     name: "ammoById",
     calls: [
       ["stormBolts"],
       [{ id: "stormBolts", kind: "modifier", fits: ["autogun"], mods: MODS.stormBolts }], // объект — как есть, с проверкой
     ],
-    optional: ["0.mods", "0.mods.damageType", "0.mods.vsMachine", "0.mods.add", "0.mods.add.shocking",
-      "0.madeFor", "0.damage", "0.pen", "0.pen.table", "0.traits", "0.traits.blast", "0.traits.corrosive",
-      "0.traits.toxic", "0.rangeDivisor", "0.accurateOff", "0.blind"],
-    nullable: ["0.mods.damageType", "0.mods.vsMachine", "0.mods.add", "0.mods.add.shocking",
-      "0.madeFor", "0.damage", "0.pen.table"],
-    union: ["0.mods", "0.mods.damageType", "0.mods.vsMachine", "0.mods.add", "0.mods.add.shocking",
-      "0.madeFor", "0.damage", "0.pen", "0.traits", "0.traits.blast", "0.traits.corrosive",
-      "0.traits.toxic", "0.rangeDivisor", "0.accurateOff", "0.blind"],
+    optional: { ...ex(FB0_0, ["0.mods", "0.mods.damageType", "0.mods.vsMachine", "0.mods.add", "0.mods.add.shocking",
+            
+        ]) },
+    nullable: { ...ex(FB0_0, ["0.mods.damageType", "0.mods.vsMachine", "0.mods.add", "0.mods.add.shocking",
+       ]), ...ex(FB0_0, ["0.mods"]) },
+    union: {
+      "0.mods": { types: ["recordToArray"], basis: FB0_0 },
+      "0.mods.damageType": { types: ["str"], basis: FB0_0 },
+      "0.mods.vsMachine": { types: ["num"], basis: FB0_0 },
+      "0.mods.add": { types: ["recordToArray"], basis: FB0_0 },
+      "0.mods.add.shocking": { types: ["bool"], basis: FB0_0 }
+    },
   });
 });
 
 test("контракт: canLoad", () => {
+    const FB1_0 = "JSDoc ammo-special.mjs:canLoad — noSpecialAmmo?: 'all'|'exceptMadeFor'|null (JSDoc)";
+  const FB1_1 = "JSDoc ammo-special.mjs:canLoad";
   fuzzContract(canLoad, {
     name: "canLoad",
     calls: [
@@ -60,13 +67,15 @@ test("контракт: canLoad", () => {
       [{ weapon: { id: "кроты", tags: ["launchers"], noSpecialAmmo: "exceptMadeFor" }, ammo: "stormBolts" }], // не madeFor — FORBIDDEN
       [{ weapon: { id: "лазган", tags: ["las"] }, ammo: "stormBolts" }], // нет пересечения — AMMO_TYPE
     ],
-    optional: ["0.weapon.noSpecialAmmo", "0.weapon.tags.0"],
-    nullable: ["0.weapon.noSpecialAmmo"], // noSpecialAmmo?: 'all'|'exceptMadeFor'|null (JSDoc)
-    union: ["0.ammo", "0.weapon.tags.0"], // ammo — id каталога или объект; теги — свободный список строк
+    optional: { ...ex(FB1_1, ["0.weapon.noSpecialAmmo"]) },
+    nullable: { ...ex(FB1_0, ["0.weapon.noSpecialAmmo"]) }, // noSpecialAmmo?: 'all'|'exceptMadeFor'|null (JSDoc)
+     // ammo — id каталога или объект; теги — свободный список строк
   });
 });
 
 test("контракт: loadSpecialAmmo", () => {
+    const FB2_0 = "JSDoc ammo-special.mjs:loadSpecialAmmo";
+  const FB2_1 = "JSDoc ammo-special.mjs:loadSpecialAmmo — special: ammoId|null (JSDoc); ammoId null — разрядка";
   fuzzContract(loadSpecialAmmo, {
     name: "loadSpecialAmmo",
     calls: [
@@ -75,13 +84,16 @@ test("контракт: loadSpecialAmmo", () => {
       [{ special: "manStopper" }, "stormBolts"], // второй тип — ONE_SPECIAL_PER_MAG
       [{ special: "stormBolts" }, null], // разрядка поля
     ],
-    optional: ["0.special"],
-    nullable: ["0.special", "1"], // special: ammoId|null (JSDoc); ammoId null — разрядка
-    union: ["0.special"],
+    optional: { ...ex(FB2_0, ["0.special"]) },
+    nullable: { ...ex(FB2_1, ["0.special", "1"]) }, // special: ammoId|null (JSDoc); ammoId null — разрядка
+    union: {
+      "0.special": { types: ["str"], basis: FB2_0 }
+    },
   });
 });
 
 test("контракт: applyAmmo (урон / ББ / особенности)", () => {
+    const FB3_0 = "JSDoc ammo-special.mjs:applyAmmo";
   fuzzContract(applyAmmo, {
     name: "applyAmmo",
     calls: [
@@ -89,13 +101,21 @@ test("контракт: applyAmmo (урон / ББ / особенности)", (
       [{ damage: DAMAGE }, "explosiveArrows"], // тип + remove + attackMod
       [{ damage: DAMAGE }, "flash"], // damageFlat + penFloors + add/remove + magSize
     ],
-    optional: ["0.damage.flat", "0.damage.type", "0.damage.dice", "0.damage.dice.count", "0.damage.dice.sides"],
-    nullable: ["0.damage.flat", "0.damage.dice"],
-    union: ["0.damage.flat", "0.damage.type", "0.damage.dice", "0.damage.dice.count", "0.damage.dice.sides"],
+    optional: { ...ex(FB3_0, ["0.damage.flat", "0.damage.type", "0.damage.dice", "0.damage.dice.count", "0.damage.dice.sides"]) },
+    nullable: { ...ex(FB3_0, ["0.damage.flat", "0.damage.dice"]), ...ex(FB3_0, ["0.damage.type", "0.damage.dice.count", "0.damage.dice.sides"]) },
+    union: {
+      "0.damage.flat": { types: ["num"], basis: FB3_0 },
+      "0.damage.type": { types: ["str"], basis: FB3_0 },
+      "0.damage.dice": { types: ["recordToArray"], basis: FB3_0 },
+      "0.damage.dice.count": { types: ["num"], basis: FB3_0 },
+      "0.damage.dice.sides": { types: ["num"], basis: FB3_0 }
+    },
   });
 });
 
 test("контракт: applyAmmo (прочие моды / флотский пистолет [Ц24])", () => {
+    const FB4_0 = "JSDoc ammo-special.mjs:applyAmmo — nativeAmmo читается только !==";
+  const FB4_1 = "JSDoc ammo-special.mjs:applyAmmo";
   fuzzContract(applyAmmo, {
     name: "applyAmmo",
     calls: [
@@ -104,13 +124,19 @@ test("контракт: applyAmmo (прочие моды / флотский пи
       [{ tearing: true, loseTearingForeign: true }, "bloodletter"], // [Ц24] — чужой теряет «Разрывное»
       [{ tearing: true, loseTearingForeign: true, nativeAmmo: "bloodletter" }, "bloodletter"], // свой — сохраняет
     ],
-    optional: ["0.tearing", "0.nativeAmmo", "0.loseTearingForeign", "1.mods.pointBlankFlame"],
-    nullable: ["0.tearing", "0.nativeAmmo", "0.loseTearingForeign"],
-    union: ["0.tearing", "0.loseTearingForeign", "0.nativeAmmo", "1.mods.pointBlankFlame"], // nativeAmmo читается только !==
+    optional: { ...ex(FB4_1, ["0.tearing", "0.nativeAmmo", "0.loseTearingForeign"]) },
+    nullable: { ...ex(FB4_1, ["0.tearing", "0.nativeAmmo", "0.loseTearingForeign"]) },
+    union: {
+      "0.tearing": { types: ["bool"], basis: FB4_0 },
+      "0.loseTearingForeign": { types: ["bool"], basis: FB4_0 },
+      "0.nativeAmmo": { types: ["str"], basis: FB4_0 }
+    }, // nativeAmmo читается только !==
   });
 });
 
 test("контракт: applyAmmoProfile (тип profile)", () => {
+    const FB5_0 = "JSDoc ammo-special.mjs:applyAmmoProfile";
+  const FB5_1 = "JSDoc ammo-special.mjs:applyAmmoProfile — ослепляющие — damage: null [Ц17]";
   fuzzContract(applyAmmoProfile, {
     name: "applyAmmoProfile",
     calls: [
@@ -118,12 +144,13 @@ test("контракт: applyAmmoProfile (тип profile)", () => {
       [{ range: 90, accurate: true }, "mk16-toxic"], // «Точное» не действует [Ц18]
       [{ range: 40 }, "mk16-blind"], // ослепляющие [Ц17][Ц19]
     ],
-    optional: ["0.accurate", "1.traits", "1.traits.blast", "1.traits.corrosive", "1.traits.toxic",
-      "1.rangeDivisor", "1.accurateOff", "1.blind", "1.pen.table"],
-    nullable: ["0.accurate", "1.damage", "1.pen.table", "1.traits.blast", "1.traits.corrosive",
-      "1.traits.toxic", "1.rangeDivisor", "1.accurateOff", "1.blind"], // ослепляющие — damage: null [Ц17]
-    union: ["0.accurate", "1.traits", "1.traits.blast", "1.traits.corrosive", "1.traits.toxic",
-      "1.rangeDivisor", "1.accurateOff", "1.blind"],
+    optional: { ...ex(FB5_0, ["0.accurate",    
+        ]) },
+    nullable: { ...ex(FB5_1, ["0.accurate",    
+        ]) }, // ослепляющие — damage: null [Ц17]
+    union: {
+      "0.accurate": { types: ["bool"], basis: FB5_0 }
+    },
   });
 });
 
@@ -135,6 +162,7 @@ test("контракт: blindRounds", () => {
 });
 
 test("контракт: bloodletterHit / bloodletterRaw", () => {
+    const FB7_0 = "JSDoc ammo-special.mjs:bloodletterHit";
   fuzzContract(bloodletterHit, {
     name: "bloodletterHit",
     calls: [
@@ -143,8 +171,9 @@ test("контракт: bloodletterHit / bloodletterRaw", () => {
       [{ dealt: 3, demonic: true }], // «Демоническое» — нет
       [{ dealt: 3, machine: true }], // «Машина» — нет
     ],
-    optional: ["0.demonic", "0.machine"],
+    optional: { ...ex(FB7_0, ["0.demonic", "0.machine"]) },
   });
+    const FB8_0 = "JSDoc ammo-special.mjs:bloodletterRaw";
   fuzzContract(bloodletterRaw, {
     name: "bloodletterRaw",
     calls: [
@@ -152,7 +181,7 @@ test("контракт: bloodletterHit / bloodletterRaw", () => {
       [5, { marked: false }], // без метки
       [5, { marked: true, fromAttack: false }], // не атака — без прибавки
     ],
-    optional: ["1.fromAttack"],
+    optional: { ...ex(FB8_0, ["1.fromAttack"]) },
   });
 });
 
@@ -164,6 +193,8 @@ test("контракт: tracerDos / tracerFlame / vsMachineRaw", () => {
       [4, { longBurst: false }], // короткая — без прибавки
     ],
   });
+    const FB10_0 = "JSDoc ammo-special.mjs:tracerFlame";
+  const FB10_1 = "JSDoc ammo-special.mjs:tracerFlame — null = отсутствие";
   fuzzContract(tracerFlame, {
     name: "tracerFlame",
     calls: [
@@ -171,9 +202,14 @@ test("контракт: tracerDos / tracerFlame / vsMachineRaw", () => {
       [{ profile: {}, pointBlank: true }], // без трассеров
       [{ profile: { pointBlankFlame: true }, pointBlank: false }], // не в упор
     ],
-    optional: ["0.profile.pointBlankFlame"],
-    union: ["0.profile.pointBlankFlame"],
+    nullable: { ...ex(FB10_1, ["0.profile.pointBlankFlame"]) },
+    optional: { ...ex(FB10_0, ["0.profile.pointBlankFlame"]) },
+    union: {
+      "0.profile.pointBlankFlame": { types: ["bool"], basis: FB10_0 }
+    },
   });
+    const FB11_0 = "JSDoc ammo-special.mjs:vsMachineRaw — vsMachine читается typeof === \"number\"";
+  const FB11_1 = "JSDoc ammo-special.mjs:vsMachineRaw";
   fuzzContract(vsMachineRaw, {
     name: "vsMachineRaw",
     calls: [
@@ -181,13 +217,17 @@ test("контракт: tracerDos / tracerFlame / vsMachineRaw", () => {
       [5, { profile: { vsMachine: 3 }, machine: false }], // не «Машина»
       [5, {}], // без профиля
     ],
-    optional: ["1.profile", "1.machine", "1.profile.vsMachine"],
-    nullable: ["1.profile", "1.profile.vsMachine"],
-    union: ["1.machine", "1.profile", "1.profile.vsMachine"], // vsMachine читается typeof === "number"
+    optional: { ...ex(FB11_1, ["1.profile", "1.machine", "1.profile.vsMachine"]) },
+    nullable: { ...ex(FB11_1, ["1.profile", "1.profile.vsMachine"]) },
+    union: {
+      "1.profile": { types: ["recordToArray"], basis: FB11_0 },
+      "1.profile.vsMachine": { types: ["num"], basis: FB11_0 }
+    }, // vsMachine читается typeof === "number"
   });
 });
 
 test("контракт: magIsTracer / fireMods", () => {
+    const FB12_0 = "JSDoc ammo-special.mjs:magIsTracer";
   fuzzContract(magIsTracer, {
     name: "magIsTracer",
     calls: [
@@ -195,18 +235,24 @@ test("контракт: magIsTracer / fireMods", () => {
       [{}, ], // без особого боеприпаса
       [null], // магазин не заряжен (JSDoc object|null)
     ],
-    optional: ["0", "0.special"],
-    nullable: ["0", "0.special"],
-    union: ["0.special"],
+    optional: { ...ex(FB12_0, [ "0.special"]) },
+    nullable: { ...ex(FB12_0, ["0", "0.special"]) },
+    
   });
+    const FB13_0 = "JSDoc ammo-special.mjs:fireMods — читаются typeof === \"number\"";
+  const FB13_1 = "JSDoc ammo-special.mjs:fireMods";
   fuzzContract(fireMods, {
     name: "fireMods",
     calls: [
       [{ igniteMod: -10, burningWpMod: -20 }], // алхимический прометий [Ц14]
       [{ tearing: true }], // без боеприпасных модов
     ],
-    optional: ["0.igniteMod", "0.burningWpMod"],
-    nullable: ["0.igniteMod", "0.burningWpMod"],
-    union: ["0.tearing", "0.igniteMod", "0.burningWpMod"], // читаются typeof === "number"
+    optional: { ...ex(FB13_1, ["0.igniteMod", "0.burningWpMod"]), ...ex(FB13_1, ["0.tearing"]) },
+    nullable: { ...ex(FB13_1, ["0.igniteMod", "0.burningWpMod"]), ...ex(FB13_1, ["0.tearing"]) },
+    union: {
+      "0.tearing": { types: ["bool"], basis: FB13_0 },
+      "0.igniteMod": { types: ["num"], basis: FB13_0 },
+      "0.burningWpMod": { types: ["num"], basis: FB13_0 }
+    }, // читаются typeof === "number"
   });
 });

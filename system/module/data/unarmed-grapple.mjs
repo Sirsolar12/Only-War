@@ -663,6 +663,9 @@ export function victimAction(ctx) {
   if (kind === "escape" && ctx.skill === "acrobatics") {
     fail("«Акробатика» — только «Ускользание» (D-073 «б»)");
   }
+  if (!ctx.other || typeof ctx.other !== "object" || Array.isArray(ctx.other)) {
+    fail("other: требуется сторона состязательного теста (escape/reverse, как в resolveVsComrade)"); // Q-272 R6: раньше — TypeError на .size
+  }
   const a = sideOf(ctx.self, sturdyMods(ctx.self), ctx.other.size, "self");
   const b = sideOf(ctx.other, victimProneMods(grapple.victimProneByThrow === true), ctx.self.size, "other");
   const base = { selfTarget: a.target, otherTarget: b.target };

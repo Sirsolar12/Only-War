@@ -734,7 +734,7 @@ test("B-064 C-067: resolveJam — grants/traitChanges/settings/ammoSpent: null �
 });
 
 test("B-064 C-067: overheatEffect — target.tb/pieces/wearer: null и чужие формы — RangeError; applyJam — neverJam null; clearJam — turnState null", () => {
-  const base = () => ({ weapon: { id: "плазмаган", overheats: true, damage: { dice: { count: 1, sides: 10 }, flat: 7, type: "energy" } }, hands: "two", round: 1, rng: () => 0.99 });
+  const base = () => ({ weapon: { id: "плазмаган", overheats: true, damage: { dice: { count: 1, sides: 10 }, flat: 7, type: "energy" } }, hands: "two", dropWeapon: false, wraps: false, round: 1, rng: () => 0.99 });
   assert.throws(() => overheatEffect({ ...base(), target: { tb: null } }), RangeError, "target.tb null — RangeError");
   assert.throws(() => overheatEffect({ ...base(), target: { pieces: null } }), RangeError, "target.pieces null — RangeError");
   assert.throws(() => overheatEffect({ ...base(), target: { pieces: {} } }), RangeError, "target.pieces запись — RangeError");
@@ -748,6 +748,20 @@ test("B-064 C-067: overheatEffect — target.tb/pieces/wearer: null и чужи�
   // отсутствие target/turnState — прежнее поведение
   assert.equal(overheatEffect(base()).dropped !== undefined, true, "без target — прежний путь");
   assert.equal(clearJam({ method: "oil", weapon: { ...jammed } }).ok, true, "без turnState — прежний путь");
+});
+
+// Q-272 R6 (D-150, OW-COMBAT-JAMS п. 3): dropWeapon/wraps — обязательные boolean без умолчаний
+test("OW-COMBAT-JAMS п. 3 (Q-272 R6, D-150): overheatEffect — без dropWeapon/wraps и с чужим типом — RangeError; обычный маршрут — прежний", () => {
+  const base = () => ({ weapon: { id: "плазмаган", overheats: true, damage: { dice: { count: 1, sides: 10 }, flat: 7, type: "energy" } }, hands: "two", dropWeapon: false, wraps: false, round: 1, rng: () => 0.99, target: {} });
+  const noDrop = (({ dropWeapon, ...rest }) => rest)(base());
+  const noWrap = (({ wraps, ...rest }) => rest)(base());
+  assert.throws(() => overheatEffect(noDrop), RangeError, "без dropWeapon — RangeError");
+  assert.throws(() => overheatEffect(noWrap), RangeError, "без wraps — RangeError");
+  assert.throws(() => overheatEffect({ ...base(), dropWeapon: "yes" }), RangeError, "dropWeapon строка — RangeError");
+  assert.throws(() => overheatEffect({ ...base(), wraps: null }), RangeError, "wraps null — RangeError");
+  const r = overheatEffect(base());
+  assert.equal(r.dropped, false, "обычный маршрут (dropWeapon: false): оружие не брошено");
+  assert.equal(r.cannotAttackUntilRound, 3, "остывание round + 2 — прежнее поведение");
 });
 
 // Q-263 п. 3 (C-071, ответ аналитика в отчёте C-067): fallbackProfile — необязательная запись;

@@ -5,7 +5,7 @@
  * (тест 21 карточки). totalHits — null ≠ умолчанию 1 (R5/C-078, D-146).
  */
 import { test } from "node:test";
-import { fuzzContract } from "../helpers/contract-fuzz.mjs";
+import { fuzzContract, ex } from "../helpers/contract-fuzz.mjs";
 import { isDouble, resolveDouble, applyComradeHit, blastComrades } from "../../system/module/data/doubles-comrade.mjs";
 
 /** Циклический rng с различимыми значениями — безопасен для перебросов ничьей/сторон. */
@@ -22,6 +22,7 @@ test("контракт: isDouble", () => {
 });
 
 test("контракт: resolveDouble (без выбора товарища)", () => {
+    const FB1_0 = "JSDoc doubles-comrade.mjs:resolveDouble";
   fuzzContract(resolveDouble, {
     name: "resolveDouble",
     calls: [
@@ -31,12 +32,14 @@ test("контракт: resolveDouble (без выбора товарища)", (
       [{ roll: 33, target: 20 }], // дубль при провале — не работает
       [{ roll: 22, target: 50, totalHits: 3 }], // не дубль: characterHits = totalHits
     ],
-    optional: ["0.comrades", "0.totalHits", "0.rng", "0.comrades.0.playingDead"],
+    optional: { ...ex(FB1_0, [ "0.totalHits", ]) },
   });
 });
 
 test("контракт: resolveDouble (перенаправление)", () => {
   const RD = { inContact: true, reachable: true, protected: false };
+    const FB2_0 = "JSDoc doubles-comrade.mjs:resolveDouble";
+  const FB2_1 = "JSDoc doubles-comrade.mjs:resolveDouble — null = отсутствие";
   fuzzContract(resolveDouble, {
     name: "resolveDouble",
     calls: [
@@ -46,12 +49,14 @@ test("контракт: resolveDouble (перенаправление)", () => {
       [{ roll: 22, target: 50, comrades: [{ ...RD, playingDead: true }], rng: seqRng() }], // не «11» — в персонажа
       [{ roll: 11, target: 50, comrades: [{ inContact: true, reachable: false, protected: false }], rng: seqRng() }], // недосягаем
     ],
-    optional: ["0.totalHits", "0.comrades", "0.comrades.0.playingDead"],
-    union: ["0.comrades.0.playingDead", "0.rng"], // playingDead сравнивается === true; rng не вызывается на пустом пуле
+    nullable: { ...ex(FB2_1, ["0.rng"]) },
+    optional: { ...ex(FB2_0, ["0.totalHits", "0.comrades", "0.comrades.0.playingDead"]), ...ex(FB2_0, ["0.rng"]) },
+     // playingDead сравнивается === true; rng не вызывается на пустом пуле
   });
 });
 
 test("контракт: applyComradeHit / blastComrades", () => {
+    const FB3_0 = "JSDoc doubles-comrade.mjs:applyComradeHit";
   fuzzContract(applyComradeHit, {
     name: "applyComradeHit",
     calls: [
@@ -62,7 +67,7 @@ test("контракт: applyComradeHit / blastComrades", () => {
       ["wounded", {}],
       ["dead", { gmInstantKill: false }],
     ],
-    optional: ["1", "1.gmInstantKill"],
+    optional: { ...ex(FB3_0, [ "1.gmInstantKill"]) },
   });
   fuzzContract(blastComrades, {
     name: "blastComrades",

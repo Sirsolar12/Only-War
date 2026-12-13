@@ -67,9 +67,10 @@ export class CharacterData extends BaseActorData {
     const skills = this.skills;
     if (skills && typeof skills === "object") {
       for (const id of Object.keys(skills)) {
+        if (!Object.hasOwn(SKILLS, id)) continue; // D-149/R1 (C-085): только собственный ключ реестра
         const def = SKILLS[id];
         const s = skills[id];
-        if (!def || !s || typeof s !== "object") continue;
+        if (!s || typeof s !== "object") continue;
         if (def.specialist === true) {
           s.nextCost = null;
           for (const sp of Object.values(s.specialities ?? {})) {

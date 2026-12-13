@@ -233,6 +233,7 @@ export function sprayHits(p = {}) {
 export function resolveSprayDamage(p = {}) {
   const { hits, baseDice, flat = 0, weapon, grants = {}, addSb = false, sb = 0, dos = 0, replaceIndex = null, replaceHitId, alreadyReplaced = false } = optionalObject(p, "resolveSprayDamage"); // Q-263 (C-069): верхний аргумент — запись; null/массив — RangeError
   if (!Array.isArray(hits)) fail("hits — массив задетых");
+  hits.forEach((h, i) => { if (!isObj(h)) fail(`hits[${i}]: запись задетого`); });
   if (!Array.isArray(baseDice)) fail("baseDice — массив натуральных граней общей кости/костей урона (к10)");
   baseDice.forEach((d, i) => face10(d, `baseDice[${i}]`));
   intGE(flat, "flat", -10000);

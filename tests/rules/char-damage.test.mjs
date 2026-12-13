@@ -73,6 +73,11 @@ test("OW-COMBAT-CRITICAL: charHalve (D-114 «к»), временный charSet, 
   assert.throws(() => assertCharState(C(10, 5, 6)), RangeError);
   assert.throws(() => applyCharDamage(C(10), -1), RangeError);
   assert.throws(() => applyPermanentCharSet(C(10), 11), RangeError);
+  // D-150 (Q-272 вне группы): condition — запись {op,value} или null/отсутствие; false/0/"" — RangeError
+  assert.throws(() => applyPermanentCharSet(C(10), 6, false), RangeError, "condition false — RangeError");
+  assert.throws(() => applyPermanentCharSet(C(10), 6, 0), RangeError, "condition 0 — RangeError");
+  assert.throws(() => applyPermanentCharSet(C(10), 6, ""), RangeError, "condition \"\" — RangeError");
+  assert.equal(applyPermanentCharSet(C(10), 6, null).applied, true, "condition null — без условия, прежнее поведение");
   assert.deepEqual(applyCharDamage(C(10, 4, 0), 99), C(10, 4, 6), "урон не ниже 0");
 });
 

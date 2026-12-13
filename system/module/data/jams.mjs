@@ -10,7 +10,7 @@
  */
 import { rawDamage } from "./damage.mjs";
 import { resolveArmourHit } from "./armour.mjs";
-import { optionalArray, optionalObject, optionalBool, requireObject } from "./validate.mjs";
+import { optionalArray, optionalObject, optionalBool, requireBool, requireObject } from "./validate.mjs";
 
 const QUALITIES = ["poor", "common", "good", "best"];
 const INTEGRATED = ["connected", "disconnected"];
@@ -407,14 +407,15 @@ export function detonationRaw(detonation, rolled) {
  */
 export function overheatEffect(ctx) {
   if (!ctx || typeof ctx !== "object" || Array.isArray(ctx)) fail("ctx должен быть объектом");
-  const { weapon, hands, holdingArm, dropWeapon = false, wraps = false, round, rng, target = {} } = ctx;
+  const { weapon, hands, holdingArm, dropWeapon, wraps, round, rng, target = {} } = ctx;
   assertWeapon(weapon);
   if (weapon.damage === undefined || weapon.damage === null) fail("overheatEffect: нужен профиль урона weapon.damage (с модификаторами режима)");
   assertDamageProfile(weapon.damage, "weapon.damage");
   if (hands !== "one" && hands !== "two") fail(`hands: ${hands} (one | two)`);
   if (hands === "one" && holdingArm !== "rightArm" && holdingArm !== "leftArm") fail("hands: one → нужен holdingArm (rightArm | leftArm)");
-  optionalBool(dropWeapon, "dropWeapon");
-  optionalBool(wraps, "wraps");
+  // OW-COMBAT-JAMS п. 3: dropWeapon/wraps — обязательные boolean (вход без «?», D-150 R6: без умолчаний)
+  requireBool(dropWeapon, "dropWeapon");
+  requireBool(wraps, "wraps");
   intGte(round, "round", 0);
   if (!target || typeof target !== "object" || Array.isArray(target)) fail("target — объект { tb, pieces, wearer, cover } стрелка");
   // D-149 (C-080): заданный rng — форма входа до раннего возврата dropWeapon (бросок оружия —

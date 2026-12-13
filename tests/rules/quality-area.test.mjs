@@ -494,6 +494,9 @@ test("OW-COMBAT-QUALITY-AREA B-064/C-069: верхние записи — null/�
     assert.throws(() => demolitionCharge(bad), RangeError, `demolitionCharge ${String(typeof bad)} — RangeError`);
     assert.throws(() => calledShotCheck(bad), RangeError, `calledShotCheck ${String(typeof bad)} — RangeError`);
   }
+  // Q-272 R6 (C-084): элемент hits — запись; раньше null → TypeError на .id
+  assert.throws(() => resolveSprayDamage({ hits: [null], baseDice: [6], weapon: {}, grants: {} }), (e) => e instanceof RangeError && e.message.includes("hits[0]"), "hits[0] null — RangeError (Q-272 R6)");
+  assert.throws(() => resolveSprayDamage({ hits: ["x"], baseDice: [6], weapon: {}, grants: {} }), (e) => e instanceof RangeError && e.message.includes("hits[0]"), "hits[0] строка — RangeError (Q-272 R6)");
   assert.deepEqual(areaHitDamage({ ammo: { damage: null } }), { raw: null, noDamage: true }, "damage: null — безуронное — прежнее поведение");
   assert.equal(areaDamageBase({ dice: [7], replaceIndex: null }).replaced, false, "replaceIndex: null — «нет замены» — прежнее поведение");
   assert.deepEqual(areaDamageBase({ dice: [7] }).raw, 7, "orderDie без умолчания — прежнее поведение");

@@ -1,14 +1,21 @@
 /**
- * Собственные тесты контрактного фаззера (D-148, C-075): ловит каждую из мутаций на модельной
- * функции, уважает `optional`/`nullable`/`union`, ловит изменение входа.
+ * Собственные тесты контрактного фаззера (D-148, D-150, D-151, C-084): ловят каждую из мутаций
+ * на модельной функции, раздельность исключений по виду мутации (Q-272 R1), основания (D-151),
+ * исключения на вызов (Q-272 R5), мёртвые пути (Q-272 R4) и изменение входа.
+ *
+ * Каждый вид мутации закреплён отдельным проверками пары «путь/вид» и поведенческим тестом с
+ * точным сообщением: мутант генератора (пропуск вида) роняет самотест (Q-272 R3).
  */
 import test from "node:test";
 import assert from "node:assert/strict";
-import { fuzzContract } from "./contract-fuzz.mjs";
+import { fuzzContract, listMutations, ex, un } from "./contract-fuzz.mjs";
 
 const fail = (m) => { throw new RangeError(m); };
 
 const isRec = (v) => v !== null && typeof v === "object" && !Array.isArray(v);
+
+/** Основание для самотестов: ссылка на источник (D-151). */
+const B = "tests/helpers/contract-fuzz.test.mjs — модельный контракт";
 
 /** Модельная функция со строгим контрактом: `{ name: string, count?: number, tag?: string|null }`. */
 function strict(input) {
@@ -20,11 +27,35 @@ function strict(input) {
 }
 
 const CALLS = [[{ name: "a", count: 2, tag: "t" }], [{ name: "b", tag: null }], [{ name: "c", count: 0 }]];
-const OPTIONAL = ["0.count", "0.tag"];
+const OPTIONAL = ex(B, ["0.count", "0.tag"]);
+const NULLABLE = ex(B, ["0.tag"]);
+
+const hasMut = (ms, path, kind) => ms.some((m) => m.path.join(".") === path && m.kind === kind);
+
+test("самотест: генератор порождает каждую мутацию — точные пары путь/вид (Q-272 R3)", () => {
+  const args = [{ flag: true, n: 1, s: "x", rec: { a: 1 }, arr: ["y"], fn: () => 0 }];
+  const ms = listMutations(args);
+  assert.ok(hasMut(ms, "0", "null"), "null верхнего аргумента-записи");
+  assert.ok(hasMut(ms, "0", "recordToArray"), "запись → декорированный массив");
+  assert.ok(hasMut(ms, "0.flag", "delete"), "удаление ключа");
+  assert.ok(hasMut(ms, "0.flag", "null"), "null на месте поля");
+  assert.ok(hasMut(ms, "0.flag", "bool"), 'boolean → "yes"');
+  assert.ok(hasMut(ms, "0.n", "num"), 'число → строка "1"');
+  assert.ok(hasMut(ms, "0.s", "str"), "строка → число 7");
+  assert.ok(hasMut(ms, "0.rec", "recordToArray"), "вложенная запись → массив");
+  assert.ok(hasMut(ms, "0.arr", "arrayToRecord"), "массив → запись");
+  assert.ok(hasMut(ms, "0.arr.0", "null"), "null первого элемента массива");
+  assert.ok(hasMut(ms, "0.arr.0", "str"), "рекурсия в [0]: строка → число");
+  assert.ok(hasMut(ms, "0.fn", "null"), "null поля-функции");
+  assert.ok(!hasMut(ms, "0.arr.1", "str"), "второй элемент массива не мутируется");
+  assert.ok(!hasMut(ms, "0", "delete"), "у корня-аргумента нет delete (только null/смена)");
+  assert.ok(hasMut(listMutations(["s"]), "0", "null"), "null верхнего примитива (Q-272 R2)");
+  assert.ok(hasMut(listMutations([() => 0]), "0", "null"), "null верхнего аргумента-функции (Q-272 R2)");
+});
 
 test("фаззер: строгая модельная функция проходит все мутации", () => {
-  const n = fuzzContract(strict, { name: "strict", calls: CALLS, optional: OPTIONAL, nullable: ["0.tag"] });
-  assert.ok(n > 10, `мутаций выполнено: ${n}`);
+  const n = fuzzContract(strict, { name: "strict", calls: CALLS, optional: OPTIONAL, nullable: NULLABLE });
+  assert.ok(n > 0, `мутаций выполнено: ${n}`);
 });
 
 test("фаззер: мутация «строка → 7» ловится, если функция принимает число как имя", () => {
@@ -47,26 +78,72 @@ test("фаззер: декорированный массив вместо за�
     /путь '0', мутация «record → декорированный массив»/);
 });
 
-test("фаззер: `null` на месте верхнего аргумента ловится (не нормализация)", () => {
+test("фаззер: `null` на месте верхнего аргумента-примитива ловится (не нормализация)", () => {
   const lax = (input) => ({ name: typeof input?.name === "string" ? input.name : "default" });
   assert.throws(() => fuzzContract(lax, { name: "lax", calls: [[{ name: "a" }]] }),
     /путь '0', мутация «null»/);
 });
 
-test("фаззер: удаление обязательного ключа ловится; optional — уважается", () => {
+test("фаззер: `null` на месте верхнего аргумента-функции ловится (Q-272 R2)", () => {
+  // мутант генератора без null для функций: мутаций нет вовсе — самотест падает здесь
+  const lax = (cb) => {
+    if (cb !== null && typeof cb !== "function") fail("cb — функция или null");
+    return typeof cb === "function" ? cb() : 0;
+  };
+  assert.throws(() => fuzzContract(lax, { name: "tf", calls: [[() => 1]] }),
+    /путь '0', мутация «null»/);
+});
+
+test("фаззер: boolean → «yes» ловится (Q-272 R3, мутант генератора)", () => {
+  const lax = (input) => {
+    if (!isRec(input)) fail("input — запись");
+    if (input.flag !== undefined && typeof input.flag !== "boolean" && input.flag !== "yes") fail("input.flag");
+    return 1; // «yes» принимается — нарушение
+  };
+  assert.throws(() => fuzzContract(lax, { name: "bl", calls: [[{ flag: true }]], optional: ex(B, ["0.flag"]) }),
+    /путь '0\.flag', мутация «boolean → "yes"»/);
+});
+
+test("фаззер: массив → запись ловится (Q-272 R3, мутант генератора)", () => {
+  const lax = (input) => {
+    if (!isRec(input)) fail("input — запись");
+    if (typeof input.name !== "string") fail("input.name");
+    if (input.tags !== undefined && input.tags !== null && typeof input.tags !== "object") fail("input.tags");
+    return 1; // запись вместо массива проходит — нарушение
+  };
+  assert.throws(() => fuzzContract(lax, { name: "ar", calls: [[{ name: "a", tags: ["x"] }]],
+    optional: ex(B, ["0.tags"]), nullable: ex(B, ["0.tags"]) }),
+    /путь '0\.tags', мутация «array → запись»/);
+});
+
+test("фаззер: рекурсия в [0] ловится (Q-272 R3, мутант генератора)", () => {
+  const lax = (items) => {
+    if (!Array.isArray(items) || items.length === 0) fail("items — непустой массив");
+    if (typeof items[0] !== "string" && typeof items[0] !== "number") fail("items[0] — строка");
+    return 1; // число на первом элементе проходит — нарушение
+  };
+  assert.throws(() => fuzzContract(lax, { name: "fe", calls: [[["a"]]] }),
+    /путь '0\.0', мутация «строка → число 7»/);
+  // остальные элементы не мутируются — точная проверка генератора
+  const ms = listMutations([["a", "b"]]);
+  assert.ok(!hasMut(ms, "0.1", "str"), "второй элемент не мутируется");
+});
+
+test("фаззер: удаление обязательного ключа ловится; optional освобождает только удаление (Q-272 R1)", () => {
   const lax = (input) => {
     if (!isRec(input)) fail("input — запись");
     if (typeof input.name !== "string" || input.name.length === 0) fail("input.name");
     return { name: input.name }; // count не проверяется вовсе
   };
-  assert.throws(() => fuzzContract(lax, { name: "lax", calls: [[{ name: "a", count: 2 }]] }),
+  const calls = [[{ name: "a", count: 2 }]];
+  assert.throws(() => fuzzContract(lax, { name: "lax", calls }),
     /путь '0\.count', мутация «delete»/);
-  // с optional — удаление не предъявляется, остальные мутации продолжают предъявляться
-  assert.throws(() => fuzzContract(lax, { name: "lax", calls: [[{ name: "a", count: 2 }]], optional: ["0.count"] }),
+  // с optional удаление не предъявляется, но null — предъявляется
+  assert.throws(() => fuzzContract(lax, { name: "lax", calls, optional: ex(B, ["0.count"]) }),
     /путь '0\.count', мутация «null»/);
 });
 
-test("фаззер: nullable — уважается; без списка — ловится", () => {
+test("фаззер: nullable освобождает только null — удаление предъявляется (Q-272 R1)", () => {
   const noteMayBeNull = (input) => {
     if (!isRec(input)) fail("input — запись");
     if (typeof input.name !== "string" || input.name.length === 0) fail("input.name");
@@ -74,33 +151,118 @@ test("фаззер: nullable — уважается; без списка — л�
     return { name: input.name };
   };
   const calls = [[{ name: "a", note: "x" }]];
-  const optional = ["0.note"]; // поле необязательное (удаление законно)
-  assert.throws(() => fuzzContract(noteMayBeNull, { name: "t", calls, optional }),
-    /путь '0\.note', мутация «null»/);
-  fuzzContract(noteMayBeNull, { name: "t", calls, optional, nullable: ["0.note"] });
+  assert.throws(() => fuzzContract(noteMayBeNull, { name: "t", calls, nullable: ex(B, ["0.note"]) }),
+    /путь '0\.note', мутация «delete»/);
+  // nullable + optional — законное сочетание для объявленного необязательного null-поля
+  fuzzContract(noteMayBeNull, { name: "t", calls, optional: ex(B, ["0.note"]), nullable: ex(B, ["0.note"]) });
 });
 
-test("фаззер: union — уважается (поле object|string не предъявляется)", () => {
-  const laxNumberName = (input) => {
+test("фаззер: union освобождает только перечисленные смены типа — delete и null предъявляются (Q-272 R1)", () => {
+  const unionLax = (input) => {
     if (!isRec(input)) fail("input — запись");
-    // нарушение: число принимается наравне со строкой (как если бы JSDoc объявил object|string)
-    if (typeof input.name !== "string" && typeof input.name !== "number") fail("input.name");
-    return { name: String(input.name) };
+    if (input.value !== undefined && input.value !== null && typeof input.value !== "string" && typeof input.value !== "number") fail("input.value");
+    return 1; // удаление, null и число проходят — требуют отдельных исключений
   };
-  // union объявлен с основанием (JSDoc «object|string») — подстановки типов не предъявляются
-  fuzzContract(laxNumberName, { name: "u", calls: [[{ name: "a" }]], union: ["0.name"], optional: ["0.name"] });
-  // без union — подстановка «строка → число 7» ловится
-  assert.throws(() => fuzzContract(laxNumberName, { name: "u", calls: [[{ name: "a" }]], optional: ["0.name"] }),
-    /путь '0\.name', мутация «строка → число 7»/);
+  const calls = [[{ value: "x" }]];
+  const optional = ex(B, ["0.value"]);
+  const nullable = ex(B, ["0.value"]);
+  const union = un(B, ["str"], ["0.value"]);
+  // полное исключение по видам — проходит
+  fuzzContract(unionLax, { name: "u", calls, optional, nullable, union });
+  // без optional — удаление ловится (union его не покрывает)
+  assert.throws(() => fuzzContract(unionLax, { name: "u", calls, nullable, union }),
+    /путь '0\.value', мутация «delete»/);
+  // без nullable — null ловится (union его не покрывает)
+  assert.throws(() => fuzzContract(unionLax, { name: "u", calls, optional, union }),
+    /путь '0\.value', мутация «null»/);
+  // без union — смена типа ловится
+  assert.throws(() => fuzzContract(unionLax, { name: "u", calls, optional, nullable }),
+    /путь '0\.value', мутация «строка → число 7»/);
 });
 
-test("фаззер: первый элемент массива мутируется, остальные — нет", () => {
-  const firstOnly = (items) => {
-    if (!Array.isArray(items) || items.length === 0) fail("items — непустой массив");
-    if (typeof items[0] !== "string") fail("items[0] — строка"); // проверяется только первый
-    return items.length;
+test("фаззер: union требует { types, basis }; null/delete — из nullable/optional (D-150)", () => {
+  assert.throws(() => fuzzContract(strict, { name: "uf", calls: CALLS, union: { "0.count": { types: ["null"], basis: B } } }),
+    /«null» не смена типа: используйте nullable/);
+  assert.throws(() => fuzzContract(strict, { name: "uf", calls: CALLS, union: { "0.count": { types: ["delete"], basis: B } } }),
+    /«delete» не смена типа: используйте optional/);
+  assert.throws(() => fuzzContract(strict, { name: "uf", calls: CALLS, union: { "0.count": { types: [], basis: B } } }),
+    /types не пуст/);
+  assert.throws(() => fuzzContract(strict, { name: "uf", calls: CALLS, union: { "0.count": { types: ["maybe"], basis: B } } }),
+    /неизвестный вид мутации/);
+  assert.throws(() => fuzzContract(strict, { name: "uf", calls: CALLS, union: { "0.count": { types: ["num"] } } }),
+    /union\['0\.count'\] — \{ types: \[\.\.\.\], basis \}/);
+});
+
+test("фаззер: основание обязано ссылаться на источник (D-151)", () => {
+  assert.throws(() => fuzzContract(strict, { name: "bs", calls: CALLS, optional: { "0.count": "просто так" } }),
+    /без ссылки на источник/);
+  assert.throws(() => fuzzContract(strict, { name: "bs", calls: CALLS, optional: { "0.count": "" } }),
+    /основание обязательно/);
+  // запрещённые формулировки — ошибка даже при наличии ссылки (D-151)
+  for (const bad of [
+    "tests/helpers/contract-fuzz.test.mjs — код принимает",
+    "OW-COMBAT-JAMS — как есть",
+    "D-150 — наблюдаемое поведение",
+  ]) {
+    assert.throws(() => fuzzContract(strict, { name: "bs", calls: CALLS, optional: { "0.count": bad } }),
+      /запрещённая формулировка основания/, bad);
+  }
+});
+
+test("фаззер: исключение без реального пути — мёртвое, ошибка (Q-272 R4)", () => {
+  assert.throws(() => fuzzContract(strict, { name: "dp", calls: CALLS, optional: ex(B, ["0.nope"]) }),
+    /optional\['0\.nope'\] — путь не найден ни в одном корректном вызове/);
+  assert.throws(() => fuzzContract(strict, { name: "dp", calls: CALLS, nullable: ex(B, ["9.tag"]) }),
+    /nullable\['9\.tag'\] — путь не найден/);
+});
+
+test("фаззер: исключения на вызов — только для своего вызова (D-150, Q-272 R5)", () => {
+  const laxCount = (input) => {
+    if (!isRec(input)) fail("input — запись");
+    if (typeof input.name !== "string") fail("input.name");
+    if (input.count !== undefined && (!Number.isInteger(input.count) || input.count < 0)) fail("input.count — целое ≥ 0");
+    return input.name; // отсутствие count законно, удаление — не проверяется вовсе
   };
-  assert.equal(fuzzContract(firstOnly, { name: "f", calls: [[["a", 7]]] }) >= 1, true);
+  // оба вызова с исключением на вызов — проходит
+  fuzzContract(laxCount, {
+    name: "pc",
+    calls: [
+      { args: [{ name: "a", count: 2 }], optional: ex(B, ["0.count"]) },
+      { args: [{ name: "b", count: 3 }], optional: ex(B, ["0.count"]) },
+    ],
+  });
+  // вызов 1 без исключения — удаление в нём ловится
+  assert.throws(() => fuzzContract(laxCount, {
+    name: "pc",
+    calls: [
+      { args: [{ name: "a", count: 2 }], optional: ex(B, ["0.count"]) },
+      { args: [{ name: "b", count: 3 }] },
+    ],
+  }), /вызов 1, путь '0\.count', мутация «delete»/);
+  // исключение на вызов с путём, которого нет в этом вызове, — ошибка
+  assert.throws(() => fuzzContract(laxCount, {
+    name: "pc",
+    calls: [{ args: [{ name: "a" }], optional: ex(B, ["0.count"]) }],
+  }), /optional\['0\.count'\] — путь не найден в вызове 0/);
+});
+
+test("фаззер: запись в свойства функции на входе ловится (Q-272 R2)", () => {
+  const writes = (cb) => {
+    cb.calls = (cb.calls ?? 0) + 1; // модуль пишет в переданную функцию — нарушение
+    return cb();
+  };
+  assert.throws(() => fuzzContract(writes, { name: "w", calls: [[() => 1]] }), /бросил TypeError/);
+});
+
+test("фаззер: собственные поля входной функции читаются (обёртка с копией полей)", () => {
+  const cb = Object.assign(() => 7, { calls: 0 });
+  const reads = (f) => {
+    if (typeof f !== "function") fail("f — функция");
+    if (f.calls !== 0) fail(`f.calls — 0, получено ${String(f.calls)}`);
+    return f();
+  };
+  fuzzContract(reads, { name: "rd", calls: [[cb]] });
+  assert.equal(cb.calls, 0, "исходная функция не изменена");
 });
 
 test("фаззер: изменение входа ловится (Q-269 R1 — applyBleeding)", () => {
@@ -138,6 +300,11 @@ test("фаззер: рекурсия — вложенная запись и пе
     if (!isRec(input.attack.damage) || typeof input.attack.damage.flat !== "number") fail("attack.damage.flat — число");
     return true;
   };
-  const n = fuzzContract(deep, { name: "deep", calls: [[{ attack: { zones: ["body"], damage: { flat: 3 } } }]] });
-  assert.ok(n > 10);
+  const calls = [[{ attack: { zones: ["body"], damage: { flat: 3 } } }]];
+  const ms = listMutations(calls[0]);
+  assert.ok(hasMut(ms, "0.attack.damage.flat", "num"), "глубокое поле — число → строка");
+  assert.ok(hasMut(ms, "0.attack.zones.0", "str"), "первый элемент вложенного массива");
+  assert.ok(!hasMut(ms, "0.attack.zones.1", "str"), "второй элемент не мутируется");
+  const n = fuzzContract(deep, { name: "deep", calls });
+  assert.ok(n > 0, `мутаций выполнено: ${n}`);
 });

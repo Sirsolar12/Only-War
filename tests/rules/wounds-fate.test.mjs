@@ -132,6 +132,9 @@ test("OW-CHAR-FATE: прочие траты, границы и данные", ()
   }
   for (const bad of [0, 11, 1.5]) assert.throws(() => startingFate(bad), RangeError, `d10 ${bad}`);
   assert.throws(() => fateHeal(W(10, 5), 5, { fatigue: -1 }), RangeError);
+  // D-150 (Q-272 вне группы): заданный toughnessBonus проверяется всегда, не только при aidingResilience
+  assert.throws(() => fateHeal(W(10, 5), 5, { toughnessBonus: "bad" }), RangeError, "toughnessBonus строка — RangeError");
+  assert.throws(() => fateHeal(W(10, 5), 5, { aidingResilience: false, toughnessBonus: -1 }), RangeError, "toughnessBonus −1 — RangeError");
 });
 
 // Ревью кода 0f943f0: B4, B5, N1, N3.

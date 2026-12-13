@@ -508,3 +508,29 @@ test("OW-DATA-ACTOR R2: вход без biography/notes проходит, нач
   assert.equal(n.biography, "");
   assert.equal(n.notes, "");
 });
+
+/* ───────────── C-085 R1 (D-149): nextCost не глотает унаследованные ключи skills ─────────────
+ * Прямой вызов `CharacterData.prepareDerivedData()` на модели (без документного try/catch) — раньше
+ * `SKILLS["toString"]` возвращал унаследованную функцию, цикл расчёта nextCost падал на
+ * `required.filter` внутри countMatchingAptitudes. Теперь ключ пропускается по собственному ключу
+ * реестра (rules-spec/digests/2026-12-11-code-rereview-phase1-C-079-C-081.md, R1). */
+
+test("OW-DATA-ACTOR R1 (C-085, D-149): prepareDerivedData пропускает унаследованные ключи skills (toString/constructor) без броска", () => {
+  for (const inherited of ["toString", "constructor"]) {
+    const m = charModel();
+    m.skills = { [inherited]: { rank: 0, modifier: 0, specialities: {} } };
+    assert.doesNotThrow(() => m.prepareDerivedData(), `skills.${inherited} пропущен без броска`);
+    assert.equal(m.skills[inherited].nextCost, undefined, `skills.${inherited} не тронут (nextCost не присвоен)`);
+  }
+});
+
+/* ───────────── C-085 R3 (D-151): character.aptitudes (SetField choices) отвергает унаследуемые имена ───────────── */
+
+test("OW-DATA-ACTOR R3 (C-085, D-151): character.aptitudes отвергает унаследуемые имена toString/constructor", () => {
+  for (const inherited of ["toString", "constructor"]) {
+    assert.throws(() => validateSystem(CharacterData, charSystem({ aptitudes: [inherited, "ws"] })),
+      RangeError, `character.aptitudes=${inherited}`);
+  }
+  // корректные склонности по-прежнему принимаются — механика не меняется (D-146)
+  validateSystem(CharacterData, charSystem({ aptitudes: ["general", "ws"] }));
+});

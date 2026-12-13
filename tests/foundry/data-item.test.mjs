@@ -487,3 +487,48 @@ test("OW-DATA-ITEM кейсы 15–17 (интеграция C-074): cost тал�
   t4.prepareDerivedData();
   assert.equal(t4.cost, null);
 });
+
+/* ───────────── C-085 R3 (D-151): словарные choices отвергают унаследуемые имена ─────────────
+ * Мок `StringField` эмулирует худший случай рантайма v14 — `_isValidChoice` как `value in choices`
+ * (rules-spec/digests/2026-12-11-code-rereview-phase1-C-079-C-081.md, R3; D-151). Регистры
+ * `CONFIG.OW.*` построены без прототипа (config.mjs `dict`), поэтому унаследованные имена
+ * `toString`/`constructor` НЕ являются собственными ключами и отвергаются при любой реализации
+ * `_isValidChoice`. Регрессия на каждое словарное `choices` фазы 1. */
+
+test("OW-DATA-ITEM R3 (C-085, D-151): словарные choices отвергают унаследуемые имена toString/constructor", () => {
+  for (const inherited of ["toString", "constructor"]) {
+    // weapon.class (п. 2)
+    assert.throws(() => validateSystem(WeaponData, lasgunSystem({ class: inherited })),
+      RangeError, `weapon.class=${inherited}`);
+    // weapon.damage.type (п. 2)
+    assert.throws(() => validateSystem(WeaponData, lasgunSystem({ damage: { n: 1, s: 10, flat: 3, type: inherited } })),
+      RangeError, `weapon.damage.type=${inherited}`);
+    // armour.type (п. 3)
+    assert.throws(() => validateSystem(ArmourData, flakSystem({ type: inherited })),
+      RangeError, `armour.type=${inherited}`);
+    // physical.availability (п. 1)
+    assert.throws(() => validateSystem(GearData, gearSystem({ availability: inherited })),
+      RangeError, `gear.availability=${inherited}`);
+    // physical.craftsmanship (п. 1)
+    assert.throws(() => validateSystem(GearData, gearSystem({ craftsmanship: inherited })),
+      RangeError, `gear.craftsmanship=${inherited}`);
+    // armour.locations → hitLocations (п. 3)
+    assert.throws(() => validateSystem(ArmourData, flakSystem({ locations: [inherited] })),
+      RangeError, `armour.locations=${inherited}`);
+    // armour.erased → hitLocations (п. 3)
+    assert.throws(() => validateSystem(ArmourData, flakSystem({ erased: [inherited] })),
+      RangeError, `armour.erased=${inherited}`);
+    // talent.aptitudes → CONFIG.OW.aptitudes (п. 6)
+    assert.throws(() => validateSystem(TalentData, talentSystem({ aptitudes: [inherited, "bs"] })),
+      RangeError, `talent.aptitudes=${inherited}`);
+    // system.rules[].type → CONFIG.OW.ruleTypes (п. 7)
+    assert.throws(() => validateSystem(GearData, gearSystem({ rules: [{ type: inherited, selector: "", stage: "test", mode: "always" }] })),
+      RangeError, `rules[].type=${inherited}`);
+  }
+  // корректные значения по-прежнему принимаются — механика не меняется (D-146)
+  validateSystem(WeaponData, lasgunSystem({ class: "basic", damage: { n: 1, s: 10, flat: 3, type: "energy" } }));
+  validateSystem(ArmourData, flakSystem({ type: "flak", locations: ["body"], erased: [] }));
+  validateSystem(GearData, gearSystem({ availability: "common", craftsmanship: "common" }));
+  validateSystem(TalentData, talentSystem({ aptitudes: ["ws", "bs"] }));
+  validateSystem(GearData, gearSystem({ rules: [{ type: "modifier", selector: "test", stage: "test", value: 1, mode: "always" }] }));
+});

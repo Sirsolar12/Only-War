@@ -14,7 +14,7 @@ test("контракт: optionalBool", () => {
   fuzzContract(optionalBool, {
     name: "optionalBool",
     calls: [[true, "флаг"], [false, "флаг"], [undefined, "флаг"], [undefined, "флаг", true]],
-    optional: ["2"], // fallback — необязательный аргумент с умолчанием (JSDoc)
+     // fallback — необязательный аргумент с умолчанием (JSDoc)
   });
 });
 
@@ -27,7 +27,7 @@ test("контракт: requireInt", () => {
   fuzzContract(requireInt, {
     name: "requireInt",
     calls: [[5, "число"], [0, "число"], [5, "число", 5]],
-    optional: ["2"], // min — необязательный аргумент с умолчанием 0 (JSDoc)
+     // min — необязательный аргумент с умолчанием 0 (JSDoc)
   });
 });
 
@@ -35,12 +35,12 @@ test("контракт: optionalObject / optionalArray", () => {
   fuzzContract(optionalObject, {
     name: "optionalObject",
     calls: [[{}, "вход"], [undefined, "вход"], [undefined, "вход", {}]],
-    optional: ["2"],
+    
   });
   fuzzContract(optionalArray, {
     name: "optionalArray",
     calls: [[[], "вход"], [undefined, "вход"], [undefined, "вход", []]],
-    optional: ["2"],
+    
   });
 });
 

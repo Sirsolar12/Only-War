@@ -6,13 +6,15 @@
  * RangeError по контракту.
  */
 import { test } from "node:test";
-import { fuzzContract } from "../helpers/contract-fuzz.mjs";
+import { fuzzContract, ex } from "../helpers/contract-fuzz.mjs";
 import {
   pinningTest, pinningRecovery, pinnedState, pinnedDbModifiers, pinnedMove, overwatchOrder,
   declareAreaAction, overwatchTrigger, suppressionBurstMode,
 } from "../../system/module/data/suppression.mjs";
 
 test("контракт: pinningTest", () => {
+    const FB0_0 = "JSDoc suppression.mjs:pinningTest — difficulty ?? 0 у источника «other» (JSDoc «?»)";
+  const FB0_1 = "JSDoc suppression.mjs:pinningTest";
   fuzzContract(pinningTest, {
     name: "pinningTest",
     calls: [
@@ -29,15 +31,16 @@ test("контракт: pinningTest", () => {
       [{ wp: 25, source: "suppressingFire", burstMode: "semiAuto", comrade: { inArea: true, pinned: false, immune: false, autoPass: false, engaged: false }, rolls: [60], round: 1, shooterId: "s" }], // товарищ — исход по броску персонажа, провал → pinned
       [{ wp: 25, source: "suppressingFire", burstMode: "semiAuto", engaged: true }], // в контакте — noChange
     ],
-    optional: ["0.inArea", "0.comrade", "0.difficulty", "0.external", "0.external.0", "0.kriegDoctrine", "0.immune",
-      "0.autoPass", "0.alreadyPinned", "0.engaged", "0.grants", "0.grants.0", "0.grants.0.kind",
-      "0.grants.0.source", "0.round", "0.shooterId"],
-    nullable: ["0.difficulty"], // difficulty ?? 0 у источника «other» (JSDoc «?»)
-    union: ["0.inArea", "0.kriegDoctrine", "0.immune", "0.autoPass", "0.alreadyPinned", "0.engaged"],
+    optional: { ...ex(FB0_1, [ "0.comrade", "0.difficulty", "0.external",  "0.kriegDoctrine", 
+         "0.grants",  
+       ]) },
+    nullable: { ...ex(FB0_0, ["0.difficulty"]) }, // difficulty ?? 0 у источника «other» (JSDoc «?»)
+    
   });
 });
 
 test("контракт: pinningRecovery", () => {
+    const FB1_0 = "JSDoc suppression.mjs:pinningRecovery";
   fuzzContract(pinningRecovery, {
     name: "pinningRecovery",
     calls: [
@@ -46,12 +49,13 @@ test("контракт: pinningRecovery", () => {
       [{ wp: 25, inCover: false, notFiredUpon: false, rolls: [99, 30], grants: [{ kind: "rerollPinning", source: "nerves" }] }], // переброс грантом — успех переброса
       [{ wp: 25, inCover: false, notFiredUpon: false, rolls: [10] }], // +0, успех
     ],
-    optional: ["0.external", "0.external.0", "0.kriegDoctrine", "0.grants", "0.grants.0",
-      "0.grants.0.kind", "0.grants.0.source"],
+    optional: { ...ex(FB1_0, [   "0.grants", 
+      ]) },
   });
 });
 
 test("контракт: pinnedState / pinnedDbModifiers / pinnedMove", () => {
+    const FB2_0 = "JSDoc suppression.mjs:pinnedState — «?» — JSDoc";
   fuzzContract(pinnedState, {
     name: "pinnedState",
     calls: [
@@ -62,7 +66,7 @@ test("контракт: pinnedState / pinnedDbModifiers / pinnedMove", () => {
       [{ inCover: true, coverNearby: false, isComrade: true }], // товарищ в укрытии — бюджет не ограничен
       [{ inCover: false, coverNearby: true, isComrade: true }],
     ],
-    optional: ["0.isComrade"], // «?» — JSDoc
+    optional: { ...ex(FB2_0, ["0.isComrade"]) }, // «?» — JSDoc
   });
   // форма выхода фиксируется обычным тестом карточки; фаззеру нечего мутировать (аргументов нет)
   fuzzContract(pinnedDbModifiers, { name: "pinnedDbModifiers", calls: [[]] });
@@ -76,6 +80,7 @@ test("контракт: pinnedState / pinnedDbModifiers / pinnedMove", () => {
 });
 
 test("контракт: overwatchOrder", () => {
+    const FB5_0 = "JSDoc suppression.mjs:overwatchOrder";
   fuzzContract(overwatchOrder, {
     name: "overwatchOrder",
     calls: [
@@ -86,11 +91,12 @@ test("контракт: overwatchOrder", () => {
       [{ ag: 30, accatran: true, roll: 40 }, { ag: 30, roll: 50 }], // «Аккатран» +10 — ow выиграл
       [{ ag: 30, roll: 99 }, { ag: 30, roll: 98 }], // оба провалились — переброс обоими
     ],
-    optional: ["0.vigilant", "0.accatran", "0.per", "0.roll", "1.roll"],
+    optional: { ...ex(FB5_0, ["0.vigilant", "0.accatran",  ]) },
   });
 });
 
 test("контракт: declareAreaAction", () => {
+    const FB6_0 = "JSDoc suppression.mjs:declareAreaAction";
   fuzzContract(declareAreaAction, {
     name: "declareAreaAction",
     calls: [
@@ -98,22 +104,26 @@ test("контракт: declareAreaAction", () => {
       [{ kind: "overwatch", arcDeg: 90, action: "fullAuto" }], // «Недреманное око» [Ц31]
       [{ kind: "suppressingFire", arcDeg: 45 }], // режим разрешается при выстреле
     ],
-    optional: ["0.condition"],
+    optional: { ...ex(FB6_0, ["0.condition"]) },
   });
 });
 
 test("контракт: overwatchTrigger", () => {
+    const FB7_0 = "JSDoc suppression.mjs:overwatchTrigger";
   fuzzContract(overwatchTrigger, {
     name: "overwatchTrigger",
     calls: [
       [{ actionCaps: [] }], // долгов нет — выстрел разрешён
       [{ actionCaps: [{ source: "savior", cap: "all" }] }], // Долг «Спасителя» — CAPPED
     ],
-    optional: ["0.actionCaps", "0.actionCaps.0", "0.actionCaps.0.only"],
+    optional: { ...ex(FB7_0, ["0.actionCaps", ]) },
   });
 });
 
 test("контракт: suppressionBurstMode", () => {
+    const FB8_0 = "JSDoc suppression.mjs:suppressionBurstMode — поля события — свободная форма JAMS (не jam → без изменений)";
+  const FB8_1 = "JSDoc suppression.mjs:suppressionBurstMode";
+  const FB8_2 = "JSDoc suppression.mjs:suppressionBurstMode — null = отсутствие";
   fuzzContract(suppressionBurstMode, {
     name: "suppressionBurstMode",
     calls: [
@@ -122,7 +132,11 @@ test("контракт: suppressionBurstMode", () => {
       [[{ burstMode: "semiAuto", events: [] }, { burstMode: "fullAuto", events: [] }]], // полная очередь — fullAuto
       [[{ burstMode: "semiAuto" }]], // events — отсутствие = []
     ],
-    optional: ["0.0.events", "0.1.events", "0.1.burstMode", "0.1"],
-    union: ["0.0.events.0.type", "0.0.events.0.source"], // поля события — свободная форма JAMS (не jam → без изменений)
+    nullable: { ...ex(FB8_2, ["0.0.events.0.type", "0.0.events.0.source"]) },
+    optional: { ...ex(FB8_1, ["0.0.events",  ]), ...ex(FB8_1, ["0.0.events.0.type", "0.0.events.0.source"]) },
+    union: {
+      "0.0.events.0.type": { types: ["str"], basis: FB8_0 },
+      "0.0.events.0.source": { types: ["str"], basis: FB8_0 }
+    }, // поля события — свободная форма JAMS (не jam → без изменений)
   });
 });

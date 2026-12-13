@@ -131,7 +131,10 @@ export function checkValue(field, value, name) {
     if (field.options.blank === false && value === "") throw new RangeError(`${name} не должен быть пустой строкой`);
     const choices = choicesOf(field);
     if (choices !== undefined) {
-      const ok = Array.isArray(choices) ? choices.includes(value) : Boolean(choices?.[value]);
+      // Худший случай рантайма v14 (D-151/R3, C-085): `_isValidChoice` эмулируется как `value in choices`.
+      // Собственный ключ реестра отвергает унаследованные имена `toString`/`constructor` только если
+      // словарь choices — без прототипа (CONFIG.OW.* в config.mjs) либо массив собственных id.
+      const ok = Array.isArray(choices) ? choices.includes(value) : (value in choices);
       if (!ok) throw new RangeError(`${name}: значение вне choices: ${String(value)}`);
     }
     return;

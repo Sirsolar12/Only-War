@@ -3,7 +3,7 @@
  * Списки nullable/union/optional — по JSDoc.
  */
 import { test } from "node:test";
-import { fuzzContract } from "../helpers/contract-fuzz.mjs";
+import { fuzzContract, ex } from "../helpers/contract-fuzz.mjs";
 import {
   flightRules, altitudeChange, flightLost, flightUpkeep, altitudeAttack, fallDamage,
 } from "../../system/module/data/flight.mjs";
@@ -14,6 +14,8 @@ test("контракт: flightRules", () => {
 });
 
 test("контракт: altitudeChange", () => {
+    const FB1_0 = "JSDoc flight.mjs:altitudeChange — flight — { null, hoverer, flyer } (JSDoc)";
+  const FB1_1 = "JSDoc flight.mjs:altitudeChange";
   fuzzContract(altitudeChange, {
     name: "altitudeChange",
     calls: [
@@ -28,12 +30,13 @@ test("контракт: altitudeChange", () => {
       [{ from: "ground", to: "nap", actionId: "run", flight: null }], // ALTITUDE_LIMIT
       [{ from: "nap", to: "ground", actionId: "move", actionType: "half", flight: "hoverer" }],
     ],
-    optional: ["0.actionType", "0.flight"],
-    nullable: ["0.flight"], // flight — { null, hoverer, flyer } (JSDoc)
+    optional: { ...ex(FB1_1, [ "0.flight"]) },
+    nullable: { ...ex(FB1_0, ["0.flight"]) }, // flight — { null, hoverer, flyer } (JSDoc)
   });
 });
 
 test("контракт: flightLost / flightUpkeep", () => {
+    const FB2_0 = "JSDoc flight.mjs:flightLost";
   fuzzContract(flightLost, {
     name: "flightLost",
     calls: [
@@ -43,8 +46,9 @@ test("контракт: flightLost / flightUpkeep", () => {
       [{ altitude: "high" }],
       [{ altitude: "high", highFallMeters: 40 }],
     ],
-    optional: ["0.highFallMeters"],
+    optional: { ...ex(FB2_0, ["0.highFallMeters"]) },
   });
+    const FB3_0 = "JSDoc flight.mjs:flightUpkeep";
   fuzzContract(flightUpkeep, {
     name: "flightUpkeep",
     calls: [
@@ -53,11 +57,12 @@ test("контракт: flightLost / flightUpkeep", () => {
       [{ altitude: "nap", turnActions: ["aim"] }], // нет передвижения → падение
       [{ altitude: "high", turnActions: [], highFallMeters: 30 }],
     ],
-    optional: ["0.highFallMeters"],
+    optional: { ...ex(FB3_0, ["0.highFallMeters"]) },
   });
 });
 
 test("контракт: altitudeAttack", () => {
+    const FB4_0 = "JSDoc flight.mjs:altitudeAttack";
   fuzzContract(altitudeAttack, {
     name: "altitudeAttack",
     calls: [
@@ -71,11 +76,12 @@ test("контракт: altitudeAttack", () => {
       [{ attackerAltitude: "ground", targetAltitude: "high", kind: "ranged", antiAir: true, gmAllowsHigh: true }],
       [{ attackerAltitude: "ground", targetAltitude: "high", kind: "ranged", antiAir: true, gmAllowsHigh: false }], // OUT_OF_REACH
     ],
-    optional: ["0.antiAir", "0.gmAllowsHigh"],
+    optional: { ...ex(FB4_0, ["0.antiAir", "0.gmAllowsHigh"]) },
   });
 });
 
 test("контракт: fallDamage", () => {
+    const FB5_0 = "JSDoc flight.mjs:fallDamage";
   fuzzContract(fallDamage, {
     name: "fallDamage",
     calls: [
@@ -83,6 +89,6 @@ test("контракт: fallDamage", () => {
       [{ meters: 10, roll: 5, gmModifier: -5 }],
       [{ meters: 30, roll: 3, meterReductions: [{ source: "catfall", value: 5 }] }],
     ],
-    optional: ["0.gmModifier", "0.meterReductions"],
+    optional: { ...ex(FB5_0, ["0.gmModifier", "0.meterReductions"]) },
   });
 });

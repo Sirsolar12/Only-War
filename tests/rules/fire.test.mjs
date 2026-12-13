@@ -449,6 +449,12 @@ test("OW-COMBAT-FIRE B-064/C-068: верхние записи, wearer/immune/ext
   assert.throws(() => burningTurn({ burning: st, d10: 4, tb: 2, wounds: { damage: 9, max: 12, crit: 0 }, fatigue: 0, canAct: true, wp: 30, wpRoll: 10, wpMods: null }), RangeError, "wpMods null — RangeError (мутация «вернуть ?? []» падает)");
   assert.throws(() => extinguish({ burning: st, agility: 30, roll: 10, mods: null }), RangeError, "extinguish mods null — RangeError (мутация «вернуть ?? []» падает)");
   assert.throws(() => extinguishOther({ burning: st, agility: 30, roll: 10, mods: null }), RangeError, "extinguishOther mods null — RangeError");
+  // Q-272 R6 (C-084): элементы mods.extraDamage — «1к10»/«1к5»; раньше null/чужая строка → TypeError на endsWith
+  const stElem = (extraDamage) => ({ sources: ["fire"], flame: false, mods: { extraDamage, wpMod: 0, extinguishBase: -20 } });
+  const turnCtx = (extraDamage) => ({ burning: stElem(extraDamage), d10: 4, tb: 2, wounds: { damage: 9, max: 12, crit: 0 } });
+  assert.throws(() => burningTurn(turnCtx([null])), (e) => e instanceof RangeError && e.message.includes("extraDamage[0]"), "mods.extraDamage[0] null — RangeError (Q-272 R6)");
+  assert.throws(() => burningTurn(turnCtx(["да"])), (e) => e instanceof RangeError && e.message.includes("extraDamage[0]"), "mods.extraDamage[0] 'да' — RangeError (Q-272 R6)");
+  assert.doesNotThrow(() => burningTurn({ ...turnCtx(["1к10"]), extraFaces: [7] }), "валидная кость — прежнее поведение");
   assert.deepEqual(ignite({ source: { kind: "fire" } }).applied, true, "корректный вход — прежнее поведение");
   assert.deepEqual(exposureCheck({ inFireLastRound: true, inFireThisRound: true, agility: 40, roll: 20 }).needed, true, "проверка воздействия — прежнее поведение");
 });

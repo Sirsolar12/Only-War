@@ -77,6 +77,9 @@ function assertState(burning) {
   const m = burning.mods;
   if (!m || typeof m !== "object" || Array.isArray(m)) fail("burning.mods: требуется объект"); // Q-269/C-077: декорированный массив — RangeError
   if (!Array.isArray(m.extraDamage)) fail("burning.mods.extraDamage: массив костей");
+  m.extraDamage.forEach((e, i) => {
+    if (typeof e !== "string" || !DICE_15.test(e)) fail(`burning.mods.extraDamage[${i}]: ${e} — строка «1к10» или «1к5»`);
+  });
   if (!Number.isInteger(m.wpMod)) fail("burning.mods.wpMod: целое");
   if (!Number.isInteger(m.extinguishBase)) fail("burning.mods.extinguishBase: целое");
 }
