@@ -87,8 +87,9 @@
 
   {{#if isTalent}}
   <label>{{localize "OW.Item.Talent.FIELDS.tier.label"}}<input type="number" name="system.tier" value="{{system.tier}}" min="1" max="3"></label>
-  <label>{{localize "OW.Item.Talent.FIELDS.aptitudes.label"}}<input type="text" name="system.aptitudes.0" value="{{aptitude0}}"></label>
-  <label><input type="text" name="system.aptitudes.1" value="{{aptitude1}}"></label>
+  {{!-- D-155: две склонности — два select с пустым вариантом «—» (0 или 2; одна выбранная не сохраняется) --}}
+  <label>{{localize "OW.Item.Talent.FIELDS.aptitudes.label"}}<select name="system.aptitudes.0">{{selectOptions aptitudeChoices selected=aptitude0}}</select></label>
+  <label><select name="system.aptitudes.1">{{selectOptions aptitudeChoices selected=aptitude1}}</select></label>
   <label>{{localize "OW.Item.Talent.FIELDS.prerequisites.label"}}<input type="text" name="system.prerequisites" value="{{system.prerequisites}}"></label>
   <label>{{localize "OW.Item.Talent.FIELDS.specialization.label"}}<input type="text" name="system.specialization" value="{{system.specialization}}"></label>
   <label class="ow-checkbox"><input type="checkbox" name="system.stackable" {{checked system.stackable}}> {{localize "OW.Item.Talent.FIELDS.stackable.label"}}</label>

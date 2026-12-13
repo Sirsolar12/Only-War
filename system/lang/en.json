@@ -636,7 +636,7 @@
             "label": "Tier"
           },
           "aptitudes": {
-            "label": "Aptitudes (exactly 2)"
+            "label": "Aptitudes (0 or 2)"
           },
           "prerequisites": {
             "label": "Prerequisites"

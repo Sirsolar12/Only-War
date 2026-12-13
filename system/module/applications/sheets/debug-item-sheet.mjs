@@ -10,6 +10,23 @@ import { AMMO_CATALOG } from "../../data/ammo-special.mjs";
 
 const { HandlebarsApplicationMixin } = foundry.applications.api;
 
+/**
+ * Подготовка пары склонностей таланта из двух `<select>` листа (D-155, OW-DATA-ITEM кейс 40):
+ * пустой вариант = «склонности не заданы». Ровно одна выбранная склонность — `undefined`
+ * (ключ не уходит в submit data, на документе остаётся `[]`); ни одной — `[]` (та же
+ * невалидация, что и раньше, инвариант п. 8); две — массив из двух.
+ * @rule OW-DATA-ITEM
+ * @param {*} v0 значение `system.aptitudes.0` из формы
+ * @param {*} v1 значение `system.aptitudes.1` из формы
+ * @returns {string[]|undefined} нормализованный массив или `undefined` — «не отправлять»
+ */
+export function prepareAptitudes(v0, v1) {
+  const clean = [v0, v1]
+    .map((v) => (typeof v === "string" ? v.trim() : ""))
+    .filter((v) => v !== "");
+  return clean.length === 1 ? undefined : clean;
+}
+
 export class DebugItemSheet extends HandlebarsApplicationMixin(foundry.applications.sheets.ItemSheetV2) {
   /** @internal */
   static DEFAULT_OPTIONS = {
@@ -75,6 +92,41 @@ export class DebugItemSheet extends HandlebarsApplicationMixin(foundry.applicati
         { value: "vehicle", label: "OW.Item.Trait.CATEGORY.vehicle.label" }],
       aptitude0: sys.aptitudes?.[0] ?? "",
       aptitude1: sys.aptitudes?.[1] ?? "",
+      // D-155: два select с пустым вариантом «—»; подписи локализованы здесь — пустой вариант
+      // без ключа локализации не проходит через localize (контракт selectOptions)
+      aptitudeChoices: [
+        { value: "", label: "—" },
+        ...Object.entries(CONFIG.OW.aptitudes ?? {}).map(([value, v]) => ({ value, label: game.i18n.localize(v.label) })),
+      ],
     };
+  }
+
+  /**
+   * Отправка формы (D-155, OW-DATA-ITEM кейс 40): две склонности таланта нормализуются —
+   * одна выбранная не сохраняется (пустой вариант), `[]` уходит как «не заданы».
+   * Кидать исключение здесь нельзя — `_prepareSubmitData` синхронный (тип ApplicationV2).
+   * @rule OW-DATA-ITEM
+   * @param {Event} event событие отправки
+   * @param {HTMLFormElement} form форма
+   * @param {FormDataExtended} formData данные формы
+   * @param {object} [updateData] дополнительные данные при ручной отправке
+   * @returns {object} подготовленные данные обновления
+   */
+  _prepareSubmitData(event, form, formData, updateData) {
+    const data = super._prepareSubmitData(event, form, formData, updateData) ?? {};
+    const fo = formData?.object ?? {};
+    const k0 = "system.aptitudes.0";
+    const k1 = "system.aptitudes.1";
+    if (!(k0 in fo) && !(k1 in fo)) return data; // не лист таланта или поля не отправлены
+    const apt = prepareAptitudes(fo[k0], fo[k1]);
+    // убрать любую форму представления склонностей, собранную суперклассом
+    delete data[k0];
+    delete data[k1];
+    if (data.system && typeof data.system === "object") delete data.system.aptitudes;
+    if (apt !== undefined) {
+      if (data.system && typeof data.system === "object") data.system.aptitudes = apt;
+      else data.system = { aptitudes: apt };
+    }
+    return data;
   }
 }

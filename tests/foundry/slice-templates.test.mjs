@@ -63,13 +63,16 @@ globalThis.foundry = {
   applications: {
     api: { HandlebarsApplicationMixin: mixinBase },
     sheets: {
-      ItemSheetV2: class ItemSheetV2 { async _prepareContext() { return {}; } },
+      ItemSheetV2: class ItemSheetV2 {
+        async _prepareContext() { return {}; }
+        _prepareSubmitData() { return {}; } // контракт DocumentSheetV2 (D-155, кейс 40)
+      },
       ActorSheetV2: class ActorSheetV2 { async _prepareContext() { return {}; } },
     },
   },
 };
 
-const { DebugItemSheet } = await import("../../system/module/applications/sheets/debug-item-sheet.mjs");
+const { DebugItemSheet, prepareAptitudes } = await import("../../system/module/applications/sheets/debug-item-sheet.mjs");
 const { DebugActorSheet } = await import("../../system/module/applications/sheets/debug-actor-sheet.mjs");
 
 const compileTemplate = (rel) =>
@@ -151,6 +154,64 @@ test("OW-UI-ATTACK-SLICE C-064: лист предмета-брони ренде�
   assert.ok(html.includes('<option value="body" selected>'), "торс отмечен");
   assert.ok(html.includes('<option value="rightArm" >'), "правая рука не отмечена");
   assert.ok(html.includes("Правая рука"), "подпись неотмеченной зоны локализована");
+});
+
+/* ─── OW-DATA-ITEM кейс 40 (D-155): лист таланта — два select, одна склонность не сохраняется ─── */
+
+test("OW-DATA-ITEM кейс 40: prepareAptitudes — одна склонность не уходит, [] и пара нормализуются (D-155)", () => {
+  assert.equal(prepareAptitudes("ws", ""), undefined, "одна выбранная — не отправлять");
+  assert.equal(prepareAptitudes("", "bs"), undefined, "в обратном порядке — не отправлять");
+  assert.deepEqual(prepareAptitudes(undefined, undefined), [], "оба пустых — [] (склонности не заданы)");
+  assert.deepEqual(prepareAptitudes("", ""), [], "пустые строки — []");
+  assert.deepEqual(prepareAptitudes("ws", "bs"), ["ws", "bs"], "две — массив из двух");
+  assert.deepEqual(prepareAptitudes(" ws ", "bs"), ["ws", "bs"], "обрезка пробелов");
+  assert.deepEqual(prepareAptitudes("ws", "ws"), ["ws", "ws"], "повтор уходит — отклонит инвариант п. 8");
+});
+
+test("OW-DATA-ITEM кейс 40: debug-sheet.hbs — два select склонностей с пустым вариантом (D-155)", async () => {
+  const talent = {
+    type: "talent", name: "Талант",
+    system: { tier: 1, aptitudes: ["ws", "bs"], prerequisites: "", specialization: "", stackable: false, rules: [] },
+  };
+  const context = await contextOf(DebugItemSheet, talent);
+  assert.equal(context.isTalent, true, "isTalent");
+  assert.equal(context.aptitudeChoices[0].value, "", "пустой вариант «—» первым");
+  assert.ok(context.aptitudeChoices.some((c) => c.value === "ws" && c.value !== ""), "варианты склонностей из CONFIG.OW");
+  const html = compileTemplate("templates/item/debug-sheet.hbs")(context);
+  const block0 = html.match(/<select name="system\.aptitudes\.0">[\s\S]*?<\/select>/)?.[0] ?? "";
+  const block1 = html.match(/<select name="system\.aptitudes\.1">[\s\S]*?<\/select>/)?.[0] ?? "";
+  assert.ok(block0 && block1, "два select с именами system.aptitudes.0/.1");
+  assert.ok(!/<input[^>]*name="system\.aptitudes\.[01]"/.test(html), "текстовых полей склонностей нет");
+  assert.ok(block0.includes('<option value=""'), "пустой вариант в первом select");
+  assert.ok(block0.includes('<option value="ws" selected>'), "ws выбран в первом");
+  assert.ok(!block0.includes('value="bs" selected>'), "bs не выбран в первом");
+  assert.ok(block1.includes('<option value="bs" selected>'), "bs выбран во втором");
+  assert.ok(!block1.includes('value="ws" selected>'), "ws не выбран во втором");
+  // пустой Create Item (кейс 39): aptitudes [] — оба select на пустом варианте
+  const emptyCtx = await contextOf(DebugItemSheet, { ...talent, system: { ...talent.system, aptitudes: [] } });
+  assert.equal(emptyCtx.aptitude0, "", "aptitude0 пуст");
+  assert.equal(emptyCtx.aptitude1, "", "aptitude1 пуст");
+  const htmlE = compileTemplate("templates/item/debug-sheet.hbs")(emptyCtx);
+  const e0 = htmlE.match(/<select name="system\.aptitudes\.0">[\s\S]*?<\/select>/)?.[0] ?? "";
+  assert.ok(e0.includes('<option value="" selected>'), "пустой вариант selected при []");
+});
+
+test("OW-DATA-ITEM кейс 40: _prepareSubmitData — одна склонность не попадает в данные обновления (D-155)", () => {
+  const sheet = Object.create(DebugItemSheet.prototype);
+  const form = (a0, a1) => ({ object: { "system.aptitudes.0": a0, "system.aptitudes.1": a1 } });
+  // одна выбранная → ключ system.aptitudes не отправляется (на документе остаётся [])
+  const one = sheet._prepareSubmitData({}, {}, form("ws", ""));
+  assert.equal("system.aptitudes" in one, false, "одна склонность — ключа нет");
+  assert.equal("system.aptitudes.0" in one && "system.aptitudes.1" in one, false, "плоских ключей нет");
+  // ни одной → [] («склонности не заданы», D-155)
+  const none = sheet._prepareSubmitData({}, {}, form("", ""));
+  assert.deepEqual(none.system.aptitudes, [], "пустая пара — []");
+  // две → массив из двух
+  const two = sheet._prepareSubmitData({}, {}, form("ws", "bs"));
+  assert.deepEqual(two.system.aptitudes, ["ws", "bs"], "две склонности — массив");
+  // не лист таланта (нет полей) — данные не трогаются
+  const other = sheet._prepareSubmitData({}, {}, { object: { "system.tier": "2" } });
+  assert.deepEqual(other, {}, "без полей aptitudes — без изменений");
 });
 
 test("OW-UI-ATTACK-SLICE C-064: лист актёра с бронёй рендерится, строка зон — готовая локализованная (без join)", async () => {

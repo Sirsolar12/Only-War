@@ -30,11 +30,13 @@ test("OW-DATA-ITEM кейс 32: erased [notAZone] / aptitudes [ws, notAnAptitude
   assert.throws(() => assertItemSystem("armour", { locations: ["body"], erased: new Set(["head"]) }), /вне system.locations/);
 });
 
-test("OW-DATA-ITEM п. 6: у таланта ровно две склонности", () => {
+test("OW-DATA-ITEM п. 6: у таланта 0 или 2 различные склонности (D-155)", () => {
+  // D-155: [] — «склонности не заданы», начальное значение пустого Create Item; раньше [] был
+  // отказом и талант нельзя было создать через интерфейс (кейс 39)
+  assertItemSystem("talent", { aptitudes: [] });
+  assertItemSystem("talent", {}); // aptitudes отсутствуют → [] → 0 — допустимо (D-155)
   assert.throws(() => assertItemSystem("talent", { aptitudes: ["ws"] }), /ровно две склонности/);
-  assert.throws(() => assertItemSystem("talent", { aptitudes: [] }), /ровно две склонности/);
   assert.throws(() => assertItemSystem("talent", { aptitudes: ["ws", "bs", "ag"] }), /ровно две склонности/);
-  assert.throws(() => assertItemSystem("talent", {}), /ровно две склонности/); // aptitudes отсутствуют → [] → 0 ≠ 2
 });
 
 test("OW-DATA-ITEM п. 7: каждый элемент rules — через validateRule", () => {

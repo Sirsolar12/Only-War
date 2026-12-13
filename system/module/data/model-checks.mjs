@@ -17,7 +17,7 @@ const ITEM_TYPES = new Set(["weapon", "armour", "gear", "ammo", "talent", "trait
  * Инварианты предмета (`OW-DATA-ITEM` п. 8):
  * - `rules` — каждый элемент через `validateRule` (п. 7);
  * - `armour`: каждая зона из `erased` есть в `locations` (п. 3);
- * - `talent`: ровно две склонности, обе — из `CONFIG.OW.aptitudes` [Ц8].
+ * - `talent`: 0 или ровно две различные склонности, все — из `CONFIG.OW.aptitudes` [Ц8, D-155].
  * Остальные пределы и типы задаёт схема полей (`min`/`max`/`integer`/`choices`); здесь — только
  * межполевые условия.
  * @rule OW-DATA-ITEM
@@ -40,15 +40,17 @@ export function assertItemSystem(type, system) {
       if (!zones.includes(z)) throw new RangeError(`system.erased: зона ${String(z)} вне system.locations`);
     }
   }
+  // D-155: [] — «склонности не заданы» (начальное значение пустого Create Item) или ровно две
+  // различные; одна выбранная склонность — отказ (сообщение прежнее — кейс 36)
   if (type === "talent") {
     const aptitudes = requireArray(system.aptitudes ?? [], "system.aptitudes");
-    if (aptitudes.length !== 2) {
+    if (aptitudes.length !== 0 && aptitudes.length !== 2) {
       throw new RangeError(`system.aptitudes: у таланта ровно две склонности, не ${aptitudes.length}`);
     }
     for (const a of aptitudes) {
       if (!Object.hasOwn(CONFIG.OW.aptitudes, a)) throw new RangeError(`system.aptitudes: неизвестная склонность ${String(a)}`); // D-149
     }
-    if (new Set(aptitudes).size !== 2) {
+    if (new Set(aptitudes).size !== 2 && aptitudes.length === 2) {
       throw new RangeError(`system.aptitudes: две различные склонности (повтор удвоил бы совпадение и скидку, D-149)`); // ITEM кейс 36
     }
   }

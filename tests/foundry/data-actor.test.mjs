@@ -534,3 +534,12 @@ test("OW-DATA-ACTOR R3 (C-085, D-151): character.aptitudes отвергает у
   // корректные склонности по-прежнему принимаются — механика не меняется (D-146)
   validateSystem(CharacterData, charSystem({ aptitudes: ["general", "ws"] }));
 });
+
+/* ───────────── OW-DATA-ACTOR кейс 39 (D-155): интерфейсное создание — пустой system ───────────── */
+
+test("OW-DATA-ACTOR кейс 39: character и npc с пустым system — начальные значения проходят (D-155)", () => {
+  // Create Actor через интерфейс: данные формы без введённых полей → initial по схеме, не отказ
+  // (кейс 39: оба типа актёров; у таланта-предмета раньше блокировал min ArrayField — D-155)
+  validateSystem(CharacterData, {});
+  validateSystem(NpcData, {});
+});

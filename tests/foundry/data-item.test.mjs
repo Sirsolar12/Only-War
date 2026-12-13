@@ -269,6 +269,27 @@ test("OW-DATA-ITEM кейс 18: aptitudes [ws] / tier 4 — отклонено",
   assert.throws(() => validateSystem(TalentData, talentSystem({ tier: 4 })), RangeError);
 });
 
+/* ───────────── кейс 39: пустой system — создан через интерфейс (D-155) ───────────── */
+
+test("OW-DATA-ITEM кейс 39: все 6 типов с пустым system — начальные значения проходят (D-155)", () => {
+  // интерфейс Create Item: данные формы без введённых полей → initial по схеме, не отказ (D-155)
+  for (const Model of [WeaponData, ArmourData, GearData, AmmoData, TalentData, TraitData]) {
+    validateSystem(Model, {});
+  }
+  // у таланта начальные aptitudes [] — «склонности не заданы», не отказ
+  validateSystem(TalentData, {});
+});
+
+test("OW-DATA-ITEM кейс 39: талант без system (вне актёра) — aptitudes [], cost null (D-155)", () => {
+  // Create Item создаёт мировый талант без владельца: [] — начальное значение (D-155),
+  // cost null — вне актёра (кейс 17, talent.mjs prepareDerivedData)
+  const m = new TalentData();
+  m.aptitudes = []; // initial ArrayField без min (D-155)
+  m.tier = 1;
+  m.prepareDerivedData();
+  assert.equal(m.cost, null);
+});
+
 /* ───────────── кейс 25: physical — строгий вход ───────────── */
 
 test("OW-DATA-ITEM кейс 25: weight -1 / quantity 1.5 / weight null — отклонено, не обрезка", () => {
