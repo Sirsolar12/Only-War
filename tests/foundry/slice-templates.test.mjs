@@ -59,18 +59,53 @@ globalThis.CONFIG = { OW };
 
 // Подставной foundry: базовые листы с _prepareContext (его вызывает super в листах среза)
 const mixinBase = (Base) => class extends Base {};
+/** Разворачивает плоские ключи формы во вложенный объект — контракт `_processFormData` (Q-282 1.1). */
+const expandFlat = (obj) => {
+  const out = {};
+  for (const [key, value] of Object.entries(obj)) {
+    const segs = key.split(".");
+    let node = out;
+    for (let i = 0; i < segs.length - 1; i += 1) {
+      if (typeof node[segs[i]] !== "object" || node[segs[i]] === null) node[segs[i]] = {};
+      node = node[segs[i]];
+    }
+    node[segs.at(-1)] = value;
+  }
+  return out;
+};
 globalThis.foundry = {
   applications: {
     api: { HandlebarsApplicationMixin: mixinBase },
     sheets: {
       ItemSheetV2: class ItemSheetV2 {
         async _prepareContext() { return {}; }
-        _prepareSubmitData() { return {}; } // контракт DocumentSheetV2 (D-155, кейс 40)
+        // Мок DocumentSheetV2 v14 (D-155, кейс 40; Q-282 1.1): базовый _prepareSubmitData
+        // вызывает this._processFormData, затем document.validate (бросает на aptitudes
+        // длины 1 или с "") и только потом возвращает результат
+        _processFormData(event, form, formData) {
+          return expandFlat(formData?.object ?? {});
+        }
+        _prepareSubmitData(event, form, formData, updateData) {
+          const data = this._processFormData(event, form, formData);
+          this.document.validate({ changes: data, clean: true, fallback: false });
+          return data;
+        }
       },
       ActorSheetV2: class ActorSheetV2 { async _prepareContext() { return {}; } },
     },
   },
 };
+/** Мок `document.validate` (Q-282 1.1): отвергает aptitudes длины 1 и с пустой строкой. */
+const mockDocument = () => ({
+  validate({ changes }) {
+    const a = changes?.system?.aptitudes;
+    if (a === undefined) return;
+    const values = Array.isArray(a) ? a : Object.values(a);
+    if (values.length === 1 || values.some((v) => v === "")) {
+      throw new Error(`aptitudes отвергнуты validate: ${JSON.stringify(a)}`);
+    }
+  },
+});
 
 const { DebugItemSheet, prepareAptitudes } = await import("../../system/module/applications/sheets/debug-item-sheet.mjs");
 const { DebugActorSheet } = await import("../../system/module/applications/sheets/debug-actor-sheet.mjs");
@@ -196,22 +231,28 @@ test("OW-DATA-ITEM кейс 40: debug-sheet.hbs — два select склонно
   assert.ok(e0.includes('<option value="" selected>'), "пустой вариант selected при []");
 });
 
-test("OW-DATA-ITEM кейс 40: _prepareSubmitData — одна склонность не попадает в данные обновления (D-155)", () => {
+test("OW-DATA-ITEM кейс 40: нормализация в _processFormData до validate (D-155, Q-282 1.1)", () => {
   const sheet = Object.create(DebugItemSheet.prototype);
-  const form = (a0, a1) => ({ object: { "system.aptitudes.0": a0, "system.aptitudes.1": a1 } });
-  // одна выбранная → ключ system.aptitudes не отправляется (на документе остаётся [])
-  const one = sheet._prepareSubmitData({}, {}, form("ws", ""));
-  assert.equal("system.aptitudes" in one, false, "одна склонность — ключа нет");
-  assert.equal("system.aptitudes.0" in one && "system.aptitudes.1" in one, false, "плоских ключей нет");
-  // ни одной → [] («склонности не заданы», D-155)
-  const none = sheet._prepareSubmitData({}, {}, form("", ""));
-  assert.deepEqual(none.system.aptitudes, [], "пустая пара — []");
-  // две → массив из двух
+  sheet.document = mockDocument(); // порядок v14: _processFormData → validate → возврат
+  const form = (a0, a1, extra = {}) => ({ object: { "system.aptitudes.0": a0, "system.aptitudes.1": a1, ...extra } });
+  // мок кусается: сырое значение формы одной склонности (до нормализации) validate отвергает —
+  // именно его увидел бы базовый хук, если бы нормализация стояла после super._prepareSubmitData
+  assert.throws(() => sheet.document.validate({ changes: { system: { aptitudes: { 0: "ws", 1: "" } } } }),
+    /aptitudes отвергнуты validate/, "мок validate ловит сырое «одна склонность»");
+  // одна выбранная → _prepareSubmitData не бросает, system.aptitudes в результате нет, tier есть
+  const one = sheet._prepareSubmitData({}, {}, form("ws", "", { "system.tier": "1" }));
+  assert.equal("system.aptitudes" in one.system, false, "одна склонность — ключа нет");
+  assert.equal(one.system.tier, "1", "tier из формы в результате");
+  // две → сохраняются
   const two = sheet._prepareSubmitData({}, {}, form("ws", "bs"));
   assert.deepEqual(two.system.aptitudes, ["ws", "bs"], "две склонности — массив");
-  // не лист таланта (нет полей) — данные не трогаются
+  // две пустые → []
+  const none = sheet._prepareSubmitData({}, {}, form("", ""));
+  assert.deepEqual(none.system.aptitudes, [], "пустая пара — []");
+  // не лист таланта (нет полей aptitudes) — данные не трогаются
   const other = sheet._prepareSubmitData({}, {}, { object: { "system.tier": "2" } });
-  assert.deepEqual(other, {}, "без полей aptitudes — без изменений");
+  assert.equal(other.system.tier, "2", "без полей aptitudes — tier не тронут");
+  assert.equal("aptitudes" in (other.system ?? {}), false, "aptitudes не появился");
 });
 
 test("OW-UI-ATTACK-SLICE C-064: лист актёра с бронёй рендерится, строка зон — готовая локализованная (без join)", async () => {

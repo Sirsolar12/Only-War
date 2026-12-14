@@ -102,18 +102,21 @@ export class DebugItemSheet extends HandlebarsApplicationMixin(foundry.applicati
   }
 
   /**
-   * Отправка формы (D-155, OW-DATA-ITEM кейс 40): две склонности таланта нормализуются —
-   * одна выбранная не сохраняется (пустой вариант), `[]` уходит как «не заданы».
-   * Кидать исключение здесь нельзя — `_prepareSubmitData` синхронный (тип ApplicationV2).
+   * Обработка данных формы (D-155, OW-DATA-ITEM кейс 40, Q-282 1.1): две склонности таланта
+   * нормализуются здесь — одна выбранная не сохраняется (пустой вариант), `[]` уходит как
+   * «не заданы». Точка выбрана потому, что базовый `_prepareSubmitData` вызывает этот хук и
+   * затем валидирует результат (`document.validate`) до возврата — правка после
+   * `super._prepareSubmitData` опоздала бы к валидации v14 (порядок «`_processFormData` →
+   * `validate` → возврат» моделирует мок `DocumentSheetV2` в tests/foundry/slice-templates.test.mjs).
+   * Кидать исключение здесь нельзя — хук синхронный (тип ApplicationV2).
    * @rule OW-DATA-ITEM
-   * @param {Event} event событие отправки
+   * @param {Event|null} event событие отправки
    * @param {HTMLFormElement} form форма
    * @param {FormDataExtended} formData данные формы
-   * @param {object} [updateData] дополнительные данные при ручной отправке
-   * @returns {object} подготовленные данные обновления
+   * @returns {object} развёрнутые данные формы после нормализации
    */
-  _prepareSubmitData(event, form, formData, updateData) {
-    const data = super._prepareSubmitData(event, form, formData, updateData) ?? {};
+  _processFormData(event, form, formData) {
+    const data = super._processFormData(event, form, formData) ?? {};
     const fo = formData?.object ?? {};
     const k0 = "system.aptitudes.0";
     const k1 = "system.aptitudes.1";
