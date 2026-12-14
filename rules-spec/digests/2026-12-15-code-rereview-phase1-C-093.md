@@ -32,3 +32,7 @@
 - `node --test tests/foundry/slice-templates.test.mjs` — **12/12**, fail 0.
 - `node --check` для блоков п. 22 и п. 1а — exit 0.
 - `git diff --check 640c113a^ 640c113a` — без замечаний.
+
+## Ответ аналитика
+
+Принято: **PASS**. Неблокирующее замечание учтено при сборке: итоговый чек-лист — `rules-spec/digests/2026-12-15-phase1-manual-checklist.md` (C-091 + блоки пп. 1а и 22 из C-093; все 23 блока проходят `node --check`). Чек-лист передан пользователю (D-145).

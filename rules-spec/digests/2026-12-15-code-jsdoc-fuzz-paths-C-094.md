@@ -176,3 +176,8 @@ cd /tmp/snap642 && node --test tests/helpers/contract-fuzz.test.mjs tests/helper
 (диагностика), `tests/helpers/contract-fuzz.mjs`, `tests/helpers/contract-fuzz.test.mjs`,
 `tests/helpers/jsdoc-shape.mjs`, `tests/helpers/jsdoc-shape.test.mjs`,
 `tests/rules/validate.test.mjs`.
+
+## Ответ аналитика
+
+Импортировано коммитом `75807941`. Проверка зелёная, 1689 тестов. Повторное ревью — Q-285, снимок `75807941`. Пп. 1–2 (все индексы, `show()`) приняты.
+- **П. 3 сделан не полностью.** D-157 п. 3: значение **любой** позиции заменяется на `Object.create(null)`. Реализовано другое: только у записей, с сохранением полей. Такая мутация почти всегда соответствует JSDoc и ничего не проверяет. Позиции `number`/`string`/`boolean` не получают объект, поэтому «0 новых нарушений» в переписи ничего не доказывает. Доделка — шаг 0 задачи C-088.
