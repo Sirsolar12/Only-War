@@ -46,7 +46,9 @@ const intGte = (v, name, min) => { if (!Number.isInteger(v) || v < min) fail(`${
 function die(rng, sides, name) {
   if (typeof rng !== "function") fail(`${name}: нужен rng (функция-инъекция случайности)`);
   const x = rng();
-  if (!Number.isFinite(x) || x < 0 || x >= 1) fail(`${name}: rng() должен быть в [0, 1): ${x}`);
+  // String(x): шаблонная интерполяция Symbol бросает TypeError ещё при построении
+  // сообщения — сообщение обязано собираться всегда, а падать должен сам fail (D-156, Q-281)
+  if (!Number.isFinite(x) || x < 0 || x >= 1) fail(`${name}: rng() должен быть в [0, 1): ${String(x)}`);
   return 1 + Math.floor(x * sides);
 }
 
@@ -108,7 +110,16 @@ function assertWeapon(w) {
   assertDamageProfile(w.damage, "weapon.damage");
   // Q-263 п. 3 (C-071, ответ аналитика в отчёте C-067): fallbackProfile — необязательная запись;
   // явный null и массив — RangeError (null ≠ «нет запасного профиля» — для этого просто не задаётся)
-  if (w.fallbackProfile !== undefined) requireObject(w.fallbackProfile, "weapon.fallbackProfile");
+  if (w.fallbackProfile !== undefined) {
+    requireObject(w.fallbackProfile, "weapon.fallbackProfile");
+    // D-156 (Q-281): значения Record<string, string|number|boolean|null> — undefined вне JSDoc,
+    // неверная форма входа, а не молчаливое «нет значения»
+    for (const [k, v] of Object.entries(w.fallbackProfile)) {
+      if (v !== null && typeof v !== "string" && typeof v !== "number" && typeof v !== "boolean") {
+        fail(`weapon.fallbackProfile.${k}: string|number|boolean|null (JSDoc Record): ${String(v)}`);
+      }
+    }
+  }
   if (w.jam !== undefined && w.jam !== null) assertJamObj(w.jam);
 }
 

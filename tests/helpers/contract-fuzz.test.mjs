@@ -32,8 +32,8 @@ const NULLABLE = ex(B, ["0.tag"]);
 
 const hasMut = (ms, path, kind) => ms.some((m) => m.path.join(".") === path && m.kind === kind);
 
-test("самотест: генератор порождает каждую мутацию — точные пары путь/вид (Q-272 R3)", () => {
-  const args = [{ flag: true, n: 1, s: "x", rec: { a: 1 }, arr: ["y"], fn: () => 0 }];
+test("самотест: генератор порождает каждую мутацию — точные пары путь/вид (Q-272 R3, D-156 п. 3)", () => {
+  const args = [{ flag: true, n: 1, s: "x", rec: { a: 1 }, arr: ["y", "z"], fn: () => 0 }];
   const ms = listMutations(args);
   assert.ok(hasMut(ms, "0", "null"), "null верхнего аргумента-записи");
   assert.ok(hasMut(ms, "0", "recordToArray"), "запись → декорированный массив");
@@ -47,10 +47,20 @@ test("самотест: генератор порождает каждую му�
   assert.ok(hasMut(ms, "0.arr.0", "null"), "null первого элемента массива");
   assert.ok(hasMut(ms, "0.arr.0", "str"), "рекурсия в [0]: строка → число");
   assert.ok(hasMut(ms, "0.fn", "null"), "null поля-функции");
-  assert.ok(!hasMut(ms, "0.arr.1", "str"), "второй элемент массива не мутируется");
+  // D-156 п. 3 (Q-281 2.5): все элементы массива, не только [0]
+  assert.ok(hasMut(ms, "0.arr.1", "null"), "второй элемент массива: null");
+  assert.ok(hasMut(ms, "0.arr.1", "str"), "второй элемент массива: строка → число (D-156 п. 3)");
   assert.ok(!hasMut(ms, "0", "delete"), "у корня-аргумента нет delete (только null/смена)");
   assert.ok(hasMut(listMutations(["s"]), "0", "null"), "null верхнего примитива (Q-272 R2)");
   assert.ok(hasMut(listMutations([() => 0]), "0", "null"), "null верхнего аргумента-функции (Q-272 R2)");
+  // D-156 п. 3: элементы Set — сегменты set{i} (Q-281 2.5)
+  const setMs = listMutations([new Set([1, 2])]);
+  assert.ok(hasMut(setMs, "0.set1", "null"), "второй элемент Set: null (D-156 п. 3)");
+  assert.ok(hasMut(setMs, "0.set1", "num"), "второй элемент Set: число → строка (D-156 п. 3)");
+  // D-156 п. 2: поле := undefined порождается только в режиме module (opts.undef)
+  const undefMs = listMutations([{ a: 1 }], { undef: true });
+  assert.ok(hasMut(undefMs, "0.a", "undef"), "поле := undefined (D-156 п. 2)");
+  assert.ok(!hasMut(listMutations([{ a: 1 }]), "0.a", "undef"), "старый режим без undef");
 });
 
 test("фаззер: строгая модельная функция проходит все мутации", () => {
@@ -124,9 +134,9 @@ test("фаззер: рекурсия в [0] ловится (Q-272 R3, мутан
   };
   assert.throws(() => fuzzContract(lax, { name: "fe", calls: [[["a"]]] }),
     /путь '0\.0', мутация «строка → число 7»/);
-  // остальные элементы не мутируются — точная проверка генератора
+  // D-156 п. 3 (Q-281 2.5): каждый элемент массива, не только [0]
   const ms = listMutations([["a", "b"]]);
-  assert.ok(!hasMut(ms, "0.1", "str"), "второй элемент не мутируется");
+  assert.ok(hasMut(ms, "0.1", "str"), "второй элемент мутируется (D-156 п. 3)");
 });
 
 test("фаззер: удаление обязательного ключа ловится; optional освобождает только удаление (Q-272 R1)", () => {
@@ -291,20 +301,21 @@ test("фаззер: некорректный пример (бросок на к�
     /корректный вызов 0 бросил RangeError/);
 });
 
-test("фаззер: рекурсия — вложенная запись и первый элемент вложенного массива мутируются", () => {
+test("фаззер: рекурсия — вложенная запись и все элементы вложенного массива мутируются (D-156 п. 3)", () => {
   const deep = (input) => {
     if (!isRec(input)) fail("input — запись");
     if (!isRec(input.attack)) fail("attack — запись");
     if (!Array.isArray(input.attack.zones) || input.attack.zones.length === 0) fail("attack.zones — массив");
-    if (typeof input.attack.zones[0] !== "string") fail("attack.zones[0] — строка");
+    for (const z of input.attack.zones) if (typeof z !== "string") fail("attack.zones[i] — строка"); // все элементы (D-156 п. 3)
     if (!isRec(input.attack.damage) || typeof input.attack.damage.flat !== "number") fail("attack.damage.flat — число");
     return true;
   };
-  const calls = [[{ attack: { zones: ["body"], damage: { flat: 3 } } }]];
+  const calls = [[{ attack: { zones: ["body", "limb"], damage: { flat: 3 } } }]];
   const ms = listMutations(calls[0]);
   assert.ok(hasMut(ms, "0.attack.damage.flat", "num"), "глубокое поле — число → строка");
   assert.ok(hasMut(ms, "0.attack.zones.0", "str"), "первый элемент вложенного массива");
-  assert.ok(!hasMut(ms, "0.attack.zones.1", "str"), "второй элемент не мутируется");
+  // D-156 п. 3 (Q-281 2.5): вложенный массив — тоже все элементы
+  assert.ok(hasMut(ms, "0.attack.zones.1", "str"), "второй элемент вложенного массива (D-156 п. 3)");
   const n = fuzzContract(deep, { name: "deep", calls });
   assert.ok(n > 0, `мутаций выполнено: ${n}`);
 });
@@ -408,6 +419,8 @@ test("модуль: некорректный корректный вызов (н
  * @returns {undefined}
  */
 export function fixtureUndefinedParam(value) {
+  // D-156 п. 1: вызов, обрезанный перед обязательным параметром, — вне JSDoc → RangeError
+  if (arguments.length === 0) throw new RangeError("value обязателен");
   return value;
 }
 
@@ -473,6 +486,7 @@ export function fixtureNeverCalls(rng, use) {
  */
 export function fixtureSet(xs) {
   if (!(xs instanceof Set)) throw new RangeError("xs — Set");
+  for (const x of xs) if (typeof x !== "number") throw new RangeError("элемент — число"); // D-156 п. 3
   return xs.size;
 }
 
@@ -488,6 +502,7 @@ test("D-154 1.4 (модуль): явный undefined у параметра — �
 test("D-154 2.1: Set проходит клон и заморозку (старый режим)", () => {
   const usesSet = (s) => {
     if (!(s instanceof Set)) throw new RangeError("s — Set");
+    for (const x of s) if (typeof x !== "number") throw new RangeError("элемент — число"); // D-156 п. 3
     if (!s.has(1)) throw new RangeError("s.has(1)");
     return s.size;
   };
@@ -553,4 +568,169 @@ test("D-154 2.3 (модуль): колбэк возвращает значени
     module: "tests/helpers/contract-fuzz.test.mjs",
     calls: [[() => 1, false]],
   }));
+});
+
+/* ───────── D-156 (Q-281 2.4–2.6): регрессионные самотесты C-092 ─────────
+   Фикстуры с JSDoc живут здесь же: parseModuleParams читает файл с диска. */
+
+/**
+ * Воспроизведение Q-281 2.4(a): мутант принимает явный undefined обязательного параметра.
+ * @param {number} value
+ * @returns {number}
+ */
+export function fixtureReqNumber(value) {
+  if (value === undefined) return 0; // нарушение: undefined вне JSDoc {number}
+  if (typeof value !== "number") throw new RangeError("value — число");
+  return value;
+}
+
+/**
+ * Воспроизведение Q-281 2.4(b): мутант принимает вызов без обязательного параметра.
+ * @param {number} value
+ * @returns {number}
+ */
+export function fixtureReqNoArgs(value) {
+  if (arguments.length === 0) return 0; // нарушение: параметр обязателен по JSDoc
+  if (typeof value !== "number") throw new RangeError("value — число");
+  return value;
+}
+
+/**
+ * Воспроизведение Q-281 2.4(c): JS-функция молча принимает лишние аргументы;
+ * D-156 п. 1 сознательно не мутирует лишние аргументы — если бы мутация появилась,
+ * фикстура приняла бы вызов вне JSDoc и fuzzContract упал бы.
+ * @param {number} value
+ * @returns {number}
+ */
+export function fixtureExtraArg(value) {
+  if (value === undefined) throw new RangeError("value обязателен");
+  if (typeof value !== "number") throw new RangeError("value — число");
+  return value;
+}
+
+/**
+ * Воспроизведение Q-281 2.4(d): необязательный параметр со значением undefined;
+ * TypeError мутанта ловится ожиданием «в пределах JSDoc — успех или RangeError».
+ * @param {number} [value]
+ * @returns {number}
+ */
+export function fixtureOptUndefined(value) {
+  if (arguments.length === 1 && value === undefined) throw new TypeError("явный undefined (мутант)");
+  if (value !== undefined && typeof value !== "number") throw new RangeError("value — число");
+  return value ?? 0;
+}
+
+/**
+ * Воспроизведение Q-281 2.5(a): мутант не проверяет элементы Set.
+ * @param {Set<number>} xs
+ * @returns {number}
+ */
+export function fixtureSetBad(xs) {
+  if (!(xs instanceof Set)) throw new RangeError("xs — Set");
+  return xs.size; // нарушение: элементы не проверяются
+}
+
+/**
+ * Воспроизведение Q-281 2.5(b): мутант проверяет только первый элемент массива.
+ * @param {Array<number>} xs
+ * @returns {number}
+ */
+export function fixtureArraySecond(xs) {
+  if (!Array.isArray(xs)) throw new RangeError("xs — массив");
+  if (typeof xs[0] !== "number") throw new RangeError("xs[0] — число");
+  return xs.length; // xs[1] не проверяется — нарушение
+}
+
+/**
+ * Воспроизведение Q-281 2.6: union возвращаемого значения колбэка принимает все
+ * кандидаты D-148, но не Symbol; функция не проверяет результат вовсе.
+ * @param {() => string|number|boolean|null|undefined|Array<number>|Record<string, number>|{x?: number}} cb
+ */
+export function fixtureSymbolCallback(cb) {
+  if (typeof cb !== "function") throw new RangeError("cb — функция");
+  cb(); // результат не проверяется — нарушение: Symbol принимается
+  return Symbol("own");
+}
+
+/**
+ * Воспроизведение Q-281 2.6: результат второго callback не проверяется.
+ * @param {Array<() => number>} fns
+ * @returns {number}
+ */
+export function fixtureFnArraySecond(fns) {
+  if (!Array.isArray(fns)) throw new RangeError("fns — массив");
+  if (fns.some((f) => typeof f !== "function")) throw new RangeError("элемент — функция");
+  const results = fns.map((f) => f());
+  if (typeof results[0] !== "number") throw new RangeError("results[0] — число"); // только [0] — нарушение
+  return results.length;
+}
+
+test("D-156 п. 1 (Q-281 2.4a): явный undefined обязательного параметра ловится", () => {
+  assert.throws(() => fuzzContract(fixtureReqNumber, {
+    name: "fixtureReqNumber",
+    module: "tests/helpers/contract-fuzz.test.mjs",
+    calls: [[5]],
+  }), /явный undefined аргумента.*вне JSDoc/);
+});
+
+test("D-156 п. 1 (Q-281 2.4b): вызов, обрезанный перед обязательным параметром, ловится", () => {
+  assert.throws(() => fuzzContract(fixtureReqNoArgs, {
+    name: "fixtureReqNoArgs",
+    module: "tests/helpers/contract-fuzz.test.mjs",
+    calls: [[5]],
+  }), /вызов обрезан перед обязательным параметром.*вне JSDoc/);
+});
+
+test("D-156 п. 1 (Q-281 2.4c): лишний аргумент не мутируется", () => {
+  // поведенческая защита: лишний аргумент в примерах породил бы мутацию вне JSDoc,
+  // которую фикстура (принимающая лишний аргумент) приняла бы с успехом — упала бы здесь
+  const n = fuzzContract(fixtureExtraArg, {
+    name: "fixtureExtraArg",
+    module: "tests/helpers/contract-fuzz.test.mjs",
+    calls: [[5]],
+  });
+  assert.ok(n > 0, `мутаций выполнено: ${n}`);
+  // структурная защита: ни одна порождённая мутация не адресует индекс вне примера
+  const ms = listMutations([[5]]);
+  assert.ok(ms.every((m) => Number(m.path[0]) < 1), "пути мутаций — только внутри примера");
+});
+
+test("D-156 п. 1/2 (Q-281 2.4d): необязательный параметр и явный undefined — TypeError ловится", () => {
+  assert.throws(() => fuzzContract(fixtureOptUndefined, {
+    name: "fixtureOptUndefined",
+    module: "tests/helpers/contract-fuzz.test.mjs",
+    calls: [[5]],
+  }), /недопустимый исход.*TypeError/);
+});
+
+test("D-156 п. 3 (Q-281 2.5a): мутация элемента Set ловится", () => {
+  assert.throws(() => fuzzContract(fixtureSetBad, {
+    name: "fixtureSetBad",
+    module: "tests/helpers/contract-fuzz.test.mjs",
+    calls: [[new Set([1])]],
+  }), /путь '0\.set0'/);
+});
+
+test("D-156 п. 3 (Q-281 2.5b): мутация второго элемента массива ловится", () => {
+  assert.throws(() => fuzzContract(fixtureArraySecond, {
+    name: "fixtureArraySecond",
+    module: "tests/helpers/contract-fuzz.test.mjs",
+    calls: [[[1, 2]]],
+  }), /путь '0\.1'/);
+});
+
+test("D-156 п. 4 (Q-281 2.6): возврат Symbol из колбэка ловится", () => {
+  assert.throws(() => fuzzContract(fixtureSymbolCallback, {
+    name: "fixtureSymbolCallback",
+    module: "tests/helpers/contract-fuzz.test.mjs",
+    calls: [[() => 0]],
+  }), /колбэк вызван, ожидался RangeError/);
+});
+
+test("D-156 п. 3/4 (Q-281 2.6): мутация второго callback в массиве ловится", () => {
+  assert.throws(() => fuzzContract(fixtureFnArraySecond, {
+    name: "fixtureFnArraySecond",
+    module: "tests/helpers/contract-fuzz.test.mjs",
+    calls: [[[( ) => 1, () => 2]]],
+  }), /путь '0\.1', мутация «колбэк возвращает значение не типа T»/);
 });

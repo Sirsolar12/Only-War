@@ -303,7 +303,8 @@ test("D-154 1.4: поле присутствует по собственному
   // воспроизведение Q-277 1.4: {value: undefined} не соответствовало {value: undefined}
   assert.ok(conforms(parse("{ value: undefined }"), { value: undefined }), "собственный ключ с undefined — поле передано");
   assert.ok(!conforms(parse("{ value: number }"), { value: undefined }), "undefined не соответствует number");
-  assert.ok(!conforms(parse("{ value?: number }"), { value: undefined }), "необязательное поле: тип не включает undefined");
+  // D-156 п. 2 (Q-281 2.4): a?: T — собственный ключ с undefined равен отсутствию поля
+  assert.ok(conforms(parse("{ value?: number }"), { value: undefined }), "необязательное поле: undefined равен отсутствию (D-156 п. 2)");
   assert.ok(conforms(parse("{ value?: number|undefined }"), { value: undefined }), "тип включает undefined");
   assert.ok(!conforms(parse("{ value: undefined }"), {}), "отсутствие ключа — не то же, что undefined");
 });

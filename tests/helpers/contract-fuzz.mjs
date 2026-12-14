@@ -2,11 +2,17 @@
  * Контрактный фаззер B-064 (D-148, D-150, D-151): по корректному примеру вызова экспорта сам
  * порождает неверные формы входа и требует `RangeError` (не `TypeError`, не успех).
  *
- * Мутации (D-148, Q-272 R1–R2):
- * - на месте каждого поля (рекурсивно по записям и первому элементу массивов, включая верхние
- *   аргументы): `null`; запись → декорированный массив `Object.assign([], v)`; массив → запись;
+ * Мутации (D-148, Q-272 R1–R2, D-156):
+ * - на месте каждого поля (рекурсивно по записям и **всем** элементам массивов и `Set`,
+ *   включая верхние аргументы — D-156 п. 3, замена ограничения D-148 «первый элемент»):
+ *   `null`; запись → декорированный массив `Object.assign([], v)`; массив → запись;
  *   boolean → `"yes"`; число → строка `"1"`; строка → число `7`;
  * - удаление каждого ключа записи — отказ, кроме путей из `optional`;
+ * - в режиме `module` дополнительно: `поле := undefined` для каждого поля примера
+ *   (D-156 п. 2: у `a?: T` равен отсутствию), явный `undefined` аргумента и вызов,
+ *   обрезанный перед обязательным параметром (D-156 п. 1); лишние аргументы сознательно
+ *   не мутируются (D-156 п. 1); возврат колбэка — `Symbol("fuzz")`, которого не принимает
+ *   ни один тип грамматики D-152 (D-156 п. 4), для каждого колбэка примера;
  * - верхние аргументы-примитивы и функции тоже получают `null`; функции на входе оборачиваются
  *   копией со скопированными собственными полями и `Object.freeze` — запись в свойства функции
  *   на входе роняет тест (Q-272 R2); заморозка не касается состояния замыкания самой функции.
@@ -140,6 +146,9 @@ function describe(kind) {
     case "str": return "строка → число 7";
     case "dropArg": return "вызов без последнего необязательного аргумента";
     case "fnReturn": return "колбэк возвращает значение не типа T";
+    case "undef": return "поле := undefined"; // D-156 п. 2
+    case "undefArg": return "явный undefined аргумента"; // D-156 п. 1
+    case "truncArg": return "вызов обрезан перед обязательным параметром"; // D-156 п. 1
     default: return kind;
   }
 }
@@ -153,24 +162,36 @@ function mutatedValue(node, kind) {
     case "bool": return "yes";
     case "num": return "1";
     case "str": return 7;
+    case "undef": return undefined; // D-156 п. 2: собственный ключ сохраняется, значение — undefined
     default: throw new Error(`неизвестная мутация ${kind}`);
   }
 }
 
-/** Все мутации узла и (рекурсивно) его полей/первого элемента массива (D-148, Q-272 R1–R2). */
-function* mutations(node, path) {
-  if (isRecord(node)) {
+/** Все мутации узла и (рекурсивно) его полей/элементов массивов и Set (D-148, Q-272 R1–R2, D-156 п. 3). */
+function* mutations(node, path, opts = {}) {
+  if (node instanceof Set) {
+    // Set — коллекция, не запись: мутации самого значения как раньше + элементы (D-156 п. 3)
+    yield { path, kind: "null" };
+    yield { path, kind: "recordToArray" };
+    let si = 0;
+    for (const el of node) {
+      yield* mutations(el, [...path, `set${si}`], opts);
+      si += 1;
+    }
+  } else if (isRecord(node)) {
     yield { path, kind: "null" };
     yield { path, kind: "recordToArray" };
     for (const k of Object.keys(node)) {
       const kp = [...path, k];
       yield { path: kp, kind: "delete" };
-      yield* mutations(node[k], kp);
+      if (opts.undef) yield { path: kp, kind: "undef" }; // D-156 п. 2: каждое поле примера (module)
+      yield* mutations(node[k], kp, opts);
     }
   } else if (Array.isArray(node)) {
     yield { path, kind: "null" };
     yield { path, kind: "arrayToRecord" };
-    if (node.length > 0) yield* mutations(node[0], [...path, "0"]); // только первый элемент (D-148)
+    // D-156 п. 3: все элементы, не только [0] (замена ограничения D-148)
+    for (let i = 0; i < node.length; i += 1) yield* mutations(node[i], [...path, String(i)], opts);
   } else if (typeof node === "boolean") {
     yield { path, kind: "null" }; // null на месте каждого поля и верхнего аргумента (D-148, Q-272 R2)
     yield { path, kind: "bool" };
@@ -189,11 +210,12 @@ function* mutations(node, path) {
 /**
  * Все мутации корректного вызова (для самотестов и инструментов; @internal).
  * @param {Array} args аргументы одного вызова
+ * @param {{undef?: boolean}} [opts] `undef` — мутации `поле := undefined` (D-156 п. 2, режим module)
  * @returns {Array<{path: string[], kind: string}>}
  */
-export function listMutations(args) {
+export function listMutations(args, opts = {}) {
   const out = [];
-  for (const argIndex of args.keys()) out.push(...mutations(args[argIndex], [String(argIndex)]));
+  for (const argIndex of args.keys()) out.push(...mutations(args[argIndex], [String(argIndex)], opts));
   return out;
 }
 
@@ -210,6 +232,8 @@ export function mutateArgs(args, mut) {
     // D-154 п. 1 (Q-277 2.2): вызов без последнего необязательного аргумента
     return args.filter((_, i) => i !== Number(path[0]));
   }
+  if (kind === "truncArg") return args.slice(0, Number(path[0])); // D-156 п. 1: обрезка перед обязательным
+  if (kind === "undefArg") return spliceCopy(args, Number(path[0]), undefined); // D-156 п. 1
   if (kind === "delete") {
     const parentPath = path.slice(0, -1);
     const key = path[path.length - 1];
@@ -219,17 +243,37 @@ export function mutateArgs(args, mut) {
         delete copy[key];
         return copy;
       }
-      const child = rec(node[path[i]], i + 1);
-      return Array.isArray(node) ? spliceCopy(node, path[i], child) : { ...node, [path[i]]: child };
+      const child = rec(childOf(node, path[i]), i + 1);
+      return withChild(node, path[i], child);
     };
     return rec(args, 0);
   }
   const rec = (node, i) => {
     if (i === path.length) return mutatedValue(node, kind);
-    const child = rec(node[path[i]], i + 1);
-    return Array.isArray(node) ? spliceCopy(node, path[i], child) : { ...node, [path[i]]: child };
+    const child = rec(childOf(node, path[i]), i + 1);
+    return withChild(node, path[i], child);
   };
   return rec(args, 0);
+}
+
+/** Сегмент — элемент Set (`set{i}`, D-156 п. 3). */
+function isSetSeg(node, seg) {
+  return node instanceof Set && /^set\d+$/.test(seg);
+}
+
+/** Значение по сегменту пути: для Set — элемент по индексу. */
+function childOf(node, seg) {
+  return isSetSeg(node, seg) ? [...node][Number(seg.slice(3))] : node[seg];
+}
+
+/** Родительская копия с подставленным ребёнком: для Set коллекция пересобирается (D-156 п. 3). */
+function withChild(node, seg, child) {
+  if (isSetSeg(node, seg)) {
+    const arr = [...node];
+    arr[Number(seg.slice(3))] = child;
+    return new Set(arr);
+  }
+  return Array.isArray(node) ? spliceCopy(node, seg, child) : { ...node, [seg]: child };
 }
 
 function spliceCopy(arr, index, value) {
@@ -316,6 +360,40 @@ function collectPaths(args) {
   return set;
 }
 
+/**
+ * Путь мутации проверяем старым режимом (D-156 п. 3): генератор D-148 порождал мутации
+ * полей только через элемент `[0]`, и формат карт исключений (collectPaths — тоже только
+ * `[0]`) не позволяет ни записать исключение для поля внутри элемента с индексом ≠ 0,
+ * ни для поля внутри `Set` (assertPathsExist отверг бы такой ключ как мёртвый).
+ * Поэтому в старом режиме мутации ПОЛЕЙ за первым элементом массива/внутри Set не
+ * проверяются (как и до D-156 — генератор их просто не порождал), а мутации самих
+ * элементов (`0.1`, `0.zones.1`, `0.set1`) проверяются наравне с остальными.
+ * Ключ, проходящий по индексу «0» и записям, — старый словарь, проверяется как раньше.
+ * @param {string} key путь через «.»
+ * @param {Array} args аргументы текущего вызова
+ * @returns {boolean} false — путь вне словаря старого режима, мутация пропускается
+ */
+function enforceOldPath(key, args) {
+  const segs = key.split(".");
+  const i0 = Number(segs[0]);
+  if (!Number.isInteger(i0) || i0 < 0 || i0 >= args.length) return false;
+  let node = args[i0];
+  for (let i = 1; i < segs.length; i += 1) {
+    const seg = segs[i];
+    const last = i === segs.length - 1;
+    if (Array.isArray(node)) {
+      if (seg !== "0") return last; // индекс ≠ 0: элемент (last) — проверяем, поле — нет
+      node = node[0];
+    } else if (node instanceof Set) {
+      return last; // элемент Set — проверяем, поле внутри него — нет
+    } else if (node !== null && typeof node === "object") {
+      if (!Object.hasOwn(node, seg)) return false;
+      node = node[seg];
+    } else return false;
+  }
+  return true;
+}
+
 /** Исключение без реального пути в примерах — мёртвое, ошибка (Q-272 R4, D-150). */
 function assertPathsExist(name, kind, map, existing, scope) {
   for (const p of Object.keys(map)) {
@@ -387,9 +465,11 @@ export function fuzzContract(fn, spec) {
       throw new Error(`[fuzz] ${name}: корректный вызов ${ci} бросил ${err.constructor.name}: ${err.message}\n  args: ${JSON.stringify(cleanArgs(args))}`, { cause: err });
     }
     checkUnchanged(name, ci, frozen, args);
-    // 2) мутации
+    // 2) мутации; поля за первым элементом массива/внутри Set старый режим не проверяет —
+    // словарь исключений их не выразит (D-156 п. 3, см. enforceOldPath)
     for (const mut of listMutations(args)) {
       const key = pathKey(mut.path);
+      if (!enforceOldPath(key, args)) continue;
       if (isExempt(mut.kind, key, optional, nullable, union)) continue;
       const mutated = mutateArgs(clone(args), mut);
       const frozenMutated = deepFreeze(mutated);
@@ -533,20 +613,25 @@ function argsMismatch(params, args) {
  * @returns {{count: number, violations: string[]}}
  */
 /**
- * Значение «не того типа» для мутации возврата колбэка (D-154 п. 2): первое из кандидатов,
- * которое `findMismatch(ret)` отвергает. `undefined` — кандидата нет, мутация не генерируется.
+ * Значение «не того типа» для мутации возврата колбэка (D-154 п. 2, D-156 п. 4): первое из
+ * кандидатов, которое `findMismatch(ret)` отвергает. Первый кандидат — `Symbol("fuzz")`:
+ * грамматика D-152 не знает `symbol`, поэтому мутация находится для любого объявленного типа
+ * (Q-281 2.6: раньше «принимал всё» не ловилось, когда все кандидаты D-148 входили в тип).
+ * Символ-кандидат отвергается любым типом грамматики, поэтому мутация генерируется всегда;
+ * `undefined` («кандидата нет») практически недостижим.
  * @param {object} type возвращаемый тип JSDoc колбэка
  * @returns {*|undefined} подставленное значение
  */
 function wrongReturnFor(type) {
-  const candidates = ["fuzz-wrong-return", 7, true, null, {}, []];
+  const candidates = [Symbol("fuzz"), "fuzz-wrong-return", 7, true, null, {}, []];
   for (const c of candidates) if (findMismatch(type, c) !== null) return c;
   return undefined;
 }
 
 /**
- * Пути к колбэкам D-154 (п. 2): значение аргумента — функция, тип JSDoc — `fn` (в том числе
- * в union-ветке). Обход — те же ветви, что у findMismatch: объект, массив, запись, union.
+ * Пути к колбэкам D-154 (п. 2), D-156 п. 3/4: значение аргумента — функция, тип JSDoc — `fn`
+ * (в том числе в union-ветке). Обход — те же ветви, что у findMismatch: объект, массив (все
+ * элементы), Set (все элементы, `set{i}`), запись, union.
  * @param {Array} params параметры JSDoc
  * @param {Array} args аргументы вызова
  * @returns {Array<{path: Array<string>, kind: string, ret: object}>} мутации
@@ -576,7 +661,20 @@ function collectFnReturnMuts(params, args) {
         }
         break;
       case "array":
-        if (Array.isArray(value) && value.length > 0) walk(type.elem, value[0], [...path, "0"]);
+        // D-156 п. 3/4: каждый элемент массива, не только [0]
+        if (Array.isArray(value)) {
+          for (let i = 0; i < value.length; i += 1) walk(type.elem, value[i], [...path, String(i)]);
+        }
+        break;
+      case "set":
+        // D-156 п. 4: каждый элемент Set (сегменты `set{i}` — как в findMismatch)
+        if (value instanceof Set) {
+          let si = 0;
+          for (const el of value) {
+            walk(type.elem, el, [...path, `set${si}`]);
+            si += 1;
+          }
+        }
         break;
       case "record":
         if (isRecord(value)) {
@@ -601,6 +699,11 @@ function replaceAtPath(args, path, value) {
   const rec = (node, i) => {
     if (i === path.length - 1) {
       const seg = path[i];
+      if (isSetSeg(node, seg)) {
+        const arr = [...node];
+        arr[Number(seg.slice(3))] = value;
+        return new Set(arr);
+      }
       if (Array.isArray(node)) {
         const c = node.slice();
         c[seg] = value;
@@ -608,13 +711,8 @@ function replaceAtPath(args, path, value) {
       }
       return { ...node, [seg]: value };
     }
-    const child = rec(node[path[i]], i + 1);
-    if (Array.isArray(node)) {
-      const c = node.slice();
-      c[path[i]] = child;
-      return c;
-    }
-    return { ...node, [path[i]]: child };
+    const child = rec(childOf(node, path[i]), i + 1);
+    return withChild(node, path[i], child);
   };
   return rec(args, 0);
 }
@@ -680,8 +778,15 @@ function runModuleMode(fn, spec, opts = {}) {
     if (lastParam?.optional && args.length === params.length && args.length > 0) {
       extraMuts.push({ path: [String(args.length - 1)], kind: "dropArg" });
     }
+    // D-156 п. 1: явный undefined каждого аргумента и вызов, обрезанный перед обязательным
+    // параметром (обязательный без значения — вне JSDoc: ожидается RangeError, а не успех;
+    // лишние аргументы сознательно не мутируются — D-156 п. 1)
+    params.forEach((p, i) => {
+      if (i < args.length) extraMuts.push({ path: [String(i)], kind: "undefArg" });
+      if (!p.optional && i < args.length) extraMuts.push({ path: [String(i)], kind: "truncArg" });
+    });
     extraMuts.push(...collectFnReturnMuts(params, args));
-    for (const mut of [...listMutations(args), ...extraMuts]) {
+    for (const mut of [...listMutations(args, { undef: true }), ...extraMuts]) {
       const key = pathKey(mut.path);
       let box = null;
       let mutated;

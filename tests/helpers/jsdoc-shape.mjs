@@ -484,6 +484,10 @@ export function findMismatch(type, value, path = []) {
           if (f.optional) continue;
           return `${at ? `${at}: ` : ""}нет обязательного поля «${f.name}» (тип ${want})`;
         }
+        // D-156 п. 2 (Q-281 2.4): у `a?: T` собственный ключ с `undefined` равен отсутствию
+        // поля — его не обязано быть в примере; у обязательного поля `undefined` сверяется
+        // типом ниже, как и раньше (D-154 п. 1: `{value: undefined}` — поле передано)
+        if (f.optional && value[f.name] === undefined) continue;
         const m = findMismatch(f.type, value[f.name], [...path, f.name]);
         if (m) return m;
       }
