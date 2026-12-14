@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    name: Линтер, тесты, локализация, сверка правил с книгой
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: Линтер (ESLint + запреты v14)
+        run: npm run lint
+      - name: Юнит-тесты
+        run: npm test
+      - name: Локализация ru/en
+        run: npm run i18n:check
+      - name: Карточки правил ↔ книга ↔ код
+        run: npm run rules:check

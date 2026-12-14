@@ -1,0 +1,53 @@
+{{!-- @rule OW-UI-ATTACK-SLICE — Карточка атаки (OW-UI-ATTACK-SLICE п. 3.5). Кнопки защиты и «⇄» рендерятся здесь,
+     доступность проверяет хук renderChatMessageHTML (attack-cards.mjs) --}}
+<div class="only-war ow-attack-card">
+  <h3>{{localize "OW.Slice.card.title"}}</h3>
+  <p>{{attackerName}} — {{weaponName}} ({{localize (concat "OW.Slice.action." attack.action)}}) → {{defenderName}}</p>
+
+  <h4>{{localize "OW.Slice.card.modifiers"}}</h4>
+  <ul class="ow-modifiers">
+    {{#each attack.modifiers as |m|}}
+    <li>{{localize (concat "OW.Slice.source." m.source)}}: {{#if (gt m.value 0)}}+{{/if}}{{m.value}}</li>
+    {{/each}}
+  </ul>
+  {{#if attack.capped}}<p class="ow-capped">{{localize "OW.Slice.card.capped"}}</p>{{/if}}
+
+  <h4>{{localize "OW.Slice.card.test"}}</h4>
+  <p>{{localize "OW.Slice.card.target"}}: {{attack.target}} — {{localize "OW.Slice.card.roll"}}: {{attack.roll}} —
+    {{#if attack.success}}{{localize "OW.Slice.card.success"}} ({{localize "OW.Slice.card.dos"}}: {{attack.dos}}){{else}}{{localize "OW.Slice.card.failure"}} ({{localize "OW.Slice.card.dof"}}: {{attack.dof}}){{/if}}</p>
+  {{#if attack.jammed}}<p class="ow-jammed">{{localize "OW.Slice.card.jammed"}}</p>{{/if}}
+
+  <h4>{{localize "OW.Slice.card.hits"}}</h4>
+  {{#if attack.hitList.length}}
+  <ul class="ow-hits">
+    {{#each attack.hitList as |h|}}
+    <li data-hit-id="{{h.hitId}}">{{localize "OW.Slice.card.hit" n=h.n}} — {{localize (concat "OW.HitLocation." h.zone ".label")}}
+      {{#if (gt h.n 1)}}{{#if (owIsLimb h.zone)}}<button type="button" class="ow-side-btn" data-side="1" data-hit-id="{{h.hitId}}" title="{{localize "OW.Slice.defence.sideHint"}}">⇄</button>{{/if}}{{/if}}
+    </li>
+    {{/each}}
+  </ul>
+  {{else}}<p>{{localize "OW.Slice.card.noHits"}}</p>{{/if}}
+
+  {{!-- Блок защиты появляется после ответа цели (п. 3.5) --}}
+  {{#if evasion}}
+  <h4>{{localize "OW.Slice.evasionBlock.title"}}</h4>
+  <p>{{localize "OW.Slice.evasionBlock.skill"}}: {{localize (concat "OW.Skill." evasion.skill ".label")}} —
+    {{localize "OW.Slice.card.target"}}: {{evasion.target}} — {{localize "OW.Slice.card.roll"}}: {{evasion.roll}} —
+    {{#if evasion.success}}{{localize "OW.Slice.card.success"}} ({{localize "OW.Slice.card.dos"}}: {{evasion.dos}}){{else}}{{localize "OW.Slice.card.failure"}} ({{localize "OW.Slice.card.dof"}}: {{evasion.dof}}){{/if}}</p>
+  <p>{{localize "OW.Slice.evasionBlock.negated"}}: {{#if evasion.negatedIds.length}}{{evasion.negatedIds.length}}{{else}}0{{/if}}</p>
+  {{/if}}
+
+  {{!-- Кнопки защиты: Мастеру или владельцу актёра-цели, только при awaitingDefence (п. 3.2) --}}
+  {{#if (eq state "awaitingDefence")}}
+  <div class="ow-defence-buttons">
+    <button type="button" data-defence="dodge">{{localize "OW.Slice.defence.dodge"}}</button>
+    <button type="button" data-defence="parry">{{localize "OW.Slice.defence.parry"}}</button>
+    <button type="button" data-defence="take">{{localize "OW.Slice.defence.take"}}</button>
+  </div>
+  {{/if}}
+
+  {{!-- Состояние failed (п. 3.2 шаг 4.7): сбой после записи ран — кнопок нет, повторного урона нет --}}
+  {{#if (eq state "failed")}}
+  <p class="ow-failed">{{localize "OW.Slice.card.failed"}}</p>
+  {{/if}}
+</div>
