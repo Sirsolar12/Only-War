@@ -17,29 +17,34 @@ import { skillTestTarget } from "./skills.mjs";
 import { applyFatigue } from "./fatigue.mjs";
 import { zoneForNumber } from "./hit-location.mjs";
 import { characteristicBonus } from "./characteristics.mjs";
-import { requireRecord, requireArray, optionalObject, optionalArray, optionalBool } from "./validate.mjs";
+import { requireRecord, requireArray, requireObject, optionalObject, optionalArray, optionalBool, show } from "./validate.mjs";
 
 const fail = (msg) => { throw new RangeError(msg); };
 const intGE = (v, name, min = 0) => {
-  if (!Number.isInteger(v) || v < min) fail(`${name}: ${v} — целое ≥ ${min}`);
+  if (!Number.isInteger(v) || v < min) fail(`${name}: ${show(v)} — целое ≥ ${min}`);
   return v;
 };
 const numGE = (v, name, min = 0) => {
-  if (typeof v !== "number" || !Number.isFinite(v) || v < min) fail(`${name}: ${v} — число ≥ ${min}`);
+  if (typeof v !== "number" || !Number.isFinite(v) || v < min) fail(`${name}: ${show(v)} — число ≥ ${min}`);
   return v;
 };
+const numArray = (v, name) => {
+  const a = optionalArray(v, name);
+  for (const [i, m] of a.entries()) numGE(m, `${name}[${i}]`, -Infinity); // D-152 (находка фаззера C-088): элементы — числа
+  return a;
+};
 const num = (v, name) => {
-  if (typeof v !== "number" || !Number.isFinite(v)) fail(`${name}: ${v} — конечное число (отсчёт часов: раунды/минуты)`);
+  if (typeof v !== "number" || !Number.isFinite(v)) fail(`${name}: ${show(v)} — конечное число (отсчёт часов: раунды/минуты)`);
   return v;
 };
 const int100 = (v, name) => {
   intGE(v, name, 1);
-  if (v > 100) fail(`${name}: ${v} — целое 1–100`);
+  if (v > 100) fail(`${name}: ${show(v)} — целое 1–100`);
   return v;
 };
-const d10face = (v, name) => intGE(v, name, 1) > 10 ? fail(`${name}: ${v} — грань к10 1–10`) : v;
+const d10face = (v, name) => intGE(v, name, 1) > 10 ? fail(`${name}: ${show(v)} — грань к10 1–10`) : v;
 const optBool = (v, name) => {
-  if (v !== undefined && typeof v !== "boolean") fail(`${name}: ${v} — требуется boolean`);
+  if (v !== undefined && typeof v !== "boolean") fail(`${name}: ${show(v)} — требуется boolean`);
   return v === true;
 };
 
@@ -57,7 +62,7 @@ const optBool = (v, name) => {
 /** Форма состояния breathHold (п. 6) — то, что возвращают startBreathHold/breathHoldTick (Q-269/C-077). */
 function assertBreathHoldState(s, name = "state") {
   if (!s || typeof s !== "object" || Array.isArray(s) || s.kind !== "breathHold") fail(`${name}: состояние breathHold (п. 6)`);
-  if (s.mode !== "conserve" && s.mode !== "active") fail(`${name}.mode: ${s.mode} вне conserve|active`);
+  if (s.mode !== "conserve" && s.mode !== "active") fail(`${name}.mode: ${show(s.mode)} вне conserve|active`);
   if (!Number.isInteger(s.t) || s.t < 0) fail(`${name}.t — целое ≥ 0`);
   if (!Number.isInteger(s.tb) || s.tb < 1) fail(`${name}.tb — целое ≥ 1`);
   if (!Number.isInteger(s.limit) || s.limit < 1) fail(`${name}.limit — целое ≥ 1`);
@@ -94,6 +99,42 @@ function hasImmunity(immune, kind) {
   return immune.includes(kind);
 }
 
+/**
+ * Происхождение эффекта строки (OW-COMBAT-CRITICAL п. 4): `applicationId` выдаёт вызывающая
+ * сторона; здесь форма читается (дедуп bleeding по applicationId, п. 4.1).
+ * @typedef {{tableId: string, row: number, applicationId: string}} Origin
+ */
+/**
+ * Эффект bleeding для наложения (п. 1): `source`/`origin` — при заданном (п. 4 CRITICAL).
+ * @typedef {{kind: 'bleeding', source?: string, origin?: Origin}} BleedingEffect
+ */
+/**
+ * Экземпляр состояния в `instances` (п. 0/1): для `kind: 'bleeding'` код требует `source` и
+ * `origin` (п. 4 CRITICAL); набор `kind` не закрыт — обычное объединение (D-154 п. 4).
+ * @typedef {{kind: 'bleeding', source: string, origin: Origin}|{kind: string}} Instance
+ */
+/**
+ * Состояние задержки дыхания (п. 6) — то, что возвращают `startBreathHold`/`breathHoldTick`.
+ * @typedef {{kind: 'breathHold', mode: 'conserve'|'active', t: number, tb: number, limit: number, spent: number, oxygen: boolean, start?: number}} BreathHoldState
+ */
+/**
+ * Состояние вакуума (п. 7) — то, что возвращает `startVacuum`.
+ * @typedef {{kind: 'vacuum', mode: 'sudden'|'gradual', t: number, tb: number, since: number, openSpace: boolean}} VacuumState
+ */
+/**
+ * Эффект строки `limbLossTest` (п. 3): `part` — если проверяли часть, иначе конечность зоны.
+ * @typedef {{kind: 'limbLossTest', limb: string, part?: string, mod?: number, origin?: Origin}} LimbLossTestEffect
+ */
+/**
+ * Эффект строки `limbLossProcedure` (п. 4).
+ * @typedef {{kind: 'limbLossProcedure', limb: string, part?: string, origin?: Origin}} LimbLossProcedureEffect
+ */
+/**
+ * Эффект ампутации для `amputationSide` (п. 4): `limb` — конечность, `hit` или `null`
+ * (головные части); `zone` — зона попадания строки (для `limb: 'hit'`).
+ * @typedef {{limb?: string|null, zone?: string|null}} AmputationSideEffect
+ */
+
 /* ───────────── п. 1: кровотечение ───────────── */
 
 /**
@@ -110,7 +151,7 @@ function hasImmunity(immune, kind) {
  * @throws {RangeError} вход не по контракту
  */
 export function bleedingHelp(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = requireObject(ctx, "ctx"); // D-152 п. 2 (находка фаззера C-088): обязательный вызов — без аргумента RangeError (Q-263: null/массив — RangeError)
   const { characteristic, roll, self, acted } = ctx;
   intGE(characteristic, "characteristic");
   int100(roll, "roll");
@@ -118,7 +159,7 @@ export function bleedingHelp(ctx) {
   optionalBool(ctx.acted, "ctx.acted");
   const rank0 = ctx.rank === undefined ? 1 : intGE(ctx.rank, "rank", 0);
   if (rank0 > 4) fail(`rank: ${rank0} — целое 0–4`);
-  const mods = [...optionalArray(ctx.modifiers, "ctx.modifiers")];
+  const mods = [...numArray(ctx.modifiers, "ctx.modifiers")];
   if (self === true) mods.push(acted === true ? -30 : -10); // [Ц1], D-106 «а»
   else mods.push(-10); // D-106 «б»
   const target = skillTestTarget(characteristic, rank0, mods).target;
@@ -132,17 +173,20 @@ export function bleedingHelp(ctx) {
  * смерть — только если оба 01–10. Один бросок в раунд независимо от числа экземпляров;
  * `skipBleedRoll` (приказ полевых хирургеонов) — броска нет.
  * @rule OW-COMBAT-CONDITIONS
- * @param {{rolls?: number[], dieHard?: boolean, skipBleedRoll?: boolean}} ctx
+ * @param {{rolls: number[], dieHard?: boolean, skipBleedRoll?: boolean}|{rolls?: number[], dieHard?: boolean, skipBleedRoll: true}} ctx
  * @returns {{rolled: boolean, died: boolean}}
  * @throws {RangeError} броски не к100; «Крепкий орешек» без двух бросков
  */
 export function bleedingDeathRoll(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = requireObject(ctx, "ctx"); // D-152 п. 2 (находка фаззера C-088): обязательный вызов — без аргумента RangeError (Q-263: null/массив — RangeError)
   optionalBool(ctx.skipBleedRoll, "ctx.skipBleedRoll"); // Q-269 R2/C-077: boolean при заданном
-  if (ctx.skipBleedRoll === true) return { rolled: false, died: false };
   const rolls = ctx.rolls;
-  if (!Array.isArray(rolls) || rolls.length === 0) fail("rolls: непустой массив бросков к100");
-  for (const [i, r] of rolls.entries()) int100(r, `rolls[${i}]`);
+  if (rolls !== undefined) { // форма заданного — до веток (D-149, D-152 п. 2: «до ранних возвратов»)
+    if (!Array.isArray(rolls) || rolls.length === 0) fail("rolls: непустой массив бросков к100");
+    for (const [i, r] of rolls.entries()) int100(r, `rolls[${i}]`);
+  }
+  if (ctx.skipBleedRoll === true) return { rolled: false, died: false };
+  if (rolls === undefined) fail("rolls: непустой массив бросков к100"); // ветка без skip — бросок обязателен
   const dieHard = optBool(ctx.dieHard, "dieHard");
   if (dieHard && rolls.length !== 2) fail("dieHard: нужны два броска («Крепкий орешек») [Ц3]");
   const died = dieHard ? rolls.every((r) => r <= 10) : rolls.some((r) => r <= 10);
@@ -160,14 +204,14 @@ export function bleedingDeathRoll(ctx) {
  * с origin исходной строки); иначе — новый независимый экземпляр. Без крит-происхождения (психосила,
  * москиты, «Кровопийца») — всегда новый экземпляр. `instances` — список действующих экземпляров.
  * @rule OW-COMBAT-CONDITIONS
- * @param {{instances?: object[], effect: object, immune?: string[]}} ctx
- * @returns {{instances: object[], applied: boolean}}
+ * @param {{instances?: Array<Instance>, effect: BleedingEffect, immune?: string[]}} ctx
+ * @returns {{instances: Array<Instance>, applied: boolean}}
  * @throws {RangeError} `effect` не bleeding; экземпляры не массив
  */
 export function applyBleeding(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = requireObject(ctx, "ctx"); // D-152 п. 2 (находка фаззера C-088): обязательный вызов — без аргумента RangeError (Q-263: null/массив — RangeError)
   const effect = optionalObject(ctx.effect, "ctx.effect"); // Q-269 R2/C-077: effect — запись (JSDoc object), декорированный массив — RangeError
-  if (effect.kind !== "bleeding") fail(`effect: kind должен быть bleeding: ${effect?.kind}`);
+  if (effect.kind !== "bleeding") fail(`effect: kind должен быть bleeding: ${show(effect?.kind)}`);
   if (effect.source !== undefined && (typeof effect.source !== "string" || effect.source.length === 0)) fail("effect.source: непустая строка"); // Q-269/C-077 (D-149)
   if (effect.origin !== undefined) assertOrigin(effect.origin, "effect.origin"); // Q-269/C-077: форма origin (D-146: null — RangeError)
   const instances = [...optionalArray(ctx.instances, "ctx.instances")].map((x, i) => assertInstance(x, `instances[${i}]`)); // Q-269/C-077: форма элементов (D-149); копия — вход не мутируется (R1)
@@ -185,11 +229,12 @@ export function applyBleeding(ctx) {
  * (`amputation`/`limbLossProcedure` — тот же `origin`).
  * @rule OW-COMBAT-CONDITIONS
  * @internal
- * @param {{kind: string, source?: string, origin?: object}} effect
- * @returns {{kind: 'bleeding', source: string, origin?: object}}
+ * @param {{kind?: string, source?: string, origin?: Origin}} effect
+ * @returns {{kind: 'bleeding', source: string, origin?: Origin}}
  */
 export function bleedingOfEffect(effect) {
   effect = requireRecord(effect, "effect"); // Q-263 (C-068): null/массив — RangeError
+  if (effect.kind !== undefined && (typeof effect.kind !== "string" || effect.kind.length === 0)) fail(`kind: непустая строка: ${show(effect.kind)}`); // D-149/D-152 (находка фаззера C-088)
   if (effect.source !== undefined && (typeof effect.source !== "string" || effect.source.length === 0)) fail("effect.source: непустая строка"); // Q-269/C-077 (D-146): null ≠ "crit"
   if (effect.origin !== undefined) assertOrigin(effect.origin, "effect.origin"); // Q-269/C-077 (D-146): null — RangeError
   return { kind: "bleeding", source: effect.source ?? "crit", ...(effect.origin ? { origin: effect.origin } : {}) };
@@ -198,12 +243,19 @@ export function bleedingOfEffect(effect) {
 /**
  * Остановка кровотечения (п. 1.3): снимаются все экземпляры (одно состояние — одна перевязка).
  * @rule OW-COMBAT-CONDITIONS
- * @param {object[]} instances
- * @returns {object[]} пустой список
+ * @param {Array<{kind?: string, source?: string, origin?: Origin}>} instances
+ * @returns {Array<{kind?: string, source?: string, origin?: Origin}>} пустой список
  * @throws {RangeError} экземпляры не массив
  */
 export function stopAllBleeding(instances) {
   requireArray(instances, "instances"); // Q-263 (C-068): null/запись — RangeError
+  // D-152 (находка фаззера C-088): форма элементов — запись; kind/source — строки при заданных
+  for (const [i, x] of instances.entries()) {
+    if (!x || typeof x !== "object" || Array.isArray(x)) fail(`instances[${i}]: запись`);
+    if (x.kind !== undefined && (typeof x.kind !== "string" || x.kind.length === 0)) fail(`instances[${i}].kind: непустая строка: ${show(x.kind)}`);
+    if (x.source !== undefined && (typeof x.source !== "string" || x.source.length === 0)) fail(`instances[${i}].source: непустая строка: ${show(x.source)}`);
+    if (x.origin !== undefined) assertOrigin(x.origin, `instances[${i}].origin`);
+  }
   return [];
 }
 
@@ -224,11 +276,14 @@ export function stopAllBleeding(instances) {
  * @throws {RangeError} `base` не целое ≥ 0; `blindFighting`/`meleeAttack` заданы и не boolean
  */
 export function blindnessTest(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = requireObject(ctx, "ctx"); // D-152 п. 2 (находка фаззера C-088): обязательный вызов — без аргумента RangeError (Q-263: null/массив — RangeError)
   const { kind, tag } = ctx;
   intGE(ctx.base, "base");
+  // D-152 (находка фаззера C-088): значения вне JSDoc-литералов — RangeError, не «тихий» результат
+  if (kind !== undefined && kind !== null && kind !== "melee" && kind !== "ranged") fail(`kind: ${show(kind)} вне melee|ranged|null`);
+  if (tag !== undefined && tag !== null && tag !== "sightBased" && tag !== "sightAided") fail(`tag: ${show(tag)} вне sightBased|sightAided|null`);
   for (const [name, v] of [["blindFighting", ctx.blindFighting], ["meleeAttack", ctx.meleeAttack]]) {
-    if (v !== undefined && typeof v !== "boolean") fail(`${name} должен быть boolean: ${v}`);
+    if (v !== undefined && typeof v !== "boolean") fail(`${name} должен быть boolean: ${show(v)}`);
   }
   const autoFail = kind === "ranged" || tag === "sightBased";
   if (autoFail) return { autoFail: true, test: resolveForcedTest({ success: false }) };
@@ -241,11 +296,12 @@ export function blindnessTest(ctx) {
 /**
  * Глухота (п. 2, [Ц5]): тесты с тегом `hearingBased` — автопровал; остальное — без изменений.
  * @rule OW-COMBAT-CONDITIONS
- * @param {{tag?: 'hearingBased'|null}} ctx
+ * @param {{tag?: 'hearingBased'|null}} [ctx]
  * @returns {{autoFail: boolean, test?: object}}
  */
 export function deafnessTest(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): null/массив — RangeError; без аргумента — {} (закреплено tests/rules: «без ctx — прежнее поведение»)
+  if (ctx.tag !== undefined && ctx.tag !== null && ctx.tag !== "hearingBased") fail(`tag: ${show(ctx.tag)} вне hearingBased|null`); // вне JSDoc-литерала — RangeError
   if (ctx.tag === "hearingBased") return { autoFail: true, test: resolveForcedTest({ success: false }) };
   return { autoFail: false };
 }
@@ -261,7 +317,7 @@ const PART_BY_LIMB = { rightArm: "arm", leftArm: "arm", rightLeg: "leg", leftLeg
  */
 function defaultPart(limb) {
   const p = PART_BY_LIMB[limb];
-  if (!p) fail(`limb: ${limb} — конечность зоны (rightArm|leftArm|rightLeg|leftLeg)`);
+  if (!p) fail(`limb: ${show(limb)} — конечность зоны (rightArm|leftArm|rightLeg|leftLeg)`);
   return p;
 }
 
@@ -279,21 +335,22 @@ function assertEffect(effect) {
  * Успех → `limbUseless { limb, part, duration: weeks(1к5+1) }` (часть — та, которую проверяли, или
  * вся конечность зоны) + `onSuccess` строки. Провал → `limbLossProcedure { limb, part }` (операция).
  * @rule OW-COMBAT-CONDITIONS
- * @param {{effect: object, toughness: number, modifiers?: number[], roll: number, weeksD10?: number}} ctx
+ * @param {{effect: LimbLossTestEffect, toughness: number, modifiers?: number[], roll: number, weeksD10?: number}} ctx
  * @returns {{outcome: 'limbUseless'|'limbLossProcedure', instance?: object, procedure?: object, onSuccess?: object[], target: number}}
  * @throws {RangeError} эффект не по контракту; `weeksD10` не грань к10 при успехе
  */
 export function limbLossResolve(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = requireObject(ctx, "ctx"); // D-152 п. 2 (находка фаззера C-088): обязательный вызов — без аргумента RangeError (Q-263: null/массив — RangeError)
   const effect = optionalObject(ctx.effect, "ctx.effect"); // Q-269/C-077: декорированный массив — RangeError (D-146)
   assertEffect(effect);
   intGE(ctx.toughness, "toughness");
   int100(ctx.roll, "roll");
   if (effect.mod !== undefined && !Number.isInteger(effect.mod)) fail("effect.mod: целое"); // Q-269/C-077 (D-146): null ≠ 0
-  const mods = [effect.mod === undefined ? 0 : effect.mod, ...optionalArray(ctx.modifiers, "ctx.modifiers")];
+  const mods = [effect.mod === undefined ? 0 : effect.mod, ...numArray(ctx.modifiers, "ctx.modifiers")];
   const target = testTarget(ctx.toughness, mods).target;
   const test = resolveRolledTest(ctx.roll, target);
   if (ctx.weeksD10 !== undefined) d10face(ctx.weeksD10, "ctx.weeksD10"); // Q-269/C-077 (D-149): форма заданного — до ветки
+  if (effect.part !== undefined && (typeof effect.part !== "string" || effect.part.length === 0)) fail(`effect.part: непустая строка: ${show(effect.part)}`); // D-149/D-152 (находка фаззера C-088): null ≠ умолчание
   const part = effect.part === undefined ? defaultPart(effect.limb) : effect.part; // Q-269/C-077 (D-146): null ≠ умолчание
   if (test.success) {
     const weeksD10 = ctx.weeksD10 === undefined ? fail("weeksD10: грань к10 для 1к5+1 недель") : d10face(ctx.weeksD10, "weeksD10");
@@ -328,9 +385,9 @@ export function limbLossResolve(ctx) {
  * @throws {RangeError} `part` вне множества; `halfMove` не число ≥ 0 для foot/leg
  */
 export function uselessLimbPenalties(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = requireObject(ctx, "ctx"); // D-152 п. 2 (находка фаззера C-088): обязательный вызов — без аргумента RangeError (Q-263: null/массив — RangeError)
   const { part } = ctx;
-  if (!["hand", "arm", "foot", "leg"].includes(part)) fail(`part: ${part} вне hand|arm|foot|leg`);
+  if (!["hand", "arm", "foot", "leg"].includes(part)) fail(`part: ${show(part)} вне hand|arm|foot|leg`);
   const dominant = optBool(ctx.dominantHand, "dominantHand");
   if (ctx.halfMove !== undefined) numGE(ctx.halfMove, "halfMove"); // Q-269/C-077 (D-149): форма заданного — до ветки
   if (part === "hand" || part === "arm") {
@@ -365,16 +422,20 @@ function assertProcedure(effect) {
  * `critRowEffects`); праведного гнева нет (не атака). Если пациент жив после урона — шаг 4: один раз
  * bleeding с `origin` строки, создавшей операцию (недублирование — п. 4.1); умер — ничего.
  * @rule OW-COMBAT-CONDITIONS
- * @param {{effect: object, instances?: object[], immune?: string[],
+ * @param {{effect: LimbLossProcedureEffect, instances?: Array<Instance>, immune?: string[],
  *   medic?: {characteristic: number, rank?: number, modifiers?: number[]}, roll?: number,
- *   damageD10?: number, wounds?: object, applicationId?: string}} ctx
+ *   damageD10?: number, wounds?: import('./wounds.mjs').Wounds, applicationId?: string}} ctx
  * @returns {object} отложенная операция или результат шагов 1–4 (см. описание)
  * @throws {RangeError} эффект/вход не по контракту; ранение не по форме; `applicationId` без медика при провале
  */
 export function limbLossProcedure(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = requireObject(ctx, "ctx"); // D-152 п. 2 (находка фаззера C-088): обязательный вызов — без аргумента RangeError (Q-263: null/массив — RangeError)
   const { effect } = ctx;
   assertProcedure(effect);
+  if (ctx.immune !== undefined) { // форма заданного — до веток (D-149, D-152 п. 2)
+    const arr = optionalArray(ctx.immune, "ctx.immune");
+    for (const [i, k] of arr.entries()) if (typeof k !== "string" || k.length === 0) fail(`immune[${i}]: непустая строка: ${show(k)}`);
+  }
   if (effect.part !== undefined && (typeof effect.part !== "string" || effect.part.length === 0)) fail("effect.part: непустая строка"); // Q-269/C-077 (D-146): null ≠ умолчание
   const part = effect.part === undefined ? defaultPart(effect.limb) : effect.part;
   const medic = ctx.medic === undefined ? undefined : optionalObject(ctx.medic, "ctx.medic"); // Q-269 R2/C-077: medic? — запись; null — RangeError (D-146), не отсутствие
@@ -392,7 +453,7 @@ export function limbLossProcedure(ctx) {
   intGE(medic.characteristic, "medic.characteristic");
   const rank = medic.rank === undefined ? 1 : intGE(medic.rank, "medic.rank", 0);
   if (rank > 4) fail(`medic.rank: ${rank} — целое 0–4`);
-  const target = skillTestTarget(medic.characteristic, rank, [-10, ...optionalArray(medic.modifiers, "medic.modifiers")]).target; // [Ц6]
+  const target = skillTestTarget(medic.characteristic, rank, [-10, ...numArray(medic.modifiers, "medic.modifiers")]).target; // [Ц6]
   const test = resolveRolledTest(ctx.roll, target);
   const amputation = { part, side: amputationSide(effect), surgical: true }; // сторона — из limb эффекта (ревью Q-170)
   if (test.success) {
@@ -450,9 +511,9 @@ const damageD10 = (v) => (v === undefined ? fail("damageD10: грань к10 у�
  * @throws {RangeError} `part` вне множества; недостающие входы строки
  */
 export function amputationEffects(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = requireObject(ctx, "ctx"); // D-152 п. 2 (находка фаззера C-088): обязательный вызов — без аргумента RangeError (Q-263: null/массив — RangeError)
   const { part } = ctx;
-  if (!["hand", "arm", "eye", "foot", "leg"].includes(part)) fail(`part: ${part} вне hand|arm|eye|foot|leg`);
+  if (!["hand", "arm", "eye", "foot", "leg"].includes(part)) fail(`part: ${show(part)} вне hand|arm|eye|foot|leg`);
   const dominant = optBool(ctx.dominantHand, "dominantHand");
   if (ctx.halfMove !== undefined) numGE(ctx.halfMove, "halfMove"); // Q-269/C-077 (D-149): форма заданного — до веток
   if (ctx.bs !== undefined) intGE(ctx.bs, "bs");
@@ -525,8 +586,8 @@ const SIDES = new Set(["left", "right"]);
  * `limb: null` и без зоны) — `undefined` (важно только число потерянных). `origin.applicationId` и
  * порядок кровотечения не меняются.
  * @rule OW-COMBAT-CONDITIONS
- * @param {object} effect эффект ампутации (`{ limb, zone? }`)
- * @param {string} [zone] зона попадания строки (если не в самом эффекте)
+ * @param {AmputationSideEffect} effect эффект ампутации (`{ limb, zone? }`)
+ * @param {string|null} [zone] зона попадания строки (если не в самом эффекте; `null` = отсутствие — Q-263 R2/C-077)
  * @returns {'left'|'right'|undefined}
  * @throws {RangeError} конечность/зона без стороны у limb-части, `limb: 'hit'` без зоны
  */
@@ -537,7 +598,7 @@ export function amputationSide(effect, zone) {
   if (effect.zone !== undefined && effect.zone !== null && typeof effect.zone !== "string") fail("effect.zone: строка"); // Q-269/C-077 (D-149)
   const z = limb === undefined || limb === null ? zone : limb; // limb — источник; без limb — зона строки
   if (z === undefined || z === null) return undefined; // head-части (eye/ear) — сторона не важна (п. 4)
-  if (typeof z !== "string") fail(`limb/zone: ${z} (строка)`);
+  if (typeof z !== "string") fail(`limb/zone: ${show(z)} (строка)`);
   if (SIDES.has(z)) return z; // уже нормализованная сторона
   if (z === "hit") {
     const hitZone = zone ?? effect.zone; // зона попадания строки крита
@@ -546,19 +607,19 @@ export function amputationSide(effect, zone) {
   }
   if (z.startsWith("right")) return "right";
   if (z.startsWith("left")) return "left";
-  fail(`сторона ампутации: конечность ${z} без стороны (right* | left*, п. 4)`);
+  fail(`сторона ампутации: конечность ${show(z)} без стороны (right* | left*, п. 4)`);
 }
 
 /** Валидация записи `[{part, side}]`: `side` обязателен для hand/arm/foot/leg, для eye — нет (кейс 29h). @internal */
 function ampEntry(e, name) {
   if (!e || typeof e !== "object" || Array.isArray(e)) fail(`${name}: требуется {part, side?}`);
   const { part } = e;
-  if (!Object.hasOwn(SIZE, part) && part !== "eye") fail(`${name}.part: ${part} вне hand|arm|foot|leg|eye`);
+  if (typeof part !== "string" || (!Object.hasOwn(SIZE, part) && part !== "eye")) fail(`${name}.part: ${show(part)} вне hand|arm|foot|leg|eye`); // D-152 (находка фаззера C-088): не-строка (null-proto) — ToPropertyKey TypeError до fail
   if (part === "eye") {
-    if (e.side !== undefined && !SIDES.has(e.side)) fail(`${name}.side: ${e.side} (left | right)`);
+    if (e.side !== undefined && !SIDES.has(e.side)) fail(`${name}.side: ${show(e.side)} (left | right)`);
     return e.side !== undefined ? { part, side: e.side } : { part };
   }
-  if (!SIDES.has(e.side)) fail(`${name}.side обязателен для ${part} (из зоны попадания, left | right): ${e.side}`);
+  if (!SIDES.has(e.side)) fail(`${name}.side обязателен для ${part} (из зоны попадания, left | right): ${show(e.side)}`);
   return { part, side: e.side };
 }
 
@@ -572,7 +633,7 @@ function ampEntry(e, name) {
  * @throws {RangeError} вход не по контракту
  */
 export function stumpCare(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = requireObject(ctx, "ctx"); // D-152 п. 2 (находка фаззера C-088): обязательный вызов — без аргумента RangeError (Q-263: null/массив — RangeError)
   optionalBool(ctx.medicCare, "ctx.medicCare"); // Q-269 R2/C-077: boolean при заданном (null — не «нет ухода»)
   const delay = d10face(ctx.delayD10, "delayD10");
   const healDelayDays = delay + 2; // [Ц8]
@@ -596,13 +657,13 @@ export function stumpCare(ctx) {
  * `n > 0` → OW-COMBAT-CRITICAL п. 0 (ударные криты, выпавшая зона); праведного гнева нет.
  * @rule OW-COMBAT-CONDITIONS
  * @param {{metres: number, catfall?: boolean, agB?: number, gmMod?: number, fallReduce?: number[],
- *   fallCap?: number, fallImmune?: boolean, d10: number, zoneRoll: number, tb: number, wounds: object}} ctx
+ *   fallCap?: number, fallImmune?: boolean, d10: number, zoneRoll: number, tb: number, wounds: import('./wounds.mjs').Wounds}} ctx
  * @returns {{immune?: boolean, h: number|null, raw: number, zone?: string|null, n: number,
  *   normal?: number, overflow?: number, critTotal?: number, tableId?: string, row?: number}}
  * @throws {RangeError} вход не по контракту
  */
 export function fallDamage(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = requireObject(ctx, "ctx"); // D-152 п. 2 (находка фаззера C-088): обязательный вызов — без аргумента RangeError (Q-263: null/массив — RangeError)
   const metres = numGE(ctx.metres, "metres");
   const d10 = d10face(ctx.d10, "d10");
   int100(ctx.zoneRoll, "zoneRoll");
@@ -613,8 +674,8 @@ export function fallDamage(ctx) {
   const catfall = optBool(ctx.catfall, "catfall");
   const agB = catfall ? intGE(ctx.agB, "agB") : 0;
   const reduce = optionalArray(ctx.fallReduce, "ctx.fallReduce"); // Q-263 (C-068): null/запись — RangeError
+  if (ctx.gmMod !== undefined && !Number.isInteger(ctx.gmMod)) fail(`gmMod должен быть целым любого знака [Ц14] (ревью Q-168 O4, кейс 19a): ${show(ctx.gmMod)}`); // D-146 (находка фаззера C-088): null ≠ умолчание
   const gmMod = ctx.gmMod ?? 0;
-  if (!Number.isInteger(gmMod)) fail(`gmMod должен быть целым любого знака [Ц14] (ревью Q-168 O4, кейс 19a): ${gmMod}`);
   let raw = d10 + Math.max(0, Math.floor(metres) - agB) + gmMod;
   const h = Math.max(0, Math.floor(metres) - agB);
   raw = Math.max(0, raw - reduce.reduce((a, b) => a + numGE(b, "fallReduce[]"), 0));
@@ -642,13 +703,13 @@ export function fallDamage(ctx) {
  * 1 в минуту, `active` — ½ в раунд. Иммунитет `breath` (п. 0) — состояния нет.
  * @rule OW-COMBAT-CONDITIONS
  * @param {{mode: 'conserve'|'active', t: number, tb: number, immune?: string[], start?: number}} ctx
- * @returns {{state: object|null, immune?: boolean}}
+ * @returns {{state: BreathHoldState|null, immune?: boolean}}
  * @throws {RangeError} вход не по контракту
  */
 export function startBreathHold(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = requireObject(ctx, "ctx"); // D-152 п. 2 (находка фаззера C-088): обязательный вызов — без аргумента RangeError (Q-263: null/массив — RangeError)
   const mode = ctx.mode;
-  if (mode !== "conserve" && mode !== "active") fail(`mode: ${mode} вне conserve|active`);
+  if (mode !== "conserve" && mode !== "active") fail(`mode: ${show(mode)} вне conserve|active`);
   intGE(ctx.t, "t");
   intGE(ctx.tb, "tb", 1);
   if (hasImmunity(optionalArray(ctx.immune, "ctx.immune"), "breath")) return { state: null, immune: true }; // [Ц20][Ц21] — форма заданного выше (D-149)
@@ -669,18 +730,19 @@ export function startBreathHold(ctx) {
  * `spent` += 1 (conserve) / 0.5 (active); `spent ≥ limit` без кислорода → без сознания немедленно,
  * независимо от усталости [Ц16]. Смена режима посреди задержки ничего не пересчитывает (D-118 «е»).
  * @rule OW-COMBAT-CONDITIONS
- * @param {{state: object, roll: number, modifiers?: number[], fatigue?: number}} ctx
- * @returns {{state: object, target: number, success: boolean, spent: number, exhausted: boolean,
+ * @param {{state: BreathHoldState, roll: number, modifiers?: number[], fatigue?: number}} ctx
+ * @returns {{state: BreathHoldState, target: number, success: boolean, spent: number, exhausted: boolean,
  *   fatigue: number, unconscious: boolean, minutes?: number}}
  * @throws {RangeError} состояние/вход не по контракту
  */
 export function breathHoldTick(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = requireObject(ctx, "ctx"); // D-152 п. 2 (находка фаззера C-088): обязательный вызов — без аргумента RangeError (Q-263: null/массив — RangeError)
   const s = assertBreathHoldState(optionalObject(ctx.state, "ctx.state")); // Q-269/C-077: форма состояния (D-149)
   const fatigue0 = ctx.fatigue === undefined ? 0 : intGE(ctx.fatigue, "fatigue"); // Q-269/C-077 (D-146): null ≠ умолчание
+  int100(ctx.roll, "roll"); // D-149/D-152 (находка фаззера C-088): форма входа — до веток
   const step = s.mode === "conserve" ? 1 : 0.5; // D-118 «е»
   const spent = s.spent + step;
-  const target = testTarget(s.t, optionalArray(ctx.modifiers, "ctx.modifiers")).target;
+  const target = testTarget(s.t, numArray(ctx.modifiers, "ctx.modifiers")).target;
   const test = resolveRolledTest(ctx.roll, target);
   let fatigue = fatigue0;
   let unconscious = false;
@@ -699,25 +761,25 @@ export function breathHoldTick(ctx) {
 /**
  * Смена режима задержки (п. 6, D-118 «е»): `spent` сохраняется, меняется только скорость расхода.
  * @rule OW-COMBAT-CONDITIONS
- * @param {{state: object, mode: 'conserve'|'active'}} ctx
- * @returns {{state: object}}
+ * @param {{state: BreathHoldState, mode: 'conserve'|'active'}} ctx
+ * @returns {{state: BreathHoldState}}
  * @throws {RangeError} состояние/режим не по контракту
  */
 export function switchBreathMode(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = requireObject(ctx, "ctx"); // D-152 п. 2 (находка фаззера C-088): обязательный вызов — без аргумента RangeError (Q-263: null/массив — RangeError)
   const s = assertBreathHoldState(optionalObject(ctx.state, "ctx.state")); // Q-269/C-077: форма состояния (D-149)
-  if (ctx.mode !== "conserve" && ctx.mode !== "active") fail(`mode: ${ctx.mode} вне conserve|active`);
+  if (ctx.mode !== "conserve" && ctx.mode !== "active") fail(`mode: ${show(ctx.mode)} вне conserve|active`);
   return { state: { ...s, mode: ctx.mode } }; // spent не трогаем
 }
 
 /**
  * Появился кислород (п. 6): состояние снимается; усталость остаётся (у вызывающей стороны).
  * @rule OW-COMBAT-CONDITIONS
- * @param {{state: object}} ctx
+ * @param {{state: BreathHoldState}} ctx
  * @returns {{state: null}}
  */
 export function breathOxygen(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = requireObject(ctx, "ctx"); // D-152 п. 2 (находка фаззера C-088): обязательный вызов — без аргумента RangeError (Q-263: null/массив — RangeError)
   assertBreathHoldState(optionalObject(ctx.state, "ctx.state")); // Q-269/C-077: форма состояния (D-149)
   return { state: null };
 }
@@ -735,10 +797,10 @@ export function breathOxygen(ctx) {
  * @throws {RangeError} вход не по контракту
  */
 export function breathDeathTimer(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = requireObject(ctx, "ctx"); // D-152 п. 2 (находка фаззера C-088): обязательный вызов — без аргумента RangeError (Q-263: null/массив — RangeError)
   intGE(ctx.tb, "tb", 1);
   const mode = ctx.mode;
-  if (mode !== "conserve" && mode !== "active") fail(`mode: ${mode} вне conserve|active`);
+  if (mode !== "conserve" && mode !== "active") fail(`mode: ${show(mode)} вне conserve|active`);
   const units = mode === "conserve" ? "minutes" : "rounds";
   if (ctx.breathHoldStart !== undefined && ctx.breathHoldStart !== null && typeof ctx.breathHoldStart !== "number") fail("breathHoldStart: число"); // Q-269/C-077 (D-146): null ≠ отсутствие
   if (ctx.unconsciousSince !== undefined && ctx.unconsciousSince !== null && typeof ctx.unconsciousSince !== "number") fail("unconsciousSince: число");
@@ -762,9 +824,9 @@ export function breathDeathTimer(ctx) {
  * @throws {RangeError} вход не по контракту
  */
 export function startVacuum(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = requireObject(ctx, "ctx"); // D-152 п. 2 (находка фаззера C-088): обязательный вызов — без аргумента RangeError (Q-263: null/массив — RangeError)
   const mode = ctx.mode; // B-028 O5: валидация mode до проверки suitAir — ошибка данных не маскируется состоянием костюма
-  if (mode !== "sudden" && mode !== "gradual") fail(`mode: ${mode} вне sudden|gradual`);
+  if (mode !== "sudden" && mode !== "gradual") fail(`mode: ${show(mode)} вне sudden|gradual`);
   optBool(ctx.suitAir, "suitAir"); // Q-269/C-077 (D-149): форма заданного — до immune/suit-возвратов
   intGE(ctx.t, "t");
   intGE(ctx.tb, "tb", 1);
@@ -787,13 +849,13 @@ export function startVacuum(ctx) {
  * броня, ни БВ [Ц17] → `n = raw`; зона — торс (вывод); излишек — Таблицы взрывных/энергетических
  * критов; праведного гнева нет.
  * @rule OW-COMBAT-CONDITIONS
- * @param {{state: object, round: number, hasAir?: boolean, decompressionD10: number,
- *   coldRoll?: number, coldD10?: number, wounds: object, modifiers?: number[]}} ctx
+ * @param {{state: VacuumState, round: number, hasAir?: boolean, decompressionD10: number,
+ *   coldRoll?: number, coldD10?: number, wounds: import('./wounds.mjs').Wounds, modifiers?: number[]}} ctx
  * @returns {{breathHoldNeeded: boolean, decompression: object|null, cold: object|null}}
  * @throws {RangeError} состояние/вход не по контракту
  */
 export function vacuumRound(ctx) {
-  ctx = optionalObject(ctx, "ctx"); // Q-263 (C-068): верхний аргумент — запись; null/массив — RangeError
+  ctx = requireObject(ctx, "ctx"); // D-152 п. 2 (находка фаззера C-088): обязательный вызов — без аргумента RangeError (Q-263: null/массив — RangeError)
   const s = optionalObject(ctx.state, "ctx.state"); // Q-269/C-077: декорированный массив — RangeError (D-146)
   if (!s || typeof s !== "object" || Array.isArray(s) || s.kind !== "vacuum") fail("state: состояние vacuum (п. 7)");
   if (s.mode !== "sudden" && s.mode !== "gradual") fail("state.mode: вне sudden|gradual"); // Q-269/C-077 (D-149): форма состояния
@@ -808,7 +870,7 @@ export function vacuumRound(ctx) {
   if (ctx.hasAir !== undefined) optBool(ctx.hasAir, "hasAir"); // D-149
   if (ctx.coldRoll !== undefined) int100(ctx.coldRoll, "coldRoll"); // D-149
   if (ctx.coldD10 !== undefined) d10face(ctx.coldD10, "coldD10"); // D-149
-  optionalArray(ctx.modifiers, "ctx.modifiers"); // D-149
+  numArray(ctx.modifiers, "ctx.modifiers"); // D-149 + элементы (D-152)
   const safe = s.mode === "sudden" ? s.tb : s.tb * 2; // [Ц17][Ц18]
   if (round <= s.since + safe) return { breathHoldNeeded: false, decompression: null, cold: null };
   const breathHoldNeeded = optBool(ctx.hasAir, "hasAir") === false; // D-106 «е»: п. 6 запускается
@@ -824,7 +886,7 @@ export function vacuumRound(ctx) {
   let cold = null;
   if (s.openSpace && ctx.coldRoll !== undefined) {
     int100(ctx.coldRoll, "coldRoll");
-    const target = testTarget(s.t, optionalArray(ctx.modifiers, "ctx.modifiers")).target;
+    const target = testTarget(s.t, numArray(ctx.modifiers, "ctx.modifiers")).target;
     const test = resolveRolledTest(ctx.coldRoll, target);
     if (!test.success) {
       const cd = coldD10(ctx.coldD10);
@@ -849,7 +911,7 @@ const coldD10 = (v) => (v === undefined ? fail("coldD10: грань к10 уро�
  * персонаж беспомощен (`OW-COMBAT-CIRCUMSTANCES` п. 5). Оглушение — `OW-COMBAT-CRITICAL` п. 5
  * (сводка, здесь не дублируется).
  * @rule OW-COMBAT-CONDITIONS
- * @param {{duration?: object}} ctx
+ * @param {{duration?: {minutes: number}}} [ctx]
  * @returns {{duration: object, helpless: boolean}}
  */
 export function lossOfConsciousness(ctx) {

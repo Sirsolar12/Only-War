@@ -4,7 +4,7 @@
  * `raw` — DAMAGE шаги 1–2 (`rawDamage`), ББ — PENETRATION (`hitPenetration`); запись ран — RIGHTEOUS-FURY / CRITICAL п. 0.
  */
 
-import { requireObject, optionalObject, optionalArray, requireRecord, optionalBool } from "./validate.mjs";
+import { requireObject, optionalObject, optionalArray, requireRecord, optionalBool, show } from "./validate.mjs";
 
 const ZONE_SET = new Set(["head", "rightArm", "leftArm", "body", "rightLeg", "leftLeg"]);
 const ARMS = new Set(["rightArm", "leftArm"]);
@@ -14,16 +14,16 @@ const WHEN = new Set(["always", "blastNotCentre", "grenadeOrShrapnelNotCentre", 
 const PIT_ZONES = new Set(["body", "rightLeg", "leftLeg"]);
 
 const int = (v, name, min = -Infinity) => {
-  if (!Number.isInteger(v) || v < min) throw new RangeError(`${name} должен быть целым${min > -Infinity ? ` ≥ ${min}` : ""}: ${v}`);
+  if (!Number.isInteger(v) || v < min) throw new RangeError(`${name} должен быть целым${min > -Infinity ? ` ≥ ${min}` : ""}: ${show(v)}`); // show: D-157 п. 2
   return v;
 };
 const flag = (v, name) => {
   if (v === undefined) return false;
-  if (typeof v !== "boolean") throw new RangeError(`${name} должен быть boolean: ${v}`);
+  if (typeof v !== "boolean") throw new RangeError(`${name} должен быть boolean: ${show(v)}`); // show: D-157 п. 2
   return v;
 };
 const zoneOf = (z, name = "zone") => {
-  if (typeof z !== "string" || !ZONE_SET.has(z)) throw new RangeError(`${name}: неизвестная зона ${z}`);
+  if (typeof z !== "string" || !ZONE_SET.has(z)) throw new RangeError(`${name}: неизвестная зона ${show(z)}`); // show: D-157 п. 2
   return z;
 };
 const zoneList = (list, name) => {
@@ -344,6 +344,20 @@ export function coverAt(p = {}) {
 }
 
 /* ───────────── п. 0: маршрут попадания ───────────── */
+
+/**
+ * Часть укрытия (OW-COMBAT-ARMOUR, `checkCover`): `ap` обязателен (форма — карточка).
+ * @typedef {{ap: number, zones?: Array<string>, wear?: number, warded?: boolean}} CoverPiece
+ */
+/**
+ * Укрытие (OW-COMBAT-ARMOUR, `checkCover`).
+ * @typedef {{main?: CoverPiece|null, gunShield?: CoverPiece|null, heroPosition?: boolean}} Cover
+ */
+/**
+ * Форма цели для маршрута брони — `target` в JAMS (D-153 п. 4, C-088): владелец формы —
+ * `OW-COMBAT-ARMOUR` (чтение `resolveArmourHit`), потребитель — `jams.mjs` через `import()`.
+ * @typedef {{tb?: number, pieces?: Array<{ap: number}>, wearer?: Record<string, number|boolean|string>, cover?: Cover|null}} Target
+ */
 
 /**
  * Обработка одного попадания по броне (п. 0): маршрут (яма, горение, товарищ, общий), укрытие, ОБ зоны, коррозия,

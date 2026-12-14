@@ -430,26 +430,43 @@ test("D-157 п. 2 (Q-283 2.8): сбойная диагностика jams даё
   );
 });
 
-test("D-157 п. 3: мутация nullProto — только режим module (старые контракты красные)", () => {
+test("D-157 п. 3 (C-088 шаг 0): nullProto заменяет значение ЛЮБОЙ позиции, только режим module", () => {
   const rec = { id: "а" };
-  assert.ok(hasMut(listMutations([rec]), "0", "nullProto") === false, "старый режим: nullProto не порождается");
-  assert.ok(hasMut(listMutations([rec], { nullProto: true }), "0", "nullProto"), "module: nullProto порождается");
-  // ожидания по JSDoc сохраняются: запись без прототипа проходит валидацию (prototype не участвует
-  // в сравнении типов) — успех в пределах JSDoc допустим, TypeError от диагностики ловится ниже
+  assert.ok(!hasMut(listMutations([rec]), "0", "nullProto"), "старый режим: nullProto не порождается");
+  const opts = { nullProto: true };
+  assert.ok(hasMut(listMutations([rec], opts), "0", "nullProto"), "запись");
+  assert.ok(hasMut(listMutations([5], opts), "0", "nullProto"), "number-позиция");
+  assert.ok(hasMut(listMutations(["s"], opts), "0", "nullProto"), "string-позиция");
+  assert.ok(hasMut(listMutations([true], opts), "0", "nullProto"), "boolean-позиция");
+  assert.ok(hasMut(listMutations([() => 0], opts), "0", "nullProto"), "позиция-функция");
+  assert.ok(hasMut(listMutations([[1, 2]], opts), "0.1", "nullProto"), "элемент массива");
+  // D-157 п. 3: тип записи допускает пустой объект — успех в пределах JSDoc допустим
   assert.doesNotThrow(() => fuzzContract(canAttackWith, ms()), "nullProto в пределах JSDoc — успех допустим");
 });
 
 test("D-157 п. 3: nullProto раскрывает небезопасную диагностику («объект без прототипа»)", () => {
-  // мутант: шаблонная интерполяция `${w}` вызывает toString — на объекте без прототипа TypeError
+  // мутант: шаблонная интерполяция `${w}` вызывает toString — на пустом объекте без
+  // прототипа TypeError (значение позиции := Object.create(null), поля не сохраняются)
   const unsafe = (w) => {
     if (!w || typeof w !== "object" || Array.isArray(w)) throw new RangeError("w");
-    if (typeof w.id !== "string") throw new RangeError("id");
     return `${w}`;
   };
   assert.throws(
     () => fuzzContract(unsafe, ms()),
-    /мутация «объект без прототипа».*недопустимый исход/,
+    /мутация «объект без прототипа».*TypeError/,
   );
+});
+
+test("D-157 п. 3 (C-088 шаг 0): fail(`${v}`) на позиции number поймана", () => {
+  // позиция round (number) получает пустой объект без прототипа: проверка typeof ловит его
+  // RangeError'ем, но подстановка `${r}` в сообщении бросает TypeError — нарушение D-152
+  const unsafeNum = (w, r) => {
+    if (!w || typeof w !== "object" || Array.isArray(w)) throw new RangeError("w");
+    if (typeof w.id !== "string") throw new RangeError("id");
+    if (typeof r !== "number") fail(`round: ${r}`);
+    return true;
+  };
+  assert.throws(() => fuzzContract(unsafeNum, ms()), /мутация «объект без прототипа»/);
 });
 
 test("модуль: некорректный корректный вызов (не соответствует JSDoc) — ошибка с параметром", () => {

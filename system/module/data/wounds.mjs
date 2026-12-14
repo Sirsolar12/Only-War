@@ -2,10 +2,10 @@
  * Раны, обычный и критический урон (учёт на листе, D-022).
  */
 
-import { requireObject } from "./validate.mjs";
+import { requireObject, show } from "./validate.mjs";
 
 const int = (v, name, min = 0) => {
-  if (!Number.isInteger(v) || v < min) throw new RangeError(`${name} должен быть целым ≥ ${min}: ${v}`);
+  if (!Number.isInteger(v) || v < min) throw new RangeError(`${name} должен быть целым ≥ ${min}: ${show(v)}`); // D-152 (находка фаззера C-088)
   return v;
 };
 
@@ -39,6 +39,12 @@ export function startingWounds(base, d10, modifier = 0) {
 }
 
 /**
+ * Состояние ран (OW-CHAR-WOUNDS): `max` — максимум, `damage`/`crit` — текущий урон;
+ * `damage ≤ max`. Форма владельца для `import()` (D-153 п. 4, C-088).
+ * @typedef {{max: number, damage: number, crit: number}} Wounds
+ */
+
+/**
  * Проверить состояние ран: `max` ≥ 0, `damage` 0…max, `crit` ≥ 0.
  * @rule OW-CHAR-WOUNDS
  * @see Only War — Книга правил/08 Бой/12 Раны.md — с. 249–250: раны, критическое ранение
@@ -50,7 +56,7 @@ export function assertWounds(w) {
   int(w.max, "wounds.max");
   int(w.damage, "damage");
   int(w.crit, "crit");
-  if (w.damage > w.max) throw new RangeError(`damage ${w.damage} больше wounds.max ${w.max}`);
+  if (w.damage > w.max) throw new RangeError(`damage ${show(w.damage)} больше wounds.max ${show(w.max)}`); // D-152 (находка фаззера C-088): null-proto → TypeError без show
   return w;
 }
 

@@ -201,6 +201,13 @@ function parseAtom(state) {
   if (FORBIDDEN_ATOMS.has(word)) {
     throw fail(state, `запрещённый тип «${word}» (D-152)`);
   }
+  if (word === "unknown") {
+    // D-153 п. 2: «любое значение» — только вход валидатора в validate.mjs
+    if (!state.ctx.file || !String(state.ctx.file).endsWith("system/module/data/validate.mjs")) {
+      throw fail(state, "unknown разрешён только в system/module/data/validate.mjs (D-153 п. 2)");
+    }
+    return { kind: "unknown" };
+  }
   if (PRIMS.has(word)) return { kind: "prim", name: word };
   if (word === "true" || word === "false") return { kind: "lit", value: word === "true" };
   if (word === "Array") return parseGeneric(state, "Array");
@@ -444,6 +451,8 @@ export function findMismatch(type, value, path = []) {
         : typeof value === "boolean";
       return ok ? null : bad();
     }
+    case "unknown":
+      return null; // D-153 п. 2: любое значение, включая undefined
     case "lit":
       return Object.is(value, type.value) ? null : bad(`литерал ${JSON.stringify(type.value)}`);
     case "fn":
@@ -520,6 +529,7 @@ export function conforms(type, value) {
 function describeType(type) {
   switch (type.kind) {
     case "prim": return type.name;
+    case "unknown": return "unknown";
     case "lit": return JSON.stringify(type.value);
     case "fn": return "(…) => T";
     case "array": return `Array<${describeType(type.elem)}>`;

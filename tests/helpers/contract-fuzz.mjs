@@ -159,7 +159,7 @@ function mutatedValue(node, kind) {
   switch (kind) {
     case "null": return null;
     case "recordToArray": return Object.assign([], node);
-    case "nullProto": return Object.assign(Object.create(null), node); // D-157 п. 3
+    case "nullProto": return Object.create(null); // D-157 п. 3: значение любой позиции := пустой объект без прототипа
     case "arrayToRecord": return { ...node };
     case "bool": return "yes";
     case "num": return "1";
@@ -174,6 +174,7 @@ function* mutations(node, path, opts = {}) {
   if (node instanceof Set) {
     // Set — коллекция, не запись: мутации самого значения как раньше + элементы (D-156 п. 3)
     yield { path, kind: "null" };
+    if (opts.nullProto) yield { path, kind: "nullProto" }; // D-157 п. 3: значение позиции := Object.create(null) (только module: старые контракты красные — см. отчёт C-094)
     yield { path, kind: "recordToArray" };
     let si = 0;
     for (const el of node) {
@@ -182,8 +183,8 @@ function* mutations(node, path, opts = {}) {
     }
   } else if (isRecord(node)) {
     yield { path, kind: "null" };
+    if (opts.nullProto) yield { path, kind: "nullProto" }; // D-157 п. 3: значение позиции := Object.create(null) (только module: старые контракты красные — см. отчёт C-094)
     yield { path, kind: "recordToArray" };
-    if (opts.nullProto) yield { path, kind: "nullProto" }; // D-157 п. 3: record → Object.create(null) (только module: старые контракты на нём красные — см. отчёт)
     for (const k of Object.keys(node)) {
       const kp = [...path, k];
       yield { path: kp, kind: "delete" };
@@ -192,20 +193,25 @@ function* mutations(node, path, opts = {}) {
     }
   } else if (Array.isArray(node)) {
     yield { path, kind: "null" };
+    if (opts.nullProto) yield { path, kind: "nullProto" }; // D-157 п. 3: значение позиции := Object.create(null) (только module: старые контракты красные — см. отчёт C-094)
     yield { path, kind: "arrayToRecord" };
     // D-156 п. 3: все элементы, не только [0] (замена ограничения D-148)
     for (let i = 0; i < node.length; i += 1) yield* mutations(node[i], [...path, String(i)], opts);
   } else if (typeof node === "boolean") {
     yield { path, kind: "null" }; // null на месте каждого поля и верхнего аргумента (D-148, Q-272 R2)
+    if (opts.nullProto) yield { path, kind: "nullProto" }; // D-157 п. 3: значение позиции := Object.create(null) (только module: старые контракты красные — см. отчёт C-094)
     yield { path, kind: "bool" };
   } else if (typeof node === "number") {
     yield { path, kind: "null" };
+    if (opts.nullProto) yield { path, kind: "nullProto" }; // D-157 п. 3: значение позиции := Object.create(null) (только module: старые контракты красные — см. отчёт C-094)
     yield { path, kind: "num" };
   } else if (typeof node === "string") {
     yield { path, kind: "null" };
+    if (opts.nullProto) yield { path, kind: "nullProto" }; // D-157 п. 3: значение позиции := Object.create(null) (только module: старые контракты красные — см. отчёт C-094)
     yield { path, kind: "str" };
   } else if (typeof node === "function") {
     yield { path, kind: "null" }; // верхний аргумент-функция и поля-функции (Q-272 R2)
+    if (opts.nullProto) yield { path, kind: "nullProto" }; // D-157 п. 3: значение позиции := Object.create(null) (только module: старые контракты красные — см. отчёт C-094)
   }
   // `undefined` и `null` (уже nullable-база) — мутаций нет
 }
@@ -214,8 +220,8 @@ function* mutations(node, path, opts = {}) {
  * Все мутации корректного вызова (для самотестов и инструментов; @internal).
  * @param {Array} args аргументы одного вызова
  * @param {{undef?: boolean, nullProto?: boolean}} [opts] `undef` — мутации `поле := undefined` (D-156 п. 2, режим module);
- *   `nullProto` — мутация record → `Object.create(null)` (D-157 п. 3, режим module: старые
- *   контракты на ней красные — «ожидался RangeError, получено: успех»)
+ *   `nullProto` — значение любой позиции := пустой `Object.create(null)` (D-157 п. 3, режим
+ *   module: старые контракты на ней красные — «ожидался RangeError, получено: успех»)
  * @returns {Array<{path: string[], kind: string}>}
  */
 export function listMutations(args, opts = {}) {

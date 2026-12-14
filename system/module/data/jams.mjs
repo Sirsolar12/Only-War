@@ -147,7 +147,7 @@ function assertWeapon(w) {
 
 /**
  * Форма `traitChanges` (п. 0, шаг 4): `op ∈ {remove, add, degrade}`, `trait` — только у remove/add.
- * @typedef {{op: 'remove'|'add'|'degrade', trait?: 'reliable'|'unreliable', source?: string}} TraitChange
+ * @typedef {{op: 'remove', trait: 'reliable'|'unreliable', source?: string}|{op: 'add', trait: 'reliable'|'unreliable', source?: string}|{op: 'degrade', source?: string}} TraitChange
  */
 
 /**
@@ -156,18 +156,6 @@ function assertWeapon(w) {
  * @typedef {{id: string, damage?: DamageProfile|null, reliable?: boolean, unreliable?: boolean, overheats?: boolean, sensitive?: boolean, acid?: boolean, stub?: boolean, plasma?: boolean, quality?: 'poor'|'common'|'good'|'best', integrated?: 'connected'|'disconnected'|null, explosive?: 'grenade'|'launcher'|null, powered?: 'chain'|'power'|null, sprayJamFaces?: Array<8|9>|null, ammoProfile?: AmmoProfile, fallbackProfile?: Record<string, string|number|boolean|null>, jam?: JamObj|null}} Weapon
  */
 
-/**
- * Источник укрытия для маршрута брони (форма — OW-COMBAT-ARMOUR, `checkCover`): `ap` обязателен
- * при заданном основном/щитовом источнике (целое), `zones` — только заданные (маршрут без
- * обязательных зон, D-049).
- * @typedef {{ap: number, zones?: Array<string>, wear?: number, warded?: boolean}} CoverPiece
- */
-
-/**
- * Укрытие стрелка — данные для маршрута брони (`OW-COMBAT-ARMOUR`); `main`/`gunShield` допускают
- * `null` (источник не задан), `heroPosition` — флаг позиции героя.
- * @typedef {{main?: CoverPiece|null, gunShield?: CoverPiece|null, heroPosition?: boolean}} Cover
- */
 
 /** Форма входа `grants` (п. 0). */
 function assertGrants(g) {
@@ -186,7 +174,7 @@ function assertGrants(g) {
 function assertTraitChanges(list) {
   if (!Array.isArray(list)) fail("traitChanges — массив");
   for (const tc of list) {
-    if (!tc || typeof tc !== "object" || Array.isArray(tc)) fail("traitChanges: элемент — объект { op, trait?, source }");
+    if (!tc || typeof tc !== "object" || Array.isArray(tc)) fail("traitChanges: элемент — объект { op, trait?, source? }"); // Q-281 §3 (C-088): формализация карточки OW-COMBAT-JAMS.md:282 — source?
     if (!["remove", "add", "degrade"].includes(tc.op)) fail(`traitChanges.op: ${show(tc.op)} (remove | add | degrade)`);
     if (tc.op === "degrade") {
       if (tc.trait !== undefined) fail("traitChanges: у degrade trait не задаётся");
@@ -315,7 +303,7 @@ export function jamConsequences(weapon, kind, rng) {
  * @see Only War — Книга правил/06 Арсенал/Особенности оружия/Перегревающееся (Overheats).md — с. 166: перегрев на 91+
  * @see Only War — Книга правил/06 Арсенал/16 Гранаты, ракеты и мины.md — с. 178–180: неразорвавшиеся снаряды (к10, D-058)
  * @see Only War — Дополнения/Молот Императора/03 Правила войны/12 Гранаты, ракеты и мины.md — «Железоточец» (D-064)
- * @param {{kind: 'single'|'burst'|'spray'|'melee', roll?: number, testSuccess?: boolean, weapon: Weapon, grants?: Grants, traitChanges?: Array<TraitChange>, shooterId?: string, sprayDice?: Array<number>, ammoSpent?: number, rng?: () => number, settings?: {poweredMeleeFailure?: boolean}}} ctx — `roll` обязателен для single/burst/melee (у «Распыляющего» броска на попадание нет), `testSuccess` — для single/burst, `shooterId` — при `weapon.explosive`, `sprayDice` — только при `kind: 'spray'`
+ * @param {{kind: 'single', roll: number, testSuccess: boolean, weapon: Weapon, grants?: Grants, traitChanges?: Array<TraitChange>, shooterId?: string, ammoSpent?: number, rng?: () => number, settings?: {poweredMeleeFailure?: boolean}}|{kind: 'burst', roll: number, testSuccess: boolean, weapon: Weapon, grants?: Grants, traitChanges?: Array<TraitChange>, shooterId?: string, ammoSpent?: number, rng?: () => number, settings?: {poweredMeleeFailure?: boolean}}|{kind: 'spray', weapon: Weapon, sprayDice?: Array<number>, grants?: Grants, traitChanges?: Array<TraitChange>, shooterId?: string, ammoSpent?: number, rng?: () => number, settings?: {poweredMeleeFailure?: boolean}}|{kind: 'melee', roll: number, weapon: Weapon, grants?: Grants, traitChanges?: Array<TraitChange>, rng?: () => number, settings?: {poweredMeleeFailure?: boolean}}} ctx — размеченное объединение по `kind` (D-153 п. 1): `roll` обязателен для single/burst/melee (у «Распыляющего» броска на попадание нет), `testSuccess` — для single/burst, `sprayDice` — только в ветке spray, `shooterId` — при `weapon.explosive` (условие на вложении — вне поля-литерала)
  * @returns {{jammed: boolean, jam: object|null, forcedMiss: boolean, noDamage: boolean, overheat: boolean, fatigue: number,
  *   ammoLostNow: string|null, dud: 'dud'|'detonate'|'barrel'|null, detonation: object|null, itemLost: boolean,
  *   destroyed: boolean, seized: boolean, poweredFailure: boolean, holyOilShotsLeft: number|null, events: object[]}}
@@ -456,7 +444,7 @@ export function detonationRaw(detonation, rolled) {
  * @see Only War — Книга правил/06 Арсенал/Особенности оружия/Перегревающееся (Overheats).md — с. 166: урон в руку, бросок оружия, остывание
  * @see Only War — Дополнения/Братья по оружию/03 Жизнь гвардейца/25 Доспехи.md — обмотки: −1к10
  * @see Only War — Дополнения/Щит Человечества/03 Пламя битвы/14 Дистанционное оружие.md — подключённое интегрированное не бросается
- * @param {{weapon: {id: string, damage: DamageProfile, reliable?: boolean, unreliable?: boolean, overheats?: boolean, sensitive?: boolean, acid?: boolean, stub?: boolean, plasma?: boolean, quality?: 'poor'|'common'|'good'|'best', integrated?: 'connected'|'disconnected'|null, explosive?: 'grenade'|'launcher'|null, powered?: 'chain'|'power'|null, sprayJamFaces?: Array<8|9>|null, ammoProfile?: AmmoProfile, fallbackProfile?: Record<string, string|number|boolean|null>, jam?: JamObj|null}, hands: 'one'|'two', holdingArm?: 'rightArm'|'leftArm', dropWeapon: boolean, wraps: boolean, round: number, rng?: () => number, target?: {tb?: number, pieces?: Array<{ap: number}>, wearer?: Record<string, number|boolean|string>, cover?: Cover|null}}} ctx — `holdingArm` обязателен при `hands: 'one'`; `rng`/`target` не нужны при `dropWeapon` (бросок оружия — до броска урона, п. 2.6 [Ц9]); заданный `rng` проверяется и там (D-149)
+ * @param {{weapon: {id: string, damage: DamageProfile, reliable?: boolean, unreliable?: boolean, overheats?: boolean, sensitive?: boolean, acid?: boolean, stub?: boolean, plasma?: boolean, quality?: 'poor'|'common'|'good'|'best', integrated?: 'connected'|'disconnected'|null, explosive?: 'grenade'|'launcher'|null, powered?: 'chain'|'power'|null, sprayJamFaces?: Array<8|9>|null, ammoProfile?: AmmoProfile, fallbackProfile?: Record<string, string|number|boolean|null>, jam?: JamObj|null}, hands: 'one', holdingArm: 'rightArm'|'leftArm', dropWeapon: boolean, wraps: boolean, round: number, rng?: () => number, target?: import('./armour.mjs').Target}|{weapon: {id: string, damage: DamageProfile, reliable?: boolean, unreliable?: boolean, overheats?: boolean, sensitive?: boolean, acid?: boolean, stub?: boolean, plasma?: boolean, quality?: 'poor'|'common'|'good'|'best', integrated?: 'connected'|'disconnected'|null, explosive?: 'grenade'|'launcher'|null, powered?: 'chain'|'power'|null, sprayJamFaces?: Array<8|9>|null, ammoProfile?: AmmoProfile, fallbackProfile?: Record<string, string|number|boolean|null>, jam?: JamObj|null}, hands: 'two', dropWeapon: boolean, wraps: boolean, round: number, rng?: () => number, target?: import('./armour.mjs').Target}} ctx — размеченное объединение по `hands` (D-153 п. 1): `holdingArm` обязателен при `hands: 'one'`; `rng`/`target` не нужны при `dropWeapon` (бросок оружия — до броска урона, п. 2.6 [Ц9]); заданный `rng` проверяется и там (D-149)
  * @returns {{dropped: boolean, error: string|null, zone: string|null, faces: number[]|null, raw: number|null,
  *   wrapsRoll: number|null, dealtTotal: number|null, cannotAttackUntilRound: number}}
  * @throws {RangeError} ошибки данных
@@ -545,7 +533,7 @@ export function canAttackWith(weapon, round) {
  * @see Only War — Книга правил/05 Таланты и особенности/Таланты/Ритуал освобождения (Technical Khock).md — частичное действие
  * @see Only War — Дополнения/Молот Императора/03 Правила войны/19 Улучшения оружия.md — «Символ святости»
  * @see Only War — Дополнения/Щит Человечества/03 Пламя битвы/04 Приказы машиноведов.md — приказ «Чти оружие своё»
- * @param {{method: 'standard'|'ritual'|'symbol'|'order'|'oil', weapon: {id: string, jammed?: boolean, jam?: JamObj|null, seized?: boolean, loaded?: number, stub?: boolean}, grants?: Grants, turnState?: {standardTriedThisTurn?: boolean, ritualUsedThisRound?: boolean, symbolUsedThisSession?: boolean}, testSuccess?: boolean, canTouch?: boolean, atJamMoment?: boolean, comradeDistance?: number, comradeHears?: boolean, sameSquad?: boolean}} ctx — `testSuccess` обязателен для standard/ritual/symbol, `sameSquad` — для order (кейс 74), `jam` — при `weapon.jammed: true`
+ * @param {{method: 'standard', weapon: {id: string, jammed?: boolean, jam?: JamObj|null, seized?: boolean, loaded?: number, stub?: boolean}, grants?: Grants, turnState?: {standardTriedThisTurn?: boolean, ritualUsedThisRound?: boolean, symbolUsedThisSession?: boolean}, testSuccess: boolean, canTouch?: boolean, atJamMoment?: boolean}|{method: 'ritual', weapon: {id: string, jammed?: boolean, jam?: JamObj|null, seized?: boolean, loaded?: number, stub?: boolean}, grants?: Grants, turnState?: {standardTriedThisTurn?: boolean, ritualUsedThisRound?: boolean, symbolUsedThisSession?: boolean}, testSuccess: boolean, canTouch?: boolean, atJamMoment?: boolean}|{method: 'symbol', weapon: {id: string, jammed?: boolean, jam?: JamObj|null, seized?: boolean, loaded?: number, stub?: boolean}, grants?: Grants, turnState?: {standardTriedThisTurn?: boolean, ritualUsedThisRound?: boolean, symbolUsedThisSession?: boolean}, testSuccess: boolean, canTouch?: boolean, atJamMoment?: boolean}|{method: 'order', weapon: {id: string, jammed?: boolean, jam?: JamObj|null, seized?: boolean, loaded?: number, stub?: boolean}, grants?: Grants, turnState?: {standardTriedThisTurn?: boolean, ritualUsedThisRound?: boolean, symbolUsedThisSession?: boolean}, sameSquad: boolean, comradeDistance?: number, comradeHears?: boolean}|{method: 'oil', weapon: {id: string, jammed?: boolean, jam?: JamObj|null, seized?: boolean, loaded?: number, stub?: boolean}, grants?: Grants, turnState?: {standardTriedThisTurn?: boolean, ritualUsedThisRound?: boolean, symbolUsedThisSession?: boolean}}} ctx — размеченное объединение по `method` (D-153 п. 1): `testSuccess` обязателен для standard/ritual/symbol, `sameSquad` — для order (кейс 74), `jam` — при `weapon.jammed: true`
  * @returns {{ok: boolean, code?: string, jammed?: boolean, jam?: object|null, loaded?: number, needsReload?: boolean,
  *   freeReload?: boolean, holyOilShotsLeft?: number|null, symbolUsedThisSession?: true, action?: {type: string, subtypes: string[]}|null}}
  * @throws {RangeError} ошибки данных (`jammed: true` без `jam` и др.)

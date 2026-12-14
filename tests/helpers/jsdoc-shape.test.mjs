@@ -250,6 +250,27 @@ export function fake(xs, ys) {}
   assert.equal(typeAtPath(params, ["1", "0", "tag"]), null, "цифровой сегмент для Set не проходит");
 });
 
+test("unknown: только validate.mjs и принимает любое значение (D-153 п. 2)", () => {
+  const source = `
+/**
+ * @param {unknown} [v]
+ * @param {string} name
+ */
+export function fake(v, name) {}
+`;
+  const params = parseParamsFromSource(source, "system/module/data/validate.mjs", "fake");
+  assert.equal(params[0].type.kind, "unknown", "unknown разбирается в validate.mjs");
+  assert.ok(params[0].optional, "[v] необязательный");
+  for (const val of [undefined, null, 1, "s", true, {}, [], Object.create(null), Symbol("x"), () => 0]) {
+    assert.equal(findMismatch(params[0].type, val), null, `unknown принимает ${String(typeof val)}`);
+  }
+  assert.throws(
+    () => parseParamsFromSource(source, "system/module/data/conditions.mjs", "fake"),
+    /unknown разрешён только в system\/module\/data\/validate\.mjs/,
+    "в других модулях unknown запрещён",
+  );
+});
+
 test("findMismatch: понятное сообщение с путём", () => {
   const t = parse("{ dice: { count: number } }");
   const m = findMismatch(t, { dice: { count: "2" } });

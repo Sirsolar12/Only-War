@@ -45,7 +45,7 @@ function checkName(name) {
 /**
  * Необязательный логический флаг: `undefined` → значение по умолчанию; иначе строго `true`/`false`.
  * @internal
- * @param {*} v
+ * @param {unknown} [v] — вход валидатора: любое значение, отсутствие/undefined → fallback (D-153 п. 2)
  * @param {string} name
  * @param {boolean} [fallback=false]
  * @returns {boolean}
@@ -62,7 +62,7 @@ export function optionalBool(v, name, fallback = false) {
 /**
  * Обязательный объект (не null, не массив).
  * @internal
- * @param {*} v
+ * @param {unknown} v — вход валидатора: любое значение, не-запись → RangeError (D-153 п. 2)
  * @param {string} name
  * @returns {object}
  * @throws {RangeError}
@@ -76,7 +76,7 @@ export function requireObject(v, name) {
 /**
  * Целое не меньше `min`.
  * @internal
- * @param {*} v
+ * @param {unknown} v — вход валидатора: любое значение, не-целое → RangeError (D-153 п. 2)
  * @param {string} name
  * @param {number} [min=0]
  * @returns {number}
@@ -92,7 +92,7 @@ export function requireInt(v, name, min = 0) {
 /**
  * Синоним `requireObject` (B-064, C-066): обязательный объект-запись — не `null`, не массив.
  * @internal
- * @param {*} v
+ * @param {unknown} v — вход валидатора: любое значение, не-запись → RangeError (D-153 п. 2)
  * @param {string} name
  * @returns {object}
  * @throws {RangeError}
@@ -105,9 +105,9 @@ export function requireRecord(v, name) {
  * Необязательная запись (B-064, C-066): `undefined` → `fallback`; явный `null`, массив или
  * примитив — `RangeError` (явный `null` — не «поле отсутствует», D-146).
  * @internal
- * @param {*} v
+ * @param {unknown} [v] — вход валидатора: любое значение, отсутствие/undefined → fallback (D-153 п. 2)
  * @param {string} name
- * @param {object} [fallback={}]
+ * @param {Record<string, unknown>} [fallback={}]
  * @returns {object}
  * @throws {RangeError}
  */
@@ -124,9 +124,9 @@ export function optionalObject(v, name, fallback = {}) {
  * Необязательный массив (B-064, C-066): `undefined` → `fallback`; явный `null`, запись или
  * примитив — `RangeError`.
  * @internal
- * @param {*} v
+ * @param {unknown} [v] — вход валидатора: любое значение, отсутствие/undefined → fallback (D-153 п. 2)
  * @param {string} name
- * @param {Array} [fallback=[]]
+ * @param {Array<unknown>} [fallback=[]]
  * @returns {Array}
  * @throws {RangeError}
  */
@@ -144,7 +144,7 @@ export function optionalArray(v, name, fallback = []) {
  * Обязательный массив: любое значение, кроме массива (`undefined`, `null`, запись, примитив),
  * — `RangeError`. Для необязательного поля используй `optionalArray`.
  * @internal
- * @param {*} v
+ * @param {unknown} v — вход валидатора: любое значение, не-массив → RangeError (D-153 п. 2)
  * @param {string} name
  * @returns {Array}
  * @throws {RangeError}
@@ -159,7 +159,7 @@ export function requireArray(v, name) {
  * Обязательный boolean строго двух значений: `true` или `false`; `null`, строки, числа,
  * `undefined` — `RangeError`. Для необязательного флага используй `optionalBool`.
  * @internal
- * @param {*} v
+ * @param {unknown} v — вход валидатора: любое значение, не-boolean → RangeError (D-153 п. 2)
  * @param {string} name
  * @returns {boolean}
  * @throws {RangeError}
@@ -181,7 +181,7 @@ export function requireBool(v, name) {
  * у провала `dof ≥ 1`, `dos = 0`, `extra = dof − 1` (OW-CORE-DEGREES: «дополнительные» ступени — сверх первой).
  * Противоречивый объект отвергается, а не исправляется.
  * @internal
- * @param {*} r
+ * @param {TestResult} r — форма по OW-CORE-DEGREES; неверная форма → RangeError (D-153 п. 3)
  * @returns {TestResult}
  * @throws {RangeError} неполный или противоречивый результат
  */
