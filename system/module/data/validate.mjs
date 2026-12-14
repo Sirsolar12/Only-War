@@ -4,6 +4,33 @@
  */
 
 /**
+ * Безопасное представление входного значения в диагностике (D-157 п. 2): не вызывает
+ * пользовательские `toString`/`valueOf`/`Symbol.toPrimitive` — примитивы ветвятся по
+ * `typeof`, `Symbol` берётся по `.description`, объекты как `[object]`/`[array]`,
+ * любая ошибка преобразования оборачивается. Подстановка входного значения в текст
+ * `RangeError` — только через `show()`; прямые `${v}` и `String(v)` для входных значений
+ * запрещены — сообщение не должно бросать `TypeError` вместо `RangeError`.
+ * @internal
+ * @param {*} v входное значение
+ * @returns {string} текст для сообщения
+ */
+export function show(v) {
+  try {
+    if (v === null) return "null";
+    const t = typeof v;
+    if (t === "string") return JSON.stringify(v);
+    if (t === "number" || t === "boolean" || t === "bigint" || t === "undefined") return String(v); // примитивы: пользовательского кода нет
+    if (t === "symbol") return `Symbol(${v.description ?? ""})`;
+    if (t === "function") return "[function]";
+    if (Array.isArray(v)) return "[array]";
+    if (t === "object") return "[object]";
+    return String(v);
+  } catch {
+    return "<непреобразуемое значение>";
+  }
+}
+
+/**
  * Имя поля в сообщениях — непустая строка (форма входа самих помощников, D-148).
  * @internal
  * @param {*} name
@@ -11,7 +38,7 @@
  * @throws {RangeError}
  */
 function checkName(name) {
-  if (typeof name !== "string" || name.length === 0) throw new RangeError(`name должен быть непустой строкой: ${String(name)}`);
+  if (typeof name !== "string" || name.length === 0) throw new RangeError(`name должен быть непустой строкой: ${show(name)}`);
   return name;
 }
 
@@ -26,9 +53,9 @@ function checkName(name) {
  */
 export function optionalBool(v, name, fallback = false) {
   checkName(name);
-  if (fallback !== undefined && typeof fallback !== "boolean") throw new RangeError(`${name}: fallback должен быть boolean: ${String(fallback)}`);
+  if (fallback !== undefined && typeof fallback !== "boolean") throw new RangeError(`${name}: fallback должен быть boolean: ${show(fallback)}`);
   if (v === undefined) return fallback;
-  if (typeof v !== "boolean") throw new RangeError(`${name} должен быть true/false: ${String(v)}`);
+  if (typeof v !== "boolean") throw new RangeError(`${name} должен быть true/false: ${show(v)}`);
   return v;
 }
 
@@ -42,7 +69,7 @@ export function optionalBool(v, name, fallback = false) {
  */
 export function requireObject(v, name) {
   checkName(name);
-  if (v === null || typeof v !== "object" || Array.isArray(v)) throw new RangeError(`${name} должен быть объектом: ${String(v)}`);
+  if (v === null || typeof v !== "object" || Array.isArray(v)) throw new RangeError(`${name} должен быть объектом: ${show(v)}`);
   return v;
 }
 
@@ -57,8 +84,8 @@ export function requireObject(v, name) {
  */
 export function requireInt(v, name, min = 0) {
   checkName(name);
-  if (!Number.isInteger(min)) throw new RangeError(`${name}: min должен быть целым: ${String(min)}`);
-  if (!Number.isInteger(v) || v < min) throw new RangeError(`${name} должен быть целым ≥ ${min}: ${String(v)}`);
+  if (!Number.isInteger(min)) throw new RangeError(`${name}: min должен быть целым: ${show(min)}`);
+  if (!Number.isInteger(v) || v < min) throw new RangeError(`${name} должен быть целым ≥ ${min}: ${show(v)}`);
   return v;
 }
 
@@ -106,10 +133,10 @@ export function optionalObject(v, name, fallback = {}) {
 export function optionalArray(v, name, fallback = []) {
   checkName(name);
   if (v === undefined) {
-    if (fallback !== undefined && !Array.isArray(fallback)) throw new RangeError(`${name}: fallback должен быть массивом: ${String(fallback)}`);
+    if (fallback !== undefined && !Array.isArray(fallback)) throw new RangeError(`${name}: fallback должен быть массивом: ${show(fallback)}`);
     return fallback;
   }
-  if (v === null || !Array.isArray(v)) throw new RangeError(`${name} должен быть массивом: ${String(v)}`);
+  if (v === null || !Array.isArray(v)) throw new RangeError(`${name} должен быть массивом: ${show(v)}`);
   return v;
 }
 
@@ -124,7 +151,7 @@ export function optionalArray(v, name, fallback = []) {
  */
 export function requireArray(v, name) {
   checkName(name);
-  if (!Array.isArray(v)) throw new RangeError(`${name} должен быть массивом: ${String(v)}`);
+  if (!Array.isArray(v)) throw new RangeError(`${name} должен быть массивом: ${show(v)}`);
   return v;
 }
 
@@ -139,7 +166,7 @@ export function requireArray(v, name) {
  */
 export function requireBool(v, name) {
   checkName(name);
-  if (v !== true && v !== false) throw new RangeError(`${name} должен быть boolean: ${String(v)}`);
+  if (v !== true && v !== false) throw new RangeError(`${name} должен быть boolean: ${show(v)}`);
   return v;
 }
 
@@ -160,7 +187,7 @@ export function requireBool(v, name) {
  */
 export function assertTestResult(r) {
   requireObject(r, "результат теста");
-  if (typeof r.success !== "boolean") throw new RangeError(`результат теста: success должен быть true/false: ${String(r.success)}`);
+  if (typeof r.success !== "boolean") throw new RangeError(`результат теста: success должен быть true/false: ${show(r.success)}`);
   requireInt(r.dos, "результат теста: dos");
   requireInt(r.dof, "результат теста: dof");
   requireInt(r.extra, "результат теста: extra");

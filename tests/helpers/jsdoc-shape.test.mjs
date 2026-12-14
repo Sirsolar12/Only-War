@@ -231,6 +231,25 @@ export function fake(ctx, n) {}
   assert.equal(typeAtPath(params, ["1", "x"]), null, "у number нет полей");
 });
 
+test("typeAtPath: D-157 п. 1 — любой индекс массива и элементы Set", () => {
+  const source = `
+/**
+ * @param {Array<{ tag: string }>} xs
+ * @param {Set<{ tag: string }>} ys
+ */
+export function fake(xs, ys) {}
+`;
+  const params = parseParamsFromSource(source, "tests/helpers/jsdoc-shape.test.mjs", "fake");
+  assert.ok(typeAtPath(params, ["0", "0", "tag"]), "индекс 0");
+  assert.ok(typeAtPath(params, ["0", "1", "tag"]), "индекс 1 — раньше был null (Q-283 2.7)");
+  assert.ok(typeAtPath(params, ["0", "42", "tag"]), "любой цифровой индекс");
+  assert.equal(typeAtPath(params, ["0", "1", "bogus"]), null, "поля нет в элементе");
+  assert.ok(typeAtPath(params, ["1", "set0", "tag"]), "элемент Set set0");
+  assert.ok(typeAtPath(params, ["1", "set7", "tag"]), "сегмент set{i} типовой, без привязки к длине");
+  assert.equal(typeAtPath(params, ["1", "set0", "bogus"]), null, "поля нет в элементе Set");
+  assert.equal(typeAtPath(params, ["1", "0", "tag"]), null, "цифровой сегмент для Set не проходит");
+});
+
 test("findMismatch: понятное сообщение с путём", () => {
   const t = parse("{ dice: { count: number } }");
   const m = findMismatch(t, { dice: { count: "2" } });

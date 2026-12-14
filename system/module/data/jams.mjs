@@ -10,7 +10,7 @@
  */
 import { rawDamage } from "./damage.mjs";
 import { resolveArmourHit } from "./armour.mjs";
-import { optionalArray, optionalObject, optionalBool, requireBool, requireObject } from "./validate.mjs";
+import { optionalArray, optionalObject, optionalBool, requireBool, requireObject, show } from "./validate.mjs";
 
 const QUALITIES = ["poor", "common", "good", "best"];
 const INTEGRATED = ["connected", "disconnected"];
@@ -40,15 +40,16 @@ const ORDER_RANGE = 5;
 
 const fail = (msg) => { throw new RangeError(msg); };
 const isStr = (v) => typeof v === "string" && v.length > 0;
-const intGte = (v, name, min) => { if (!Number.isInteger(v) || v < min) fail(`${name} должен быть целым ≥ ${min}: ${v}`); return v; };
+const intGte = (v, name, min) => { if (!Number.isInteger(v) || v < min) fail(`${name} должен быть целым ≥ ${min}: ${show(v)}`); return v; };
 
 /** Бросок грани через инъекцию rng ∈ [0, 1). */
 function die(rng, sides, name) {
   if (typeof rng !== "function") fail(`${name}: нужен rng (функция-инъекция случайности)`);
   const x = rng();
-  // String(x): шаблонная интерполяция Symbol бросает TypeError ещё при построении
-  // сообщения — сообщение обязано собираться всегда, а падать должен сам fail (D-156, Q-281)
-  if (!Number.isFinite(x) || x < 0 || x >= 1) fail(`${name}: rng() должен быть в [0, 1): ${String(x)}`);
+  // show(x): шаблонная интерполяция Symbol/объектов бросает TypeError ещё при построении
+  // сообщения — сообщение обязано собираться всегда, а падать должен сам fail (D-156, Q-281,
+  // D-157 п. 2: ${v} и String(v) для входных значений запрещены)
+  if (!Number.isFinite(x) || x < 0 || x >= 1) fail(`${name}: rng() должен быть в [0, 1): ${show(x)}`);
   return 1 + Math.floor(x * sides);
 }
 
@@ -60,8 +61,8 @@ function assertDamageProfile(damage, name) {
   if (!dice || typeof dice !== "object" || Array.isArray(dice)) fail(`${name}: нужен dice { count, sides }`);
   intGte(dice.count, `${name}.dice.count`, 1);
   intGte(dice.sides, `${name}.dice.sides`, 1);
-  if (!Number.isInteger(damage.flat)) fail(`${name}.flat должен быть целым: ${damage.flat}`);
-  if (!DAMAGE_TYPES.has(damage.type)) fail(`${name}.type: ${damage.type} (impact | rending | explosive | energy)`);
+  if (!Number.isInteger(damage.flat)) fail(`${name}.flat должен быть целым: ${show(damage.flat)}`);
+  if (!DAMAGE_TYPES.has(damage.type)) fail(`${name}.type: ${show(damage.type)} (impact | rending | explosive | energy)`);
 }
 
 /** Полный профиль снаряда/гранаты (п. 2.5, контракт взрыва): `{ id, damage, pen, blast, traits[] }`. */
@@ -76,7 +77,7 @@ function assertAmmoProfile(ammo) {
     fail("ammoProfile — полный профиль { id, damage, pen, blast, traits[] }: все поля заданы (damage/blast — хотя бы null)");
   }
   if (ammo.damage !== null) assertDamageProfile(ammo.damage, "ammoProfile.damage");
-  if (ammo.blast !== null && (!Number.isInteger(ammo.blast) || ammo.blast < 0)) fail(`ammoProfile.blast — рейтинг «Взрыва» или null: ${ammo.blast}`);
+  if (ammo.blast !== null && (!Number.isInteger(ammo.blast) || ammo.blast < 0)) fail(`ammoProfile.blast — рейтинг «Взрыва» или null: ${show(ammo.blast)}`);
   intGte(ammo.pen, "ammoProfile.pen", 0); // п. 0: null — RangeError
   if (!Array.isArray(ammo.traits) || !ammo.traits.every(isStr)) fail("ammoProfile.traits — массив строк");
 }
@@ -86,7 +87,7 @@ function assertJamObj(jam) {
   if (!jam || typeof jam !== "object" || Array.isArray(jam)) fail("jam — объект { weaponId, source, ammoLossOnClear }");
   if (!isStr(jam.weaponId)) fail("jam.weaponId — непустая строка");
   if (!isStr(jam.source)) fail("jam.source — непустая строка");
-  if (!AMMO_LOSS.has(jam.ammoLossOnClear)) fail(`jam.ammoLossOnClear: ${jam.ammoLossOnClear} (all | none)`);
+  if (!AMMO_LOSS.has(jam.ammoLossOnClear)) fail(`jam.ammoLossOnClear: ${show(jam.ammoLossOnClear)} (all | none)`);
 }
 
 /** Форма входа `weapon` (п. 0) для `resolveJam`/`jamConsequences`/`applyJam`/`overheatEffect`. */
@@ -94,10 +95,10 @@ function assertWeapon(w) {
   if (!w || typeof w !== "object" || Array.isArray(w)) fail("weapon должен быть объектом");
   if (!isStr(w.id)) fail("weapon.id — непустая строка");
   for (const k of ["reliable", "unreliable", "overheats", "sensitive", "acid", "stub", "plasma"]) optionalBool(w[k], `weapon.${k}`);
-  if (w.quality !== undefined && !QUALITIES.includes(w.quality)) fail(`weapon.quality: ${w.quality} (${QUALITIES.join("|")})`);
-  if (w.integrated !== undefined && w.integrated !== null && !INTEGRATED.includes(w.integrated)) fail(`weapon.integrated: ${w.integrated} (null | connected | disconnected)`);
-  if (w.explosive !== undefined && w.explosive !== null && !EXPLOSIVE.includes(w.explosive)) fail(`weapon.explosive: ${w.explosive} (null | grenade | launcher)`);
-  if (w.powered !== undefined && w.powered !== null && !POWERED.includes(w.powered)) fail(`weapon.powered: ${w.powered} (null | chain | power)`);
+  if (w.quality !== undefined && !QUALITIES.includes(w.quality)) fail(`weapon.quality: ${show(w.quality)} (${QUALITIES.join("|")})`);
+  if (w.integrated !== undefined && w.integrated !== null && !INTEGRATED.includes(w.integrated)) fail(`weapon.integrated: ${show(w.integrated)} (null | connected | disconnected)`);
+  if (w.explosive !== undefined && w.explosive !== null && !EXPLOSIVE.includes(w.explosive)) fail(`weapon.explosive: ${show(w.explosive)} (null | grenade | launcher)`);
+  if (w.powered !== undefined && w.powered !== null && !POWERED.includes(w.powered)) fail(`weapon.powered: ${show(w.powered)} (null | chain | power)`);
   if (w.acid === true && !EXPLOSIVE.includes(w.explosive)) fail("acid без explosive — ошибка данных («Железоточец» — тип снаряда)");
   if (w.sprayJamFaces !== undefined && w.sprayJamFaces !== null
     && !(Array.isArray(w.sprayJamFaces) && w.sprayJamFaces.length === 2 && w.sprayJamFaces[0] === 8 && w.sprayJamFaces[1] === 9)) {
@@ -116,7 +117,7 @@ function assertWeapon(w) {
     // неверная форма входа, а не молчаливое «нет значения»
     for (const [k, v] of Object.entries(w.fallbackProfile)) {
       if (v !== null && typeof v !== "string" && typeof v !== "number" && typeof v !== "boolean") {
-        fail(`weapon.fallbackProfile.${k}: string|number|boolean|null (JSDoc Record): ${String(v)}`);
+        fail(`weapon.fallbackProfile.${k}: string|number|boolean|null (JSDoc Record): ${show(v)}`);
       }
     }
   }
@@ -176,7 +177,7 @@ function assertGrants(g) {
     optionalBool(g[k], `grants.${k}`);
   }
   if (g.holyOilShotsLeft !== undefined && (!Number.isInteger(g.holyOilShotsLeft) || g.holyOilShotsLeft < 0)) {
-    fail(`grants.holyOilShotsLeft должен быть целым ≥ 0: ${g.holyOilShotsLeft}`);
+    fail(`grants.holyOilShotsLeft должен быть целым ≥ 0: ${show(g.holyOilShotsLeft)}`);
   }
   return g;
 }
@@ -186,11 +187,11 @@ function assertTraitChanges(list) {
   if (!Array.isArray(list)) fail("traitChanges — массив");
   for (const tc of list) {
     if (!tc || typeof tc !== "object" || Array.isArray(tc)) fail("traitChanges: элемент — объект { op, trait?, source }");
-    if (!["remove", "add", "degrade"].includes(tc.op)) fail(`traitChanges.op: ${tc.op} (remove | add | degrade)`);
+    if (!["remove", "add", "degrade"].includes(tc.op)) fail(`traitChanges.op: ${show(tc.op)} (remove | add | degrade)`);
     if (tc.op === "degrade") {
       if (tc.trait !== undefined) fail("traitChanges: у degrade trait не задаётся");
     } else if (tc.trait !== "reliable" && tc.trait !== "unreliable") {
-      fail(`traitChanges.trait: ${tc.trait} (reliable | unreliable)`);
+      fail(`traitChanges.trait: ${show(tc.trait)} (reliable | unreliable)`);
     }
     if (tc.source !== undefined && !isStr(tc.source)) fail("traitChanges.source — непустая строка");
   }
@@ -217,7 +218,7 @@ export function effectiveJamTraits(weapon, grants = {}, traitChanges = []) {
   assertTraitChanges(traitChanges);
   for (const k of ["reliable", "unreliable"]) optionalBool(weapon[k], `weapon.${k}`);
   optionalBool(weapon.melee, "weapon.melee"); // признак оружия ББ; resolveJam с kind: 'melee' передаёт его сам
-  if (weapon.quality !== undefined && !QUALITIES.includes(weapon.quality)) fail(`weapon.quality: ${weapon.quality}`);
+  if (weapon.quality !== undefined && !QUALITIES.includes(weapon.quality)) fail(`weapon.quality: ${show(weapon.quality)}`);
   let reliable = weapon.reliable ?? false; // шаг 0: профиль режима и выданное до качества
   let unreliable = weapon.unreliable ?? false;
   let jamOnMiss = false;
@@ -284,11 +285,11 @@ function poweredFlag(weapon, grants, settings, roll) {
  * @throws {RangeError} неверная форма входа, `rng` не функция при броске
  */
 export function jamConsequences(weapon, kind, rng) {
-  if (!["single", "burst", "spray", "external"].includes(kind)) fail(`jamConsequences: kind ${kind}`);
+  if (!["single", "burst", "spray", "external"].includes(kind)) fail(`jamConsequences: kind ${show(kind)}`);
   assertWeapon(weapon);
   // D-149 (C-080): заданный rng — форма входа (JSDoc «нужен при sensitive и jammed» описывает,
   // когда используется, не тип); неверная форма не «тихо» принимается путём без броска
-  if (rng !== undefined && typeof rng !== "function") fail(`jamConsequences: rng — функция-инъекция случайности: ${String(rng)}`);
+  if (rng !== undefined && typeof rng !== "function") fail(`jamConsequences: rng — функция-инъекция случайности: ${show(rng)}`);
   const res = { forcedMiss: false, noDamage: false, jammed: false, fatigue: 0, ammoLostNow: null, seized: false };
   if (kind !== "external") {
     if (kind === "spray") res.noDamage = true; // выстрел не наносит урона ни одной цели (D-060)
@@ -323,18 +324,18 @@ export function jamConsequences(weapon, kind, rng) {
 export function resolveJam(ctx) {
   if (!ctx || typeof ctx !== "object" || Array.isArray(ctx)) fail("ctx должен быть объектом");
   const { kind, weapon } = ctx;
-  if (!["single", "burst", "spray", "melee"].includes(kind)) fail(`kind: ${kind} (single | burst | spray | melee)`);
+  if (!["single", "burst", "spray", "melee"].includes(kind)) fail(`kind: ${show(kind)} (single | burst | spray | melee)`);
   if (kind !== "spray") {
-    if (!Number.isInteger(ctx.roll) || ctx.roll < 1 || ctx.roll > 100) fail(`roll должен быть целым 1–100: ${ctx.roll}`);
+    if (!Number.isInteger(ctx.roll) || ctx.roll < 1 || ctx.roll > 100) fail(`roll должен быть целым 1–100: ${show(ctx.roll)}`);
   } else if (ctx.roll !== undefined && (!Number.isInteger(ctx.roll) || ctx.roll < 1 || ctx.roll > 100)) {
-    fail(`roll должен быть целым 1–100: ${ctx.roll}`); // у «Распыляющего» броска на попадание нет — roll не задаётся
+    fail(`roll должен быть целым 1–100: ${show(ctx.roll)}`); // у «Распыляющего» броска на попадание нет — roll не задаётся
   }
   assertWeapon(weapon);
   const grants = assertGrants(ctx.grants);
   const traitChanges = optionalArray(ctx.traitChanges, "ctx.traitChanges"); // п. 0: отсутствие → [], null/запись — RangeError
   assertTraitChanges(traitChanges);
   // D-149 (C-080): заданный rng — форма входа до семантического возврата melee (п. 2.1)
-  if (ctx.rng !== undefined && typeof ctx.rng !== "function") fail(`resolveJam: rng — функция-инъекция случайности: ${String(ctx.rng)}`);
+  if (ctx.rng !== undefined && typeof ctx.rng !== "function") fail(`resolveJam: rng — функция-инъекция случайности: ${show(ctx.rng)}`);
   const settings = optionalObject(ctx.settings, "ctx.settings"); // п. 0: отсутствие → {}, null/массив — RangeError
   optionalBool(settings.poweredMeleeFailure, "settings.poweredMeleeFailure");
   if (kind === "spray") {
@@ -438,7 +439,7 @@ export function detonationRaw(detonation, rolled) {
   assertDamageProfile(ammo.damage, "ammo.damage");
   // D-149 (C-080): halve — обязательный boolean (JSDoc без «?»; карточка п. 2.7: detonation
   // всегда с halve — true «barrel» / false «detonate»); отсутствие — неверная форма
-  if (typeof detonation.halve !== "boolean") fail(`detonation.halve должен быть boolean: ${detonation.halve}`);
+  if (typeof detonation.halve !== "boolean") fail(`detonation.halve должен быть boolean: ${show(detonation.halve)}`);
   intGte(rolled, "rolled", 0);
   return detonation.halve === true ? Math.ceil(rolled / 2) : rolled;
 }
@@ -466,7 +467,7 @@ export function overheatEffect(ctx) {
   assertWeapon(weapon);
   if (weapon.damage === undefined || weapon.damage === null) fail("overheatEffect: нужен профиль урона weapon.damage (с модификаторами режима)");
   assertDamageProfile(weapon.damage, "weapon.damage");
-  if (hands !== "one" && hands !== "two") fail(`hands: ${hands} (one | two)`);
+  if (hands !== "one" && hands !== "two") fail(`hands: ${show(hands)} (one | two)`);
   if (hands === "one" && holdingArm !== "rightArm" && holdingArm !== "leftArm") fail("hands: one → нужен holdingArm (rightArm | leftArm)");
   // OW-COMBAT-JAMS п. 3: dropWeapon/wraps — обязательные boolean (вход без «?», D-150 R6: без умолчаний)
   requireBool(dropWeapon, "dropWeapon");
@@ -475,7 +476,7 @@ export function overheatEffect(ctx) {
   if (!target || typeof target !== "object" || Array.isArray(target)) fail("target — объект { tb, pieces, wearer, cover } стрелка");
   // D-149 (C-080): заданный rng — форма входа до раннего возврата dropWeapon (бросок оружия —
   // свободное действие до броска урона [Ц9]: на этом пути rng не используется, но форма — да)
-  if (rng !== undefined && typeof rng !== "function") fail(`overheatEffect: rng — функция-инъекция случайности: ${String(rng)}`);
+  if (rng !== undefined && typeof rng !== "function") fail(`overheatEffect: rng — функция-инъекция случайности: ${show(rng)}`);
   const until = round + 2;
   if (dropWeapon === true && weapon.integrated !== "connected") {
     // бросок оружия — свободное действие до броска урона; остывание не отменяет [Ц9]
@@ -525,8 +526,8 @@ export function canAttackWith(weapon, round) {
   if (!isStr(weapon.id)) fail("weapon.id — непустая строка");
   intGte(round, "round", 0);
   const until = weapon.cannotAttackUntilRound;
-  if (until !== undefined && (!Number.isInteger(until) || until < 0)) fail(`weapon.cannotAttackUntilRound — целое ≥ 0: ${until}`);
-  if (until !== undefined && round < until) fail(`OVERHEATED: оружие остывает до начала раунда ${until} (п. 3)`);
+  if (until !== undefined && (!Number.isInteger(until) || until < 0)) fail(`weapon.cannotAttackUntilRound — целое ≥ 0: ${show(until)}`);
+  if (until !== undefined && round < until) fail(`OVERHEATED: оружие остывает до начала раунда ${show(until)} (п. 3)`);
   return true;
 }
 
@@ -552,11 +553,11 @@ export function canAttackWith(weapon, round) {
 export function clearJam(ctx) {
   if (!ctx || typeof ctx !== "object" || Array.isArray(ctx)) fail("ctx должен быть объектом");
   const { method, weapon } = ctx;
-  if (!["standard", "ritual", "symbol", "order", "oil"].includes(method)) fail(`method: ${method} (standard | ritual | symbol | order | oil)`);
+  if (!["standard", "ritual", "symbol", "order", "oil"].includes(method)) fail(`method: ${show(method)} (standard | ritual | symbol | order | oil)`);
   if (!weapon || typeof weapon !== "object" || Array.isArray(weapon)) fail("weapon должен быть объектом состояния { id, jammed, jam, seized, loaded, stub }");
   if (!isStr(weapon.id)) fail("weapon.id — непустая строка");
   for (const k of ["jammed", "seized", "stub"]) optionalBool(weapon[k], `weapon.${k}`);
-  if (weapon.loaded !== undefined && (!Number.isInteger(weapon.loaded) || weapon.loaded < 0)) fail(`weapon.loaded должен быть целым ≥ 0: ${weapon.loaded}`);
+  if (weapon.loaded !== undefined && (!Number.isInteger(weapon.loaded) || weapon.loaded < 0)) fail(`weapon.loaded должен быть целым ≥ 0: ${show(weapon.loaded)}`);
   if (weapon.jammed === true) {
     if (weapon.jam === undefined || weapon.jam === null) fail("jammed: true без сохранённой осечки jam — ошибка данных (п. 4)");
     assertJamObj(weapon.jam);
@@ -566,13 +567,13 @@ export function clearJam(ctx) {
   for (const k of ["standardTriedThisTurn", "ritualUsedThisRound", "symbolUsedThisSession"]) optionalBool(turnState[k], `turnState.${k}`);
   // Q-268 R5/фаззер: заданные optional-флаги — boolean (иначе молча «требование не выполнено»)
   for (const k of ["canTouch", "atJamMoment", "comradeHears", "sameSquad", "testSuccess"]) {
-    if (ctx[k] !== undefined && typeof ctx[k] !== "boolean") fail(`ctx.${k} должен быть boolean: ${String(ctx[k])}`);
+    if (ctx[k] !== undefined && typeof ctx[k] !== "boolean") fail(`ctx.${k} должен быть boolean: ${show(ctx[k])}`);
   }
   if (ctx.comradeDistance !== undefined && (typeof ctx.comradeDistance !== "number" || !Number.isFinite(ctx.comradeDistance))) {
-    fail(`ctx.comradeDistance должен быть числом: ${String(ctx.comradeDistance)}`);
+    fail(`ctx.comradeDistance должен быть числом: ${show(ctx.comradeDistance)}`);
   }
   const needsTest = method === "standard" || method === "ritual" || method === "symbol";
-  if (needsTest && typeof ctx.testSuccess !== "boolean") fail(`testSuccess (boolean) обязателен для метода ${method}`);
+  if (needsTest && typeof ctx.testSuccess !== "boolean") fail(`testSuccess (boolean) обязателен для метода ${show(method)}`);
   if (method === "order" && typeof ctx.sameSquad !== "boolean") {
     fail("sameSquad (boolean) обязателен для метода order — оружие своё или бойца своего отделения (Q-147, кейс 74)");
   }
@@ -649,13 +650,13 @@ export function applyJam(weapon, opts = {}) {
   if (!opts || typeof opts !== "object" || Array.isArray(opts)) fail("applyJam: opts — объект { source, ammoLossOnClear?, protection }");
   const { source, ammoLossOnClear = "all", protection } = opts;
   if (!isStr(source)) fail("applyJam: source — непустая строка (владелец внешней осечки)");
-  if (!AMMO_LOSS.has(ammoLossOnClear)) fail(`ammoLossOnClear: ${ammoLossOnClear} (all | none)`);
+  if (!AMMO_LOSS.has(ammoLossOnClear)) fail(`ammoLossOnClear: ${show(ammoLossOnClear)} (all | none)`);
   if (!protection || typeof protection !== "object" || Array.isArray(protection)) fail("applyJam: protection обязателен { neverJam, holyOilShotsLeft }");
   optionalBool(protection.neverJam, "protection.neverJam");
   intGte(protection.holyOilShotsLeft, "protection.holyOilShotsLeft", 0);
   // D-149 (C-080): заданный rng — форма входа до раннего возврата защиты (высшее качество/масло
   // [Ц8][Ц22]): на этом пути rng не используется, но форма — да
-  if (opts.rng !== undefined && typeof opts.rng !== "function") fail(`applyJam: rng — функция-инъекция случайности: ${String(opts.rng)}`);
+  if (opts.rng !== undefined && typeof opts.rng !== "function") fail(`applyJam: rng — функция-инъекция случайности: ${show(opts.rng)}`);
   if (protection.neverJam === true || protection.holyOilShotsLeft > 0) {
     // высшее качество и масло защищают и от внешних осечек (D-061); масло не расходуется — патроны не тратятся
     return { jammed: false, jam: null, fatigue: 0, ammoLostNow: null, seized: false, events: [] };

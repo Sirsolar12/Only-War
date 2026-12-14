@@ -322,7 +322,7 @@ test("фаззер: рекурсия — вложенная запись и вс
 
 /* ─────────── режим module: ожидания из JSDoc (D-152, C-086) ─────────── */
 
-import { canAttackWith } from "../../system/module/data/jams.mjs";
+import { canAttackWith, effectiveJamTraits, jamConsequences } from "../../system/module/data/jams.mjs";
 
 /** JSDoc canAttackWith: `{ id: string, cannotAttackUntilRound?: number }`, round: number. */
 const MOD = "system/module/data/jams.mjs";
@@ -393,6 +393,63 @@ test("модуль (правило e): мутация в пределах JSDoc 
     return true;
   };
   assert.doesNotThrow(() => fuzzContract(roundRangeError, ms()));
+});
+
+test("D-157 п. 1 (Q-283 2.7): лишний ключ записи в элементе массива — недокументированная ветка", () => {
+  // collectPaths обходит все индексы массива (не только [0]) и typeAtPath принимает любой
+  // цифровой сегмент — раньше «undocumented» в элементе 1 не находился вовсе
+  assert.throws(
+    () => fuzzContract(effectiveJamTraits, {
+      name: "effectiveJamTraits",
+      module: MOD,
+      calls: [[{}, {}, [
+        { op: "remove", trait: "reliable", source: "first" },
+        { op: "add", trait: "unreliable", source: "second", undocumented: true },
+      ]]],
+    }),
+    /путь '2\.1\.undocumented' не описан в JSDoc .* недокументированная ветка/,
+  );
+});
+
+test("D-157 п. 2 (Q-283 2.8): сбойная диагностика jams даёт RangeError, а не TypeError", () => {
+  const bad = { toString: "not callable" };
+  // значение с несуществующим toString в fallbackProfile — сообщение через show(), не String()
+  assert.throws(
+    () => jamConsequences({ id: "x", fallbackProfile: { bad } }, "single"),
+    RangeError,
+  );
+  // rng вернул значение с несуществующим toString — die() собирает сообщение через show()
+  assert.throws(
+    () => jamConsequences({ id: "x", sensitive: true }, "single", () => bad),
+    RangeError,
+  );
+  // объект без прототипа как значение записи — String() бросил бы TypeError
+  assert.throws(
+    () => jamConsequences({ id: "x", fallbackProfile: { np: Object.assign(Object.create(null), { a: 1 }) } }, "single"),
+    RangeError,
+  );
+});
+
+test("D-157 п. 3: мутация nullProto — только режим module (старые контракты красные)", () => {
+  const rec = { id: "а" };
+  assert.ok(hasMut(listMutations([rec]), "0", "nullProto") === false, "старый режим: nullProto не порождается");
+  assert.ok(hasMut(listMutations([rec], { nullProto: true }), "0", "nullProto"), "module: nullProto порождается");
+  // ожидания по JSDoc сохраняются: запись без прототипа проходит валидацию (prototype не участвует
+  // в сравнении типов) — успех в пределах JSDoc допустим, TypeError от диагностики ловится ниже
+  assert.doesNotThrow(() => fuzzContract(canAttackWith, ms()), "nullProto в пределах JSDoc — успех допустим");
+});
+
+test("D-157 п. 3: nullProto раскрывает небезопасную диагностику («объект без прототипа»)", () => {
+  // мутант: шаблонная интерполяция `${w}` вызывает toString — на объекте без прототипа TypeError
+  const unsafe = (w) => {
+    if (!w || typeof w !== "object" || Array.isArray(w)) throw new RangeError("w");
+    if (typeof w.id !== "string") throw new RangeError("id");
+    return `${w}`;
+  };
+  assert.throws(
+    () => fuzzContract(unsafe, ms()),
+    /мутация «объект без прототипа».*недопустимый исход/,
+  );
 });
 
 test("модуль: некорректный корректный вызов (не соответствует JSDoc) — ошибка с параметром", () => {

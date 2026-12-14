@@ -5,10 +5,46 @@
  */
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { optionalBool, requireObject, requireInt, assertTestResult, requireRecord, optionalObject, optionalArray, requireArray, requireBool } from "../../system/module/data/validate.mjs";
+import { optionalBool, requireObject, requireInt, assertTestResult, requireRecord, optionalObject, optionalArray, requireArray, requireBool, show } from "../../system/module/data/validate.mjs";
 import { applyAssistDegrees, resolveAssistance } from "../../system/module/dice/assist.mjs";
 import { applyUnnaturalDegrees, unnaturalValue } from "../../system/module/data/unnatural.mjs";
 import { fateExtraDegree, canFateReroll } from "../../system/module/data/fate.mjs";
+
+test("show: не вызывает пользовательское преобразование значения (D-157 п. 2, Q-283 2.8)", () => {
+  const throwingToPrimitive = { [Symbol.toPrimitive]() { throw new TypeError("toPrimitive вызван"); } };
+  const throwingToString = { toString() { throw new TypeError("toString вызван"); } };
+  const throwingValueOf = { valueOf() { throw new TypeError("valueOf вызван"); } };
+  // объекты: всегда литерал, без обращения к прототипу и без вызова пользовательских хуков
+  assert.equal(show(Object.create(null)), "[object]");
+  assert.equal(show({ toString: "not callable" }), "[object]");
+  assert.equal(show(throwingToPrimitive), "[object]");
+  assert.equal(show(throwingToString), "[object]");
+  assert.equal(show(throwingValueOf), "[object]");
+  assert.equal(show([1, 2]), "[array]");
+  assert.equal(show(() => 0), "[function]");
+  // Symbol — через .description, примитивы — через typeof (пользовательского кода нет)
+  assert.equal(show(Symbol("s")), "Symbol(s)");
+  assert.equal(show(Symbol.for("s")), "Symbol(s)");
+  assert.equal(show(Symbol()), "Symbol()");
+  assert.equal(show(null), "null");
+  assert.equal(show(undefined), "undefined");
+  assert.equal(show(42), "42");
+  assert.equal(show(true), "true");
+  assert.equal(show(false), "false");
+  assert.equal(show(10n), "10");
+  assert.equal(show("текст"), '"текст"');
+});
+
+test("show: сообщения валидаторов — RangeError, а не TypeError (Q-283 2.8)", () => {
+  const bad = { toString: "not callable" };
+  assert.throws(() => requireBool(bad, "флаг"), RangeError);
+  assert.throws(() => requireArray(bad, "список"), RangeError);
+  assert.throws(() => requireInt(bad, "число", 0), RangeError);
+  assert.throws(() => optionalBool(bad, "флаг"), RangeError);
+  const throwingToPrimitive = { [Symbol.toPrimitive]() { throw new TypeError("toPrimitive"); } };
+  assert.throws(() => requireInt(throwingToPrimitive, "число", 0), RangeError);
+  assert.throws(() => requireBool(Object.create(null), "флаг"), RangeError);
+});
 
 test("assertTestResult: корректные результаты проходят", () => {
   for (const ok of [

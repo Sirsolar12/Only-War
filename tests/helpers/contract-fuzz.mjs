@@ -140,6 +140,7 @@ function describe(kind) {
     case "null": return "null";
     case "delete": return "delete";
     case "recordToArray": return "record → декорированный массив";
+    case "nullProto": return "объект без прототипа"; // D-157 п. 3
     case "arrayToRecord": return "array → запись";
     case "bool": return 'boolean → "yes"';
     case "num": return "число → строка \"1\"";
@@ -158,6 +159,7 @@ function mutatedValue(node, kind) {
   switch (kind) {
     case "null": return null;
     case "recordToArray": return Object.assign([], node);
+    case "nullProto": return Object.assign(Object.create(null), node); // D-157 п. 3
     case "arrayToRecord": return { ...node };
     case "bool": return "yes";
     case "num": return "1";
@@ -181,6 +183,7 @@ function* mutations(node, path, opts = {}) {
   } else if (isRecord(node)) {
     yield { path, kind: "null" };
     yield { path, kind: "recordToArray" };
+    if (opts.nullProto) yield { path, kind: "nullProto" }; // D-157 п. 3: record → Object.create(null) (только module: старые контракты на нём красные — см. отчёт)
     for (const k of Object.keys(node)) {
       const kp = [...path, k];
       yield { path: kp, kind: "delete" };
@@ -210,7 +213,9 @@ function* mutations(node, path, opts = {}) {
 /**
  * Все мутации корректного вызова (для самотестов и инструментов; @internal).
  * @param {Array} args аргументы одного вызова
- * @param {{undef?: boolean}} [opts] `undef` — мутации `поле := undefined` (D-156 п. 2, режим module)
+ * @param {{undef?: boolean, nullProto?: boolean}} [opts] `undef` — мутации `поле := undefined` (D-156 п. 2, режим module);
+ *   `nullProto` — мутация record → `Object.create(null)` (D-157 п. 3, режим module: старые
+ *   контракты на ней красные — «ожидался RangeError, получено: успех»)
  * @returns {Array<{path: string[], kind: string}>}
  */
 export function listMutations(args, opts = {}) {
@@ -348,13 +353,24 @@ function validateExemptions(name, { optional = {}, nullable = {}, union = {} }) 
   }
 }
 
-/** Структурные пути вызова (те, что может породить генератор мутаций). */
+/** Структурные пути вызова (те, что может породить генератор мутаций): все индексы массивов
+ * и элементы Set (D-157 п. 1, согласовано с D-156 п. 3 — лишний ключ записи в любом элементе
+ * должен находить «недокументированную ветку»). */
 function collectPaths(args) {
   const set = new Set();
   const visit = (node, path) => {
     set.add(path.join("."));
-    if (isRecord(node)) for (const k of Object.keys(node)) visit(node[k], [...path, k]);
-    else if (Array.isArray(node) && node.length > 0) visit(node[0], [...path, "0"]);
+    if (node instanceof Set) {
+      let i = 0;
+      for (const el of node) {
+        visit(el, [...path, `set${i}`]);
+        i += 1;
+      }
+    } else if (isRecord(node)) {
+      for (const k of Object.keys(node)) visit(node[k], [...path, k]);
+    } else if (Array.isArray(node)) {
+      for (let i = 0; i < node.length; i += 1) visit(node[i], [...path, String(i)]);
+    }
   };
   for (const [i, a] of args.entries()) visit(a, [String(i)]);
   return set;
@@ -786,7 +802,7 @@ function runModuleMode(fn, spec, opts = {}) {
       if (!p.optional && i < args.length) extraMuts.push({ path: [String(i)], kind: "truncArg" });
     });
     extraMuts.push(...collectFnReturnMuts(params, args));
-    for (const mut of [...listMutations(args, { undef: true }), ...extraMuts]) {
+    for (const mut of [...listMutations(args, { undef: true, nullProto: true }), ...extraMuts]) {
       const key = pathKey(mut.path);
       let box = null;
       let mutated;

@@ -789,7 +789,13 @@ export function typeAtPath(params, segments) {
         break;
       }
       case "array":
-        if (seg !== "0") return null;
+        // D-157 п. 1: любой индекс элемента (согласовано с D-156 п. 3)
+        if (!/^\d+$/.test(seg)) return null;
+        type = type.elem;
+        break;
+      case "set":
+        // D-157 п. 1: элементы Set — сегменты set{i} (как в findMismatch/collectPaths)
+        if (!/^set\d+$/.test(seg)) return null;
         type = type.elem;
         break;
       case "record":
